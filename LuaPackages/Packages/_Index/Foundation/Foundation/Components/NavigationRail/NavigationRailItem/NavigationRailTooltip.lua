@@ -8,7 +8,6 @@ local Popover = require(Foundation.Components.Popover)
 local PopoverSide = require(Foundation.Enums.PopoverSide)
 local Radius = require(Foundation.Enums.Radius)
 local Text = require(Foundation.Components.Text)
-local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local isPluginSecurity = require(Foundation.Utility.isPluginSecurity)
 local usePlugin = require(Foundation.Providers.Plugin.usePlugin)
@@ -46,8 +45,7 @@ local function NavigationRailTooltipPanel(props: NavigationRailTooltipProps): Re
 		testId = props.testId,
 	}, {
 		Anchor = React.createElement(Popover.Anchor, {
-			-- Refs are invariant, so a GuiObject ref needs widening to the anchor ref Popover accepts.
-			anchorRef = (props.anchorRef :: any) :: React.Ref<Types.PopoverAnchor>,
+			anchorRef = props.anchorRef,
 		}),
 		Content = React.createElement(
 			Popover.Content,

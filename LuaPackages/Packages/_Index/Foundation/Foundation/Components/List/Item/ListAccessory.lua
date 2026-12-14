@@ -17,7 +17,7 @@ local isBuilderIconOrMigrated = iconMigrationUtils.isBuilderOrMigratedIcon
 local StateLayerAffordance = require(Packages.Foundation.Enums.StateLayerAffordance)
 
 local AccessoryType = require(Foundation.Enums.AccessoryType)
-type AccessoryType = AccessoryType.AccessoryType
+type ListAccessoryKind = typeof(AccessoryType.Icon) | typeof(AccessoryType.Media) | typeof(AccessoryType.Avatar)
 
 local Avatar = require(Foundation.Components.Avatar)
 type AvatarProps = Avatar.AvatarProps
@@ -59,7 +59,7 @@ local function ListAccessory(accessoryProps: ListAccessoryProps)
 		end
 	end, { accessoryProps.config })
 
-	local accessoryType: AccessoryType = if fullConfig.type == AccessoryType.Avatar
+	local accessoryType: ListAccessoryKind = if fullConfig.type == AccessoryType.Avatar
 		then AccessoryType.Avatar
 		elseif type(accessoryProps.config) == "string" or isBuilderIconOrMigrated(
 			(fullConfig :: IconAccessoryConfig).iconName

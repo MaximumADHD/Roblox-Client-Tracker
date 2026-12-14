@@ -433,6 +433,14 @@ if FFlagUserPlayerScriptsCCLIntegrationD then
 		return self:GetAbilityAttributeChangedSignal(abilityName, "UIState")
 	end
 
+	function AvatarAbilitiesInterface:GetAbilityDisplayName(abilityName)
+		return self:GetAbilityAttribute(abilityName, "DisplayName", nil)
+	end
+
+	function AvatarAbilitiesInterface:GetAbilityDisplayNameChangedSignal(abilityName)
+		return self:GetAbilityAttributeChangedSignal(abilityName, "DisplayName")
+	end
+
 	if not FFlagUserAbilitiesUserInterfaceD then
 		function AvatarAbilitiesInterface:GetAbilityActive(abilityName)
 			return self:GetAbilityAttribute(abilityName, "Active", false)

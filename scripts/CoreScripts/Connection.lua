@@ -145,6 +145,12 @@ local FFlagConnectionUpsellAnalytics =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionUpsellAnalytics
 local FFlagPioneerDeferPlayabilityDenialsToJoin =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagPioneerDeferPlayabilityDenialsToJoin
+local FFlagPioneerLeaveLogsOut =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagPioneerLeaveLogsOut
+local FFlagPioneerDisconnectReturnsToSignIn = game:DefineFastFlag("PioneerDisconnectReturnsToSignIn", false)
+local shouldPioneerLeaveReturnToSignIn = FFlagPioneerDisconnectReturnsToSignIn
+	and FFlagPioneerLeaveLogsOut
+	and isPioneerLaunch()
 local ExperienceService = if FFlagPioneerDeferPlayabilityDenialsToJoin
 	then require(CorePackages.Workspace.Packages.ExperienceService).ExperienceService
 	else nil :: never
@@ -368,6 +374,9 @@ local reconnectFunction = function()
 		TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "UserClickWhileReconnecting"}}, 1.0)
 		return
 	end
+	if shouldPioneerLeaveReturnToSignIn and pioneerBackInProgress then
+		return
+	end
 
 	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "ReconnectInitiated"}}, 1.0)
 	-- Remove old report counters once TelemetryV2 flag is enabled
@@ -430,7 +439,27 @@ local reconnectViaPlacelaunch = function()
 	TeleportService:Teleport(placeId)
 end
 
+local function returnToPioneerSignIn()
+	if pioneerBackInProgress then
+		return
+	end
+	-- leaveGame waits for render frames before sending the logout reason.
+	pioneerBackInProgress = true
+	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PioneerBackToSignInInitiated"}}, 1.0)
+	leaveGame(false, {
+		leaveReason = PioneerUtils.PioneerLeaveReason.Logout,
+		inhibitAppRating = true,
+		telemetryContext = "ErrorPrompt",
+		skipSessionTelemetry = Players.LocalPlayer == nil,
+	})
+	pioneerBackInProgress = nil
+end
+
 local leaveFunction = function()
+	if shouldPioneerLeaveReturnToSignIn then
+		returnToPioneerSignIn()
+		return
+	end
 	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "LeaveInitiated"}}, 1.0)
 	if useLeaveGameHelper then
 		leaveGame(false, {
@@ -446,22 +475,6 @@ local leaveFunction = function()
 		end
 		game:Shutdown()
 	end
-end
-
-local function returnToPioneerSignIn()
-	if pioneerBackInProgress then
-		return
-	end
-	-- leaveGame waits for render frames before sending the logout reason.
-	pioneerBackInProgress = true
-	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PioneerBackToSignInInitiated"}}, 1.0)
-	leaveGame(false, {
-		leaveReason = PioneerUtils.PioneerLeaveReason.Logout,
-		inhibitAppRating = true,
-		telemetryContext = "ErrorPrompt",
-		skipSessionTelemetry = Players.LocalPlayer == nil,
-	})
-	pioneerBackInProgress = nil
 end
 
 local closePrompt = function()
@@ -584,6 +597,9 @@ local function fireAutoReconnect()
 	if connectionPromptState == ConnectionPromptState.IS_RECONNECTING then
 		return
 	end
+	if shouldPioneerLeaveReturnToSignIn and pioneerBackInProgress then
+		return
+	end
 
 	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "AutoReconnectAttempt", attemptBucket = autoReconnectAttemptBucket(autoReconnectState.attempt)}}, 1.0)
 	-- IS_RECONNECTING is the in-flight marker stateTransit uses to detect the next
@@ -624,6 +640,9 @@ end
 local function autoReconnectNowFunction()
 	if connectionPromptState == ConnectionPromptState.IS_RECONNECTING then
 		TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "UserClickWhileReconnecting"}}, 1.0)
+		return
+	end
+	if shouldPioneerLeaveReturnToSignIn and pioneerBackInProgress then
 		return
 	end
 	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "AutoReconnectManualNow"}}, 1.0)
@@ -941,8 +960,10 @@ if isPioneerLaunch() then
 	for _, buttons in pairs(ButtonList) do
 		for _, buttonData in ipairs(buttons) do
 			if buttonData.Callback == leaveFunction or buttonData.Callback == autoReconnectLeaveFunction then
-				buttonData.Text = "Quit"
-				buttonData.LocalizationKey = "Feature.SettingsHub.Label.QuitButton"
+				buttonData.Text = if shouldPioneerLeaveReturnToSignIn then "Back" else "Quit"
+				buttonData.LocalizationKey = if shouldPioneerLeaveReturnToSignIn
+					then "CommonUI.Controls.Action.Back"
+					else "Feature.SettingsHub.Label.QuitButton"
 			end
 		end
 	end

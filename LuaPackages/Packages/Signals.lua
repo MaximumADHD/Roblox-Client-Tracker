@@ -10,7 +10,11 @@ export type setter<T> = Package.setter<T>
 export type update<T> = Package.update<T> 
 export type equals<T> = Package.equals<T> 
 export type dispose = Package.dispose
+export type work = Package.work
+export type SignalOptions = Package.SignalOptions
 export type scope = Package.scope
+export type Config = Package.Config
+export type Hooks = Package.Hooks
 
 
 return Package

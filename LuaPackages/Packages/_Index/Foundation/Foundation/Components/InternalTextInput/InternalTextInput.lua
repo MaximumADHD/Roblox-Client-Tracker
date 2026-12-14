@@ -12,7 +12,6 @@ local Types = require(Components.Types)
 local View = require(Components.View)
 
 local Constants = require(Foundation.Constants)
-local Flags = require(Foundation.Utility.Flags)
 local blendTransparencies = require(Foundation.Utility.blendTransparencies)
 local getBindableValue = require(Foundation.Utility.getBindableValue)
 local getDisabledStyle = require(Foundation.Utility.getDisabledStyle)
@@ -678,7 +677,7 @@ local function InternalTextInput(textInputProps: TextInputProps, ref: React.Ref<
 			onActivated = if not props.isDisabled then focusTextBox else nil,
 			isDisabled = props.isDisabled,
 			-- if provided, backgroundGradient's Color and Transparency should have complete control (when not disabled)
-			backgroundStyle = if Flags.FoundationFixColorOnScrubbableNumberInput and props.backgroundGradient
+			backgroundStyle = if props.backgroundGradient
 				then getDisabledStyle({
 					--selene: allow(roblox_internal_custom_color)
 					Color3 = Color3.new(1, 1, 1),
@@ -687,10 +686,7 @@ local function InternalTextInput(textInputProps: TextInputProps, ref: React.Ref<
 				}, props.isDisabled)
 				elseif containerProps.bgStyle then getDisabledStyle({
 					Color3 = containerProps.bgStyle.Color3,
-					Transparency = if not Flags.FoundationFixColorOnScrubbableNumberInput
-							and props.backgroundGradient
-						then 0
-						else containerProps.bgStyle.Transparency,
+					Transparency = containerProps.bgStyle.Transparency,
 				}, props.isDisabled)
 				else nil,
 			-- TODO: Update to border affordance

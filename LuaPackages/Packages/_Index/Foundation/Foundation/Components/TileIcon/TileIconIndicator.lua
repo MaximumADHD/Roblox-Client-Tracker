@@ -3,6 +3,8 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
+local Flags = require(Foundation.Utility.Flags)
+
 local StatusIndicator = require(Foundation.Components.StatusIndicator)
 local StatusIndicatorSize = require(Foundation.Enums.StatusIndicatorSize)
 local StatusIndicatorVariant = require(Foundation.Enums.StatusIndicatorVariant)
@@ -29,17 +31,22 @@ export type TileIconIndicator = {
 export type TileIconIndicatorProps = {
 	indicator: TileIconIndicator,
 	isCompact: boolean,
+	isDotOnly: boolean,
 	testId: string,
 }
 
 -- Angle above horizontal at which the indicator's center sits on the circle's edge, matching the handoff.
 local INDICATOR_ANGLE = math.rad(39)
-local INDICATOR_CENTER = Vector2.new(0.5 + 0.5 * math.cos(INDICATOR_ANGLE), 0.5 - 0.5 * math.sin(INDICATOR_ANGLE))
+local INDICATOR_CENTER = if Flags.FoundationTileIconMatchHandoff
+	-- Center of a square 5/24 of the circle wide, inset 1/16 from the top and flush with the right edge.
+	then Vector2.new(43 / 48, 1 / 6)
+	else Vector2.new(0.5 + 0.5 * math.cos(INDICATOR_ANGLE), 0.5 - 0.5 * math.sin(INDICATOR_ANGLE))
 
 local function TileIconIndicator(props: TileIconIndicatorProps)
 	local tokens = useTokens()
 	local indicator = props.indicator
-	local isNumeric = indicator.value ~= nil
+	local value = if props.isDotOnly then nil else indicator.value
+	local isNumeric = value ~= nil
 	local size: StatusIndicatorSize = if not isNumeric
 		then StatusIndicatorSize.Small
 		elseif props.isCompact then StatusIndicatorSize.Medium
@@ -57,9 +64,9 @@ local function TileIconIndicator(props: TileIconIndicatorProps)
 		Position = UDim2.new(INDICATOR_CENTER.X, diameter / 2, INDICATOR_CENTER.Y, 0),
 		ZIndex = 3,
 	}, {
-		Indicator = if indicator.value ~= nil
+		Indicator = if value ~= nil
 			then React.createElement(StatusIndicator, {
-				value = indicator.value,
+				value = value,
 				max = indicator.max,
 				variant = (
 						indicator.variant or StatusIndicatorVariant.Emphasis

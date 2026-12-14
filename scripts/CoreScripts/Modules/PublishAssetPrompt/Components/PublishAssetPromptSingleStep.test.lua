@@ -16,8 +16,8 @@ local findFirstInstance = UnitTestHelpers.findFirstInstance
 local waitForEvents = require(CorePackages.Workspace.Packages.TestUtils).DeferredLuaHelpers.waitForEvents
 local act = ReactRoblox.act
 
-local FFlagDisablePublishPlatformContentWithoutName =
-	require(script.Parent.Parent.Flags.FFlagDisablePublishPlatformContentWithoutName)
+local GetFFlagUIBloxUseFoundationButton =
+	require(CorePackages.Workspace.Packages.SharedFlags).UIBlox.GetFFlagUIBloxUseFoundationButton
 
 local PublishAssetPromptFolder = script.Parent.Parent
 local Reducer = require(PublishAssetPromptFolder.Reducer)
@@ -199,6 +199,14 @@ local function nameTextBox(container: Instance): TextBox
 	return matched :: TextBox
 end
 
+-- Only Foundation's Button turns isDisabled into Selectable = false. The legacy UIBlox button used
+-- when UIBloxUseFoundationButton is off leaves Selectable true, so the disabled state is not observable there.
+local function expectSubmitDisabled(container: Instance)
+	if GetFFlagUIBloxUseFoundationButton() then
+		expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(false)
+	end
+end
+
 local function setName(container: Instance, name: string)
 	waitForEvents.act()
 	local textBox = nameTextBox(container)
@@ -215,7 +223,7 @@ describe("publish button requires a name", function()
 		cleanupMountedPrompt()
 	end)
 
-	if FFlagDisablePublishPlatformContentWithoutName then
+	if GetFFlagUIBloxUseFoundationButton() then
 		it("disables publish when the name is empty", function()
 			local container = mountPrompt(Enum.AssetType.Package)
 			waitForEvents.act()
@@ -227,17 +235,19 @@ describe("publish button requires a name", function()
 			expect(submitButton.Selectable).toBe(false)
 			expect(cancelButton.Active).toBe(true)
 		end)
+	end
 
-		it("enables publish once a name is entered and leaves description optional", function()
-			local container = mountPrompt(Enum.AssetType.Package)
-			setName(container, "Cool Hat")
-			waitForEvents.act()
+	it("enables publish once a name is entered and leaves description optional", function()
+		local container = mountPrompt(Enum.AssetType.Package)
+		setName(container, "Cool Hat")
+		waitForEvents.act()
 
-			local submitButton = buttonWithText(container, SUBMIT_TEXT)
-			expect(nameTextBox(container).Text).toBe("Cool Hat")
-			expect(submitButton.Selectable).toBe(true)
-		end)
+		local submitButton = buttonWithText(container, SUBMIT_TEXT)
+		expect(nameTextBox(container).Text).toBe("Cool Hat")
+		expect(submitButton.Selectable).toBe(true)
+	end)
 
+	if GetFFlagUIBloxUseFoundationButton() then
 		it("keeps publish disabled when the name is only spaces", function()
 			local container = mountPrompt(Enum.AssetType.Package)
 			setName(container, "   ")
@@ -245,59 +255,42 @@ describe("publish button requires a name", function()
 
 			expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(false)
 		end)
-
-		it("keeps the original placeholder after a valid name is cleared", function()
-			local container = mountPrompt(Enum.AssetType.Package)
-			waitForEvents.act()
-
-			local textBox = nameTextBox(container)
-			local originalPlaceholder = textBox.PlaceholderText
-			setName(container, "Cool Hat")
-			waitForEvents.act()
-			setName(container, "")
-			waitForEvents.act()
-
-			textBox = nameTextBox(container)
-			expect(textBox.Text).toBe("")
-			expect(textBox.PlaceholderText).toBe(originalPlaceholder)
-			expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(false)
-		end)
-
-		it("leaves publish enabled for a model default name", function()
-			local container = mountPrompt(Enum.AssetType.Model)
-			waitForEvents.act()
-
-			local textBox = nameTextBox(container)
-			expect(textBox.Text).never.toBe("")
-			expect(textBox.PlaceholderText).toBe(textBox.Text)
-			expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(true)
-
-			local originalPlaceholder = textBox.PlaceholderText
-			setName(container, "Other Name")
-			waitForEvents.act()
-			setName(container, "")
-			waitForEvents.act()
-
-			textBox = nameTextBox(container)
-			expect(textBox.PlaceholderText).toBe(originalPlaceholder)
-			expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(false)
-		end)
-	else
-		it("leaves publish enabled when the name is empty", function()
-			local container = mountPrompt(Enum.AssetType.Package)
-			waitForEvents.act()
-
-			local submitButton = buttonWithText(container, SUBMIT_TEXT)
-			expect(submitButton.Selectable).toBe(true)
-			-- The existing input delay still renders while the button is not disabled.
-			local delayOverlay = nil
-			for _, child in submitButton:GetDescendants() do
-				if child:IsA("ImageLabel") then
-					delayOverlay = child
-					break
-				end
-			end
-			expect(delayOverlay).never.toBeNil()
-		end)
 	end
+
+	it("keeps the original placeholder after a valid name is cleared", function()
+		local container = mountPrompt(Enum.AssetType.Package)
+		waitForEvents.act()
+
+		local textBox = nameTextBox(container)
+		local originalPlaceholder = textBox.PlaceholderText
+		setName(container, "Cool Hat")
+		waitForEvents.act()
+		setName(container, "")
+		waitForEvents.act()
+
+		textBox = nameTextBox(container)
+		expect(textBox.Text).toBe("")
+		expect(textBox.PlaceholderText).toBe(originalPlaceholder)
+		expectSubmitDisabled(container)
+	end)
+
+	it("leaves publish enabled for a model default name", function()
+		local container = mountPrompt(Enum.AssetType.Model)
+		waitForEvents.act()
+
+		local textBox = nameTextBox(container)
+		expect(textBox.Text).never.toBe("")
+		expect(textBox.PlaceholderText).toBe(textBox.Text)
+		expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(true)
+
+		local originalPlaceholder = textBox.PlaceholderText
+		setName(container, "Other Name")
+		waitForEvents.act()
+		setName(container, "")
+		waitForEvents.act()
+
+		textBox = nameTextBox(container)
+		expect(textBox.PlaceholderText).toBe(originalPlaceholder)
+		expectSubmitDisabled(container)
+	end)
 end)

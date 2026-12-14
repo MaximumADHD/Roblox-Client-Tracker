@@ -39,14 +39,12 @@ local partyMicActivatedSignal: any = MappedSignal.new(isLocalPlayerMutedSignal, 
 	return isVoiceConnected and isLocalPlayerMuted == false
 end)
 
-local FFlagChangeToggleMicText = require(Chrome.Flags.FFlagChangeToggleMicText)
-
 local integration = nil
 
 if GetFFlagEnableCrossExpVoice() then
 	integration = ChromeService:register({
 		id = Constants.TOGGLE_MIC_INTEGRATION_ID,
-		label = if FFlagChangeToggleMicText then "CoreScripts.TopBar.Mic" else "CoreScripts.TopBar.ToggleMic",
+		label = "CoreScripts.TopBar.Mic",
 		sideSheetPlacement = SideSheetPlacement.Unibar,
 		sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 		isActivated = partyMicActivatedSignal,

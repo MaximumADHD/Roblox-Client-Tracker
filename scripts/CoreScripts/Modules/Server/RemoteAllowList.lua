@@ -3,6 +3,7 @@ local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableModerateChatRemoteEvent = SharedFlags.FFlagEnableModerateChatRemoteEvent
 local FFlagPlatformLeaderboardRccEnabled = SharedFlags.FFlagPlatformLeaderboardRccEnabled
 local FFlagLuaAppsEnablePromptVIPServerPurchase = SharedFlags.FFlagLuaAppsEnablePromptVIPServerPurchase
+local FFlagEnableGetIsVipServerOwnerRemote = SharedFlags.FFlagEnableGetIsVipServerOwnerRemote
 local FFlagRemoteAllowListAddExpChatFeatureValueChanged =
 	game:DefineFastFlag("RemoteAllowListAddExpChatFeatureValueChanged", false)
 
@@ -25,6 +26,9 @@ return function()
 
 	-- content/scripts/CoreScripts/ServerCoreScripts/ServerInGameMenu.lua
 	table.insert(allowList, "GetServerType")
+	if FFlagEnableGetIsVipServerOwnerRemote then
+		table.insert(allowList, "GetIsVipServerOwner")
+	end
 
 	-- content/scripts/CoreScripts/ServerCoreScripts/ServerBulkPurchaseEvent.lua
 	table.insert(allowList, "ServerSideBulkPurchaseEvent")

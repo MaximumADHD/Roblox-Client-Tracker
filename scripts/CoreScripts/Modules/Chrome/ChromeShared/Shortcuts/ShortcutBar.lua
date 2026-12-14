@@ -24,7 +24,6 @@ local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
 local isSpatial = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local FFlagGamepadIconSupportCheck = SharedFlags.FFlagGamepadIconSupportCheck
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlags.FFlagSideSheetFocusNav
 local FFlagEnableDrawerAnimatingHook = SharedFlags.FFlagEnableDrawerAnimatingHook
 
 local getSideSheetVisibility = require(CorePackages.Workspace.Packages.InExperienceSideSheet).getSideSheetVisibility
@@ -101,7 +100,7 @@ function ChromeShortcutBar(props)
 		end
 	end, {})
 
-	if isSideSheetEnabled and FFlagSideSheetFocusNav and FFlagEnableDrawerAnimatingHook then
+	if isSideSheetEnabled and FFlagEnableDrawerAnimatingHook then
 		local isSideSheetVisible = getSideSheetVisibility(false)
 		-- lute-lint-ignore(rulesOfHooks): isSideSheetEnabled is stable, backed by a flag and static build condition.
 		local isDrawerAnimating = useDrawerAnimating()

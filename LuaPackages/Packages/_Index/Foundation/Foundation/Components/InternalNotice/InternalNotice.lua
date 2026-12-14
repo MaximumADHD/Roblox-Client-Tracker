@@ -3,6 +3,9 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariant = require(Foundation.Enums.CloseAffordanceVariant)
 local Flags = require(Foundation.Utility.Flags)
@@ -128,15 +131,24 @@ local function InternalNotice(props: InternalNoticeProps, ref: React.Ref<Instanc
 			Size = iconSlotSize,
 			LayoutOrder = 3,
 		}, {
-			Close = React.createElement(CloseAffordance, {
-				onActivated = props.onClose,
-				size = InputSize.Small,
-				variant = CloseAffordanceVariant.Utility,
-				-- Padded close is taller than the content row, so it would drive the banner height
-				hasPadding = false,
-				LayoutOrder = 1,
-				testId = `{testId}--close`,
-			}),
+			Close = if Flags.FoundationDeprecateCloseAffordance
+				then React.createElement(ActionAffordance, {
+					onActivated = props.onClose,
+					action = ActionAffordanceAction.Dismiss,
+					size = InputSize.Small,
+					variant = ActionAffordanceVariant.UtilityCompact,
+					LayoutOrder = 1,
+					testId = `{testId}--close`,
+				})
+				else React.createElement(CloseAffordance, {
+					onActivated = props.onClose,
+					size = InputSize.Small,
+					variant = CloseAffordanceVariant.Utility,
+					-- Padded close is taller than the content row, so it would drive the banner height
+					hasPadding = false,
+					LayoutOrder = 1,
+					testId = `{testId}--close`,
+				}),
 		})
 		else nil
 

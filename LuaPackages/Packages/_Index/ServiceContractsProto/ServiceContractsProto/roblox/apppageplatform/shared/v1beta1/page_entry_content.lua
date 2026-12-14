@@ -211,6 +211,12 @@ type _Messages =
 		CampaignDropsHeroInputData_Drop: _CampaignDropsHeroInputData_DropMessage,
 		CampaignDailyDropInputData: _CampaignDailyDropInputDataMessage,
 		CampaignDailyDropInputData_Claim: _CampaignDailyDropInputData_ClaimMessage,
+		ParentalControlsLinkedParentsInputData: _ParentalControlsLinkedParentsInputDataMessage,
+		ParentalControlsLinkedParentsInputData_RemoteParentRow: _ParentalControlsLinkedParentsInputData_RemoteParentRowMessage,
+		ParentalControlsLinkedParentsInputData_ParentPinRow: _ParentalControlsLinkedParentsInputData_ParentPinRowMessage,
+		ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryMessage,
+		ParentalControlsLinkedParentsInputData_AddParentRow: _ParentalControlsLinkedParentsInputData_AddParentRowMessage,
+		ParentalControlsLinkedParentsInputData_Row: _ParentalControlsLinkedParentsInputData_RowMessage,
 		PageEntryFormat: _PageEntryFormatMessage,
 		GroupAccessState: _GroupAccessStateMessage,
 		GroupDiscoveryType: _GroupDiscoveryTypeMessage,
@@ -445,6 +451,7 @@ type _PageEntryInputDataFields = {
 		| { type: "stream_notification_feed", value: StreamNotificationFeedInputData }
 		| { type: "campaign_drops_hero", value: CampaignDropsHeroInputData }
 		| { type: "campaign_daily_drop", value: CampaignDailyDropInputData }
+		| { type: "parental_controls_linked_parents", value: ParentalControlsLinkedParentsInputData }
 	)?,
 }
 
@@ -554,6 +561,7 @@ type _PageEntryInputDataPartialFields = {
 		| { type: "stream_notification_feed", value: StreamNotificationFeedInputData }
 		| { type: "campaign_drops_hero", value: CampaignDropsHeroInputData }
 		| { type: "campaign_daily_drop", value: CampaignDailyDropInputData }
+		| { type: "parental_controls_linked_parents", value: ParentalControlsLinkedParentsInputData }
 	)?,
 }
 
@@ -1534,10 +1542,12 @@ type _SocialLinkRowInputDataImpl = {
 
 type _SocialLinkRowInputDataFields = {
 	social_link_items: { SocialLinkRowInputData_SocialLinkItem },
+	assignment_id: string?,
 }
 
 type _SocialLinkRowInputDataPartialFields = {
 	social_link_items: { SocialLinkRowInputData_SocialLinkItem }?,
+	assignment_id: string?,
 }
 
 export type SocialLinkRowInputData = typeof(setmetatable(
@@ -1693,6 +1703,7 @@ type _ExperienceCarouselInputData_UniverseItemFields = {
 	connection_played_display_name: string?,
 	connection_played_num_others: number?,
 	connection_played_total_count: number?,
+	event_id: string?,
 }
 
 type _ExperienceCarouselInputData_UniverseItemPartialFields = {
@@ -1730,6 +1741,7 @@ type _ExperienceCarouselInputData_UniverseItemPartialFields = {
 	connection_played_display_name: string?,
 	connection_played_num_others: number?,
 	connection_played_total_count: number?,
+	event_id: string?,
 }
 
 export type ExperienceCarouselInputData_UniverseItem = typeof(setmetatable(
@@ -2072,11 +2084,15 @@ type _GamePassCollectionInputDataImpl = {
 type _GamePassCollectionInputDataFields = {
 	game_passes: { GamePassCollectionInputData_GamePassItem },
 	personalized_recommendations_surface_key: string?,
+	filter_category_id: string?,
+	section_title: string?,
 }
 
 type _GamePassCollectionInputDataPartialFields = {
 	game_passes: { GamePassCollectionInputData_GamePassItem }?,
 	personalized_recommendations_surface_key: string?,
+	filter_category_id: string?,
+	section_title: string?,
 }
 
 export type GamePassCollectionInputData = typeof(setmetatable(
@@ -2127,10 +2143,14 @@ type _DeveloperProductCollectionInputDataImpl = {
 
 type _DeveloperProductCollectionInputDataFields = {
 	developer_products: { DeveloperProductCollectionInputData_DeveloperProductItem },
+	filter_category_id: string?,
+	section_title: string?,
 }
 
 type _DeveloperProductCollectionInputDataPartialFields = {
 	developer_products: { DeveloperProductCollectionInputData_DeveloperProductItem }?,
+	filter_category_id: string?,
+	section_title: string?,
 }
 
 export type DeveloperProductCollectionInputData = typeof(setmetatable(
@@ -2183,10 +2203,14 @@ type _SubscriptionCollectionInputDataImpl = {
 
 type _SubscriptionCollectionInputDataFields = {
 	subscriptions: { SubscriptionCollectionInputData_SubscriptionItem },
+	filter_category_id: string?,
+	section_title: string?,
 }
 
 type _SubscriptionCollectionInputDataPartialFields = {
 	subscriptions: { SubscriptionCollectionInputData_SubscriptionItem }?,
+	filter_category_id: string?,
+	section_title: string?,
 }
 
 export type SubscriptionCollectionInputData = typeof(setmetatable(
@@ -3732,12 +3756,16 @@ type _CatalogItemGridInputDataFields = {
 	items: { CatalogItemGridInputData_CatalogItem },
 	preview_columns: number,
 	impression_id: string,
+	config_key: string,
+	surface_key: string,
 }
 
 type _CatalogItemGridInputDataPartialFields = {
 	items: { CatalogItemGridInputData_CatalogItem }?,
 	preview_columns: number?,
 	impression_id: string?,
+	config_key: string?,
+	surface_key: string?,
 }
 
 export type CatalogItemGridInputData = typeof(setmetatable(
@@ -4553,11 +4581,15 @@ type _PreAuthLandingStickyHeaderInputDataImpl = {
 type _PreAuthLandingStickyHeaderInputDataFields = {
 	cta_button_text: string,
 	cta_type: string,
+	secondary_cta_button_text: string,
+	secondary_cta_type: string,
 }
 
 type _PreAuthLandingStickyHeaderInputDataPartialFields = {
 	cta_button_text: string?,
 	cta_type: string?,
+	secondary_cta_button_text: string?,
+	secondary_cta_type: string?,
 }
 
 export type PreAuthLandingStickyHeaderInputData = typeof(setmetatable(
@@ -7083,6 +7115,192 @@ type _CampaignDailyDropInputData_ClaimMessage = proto.Message<
 	_CampaignDailyDropInputData_ClaimPartialFields
 >
 
+type _ParentalControlsLinkedParentsInputDataImpl = {
+	__index: _ParentalControlsLinkedParentsInputDataImpl,
+	new: (fields: _ParentalControlsLinkedParentsInputDataPartialFields?) -> ParentalControlsLinkedParentsInputData,
+	encode: (self: ParentalControlsLinkedParentsInputData) -> buffer,
+	decode: (input: buffer) -> ParentalControlsLinkedParentsInputData,
+	jsonEncode: (self: ParentalControlsLinkedParentsInputData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> ParentalControlsLinkedParentsInputData,
+	descriptor: proto.Descriptor,
+}
+
+type _ParentalControlsLinkedParentsInputDataFields = {
+	rows: { ParentalControlsLinkedParentsInputData_Row },
+	analytics_state: string,
+}
+
+type _ParentalControlsLinkedParentsInputDataPartialFields = {
+	rows: { ParentalControlsLinkedParentsInputData_Row }?,
+	analytics_state: string?,
+}
+
+export type ParentalControlsLinkedParentsInputData = typeof(setmetatable(
+	{} :: _ParentalControlsLinkedParentsInputDataFields,
+	{} :: _ParentalControlsLinkedParentsInputDataImpl
+))
+type _ParentalControlsLinkedParentsInputDataMessage = proto.Message<
+	ParentalControlsLinkedParentsInputData,
+	_ParentalControlsLinkedParentsInputDataPartialFields
+>
+
+type _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl = {
+	__index: _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl,
+	new: (
+		fields: _ParentalControlsLinkedParentsInputData_RemoteParentRowPartialFields?
+	) -> ParentalControlsLinkedParentsInputData_RemoteParentRow,
+	encode: (self: ParentalControlsLinkedParentsInputData_RemoteParentRow) -> buffer,
+	decode: (input: buffer) -> ParentalControlsLinkedParentsInputData_RemoteParentRow,
+	jsonEncode: (self: ParentalControlsLinkedParentsInputData_RemoteParentRow) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> ParentalControlsLinkedParentsInputData_RemoteParentRow,
+	descriptor: proto.Descriptor,
+}
+
+type _ParentalControlsLinkedParentsInputData_RemoteParentRowFields = {
+	user_id: string,
+	masked_email: string,
+	is_receiving_digest_emails: boolean?,
+}
+
+type _ParentalControlsLinkedParentsInputData_RemoteParentRowPartialFields = {
+	user_id: string?,
+	masked_email: string?,
+	is_receiving_digest_emails: boolean?,
+}
+
+export type ParentalControlsLinkedParentsInputData_RemoteParentRow = typeof(setmetatable(
+	{} :: _ParentalControlsLinkedParentsInputData_RemoteParentRowFields,
+	{} :: _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl
+))
+type _ParentalControlsLinkedParentsInputData_RemoteParentRowMessage = proto.Message<
+	ParentalControlsLinkedParentsInputData_RemoteParentRow,
+	_ParentalControlsLinkedParentsInputData_RemoteParentRowPartialFields
+>
+
+type _ParentalControlsLinkedParentsInputData_ParentPinRowImpl = {
+	__index: _ParentalControlsLinkedParentsInputData_ParentPinRowImpl,
+	new: (
+		fields: _ParentalControlsLinkedParentsInputData_ParentPinRowPartialFields?
+	) -> ParentalControlsLinkedParentsInputData_ParentPinRow,
+	encode: (self: ParentalControlsLinkedParentsInputData_ParentPinRow) -> buffer,
+	decode: (input: buffer) -> ParentalControlsLinkedParentsInputData_ParentPinRow,
+	jsonEncode: (self: ParentalControlsLinkedParentsInputData_ParentPinRow) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> ParentalControlsLinkedParentsInputData_ParentPinRow,
+	descriptor: proto.Descriptor,
+}
+
+type _ParentalControlsLinkedParentsInputData_ParentPinRowFields = {
+	page_params: { [string]: string },
+}
+
+type _ParentalControlsLinkedParentsInputData_ParentPinRowPartialFields = {
+	page_params: { [string]: string }?,
+}
+
+export type ParentalControlsLinkedParentsInputData_ParentPinRow = typeof(setmetatable(
+	{} :: _ParentalControlsLinkedParentsInputData_ParentPinRowFields,
+	{} :: _ParentalControlsLinkedParentsInputData_ParentPinRowImpl
+))
+type _ParentalControlsLinkedParentsInputData_ParentPinRowMessage = proto.Message<
+	ParentalControlsLinkedParentsInputData_ParentPinRow,
+	_ParentalControlsLinkedParentsInputData_ParentPinRowPartialFields
+>
+
+type _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl = {
+	__index: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl,
+	new: (
+		fields: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryPartialFields?
+	) -> ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry,
+	encode: (self: ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry) -> buffer,
+	decode: (input: buffer) -> ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry,
+	jsonEncode: (self: ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry,
+	descriptor: proto.Descriptor,
+}
+
+type _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryFields = {
+	key: string,
+	value: string,
+}
+
+type _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryPartialFields = {
+	key: string?,
+	value: string?,
+}
+
+export type ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry = typeof(setmetatable(
+	{} :: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryFields,
+	{} :: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl
+))
+type _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryMessage = proto.Message<
+	ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry,
+	_ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryPartialFields
+>
+
+type _ParentalControlsLinkedParentsInputData_AddParentRowImpl = {
+	__index: _ParentalControlsLinkedParentsInputData_AddParentRowImpl,
+	new: (
+		fields: _ParentalControlsLinkedParentsInputData_AddParentRowPartialFields?
+	) -> ParentalControlsLinkedParentsInputData_AddParentRow,
+	encode: (self: ParentalControlsLinkedParentsInputData_AddParentRow) -> buffer,
+	decode: (input: buffer) -> ParentalControlsLinkedParentsInputData_AddParentRow,
+	jsonEncode: (self: ParentalControlsLinkedParentsInputData_AddParentRow) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> ParentalControlsLinkedParentsInputData_AddParentRow,
+	descriptor: proto.Descriptor,
+}
+
+type _ParentalControlsLinkedParentsInputData_AddParentRowFields = {}
+
+type _ParentalControlsLinkedParentsInputData_AddParentRowPartialFields = {}
+
+export type ParentalControlsLinkedParentsInputData_AddParentRow = typeof(setmetatable(
+	{} :: _ParentalControlsLinkedParentsInputData_AddParentRowFields,
+	{} :: _ParentalControlsLinkedParentsInputData_AddParentRowImpl
+))
+type _ParentalControlsLinkedParentsInputData_AddParentRowMessage = proto.Message<
+	ParentalControlsLinkedParentsInputData_AddParentRow,
+	_ParentalControlsLinkedParentsInputData_AddParentRowPartialFields
+>
+
+type _ParentalControlsLinkedParentsInputData_RowImpl = {
+	__index: _ParentalControlsLinkedParentsInputData_RowImpl,
+	new: (
+		fields: _ParentalControlsLinkedParentsInputData_RowPartialFields?
+	) -> ParentalControlsLinkedParentsInputData_Row,
+	encode: (self: ParentalControlsLinkedParentsInputData_Row) -> buffer,
+	decode: (input: buffer) -> ParentalControlsLinkedParentsInputData_Row,
+	jsonEncode: (self: ParentalControlsLinkedParentsInputData_Row) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> ParentalControlsLinkedParentsInputData_Row,
+	descriptor: proto.Descriptor,
+}
+
+type _ParentalControlsLinkedParentsInputData_RowFields = {
+	identifier: string,
+	details: (
+		{ type: "remote_parent", value: ParentalControlsLinkedParentsInputData_RemoteParentRow }
+		| { type: "parent_pin", value: ParentalControlsLinkedParentsInputData_ParentPinRow }
+		| { type: "add_parent", value: ParentalControlsLinkedParentsInputData_AddParentRow }
+	)?,
+}
+
+type _ParentalControlsLinkedParentsInputData_RowPartialFields = {
+	identifier: string?,
+	details: (
+		{ type: "remote_parent", value: ParentalControlsLinkedParentsInputData_RemoteParentRow }
+		| { type: "parent_pin", value: ParentalControlsLinkedParentsInputData_ParentPinRow }
+		| { type: "add_parent", value: ParentalControlsLinkedParentsInputData_AddParentRow }
+	)?,
+}
+
+export type ParentalControlsLinkedParentsInputData_Row = typeof(setmetatable(
+	{} :: _ParentalControlsLinkedParentsInputData_RowFields,
+	{} :: _ParentalControlsLinkedParentsInputData_RowImpl
+))
+type _ParentalControlsLinkedParentsInputData_RowMessage = proto.Message<
+	ParentalControlsLinkedParentsInputData_Row,
+	_ParentalControlsLinkedParentsInputData_RowPartialFields
+>
+
 type _PageEntryFormatMessage = proto.Enum<PageEntryFormat>
 export type PageEntryFormat = "PAGE_ENTRY_FORMAT_INVALID" | "PAGE_ENTRY_FORMAT_UNIVERSAL" | number -- Unknown
 
@@ -8121,6 +8339,10 @@ do
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 2001, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "parental_controls_linked_parents" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 2100, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
 		end
 
@@ -8790,6 +9012,14 @@ do
 					self.kind =
 						{ type = "campaign_daily_drop", value = messages.CampaignDailyDropInputData.decode(value) }
 					continue
+				elseif field == 2100 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "parental_controls_linked_parents",
+						value = messages.ParentalControlsLinkedParentsInputData.decode(value),
+					}
+					continue
 				end
 
 				local length
@@ -9020,6 +9250,8 @@ do
 				output.campaignDropsHero = self.kind.value:jsonEncode()
 			elseif self.kind.type == "campaign_daily_drop" then
 				output.campaignDailyDrop = self.kind.value:jsonEncode()
+			elseif self.kind.type == "parental_controls_linked_parents" then
+				output.parentalControlsLinkedParents = self.kind.value:jsonEncode()
 			end
 		end
 
@@ -10288,6 +10520,22 @@ do
 			self.kind = {
 				type = "campaign_daily_drop",
 				value = messages.CampaignDailyDropInputData.jsonDecode(input.campaignDailyDrop),
+			}
+		end
+
+		if input.parental_controls_linked_parents ~= nil then
+			self.kind = {
+				type = "parental_controls_linked_parents",
+				value = messages.ParentalControlsLinkedParentsInputData.jsonDecode(
+					input.parental_controls_linked_parents
+				),
+			}
+		end
+
+		if input.parentalControlsLinkedParents ~= nil then
+			self.kind = {
+				type = "parental_controls_linked_parents",
+				value = messages.ParentalControlsLinkedParentsInputData.jsonDecode(input.parentalControlsLinkedParents),
 			}
 		end
 
@@ -15284,6 +15532,7 @@ do
 	function _SocialLinkRowInputDataImpl.new(data: _SocialLinkRowInputDataPartialFields?): SocialLinkRowInputData
 		return setmetatable({
 			social_link_items = if data == nil or data.social_link_items == nil then {} else data.social_link_items,
+			assignment_id = if data == nil or data.assignment_id == nil then nil else data.assignment_id,
 		}, _SocialLinkRowInputDataImpl :: _SocialLinkRowInputDataImpl)
 	end
 
@@ -15297,6 +15546,11 @@ do
 				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
+		end
+
+		if self.assignment_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.assignment_id)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -15322,6 +15576,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					table.insert(self.social_link_items, messages.SocialLinkRowInputData_SocialLinkItem.decode(value))
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.assignment_id = buffer.tostring(value)
 					continue
 				end
 
@@ -15358,6 +15617,10 @@ do
 			output.socialLinkItems = newOutput
 		end
 
+		if self.assignment_id ~= nil then
+			output.assignmentId = self.assignment_id
+		end
+
 		return output
 	end
 
@@ -15380,6 +15643,14 @@ do
 			end
 
 			self.social_link_items = newOutput
+		end
+
+		if input.assignment_id ~= nil then
+			self.assignment_id = input.assignment_id
+		end
+
+		if input.assignmentId ~= nil then
+			self.assignment_id = input.assignmentId
 		end
 
 		return self
@@ -16242,6 +16513,7 @@ do
 			connection_played_total_count = if data == nil or data.connection_played_total_count == nil
 				then nil
 				else data.connection_played_total_count,
+			event_id = if data == nil or data.event_id == nil then nil else data.event_id,
 		}, _ExperienceCarouselInputData_UniverseItemImpl :: _ExperienceCarouselInputData_UniverseItemImpl)
 	end
 
@@ -16427,6 +16699,11 @@ do
 		if self.connection_played_total_count ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 34, proto.wireTypes.varint)
 			output, cursor = proto.writeVarInt(output, cursor, self.connection_played_total_count)
+		end
+
+		if self.event_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 35, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.event_id)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -16616,6 +16893,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.connection_played_display_name = buffer.tostring(value)
 					continue
+				elseif field == 35 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.event_id = buffer.tostring(value)
+					continue
 				end
 
 				local length
@@ -16792,6 +17074,10 @@ do
 
 		if self.connection_played_total_count ~= nil then
 			output.connectionPlayedTotalCount = self.connection_played_total_count
+		end
+
+		if self.event_id ~= nil then
+			output.eventId = self.event_id
 		end
 
 		return output
@@ -17086,6 +17372,14 @@ do
 
 		if input.connectionPlayedTotalCount ~= nil then
 			self.connection_played_total_count = input.connectionPlayedTotalCount
+		end
+
+		if input.event_id ~= nil then
+			self.event_id = input.event_id
+		end
+
+		if input.eventId ~= nil then
+			self.event_id = input.eventId
 		end
 
 		return self
@@ -18955,6 +19249,8 @@ do
 					or data.personalized_recommendations_surface_key == nil
 				then nil
 				else data.personalized_recommendations_surface_key,
+			filter_category_id = if data == nil or data.filter_category_id == nil then nil else data.filter_category_id,
+			section_title = if data == nil or data.section_title == nil then nil else data.section_title,
 		}, _GamePassCollectionInputDataImpl :: _GamePassCollectionInputDataImpl)
 	end
 
@@ -18973,6 +19269,16 @@ do
 		if self.personalized_recommendations_surface_key ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
+		end
+
+		if self.filter_category_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.filter_category_id)
+		end
+
+		if self.section_title ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.section_title)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -19003,6 +19309,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.personalized_recommendations_surface_key = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.filter_category_id = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.section_title = buffer.tostring(value)
 					continue
 				end
 
@@ -19043,6 +19359,14 @@ do
 			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
 		end
 
+		if self.filter_category_id ~= nil then
+			output.filterCategoryId = self.filter_category_id
+		end
+
+		if self.section_title ~= nil then
+			output.sectionTitle = self.section_title
+		end
+
 		return output
 	end
 
@@ -19073,6 +19397,22 @@ do
 
 		if input.personalizedRecommendationsSurfaceKey ~= nil then
 			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
+		end
+
+		if input.filter_category_id ~= nil then
+			self.filter_category_id = input.filter_category_id
+		end
+
+		if input.filterCategoryId ~= nil then
+			self.filter_category_id = input.filterCategoryId
+		end
+
+		if input.section_title ~= nil then
+			self.section_title = input.section_title
+		end
+
+		if input.sectionTitle ~= nil then
+			self.section_title = input.sectionTitle
 		end
 
 		return self
@@ -19208,6 +19548,8 @@ do
 	): DeveloperProductCollectionInputData
 		return setmetatable({
 			developer_products = if data == nil or data.developer_products == nil then {} else data.developer_products,
+			filter_category_id = if data == nil or data.filter_category_id == nil then nil else data.filter_category_id,
+			section_title = if data == nil or data.section_title == nil then nil else data.section_title,
 		}, _DeveloperProductCollectionInputDataImpl :: _DeveloperProductCollectionInputDataImpl)
 	end
 
@@ -19221,6 +19563,16 @@ do
 				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
+		end
+
+		if self.filter_category_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.filter_category_id)
+		end
+
+		if self.section_title ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.section_title)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -19249,6 +19601,16 @@ do
 						self.developer_products,
 						messages.DeveloperProductCollectionInputData_DeveloperProductItem.decode(value)
 					)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.filter_category_id = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.section_title = buffer.tostring(value)
 					continue
 				end
 
@@ -19285,6 +19647,14 @@ do
 			output.developerProducts = newOutput
 		end
 
+		if self.filter_category_id ~= nil then
+			output.filterCategoryId = self.filter_category_id
+		end
+
+		if self.section_title ~= nil then
+			output.sectionTitle = self.section_title
+		end
+
 		return output
 	end
 
@@ -19315,6 +19685,22 @@ do
 			end
 
 			self.developer_products = newOutput
+		end
+
+		if input.filter_category_id ~= nil then
+			self.filter_category_id = input.filter_category_id
+		end
+
+		if input.filterCategoryId ~= nil then
+			self.filter_category_id = input.filterCategoryId
+		end
+
+		if input.section_title ~= nil then
+			self.section_title = input.section_title
+		end
+
+		if input.sectionTitle ~= nil then
+			self.section_title = input.sectionTitle
 		end
 
 		return self
@@ -19457,6 +19843,8 @@ do
 	): SubscriptionCollectionInputData
 		return setmetatable({
 			subscriptions = if data == nil or data.subscriptions == nil then {} else data.subscriptions,
+			filter_category_id = if data == nil or data.filter_category_id == nil then nil else data.filter_category_id,
+			section_title = if data == nil or data.section_title == nil then nil else data.section_title,
 		}, _SubscriptionCollectionInputDataImpl :: _SubscriptionCollectionInputDataImpl)
 	end
 
@@ -19470,6 +19858,16 @@ do
 				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
+		end
+
+		if self.filter_category_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.filter_category_id)
+		end
+
+		if self.section_title ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.section_title)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -19498,6 +19896,16 @@ do
 						self.subscriptions,
 						messages.SubscriptionCollectionInputData_SubscriptionItem.decode(value)
 					)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.filter_category_id = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.section_title = buffer.tostring(value)
 					continue
 				end
 
@@ -19534,6 +19942,14 @@ do
 			output.subscriptions = newOutput
 		end
 
+		if self.filter_category_id ~= nil then
+			output.filterCategoryId = self.filter_category_id
+		end
+
+		if self.section_title ~= nil then
+			output.sectionTitle = self.section_title
+		end
+
 		return output
 	end
 
@@ -19547,6 +19963,22 @@ do
 			end
 
 			self.subscriptions = newOutput
+		end
+
+		if input.filter_category_id ~= nil then
+			self.filter_category_id = input.filter_category_id
+		end
+
+		if input.filterCategoryId ~= nil then
+			self.filter_category_id = input.filterCategoryId
+		end
+
+		if input.section_title ~= nil then
+			self.section_title = input.section_title
+		end
+
+		if input.sectionTitle ~= nil then
+			self.section_title = input.sectionTitle
 		end
 
 		return self
@@ -28181,6 +28613,8 @@ do
 			items = if data == nil or data.items == nil then {} else data.items,
 			preview_columns = if data == nil or data.preview_columns == nil then 0 else data.preview_columns,
 			impression_id = if data == nil or data.impression_id == nil then "" else data.impression_id,
+			config_key = if data == nil or data.config_key == nil then "" else data.config_key,
+			surface_key = if data == nil or data.surface_key == nil then "" else data.surface_key,
 		}, _CatalogItemGridInputDataImpl :: _CatalogItemGridInputDataImpl)
 	end
 
@@ -28204,6 +28638,16 @@ do
 		if self.impression_id ~= nil and self.impression_id ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.impression_id)
+		end
+
+		if self.config_key ~= nil and self.config_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.config_key)
+		end
+
+		if self.surface_key ~= nil and self.surface_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -28239,6 +28683,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.impression_id = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.config_key = buffer.tostring(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -28283,6 +28737,14 @@ do
 			output.impressionId = self.impression_id
 		end
 
+		if self.config_key ~= nil and self.config_key ~= "" then
+			output.configKey = self.config_key
+		end
+
+		if self.surface_key ~= nil and self.surface_key ~= "" then
+			output.surfaceKey = self.surface_key
+		end
+
 		return output
 	end
 
@@ -28312,6 +28774,22 @@ do
 
 		if input.impressionId ~= nil then
 			self.impression_id = input.impressionId
+		end
+
+		if input.config_key ~= nil then
+			self.config_key = input.config_key
+		end
+
+		if input.configKey ~= nil then
+			self.config_key = input.configKey
+		end
+
+		if input.surface_key ~= nil then
+			self.surface_key = input.surface_key
+		end
+
+		if input.surfaceKey ~= nil then
+			self.surface_key = input.surfaceKey
 		end
 
 		return self
@@ -32788,6 +33266,10 @@ do
 		return setmetatable({
 			cta_button_text = if data == nil or data.cta_button_text == nil then "" else data.cta_button_text,
 			cta_type = if data == nil or data.cta_type == nil then "" else data.cta_type,
+			secondary_cta_button_text = if data == nil or data.secondary_cta_button_text == nil
+				then ""
+				else data.secondary_cta_button_text,
+			secondary_cta_type = if data == nil or data.secondary_cta_type == nil then "" else data.secondary_cta_type,
 		}, _PreAuthLandingStickyHeaderInputDataImpl :: _PreAuthLandingStickyHeaderInputDataImpl)
 	end
 
@@ -32803,6 +33285,16 @@ do
 		if self.cta_type ~= nil and self.cta_type ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.cta_type)
+		end
+
+		if self.secondary_cta_button_text ~= nil and self.secondary_cta_button_text ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.secondary_cta_button_text)
+		end
+
+		if self.secondary_cta_type ~= nil and self.secondary_cta_type ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.secondary_cta_type)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -32833,6 +33325,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.cta_type = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.secondary_cta_button_text = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.secondary_cta_type = buffer.tostring(value)
 					continue
 				end
 
@@ -32869,6 +33371,14 @@ do
 			output.ctaType = self.cta_type
 		end
 
+		if self.secondary_cta_button_text ~= nil and self.secondary_cta_button_text ~= "" then
+			output.secondaryCtaButtonText = self.secondary_cta_button_text
+		end
+
+		if self.secondary_cta_type ~= nil and self.secondary_cta_type ~= "" then
+			output.secondaryCtaType = self.secondary_cta_type
+		end
+
 		return output
 	end
 
@@ -32891,6 +33401,22 @@ do
 
 		if input.ctaType ~= nil then
 			self.cta_type = input.ctaType
+		end
+
+		if input.secondary_cta_button_text ~= nil then
+			self.secondary_cta_button_text = input.secondary_cta_button_text
+		end
+
+		if input.secondaryCtaButtonText ~= nil then
+			self.secondary_cta_button_text = input.secondaryCtaButtonText
+		end
+
+		if input.secondary_cta_type ~= nil then
+			self.secondary_cta_type = input.secondary_cta_type
+		end
+
+		if input.secondaryCtaType ~= nil then
+			self.secondary_cta_type = input.secondaryCtaType
 		end
 
 		return self
@@ -48572,6 +49098,875 @@ do
 	typeRegistry.default:register(messages.CampaignDailyDropInputData_Claim)
 end
 
+do
+	local _ParentalControlsLinkedParentsInputDataImpl = {}
+	_ParentalControlsLinkedParentsInputDataImpl.__index = _ParentalControlsLinkedParentsInputDataImpl
+
+	function _ParentalControlsLinkedParentsInputDataImpl.new(
+		data: _ParentalControlsLinkedParentsInputDataPartialFields?
+	): ParentalControlsLinkedParentsInputData
+		return setmetatable({
+			rows = if data == nil or data.rows == nil then {} else data.rows,
+			analytics_state = if data == nil or data.analytics_state == nil then "" else data.analytics_state,
+		}, _ParentalControlsLinkedParentsInputDataImpl :: _ParentalControlsLinkedParentsInputDataImpl)
+	end
+
+	function _ParentalControlsLinkedParentsInputDataImpl.encode(self: ParentalControlsLinkedParentsInputData): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.rows ~= nil and #self.rows > 0 then
+			for _, value in self.rows do
+				local encoded = value:encode()
+				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			end
+		end
+
+		if self.analytics_state ~= nil and self.analytics_state ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.analytics_state)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _ParentalControlsLinkedParentsInputDataImpl.decode(input: buffer): ParentalControlsLinkedParentsInputData
+		local self = _ParentalControlsLinkedParentsInputDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					table.insert(self.rows, messages.ParentalControlsLinkedParentsInputData_Row.decode(value))
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.analytics_state = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _ParentalControlsLinkedParentsInputDataImpl.jsonEncode(self: ParentalControlsLinkedParentsInputData): any
+		local output = {}
+
+		if self.rows ~= nil and #self.rows > 0 then
+			local newOutput = {}
+			for _, value in self.rows do
+				table.insert(newOutput, value:jsonEncode())
+			end
+			output.rows = newOutput
+		end
+
+		if self.analytics_state ~= nil and self.analytics_state ~= "" then
+			output.analyticsState = self.analytics_state
+		end
+
+		return output
+	end
+
+	function _ParentalControlsLinkedParentsInputDataImpl.jsonDecode(
+		input: { [string]: any }
+	): ParentalControlsLinkedParentsInputData
+		local self = _ParentalControlsLinkedParentsInputDataImpl.new()
+
+		if input.rows ~= nil then
+			local newOutput: { ParentalControlsLinkedParentsInputData_Row } = {}
+			for _, value in input.rows do
+				table.insert(newOutput, messages.ParentalControlsLinkedParentsInputData_Row.jsonDecode(value))
+			end
+
+			self.rows = newOutput
+		end
+
+		if input.analytics_state ~= nil then
+			self.analytics_state = input.analytics_state
+		end
+
+		if input.analyticsState ~= nil then
+			self.analytics_state = input.analyticsState
+		end
+
+		return self
+	end
+
+	_ParentalControlsLinkedParentsInputDataImpl.descriptor = {
+		name = "ParentalControlsLinkedParentsInputData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.ParentalControlsLinkedParentsInputData",
+	}
+
+	messages.ParentalControlsLinkedParentsInputData = _ParentalControlsLinkedParentsInputDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.ParentalControlsLinkedParentsInputData)
+end
+
+do
+	local _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl = {}
+	_ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.__index =
+		_ParentalControlsLinkedParentsInputData_RemoteParentRowImpl
+
+	function _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.new(
+		data: _ParentalControlsLinkedParentsInputData_RemoteParentRowPartialFields?
+	): ParentalControlsLinkedParentsInputData_RemoteParentRow
+		return setmetatable(
+			{
+				user_id = if data == nil or data.user_id == nil then "" else data.user_id,
+				masked_email = if data == nil or data.masked_email == nil then "" else data.masked_email,
+				is_receiving_digest_emails = if data == nil or data.is_receiving_digest_emails == nil
+					then nil
+					else data.is_receiving_digest_emails,
+			},
+			_ParentalControlsLinkedParentsInputData_RemoteParentRowImpl :: _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl
+		)
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.encode(
+		self: ParentalControlsLinkedParentsInputData_RemoteParentRow
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.user_id ~= nil and self.user_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.user_id)
+		end
+
+		if self.masked_email ~= nil and self.masked_email ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.masked_email)
+		end
+
+		if self.is_receiving_digest_emails ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_receiving_digest_emails then 1 else 0)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.decode(
+		input: buffer
+	): ParentalControlsLinkedParentsInputData_RemoteParentRow
+		local self = _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 3 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_receiving_digest_emails = value ~= 0
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.user_id = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.masked_email = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.jsonEncode(
+		self: ParentalControlsLinkedParentsInputData_RemoteParentRow
+	): any
+		local output = {}
+
+		if self.user_id ~= nil and self.user_id ~= "" then
+			output.userId = self.user_id
+		end
+
+		if self.masked_email ~= nil and self.masked_email ~= "" then
+			output.maskedEmail = self.masked_email
+		end
+
+		if self.is_receiving_digest_emails ~= nil then
+			output.isReceivingDigestEmails = self.is_receiving_digest_emails
+		end
+
+		return output
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.jsonDecode(
+		input: { [string]: any }
+	): ParentalControlsLinkedParentsInputData_RemoteParentRow
+		local self = _ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.new()
+
+		if input.user_id ~= nil then
+			self.user_id = input.user_id
+		end
+
+		if input.userId ~= nil then
+			self.user_id = input.userId
+		end
+
+		if input.masked_email ~= nil then
+			self.masked_email = input.masked_email
+		end
+
+		if input.maskedEmail ~= nil then
+			self.masked_email = input.maskedEmail
+		end
+
+		if input.is_receiving_digest_emails ~= nil then
+			self.is_receiving_digest_emails = input.is_receiving_digest_emails
+		end
+
+		if input.isReceivingDigestEmails ~= nil then
+			self.is_receiving_digest_emails = input.isReceivingDigestEmails
+		end
+
+		return self
+	end
+
+	_ParentalControlsLinkedParentsInputData_RemoteParentRowImpl.descriptor = {
+		name = "ParentalControlsLinkedParentsInputData_RemoteParentRow",
+		fullName = "roblox.apppageplatform.shared.v1beta1.RemoteParentRow",
+	}
+
+	messages.ParentalControlsLinkedParentsInputData_RemoteParentRow =
+		_ParentalControlsLinkedParentsInputData_RemoteParentRowImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.ParentalControlsLinkedParentsInputData_RemoteParentRow)
+end
+
+do
+	local _ParentalControlsLinkedParentsInputData_ParentPinRowImpl = {}
+	_ParentalControlsLinkedParentsInputData_ParentPinRowImpl.__index =
+		_ParentalControlsLinkedParentsInputData_ParentPinRowImpl
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.new(
+		data: _ParentalControlsLinkedParentsInputData_ParentPinRowPartialFields?
+	): ParentalControlsLinkedParentsInputData_ParentPinRow
+		return setmetatable(
+			{
+				page_params = if data == nil or data.page_params == nil then {} else data.page_params,
+			},
+			_ParentalControlsLinkedParentsInputData_ParentPinRowImpl :: _ParentalControlsLinkedParentsInputData_ParentPinRowImpl
+		)
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.encode(
+		self: ParentalControlsLinkedParentsInputData_ParentPinRow
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.page_params ~= nil and next(self.page_params) ~= nil then
+			for key, value in self.page_params do
+				local mapBuffer = buffer.create(0)
+				local mapCursor = 0
+				mapBuffer, mapCursor = proto.writeTag(mapBuffer, mapCursor, 1, proto.wireTypes.lengthDelimited)
+				mapBuffer, mapCursor = proto.writeString(mapBuffer, mapCursor, key)
+				mapBuffer, mapCursor = proto.writeTag(mapBuffer, mapCursor, 2, proto.wireTypes.lengthDelimited)
+				mapBuffer, mapCursor = proto.writeString(mapBuffer, mapCursor, value)
+				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, mapBuffer, mapCursor)
+			end
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.decode(
+		input: buffer
+	): ParentalControlsLinkedParentsInputData_ParentPinRow
+		local self = _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+
+					local mapEntry =
+						messages.ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry.decode(value)
+
+					local keyDefault = ""
+					local valueDefault = ""
+
+					self.page_params[mapEntry.key or keyDefault] = mapEntry.value or valueDefault
+
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.jsonEncode(
+		self: ParentalControlsLinkedParentsInputData_ParentPinRow
+	): any
+		local output = {}
+
+		if self.page_params ~= nil and next(self.page_params) ~= nil then
+			local newOutput = {}
+			for key, value in self.page_params do
+				newOutput[key] = value
+			end
+			output.pageParams = newOutput
+		end
+
+		return output
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.jsonDecode(
+		input: { [string]: any }
+	): ParentalControlsLinkedParentsInputData_ParentPinRow
+		local self = _ParentalControlsLinkedParentsInputData_ParentPinRowImpl.new()
+
+		if input.page_params ~= nil then
+			local newOutput: { [string]: string } = {}
+			for key, value in input.page_params do
+				newOutput[key] = value
+			end
+
+			self.page_params = newOutput
+		end
+
+		if input.pageParams ~= nil then
+			local newOutput: { [string]: string } = {}
+			for key, value in input.pageParams do
+				newOutput[key] = value
+			end
+
+			self.page_params = newOutput
+		end
+
+		return self
+	end
+
+	_ParentalControlsLinkedParentsInputData_ParentPinRowImpl.descriptor = {
+		name = "ParentalControlsLinkedParentsInputData_ParentPinRow",
+		fullName = "roblox.apppageplatform.shared.v1beta1.ParentPinRow",
+	}
+
+	messages.ParentalControlsLinkedParentsInputData_ParentPinRow =
+		_ParentalControlsLinkedParentsInputData_ParentPinRowImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.ParentalControlsLinkedParentsInputData_ParentPinRow)
+end
+
+do
+	local _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl = {}
+	_ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.__index =
+		_ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.new(
+		data: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryPartialFields?
+	): ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry
+		return setmetatable(
+			{
+				key = if data == nil or data.key == nil then "" else data.key,
+				value = if data == nil or data.value == nil then "" else data.value,
+			},
+			_ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl :: _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl
+		)
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.encode(
+		self: ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.key ~= nil and self.key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.key)
+		end
+
+		if self.value ~= nil and self.value ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.value)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.decode(
+		input: buffer
+	): ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry
+		local self = _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.key = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.value = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.jsonEncode(
+		self: ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry
+	): any
+		local output = {}
+
+		if self.key ~= nil and self.key ~= "" then
+			output.key = self.key
+		end
+
+		if self.value ~= nil and self.value ~= "" then
+			output.value = self.value
+		end
+
+		return output
+	end
+
+	function _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.jsonDecode(
+		input: { [string]: any }
+	): ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry
+		local self = _ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.new()
+
+		if input.key ~= nil then
+			self.key = input.key
+		end
+
+		if input.value ~= nil then
+			self.value = input.value
+		end
+
+		return self
+	end
+
+	_ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl.descriptor = {
+		name = "ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry",
+		fullName = "roblox.apppageplatform.shared.v1beta1.PageParamsEntry",
+	}
+
+	messages.ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry =
+		_ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntryImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.ParentalControlsLinkedParentsInputData_ParentPinRow_PageParamsEntry)
+end
+
+do
+	local _ParentalControlsLinkedParentsInputData_AddParentRowImpl = {}
+	_ParentalControlsLinkedParentsInputData_AddParentRowImpl.__index =
+		_ParentalControlsLinkedParentsInputData_AddParentRowImpl
+
+	function _ParentalControlsLinkedParentsInputData_AddParentRowImpl.new(
+		data: _ParentalControlsLinkedParentsInputData_AddParentRowPartialFields?
+	): ParentalControlsLinkedParentsInputData_AddParentRow
+		return setmetatable(
+			{},
+			_ParentalControlsLinkedParentsInputData_AddParentRowImpl :: _ParentalControlsLinkedParentsInputData_AddParentRowImpl
+		)
+	end
+
+	function _ParentalControlsLinkedParentsInputData_AddParentRowImpl.encode(
+		self: ParentalControlsLinkedParentsInputData_AddParentRow
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _ParentalControlsLinkedParentsInputData_AddParentRowImpl.decode(
+		input: buffer
+	): ParentalControlsLinkedParentsInputData_AddParentRow
+		local self = _ParentalControlsLinkedParentsInputData_AddParentRowImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				-- No fields
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _ParentalControlsLinkedParentsInputData_AddParentRowImpl.jsonEncode(
+		self: ParentalControlsLinkedParentsInputData_AddParentRow
+	): any
+		local output = {}
+
+		return output
+	end
+
+	function _ParentalControlsLinkedParentsInputData_AddParentRowImpl.jsonDecode(
+		input: { [string]: any }
+	): ParentalControlsLinkedParentsInputData_AddParentRow
+		local self = _ParentalControlsLinkedParentsInputData_AddParentRowImpl.new()
+
+		return self
+	end
+
+	_ParentalControlsLinkedParentsInputData_AddParentRowImpl.descriptor = {
+		name = "ParentalControlsLinkedParentsInputData_AddParentRow",
+		fullName = "roblox.apppageplatform.shared.v1beta1.AddParentRow",
+	}
+
+	messages.ParentalControlsLinkedParentsInputData_AddParentRow =
+		_ParentalControlsLinkedParentsInputData_AddParentRowImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.ParentalControlsLinkedParentsInputData_AddParentRow)
+end
+
+do
+	local _ParentalControlsLinkedParentsInputData_RowImpl = {}
+	_ParentalControlsLinkedParentsInputData_RowImpl.__index = _ParentalControlsLinkedParentsInputData_RowImpl
+
+	function _ParentalControlsLinkedParentsInputData_RowImpl.new(
+		data: _ParentalControlsLinkedParentsInputData_RowPartialFields?
+	): ParentalControlsLinkedParentsInputData_Row
+		return setmetatable({
+			identifier = if data == nil or data.identifier == nil then "" else data.identifier,
+			details = if data == nil or data.details == nil then nil else data.details,
+		}, _ParentalControlsLinkedParentsInputData_RowImpl :: _ParentalControlsLinkedParentsInputData_RowImpl)
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RowImpl.encode(
+		self: ParentalControlsLinkedParentsInputData_Row
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.identifier ~= nil and self.identifier ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.identifier)
+		end
+
+		if self.details ~= nil then
+			if self.details.type == "remote_parent" then
+				local encoded = self.details.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.details.type == "parent_pin" then
+				local encoded = self.details.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.details.type == "add_parent" then
+				local encoded = self.details.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			end
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RowImpl.decode(
+		input: buffer
+	): ParentalControlsLinkedParentsInputData_Row
+		local self = _ParentalControlsLinkedParentsInputData_RowImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.identifier = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.details = {
+						type = "remote_parent",
+						value = messages.ParentalControlsLinkedParentsInputData_RemoteParentRow.decode(value),
+					}
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.details = {
+						type = "parent_pin",
+						value = messages.ParentalControlsLinkedParentsInputData_ParentPinRow.decode(value),
+					}
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.details = {
+						type = "add_parent",
+						value = messages.ParentalControlsLinkedParentsInputData_AddParentRow.decode(value),
+					}
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RowImpl.jsonEncode(
+		self: ParentalControlsLinkedParentsInputData_Row
+	): any
+		local output = {}
+
+		if self.identifier ~= nil and self.identifier ~= "" then
+			output.identifier = self.identifier
+		end
+
+		if self.details ~= nil then
+			if self.details.type == "remote_parent" then
+				output.remoteParent = self.details.value:jsonEncode()
+			elseif self.details.type == "parent_pin" then
+				output.parentPin = self.details.value:jsonEncode()
+			elseif self.details.type == "add_parent" then
+				output.addParent = self.details.value:jsonEncode()
+			end
+		end
+
+		return output
+	end
+
+	function _ParentalControlsLinkedParentsInputData_RowImpl.jsonDecode(
+		input: { [string]: any }
+	): ParentalControlsLinkedParentsInputData_Row
+		local self = _ParentalControlsLinkedParentsInputData_RowImpl.new()
+
+		if input.identifier ~= nil then
+			self.identifier = input.identifier
+		end
+
+		if input.remote_parent ~= nil then
+			self.details = {
+				type = "remote_parent",
+				value = messages.ParentalControlsLinkedParentsInputData_RemoteParentRow.jsonDecode(input.remote_parent),
+			}
+		end
+
+		if input.remoteParent ~= nil then
+			self.details = {
+				type = "remote_parent",
+				value = messages.ParentalControlsLinkedParentsInputData_RemoteParentRow.jsonDecode(input.remoteParent),
+			}
+		end
+
+		if input.parent_pin ~= nil then
+			self.details = {
+				type = "parent_pin",
+				value = messages.ParentalControlsLinkedParentsInputData_ParentPinRow.jsonDecode(input.parent_pin),
+			}
+		end
+
+		if input.parentPin ~= nil then
+			self.details = {
+				type = "parent_pin",
+				value = messages.ParentalControlsLinkedParentsInputData_ParentPinRow.jsonDecode(input.parentPin),
+			}
+		end
+
+		if input.add_parent ~= nil then
+			self.details = {
+				type = "add_parent",
+				value = messages.ParentalControlsLinkedParentsInputData_AddParentRow.jsonDecode(input.add_parent),
+			}
+		end
+
+		if input.addParent ~= nil then
+			self.details = {
+				type = "add_parent",
+				value = messages.ParentalControlsLinkedParentsInputData_AddParentRow.jsonDecode(input.addParent),
+			}
+		end
+
+		return self
+	end
+
+	_ParentalControlsLinkedParentsInputData_RowImpl.descriptor = {
+		name = "ParentalControlsLinkedParentsInputData_Row",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Row",
+	}
+
+	messages.ParentalControlsLinkedParentsInputData_Row = _ParentalControlsLinkedParentsInputData_RowImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.ParentalControlsLinkedParentsInputData_Row)
+end
+
 messages.PageEntryFormat = {
 	fromNumber = function(value: number): PageEntryFormat?
 		if value == 0 then
@@ -49177,6 +50572,11 @@ return {
 	CampaignDropsHeroInputData_Drop = messages.CampaignDropsHeroInputData_Drop,
 	CampaignDailyDropInputData = messages.CampaignDailyDropInputData,
 	CampaignDailyDropInputData_Claim = messages.CampaignDailyDropInputData_Claim,
+	ParentalControlsLinkedParentsInputData = messages.ParentalControlsLinkedParentsInputData,
+	ParentalControlsLinkedParentsInputData_RemoteParentRow = messages.ParentalControlsLinkedParentsInputData_RemoteParentRow,
+	ParentalControlsLinkedParentsInputData_ParentPinRow = messages.ParentalControlsLinkedParentsInputData_ParentPinRow,
+	ParentalControlsLinkedParentsInputData_AddParentRow = messages.ParentalControlsLinkedParentsInputData_AddParentRow,
+	ParentalControlsLinkedParentsInputData_Row = messages.ParentalControlsLinkedParentsInputData_Row,
 	PageEntryFormat = messages.PageEntryFormat,
 	GroupAccessState = messages.GroupAccessState,
 	GroupDiscoveryType = messages.GroupDiscoveryType,

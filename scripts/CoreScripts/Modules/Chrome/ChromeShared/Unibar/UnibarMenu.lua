@@ -50,6 +50,8 @@ local createEffect = Signals.createEffect
 -- APPEXP-2053 TODO: Remove all use of RobloxGui from ChromeShared
 local PartyConstants = require(Root.Parent.Integrations.Party.Constants)
 local isConnectUnibarEnabled = require(Root.Parent.Integrations.Connect.isConnectUnibarEnabled)
+local FFlagUnibarCapturesToggle = require(Root.Parent.Flags.FFlagUnibarCapturesToggle)
+local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 
 local GamepadConnector = if FFlagEnableConsoleExpControls
 	then require(Root.Parent.Parent.TopBar.Components.GamepadConnector)
@@ -97,6 +99,14 @@ if not GetFFlagChromeCentralizedConfiguration() then
 
 		if FFlagAppNavMyStatsTab then
 			table.insert(v4Ordering, "assistant_build")
+		end
+
+		-- Skipped on the surfaces where buildMenuOrder hides camera_entrypoint
+		if FFlagUnibarCapturesToggle and not (isInExperienceUIVREnabled and isSpatial()) and not isPioneerLaunch() then
+			local micIndex = table.find(v4Ordering, "toggle_mic_mute")
+			if micIndex then
+				table.insert(v4Ordering, micIndex + 1, "captures_unibar_toggle")
+			end
 		end
 
 		if isInExperienceUIVREnabled and isSpatial() then

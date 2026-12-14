@@ -1,6 +1,5 @@
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
-local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 
 local LocalPlayer = Players.LocalPlayer
@@ -11,7 +10,6 @@ local React = require(CorePackages.Packages.React)
 local Signals = require(CorePackages.Packages.Signals)
 local UIBlox = require(CorePackages.Packages.UIBlox)
 local Otter = require(CorePackages.Packages.Otter)
-local ReactFocusNavigation = require(CorePackages.Packages.ReactFocusNavigation)
 local LeaderboardStore = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled
@@ -20,8 +18,6 @@ local useLayoutValues = PlayerListPackage.Common.useLayoutValues
 local usePlayerListFocusNavigation = PlayerListPackage.Hooks.usePlayerListFocusNavigation
 
 local useStyle = UIBlox.Core.Style.useStyle
-local useFocusGuiObject = ReactFocusNavigation.useFocusGuiObject
-local useFocusedGuiObject = ReactFocusNavigation.useFocusedGuiObject
 
 local IconButton = UIBlox.App.Button.IconButton
 local IconSize = UIBlox.App.ImageSet.Enum.IconSize
@@ -39,7 +35,6 @@ local FFlagPlayerListFixMobileScrolling = require(PlayerList.Flags.FFlagPlayerLi
 local FFlagPlayerListDropDownGuardMissingRelationship =
 	require(PlayerList.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
 local FFlagDisablePlayerListDisplayCloseBtn = game:DefineFastFlag("DisablePlayerListDisplayCloseBtn", false)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListPackage.Flags.FFlagPlayerListTwoTabsOnLegacy
 local LegacyTwoTabsBody = PlayerListPackage.Presentation.LegacyTwoTabsBody
 
@@ -92,20 +87,9 @@ local function PlayerListDisplayView(props: PlayerListDisplayViewProps): React.R
 	local panelBackgroundTransparency = (layoutValues.OverrideBackgroundTransparency or 0)
 		* style.Settings.PreferredTransparency
 
-	local focusGuiObject = useFocusGuiObject()
-	local focusedGuiObject = if not FFlagAddNewPlayerListMobileFocusNav then useFocusedGuiObject() else nil :: never
-
-	local playerListFocusNav = if FFlagAddNewPlayerListMobileFocusNav
-		then usePlayerListFocusNavigation()
-		else nil :: never
+	local playerListFocusNav = usePlayerListFocusNavigation()
 
 	local scrollingFrameRef = React.useRef(nil :: ScrollingFrame?)
-	local prevFocusedEntry = if not FFlagAddNewPlayerListMobileFocusNav
-		then React.useRef(nil :: GuiObject?)
-		else nil :: never
-	local destroyedFocusedPlayerId = if not FFlagAddNewPlayerListMobileFocusNav
-		then React.useRef(nil :: number?)
-		else nil :: never
 	local minimizedMotor = React.useRef(Otter.createSingleMotor(0))
 
 	local lastCanvasPosition, setLastCanvasPosition = React.useState(Vector2.new(0, 0))
@@ -222,144 +206,44 @@ local function PlayerListDisplayView(props: PlayerListDisplayViewProps): React.R
 		end
 	end, { dropDownPlayerDimensionY, props.isSmallTouchDevice, scrollingFrameRef.current } :: { any })
 
-	if not FFlagAddNewPlayerListMobileFocusNav then
-		React.useEffect(
-			function()
-				if props.isVisible and scrollingFrameRef.current then
-					if props.isDirectionalPreferred and props.isUsingGamepad then
-						-- Focus the first player in the list
-						focusGuiObject(nil)
-						focusGuiObject(scrollingFrameRef.current)
-						UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.ForceHide
-					end
-					if not props.isSmallTouchDevice then
-						scrollingFrameRef.current.SelectionGroup = true
-						scrollingFrameRef.current.SelectionBehaviorUp = Enum.SelectionBehavior.Stop
-						scrollingFrameRef.current.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
-						scrollingFrameRef.current.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
-						scrollingFrameRef.current.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
-					end
-				end
-			end,
-			{
-				focusGuiObject,
-				props.isVisible,
-				props.isSmallTouchDevice,
-				props.isDirectionalPreferred,
-				props.isUsingGamepad,
-				scrollingFrameRef.current,
-			} :: { any }
-		)
-
-		React.useEffect(
-			function()
-				if not props.isVisible and scrollingFrameRef.current then
-					if props.isDirectionalPreferred and props.isUsingGamepad then
-						UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.None
-					end
-					if focusedGuiObject and focusedGuiObject:IsDescendantOf(scrollingFrameRef.current) then
-						focusGuiObject(nil)
-					end
-					if not props.isSmallTouchDevice then
-						scrollingFrameRef.current.SelectionGroup = false
-					end
-				end
-			end,
-			{
-				focusedGuiObject,
-				focusGuiObject,
-				props.isVisible,
-				props.isSmallTouchDevice,
-				props.isDirectionalPreferred,
-				props.isUsingGamepad,
-				scrollingFrameRef.current,
-			} :: { any }
-		)
-
-		React.useEffect(
-			function()
-				if
-					props.isVisible
-					and not focusedGuiObject
-					and destroyedFocusedPlayerId.current
-					and scrollingFrameRef.current
-				then
-					local playerEntry = scrollingFrameRef.current:FindFirstChild(
-						"PlayerEntry_" .. destroyedFocusedPlayerId.current,
-						true
-					)
-					if playerEntry and playerEntry:IsA("GuiObject") then
-						-- Player switched teams, refocus the same player
-						focusGuiObject(playerEntry)
-					else
-						-- Player left the game, change focus to previously focused player or first player
-						if
-							prevFocusedEntry.current
-							and prevFocusedEntry.current:IsDescendantOf(scrollingFrameRef.current)
-						then
-							focusGuiObject(prevFocusedEntry.current)
-						else
-							focusGuiObject(scrollingFrameRef.current)
-						end
-					end
-					destroyedFocusedPlayerId.current = nil
-				end
-			end,
-			{
-				focusedGuiObject,
-				focusGuiObject,
-				props.isVisible,
-				prevFocusedEntry.current,
-				destroyedFocusedPlayerId.current,
-				scrollingFrameRef.current,
-			} :: { any }
-		)
-	end
-
-	if FFlagAddNewPlayerListMobileFocusNav then
-		React.useEffect(
-			function()
-				-- Get focus whenever PlayerList is opened or dropdown is closed
-				if
-					props.isVisible
-					and props.isSmallTouchDevice
-					and props.isUsingGamepad
-					and not props.dropDownVisible
-				then
-					playerListFocusNav.getFocus()
-				end
-			end,
-			{
-				playerListFocusNav,
-				props.isVisible,
-				props.isSmallTouchDevice,
-				props.isUsingGamepad,
-				props.dropDownVisible,
-			} :: { any }
-		)
-
-		React.useEffect(function()
-			-- Remove focus when PlayerList is closed
-			if not props.isVisible then
-				local clearFocus = scrollingFrameRef.current
-					and GuiService.SelectedCoreObject
-					and GuiService.SelectedCoreObject:IsDescendantOf(scrollingFrameRef.current)
-				playerListFocusNav.cleanup(clearFocus)
+	React.useEffect(
+		function()
+			-- Get focus whenever PlayerList is opened or dropdown is closed
+			if
+				props.isVisible
+				and props.isSmallTouchDevice
+				and props.isUsingGamepad
+				and not props.dropDownVisible
+			then
+				playerListFocusNav.getFocus()
 			end
-		end, { playerListFocusNav, props.isVisible } :: { any })
-	end
+		end,
+		{
+			playerListFocusNav,
+			props.isVisible,
+			props.isSmallTouchDevice,
+			props.isUsingGamepad,
+			props.dropDownVisible,
+		} :: { any }
+	)
 
-	local registerTitlePlayerInstance = if FFlagAddNewPlayerListMobileFocusNav
-		then React.useCallback(function(_userId: number, instance: GuiObject?, _order: Signals.getter<number>)
-			playerListFocusNav.setTitlePlayerInstance(instance)
-		end, { playerListFocusNav })
-		else nil :: never
+	React.useEffect(function()
+		-- Remove focus when PlayerList is closed
+		if not props.isVisible then
+			local clearFocus = scrollingFrameRef.current
+				and GuiService.SelectedCoreObject
+				and GuiService.SelectedCoreObject:IsDescendantOf(scrollingFrameRef.current)
+			playerListFocusNav.cleanup(clearFocus)
+		end
+	end, { playerListFocusNav, props.isVisible } :: { any })
 
-	local unregisterTitlePlayerInstance = if FFlagAddNewPlayerListMobileFocusNav
-		then React.useCallback(function(_userId: number)
-			playerListFocusNav.setTitlePlayerInstance(nil)
-		end, { playerListFocusNav })
-		else nil :: never
+	local registerTitlePlayerInstance = React.useCallback(function(_userId: number, instance: GuiObject?, _order: Signals.getter<number>)
+		playerListFocusNav.setTitlePlayerInstance(instance)
+	end, { playerListFocusNav })
+
+	local unregisterTitlePlayerInstance = React.useCallback(function(_userId: number)
+		playerListFocusNav.setTitlePlayerInstance(nil)
+	end, { playerListFocusNav })
 
 	local childElements: { [string]: React.ReactNode } = {}
 
@@ -385,13 +269,9 @@ local function PlayerListDisplayView(props: PlayerListDisplayViewProps): React.R
 				isFollower = false,
 			},
 			setDropDownPlayerDimensionY = setDropDownPlayerDimensionY,
-			registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then registerTitlePlayerInstance else nil,
-			unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav
-				then unregisterTitlePlayerInstance
-				else nil,
-			setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav
-				then playerListFocusNav.setSelectedPlayerId
-				else nil,
+			registerPlayerInstance = registerTitlePlayerInstance,
+			unregisterPlayerInstance = unregisterTitlePlayerInstance,
+			setSelectedPlayerId = playerListFocusNav.setSelectedPlayerId,
 		})
 		childElements.BottomDiv = React.createElement("Frame", {
 			Size = UDim2.new(1, 0, 0, 1),
@@ -417,22 +297,14 @@ local function PlayerListDisplayView(props: PlayerListDisplayViewProps): React.R
 		props.teamList.iterateData(function(teamId, teamData)
 			childElements["TeamList_" .. tostring(teamId)] = React.createElement(TeamListContainer, {
 				entrySizeX = props.entrySizeX,
-				teamId = if FFlagAddNewPlayerListMobileFocusNav then teamId else nil,
+				teamId = teamId,
 				teamData = teamData,
 				playerIconInfos = props.playerIconInfo,
 				playerRelationships = props.playerRelationship,
 				setDropDownPlayerDimensionY = setDropDownPlayerDimensionY,
-				prevFocusedEntry = if not FFlagAddNewPlayerListMobileFocusNav then prevFocusedEntry else nil,
-				destroyedFocusedPlayerId = if not FFlagAddNewPlayerListMobileFocusNav then destroyedFocusedPlayerId else nil,
-				registerTeamInstance = if FFlagAddNewPlayerListMobileFocusNav
-					then playerListFocusNav.registerTeamInstance
-					else nil,
-				unregisterTeamInstance = if FFlagAddNewPlayerListMobileFocusNav
-					then playerListFocusNav.unregisterTeamInstance
-					else nil,
-				setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav
-					then playerListFocusNav.setSelectedPlayerId
-					else nil,
+				registerTeamInstance = playerListFocusNav.registerTeamInstance,
+				unregisterTeamInstance = playerListFocusNav.unregisterTeamInstance,
+				setSelectedPlayerId = playerListFocusNav.setSelectedPlayerId,
 				isSmallTouchDevice = props.isSmallTouchDevice,
 				isDirectionalPreferred = props.isDirectionalPreferred,
 			})
@@ -462,12 +334,12 @@ local function PlayerListDisplayView(props: PlayerListDisplayViewProps): React.R
 			ElasticBehavior = Enum.ElasticBehavior.Never,
 			Selectable = false,
 			ScrollingDirection = Enum.ScrollingDirection.Y,
-			SelectionGroup = if FFlagAddNewPlayerListMobileFocusNav then true else nil,
-			SelectionBehaviorUp = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorDown = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorLeft = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorRight = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			ref = if FFlagAddNewPlayerListMobileFocusNav then scrollingFrameRef else nil,
+			SelectionGroup = true,
+			SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
+			ref = scrollingFrameRef,
 
 			[React.Change.CanvasPosition] = canvasPositionChanged,
 			[React.Change.AbsoluteSize] = absoluteSizeChanged,

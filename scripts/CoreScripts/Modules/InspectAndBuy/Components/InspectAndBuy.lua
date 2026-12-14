@@ -71,8 +71,6 @@ local InspectAndBuyVersion = AvatarExperienceInspectAndBuy.Enums.InspectAndBuyVe
 local AvatarExperienceFlags = require(CorePackages.Workspace.Packages.AvatarExperienceFlags)
 local FFlagEnableInspectAndBuyV2RootFlag =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableInspectAndBuyV2RootFlag
-local FFlagAXEnableInspectAndBuyVersionAnalytics =
-	require(InspectAndBuyFolder.Flags.FFlagAXEnableInspectAndBuyVersionAnalytics)
 local FFlagAXEnableInspectAndBuyFocusNavigation = AvatarExperienceFlags.FFlagAXEnableInspectAndBuyFocusNavigation
 local FFlagAXInspectAndBuyAvatarBackground = AvatarExperienceFlags.FFlagAXInspectAndBuyAvatarBackground
 
@@ -143,15 +141,13 @@ function InspectAndBuy:init()
 		the analytics flag should be de-coupled from the root flag so it is available on the old and new UI
 	]]
 	self.analytics = (
-		if FFlagAXEnableInspectAndBuyVersionAnalytics
-			then Analytics.new(
+Analytics.new(
 				playerId,
 				ctx,
 				if FFlagEnableInspectAndBuyV2RootFlag
 					then InspectAndBuyVersion.Version2
 					else InspectAndBuyVersion.Version1
 			)
-			else Analytics.new(playerId, ctx)
 	) :: any
 	self.humanoidDescription = self.props.humanoidDescription
 

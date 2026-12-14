@@ -30,11 +30,6 @@ local Colors = require(CorePackages.Workspace.Packages.Style).Colors
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Images = UIBlox.App.ImageSet.Images
 
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
-
-local PlayerList = Components.Parent
-local FFlagAllowDisplayingFoundationIconsForDropdown = require(PlayerList.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
-
 local function isFoundationIconName(icon: any): boolean
 	return IconName[icon] ~= nil
 end
@@ -136,7 +131,7 @@ function DropDownButton:render()
 
 			local dropdownIcon
 			local iconProp = self.props.icon
-			if FFlagAllowDisplayingFoundationIconsForDropdown and isFoundationIconName(iconProp) then
+			if isFoundationIconName(iconProp) then
 				dropdownIcon = Roact.createElement("Frame", {
 					LayoutOrder = 1,
 					Size = UDim2.new(0, layoutValues.DropDownIconSize, 0, layoutValues.DropDownIconSize),
@@ -281,7 +276,7 @@ function DropDownButton:render()
 						Size = UDim2.new(1, -textLabelSizeOffset, 1, 0),
 						Text = self.props.text,
 						FontFace = normalizeFontFace(style.Tokens.Typography.TitleLarge.Font),
-						TextSize = if FFlagEnableMobilePlayerListOnConsole then layoutValues.DropDownButtonTextSize else style.Font.BaseSize * style.Font.Header2.RelativeSize,
+						TextSize = layoutValues.DropDownButtonTextSize,
 						TextColor3 = style.Theme.TextEmphasis.Color,
 						TextTransparency = style.Theme.TextEmphasis.Transparency,
 						TextXAlignment = Enum.TextXAlignment.Left,

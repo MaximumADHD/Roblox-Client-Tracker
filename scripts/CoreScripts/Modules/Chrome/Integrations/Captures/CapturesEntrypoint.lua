@@ -17,6 +17,7 @@ local FFlagUseUIOverlayForCloudPlay = SharedFlags.FFlagUseUIOverlayForCloudPlay
 local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
 local InExperienceCloudPlay = require(CorePackages.Workspace.Packages.InExperienceCloudPlay)
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
+local FFlagUnibarCapturesToggle = require(Chrome.Flags.FFlagUnibarCapturesToggle)
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
 local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
@@ -73,6 +74,33 @@ if FFlagEnableConsoleExpControls and not isUnsupportedInCloudPlay then
 	if not eligibleForCapturesFeature then
 		capturesEntrypointIntegration.availability:forceUnavailable()
 	end
+end
+
+-- A separate id is needed because the same id can't appear in both the pill and the nine-dot menu.
+-- It mirrors the menu entry's availability so CoreGui, policy, and Cloud Play gating stay in one place.
+if FFlagUnibarCapturesToggle then
+	local entrypointAvailability = capturesEntrypointIntegration.availability
+	local capturesUnibarToggleIntegration = ChromeService:register({
+		initialAvailability = entrypointAvailability:get(),
+		id = "captures_unibar_toggle",
+		label = "Feature.SettingsHub.Label.Captures",
+		sideSheetPlacement = SideSheetPlacement.None,
+		activated = function(self)
+			CapturesApp.onToggleActivationFromChrome()
+		end,
+		disabledActivated = if isUnsupportedInCloudPlay then showUnsupportedSnackbar else nil,
+		isActivated = isActive,
+		isDisabled = if isUnsupportedInCloudPlay then true else nil,
+		components = {
+			Icon = function(props)
+				return CommonIcon("PhotoCamera", nil, isActive)
+			end,
+		},
+	})
+
+	entrypointAvailability:connect(function()
+		capturesUnibarToggleIntegration.availability:set(entrypointAvailability:get())
+	end)
 end
 
 -- function _toggleCaptures()

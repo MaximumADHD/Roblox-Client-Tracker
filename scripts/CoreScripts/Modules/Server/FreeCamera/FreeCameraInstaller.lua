@@ -53,11 +53,7 @@ local function Install()
 
 		local script = Instance.new("LocalScript")
 		script.Name = "FreecamScript"
-		if ServerUtil.getFFlagServerCoreScriptSourceCode() then
-			script.Source = ServerUtil.getSourceForServerScript(originalModule)
-		else
-			script.Source = originalModule.Source
-		end
+		script.Source = ServerUtil.getSourceForServerScript(originalModule)
 		script.Parent = screenGui
 
 		screenGui.Parent = playerGui

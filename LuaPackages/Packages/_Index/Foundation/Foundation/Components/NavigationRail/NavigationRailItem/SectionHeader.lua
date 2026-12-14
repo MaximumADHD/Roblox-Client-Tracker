@@ -4,20 +4,22 @@ local Packages = Foundation.Parent
 local React = require(Packages.React)
 
 local Divider = require(Foundation.Components.Divider)
-local SectionHeaderFade = require(script.Parent.SectionHeaderFade)
+local StableFadeHost = require(script.Parent.Parent.StableFadeHost)
 local Text = require(Foundation.Components.Text)
+local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local useSectionHeaderLayout = require(script.Parent.useSectionHeaderLayout)
 
 type SectionHeaderProps = {
 	collapseProgress: React.Binding<number>?,
 	hasDivider: boolean,
-	hasSectionPadding: boolean,
 	heldWidth: number?,
 	isCompact: boolean,
 	isHeld: boolean,
+	isListBreak: boolean?,
 	isResizing: boolean?,
 	isTargetCollapsed: boolean?,
+	LayoutOrder: number,
 	railWidth: React.Binding<number>?,
 	sectionTitle: string?,
 	testId: string,
@@ -77,23 +79,25 @@ type PaddedDividerProps = {
 	divider: React.ReactNode,
 	dividerRevealSize: React.Binding<UDim2>?,
 	isFading: boolean,
+	paddingTag: string?,
 	testId: string,
 	transparency: React.Binding<number>?,
 }
 
 local function PaddedDivider(props: PaddedDividerProps)
+	local paddingTag = props.paddingTag or "size-full-0 auto-y padding-y-small"
 	local padded = if props.transparency ~= nil
-		then React.createElement(SectionHeaderFade, {
+		then React.createElement(StableFadeHost, {
 			contentSize = Enum.AutomaticSize.Y,
 			isFading = props.isFading,
 			LayoutOrder = if props.dividerRevealSize == nil then 1 else nil,
-			tag = "size-full-0 auto-y padding-y-small",
+			tag = paddingTag,
 			testId = `{props.testId}--divider-padding`,
 			transparency = props.transparency,
 		}, props.divider)
 		else React.createElement(View, {
 			LayoutOrder = if props.dividerRevealSize == nil then 1 else nil,
-			tag = "size-full-0 auto-y padding-y-small",
+			tag = paddingTag,
 			testId = `{props.testId}--divider-padding`,
 		}, {
 			Line = props.divider,
@@ -112,12 +116,59 @@ local function PaddedDivider(props: PaddedDividerProps)
 	})
 end
 
+type SectionDividerProps = {
+	breakLinePadding: Types.PaddingTable?,
+	divider: React.ReactNode,
+	dividerRevealSize: React.Binding<UDim2>?,
+	incomingTransparency: React.Binding<number>?,
+	isListBreak: boolean,
+	isReplacementDivider: boolean,
+	isResizing: boolean?,
+	sectionTitle: string?,
+	testId: string,
+}
+
+local function SectionDivider(props: SectionDividerProps): React.ReactNode
+	if props.isListBreak then
+		if props.isReplacementDivider and props.incomingTransparency ~= nil then
+			-- The list gap is the space around this line, so the reveal grows the stroke alone.
+			return React.createElement(PaddedDivider, {
+				divider = props.divider,
+				dividerRevealSize = props.dividerRevealSize,
+				isFading = props.isResizing == true,
+				paddingTag = "size-full-0 auto-y",
+				testId = props.testId,
+				transparency = props.incomingTransparency,
+			})
+		elseif props.sectionTitle ~= nil and props.breakLinePadding ~= nil then
+			-- Space between the line and the title eases out with the title. The list gap is the space above the line.
+			return React.createElement(View, {
+				LayoutOrder = 1,
+				padding = props.breakLinePadding,
+				tag = "size-full-0 auto-y",
+				testId = `{props.testId}--divider-padding`,
+			}, {
+				Line = props.divider,
+			})
+		end
+		return props.divider
+	end
+	return React.createElement(PaddedDivider, {
+		divider = props.divider,
+		dividerRevealSize = if props.isReplacementDivider then props.dividerRevealSize else nil,
+		isFading = props.isResizing == true,
+		testId = props.testId,
+		transparency = if props.isReplacementDivider then props.incomingTransparency else nil,
+	})
+end
+
 local function SectionHeader(props: SectionHeaderProps): React.ReactElement?
 	local isHeld = props.isHeld
 	local heldWidth = props.heldWidth
-	local hasSectionPadding = props.hasSectionPadding
-	local incomingTransparency, titleSize, dividerRevealSize, titleMinHeight =
-		useSectionHeaderLayout(hasSectionPadding, props.collapseProgress, props.railWidth, isHeld, heldWidth)
+	local isListBreak = props.isListBreak == true
+	local layout =
+		useSectionHeaderLayout(props.collapseProgress, props.railWidth, isHeld, heldWidth, not isListBreak, isListBreak)
+	local breakLinePadding = if isListBreak then layout.sectionPadding else nil
 
 	local showDivider, sectionTitle = getSectionBreak(props.hasDivider, props.sectionTitle, props.isCompact)
 	-- A title-only section has no divider until the rail collapses. Mount it as soon as the collapse starts
@@ -131,48 +182,47 @@ local function SectionHeader(props: SectionHeaderProps): React.ReactElement?
 		return nil
 	end
 
-	local divider: React.ReactNode = if showSectionDivider
-		then React.createElement(Divider, {
+	local dividerProps: SectionDividerProps = {
+		breakLinePadding = breakLinePadding,
+		divider = React.createElement(Divider, {
 			LayoutOrder = 1,
 			testId = if props.hasDivider then `{props.testId}--divider` else `{props.testId}--section-divider`,
-		})
-		else nil
-	if divider ~= nil and hasSectionPadding then
-		divider = React.createElement(PaddedDivider, {
-			divider = divider,
-			dividerRevealSize = if isReplacementDivider then dividerRevealSize else nil,
-			isFading = props.isResizing == true,
-			testId = props.testId,
-			transparency = if isReplacementDivider then incomingTransparency else nil,
-		})
-	elseif divider ~= nil and isReplacementDivider and incomingTransparency ~= nil then
-		divider = React.createElement(SectionHeaderFade, {
-			isFading = props.isResizing == true,
-			transparency = incomingTransparency,
-			contentSize = Enum.AutomaticSize.Y,
-			tag = "size-full-0 auto-y",
-			LayoutOrder = 1,
-		}, divider)
-	end
+		}),
+		dividerRevealSize = layout.dividerRevealSize,
+		incomingTransparency = layout.incomingTransparency,
+		isListBreak = isListBreak,
+		isReplacementDivider = isReplacementDivider,
+		isResizing = props.isResizing,
+		sectionTitle = props.sectionTitle,
+		testId = props.testId,
+	}
 
-	return React.createElement(View, {
-		tag = "col size-full-0 auto-y padding-bottom-xxsmall clip",
-		LayoutOrder = 1,
-		testId = if props.sectionTitle ~= nil then `{props.testId}--section` else nil,
-	}, {
-		Divider = divider,
+	local headerTestId = if props.sectionTitle ~= nil then `{props.testId}--section` else nil
+	local children = {
+		Divider = if showSectionDivider then React.createElement(SectionDivider, dividerProps) else nil,
 		Title = if sectionTitle ~= nil
 			then React.createElement(SectionTitle, {
-				animatedTitleRowSize = titleSize,
+				animatedTitleRowSize = layout.titleSize,
 				heldWidth = heldWidth,
 				isHeld = isHeld,
 				sectionTitle = sectionTitle,
 				testId = props.testId,
 				textTransparency = props.collapseProgress,
-				titleMinHeight = titleMinHeight,
+				titleMinHeight = layout.titleMinHeight,
 			})
 			else nil,
-	})
+	}
+
+	-- A break is already inside the row gap, so it adds no inset of its own.
+	return React.createElement(View, {
+		tag = {
+			["col size-full-0 auto-y clip"] = true,
+			["padding-bottom-small"] = not isListBreak and props.sectionTitle == nil,
+		},
+		padding = if not isListBreak and props.sectionTitle ~= nil then layout.sectionPadding else nil,
+		LayoutOrder = props.LayoutOrder,
+		testId = headerTestId,
+	}, children)
 end
 
 return SectionHeader

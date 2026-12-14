@@ -38,10 +38,8 @@ local Utility = EmotesModules.Utility
 local FFlagEnableNewBackpack = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableNewBackpack
 local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.Packages.System).Features else nil
 local Backpack = if not FFlagEnableNewBackpack then require(CoreScriptModules.BackpackScript) else nil
-local Chat = require(CoreScriptModules.ChatSelector)
 local TenFootInterface = require(CoreScriptModules.TenFootInterface)
 local TopBarConstant = require(CoreScriptModules.TopBar.Constants)
-local InExperienceAppChatModal = require(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal)
 local FFlagTopBarSignalizeSetCores = InExperienceTopBar.Flags.FFlagTopBarSignalizeSetCores
 
 local StyleConstants = UIBlox.App.Style.Constants
@@ -62,8 +60,6 @@ local NumberEmotesLoadedChanged = require(Actions.NumberEmotesLoadedChanged)
 local SetGuiInset = require(Actions.SetGuiInset)
 local SetLayout = require(Actions.SetLayout)
 local SetLocale = require(Actions.SetLocale)
-
-local FFlagEmotesStayOpenWithChat = game:DefineFastFlag("EmotesStayOpenWithChat", false)
 
 local EmotesMenuMaster = {}
 EmotesMenuMaster.__index = EmotesMenuMaster
@@ -117,26 +113,6 @@ function EmotesMenuMaster:_connectCoreGuiListeners()
 			end
 
 			if self:isOpen() then
-				self:close()
-			end
-		end)
-	end
-
-	if not FFlagEmotesStayOpenWithChat then
-		Chat.VisibilityStateChanged:connect(function(isChatVisible)
-			if not isChatVisible then
-				return
-			end
-
-			if self:isOpen() then
-				self:close()
-			end
-		end)
-	end
-
-	if not FFlagEmotesStayOpenWithChat then
-		InExperienceAppChatModal.default.visibilitySignal.Event:Connect(function(visible)
-			if visible and self:isOpen() then
 				self:close()
 			end
 		end)

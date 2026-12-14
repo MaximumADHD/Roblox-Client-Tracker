@@ -465,15 +465,11 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 				if Flags.FoundationNumberInputScrubEndedAlone then
 					if not hasScrubStarted.current then
 						hasScrubStarted.current = true
-						if Flags.FoundationNumberInputScrubCallbackProps and props.onScrubStarted then
+						if props.onScrubStarted then
 							props.onScrubStarted()
 						end
 					end
-				elseif
-					Flags.FoundationNumberInputScrubCallbackProps
-					and props.onScrubStarted
-					and not hasScrubStarted.current
-				then
+				elseif props.onScrubStarted and not hasScrubStarted.current then
 					props.onScrubStarted()
 					hasScrubStarted.current = true
 				end
@@ -492,7 +488,7 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 			valueChanged,
 			props.step,
 			constrainValue,
-			if Flags.FoundationNumberInputScrubCallbackProps then props.onScrubStarted else nil,
+			props.onScrubStarted,
 			scrubSensitivity,
 		} :: { unknown }
 	)
@@ -500,127 +496,65 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 	local onDragEnded = React.useCallback(function()
 		if dragStartTable.current then
 			dragStartTable.current = nil
-			if Flags.FoundationNumberInputScrubCallbackProps and props.onScrubEnded and hasScrubStarted.current then
+			if props.onScrubEnded and hasScrubStarted.current then
 				props.onScrubEnded()
 			end
 		end
 		hasScrubStarted.current = false
-	end, { if Flags.FoundationNumberInputScrubCallbackProps then props.onScrubEnded else nil })
+	end, { props.onScrubEnded })
 
-	local fgStyle
-	local bgStyle
-	local bgColor
-	local filledStyleTransparency
-	local unfilledStyleTransparency
-	if Flags.FoundationFixColorOnScrubbableNumberInput then
-		fgStyle = variantProps.container.fgStyle
-		bgStyle = variantProps.container.bgStyle
-		bgColor = if bgStyle and bgStyle.Color3 then bgStyle.Color3 else tokens.Color.Shift.Shift_100.Color3
-		filledStyleTransparency = if fgStyle and fgStyle.Transparency
-			then fgStyle.Transparency
-			else tokens.Color.None.Transparency
-		unfilledStyleTransparency = if bgStyle and bgStyle.Transparency
-			then bgStyle.Transparency
-			else tokens.Color.None.Transparency
-	else
-		filledStyleTransparency = tokens.Color.Shift.Shift_300.Transparency
-		unfilledStyleTransparency = tokens.Color.Shift.Shift_100.Transparency
-	end
+	local fgStyle = variantProps.container.fgStyle
+	local bgStyle = variantProps.container.bgStyle
+	local bgColor = if bgStyle and bgStyle.Color3 then bgStyle.Color3 else tokens.Color.Shift.Shift_100.Color3
+	local filledStyleTransparency = if fgStyle and fgStyle.Transparency
+		then fgStyle.Transparency
+		else tokens.Color.None.Transparency
+	local unfilledStyleTransparency = if bgStyle and bgStyle.Transparency
+		then bgStyle.Transparency
+		else tokens.Color.None.Transparency
 
 	local hasRange = math.abs(props.maximum) < math.huge and math.abs(props.minimum) < math.huge
-	local scrubbableTransparencySequence: Bindable<NumberSequence>
-	local scrubbableTransparencyOffset: Bindable<Vector2>
-	if Flags.FoundationNumberInputScrubbingUsesOffset then
-		scrubbableTransparencySequence = React.useMemo(function()
-			return NumberSequence.new({
-				NumberSequenceKeypoint.new(0, filledStyleTransparency),
-				NumberSequenceKeypoint.new(0.499, filledStyleTransparency),
-				NumberSequenceKeypoint.new(0.500, unfilledStyleTransparency),
-				NumberSequenceKeypoint.new(1, unfilledStyleTransparency),
-			})
-		end, { filledStyleTransparency, unfilledStyleTransparency })
+	local scrubbableTransparencySequence: Bindable<NumberSequence> = React.useMemo(function()
+		return NumberSequence.new({
+			NumberSequenceKeypoint.new(0, filledStyleTransparency),
+			NumberSequenceKeypoint.new(0.499, filledStyleTransparency),
+			NumberSequenceKeypoint.new(0.500, unfilledStyleTransparency),
+			NumberSequenceKeypoint.new(1, unfilledStyleTransparency),
+		})
+	end, { filledStyleTransparency, unfilledStyleTransparency })
 
-		scrubbableTransparencyOffset = React.useMemo(
-			function()
-				return mapBindable(props.value, function(value)
-					local percentageScrubbed = 0
-					if value and hasRange then
-						local currentValue = clampValueToRange(value)
-						if props.maximum == props.minimum then
-							percentageScrubbed = 1
-						else
-							percentageScrubbed = (currentValue - props.minimum) / (props.maximum - props.minimum)
-						end
+	local scrubbableTransparencyOffset: Bindable<Vector2> = React.useMemo(
+		function()
+			return mapBindable(props.value, function(value)
+				local percentageScrubbed = 0
+				if value and hasRange then
+					local currentValue = clampValueToRange(value)
+					if props.maximum == props.minimum then
+						percentageScrubbed = 1
+					else
+						percentageScrubbed = (currentValue - props.minimum) / (props.maximum - props.minimum)
 					end
+				end
 
-					if percentageScrubbed <= 0 then
-						return Vector2.new(-1, 0)
-					end
+				if percentageScrubbed <= 0 then
+					return Vector2.new(-1, 0)
+				end
 
-					if percentageScrubbed >= 1 then
-						return Vector2.new(1, 0)
-					end
+				if percentageScrubbed >= 1 then
+					return Vector2.new(1, 0)
+				end
 
-					return Vector2.new(percentageScrubbed - 0.5, 0)
-				end)
-			end,
-			{
-				props.value,
-				clampValueToRange,
-				props.maximum,
-				props.minimum,
-				hasRange,
-			} :: { unknown }
-		)
-	else
-		scrubbableTransparencySequence = React.useMemo(
-			function()
-				return mapBindable(props.value, function(value)
-					local percentageScrubbed = 0
-					if value and props.maximum and props.minimum then
-						local currentValue = clampValueToRange(value)
-						if props.maximum == props.minimum then
-							percentageScrubbed = 1
-						else
-							percentageScrubbed = (currentValue - props.minimum) / (props.maximum - props.minimum)
-						end
-					end
-
-					if percentageScrubbed == 0 then
-						return NumberSequence.new(unfilledStyleTransparency)
-					elseif percentageScrubbed == 1 then
-						return NumberSequence.new(filledStyleTransparency)
-					elseif percentageScrubbed > 0 or percentageScrubbed < 1 then
-						local numberSequenceKeypoints = {
-							NumberSequenceKeypoint.new(0, filledStyleTransparency),
-							NumberSequenceKeypoint.new(percentageScrubbed :: number, filledStyleTransparency),
-							NumberSequenceKeypoint.new(
-								math.min((percentageScrubbed :: number) + 0.001, 1),
-								unfilledStyleTransparency
-							),
-						}
-						if percentageScrubbed < 0.999 then
-							table.insert(
-								numberSequenceKeypoints,
-								NumberSequenceKeypoint.new(1, unfilledStyleTransparency)
-							)
-						end
-
-						return NumberSequence.new(numberSequenceKeypoints)
-					end
-					return NumberSequence.new(unfilledStyleTransparency)
-				end)
-			end,
-			{
-				filledStyleTransparency,
-				unfilledStyleTransparency,
-				props.value,
-				clampValueToRange,
-				props.maximum,
-				props.minimum,
-			} :: { unknown }
-		)
-	end
+				return Vector2.new(percentageScrubbed - 0.5, 0)
+			end)
+		end,
+		{
+			props.value,
+			clampValueToRange,
+			props.maximum,
+			props.minimum,
+			hasRange,
+		} :: { unknown }
+	)
 
 	React.useEffect(function()
 		if not isFocused() and not ReactIs.isBinding(props.value) then
@@ -680,23 +614,13 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 					onDragEnded = if isScrubbable then onDragEnded else nil,
 					onReturnPressed = props.onReturnPressed,
 					ref = inputRef,
-					backgroundGradient = if Flags.FoundationNumberInputScrubbingUsesOffset
-						then (if isScrubbable and hasRange
-							then React.createElement("UIGradient", {
-								Color = ColorSequence.new(bgColor),
-								Transparency = scrubbableTransparencySequence,
-								Offset = scrubbableTransparencyOffset,
-							})
-							else nil)
-						else (if isScrubbable and scrubbableTransparencySequence
-							then React.createElement("UIGradient", {
-								Color = if Flags.FoundationFixColorOnScrubbableNumberInput
-									then ColorSequence.new(bgColor)
-									else ColorSequence.new(tokens.Color.Shift.Shift_300.Color3),
-								Transparency = scrubbableTransparencySequence,
-								Rotation = 0,
-							})
-							else nil),
+					backgroundGradient = if isScrubbable and hasRange
+						then React.createElement("UIGradient", {
+							Color = ColorSequence.new(bgColor),
+							Transparency = scrubbableTransparencySequence,
+							Offset = scrubbableTransparencyOffset,
+						})
+						else nil,
 					trailingElement = if props.trailingIcon
 						then React.createElement(
 							View,

@@ -67,10 +67,14 @@ type _FullPageImpl = {
 
 type _FullPageFields = {
 	content_top_padding: number?,
+	cover_bottom_navigation: boolean?,
+	force_dark_mode: boolean?,
 }
 
 type _FullPagePartialFields = {
 	content_top_padding: number?,
+	cover_bottom_navigation: boolean?,
+	force_dark_mode: boolean?,
 }
 
 export type FullPage = typeof(setmetatable({} :: _FullPageFields, {} :: _FullPageImpl))
@@ -311,6 +315,10 @@ do
 			content_top_padding = if data == nil or data.content_top_padding == nil
 				then nil
 				else data.content_top_padding,
+			cover_bottom_navigation = if data == nil or data.cover_bottom_navigation == nil
+				then nil
+				else data.cover_bottom_navigation,
+			force_dark_mode = if data == nil or data.force_dark_mode == nil then nil else data.force_dark_mode,
 		}, _FullPageImpl :: _FullPageImpl)
 	end
 
@@ -321,6 +329,16 @@ do
 		if self.content_top_padding ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
 			output, cursor = proto.writeVarInt(output, cursor, self.content_top_padding)
+		end
+
+		if self.cover_bottom_navigation ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.cover_bottom_navigation then 1 else 0)
+		end
+
+		if self.force_dark_mode ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.force_dark_mode then 1 else 0)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -341,6 +359,16 @@ do
 					local value
 					value, cursor = proto.readVarIntI32(input, cursor)
 					self.content_top_padding = value
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.cover_bottom_navigation = value ~= 0
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.force_dark_mode = value ~= 0
 					continue
 				end
 
@@ -378,6 +406,14 @@ do
 			output.contentTopPadding = self.content_top_padding
 		end
 
+		if self.cover_bottom_navigation ~= nil then
+			output.coverBottomNavigation = self.cover_bottom_navigation
+		end
+
+		if self.force_dark_mode ~= nil then
+			output.forceDarkMode = self.force_dark_mode
+		end
+
 		return output
 	end
 
@@ -390,6 +426,22 @@ do
 
 		if input.contentTopPadding ~= nil then
 			self.content_top_padding = input.contentTopPadding
+		end
+
+		if input.cover_bottom_navigation ~= nil then
+			self.cover_bottom_navigation = input.cover_bottom_navigation
+		end
+
+		if input.coverBottomNavigation ~= nil then
+			self.cover_bottom_navigation = input.coverBottomNavigation
+		end
+
+		if input.force_dark_mode ~= nil then
+			self.force_dark_mode = input.force_dark_mode
+		end
+
+		if input.forceDarkMode ~= nil then
+			self.force_dark_mode = input.forceDarkMode
 		end
 
 		return self

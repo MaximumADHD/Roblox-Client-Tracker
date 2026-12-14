@@ -46,6 +46,10 @@ return {
 	DEFAULT_NUMBER_INPUT_WIDTH = 300,
 	TOOLTIP_MAX_WIDTH = 280,
 	FLOATING_MAX_WIDTH = 480,
+	-- Side media takes the card height at its aspect ratio, but never more than half the card width,
+	-- so the content keeps room on narrow cards and on cards stretched taller than their content.
+	CARD_SIDE_MEDIA_MAX_WIDTH_SCALE = 0.5,
+	CARD_SIDE_MEDIA_DEFAULT_WIDTH = 136, -- Remove with FoundationCardSideMediaAspectRatio
 	SHADOW_IMAGE = SHADOW_IMAGE,
 	SHADOW_SIZE = SHADOW_SIZE,
 	PLUGIN_SHADOW_SIZE = PLUGIN_SHADOW_SIZE,

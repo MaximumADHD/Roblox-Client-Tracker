@@ -8,6 +8,9 @@ local ReactOtter = require(Packages.ReactOtter)
 local ReactRoblox = require(Packages.ReactRoblox)
 local useAnimatedBinding = ReactOtter.useAnimatedBinding
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local Backdrop = require(Foundation.Components.Backdrop)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
 local Constants = require(Foundation.Constants)
@@ -221,15 +224,39 @@ local function Dialog(dialogProps: DialogInternalProps)
 			}),
 			{
 				CloseAffordance = if props.onClose
-					then React.createElement(CloseAffordance, {
-						onActivated = if closeDialog and not reducedMotion then closeDialog else props.onClose,
-						ref = dialogContext.closeAffordanceRef,
-						NextSelectionDown = dialogContext.contentStartRef,
-						Position = UDim2.new(1, -variants.closeAffordance.offset, 0, variants.closeAffordance.offset),
-						AnchorPoint = Vector2.new(1, 0),
-						ZIndex = 2,
-						testId = `{props.testId}--close-affordance`,
-					})
+					then if Flags.FoundationDeprecateCloseAffordance
+						then React.createElement(ActionAffordance, {
+							onActivated = if closeDialog and not reducedMotion then closeDialog else props.onClose,
+							action = ActionAffordanceAction.Dismiss,
+							variant = if dialogContext.hasHeroMedia
+								then ActionAffordanceVariant.OverMedia
+								else ActionAffordanceVariant.Utility,
+							ref = dialogContext.closeAffordanceRef,
+							NextSelectionDown = dialogContext.contentStartRef,
+							Position = UDim2.new(
+								1,
+								-variants.closeAffordance.offset,
+								0,
+								variants.closeAffordance.offset
+							),
+							AnchorPoint = Vector2.new(1, 0),
+							ZIndex = 2,
+							testId = `{props.testId}--close-affordance`,
+						})
+						else React.createElement(CloseAffordance, {
+							onActivated = if closeDialog and not reducedMotion then closeDialog else props.onClose,
+							ref = dialogContext.closeAffordanceRef,
+							NextSelectionDown = dialogContext.contentStartRef,
+							Position = UDim2.new(
+								1,
+								-variants.closeAffordance.offset,
+								0,
+								variants.closeAffordance.offset
+							),
+							AnchorPoint = Vector2.new(1, 0),
+							ZIndex = 2,
+							testId = `{props.testId}--close-affordance`,
+						})
 					else nil,
 				DialogBody = React.createElement(View, {
 					tag = variants.body.tag,

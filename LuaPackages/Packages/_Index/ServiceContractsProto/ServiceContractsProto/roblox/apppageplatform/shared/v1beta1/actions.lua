@@ -41,6 +41,8 @@ type _Messages =
 		ShareAction: _ShareActionMessage,
 		ShareAction_ShareLinkData: _ShareAction_ShareLinkDataMessage,
 		ShareAction_Params: _ShareAction_ParamsMessage,
+		SaveImageAction: _SaveImageActionMessage,
+		SaveImageAction_Params: _SaveImageAction_ParamsMessage,
 		OpenAbuseReportAction: _OpenAbuseReportActionMessage,
 		OpenAbuseReportAction_Params: _OpenAbuseReportAction_ParamsMessage,
 		RemoveBadgeFromInventoryAction: _RemoveBadgeFromInventoryActionMessage,
@@ -131,6 +133,8 @@ type _Messages =
 		OpenGroupPaneAction_Params: _OpenGroupPaneAction_ParamsMessage,
 		OpenGameItemDetailsAction: _OpenGameItemDetailsActionMessage,
 		OpenGameItemDetailsAction_Params: _OpenGameItemDetailsAction_ParamsMessage,
+		OpenParentalControlsPageAction: _OpenParentalControlsPageActionMessage,
+		OpenParentalControlsPageAction_Params: _OpenParentalControlsPageAction_ParamsMessage,
 		ToggleGamePassVoteAction: _ToggleGamePassVoteActionMessage,
 		ToggleGamePassVoteAction_Params: _ToggleGamePassVoteAction_ParamsMessage,
 		RemoveGamePassFromInventoryAction: _RemoveGamePassFromInventoryActionMessage,
@@ -1225,6 +1229,8 @@ type _ShareAction_ParamsFields = {
 	preview_scrim_opacity: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
 	show_preview_close_button: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
 	preview_close_button_corner: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	capture_background_color: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorProp?,
+	capture_background_image: _roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp?,
 }
 
 type _ShareAction_ParamsPartialFields = {
@@ -1235,10 +1241,67 @@ type _ShareAction_ParamsPartialFields = {
 	preview_scrim_opacity: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
 	show_preview_close_button: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
 	preview_close_button_corner: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	capture_background_color: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorProp?,
+	capture_background_image: _roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp?,
 }
 
 export type ShareAction_Params = typeof(setmetatable({} :: _ShareAction_ParamsFields, {} :: _ShareAction_ParamsImpl))
 type _ShareAction_ParamsMessage = proto.Message<ShareAction_Params, _ShareAction_ParamsPartialFields>
+
+type _SaveImageActionImpl = {
+	__index: _SaveImageActionImpl,
+	new: (fields: _SaveImageActionPartialFields?) -> SaveImageAction,
+	encode: (self: SaveImageAction) -> buffer,
+	decode: (input: buffer) -> SaveImageAction,
+	jsonEncode: (self: SaveImageAction) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> SaveImageAction,
+	descriptor: proto.Descriptor,
+}
+
+type _SaveImageActionFields = {
+	action_type: ActionType,
+	action_params: SaveImageAction_Params?,
+}
+
+type _SaveImageActionPartialFields = {
+	action_type: ActionType?,
+	action_params: SaveImageAction_Params?,
+}
+
+export type SaveImageAction = typeof(setmetatable({} :: _SaveImageActionFields, {} :: _SaveImageActionImpl))
+type _SaveImageActionMessage = proto.Message<SaveImageAction, _SaveImageActionPartialFields>
+
+type _SaveImageAction_ParamsImpl = {
+	__index: _SaveImageAction_ParamsImpl,
+	new: (fields: _SaveImageAction_ParamsPartialFields?) -> SaveImageAction_Params,
+	encode: (self: SaveImageAction_Params) -> buffer,
+	decode: (input: buffer) -> SaveImageAction_Params,
+	jsonEncode: (self: SaveImageAction_Params) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> SaveImageAction_Params,
+	descriptor: proto.Descriptor,
+}
+
+type _SaveImageAction_ParamsFields = {
+	image_share_template: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	entry_point_key: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	preview_scrim_opacity: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	show_preview_close_button: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	preview_close_button_corner: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _SaveImageAction_ParamsPartialFields = {
+	image_share_template: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	entry_point_key: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	preview_scrim_opacity: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	show_preview_close_button: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	preview_close_button_corner: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type SaveImageAction_Params = typeof(setmetatable(
+	{} :: _SaveImageAction_ParamsFields,
+	{} :: _SaveImageAction_ParamsImpl
+))
+type _SaveImageAction_ParamsMessage = proto.Message<SaveImageAction_Params, _SaveImageAction_ParamsPartialFields>
 
 type _OpenAbuseReportActionImpl = {
 	__index: _OpenAbuseReportActionImpl,
@@ -3817,6 +3880,64 @@ type _OpenGameItemDetailsAction_ParamsMessage = proto.Message<
 	_OpenGameItemDetailsAction_ParamsPartialFields
 >
 
+type _OpenParentalControlsPageActionImpl = {
+	__index: _OpenParentalControlsPageActionImpl,
+	new: (fields: _OpenParentalControlsPageActionPartialFields?) -> OpenParentalControlsPageAction,
+	encode: (self: OpenParentalControlsPageAction) -> buffer,
+	decode: (input: buffer) -> OpenParentalControlsPageAction,
+	jsonEncode: (self: OpenParentalControlsPageAction) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenParentalControlsPageAction,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenParentalControlsPageActionFields = {
+	action_type: ActionType,
+	action_params: OpenParentalControlsPageAction_Params?,
+}
+
+type _OpenParentalControlsPageActionPartialFields = {
+	action_type: ActionType?,
+	action_params: OpenParentalControlsPageAction_Params?,
+}
+
+export type OpenParentalControlsPageAction = typeof(setmetatable(
+	{} :: _OpenParentalControlsPageActionFields,
+	{} :: _OpenParentalControlsPageActionImpl
+))
+type _OpenParentalControlsPageActionMessage = proto.Message<
+	OpenParentalControlsPageAction,
+	_OpenParentalControlsPageActionPartialFields
+>
+
+type _OpenParentalControlsPageAction_ParamsImpl = {
+	__index: _OpenParentalControlsPageAction_ParamsImpl,
+	new: (fields: _OpenParentalControlsPageAction_ParamsPartialFields?) -> OpenParentalControlsPageAction_Params,
+	encode: (self: OpenParentalControlsPageAction_Params) -> buffer,
+	decode: (input: buffer) -> OpenParentalControlsPageAction_Params,
+	jsonEncode: (self: OpenParentalControlsPageAction_Params) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenParentalControlsPageAction_Params,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenParentalControlsPageAction_ParamsFields = {
+	page_key: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	page_params: _roblox_apppageplatform_shared_v1beta1_prop_types.StructProp?,
+}
+
+type _OpenParentalControlsPageAction_ParamsPartialFields = {
+	page_key: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	page_params: _roblox_apppageplatform_shared_v1beta1_prop_types.StructProp?,
+}
+
+export type OpenParentalControlsPageAction_Params = typeof(setmetatable(
+	{} :: _OpenParentalControlsPageAction_ParamsFields,
+	{} :: _OpenParentalControlsPageAction_ParamsImpl
+))
+type _OpenParentalControlsPageAction_ParamsMessage = proto.Message<
+	OpenParentalControlsPageAction_Params,
+	_OpenParentalControlsPageAction_ParamsPartialFields
+>
+
 type _ToggleGamePassVoteActionImpl = {
 	__index: _ToggleGamePassVoteActionImpl,
 	new: (fields: _ToggleGamePassVoteActionPartialFields?) -> ToggleGamePassVoteAction,
@@ -4212,6 +4333,7 @@ type _LaunchExperienceAction_ParamsFields = {
 	launch_source: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	experience_join_data: LaunchExperienceAction_ExperienceJoinData?,
 	check_playability_before_launch: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	has_shown_complete_iarc_rating: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
 }
 
 type _LaunchExperienceAction_ParamsPartialFields = {
@@ -4220,6 +4342,7 @@ type _LaunchExperienceAction_ParamsPartialFields = {
 	launch_source: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	experience_join_data: LaunchExperienceAction_ExperienceJoinData?,
 	check_playability_before_launch: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	has_shown_complete_iarc_rating: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
 }
 
 export type LaunchExperienceAction_Params = typeof(setmetatable(
@@ -8586,6 +8709,8 @@ type _ActionFields = {
 		| { type: "open_build_chat_with_prompt_action", value: OpenBuildChatWithPromptAction }
 		| { type: "open_build_inspiration_see_more_action", value: OpenBuildInspirationSeeMoreAction }
 		| { type: "open_game_item_details_action", value: OpenGameItemDetailsAction }
+		| { type: "open_parental_controls_page_action", value: OpenParentalControlsPageAction }
+		| { type: "save_image_action", value: SaveImageAction }
 	)?,
 	telemetry_handler: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	accessibility_label: _roblox_apppageplatform_shared_v1beta1_prop_types.StringFormat?,
@@ -8731,6 +8856,8 @@ type _ActionPartialFields = {
 		| { type: "open_build_chat_with_prompt_action", value: OpenBuildChatWithPromptAction }
 		| { type: "open_build_inspiration_see_more_action", value: OpenBuildInspirationSeeMoreAction }
 		| { type: "open_game_item_details_action", value: OpenGameItemDetailsAction }
+		| { type: "open_parental_controls_page_action", value: OpenParentalControlsPageAction }
+		| { type: "save_image_action", value: SaveImageAction }
 	)?,
 	telemetry_handler: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	accessibility_label: _roblox_apppageplatform_shared_v1beta1_prop_types.StringFormat?,
@@ -9130,6 +9257,8 @@ export type ActionType =
 	| "ACTION_TYPE_OPEN_BUILD_CHAT_WITH_PROMPT"
 	| "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE"
 	| "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS"
+	| "ACTION_TYPE_OPEN_PARENTAL_CONTROLS_PAGE"
+	| "ACTION_TYPE_SAVE_IMAGE"
 	| number -- Unknown
 
 do
@@ -14041,6 +14170,12 @@ do
 			preview_close_button_corner = if data == nil or data.preview_close_button_corner == nil
 				then nil
 				else data.preview_close_button_corner,
+			capture_background_color = if data == nil or data.capture_background_color == nil
+				then nil
+				else data.capture_background_color,
+			capture_background_image = if data == nil or data.capture_background_image == nil
+				then nil
+				else data.capture_background_image,
 		}, _ShareAction_ParamsImpl :: _ShareAction_ParamsImpl)
 	end
 
@@ -14087,6 +14222,18 @@ do
 		if self.preview_close_button_corner ~= nil then
 			local encoded = self.preview_close_button_corner:encode()
 			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.capture_background_color ~= nil then
+			local encoded = self.capture_background_color:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.capture_background_image ~= nil then
+			local encoded = self.capture_background_image:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -14148,6 +14295,18 @@ do
 					self.preview_close_button_corner =
 						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.capture_background_color =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.ColorProp.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.capture_background_image =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp.decode(value)
+					continue
 				end
 
 				local length
@@ -14201,6 +14360,14 @@ do
 
 		if self.preview_close_button_corner ~= nil then
 			output.previewCloseButtonCorner = self.preview_close_button_corner:jsonEncode()
+		end
+
+		if self.capture_background_color ~= nil then
+			output.captureBackgroundColor = self.capture_background_color:jsonEncode()
+		end
+
+		if self.capture_background_image ~= nil then
+			output.captureBackgroundImage = self.capture_background_image:jsonEncode()
 		end
 
 		return output
@@ -14278,6 +14445,30 @@ do
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.previewCloseButtonCorner)
 		end
 
+		if input.capture_background_color ~= nil then
+			self.capture_background_color =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ColorProp.jsonDecode(input.capture_background_color)
+		end
+
+		if input.captureBackgroundColor ~= nil then
+			self.capture_background_color =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ColorProp.jsonDecode(input.captureBackgroundColor)
+		end
+
+		if input.capture_background_image ~= nil then
+			self.capture_background_image =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp.jsonDecode(
+					input.capture_background_image
+				)
+		end
+
+		if input.captureBackgroundImage ~= nil then
+			self.capture_background_image =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp.jsonDecode(
+					input.captureBackgroundImage
+				)
+		end
+
 		return self
 	end
 
@@ -14289,6 +14480,372 @@ do
 	messages.ShareAction_Params = _ShareAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.ShareAction_Params)
+end
+
+do
+	local _SaveImageActionImpl = {}
+	_SaveImageActionImpl.__index = _SaveImageActionImpl
+
+	function _SaveImageActionImpl.new(data: _SaveImageActionPartialFields?): SaveImageAction
+		return setmetatable({
+			action_type = if data == nil or data.action_type == nil
+				then assert(messages.ActionType.fromNumber(0), "Enum has no 0 default")
+				else data.action_type,
+			action_params = if data == nil or data.action_params == nil then nil else data.action_params,
+		}, _SaveImageActionImpl :: _SaveImageActionImpl)
+	end
+
+	function _SaveImageActionImpl.encode(self: SaveImageAction): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.ActionType.toNumber(self.action_type :: any))
+		end
+
+		if self.action_params ~= nil then
+			local encoded = self.action_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _SaveImageActionImpl.decode(input: buffer): SaveImageAction
+		local self = _SaveImageActionImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 1 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.action_type = (messages.ActionType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.action_params = messages.SaveImageAction_Params.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _SaveImageActionImpl.jsonEncode(self: SaveImageAction): any
+		local output = {}
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output.actionType = if typeof(self.action_type) == "number"
+				then self.action_type
+				else messages.ActionType.toNumber(self.action_type :: any)
+		end
+
+		if self.action_params ~= nil then
+			output.actionParams = self.action_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _SaveImageActionImpl.jsonDecode(input: { [string]: any }): SaveImageAction
+		local self = _SaveImageActionImpl.new()
+
+		if input.action_type ~= nil then
+			self.action_type = if typeof(input.action_type) == "number"
+				then (messages.ActionType.fromNumber(input.action_type) or input.action_type)
+				else (messages.ActionType.fromName(input.action_type) or input.action_type)
+		end
+
+		if input.actionType ~= nil then
+			self.action_type = if typeof(input.actionType) == "number"
+				then (messages.ActionType.fromNumber(input.actionType) or input.actionType)
+				else (messages.ActionType.fromName(input.actionType) or input.actionType)
+		end
+
+		if input.action_params ~= nil then
+			self.action_params = messages.SaveImageAction_Params.jsonDecode(input.action_params)
+		end
+
+		if input.actionParams ~= nil then
+			self.action_params = messages.SaveImageAction_Params.jsonDecode(input.actionParams)
+		end
+
+		return self
+	end
+
+	_SaveImageActionImpl.descriptor = {
+		name = "SaveImageAction",
+		fullName = "roblox.apppageplatform.shared.v1beta1.SaveImageAction",
+	}
+
+	messages.SaveImageAction = _SaveImageActionImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.SaveImageAction)
+end
+
+do
+	local _SaveImageAction_ParamsImpl = {}
+	_SaveImageAction_ParamsImpl.__index = _SaveImageAction_ParamsImpl
+
+	function _SaveImageAction_ParamsImpl.new(data: _SaveImageAction_ParamsPartialFields?): SaveImageAction_Params
+		return setmetatable({
+			image_share_template = if data == nil or data.image_share_template == nil
+				then nil
+				else data.image_share_template,
+			entry_point_key = if data == nil or data.entry_point_key == nil then nil else data.entry_point_key,
+			preview_scrim_opacity = if data == nil or data.preview_scrim_opacity == nil
+				then nil
+				else data.preview_scrim_opacity,
+			show_preview_close_button = if data == nil or data.show_preview_close_button == nil
+				then nil
+				else data.show_preview_close_button,
+			preview_close_button_corner = if data == nil or data.preview_close_button_corner == nil
+				then nil
+				else data.preview_close_button_corner,
+		}, _SaveImageAction_ParamsImpl :: _SaveImageAction_ParamsImpl)
+	end
+
+	function _SaveImageAction_ParamsImpl.encode(self: SaveImageAction_Params): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.image_share_template ~= nil then
+			local encoded = self.image_share_template:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.entry_point_key ~= nil then
+			local encoded = self.entry_point_key:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.preview_scrim_opacity ~= nil then
+			local encoded = self.preview_scrim_opacity:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.show_preview_close_button ~= nil then
+			local encoded = self.show_preview_close_button:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.preview_close_button_corner ~= nil then
+			local encoded = self.preview_close_button_corner:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _SaveImageAction_ParamsImpl.decode(input: buffer): SaveImageAction_Params
+		local self = _SaveImageAction_ParamsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.image_share_template =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.entry_point_key = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.preview_scrim_opacity =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.show_preview_close_button =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.preview_close_button_corner =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _SaveImageAction_ParamsImpl.jsonEncode(self: SaveImageAction_Params): any
+		local output = {}
+
+		if self.image_share_template ~= nil then
+			output.imageShareTemplate = self.image_share_template:jsonEncode()
+		end
+
+		if self.entry_point_key ~= nil then
+			output.entryPointKey = self.entry_point_key:jsonEncode()
+		end
+
+		if self.preview_scrim_opacity ~= nil then
+			output.previewScrimOpacity = self.preview_scrim_opacity:jsonEncode()
+		end
+
+		if self.show_preview_close_button ~= nil then
+			output.showPreviewCloseButton = self.show_preview_close_button:jsonEncode()
+		end
+
+		if self.preview_close_button_corner ~= nil then
+			output.previewCloseButtonCorner = self.preview_close_button_corner:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _SaveImageAction_ParamsImpl.jsonDecode(input: { [string]: any }): SaveImageAction_Params
+		local self = _SaveImageAction_ParamsImpl.new()
+
+		if input.image_share_template ~= nil then
+			self.image_share_template =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.image_share_template)
+		end
+
+		if input.imageShareTemplate ~= nil then
+			self.image_share_template =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.imageShareTemplate)
+		end
+
+		if input.entry_point_key ~= nil then
+			self.entry_point_key =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.entry_point_key)
+		end
+
+		if input.entryPointKey ~= nil then
+			self.entry_point_key =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.entryPointKey)
+		end
+
+		if input.preview_scrim_opacity ~= nil then
+			self.preview_scrim_opacity =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(input.preview_scrim_opacity)
+		end
+
+		if input.previewScrimOpacity ~= nil then
+			self.preview_scrim_opacity =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(input.previewScrimOpacity)
+		end
+
+		if input.show_preview_close_button ~= nil then
+			self.show_preview_close_button =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.show_preview_close_button)
+		end
+
+		if input.showPreviewCloseButton ~= nil then
+			self.show_preview_close_button =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.showPreviewCloseButton)
+		end
+
+		if input.preview_close_button_corner ~= nil then
+			self.preview_close_button_corner = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(
+				input.preview_close_button_corner
+			)
+		end
+
+		if input.previewCloseButtonCorner ~= nil then
+			self.preview_close_button_corner =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.previewCloseButtonCorner)
+		end
+
+		return self
+	end
+
+	_SaveImageAction_ParamsImpl.descriptor = {
+		name = "SaveImageAction_Params",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Params",
+	}
+
+	messages.SaveImageAction_Params = _SaveImageAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.SaveImageAction_Params)
 end
 
 do
@@ -27519,6 +28076,284 @@ do
 end
 
 do
+	local _OpenParentalControlsPageActionImpl = {}
+	_OpenParentalControlsPageActionImpl.__index = _OpenParentalControlsPageActionImpl
+
+	function _OpenParentalControlsPageActionImpl.new(
+		data: _OpenParentalControlsPageActionPartialFields?
+	): OpenParentalControlsPageAction
+		return setmetatable({
+			action_type = if data == nil or data.action_type == nil
+				then assert(messages.ActionType.fromNumber(0), "Enum has no 0 default")
+				else data.action_type,
+			action_params = if data == nil or data.action_params == nil then nil else data.action_params,
+		}, _OpenParentalControlsPageActionImpl :: _OpenParentalControlsPageActionImpl)
+	end
+
+	function _OpenParentalControlsPageActionImpl.encode(self: OpenParentalControlsPageAction): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.ActionType.toNumber(self.action_type :: any))
+		end
+
+		if self.action_params ~= nil then
+			local encoded = self.action_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenParentalControlsPageActionImpl.decode(input: buffer): OpenParentalControlsPageAction
+		local self = _OpenParentalControlsPageActionImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 1 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.action_type = (messages.ActionType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.action_params = messages.OpenParentalControlsPageAction_Params.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenParentalControlsPageActionImpl.jsonEncode(self: OpenParentalControlsPageAction): any
+		local output = {}
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output.actionType = if typeof(self.action_type) == "number"
+				then self.action_type
+				else messages.ActionType.toNumber(self.action_type :: any)
+		end
+
+		if self.action_params ~= nil then
+			output.actionParams = self.action_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenParentalControlsPageActionImpl.jsonDecode(input: { [string]: any }): OpenParentalControlsPageAction
+		local self = _OpenParentalControlsPageActionImpl.new()
+
+		if input.action_type ~= nil then
+			self.action_type = if typeof(input.action_type) == "number"
+				then (messages.ActionType.fromNumber(input.action_type) or input.action_type)
+				else (messages.ActionType.fromName(input.action_type) or input.action_type)
+		end
+
+		if input.actionType ~= nil then
+			self.action_type = if typeof(input.actionType) == "number"
+				then (messages.ActionType.fromNumber(input.actionType) or input.actionType)
+				else (messages.ActionType.fromName(input.actionType) or input.actionType)
+		end
+
+		if input.action_params ~= nil then
+			self.action_params = messages.OpenParentalControlsPageAction_Params.jsonDecode(input.action_params)
+		end
+
+		if input.actionParams ~= nil then
+			self.action_params = messages.OpenParentalControlsPageAction_Params.jsonDecode(input.actionParams)
+		end
+
+		return self
+	end
+
+	_OpenParentalControlsPageActionImpl.descriptor = {
+		name = "OpenParentalControlsPageAction",
+		fullName = "roblox.apppageplatform.shared.v1beta1.OpenParentalControlsPageAction",
+	}
+
+	messages.OpenParentalControlsPageAction = _OpenParentalControlsPageActionImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenParentalControlsPageAction)
+end
+
+do
+	local _OpenParentalControlsPageAction_ParamsImpl = {}
+	_OpenParentalControlsPageAction_ParamsImpl.__index = _OpenParentalControlsPageAction_ParamsImpl
+
+	function _OpenParentalControlsPageAction_ParamsImpl.new(
+		data: _OpenParentalControlsPageAction_ParamsPartialFields?
+	): OpenParentalControlsPageAction_Params
+		return setmetatable({
+			page_key = if data == nil or data.page_key == nil then nil else data.page_key,
+			page_params = if data == nil or data.page_params == nil then nil else data.page_params,
+		}, _OpenParentalControlsPageAction_ParamsImpl :: _OpenParentalControlsPageAction_ParamsImpl)
+	end
+
+	function _OpenParentalControlsPageAction_ParamsImpl.encode(self: OpenParentalControlsPageAction_Params): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.page_key ~= nil then
+			local encoded = self.page_key:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.page_params ~= nil then
+			local encoded = self.page_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenParentalControlsPageAction_ParamsImpl.decode(input: buffer): OpenParentalControlsPageAction_Params
+		local self = _OpenParentalControlsPageAction_ParamsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.page_key = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.page_params = _roblox_apppageplatform_shared_v1beta1_prop_types.StructProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenParentalControlsPageAction_ParamsImpl.jsonEncode(self: OpenParentalControlsPageAction_Params): any
+		local output = {}
+
+		if self.page_key ~= nil then
+			output.pageKey = self.page_key:jsonEncode()
+		end
+
+		if self.page_params ~= nil then
+			output.pageParams = self.page_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenParentalControlsPageAction_ParamsImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenParentalControlsPageAction_Params
+		local self = _OpenParentalControlsPageAction_ParamsImpl.new()
+
+		if input.page_key ~= nil then
+			self.page_key = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.page_key)
+		end
+
+		if input.pageKey ~= nil then
+			self.page_key = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.pageKey)
+		end
+
+		if input.page_params ~= nil then
+			self.page_params =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StructProp.jsonDecode(input.page_params)
+		end
+
+		if input.pageParams ~= nil then
+			self.page_params = _roblox_apppageplatform_shared_v1beta1_prop_types.StructProp.jsonDecode(input.pageParams)
+		end
+
+		return self
+	end
+
+	_OpenParentalControlsPageAction_ParamsImpl.descriptor = {
+		name = "OpenParentalControlsPageAction_Params",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Params",
+	}
+
+	messages.OpenParentalControlsPageAction_Params = _OpenParentalControlsPageAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenParentalControlsPageAction_Params)
+end
+
+do
 	local _ToggleGamePassVoteActionImpl = {}
 	_ToggleGamePassVoteActionImpl.__index = _ToggleGamePassVoteActionImpl
 
@@ -29422,6 +30257,9 @@ do
 			check_playability_before_launch = if data == nil or data.check_playability_before_launch == nil
 				then nil
 				else data.check_playability_before_launch,
+			has_shown_complete_iarc_rating = if data == nil or data.has_shown_complete_iarc_rating == nil
+				then nil
+				else data.has_shown_complete_iarc_rating,
 		}, _LaunchExperienceAction_ParamsImpl :: _LaunchExperienceAction_ParamsImpl)
 	end
 
@@ -29456,6 +30294,12 @@ do
 		if self.check_playability_before_launch ~= nil then
 			local encoded = self.check_playability_before_launch:encode()
 			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.has_shown_complete_iarc_rating ~= nil then
+			local encoded = self.has_shown_complete_iarc_rating:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -29504,6 +30348,12 @@ do
 					self.check_playability_before_launch =
 						_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
 					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.has_shown_complete_iarc_rating =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
 				end
 
 				local length
@@ -29549,6 +30399,10 @@ do
 
 		if self.check_playability_before_launch ~= nil then
 			output.checkPlayabilityBeforeLaunch = self.check_playability_before_launch:jsonEncode()
+		end
+
+		if self.has_shown_complete_iarc_rating ~= nil then
+			output.hasShownCompleteIarcRating = self.has_shown_complete_iarc_rating:jsonEncode()
 		end
 
 		return output
@@ -29606,6 +30460,17 @@ do
 				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(
 					input.checkPlayabilityBeforeLaunch
 				)
+		end
+
+		if input.has_shown_complete_iarc_rating ~= nil then
+			self.has_shown_complete_iarc_rating = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(
+				input.has_shown_complete_iarc_rating
+			)
+		end
+
+		if input.hasShownCompleteIarcRating ~= nil then
+			self.has_shown_complete_iarc_rating =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.hasShownCompleteIarcRating)
 		end
 
 		return self
@@ -51523,6 +52388,14 @@ do
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 133, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "open_parental_controls_page_action" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 134, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "save_image_action" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 138, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
 		end
 
@@ -52513,6 +53386,19 @@ do
 						value = messages.OpenGameItemDetailsAction.decode(value),
 					}
 					continue
+				elseif field == 134 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "open_parental_controls_page_action",
+						value = messages.OpenParentalControlsPageAction.decode(value),
+					}
+					continue
+				elseif field == 138 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "save_image_action", value = messages.SaveImageAction.decode(value) }
+					continue
 				elseif field == 1000 then
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
@@ -52828,6 +53714,10 @@ do
 				output.openBuildInspirationSeeMoreAction = self.kind.value:jsonEncode()
 			elseif self.kind.type == "open_game_item_details_action" then
 				output.openGameItemDetailsAction = self.kind.value:jsonEncode()
+			elseif self.kind.type == "open_parental_controls_page_action" then
+				output.openParentalControlsPageAction = self.kind.value:jsonEncode()
+			elseif self.kind.type == "save_image_action" then
+				output.saveImageAction = self.kind.value:jsonEncode()
 			end
 		end
 
@@ -54787,6 +55677,30 @@ do
 			}
 		end
 
+		if input.open_parental_controls_page_action ~= nil then
+			self.kind = {
+				type = "open_parental_controls_page_action",
+				value = messages.OpenParentalControlsPageAction.jsonDecode(input.open_parental_controls_page_action),
+			}
+		end
+
+		if input.openParentalControlsPageAction ~= nil then
+			self.kind = {
+				type = "open_parental_controls_page_action",
+				value = messages.OpenParentalControlsPageAction.jsonDecode(input.openParentalControlsPageAction),
+			}
+		end
+
+		if input.save_image_action ~= nil then
+			self.kind =
+				{ type = "save_image_action", value = messages.SaveImageAction.jsonDecode(input.save_image_action) }
+		end
+
+		if input.saveImageAction ~= nil then
+			self.kind =
+				{ type = "save_image_action", value = messages.SaveImageAction.jsonDecode(input.saveImageAction) }
+		end
+
 		if input.telemetry_handler ~= nil then
 			self.telemetry_handler =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.telemetry_handler)
@@ -56287,6 +57201,10 @@ messages.ActionType = {
 			return "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE"
 		elseif value == 133 then
 			return "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS"
+		elseif value == 134 then
+			return "ACTION_TYPE_OPEN_PARENTAL_CONTROLS_PAGE"
+		elseif value == 138 then
+			return "ACTION_TYPE_SAVE_IMAGE"
 		else
 			return nil
 		end
@@ -56561,6 +57479,10 @@ messages.ActionType = {
 			return 132
 		elseif self == "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS" then
 			return 133
+		elseif self == "ACTION_TYPE_OPEN_PARENTAL_CONTROLS_PAGE" then
+			return 134
+		elseif self == "ACTION_TYPE_SAVE_IMAGE" then
+			return 138
 		else
 			return self
 		end
@@ -56835,6 +57757,10 @@ messages.ActionType = {
 			return "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE"
 		elseif name == "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS" then
 			return "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS"
+		elseif name == "ACTION_TYPE_OPEN_PARENTAL_CONTROLS_PAGE" then
+			return "ACTION_TYPE_OPEN_PARENTAL_CONTROLS_PAGE"
+		elseif name == "ACTION_TYPE_SAVE_IMAGE" then
+			return "ACTION_TYPE_SAVE_IMAGE"
 		else
 			return nil
 		end
@@ -56875,6 +57801,8 @@ return {
 	ShareAction = messages.ShareAction,
 	ShareAction_ShareLinkData = messages.ShareAction_ShareLinkData,
 	ShareAction_Params = messages.ShareAction_Params,
+	SaveImageAction = messages.SaveImageAction,
+	SaveImageAction_Params = messages.SaveImageAction_Params,
 	OpenAbuseReportAction = messages.OpenAbuseReportAction,
 	OpenAbuseReportAction_Params = messages.OpenAbuseReportAction_Params,
 	RemoveBadgeFromInventoryAction = messages.RemoveBadgeFromInventoryAction,
@@ -56965,6 +57893,8 @@ return {
 	OpenGroupPaneAction_Params = messages.OpenGroupPaneAction_Params,
 	OpenGameItemDetailsAction = messages.OpenGameItemDetailsAction,
 	OpenGameItemDetailsAction_Params = messages.OpenGameItemDetailsAction_Params,
+	OpenParentalControlsPageAction = messages.OpenParentalControlsPageAction,
+	OpenParentalControlsPageAction_Params = messages.OpenParentalControlsPageAction_Params,
 	ToggleGamePassVoteAction = messages.ToggleGamePassVoteAction,
 	ToggleGamePassVoteAction_Params = messages.ToggleGamePassVoteAction_Params,
 	RemoveGamePassFromInventoryAction = messages.RemoveGamePassFromInventoryAction,

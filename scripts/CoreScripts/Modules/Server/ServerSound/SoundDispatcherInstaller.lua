@@ -25,11 +25,7 @@ local function LoadScript(name, parent)
 	local originalModule = script.Parent:WaitForChild(name)
 	local script = Instance.new("Script")
 	script.Name = name
-	if ServerUtil.getFFlagServerCoreScriptSourceCode() then
-		script.Source = ServerUtil.getSourceForServerScript(originalModule)
-	else
-		script.Source = originalModule.Source
-	end
+	script.Source = ServerUtil.getSourceForServerScript(originalModule)
 	script.Parent = parent
 	return script
 end

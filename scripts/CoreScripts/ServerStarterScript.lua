@@ -41,9 +41,7 @@ assert(RobloxGui ~= nil, "RobloxGui should exist")
 local ServerUtil = require(RobloxGui.Modules.Server.ServerUtil)
 local getServerArchitectureSuffix = require(RobloxGui.Modules.Server.getServerArchitectureSuffix)
 
-if ServerUtil.getFFlagServerCoreScriptSourceCode() then
-	ServerUtil.initSourceCodeFolder()
-end
+ServerUtil.initSourceCodeFolder()
 
 --[[ Add Server CoreScript ]]
 --

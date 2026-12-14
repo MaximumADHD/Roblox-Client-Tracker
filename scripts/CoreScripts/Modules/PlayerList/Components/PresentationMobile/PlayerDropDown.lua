@@ -42,8 +42,6 @@ local PlayerList = Components.Parent
 local ClosePlayerDropDown = require(PlayerList.Actions.ClosePlayerDropDown)
 local SetPlayerListVisibility = require(PlayerList.Actions.SetPlayerListVisibility)
 local FFlagPlayerListReduceRerenders = require(PlayerList.Flags.FFlagPlayerListReduceRerenders)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
-
 local UnblockPlayer = require(PlayerList.Thunks.UnblockPlayer)
 local RequestFriendship = require(PlayerList.Thunks.RequestFriendship)
 local SetPlayerIsBlocked = require(PlayerList.Actions.SetPlayerIsBlocked)
@@ -51,7 +49,6 @@ local SetPlayerIsBlocked = require(PlayerList.Actions.SetPlayerIsBlocked)
 local PlayerDropDown = Roact.PureComponent:extend("PlayerDropDown")
 
 local FFlagStandardizeSafetyIcon = require(CorePackages.Workspace.Packages.SharedFlags).FFlagStandardizeSafetyIcon
-local FFlagAllowDisplayingFoundationIconsForDropdown = require(PlayerList.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
 
 PlayerDropDown.validateProps = t.strictInterface({
 	contentsVisible = t.boolean,
@@ -161,13 +158,11 @@ function PlayerDropDown:createBlockButton(playerRelationship)
 					onBlockingSuccess = function()
 						self.props.blockPlayerSuccess(selectedPlayer)
 					end,
-					onBlockingModalClose = if FFlagAddNewPlayerListMobileFocusNav
-						then function()
-							if self.props.isUsingGamepad then
-									self.props.focusGuiObject(self.buttonsContainerRef.current)
-								end
-							end
-						else nil,
+					onBlockingModalClose = function()
+						if self.props.isUsingGamepad then
+							self.props.focusGuiObject(self.buttonsContainerRef.current)
+						end
+					end,
 				})
 			end
 		end,
@@ -176,7 +171,7 @@ end
 
 function PlayerDropDown:createReportButton()
 	local selectedPlayer = self.props.selectedPlayer
-	local reportIcon = if FFlagStandardizeSafetyIcon and FFlagAllowDisplayingFoundationIconsForDropdown then
+	local reportIcon = if FFlagStandardizeSafetyIcon then
 		"Flag"
 	else
 		Images["icons/actions/feedback"]
@@ -286,11 +281,11 @@ function PlayerDropDown:render()
 			AutoButtonColor = false,
 			Active = self.props.isVisible,
 			Image = "",
-			SelectionGroup = if FFlagAddNewPlayerListMobileFocusNav then true else nil,
-			SelectionBehaviorUp = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorDown = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorLeft = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorRight = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
+			SelectionGroup = true,
+			SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 			[Roact.Event.Activated] = self.props.closeDropDown,
 			[Roact.Ref] = self.imageButtonRef,
 		}, {
@@ -301,7 +296,7 @@ function PlayerDropDown:render()
 				Size = UDim2.new(0, layoutValues.PlayerDropDownSizeXMobile, 0, dropDownHeight),
 				BackgroundTransparency = 1,
 				ClipsDescendants = true,
-				[Roact.Ref] = if FFlagAddNewPlayerListMobileFocusNav then self.buttonsContainerRef else nil,
+				[Roact.Ref] = self.buttonsContainerRef,
 			}, dropDownButtons),
 		})
 	end)
@@ -333,18 +328,9 @@ function PlayerDropDown:didUpdate(previousProps, previousState)
 	self.transparencyMotor:setGoal(Otter.spring(self:getTransparency(), MOTOR_OPTIONS))
 	self.buttonTransparencyMotor:setGoal(Otter.spring(self:getButtonTransparency(), MOTOR_OPTIONS))
 
-	if FFlagAddNewPlayerListMobileFocusNav then
-		if self.props.isUsingGamepad and (previousState.contentVisible ~= self.state.contentVisible or not self.props.focusedGuiObject) then
-			if self.state.contentVisible and self.buttonsContainerRef.current then
-				self.props.focusGuiObject(self.buttonsContainerRef.current)
-				if not FFlagAddNewPlayerListMobileFocusNav then
-					self.buttonsContainerRef.current.SelectionGroup = true
-					self.buttonsContainerRef.current.SelectionBehaviorUp = Enum.SelectionBehavior.Stop
-					self.buttonsContainerRef.current.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
-					self.buttonsContainerRef.current.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
-					self.buttonsContainerRef.current.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
-				end
-			end
+	if self.props.isUsingGamepad and (previousState.contentVisible ~= self.state.contentVisible or not self.props.focusedGuiObject) then
+		if self.state.contentVisible and self.buttonsContainerRef.current then
+			self.props.focusGuiObject(self.buttonsContainerRef.current)
 		end
 	end
 end
@@ -372,7 +358,7 @@ local function mapStateToProps(state)
 		playerRelationship = selectedPlayer and state.playerRelationship[selectedPlayer.UserId],
 		inspectMenuEnabled = state.displayOptions.inspectMenuEnabled,
 		isTenFootInterface = state.displayOptions.isTenFootInterface,
-		isUsingGamepad = if FFlagAddNewPlayerListMobileFocusNav then state.displayOptions.isUsingGamepad else nil,
+		isUsingGamepad = state.displayOptions.isUsingGamepad,
 		subjectToChinaPolicies = state.displayOptions.subjectToChinaPolicies,
 		preferredTransparency = state.settings.preferredTransparency,
 	}

@@ -21,7 +21,6 @@ type IconSize = IconSize.IconSize
 local Radius = require(Foundation.Enums.Radius)
 type Radius = Radius.Radius
 
-local Flags = require(Foundation.Utility.Flags)
 local composeStyleVariant = require(Foundation.Utility.composeStyleVariant)
 local getInputVariantsFactory = require(Foundation.Components.InputField.getInputVariantsFactory)
 type VariantProps = composeStyleVariant.VariantProps
@@ -93,7 +92,7 @@ end
 local function variantsFactory(tokens: Tokens)
 	local common = {
 		container = {
-			fgStyle = if Flags.FoundationFixColorOnScrubbableNumberInput then tokens.Color.Shift.Shift_200 else nil,
+			fgStyle = tokens.Color.Shift.Shift_200,
 			strokeStyle = tokens.Color.Stroke.Emphasis,
 			strokeThickness = tokens.Stroke.Standard,
 			tag = "row",

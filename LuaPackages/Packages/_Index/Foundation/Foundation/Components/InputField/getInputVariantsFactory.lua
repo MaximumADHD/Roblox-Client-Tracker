@@ -27,8 +27,6 @@ type VariantProps = composeStyleVariant.VariantProps
 local Tokens = require(Foundation.Providers.Style.Tokens)
 type Tokens = Tokens.Tokens
 
-local Flags = require(Foundation.Utility.Flags)
-
 type InputVariantProps = {
 	container: {
 		fgStyle: ColorStyleValue?,
@@ -42,7 +40,7 @@ type InputVariantProps = {
 local function getInputVariantsFactory(tokens: Tokens)
 	local common: InputVariantProps = {
 		container = {
-			fgStyle = if Flags.FoundationFixColorOnScrubbableNumberInput then tokens.Color.Shift.Shift_200 else nil,
+			fgStyle = tokens.Color.Shift.Shift_200,
 			strokeStyle = tokens.Color.Stroke.Emphasis,
 			strokeThickness = tokens.Stroke.Standard,
 		},
@@ -59,9 +57,7 @@ local function getInputVariantsFactory(tokens: Tokens)
 		[InputVariant.Standard] = {},
 		[InputVariant.Contrast] = {
 			container = {
-				fgStyle = if Flags.FoundationFixColorOnScrubbableNumberInput
-					then tokens.Color.Shift.Shift_300
-					else nil :: never,
+				fgStyle = tokens.Color.Shift.Shift_300,
 				bgStyle = tokens.Color.Shift.Shift_200,
 				strokeStyle = Dash.None,
 			},

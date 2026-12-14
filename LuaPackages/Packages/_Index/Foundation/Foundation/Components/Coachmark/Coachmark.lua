@@ -7,6 +7,9 @@ type ReactNode = React.ReactNode
 
 local Constants = require(Foundation.Constants)
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local Button = require(Foundation.Components.Button)
 local ButtonGroup = require(Foundation.Components.ButtonGroup)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
@@ -101,6 +104,7 @@ local function stepsText(current: number, total: number)
 	return Translator:FormatByKey("CommonUI.Controls.Label.PageCount", { current = current, total = total })
 end
 
+-- selene: allow(high_cyclomatic_complexity) -- remove this when FoundationEducationalTooltipRefresh is cleaned up
 local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObject>?)
 	local props = withDefaults(coachmarkProps, defaultProps)
 	local tokens = useTokens()
@@ -108,17 +112,7 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 		if Flags.FoundationEducationalTooltipRefresh then Constants.TOOLTIP_MAX_WIDTH else MAX_WIDTH_DEPRECATED
 	)
 	local scaledMinWidth = useScaledValue(MIN_WIDTH)
-	local minXSize = if Flags.FoundationEducationalTooltipMinMediaWidth
-		then if props.media then scaledMinWidth else tokens.Size.Size_3000
-		else scaledMinWidth
-	-- Size constraint for text elements when close affordance is present
-	local textSizeConstraint = if Flags.FoundationEducationalTooltipMinMediaWidth
-		then nil
-		else if props.onClose
-			then {
-				MaxSize = Vector2.new(maxXSize - tokens.Size.Size_1200, math.huge),
-			}
-			else nil
+	local minXSize = if props.media then scaledMinWidth else tokens.Size.Size_3000
 
 	local actionButtons = React.useMemo(function(): { ButtonGroupItem | React.Node }
 		local items: { ButtonGroupItem | React.Node } = {}
@@ -149,9 +143,7 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 		return items
 	end, { props.actions, props.testId } :: { unknown })
 
-	local needsCloseAffordancePadding = if Flags.FoundationEducationalTooltipMinMediaWidth
-		then props.onClose and not props.media
-		else nil
+	local needsCloseAffordancePadding = props.onClose and not props.media
 	local isBodyOnlyContent = if Flags.FoundationEducationalTooltipBodyOnlyContentLayout
 		then props.title == ""
 			and props.text ~= nil
@@ -209,15 +201,26 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 				}, {
 					CloseAffordanceContainer = if props.onClose
 						then React.createElement("Folder", {}, {
-							CloseAffordance = React.createElement(CloseAffordance, {
-								onActivated = props.onClose,
-								size = InputSize.Small,
-								variant = CloseAffordanceVariant.Utility,
-								Position = UDim2.new(1, -tokens.Padding.Small, 0, tokens.Padding.Small),
-								AnchorPoint = Vector2.new(1, 0), -- Top-right anchor
-								ZIndex = 2,
-								testId = `{props.testId}--close-affordance`,
-							}),
+							CloseAffordance = if Flags.FoundationDeprecateCloseAffordance
+								then React.createElement(ActionAffordance, {
+									onActivated = props.onClose,
+									action = ActionAffordanceAction.Dismiss,
+									size = InputSize.Small,
+									variant = ActionAffordanceVariant.Utility,
+									Position = UDim2.new(1, -tokens.Padding.Small, 0, tokens.Padding.Small),
+									AnchorPoint = Vector2.new(1, 0),
+									ZIndex = 2,
+									testId = `{props.testId}--close-affordance`,
+								})
+								else React.createElement(CloseAffordance, {
+									onActivated = props.onClose,
+									size = InputSize.Small,
+									variant = CloseAffordanceVariant.Utility,
+									Position = UDim2.new(1, -tokens.Padding.Small, 0, tokens.Padding.Small),
+									AnchorPoint = Vector2.new(1, 0), -- Top-right anchor
+									ZIndex = 2,
+									testId = `{props.testId}--close-affordance`,
+								}),
 						})
 						else nil,
 					Media = if props.media
@@ -228,24 +231,20 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 						else nil,
 					ContentSection = React.createElement(View, {
 						LayoutOrder = 2,
-						tag = if Flags.FoundationEducationalTooltipMinMediaWidth
-							then {
-								[if Flags.FoundationEducationalTooltipRefresh
-									then "col auto-xy"
-									else "col gap-xsmall auto-xy"] = if Flags.FoundationEducationalTooltipBodyOnlyContentLayout
-									then not isBodyOnlyContent
-									else true,
-								["col align-y-center auto-xy"] = if Flags.FoundationEducationalTooltipBodyOnlyContentLayout
-									then isBodyOnlyContent
-									else false,
-								[if Flags.FoundationEducationalTooltipRefresh
-									then "padding-medium"
-									else "padding-x-medium padding-bottom-xsmall padding-top-medium"] = not needsCloseAffordancePadding
-									and not isBodyOnlyContent,
-							}
-							else if Flags.FoundationEducationalTooltipRefresh
-								then "col auto-xy padding-medium"
-								else "col gap-xsmall auto-xy padding-x-medium padding-bottom-xsmall padding-top-medium",
+						tag = {
+							[if Flags.FoundationEducationalTooltipRefresh
+								then "col auto-xy"
+								else "col gap-xsmall auto-xy"] = if Flags.FoundationEducationalTooltipBodyOnlyContentLayout
+								then not isBodyOnlyContent
+								else true,
+							["col align-y-center auto-xy"] = if Flags.FoundationEducationalTooltipBodyOnlyContentLayout
+								then isBodyOnlyContent
+								else false,
+							[if Flags.FoundationEducationalTooltipRefresh
+								then "padding-medium"
+								else "padding-x-medium padding-bottom-xsmall padding-top-medium"] = not needsCloseAffordancePadding
+								and not isBodyOnlyContent,
+						},
 						padding = if isBodyOnlyContent
 							then {
 								top = UDim.new(0, tokens.Padding.Small),
@@ -256,8 +255,7 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 									if needsCloseAffordancePadding then tokens.Size.Size_1200 else tokens.Padding.Medium
 								),
 							}
-							else if Flags.FoundationEducationalTooltipMinMediaWidth
-									and needsCloseAffordancePadding
+							else if needsCloseAffordancePadding
 								then {
 									top = UDim.new(0, tokens.Padding.Medium),
 									bottom = UDim.new(
@@ -282,9 +280,6 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 								tag = if Flags.FoundationEducationalTooltipRefresh
 									then "auto-xy text-caption-medium text-align-x-left text-truncate-end content-inverse-default"
 									else "auto-xy text-label-small text-align-x-left text-truncate-end content-inverse-default",
-								sizeConstraint = if Flags.FoundationEducationalTooltipMinMediaWidth
-									then nil
-									else textSizeConstraint,
 								testId = `{props.testId}--step-indicator`,
 							})
 							else nil,
@@ -293,9 +288,6 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 								LayoutOrder = 2,
 								Text = props.title,
 								tag = "auto-xy text-title-large text-align-x-left text-truncate-split content-inverse-emphasis",
-								sizeConstraint = if Flags.FoundationEducationalTooltipMinMediaWidth
-									then nil
-									else textSizeConstraint,
 								testId = `{props.testId}--header`,
 							})
 							else nil,
@@ -303,15 +295,9 @@ local function Coachmark(coachmarkProps: CoachmarkProps, ref: React.Ref<GuiObjec
 							then React.createElement(Text, {
 								LayoutOrder = 3,
 								Text = props.text,
-								tag = if Flags.FoundationEducationalTooltipMinMediaWidth
-									then "auto-xy text-body-medium text-wrap text-align-x-left content-inverse-default"
-									else "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-inverse-default",
+								tag = "auto-xy text-body-medium text-wrap text-align-x-left content-inverse-default",
 								padding = if Flags.FoundationEducationalTooltipRefresh
-									then if Flags.FoundationEducationalTooltipMinMediaWidth
-										then if props.title ~= ""
-											then { top = UDim.new(0, tokens.Size.Size_100) }
-											else nil
-										else { top = UDim.new(0, tokens.Size.Size_100) }
+									then if props.title ~= "" then { top = UDim.new(0, tokens.Size.Size_100) } else nil
 									else nil,
 								testId = `{props.testId}--text`,
 							})

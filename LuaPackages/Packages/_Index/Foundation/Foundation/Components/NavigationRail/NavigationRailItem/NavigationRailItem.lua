@@ -14,6 +14,7 @@ local SectionHeader = require(script.Parent.SectionHeader)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local getIndicatorRing = require(script.Parent.getIndicatorRing)
+local useSettledRailCollapse = require(script.Parent.Parent.useSettledRailCollapse)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
@@ -49,9 +50,6 @@ local defaultProps = {
 	testId = "--foundation-navigation-rail-item",
 }
 
--- 256px expanded width in Size_100 (4px) steps.
-local EXPANDED_SIZE_100_STEPS = 64
-
 local function NavigationRailTab(navigationRailItemProps: NavigationRailItemProps, ref: React.Ref<GuiObject>?)
 	local props = withDefaults(navigationRailItemProps, defaultProps)
 	local tokens = useTokens()
@@ -63,17 +61,9 @@ local function NavigationRailTab(navigationRailItemProps: NavigationRailItemProp
 	end, {})
 
 	local isSectionHeld = itemContext.heldWidth ~= nil and not props.isCollapsed
-	local settledRailWidth = React.useMemo(function()
-		local width = if props.isCollapsed
-			then tokens.Size.Size_1800
-			else tokens.Size.Size_100 * EXPANDED_SIZE_100_STEPS
-		return React.createBinding(width)
-	end, { props.isCollapsed, tokens } :: { unknown })
-	local settledCollapseProgress = React.useMemo(function()
-		return React.createBinding(if props.isCollapsed then 1 else 0)
-	end, { props.isCollapsed })
-	local railWidth = itemContext.railWidth or settledRailWidth
-	local collapseProgress = itemContext.collapseProgress or settledCollapseProgress
+	local settled = useSettledRailCollapse(props.isCollapsed)
+	local railWidth = itemContext.railWidth or settled.railWidth
+	local collapseProgress = itemContext.collapseProgress or settled.collapseProgress
 
 	local hasRowAction = props.onActivated ~= nil or props.onRailActivated ~= nil
 	local onRowActivated = React.useCallback(function()
@@ -120,12 +110,13 @@ local function NavigationRailTab(navigationRailItemProps: NavigationRailItemProp
 				testId = props.testId,
 				isHeld = isSectionHeld,
 				heldWidth = itemContext.heldWidth,
-				hasSectionPadding = true,
 				isResizing = itemContext.isResizing,
 				collapseProgress = collapseProgress,
+				LayoutOrder = 1,
 				railWidth = railWidth,
 			}),
 			Row = React.createElement(MorphingRow, {
+				LayoutOrder = 2,
 				railWidth = railWidth,
 				collapseProgress = collapseProgress,
 				showCaption = props.collapsedLabels,

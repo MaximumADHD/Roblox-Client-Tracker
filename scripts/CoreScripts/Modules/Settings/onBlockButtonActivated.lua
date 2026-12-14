@@ -2,19 +2,15 @@
 local ContextActionService = game:GetService("ContextActionService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
-local GuiService = game:GetService("GuiService")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 
 local Roact = require(CorePackages.Packages.Roact)
 local Promise = require(CorePackages.Packages.Promise)
 
 local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).CoreScriptsRootProvider
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 
 local BlockingAnalytics = require(script.Parent.Analytics.BlockingAnalytics)
 local BlockingModalScreen = require(script.Parent.Components.Blocking.BlockingModalScreen)
-
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local PAGE_CONTEXT_NAME = "BlockingModalScreen"
 
@@ -42,14 +38,8 @@ return function(player, analytics, source, config)
 		local closeModal = function()
 			unmount()
 			resolve()
-			if FFlagAddNewPlayerListMobileFocusNav then
-				if config and config.onBlockingModalClose then
-					config.onBlockingModalClose()
-				end
-			else
-				if FFlagAddNewPlayerListMobileFocusNav then
-					GuiService.SelectedCoreObject = nil
-				end
+			if config and config.onBlockingModalClose then
+				config.onBlockingModalClose()
 			end
 		end
 

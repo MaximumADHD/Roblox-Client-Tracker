@@ -44,7 +44,6 @@ local SetPlayerIsBlocked = require(PlayerList.Actions.SetPlayerIsBlocked)
 local PlayerDropDown = Roact.PureComponent:extend("PlayerDropDown")
 
 local FFlagStandardizeSafetyIcon = require(CorePackages.Workspace.Packages.SharedFlags).FFlagStandardizeSafetyIcon
-local FFlagAllowDisplayingFoundationIconsForDropdown = require(PlayerList.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
 
 PlayerDropDown.validateProps = t.strictInterface({
 	positionY = t.number,
@@ -136,7 +135,7 @@ end
 
 function PlayerDropDown:createReportButton()
 	local selectedPlayer = self.props.selectedPlayer
-	local reportIcon = if FFlagStandardizeSafetyIcon and FFlagAllowDisplayingFoundationIconsForDropdown then
+	local reportIcon = if FFlagStandardizeSafetyIcon then
 		"Flag"
 	else
 		Images["icons/actions/feedback"]

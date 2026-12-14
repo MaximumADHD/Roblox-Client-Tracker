@@ -16,8 +16,6 @@ type AvatarPreviewResponse = AvatarExperienceInspectAndBuy.AvatarPreviewResponse
 type BatchItemDetailsRequest = AvatarExperienceInspectAndBuy.BatchItemDetailsRequest
 
 local DEVELOPER_URL = string.format("https://develop.%s", Url.DOMAIN)
-
-local FFlagAXEnableIaBRbxClientFeature = game:DefineFastFlag("AXEnableIaBRbxClientFeature", false)
 local FStringInspectAndBuyFeature = game:DefineFastString("InspectAndBuyFeature", "InspectAndBuy")
 
 type Promise<T = any> = LuauPolyfill.Promise<T>
@@ -50,10 +48,8 @@ local function request(options, parseJson, resolve, reject)
 end
 
 local function createYieldingPromise(options, decodeJson)
-	if FFlagAXEnableIaBRbxClientFeature then
-		options.Headers = options.Headers or {}
-		options.Headers["rbx-client-feature"] = FStringInspectAndBuyFeature
-	end
+	options.Headers = options.Headers or {}
+	options.Headers["rbx-client-feature"] = FStringInspectAndBuyFeature
 	return Promise.new(function(resolve, reject)
 		coroutine.wrap(function()
 			request(options, decodeJson, resolve, reject)

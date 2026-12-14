@@ -32,13 +32,11 @@ local TenFootSideBar = require(PresentationCommon.TenFootSideBar)
 local Connection = PlayerList.Components.Connection
 local EventConnections = require(Connection.EventConnections)
 local ContextActionsBinder = require(Connection.ContextActionsBinder)
-local TopStatConnector = require(Connection.TopStatConnector)
 local LayoutValues = require(Connection.LayoutValues)
 local WithLayoutValues = LayoutValues.WithLayoutValues
 
 local FFlagPlayerListFixPlatformLeaderboardSizing = PlayerListPackage.Flags.FFlagPlayerListFixPlatformLeaderboardSizing
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListPackage.Flags.FFlagPlayerListTwoTabsOnLegacy
-local FFlagPlayerListRemoveTopStat = require(PlayerList.Flags.FFlagPlayerListRemoveTopStat)
 
 local MOTOR_OPTIONS = {
 	dampingRatio = 1,
@@ -209,9 +207,6 @@ function PlayerListApp:render()
 		})
 		childElements["EventConnections"] = Roact.createElement(EventConnections)
 		childElements["ContextActionsBindings"] = Roact.createElement(ContextActionsBinder)
-		if not FFlagPlayerListRemoveTopStat then
-			childElements["TopStatConnector"] = Roact.createElement(TopStatConnector)
-		end
 
 		if self.props.displayOptions.isTenFootInterface then
 			childElements["TenFootSideBar"] = Roact.createElement(TenFootSideBar)

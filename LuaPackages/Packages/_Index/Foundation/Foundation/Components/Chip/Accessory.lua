@@ -24,11 +24,24 @@ local useBackgroundStyle = require(Foundation.Providers.Style.BackgroundStyleCon
 
 local Types = require(Foundation.Components.Types)
 
-local Flags = require(Foundation.Utility.Flags)
 local useAccessoryVariants = require(script.Parent.useAccessoryVariants)
 
 local ChipSize = require(Foundation.Enums.ChipSize)
 type ChipSize = ChipSize.ChipSize
+local ReactionName = require(Foundation.Enums.ReactionName)
+type ReactionName = ReactionName.ReactionName
+
+local MAX_REACTIONS = 3
+
+local REACTION_IMAGES: { [ReactionName]: string } = {
+	[ReactionName.Heart :: ReactionName] = "reactions/heart",
+	[ReactionName.Fire] = "reactions/fire",
+	[ReactionName.LaughJoy] = "reactions/laughJoy",
+	[ReactionName.Skull] = "reactions/skull",
+	[ReactionName.Wow] = "reactions/wow",
+	[ReactionName.Crying] = "reactions/crying",
+	[ReactionName.ThumbsUp] = "reactions/thumbsUp",
+}
 
 type IconConfig = {
 	iconName: string,
@@ -50,7 +63,18 @@ export type AvatarGroupConfig = {
 	isCircular: nil,
 }
 
-export type Accessory = IconConfig | AvatarGroupConfig
+export type ReactionGroupConfig = {
+	type: "ReactionGroup",
+	-- Reaction emoji drawn in a row, such as the most-used reactions on a message. Each is drawn as a square at
+	-- this chip size's standard icon size. Unlike an icon, a reaction keeps its own colors instead of taking the
+	-- chip's content color, which changes with the theme and when the chip is checked. Only the first three are
+	-- drawn, and the rest are dropped without an overflow count.
+	reactions: { ReactionName },
+	onActivated: nil,
+	isCircular: nil,
+}
+
+export type Accessory = IconConfig | AvatarGroupConfig | ReactionGroupConfig
 
 type Config = string | Accessory
 
@@ -90,15 +114,33 @@ local function Accessory(accessoryProps: AccessoryProps)
 		tokens,
 		accessoryProps.size,
 		accessoryProps.isLeading,
-		if Flags.FoundationFixChipAccessoryLayout
-			then fullConfig.type == "AvatarGroup"
-			else fullConfig.type == "AvatarGroup" or fullConfig.isCircular or false,
+		fullConfig.type == "AvatarGroup",
 		accessoryProps.isIconOnly
 	)
 
 	local element: React.ReactNode
 	if fullConfig.type == "AvatarGroup" then
 		element = React.createElement(AvatarGroupWrapper, accessoryProps :: AccessoryProps<AvatarGroupConfig>)
+	elseif fullConfig.type == "ReactionGroup" then
+		local reactions: { React.ReactNode } = {}
+		for index = 1, math.min(#fullConfig.reactions, MAX_REACTIONS) do
+			reactions[index] = React.createElement(Image, {
+				key = index,
+				Image = REACTION_IMAGES[fullConfig.reactions[index]],
+				Size = variants.accessory.Size,
+				LayoutOrder = index,
+				testId = `{accessoryProps.testId}--reaction-{index}`,
+			})
+		end
+		element = React.createElement(View, {
+			tag = "row align-y-center auto-xy",
+			layout = {
+				FillDirection = Enum.FillDirection.Horizontal,
+				Padding = variants.reactions.gap,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+			},
+			testId = `{accessoryProps.testId}--reaction-group`,
+		}, reactions)
 	elseif isBuilderIconOrMigrated(fullConfig.iconName) then
 		element = React.createElement(Icon, {
 			name = if isMigrated(fullConfig.iconName)

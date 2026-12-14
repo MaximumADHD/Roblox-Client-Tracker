@@ -4,7 +4,11 @@ local React = require(Packages.React)
 local NodeType = require(script.Parent.Enums.NodeType)
 local InlineLayout = require(Packages.InlineLayout)
 local MarkdownCore = require(Packages.MarkdownCore)
-type InlineElement = InlineLayout.InlineElement
+-- Type-only: see RecycledTypes
+export type RecycledInlineElement = typeof(require(script.Parent.RecycledTypes).Element)
+export type RecycledInlineLayout = typeof(require(script.Parent.RecycledTypes).Module)
+-- An old InlineLayout element, or a RecycledInlineLayout one when the viewer uses that layout
+export type InlineElement = InlineLayout.InlineElement | RecycledInlineElement
 type TokenColors = MarkdownCore.TokenColors
 
 export type ParserOptions = {
@@ -177,6 +181,9 @@ export type Context = {
 	tableRowCount: number?,
 	renderers: RenderersType?,
 	processChildren: (node: Node, context: Context) -> { React.ReactElement } | { InlineElement },
+	-- Set when the viewer lays out inline content with RecycledInlineLayout; renderers build its
+	-- Elements with this instead of the old InlineLayout's.
+	recycledInlineLayout: RecycledInlineLayout?,
 }
 
 -- Hack to have nicer types on mergeContexts. There is a hope user defined type functions will allow to ditch this.

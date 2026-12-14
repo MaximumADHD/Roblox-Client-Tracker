@@ -115,7 +115,7 @@ function PopoverManager.openAtAsync(
 	initialSize: Vector2?
 ): PanelHandle
 	local resolvedDepth = if depth == nil then 0 else depth
-	local resolvedIsFocusable = if Flags.FoundationPopoverPluginFocusable then isFocusable == true else false
+	local resolvedIsFocusable = isFocusable == true
 	local popover = self:_acquirePanelAsync(onClose, resolvedDepth, parentPopoverId, resolvedIsFocusable)
 
 	-- Make sure it's hidden before we attach to avoid visual flash.
@@ -254,7 +254,7 @@ function PopoverManager._createPanelAsync(
 		-- the center of the screen until the attachment moves it.
 		InitialEnabled = if Flags.FoundationPopoverPluginPoolReclaim then false else true,
 		Tooltip = true,
-		Focusable = if Flags.FoundationPopoverPluginFocusable then isFocusable else nil :: never,
+		Focusable = isFocusable,
 		Transparent = true,
 		Resizable = true,
 		Title = id,
@@ -408,18 +408,14 @@ function PopoverManager._tryAcquireFromPool(
 ): Popover?
 	local depthPool = self._pool[depth]
 	local popover
-	if Flags.FoundationPopoverPluginFocusable then
-		if depthPool then
-			for index = #depthPool, 1, -1 do
-				local candidate = depthPool[index]
-				if candidate.isFocusable == isFocusable then
-					popover = table.remove(depthPool, index)
-					break
-				end
+	if depthPool then
+		for index = #depthPool, 1, -1 do
+			local candidate = depthPool[index]
+			if candidate.isFocusable == isFocusable then
+				popover = table.remove(depthPool, index)
+				break
 			end
 		end
-	else
-		popover = if depthPool then table.remove(depthPool) else nil
 	end
 	if not popover then
 		return nil

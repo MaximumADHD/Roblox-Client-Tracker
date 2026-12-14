@@ -69,7 +69,6 @@ local Signals = require(CorePackages.Packages.Signals)
 local createSignal = Signals.createSignal
 local AppStyleProvider = require(CorePackages.Packages.UIBlox).App.Style.AppStyleProvider
 local DarkColorMode = require(CorePackages.Packages.Foundation).Enums.ColorMode.Dark
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local isSpatial = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local HelpPage = require(CorePackages.Workspace.Packages.HelpPage)
 local leaveGame = require(RobloxGui.Modules.Settings.leaveGame)
@@ -120,8 +119,7 @@ local Flags = {
 	FFlagSpatialUIFixMenuPanelChatExclusive = require(RobloxGui.Modules.Settings.Flags.FFlagSpatialUIFixMenuPanelChatExclusive),
 	FFlagAppChatLeaveMenuHandoffToSideSheet = require(RobloxGui.Modules.Settings.Flags.FFlagAppChatLeaveMenuHandoffToSideSheet),
     FFlagRemoveLoadingTimeout = require(RobloxGui.Modules.Flags.FFlagRemoveLoadingTimeout),
-
-	FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav,
+	FFlagVRFlatPresentationCoreScripts = require(RobloxGui.Modules.Flags.FFlagVRFlatPresentationCoreScripts),
 
 	ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled(),
 	FFlagRespawnChromeShortcutTelemetry = require(RobloxGui.Modules.Chrome.Flags.FFlagRespawnChromeShortcutTelemetry),
@@ -159,7 +157,6 @@ local Flags = {
 
 	FFlagFixDisabledScrollOnIos = game:DefineFastFlag("FixDisabledScrollOnIos", false),
 
-	FFlagSideSheetAndroidBack = game:DefineFastFlag("SideSheetAndroidBack", false),
 	FFlagAddInviteFriendsIntegration = SharedFlags.FFlagAddInviteFriendsIntegration,
 	FFlagIntegrateTraversalHistoryInSideSheet = SharedFlags.FFlagIntegrateTraversalHistoryInSideSheet,
 	FFlagMoveTraversalButtonToSideSheet = SharedFlags.FFlagMoveTraversalButtonToSideSheet,
@@ -1964,18 +1961,6 @@ local function CreateSettingsHub()
 		return FFlagSideSheetOpenPeoplePage and getDidSideSheetOpenWithPeoplePage()
 	end
 
-	-- Android back reaches the menu directly, which beside the sheet would bring up half the pair.
-	-- Route it through the sheet instead whenever the screen has room for the page, and whenever a
-	-- sheet is already up, since that one has to be closed through the sheet either way. Only the
-	-- People page pairing needs the room check; without it there is no pair, so Back keeps opening
-	-- the menu when no sheet is up.
-	local function shouldAndroidBackUseSideSheet(): boolean
-		if FFlagSideSheetOpenPeoplePage and (getSideSheetVisibility() or getHasRoomForPeoplePage()) then
-			return true
-		end
-		return FFlagKeepSideSheetOpenBesideMenu and getSideSheetVisibility()
-	end
-
 	local function shouldUseSideSheetPeoplePageLayout(): boolean
 		return isSideSheetPairedWithPeoplePage() and getSideSheetVisibility() and getIsPeoplePageOpen()
 	end
@@ -3468,15 +3453,11 @@ local function CreateSettingsHub()
 			end
 
 			if (if Flags.isInExperienceUIVREnabled and not Flags.InExperienceUIVRIXP:isMovePanelToCenter() then not VRService.VREnabled else true) then
-				if Flags.FFlagAddNewPlayerListMobileFocusNav then
-					if playerList:GetIsModal() then
-						-- Close modal PlayerList
-						playerList:SetVisibility(false)
-					else
-						-- Temporarily hide side-view PlayerList
-						playerList:HideTemp('SettingsMenu', true)
-					end
+				if playerList:GetIsModal() then
+					-- Close modal PlayerList
+					playerList:SetVisibility(false)
 				else
+					-- Temporarily hide side-view PlayerList
 					playerList:HideTemp('SettingsMenu', true)
 				end
 
@@ -3907,7 +3888,7 @@ local function CreateSettingsHub()
 
 	function this:ShowShield()
 		local shieldTransparency = 0
-		if UserInputService.VREnabled then
+		if (if Flags.FFlagVRFlatPresentationCoreScripts then VRService.VREnabled else UserInputService.VREnabled) then
 			shieldTransparency = SETTINGS_SHIELD_VR_TRANSPARENCY
 		else
 			shieldTransparency = SETTINGS_SHIELD_TRANSPARENCY
@@ -4039,7 +4020,7 @@ local function CreateSettingsHub()
 
 	local function OnVREnabled(prop)
 		if prop == "VREnabled" then
-			if UserInputService.VREnabled then
+			if (if Flags.FFlagVRFlatPresentationCoreScripts then VRService.VREnabled else UserInputService.VREnabled) then
 				if Flags.isInExperienceUIVREnabled then
 					-- Entry point of the SpatialUI configuration which will only be present in VR mode
 					this.SettingsUIDelegate:enableVR()
@@ -4057,7 +4038,13 @@ local function CreateSettingsHub()
 			end
 		end
 	end
-	UserInputService.Changed:connect(OnVREnabled)
+	if Flags.FFlagVRFlatPresentationCoreScripts then
+		VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
+			OnVREnabled("VREnabled")
+		end)
+	else
+		UserInputService.Changed:connect(OnVREnabled)
+	end
 	OnVREnabled("VREnabled")
 
 	this.ResetCharacterPage:SetHub(this)
@@ -4247,7 +4234,7 @@ local function CreateSettingsHub()
 		if isBuildLibraryViewer then
 			return
 		end
-		if isSideSheetEnabled and (Flags.FFlagSideSheetAndroidBack or shouldAndroidBackUseSideSheet()) then
+		if isSideSheetEnabled then
 			if getSideSheetVisibility() then
 				if
 					(isSideSheetPairedWithPeoplePage() and getIsPeoplePageOpen())

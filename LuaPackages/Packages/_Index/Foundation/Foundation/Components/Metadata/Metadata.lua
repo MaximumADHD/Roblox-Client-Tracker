@@ -46,7 +46,7 @@ export type MetadataProps = {
 	isLoading: boolean?,
 	-- Separates list items with `·`; when false, items are spaced apart instead. Defaults to true.
 	hasSeparator: boolean?,
-	-- Text style: `Medium` (body medium) or `Small` (body small, for use next to smaller headings). Icons, avatars, and spacing stay the same. Defaults to `Medium`.
+	-- Text size. Use Small or XSmall beside smaller headings; XSmall also shrinks icons and spacing. Defaults to Medium.
 	size: MetadataSize?,
 } & Types.CommonProps
 
@@ -97,6 +97,7 @@ local function Metadata(metadataProps: MetadataProps, ref: React.Ref<GuiObject>?
 			if index > 1 and props.hasSeparator then
 				children[`Separator{index - 1}`] = React.createElement(Text, {
 					Text = SEPARATOR,
+					fontStyle = variantProps.text.fontStyleOverride,
 					tag = variantProps.text.tag,
 					LayoutOrder = index * 2 - 1,
 					testId = `{props.testId}--separator-{index - 1}`,
@@ -128,6 +129,7 @@ local function Metadata(metadataProps: MetadataProps, ref: React.Ref<GuiObject>?
 				Leading = leading,
 				Text = React.createElement(Text, {
 					Text = item.text,
+					fontStyle = variantProps.text.fontStyleOverride,
 					OpenTypeFeatures = variantProps.text.openTypeFeatures,
 					tag = if maxLines > 1
 						then variantProps.wrappedText.tag

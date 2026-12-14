@@ -3,6 +3,7 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
+local AccessoryType = require(Foundation.Enums.AccessoryType)
 local Badge = require(Foundation.Components.Badge)
 local BuilderIcons = require(Packages.BuilderIcons)
 local Icon = require(Foundation.Components.Icon)
@@ -66,7 +67,7 @@ local function resolve(
 
 	local resolvedTrailing: TabsAccessory? = if indicator ~= nil
 		then {
-			type = "StatusIndicator",
+			type = AccessoryType.StatusIndicator,
 			variant = indicator.variant,
 			shape = indicator.shape,
 			value = indicator.value,
@@ -81,7 +82,7 @@ end
 local function TabItemAccessory(props: TabItemAccessoryProps): React.ReactNode
 	local accessory = props.accessory
 
-	if accessory.type == "Badge" then
+	if accessory.type == AccessoryType.Badge then
 		return React.createElement(Badge, {
 			text = accessory.text,
 			icon = accessory.icon,
@@ -91,7 +92,7 @@ local function TabItemAccessory(props: TabItemAccessoryProps): React.ReactNode
 		})
 	end
 
-	if accessory.type == "StatusIndicator" then
+	if accessory.type == AccessoryType.StatusIndicator then
 		return React.createElement(
 			StatusIndicator,
 			if accessory.value

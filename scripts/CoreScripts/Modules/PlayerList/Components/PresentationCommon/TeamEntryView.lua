@@ -22,7 +22,6 @@ local StatEntryContainer = require(PlayerList.Components.Container.StatEntryCont
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagFontFacePlayerList = SharedFlags.FFlagFontFacePlayerList
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListContrastingTeamText = PlayerListPackage.Flags.FFlagPlayerListContrastingTeamText
 local getContrastingContentStyle = PlayerListPackage.Common.getContrastingContentStyle
 
@@ -65,9 +64,7 @@ local function TeamEntryView(props: TeamEntryViewProps)
 
 	-- Text styling
 	local textStyle = style.Theme.TextEmphasis
-	local textSize = if FFlagEnableMobilePlayerListOnConsole
-		then layoutValues.TeamNameTextSize
-		else style.Font.CaptionHeader.RelativeSize * style.Font.BaseSize
+	local textSize = layoutValues.TeamNameTextSize
 	local textFont = if FFlagFontFacePlayerList
 		then normalizeFontFace(tokens.Typography.CaptionLarge.Font)
 		else style.Font.CaptionHeader.Font

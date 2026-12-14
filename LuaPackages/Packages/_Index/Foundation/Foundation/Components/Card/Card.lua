@@ -3,42 +3,38 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
+local AccessoryType = require(Foundation.Enums.AccessoryType)
 local CardDensity = require(Foundation.Enums.CardDensity)
 local CardHeaderSize = require(Foundation.Enums.CardHeaderSize)
 local CardHeight = require(Foundation.Enums.CardHeight)
-local CardMediaAspectRatio = require(Foundation.Enums.CardMediaAspectRatio)
 local CardMediaPlacement = require(Foundation.Enums.CardMediaPlacement)
 local CardVariant = require(Foundation.Enums.CardVariant)
+local ControlState = require(Foundation.Enums.ControlState)
 
 local CardActions = require(script.Parent.Subcomponents.CardActions)
 local CardHeader = require(script.Parent.Subcomponents.CardHeader)
 local CardMedia = require(script.Parent.Subcomponents.CardMedia)
+local CardTypes = require(script.Parent.Types)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 
+local cardMediaLayout = require(script.Parent.cardMediaLayout)
+local constants = require(script.Parent.constants)
+local useCardBody = require(script.Parent.useCardBody)
 local useCardVariants = require(script.Parent.useCardVariants)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
 
+type BadgeAccessoryConfig = Types.BadgeAccessoryConfig
 type CardDensity = CardDensity.CardDensity
+type ControlState = ControlState.ControlState
 type CardHeaderSize = CardHeaderSize.CardHeaderSize
 type CardHeight = CardHeight.CardHeight
-type CardMediaAspectRatio = CardMediaAspectRatio.CardMediaAspectRatio
-type CardMediaPlacement = CardMediaPlacement.CardMediaPlacement
 type CardVariant = CardVariant.CardVariant
 
--- A string is an end image at the default width.
-export type CardMedia = string | {
-	-- Image asset or Foundation image key.
-	image: string,
-	-- Where the media sits. Defaults to end.
-	placement: CardMediaPlacement?,
-	-- End only. Defaults to 136.
-	width: number?,
-	-- Bottom only. Defaults to 2:1.
-	aspectRatio: CardMediaAspectRatio?,
-}
+export type CardMediaScrim = CardTypes.CardMediaScrim
+export type CardMedia = CardTypes.CardMedia
 
 type CardLineClamp = {
 	description: number,
@@ -53,6 +49,8 @@ export type CardProps = {
 	height: CardHeight?,
 	-- Header typography. Omit to inherit from density.
 	headerSize: CardHeaderSize?,
+	-- Shorthand label, or `{ type = AccessoryType.Badge, text?, icon?, variant? }`. A string is a Contrast pill. Size follows headerSize. Renders without a title.
+	badge: (string | BadgeAccessoryConfig)?,
 	-- Renders above the title, and only when title is set.
 	eyebrow: string?,
 	-- Icon beside the title. Renders only when title is set.
@@ -63,7 +61,7 @@ export type CardProps = {
 	description: string?,
 	-- Caps description wrapping, for example `{ description = 2 }`. Omit for no limit.
 	lineClamp: CardLineClamp?,
-	-- Shorthand image, or `{ image, placement?, width?, aspectRatio? }`. A string is an end image.
+	-- Shorthand image, or `{ image, placement?, width?, aspectRatio?, scrim? }`. A string is an end image.
 	media: CardMedia?,
 	-- Activates the whole card.
 	onActivated: (() -> ())?,
@@ -77,26 +75,6 @@ export type CardProps = {
 	children: React.ReactNode?,
 } & Types.CommonProps
 
-type ResolvedMedia = {
-	src: string,
-	placement: CardMediaPlacement,
-	width: number,
-	-- Width / height used to size bottom media.
-	aspectRatio: number,
-}
-
-local DEFAULT_END_MEDIA_WIDTH = 136
-local DEFAULT_ASPECT_RATIO: CardMediaAspectRatio = CardMediaAspectRatio.Ratio2x1
-
-local ASPECT_RATIO_VALUE: { [CardMediaAspectRatio]: number } = {
-	[CardMediaAspectRatio.Ratio1x1] = 1,
-	[CardMediaAspectRatio.Ratio5x4] = 5 / 4,
-	[CardMediaAspectRatio.Ratio4x3] = 4 / 3,
-	[CardMediaAspectRatio.Ratio3x2] = 3 / 2,
-	[CardMediaAspectRatio.Ratio16x9] = 16 / 9,
-	[CardMediaAspectRatio.Ratio2x1] = 2,
-}
-
 local defaultProps = {
 	variant = CardVariant.Standard :: CardVariant,
 	density = CardDensity.Default :: CardDensity,
@@ -104,83 +82,40 @@ local defaultProps = {
 	testId = "--foundation-card",
 }
 
-local defaultHeaderSizes: { [CardDensity]: CardHeaderSize } = {
-	[CardDensity.Compact] = CardHeaderSize.Small,
-	[CardDensity.Default] = CardHeaderSize.Medium,
-	[CardDensity.Comfortable] = CardHeaderSize.Large,
-}
-
-local function resolveMedia(media: CardMedia?): ResolvedMedia?
-	if typeof(media) == "string" then
-		return {
-			src = media,
-			placement = CardMediaPlacement.End,
-			width = DEFAULT_END_MEDIA_WIDTH,
-			aspectRatio = ASPECT_RATIO_VALUE[DEFAULT_ASPECT_RATIO],
-		}
-	end
-
-	if typeof(media) ~= "table" then
-		return nil
-	end
-
-	local placement: CardMediaPlacement = media.placement or CardMediaPlacement.End
-	local width = if placement == CardMediaPlacement.End and media.width ~= nil
-		then media.width
-		else DEFAULT_END_MEDIA_WIDTH
-	local aspectRatio: CardMediaAspectRatio = if placement == CardMediaPlacement.Bottom
-			and media.aspectRatio ~= nil
-		then media.aspectRatio
-		else DEFAULT_ASPECT_RATIO
-
-	return {
-		src = media.image,
-		placement = placement,
-		width = width,
-		aspectRatio = ASPECT_RATIO_VALUE[aspectRatio],
-	}
+local function isEmpty(value: string?): boolean
+	return value == nil or #value == 0
 end
 
-local function getBottomMediaHeight(media: ResolvedMedia?, bodyWidth: number): number
-	if media == nil or media.placement ~= CardMediaPlacement.Bottom then
-		return 0
+local function resolveBadge(badge: (string | BadgeAccessoryConfig)?): BadgeAccessoryConfig?
+	local config: BadgeAccessoryConfig? = if typeof(badge) == "string"
+		then { type = AccessoryType.Badge, text = badge }
+		else badge
+	if config == nil or (isEmpty(config.text) and isEmpty(config.icon)) then
+		return nil
 	end
-
-	return math.round(bodyWidth / media.aspectRatio)
+	return config
 end
 
 local function Card(cardProps: CardProps, ref: React.Ref<GuiObject>?)
 	local props = withDefaults(cardProps, defaultProps)
 	local tokens = useTokens()
-	local headerSize: CardHeaderSize = props.headerSize or defaultHeaderSizes[props.density]
+	local headerSize: CardHeaderSize = props.headerSize or constants.DEFAULT_HEADER_SIZES[props.density]
 
-	local hasHeader = props.title ~= nil or props.description ~= nil
-	local resolvedMedia = resolveMedia(props.media)
-	local hasEndMedia = resolvedMedia ~= nil and resolvedMedia.placement == CardMediaPlacement.End
+	local badgeConfig = resolveBadge(props.badge)
+	local hasHeader = props.title ~= nil or props.description ~= nil or badgeConfig ~= nil
+	local mediaConfig = cardMediaLayout.resolve(props.media)
+	local hasEndMedia = mediaConfig ~= nil and mediaConfig.placement == CardMediaPlacement.End
+	local hasImmersiveBackground = mediaConfig ~= nil and mediaConfig.placement == CardMediaPlacement.Background
 	local hasActions = props.onOverflow ~= nil or props.onClose ~= nil
 	local actionsAreInline = hasHeader and not hasEndMedia
 	local isFillHeight = props.height == CardHeight.Fill
-	local isSingleLine = (props.eyebrow == nil or props.title == nil) and props.description == nil
 
-	local variantProps = useCardVariants(
-		tokens,
-		props.variant,
-		props.density,
-		headerSize,
-		props.height,
-		hasEndMedia,
-		isSingleLine,
-		actionsAreInline
-	)
-	local bodyWidth, setBodyWidth = React.useState(0)
+	local variantProps =
+		useCardVariants(tokens, props.variant, props.density, headerSize, props.height, mediaConfig, actionsAreInline)
 	local contentHeight, setContentHeight = React.useState(0)
-
-	local onBodyAbsoluteSizeChanged = React.useCallback(function(rbx: GuiObject)
-		local width = rbx.AbsoluteSize.X
-		setBodyWidth(function(previous)
-			return if previous == width then previous else width
-		end)
-	end, {})
+	local controlState, setControlState = React.useBinding<<ControlState>>(ControlState.Initialize)
+	local showBackgroundState = hasImmersiveBackground and props.onActivated ~= nil
+	local body = useCardBody(hasImmersiveBackground, cardMediaLayout.needsMeasuredHeight(mediaConfig))
 
 	local onContentAbsoluteSizeChanged = React.useCallback(function(rbx: GuiObject)
 		setContentHeight(rbx.AbsoluteSize.Y)
@@ -193,13 +128,28 @@ local function Card(cardProps: CardProps, ref: React.Ref<GuiObject>?)
 			onOverflow = props.onOverflow,
 			onClose = props.onClose,
 			overflowRef = props.overflowRef,
-			isOverMedia = hasEndMedia,
+			isOverMedia = hasEndMedia or hasImmersiveBackground,
 			isInline = actionsAreInline,
 		})
 		else nil
 
-	local bottomMediaHeight = getBottomMediaHeight(resolvedMedia, bodyWidth)
+	local bottomMediaHeight = cardMediaLayout.getBottomHeight(mediaConfig, body.width)
 	local fillMinHeight = contentHeight + bottomMediaHeight
+
+	local media: React.ReactElement? = if mediaConfig
+		then React.createElement(CardMedia, {
+			image = mediaConfig.image,
+			width = cardMediaLayout.getSideMediaWidth(mediaConfig, body.width / body.scale, body.height / body.scale),
+			placement = mediaConfig.placement,
+			bodyAbsoluteSize = body.bodyAbsoluteSize,
+			scrimType = mediaConfig.scrimType,
+			controlState = if showBackgroundState then controlState else nil,
+			isFillHeight = isFillHeight,
+			bottomHeight = bottomMediaHeight,
+			tag = variantProps.media.tag,
+			testId = props.testId,
+		})
+		else nil
 
 	return React.createElement(
 		View,
@@ -208,14 +158,16 @@ local function Card(cardProps: CardProps, ref: React.Ref<GuiObject>?)
 			tag = variantProps.container.tag,
 			sizeConstraint = if isFillHeight then { MinSize = Vector2.new(0, fillMinHeight) } else nil,
 			onActivated = props.onActivated,
+			onStateChanged = if showBackgroundState then setControlState else nil,
 			ref = ref,
 		}),
 		{
 			Body = React.createElement(View, {
 				tag = variantProps.body.tag,
+				ref = body.sizeProps.ref,
 				-- Bottom media needs a pixel height; AbsoluteSize only reports changes, so width is
 				-- tracked even before media exists.
-				onAbsoluteSizeChanged = onBodyAbsoluteSizeChanged,
+				onAbsoluteSizeChanged = body.sizeProps.onAbsoluteSizeChanged,
 			}, {
 				Content = React.createElement(View, {
 					tag = variantProps.content.tag,
@@ -225,7 +177,8 @@ local function Card(cardProps: CardProps, ref: React.Ref<GuiObject>?)
 					Header = if hasHeader
 						then React.createElement(CardHeader, {
 							testId = props.testId,
-							variantProps = variantProps,
+							headerSize = headerSize,
+							badge = badgeConfig,
 							eyebrow = props.eyebrow,
 							icon = props.icon,
 							title = props.title,
@@ -242,18 +195,9 @@ local function Card(cardProps: CardProps, ref: React.Ref<GuiObject>?)
 						}, props.children)
 						else nil,
 				}),
-				Media = if resolvedMedia
-					then React.createElement(CardMedia, {
-						image = resolvedMedia.src,
-						width = resolvedMedia.width,
-						isEnd = hasEndMedia,
-						isFillHeight = isFillHeight,
-						bottomHeight = bottomMediaHeight,
-						tag = variantProps.media.tag,
-						testId = props.testId,
-					})
-					else nil,
+				Media = if hasImmersiveBackground then nil else media,
 			}),
+			ImmersiveBackground = if hasImmersiveBackground then media else nil,
 			Actions = if actionsAreInline then nil else actions,
 		}
 	)

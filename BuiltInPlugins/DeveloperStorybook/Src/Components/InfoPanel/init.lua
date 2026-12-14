@@ -27,6 +27,10 @@ local UI = Framework.UI
 local ScrollingFrame = UI.ScrollingFrame
 local StyledDialog = UI.StyledDialog
 
+local StudioFoundation = require(Main.Packages.StudioFoundation)
+local StudioFoundationDialog = StudioFoundation.Components.Dialog
+local StudioUri = StudioFoundation.Util.StudioUri
+
 local Foundation = require(Main.Packages.Foundation)
 local View = Foundation.View
 local Text = Foundation.Text
@@ -58,6 +62,14 @@ type State = {
 }
 
 local FFlagEnableLoadModule = game:GetFastFlag("EnableLoadModule")
+local FFlagDeveloperStorybookMigrateStyledDialog =
+	require(Main.Src.Flags.getFFlagDeveloperStorybookMigrateStyledDialog)()
+
+-- Padding.Large on both sides and Padding.Small, matching StyledDialog's window width
+local DIALOG_HORIZONTAL_PADDING = 2 * 16 + 8
+local LIVE_NOT_AVAILABLE_URI = StudioUri.fromWidget("DeveloperStorybook", "LiveNotAvailable")
+local OK_URI = StudioUri.child(LIVE_NOT_AVAILABLE_URI, "ok")
+local ESCAPE_URI = StudioUri.child(LIVE_NOT_AVAILABLE_URI, "Escape")
 
 local InfoPanel = React.PureComponent:extend("InfoPanel")
 
@@ -461,15 +473,39 @@ function InfoPanel:render()
 		})
 	end
 
-	return React.createElement(View, {
-		tag = "col flex-fill size-full-full clip",
-	}, {
-		Main = main,
-		Footer = isRunningAsPlugin and React.createElement(Footer, {
-			StoryRef = self.storyRef,
-			LayoutOrder = 2,
-		}),
-		Dialog = React.createElement(StyledDialog, {
+	local liveNotAvailableText = React.createElement(Text, {
+		Text = "To use Live mode, please set FFlagEnableLoadModule to True in your local build.\n\nWhen Live mode is enabled, any changes you make to scripts in Studio are immediately reflected in Storybook without having to reload.",
+		tag = "size-full-0 auto-y text-wrap text-align-x-left content-action-alert",
+	})
+
+	local dialog
+	if FFlagDeveloperStorybookMigrateStyledDialog then
+		if props.Live and not FFlagEnableLoadModule then
+			dialog = React.createElement(StudioFoundationDialog, {
+				uri = LIVE_NOT_AVAILABLE_URI,
+				type = "Default",
+				title = nil,
+				windowTitle = "Live Not Available",
+				modal = false,
+				width = 400 + DIALOG_HORIZONTAL_PADDING,
+				primaryAction = {
+					uri = OK_URI,
+					text = "OK",
+					onActivated = self.props.disableLive,
+				},
+				escapeAction = {
+					uri = ESCAPE_URI,
+					onClose = self.props.disableLive,
+				},
+			}, {
+				Contents = React.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Size = UDim2.new(1, 0, 0, 120),
+				}, liveNotAvailableText),
+			})
+		end
+	else
+		dialog = React.createElement(StyledDialog, {
 			Style = "Alert",
 			Enabled = props.Live and not FFlagEnableLoadModule,
 			Title = "Live Not Available",
@@ -480,11 +516,19 @@ function InfoPanel:render()
 			OnButtonPressed = self.props.disableLive,
 			OnClose = self.props.disableLive,
 		}, {
-			Contents = React.createElement(Text, {
-				Text = "To use Live mode, please set FFlagEnableLoadModule to True in your local build.\n\nWhen Live mode is enabled, any changes you make to scripts in Studio are immediately reflected in Storybook without having to reload.",
-				tag = "size-full-0 auto-y text-wrap text-align-x-left content-action-alert",
-			}),
+			Contents = liveNotAvailableText,
+		})
+	end
+
+	return React.createElement(View, {
+		tag = "col flex-fill size-full-full clip",
+	}, {
+		Main = main,
+		Footer = isRunningAsPlugin and React.createElement(Footer, {
+			StoryRef = self.storyRef,
+			LayoutOrder = 2,
 		}),
+		Dialog = dialog,
 	})
 end
 

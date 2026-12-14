@@ -5,6 +5,7 @@ local React = require(Packages.React)
 
 local BuilderIcons = require(Packages.BuilderIcons)
 local ControlState = require(Foundation.Enums.ControlState)
+local Flags = require(Foundation.Utility.Flags)
 local Icon = require(Foundation.Components.Icon)
 local TileIconIndicator = require(script.Parent.TileIconIndicator)
 local View = require(Foundation.Components.View)
@@ -30,15 +31,26 @@ local function TileIconMedia(props: TileIconMediaProps)
 	local tokens = useTokens()
 	local minIconSize = tokens.Size.Size_600
 	local maxIconSize = tokens.Size.Size_1000
-	-- Matches the largest IconButton, so an indicator beside one is the same size.
-	local compactWidth = tokens.Size.Size_1200
+	local compactWidth = if Flags.FoundationTileIconMatchHandoff
+		then tokens.Size.Size_1600
+		-- Matches the largest IconButton, so an indicator beside one is the same size.
+		else tokens.Size.Size_1200
+	-- Matches the Small IconButton, which only shows a dot.
+	local dotOnlyWidth = tokens.Size.Size_800
 
 	local width, setWidth = React.useBinding(0)
 	local isCompact, setIsCompact = React.useState(false)
+	local isDotOnly, setIsDotOnly
+	if Flags.FoundationTileIconMatchHandoff then
+		isDotOnly, setIsDotOnly = React.useState(false)
+	end
 	local onSizeChanged = React.useCallback(function(instance: GuiObject)
 		setWidth(instance.AbsoluteSize.X)
 		setIsCompact(instance.AbsoluteSize.X <= compactWidth)
-	end, { compactWidth })
+		if Flags.FoundationTileIconMatchHandoff then
+			setIsDotOnly(instance.AbsoluteSize.X <= dotOnlyWidth)
+		end
+	end, { compactWidth, dotOnlyWidth } :: { unknown })
 
 	return React.createElement(View, {
 		tag = "size-full-full radius-circle",
@@ -55,7 +67,8 @@ local function TileIconMedia(props: TileIconMediaProps)
 			name = props.icon,
 			variant = props.iconVariant,
 			size = width:map(function(value: number)
-				return math.clamp(math.round(value * ICON_RATIO), minIconSize, maxIconSize)
+				local size = math.round(value * ICON_RATIO)
+				return if Flags.FoundationTileIconMatchHandoff then size else math.clamp(size, minIconSize, maxIconSize)
 			end),
 			style = tokens.Color.Content.Emphasis,
 			AnchorPoint = Vector2.new(0.5, 0.5),
@@ -66,6 +79,7 @@ local function TileIconMedia(props: TileIconMediaProps)
 			then React.createElement(TileIconIndicator, {
 				indicator = props.indicator,
 				isCompact = isCompact,
+				isDotOnly = isDotOnly == true,
 				testId = props.testId,
 			})
 			else nil,

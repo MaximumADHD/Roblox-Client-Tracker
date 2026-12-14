@@ -67,7 +67,7 @@ type _GamePassDataFields = {
 	total_up_votes: number?,
 	total_down_votes: number?,
 	user_vote: boolean?,
-	is_purchasable: boolean,
+	is_purchasable: boolean?,
 }
 
 type _GamePassDataPartialFields = {
@@ -262,7 +262,7 @@ do
 			total_up_votes = if data == nil or data.total_up_votes == nil then nil else data.total_up_votes,
 			total_down_votes = if data == nil or data.total_down_votes == nil then nil else data.total_down_votes,
 			user_vote = if data == nil or data.user_vote == nil then nil else data.user_vote,
-			is_purchasable = if data == nil or data.is_purchasable == nil then false else data.is_purchasable,
+			is_purchasable = if data == nil or data.is_purchasable == nil then nil else data.is_purchasable,
 		}, _GamePassDataImpl :: _GamePassDataImpl)
 	end
 
@@ -355,7 +355,7 @@ do
 			output, cursor = proto.writeVarInt(output, cursor, if self.user_vote then 1 else 0)
 		end
 
-		if self.is_purchasable then
+		if self.is_purchasable ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 17, proto.wireTypes.varint)
 			output, cursor = proto.writeVarInt(output, cursor, if self.is_purchasable then 1 else 0)
 		end
@@ -559,7 +559,7 @@ do
 			output.userVote = self.user_vote
 		end
 
-		if self.is_purchasable then
+		if self.is_purchasable ~= nil then
 			output.isPurchasable = self.is_purchasable
 		end
 

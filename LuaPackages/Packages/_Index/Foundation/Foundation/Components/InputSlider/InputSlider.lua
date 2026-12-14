@@ -44,6 +44,7 @@ local Tokens = require(Foundation.Providers.Style.Tokens)
 local calculateInputSliderValue = require(script.Parent.calculateInputSliderValue)
 local formatInputSliderValue = require(script.Parent.formatInputSliderValue)
 local snapInputSliderValue = require(script.Parent.snapInputSliderValue)
+local useInputSliderCapture = require(script.Parent.useInputSliderCapture)
 local useInputSliderFill = require(script.Parent.useInputSliderFill)
 local useInputSliderVariants = require(script.Parent.useInputSliderVariants)
 local useTypedValueSteps = require(script.Parent.useTypedValueSteps)
@@ -193,19 +194,21 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 	local textBoxRef = React.useRef(nil :: TextBox?)
 	local scrubRef = React.useRef(nil :: ScrubState?)
 	local isTypingCancelledRef = React.useRef(false)
-	local captureStartValueRef = React.useRef(0)
+	local captureStartValueRef = if Flags.FoundationSliderSharedCapture then nil :: never else React.useRef(0)
 	local shouldAnimateFillRef = React.useRef(false)
 
 	local isFocused, setIsFocused = React.useState(false)
 	local isScrubbing, setIsScrubbing = React.useState(false)
 	local isPressHeld, setIsPressHeld = React.useState(false)
-	local isCaptured, setIsCaptured = React.useState(false)
+	local isCaptured: boolean, setIsCaptured: (boolean) -> () = false, nil :: never
+	if not Flags.FoundationSliderSharedCapture then
+		isCaptured, setIsCaptured = React.useState(false)
+	end
 	local fieldState, setFieldState = React.useState(ControlState.Initialize :: ControlState)
 	local labelState, setLabelState = React.useState(ControlState.Initialize :: ControlState)
 	local typedText, setTypedText = React.useBinding("")
 
-	local isSelected = isSelectedState(fieldState)
-	local isActive = isFocused or isScrubbing or isCaptured
+	local isSelected = if Flags.FoundationSliderSharedCapture then nil :: never else isSelectedState(fieldState)
 
 	local getValue = React.useCallback(function(): number
 		return math.clamp(getBindableValue(props.value), range.Min, range.Max)
@@ -392,53 +395,79 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		})
 	end
 
-	local startCapture = React.useCallback(function()
-		captureStartValueRef.current = getValue()
-		setIsCaptured(true)
-	end, { getValue })
-
-	local commitCapture = React.useCallback(function()
-		setIsCaptured(false)
-	end, {})
-
-	local cancelCapture = React.useCallback(function()
-		changeValue(captureStartValueRef.current, OnChangeCallbackReason.Keyboard)
-		setIsCaptured(false)
-	end, { changeValue })
-
-	local directionalInputHandlers = React.useMemo(function(): useSliderDirectionalInput.Handlers
-		return {
+	local capture = if Flags.FoundationSliderSharedCapture
+		then useInputSliderCapture({
 			getValue = getValue,
-			onStep = function(newValue: number)
-				if step == nil then
-					-- The hook snaps to a grid from `range.Min`, so keep only its direction to match an unsnapped scrub.
-					local currentValue = getValue()
-					local direction = math.sign(newValue - currentValue)
-					newValue = math.clamp(currentValue + direction * DEFAULT_GAMEPAD_STEP, range.Min, range.Max)
-				end
-				changeValue(newValue, OnChangeCallbackReason.Keyboard)
-			end,
-			onExit = cancelCapture,
-		}
-	end, { getValue, changeValue, cancelCapture, step, range } :: { unknown })
+			changeValue = changeValue,
+			range = range,
+			step = step,
+			isDisabled = isDisabled,
+			isFocused = isFocused,
+			lastInputMode = lastInputMode,
+		})
+		else nil :: never
+	if Flags.FoundationSliderSharedCapture then
+		isCaptured = capture.isCaptured
+	end
+	local isActive = isFocused or isScrubbing or isCaptured
 
-	useSliderDirectionalInput(
-		isCaptured and not isDisabled,
-		step or DEFAULT_GAMEPAD_STEP,
-		range,
-		false,
-		directionalInputHandlers
-	)
+	local startCapture: () -> () = if Flags.FoundationSliderSharedCapture
+		then capture.startCapture
+		else React.useCallback(function()
+			captureStartValueRef.current = getValue()
+			setIsCaptured(true)
+		end, { getValue })
 
-	-- Capture belongs to directional input on the selected field. It keeps the adjusted value and
-	-- ends once selection leaves the field, typing starts, or input switches to a pointer or touch,
-	-- so arrow keys meant for a text box never step this field.
-	React.useEffect(function()
-		local isPointerInput = lastInputMode ~= nil and lastInputMode ~= InputMode.Directional
-		if isCaptured and (not isSelected or isFocused or isPointerInput) then
+	local commitCapture: () -> () = if Flags.FoundationSliderSharedCapture
+		then capture.commitCapture
+		else React.useCallback(function()
 			setIsCaptured(false)
-		end
-	end, { isCaptured, isSelected, isFocused, lastInputMode } :: { unknown })
+		end, {})
+
+	local cancelCapture = if Flags.FoundationSliderSharedCapture
+		then nil :: never
+		else React.useCallback(function()
+			changeValue(captureStartValueRef.current, OnChangeCallbackReason.Keyboard)
+			setIsCaptured(false)
+		end, { changeValue })
+
+	local directionalInputHandlers = if Flags.FoundationSliderSharedCapture
+		then nil :: never
+		else React.useMemo(function(): useSliderDirectionalInput.Handlers
+			return {
+				getValue = getValue,
+				onStep = function(newValue: number)
+					if step == nil then
+						-- The hook snaps to a grid from `range.Min`, so keep only its direction to match an unsnapped scrub.
+						local currentValue = getValue()
+						local direction = math.sign(newValue - currentValue)
+						newValue = math.clamp(currentValue + direction * DEFAULT_GAMEPAD_STEP, range.Min, range.Max)
+					end
+					changeValue(newValue, OnChangeCallbackReason.Keyboard)
+				end,
+				onExit = cancelCapture,
+			}
+		end, { getValue, changeValue, cancelCapture, step, range } :: { unknown })
+
+	if not Flags.FoundationSliderSharedCapture then
+		useSliderDirectionalInput(
+			isCaptured and not isDisabled,
+			step or DEFAULT_GAMEPAD_STEP,
+			range,
+			false,
+			directionalInputHandlers
+		)
+
+		-- Capture belongs to directional input on the selected field. It keeps the adjusted value and
+		-- ends once selection leaves the field, typing starts, or input switches to a pointer or touch,
+		-- so arrow keys meant for a text box never step this field.
+		React.useEffect(function()
+			local isPointerInput = lastInputMode ~= nil and lastInputMode ~= InputMode.Directional
+			if isCaptured and (not isSelected or isFocused or isPointerInput) then
+				setIsCaptured(false)
+			end
+		end, { isCaptured, isSelected, isFocused, lastInputMode } :: { unknown })
+	end
 
 	-- Keyboard users type first and gamepad users adjust first: Enter on a selected field starts
 	-- typing, while A captures it for directional adjustment. Either key commits a capture.
@@ -459,7 +488,9 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 
 	React.useEffect(function()
 		if isDisabled then
-			setIsCaptured(false)
+			if not Flags.FoundationSliderSharedCapture then
+				setIsCaptured(false)
+			end
 			cancelTyping()
 			endScrub()
 		end
@@ -567,6 +598,7 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 				onStateChanged = setFieldState,
 				onActivated = onFieldActivated,
 				isDisabled = isDisabled,
+				ref = if Flags.FoundationSliderSharedCapture then capture.fieldRef else nil,
 				LayoutOrder = 2,
 				testId = `{props.testId}--field`,
 			}, {

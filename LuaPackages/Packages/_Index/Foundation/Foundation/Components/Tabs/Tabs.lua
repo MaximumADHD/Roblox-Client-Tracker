@@ -54,7 +54,7 @@ local function Tabs(tabsProps: TabsProps, ref: React.Ref<GuiObject>?)
 			props.onActivated(id)
 		end
 		setInternalActiveTabId(id)
-	end, if Flags.FoundationTabsStableOnActivated then { props.onActivated } else nil)
+	end, { props.onActivated })
 
 	local isFill = props.fillBehavior == FillBehavior.Fill
 	local activeTabId = props.activeTabId or internalActiveTabId

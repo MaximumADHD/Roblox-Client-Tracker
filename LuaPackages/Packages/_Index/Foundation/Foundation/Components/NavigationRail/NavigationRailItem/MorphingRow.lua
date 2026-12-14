@@ -3,6 +3,7 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
+local Flags = require(Foundation.Utility.Flags)
 local MorphingRowIndicator = require(script.Parent.MorphingRowIndicator)
 local StateLayerAffordance = require(Foundation.Enums.StateLayerAffordance)
 local StatusIndicatorSize = require(Foundation.Enums.StatusIndicatorSize)
@@ -10,6 +11,7 @@ local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local blendTransparencies = require(Foundation.Utility.blendTransparencies)
+local getLabelTransparency = require(script.Parent.Parent.getLabelTransparency)
 local joinBindables = require(Foundation.Utility.joinBindables)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
@@ -23,6 +25,7 @@ type MorphingRowProps = {
 	indicatorPlate: Types.ColorStyle?,
 	isActive: boolean,
 	isResizing: boolean?,
+	LayoutOrder: number,
 	onActivated: (() -> ())?,
 	onStateChanged: Types.StateChangedCallback,
 	railWidth: React.Binding<number>,
@@ -44,13 +47,6 @@ type RowMetrics = {
 	glyphRight: number,
 	trailingRight: number,
 }
-
--- A label finishes fading within this fraction of the width span, so the middle of a resize shows neither placement.
-local LABEL_FADE_FRACTION = 0.25
-
-local function getLabelTransparency(distance: number): number
-	return math.clamp(distance / LABEL_FADE_FRACTION, 0, 1)
-end
 
 local function mapOffset(
 	source: React.Binding<RowMetrics>,
@@ -123,12 +119,20 @@ local function MorphingRow(props: MorphingRowProps)
 				local progress = values.progress
 				local contentWidth = railWidth - 2 * expandedInset
 				local boxWidth = collapsedBoxWidth + (1 - progress) * (contentWidth - collapsedBoxWidth)
-				local boxLeft = if props.showCaption
-					then (expandedGlyphCenter - collapsedBoxWidth / 2) * progress + expandedInset * (1 - progress)
-					else collapsedInset * progress
-				local slotLeft = if props.showCaption
-					then expandedSlotLeft - boxLeft
-					else collapsedInset * (1 - progress)
+				-- `UDim2` offsets are whole pixels and drop the fraction. The slot sits at the box offset plus its own,
+				-- so two fractions would drop a pixel and shift the glyph and labels left of their resting place.
+				local boxLeft = if Flags.FoundationNavigationRailPixelSnap
+					then math.floor(
+						if props.showCaption
+							then (expandedGlyphCenter - collapsedBoxWidth / 2) * progress + expandedInset * (1 - progress)
+							else collapsedInset * progress
+					)
+					else if props.showCaption
+						then (expandedGlyphCenter - collapsedBoxWidth / 2) * progress + expandedInset * (1 - progress)
+						else collapsedInset * progress
+				local slotLeft = if Flags.FoundationNavigationRailPixelSnap
+					then (if props.showCaption then expandedSlotLeft else collapsedInset) - boxLeft
+					else if props.showCaption then expandedSlotLeft - boxLeft else collapsedInset * (1 - progress)
 				local glyphRight = slotLeft + glyphInset + iconGlyphSize
 				local trailingRight = boxWidth - rowPadding
 				return {
@@ -250,7 +254,7 @@ local function MorphingRow(props: MorphingRowProps)
 
 	return React.createElement(View, {
 		Size = rowBindings.containerSize,
-		LayoutOrder = 3,
+		LayoutOrder = props.LayoutOrder,
 	}, {
 		Box = React.createElement(View, {
 			Position = rowBindings.boxPosition,

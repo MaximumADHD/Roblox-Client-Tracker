@@ -8,6 +8,8 @@ local Children = require(script.Parent.Children)
 local CommonMark = require(Packages.CommonMark)
 local Engine = require(script.Parent.Engine)
 local ListMarkers = require(script.Parent.ListMarkers)
+local TableAlignment = require(Root.Enums.TableAlignment)
+local TableKind = require(script.Parent.Tables.TableKind)
 local Types = require(Root.Types)
 
 type Attributes = AdapterTypes.Attributes
@@ -16,6 +18,7 @@ type Handler = AdapterTypes.Handler
 type InternalContext = Engine.InternalContext
 type ParserNode = CommonMark.Node
 type RendererNode = Types.Node
+type TableCellNode = CommonMark.TableCell
 
 export type ListOptions = {
 	-- Whether a loose top-level list is one padded LIST per item, since CommonMark spaces every
@@ -34,6 +37,13 @@ type ListTask = {
 	out: RendererNode,
 	-- Where a loose list's later items start their own LIST: the ROOT, for a top-level list
 	splitParent: RendererNode?,
+}
+
+local CELL_ALIGNMENT = CommonMark.Ext.Gfm.Tables.TableCell.Alignment
+local ALIGNMENTS: { [CommonMark.TableCellAlignment]: TableAlignment.TableAlignment } = {
+	[CELL_ALIGNMENT.LEFT] = TableAlignment.Left,
+	[CELL_ALIGNMENT.CENTER] = TableAlignment.Center,
+	[CELL_ALIGNMENT.RIGHT] = TableAlignment.Right,
 }
 
 local function optionalAttributes(url: string?, title: string?): Attributes?
@@ -155,6 +165,38 @@ end
 function Rules.divider(): Handler
 	return function(_node: ParserNode, ctx: Context)
 		ctx:block("DIVIDER")
+	end
+end
+
+-- TableBlock → TABLE of TABLE_HEADER and TABLE_ROW rows, each of TABLE_CELLs holding the cell's
+-- inlines, with the column's alignment when the delimiter row gave one. A handler, because the
+-- table's children (TableHead, TableBody, TableRow, TableCell) aren't blocks. More than `maxRows`
+-- rows raise, when given.
+function Rules.tableBlock(maxRows: number?): Handler
+	return function(node: ParserNode, ctx: Context)
+		local out = ctx:block("TABLE")
+		local rows = 0
+		for section in ctx:childrenOf(node) do
+			local rowName: AdapterTypes.BlockName = if section.kind == TableKind.TableHead
+				then "TABLE_HEADER"
+				else "TABLE_ROW"
+			for row in ctx:childrenOf(section) do
+				-- The core counts cells as it parses them, but a header with no cells (`|`) gives every
+				-- row none, so the rows are counted here against the same limit.
+				rows += 1
+				if maxRows ~= nil and rows > maxRows then
+					error(`Aborting parsing because maximum number of table rows reached (maxCells = {maxRows})`, 0)
+				end
+				local rowOut = ctx:append(out, rowName)
+				for cell in ctx:childrenOf(row) do
+					local alignment: CommonMark.TableCellAlignment? = (cell :: TableCellNode).alignment
+					local attributes: Attributes? = if alignment ~= nil
+						then { alignment = ALIGNMENTS[alignment] }
+						else nil
+					ctx:adaptInlinesOf(cell, ctx:append(rowOut, "TABLE_CELL", attributes))
+				end
+			end
+		end
 	end
 end
 

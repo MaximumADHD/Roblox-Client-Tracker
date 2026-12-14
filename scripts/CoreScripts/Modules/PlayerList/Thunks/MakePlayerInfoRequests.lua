@@ -8,16 +8,12 @@ local CorePackages = game:GetService("CorePackages")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 
 local PlayerPermissionsModule = require(RobloxGui.Modules.PlayerPermissionsModule)
-local TenFootInterface = require(RobloxGui.Modules.TenFootInterface)
-
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 
 local BlockingUtility = require(CorePackages.Workspace.Packages.BlockingUtility)
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagBadgeVisibilitySettingEnabled = SharedFlags.FFlagBadgeVisibilitySettingEnabled
 local FFlagReplacePlayerIconRoduxWithSignal = SharedFlags.FFlagReplacePlayerIconRoduxWithSignal
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableBadgeCheckForUserCreator = game:DefineFastFlag("EnableBadgeCheckForUserCreator", false)
 
 local PlayerIconInfoStorePackage = require(CorePackages.Workspace.Packages.PlayerIconInfoStore)
@@ -38,7 +34,6 @@ local SPECIAL_PLAYER_ICONS = {
 -- Actions
 local SetPlayerSpecialGroupIcon = require(PlayerList.Actions.SetPlayerSpecialGroupIcon)
 local SetPlayerIsCreator = require(PlayerList.Actions.SetPlayerIsCreator)
-local SetPlayerAvatarIcon = require(PlayerList.Actions.SetPlayerAvatarIcon)
 local SetPlayerIsBlocked = require(PlayerList.Actions.SetPlayerIsBlocked)
 local SetPlayerFriendStatus = require(PlayerList.Actions.SetPlayerFriendStatus)
 
@@ -157,25 +152,6 @@ local function getGameCreator(store, player)
 	end
 end
 
-local function getPlayerAvatarIcon(store, player)
-	if FFlagEnableMobilePlayerListOnConsole or not TenFootInterface:IsEnabled() then
-		return
-	end
-
-	local thumbnail = "rbxthumb://type=Avatar&id=" .. player.UserId .. "&w=100&h=100"
-	if FFlagReplacePlayerIconRoduxWithSignal then
-		local currentIconInfoGetter = PlayerIconInfoStore.getPlayerIconInfoReactive(player.UserId)
-		local currentIconInfo = currentIconInfoGetter(false)
-		PlayerIconInfoStore.setPlayerIconInfo(player.UserId, {
-			isPlaceOwner = currentIconInfo.isPlaceOwner,
-			avatarIcon = thumbnail,
-			specialGroupIcon = currentIconInfo.specialGroupIcon,
-		})
-	else
-		dispatchIfPlayerExists(store, player, SetPlayerAvatarIcon(player, thumbnail))
-	end
-end
-
 local function getPlayerIsBlocked(store, player)
 	if BlockingUtility:IsPlayerBlockedByUserId(player.UserId) then
 		dispatchIfPlayerExists(store, player, SetPlayerIsBlocked(player, true))
@@ -205,13 +181,11 @@ local function MakePlayerInfoRequests(player)
 				else
 					coroutine.wrap(getGroupsPermissionsInfo)(store, player)
 					coroutine.wrap(getGameCreator)(store, player)
-					coroutine.wrap(getPlayerAvatarIcon)(store, player)
 				end
 			end)()
 		else
 			coroutine.wrap(getGroupsPermissionsInfo)(store, player)
 			coroutine.wrap(getGameCreator)(store, player)
-			coroutine.wrap(getPlayerAvatarIcon)(store, player)
 		end
 		coroutine.wrap(getPlayerIsBlocked)(store, player)
 		coroutine.wrap(getPlayerFriendStatus)(store, player)

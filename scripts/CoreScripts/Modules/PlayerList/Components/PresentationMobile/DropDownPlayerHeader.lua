@@ -29,7 +29,6 @@ local useVerifiedBadge = UserProfiles.Hooks.useVerifiedBadge
 local EmojiTextLabel = UIBlox.Core.Text.EmojiTextLabel
 local Emoji = UIBlox.App.Emoji.Enum.Emoji
 
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableVerifiedBadgeStore = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableVerifiedBadgeStore
 
 local _, PlatformFriendsService = pcall(function()
@@ -63,12 +62,8 @@ function DropDownPlayerHeader:render()
 			local avatarBackgroundImage = "rbxasset://textures/ui/PlayerList/NewAvatarBackground.png"
 			local showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then self.props.showVerifiedBadge else UserLib.Utils.isPlayerVerified(player)
 
-			local hasPlatformName = if FFlagEnableMobilePlayerListOnConsole
-				then self.props.platformName and self.props.platformName ~= ""
-				else nil :: never
-			local canShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole
-				then self.props.canShowPlatformProfile
-				else nil :: never
+			local hasPlatformName = self.props.platformName and self.props.platformName ~= ""
+			local canShowPlatformProfile = self.props.canShowPlatformProfile
 
 			return Roact.createElement("TextButton", { 
 				--Used as a text button instead of a frame so that clicking on this doesn't close the player drop down.
@@ -107,33 +102,24 @@ function DropDownPlayerHeader:render()
 							fluidSizing = false,
 							emoji = Emoji.Verified,
 							maxSize = Vector2.new(layoutValues.PlayerDropDownSizeXMobile - xOffset, textHeight),
-							TextSize = if FFlagEnableMobilePlayerListOnConsole then layoutValues.DropDownHeaderDisplayNameTextSize else style.Font.BaseSize * style.Font.Header2.RelativeSize,
-							AutomaticSize = if FFlagEnableMobilePlayerListOnConsole then Enum.AutomaticSize.X else nil,
+							TextSize = layoutValues.DropDownHeaderDisplayNameTextSize,
+							AutomaticSize = Enum.AutomaticSize.X,
 							LayoutOrder = 1,
 							Text = player.DisplayName,
 							TextXAlignment = Enum.TextXAlignment.Left,
 							TextTruncate = Enum.TextTruncate.AtEnd,
 							BackgroundTransparency = 1,
-							TextScaled = if FFlagEnableMobilePlayerListOnConsole then nil else true,
 						}) or Roact.createElement("TextLabel", {
 							LayoutOrder = 1,
 							Size = UDim2.new(1, 0, 0, textHeight),
 							Text = player.DisplayName,
 							FontFace = normalizeFontFace(style.Tokens.Typography.TitleLarge.Font),
-							TextSize = if FFlagEnableMobilePlayerListOnConsole then layoutValues.DropDownHeaderDisplayNameTextSize else style.Font.BaseSize * style.Font.Header2.RelativeSize,
+							TextSize = layoutValues.DropDownHeaderDisplayNameTextSize,
 							TextColor3 = style.Theme.TextEmphasis.Color,
 							TextTransparency = style.Theme.TextEmphasis.Transparency,
 							TextXAlignment = Enum.TextXAlignment.Left,
 							TextTruncate = Enum.TextTruncate.AtEnd,
 							BackgroundTransparency = 1,
-							TextScaled = if FFlagEnableMobilePlayerListOnConsole then nil else true,
-						}, {
-							SizeConstraint = if FFlagEnableMobilePlayerListOnConsole 
-								then nil 
-								else Roact.createElement("UITextSizeConstraint", {
-									MaxTextSize = style.Font.BaseSize * style.Font.Header2.RelativeSize,
-									MinTextSize = style.Font.BaseSize * style.Font.Footer.RelativeSize,
-								}),
 						}),
 
 						PlayerName = Roact.createElement("TextLabel", {
@@ -141,20 +127,12 @@ function DropDownPlayerHeader:render()
 							Size = UDim2.new(1, 0, 0, textHeight),
 							Text = "@" .. player.Name,
 							FontFace = normalizeFontFace(style.Tokens.Typography.CaptionLarge.Font),
-							TextSize = if FFlagEnableMobilePlayerListOnConsole then layoutValues.DropDownHeaderPlayerNameTextSize else style.Font.BaseSize * style.Font.CaptionHeader.RelativeSize,
+							TextSize = layoutValues.DropDownHeaderPlayerNameTextSize,
 							TextColor3 = style.Theme.TextMuted.Color,
 							TextTransparency = style.Theme.TextMuted.Transparency,
 							TextXAlignment = Enum.TextXAlignment.Left,
 							TextTruncate = Enum.TextTruncate.AtEnd,
 							BackgroundTransparency = 1,
-							TextScaled = if FFlagEnableMobilePlayerListOnConsole then nil else true,
-						}, {
-							SizeConstraint = if FFlagEnableMobilePlayerListOnConsole 
-								then nil 
-								else Roact.createElement("UITextSizeConstraint", {
-									MaxTextSize = style.Font.BaseSize * style.Font.CaptionHeader.RelativeSize,
-									MinTextSize = style.Font.BaseSize * style.Font.Footer.RelativeSize,
-								}),
 						}),
 
 						PlatformName = hasPlatformName and Roact.createElement(View, {
@@ -232,34 +210,31 @@ local DropDownPlayerHeaderWrapper = function(props)
 
 	local platformName
 	local platformProfileId
-	local canShowPlatformProfile 
-	if FFlagEnableMobilePlayerListOnConsole then
-		local userId = tostring(props.player.UserId)
-		local platformNamesFetch = UserProfiles.Hooks.useUserProfilesFetch({
-			userIds = { userId },
-			query = UserProfiles.Queries.userProfilesDisplayUserPlatformNamesByUserIds,
-		})
+	local userId = tostring(props.player.UserId)
+	local platformNamesFetch = UserProfiles.Hooks.useUserProfilesFetch({
+		userIds = { userId },
+		query = UserProfiles.Queries.userProfilesDisplayUserPlatformNamesByUserIds,
+	})
 
-		if platformNamesFetch.data then
-			platformName = UserProfiles.Selectors.getPlatformNameFromId(platformNamesFetch.data, userId)
-			platformProfileId = UserProfiles.Selectors.getPlatformProfileIdFromId(platformNamesFetch.data, userId)
-		end
-
-		canShowPlatformProfile = game:GetEngineFeature("PlatformFriendsService")
-			and game:GetEngineFeature("PlatformFriendsProfile")
-			and PlatformFriendsService
-			and PlatformFriendsService:IsProfileEnabled()
-			and platformProfileId
-			and platformProfileId ~= ""
+	if platformNamesFetch.data then
+		platformName = UserProfiles.Selectors.getPlatformNameFromId(platformNamesFetch.data, userId)
+		platformProfileId = UserProfiles.Selectors.getPlatformProfileIdFromId(platformNamesFetch.data, userId)
 	end
+
+	local canShowPlatformProfile = game:GetEngineFeature("PlatformFriendsService")
+		and game:GetEngineFeature("PlatformFriendsProfile")
+		and PlatformFriendsService
+		and PlatformFriendsService:IsProfileEnabled()
+		and platformProfileId
+		and platformProfileId ~= ""
 
 	return Roact.createElement(DropDownPlayerHeader, Cryo.Dictionary.join(props, {
 		layoutValues = layoutValues,
 		tokens = tokens,
 		showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then showVerifiedBadge else nil,
-		platformName = if FFlagEnableMobilePlayerListOnConsole then platformName else nil,
-		platformProfileId = if FFlagEnableMobilePlayerListOnConsole then platformProfileId else nil,
-		canShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole then canShowPlatformProfile else nil,
+		platformName = platformName,
+		platformProfileId = platformProfileId,
+		canShowPlatformProfile = canShowPlatformProfile,
 	}))
 end
 

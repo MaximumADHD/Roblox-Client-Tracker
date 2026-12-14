@@ -6,6 +6,7 @@ local PackageIndex = script.Parent.Parent.Parent._Index
 local Package = require(PackageIndex["SignalsScheduler"]["SignalsScheduler"])
 
 export type work = Package.work
+export type Hooks = Package.Hooks
 
 
 return Package

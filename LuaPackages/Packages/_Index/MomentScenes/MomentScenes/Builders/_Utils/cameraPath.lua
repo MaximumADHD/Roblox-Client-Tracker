@@ -97,6 +97,34 @@ local function eval(lookAt: Vector3, distance: number, keys: { Key }, alpha: num
 	return cframeAroundLookAt(lookAt, distance, yaw, pitch)
 end
 
+-- The same orbit for a shot that already has a camera, such as a capture that
+-- must open on the player's exact view. The pivot sits `distance` straight
+-- ahead of baseCamera and yaw/pitch are offsets from it, so (0, 0) returns
+-- baseCamera unchanged rather than a canonical +Z shot.
+--
+-- Yaw turns about world up and pitch about the yawed camera's right vector,
+-- both through the pivot. Rotating about the camera's own up instead would
+-- roll the horizon whenever the base shot looks up or down.
+local function cframeAroundCamera(
+	baseCamera: CFrame,
+	distance: number,
+	yawDegrees: number,
+	pitchDegrees: number
+): CFrame
+	local pivot = baseCamera.Position + baseCamera.LookVector * distance
+	local yaw = CFrame.fromAxisAngle(Vector3.yAxis, math.rad(yawDegrees))
+	-- Negated for the same reason as cframeAroundLookAt: positive pitch means
+	-- "above, looking down".
+	local right = yaw:VectorToWorldSpace(baseCamera.RightVector)
+	local rotation = CFrame.fromAxisAngle(right, -math.rad(pitchDegrees)) * yaw
+	return CFrame.new(pivot) * rotation * CFrame.new(-pivot) * baseCamera
+end
+
+local function evalAroundCamera(baseCamera: CFrame, distance: number, keys: { Key }, alpha: number): CFrame
+	local yaw, pitch = sampleKeys(keys, alpha)
+	return cframeAroundCamera(baseCamera, distance, yaw, pitch)
+end
+
 local EMOTE_ORBIT: { Key } = {
 	{ alpha = 0, yawDegrees = 0, pitchDegrees = 0 },
 	{ alpha = 0.35, yawDegrees = 8, pitchDegrees = 4 },
@@ -139,7 +167,9 @@ end
 
 return {
 	eval = eval,
+	evalAroundCamera = evalAroundCamera,
 	cframeAroundLookAt = cframeAroundLookAt,
+	cframeAroundCamera = cframeAroundCamera,
 	sampleKeys = sampleKeys,
 	resolve = resolve,
 	framingFor = framingFor,

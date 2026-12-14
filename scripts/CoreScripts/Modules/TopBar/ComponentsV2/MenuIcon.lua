@@ -33,7 +33,6 @@ local UIBlox = require(CorePackages.Packages.UIBlox)
 local isSpatial = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local FFlagShowUnibarOnVirtualCursor = SharedFlags.FFlagShowUnibarOnVirtualCursor
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlags.FFlagSideSheetFocusNav
 local FFlagEnablePlaytestModeUnibar = SharedFlags.FFlagEnablePlaytestModeUnibar
 
 -- Components
@@ -299,7 +298,7 @@ local function MenuIcon(props: MenuIconProps)
 					then UDim2.fromOffset(props.buttonSize, props.buttonSize)
 					else UDim2.fromScale(1, 1),
             NextSelectionRight = nextSelectionRight,
-            selection = if not (isSideSheetEnabled and FFlagSideSheetFocusNav) then {
+            selection = if not isSideSheetEnabled then {
                 Selectable = true,
                 SelectionImageObject = menuIconCursor
             } else {

@@ -68,8 +68,6 @@ local LayeredAssetTypes = {
 }
 
 local FFlagSendConsentDeniedOnCancel = game:DefineFastFlag("SendConsentDeniedOnCancel", false)
-local FFlagDisablePublishPlatformContentWithoutName =
-	require(script.Parent.Parent.Flags.FFlagDisablePublishPlatformContentWithoutName)
 local EngineFeatureEnableImagePublish = game:GetEngineFeature("EnableImagePublish")
 
 local PublishAssetPromptSingleStep = Roact.PureComponent:extend("PublishAssetPromptSingleStep")
@@ -100,17 +98,12 @@ end
 function PublishAssetPromptSingleStep:init()
 	self.assetName = self:getDefaultText()
 	self.assetDescription = self:getDefaultText()
-	-- Flag-off only. Remove self.isNameValid with FFlagDisablePublishPlatformContentWithoutName
-	self.isNameValid = true
-
-	if FFlagDisablePublishPlatformContentWithoutName then
-		-- NameTextBox uses this as PlaceholderText. Remove with FFlagDisablePublishPlatformContentWithoutName
-		self.defaultName = self.assetName
-		-- NameTextBox only reports validity after the player edits, so seed it from the default.
-		self:setState({
-			isPublishNameValid = string.match(self.assetName, "^%s*$") == nil,
-		})
-	end
+	-- NameTextBox uses this as PlaceholderText and does not update it when the player edits.
+	self.defaultName = self.assetName
+	-- NameTextBox only reports validity after the player edits, so seed it from the default.
+	self:setState({
+		isPublishNameValid = string.match(self.assetName, "^%s*$") == nil,
+	})
 
 	self.closePrompt = function()
 		self.props.closePrompt()
@@ -127,9 +120,7 @@ function PublishAssetPromptSingleStep:init()
 	end
 
 	self.confirmAndUpload = function()
-		local publishNameIsValid = if FFlagDisablePublishPlatformContentWithoutName
-			then self.state.isPublishNameValid
-			else self.isNameValid
+		local publishNameIsValid = self.state.isPublishNameValid
 		if not publishNameIsValid then
 			return
 		end
@@ -148,21 +139,12 @@ function PublishAssetPromptSingleStep:init()
 	end
 
 	self.onAssetNameUpdated = function(newName, isNameValid)
-		if FFlagDisablePublishPlatformContentWithoutName then
-			if isNameValid then
-				self.assetName = newName
-			end
-			self:setState({
-				isPublishNameValid = isNameValid,
-			})
-		else
-			if isNameValid then
-				self.assetName = newName
-				self.isNameValid = true
-			else
-				self.isNameValid = false
-			end
+		if isNameValid then
+			self.assetName = newName
 		end
+		self:setState({
+			isPublishNameValid = isNameValid,
+		})
 	end
 
 	self.onAssetDescriptionUpdated = function(newDescription)
@@ -233,9 +215,7 @@ function PublishAssetPromptSingleStep:renderMiddle(localized)
 						onNameUpdated = self.onAssetNameUpdated,
 						nameTextBoxRef = self.nameTextBoxRef,
 						NextSelectionDown = self.descriptionTextBoxRef,
-						defaultName = if FFlagDisablePublishPlatformContentWithoutName
-							then self.defaultName
-							else self.assetName,
+						defaultName = self.defaultName,
 					}),
 
 					DescriptionLabel = Roact.createElement("TextLabel", {
@@ -294,9 +274,7 @@ function PublishAssetPromptSingleStep:renderAlertLocalized(localized)
 						isDelayedInput = true,
 						enableInputDelayed = true,
 						delayInputSeconds = DELAYED_INPUT_ANIM_SEC,
-						isDisabled = if FFlagDisablePublishPlatformContentWithoutName
-							then not self.state.isPublishNameValid
-							else nil,
+						isDisabled = not self.state.isPublishNameValid,
 					},
 					isDefaultChild = false,
 				},

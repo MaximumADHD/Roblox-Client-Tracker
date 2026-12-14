@@ -8,12 +8,9 @@ local RoactRodux = require(CorePackages.Packages.RoactRodux)
 local Foundation = require(CorePackages.Packages.Foundation)
 local Skeleton = Foundation.Skeleton
 
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local AssetCard = require(InspectAndBuyFolder.Components.AssetCard)
 local InspectAndBuyContext = require(InspectAndBuyFolder.Components.InspectAndBuyContext)
 local SetAssetFromBundleInfo = require(InspectAndBuyFolder.Actions.SetAssetFromBundleInfo)
-
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local AssetList = Roact.PureComponent:extend("AssetList")
 
@@ -45,7 +42,7 @@ function AssetList:init()
 	self.state = {
 		assetCardSizeX = viewMapping.AssetCardMaxSizeX,
 		assetCardSizeY = viewMapping.AssetCardMaxSizeY,
-		assetCardsLoaded = if FFlagAddNewPlayerListMobileFocusNav then false else nil,
+		assetCardsLoaded = false,
 	}
 end
 
@@ -86,11 +83,9 @@ function AssetList:render()
 			})
 		end
 	else
-		if FFlagAddNewPlayerListMobileFocusNav then
-			self:setState({
-				assetCardsLoaded = true,
-			})
-		end
+		self:setState({
+			assetCardsLoaded = true,
+		})
 	end
 
 	self:calculateCanvasSize(numCardsPerRow, numAssets, assetCardSizeY)
@@ -173,7 +168,7 @@ function AssetList:didUpdate(prevProps)
 		and self.props.gamepadEnabled
 		and not self.props.detailsInformation.viewingDetails
 		and self.props.visible
-		and (if FFlagAddNewPlayerListMobileFocusNav then self.state.assetCardsLoaded else true)
+		and self.state.assetCardsLoaded
 	then
 		GuiService.SelectedCoreObject = self.gridFrameRef.current:FindFirstChildWhichIsA("GuiObject")
 	end

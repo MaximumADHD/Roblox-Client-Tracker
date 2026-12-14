@@ -13,11 +13,23 @@ type RendererNode = Types.Node
 export type Attributes = { [string]: any }
 
 -- The renderer nodes the adapter emits; each one's renderer `type` follows from its name.
-export type BlockName = "PARAGRAPH" | "HEADING" | "QUOTE" | "CODE_BLOCK" | "DIVIDER" | "LIST" | "LIST_ITEM"
+export type BlockName =
+	"PARAGRAPH"
+	| "HEADING"
+	| "QUOTE"
+	| "CODE_BLOCK"
+	| "DIVIDER"
+	| "LIST"
+	| "LIST_ITEM"
+	| "TABLE"
+	| "TABLE_HEADER"
+	| "TABLE_ROW"
+	| "TABLE_CELL"
 export type InlineName = "TEXT" | "BREAK" | "STYLED_TEXT" | "LINK" | "IMAGE"
 export type RendererName = BlockName | InlineName
 -- The blocks an `as` rule may name: those that draw their children's inlines. The others are
--- leaves (DIVIDER, CODE_BLOCK) or list structure (LIST, LIST_ITEM), which only a handler builds.
+-- leaves (DIVIDER, CODE_BLOCK), list structure (LIST, LIST_ITEM) or table structure (TABLE and its
+-- rows and cells), which only a handler builds.
 export type AsName = "PARAGRAPH" | "HEADING" | "QUOTE"
 -- The STYLED_TEXT styles MarkdownRenderer draws
 export type Style = "BOLD" | "BOLD_2" | "ITALIC" | "ITALIC_2" | "UNDERLINE" | "STRIKE" | "INLINE_CODE"
@@ -110,6 +122,7 @@ export type AdapterExtension = {
 	extendParser: ((CommonMark.ParserBuilder) -> ())?,
 	extendHtmlRenderer: ((CommonMark.HtmlRendererBuilder) -> ())?,
 	extendAdapter: ((builder: Builder) -> ())?,
+	prepareSource: ((source: string, options: EntryOptions, parseOptions: CommonMark.ParseOptions) -> string)?,
 }
 
 -- What a profile lists: CommonMark's own extensions, which have no adapter rules, and Markdown's

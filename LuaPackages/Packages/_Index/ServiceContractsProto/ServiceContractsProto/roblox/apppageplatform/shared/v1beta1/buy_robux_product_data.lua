@@ -12,6 +12,8 @@ type _Messages = {
 	BuyRobuxInlineBadgeData: _BuyRobuxInlineBadgeDataMessage,
 	BuyRobuxBonusRobuxData: _BuyRobuxBonusRobuxDataMessage,
 	BuyRobuxSubscriptionProductData: _BuyRobuxSubscriptionProductDataMessage,
+	BuyRobuxSubscriptionBillingPeriodSelectionData: _BuyRobuxSubscriptionBillingPeriodSelectionDataMessage,
+	BuyRobuxSubscriptionBillingPeriodOptionData: _BuyRobuxSubscriptionBillingPeriodOptionDataMessage,
 	BuyRobuxSubscriptionBenefitData: _BuyRobuxSubscriptionBenefitDataMessage,
 }
 local messages: _Messages = {} :: _Messages
@@ -156,6 +158,7 @@ type _BuyRobuxSubscriptionProductDataFields = {
 	is_redirect: boolean,
 	button_text: string,
 	title: string,
+	billing_period_selection: BuyRobuxSubscriptionBillingPeriodSelectionData?,
 }
 
 type _BuyRobuxSubscriptionProductDataPartialFields = {
@@ -168,6 +171,7 @@ type _BuyRobuxSubscriptionProductDataPartialFields = {
 	is_redirect: boolean?,
 	button_text: string?,
 	title: string?,
+	billing_period_selection: BuyRobuxSubscriptionBillingPeriodSelectionData?,
 }
 
 export type BuyRobuxSubscriptionProductData = typeof(setmetatable(
@@ -177,6 +181,90 @@ export type BuyRobuxSubscriptionProductData = typeof(setmetatable(
 type _BuyRobuxSubscriptionProductDataMessage = proto.Message<
 	BuyRobuxSubscriptionProductData,
 	_BuyRobuxSubscriptionProductDataPartialFields
+>
+
+type _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl = {
+	__index: _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl,
+	new: (
+		fields: _BuyRobuxSubscriptionBillingPeriodSelectionDataPartialFields?
+	) -> BuyRobuxSubscriptionBillingPeriodSelectionData,
+	encode: (self: BuyRobuxSubscriptionBillingPeriodSelectionData) -> buffer,
+	decode: (input: buffer) -> BuyRobuxSubscriptionBillingPeriodSelectionData,
+	jsonEncode: (self: BuyRobuxSubscriptionBillingPeriodSelectionData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> BuyRobuxSubscriptionBillingPeriodSelectionData,
+	descriptor: proto.Descriptor,
+}
+
+type _BuyRobuxSubscriptionBillingPeriodSelectionDataFields = {
+	title: string,
+	description: string,
+	best_value_text: string,
+	options: { BuyRobuxSubscriptionBillingPeriodOptionData },
+	terms_url_path: string,
+}
+
+type _BuyRobuxSubscriptionBillingPeriodSelectionDataPartialFields = {
+	title: string?,
+	description: string?,
+	best_value_text: string?,
+	options: { BuyRobuxSubscriptionBillingPeriodOptionData }?,
+	terms_url_path: string?,
+}
+
+export type BuyRobuxSubscriptionBillingPeriodSelectionData = typeof(setmetatable(
+	{} :: _BuyRobuxSubscriptionBillingPeriodSelectionDataFields,
+	{} :: _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl
+))
+type _BuyRobuxSubscriptionBillingPeriodSelectionDataMessage = proto.Message<
+	BuyRobuxSubscriptionBillingPeriodSelectionData,
+	_BuyRobuxSubscriptionBillingPeriodSelectionDataPartialFields
+>
+
+type _BuyRobuxSubscriptionBillingPeriodOptionDataImpl = {
+	__index: _BuyRobuxSubscriptionBillingPeriodOptionDataImpl,
+	new: (
+		fields: _BuyRobuxSubscriptionBillingPeriodOptionDataPartialFields?
+	) -> BuyRobuxSubscriptionBillingPeriodOptionData,
+	encode: (self: BuyRobuxSubscriptionBillingPeriodOptionData) -> buffer,
+	decode: (input: buffer) -> BuyRobuxSubscriptionBillingPeriodOptionData,
+	jsonEncode: (self: BuyRobuxSubscriptionBillingPeriodOptionData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> BuyRobuxSubscriptionBillingPeriodOptionData,
+	descriptor: proto.Descriptor,
+}
+
+type _BuyRobuxSubscriptionBillingPeriodOptionDataFields = {
+	product_id: string,
+	months: number,
+	title: string,
+	description: string?,
+	display_price: string,
+	strikethrough_display_price: string?,
+	is_best_value: boolean,
+	is_free_trial: boolean,
+	button_text: string,
+	legal_text: string,
+}
+
+type _BuyRobuxSubscriptionBillingPeriodOptionDataPartialFields = {
+	product_id: string?,
+	months: number?,
+	title: string?,
+	description: string?,
+	display_price: string?,
+	strikethrough_display_price: string?,
+	is_best_value: boolean?,
+	is_free_trial: boolean?,
+	button_text: string?,
+	legal_text: string?,
+}
+
+export type BuyRobuxSubscriptionBillingPeriodOptionData = typeof(setmetatable(
+	{} :: _BuyRobuxSubscriptionBillingPeriodOptionDataFields,
+	{} :: _BuyRobuxSubscriptionBillingPeriodOptionDataImpl
+))
+type _BuyRobuxSubscriptionBillingPeriodOptionDataMessage = proto.Message<
+	BuyRobuxSubscriptionBillingPeriodOptionData,
+	_BuyRobuxSubscriptionBillingPeriodOptionDataPartialFields
 >
 
 type _BuyRobuxSubscriptionBenefitDataImpl = {
@@ -890,6 +978,9 @@ do
 			is_redirect = if data == nil or data.is_redirect == nil then false else data.is_redirect,
 			button_text = if data == nil or data.button_text == nil then "" else data.button_text,
 			title = if data == nil or data.title == nil then "" else data.title,
+			billing_period_selection = if data == nil or data.billing_period_selection == nil
+				then nil
+				else data.billing_period_selection,
 		}, _BuyRobuxSubscriptionProductDataImpl :: _BuyRobuxSubscriptionProductDataImpl)
 	end
 
@@ -943,6 +1034,12 @@ do
 		if self.title ~= nil and self.title ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.title)
+		end
+
+		if self.billing_period_selection ~= nil then
+			local encoded = self.billing_period_selection:encode()
+			output, cursor = proto.writeTag(output, cursor, 13, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -1009,6 +1106,12 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.title = buffer.tostring(value)
 					continue
+				elseif field == 13 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.billing_period_selection =
+						messages.BuyRobuxSubscriptionBillingPeriodSelectionData.decode(value)
+					continue
 				end
 
 				local length
@@ -1074,6 +1177,10 @@ do
 
 		if self.title ~= nil and self.title ~= "" then
 			output.title = self.title
+		end
+
+		if self.billing_period_selection ~= nil then
+			output.billingPeriodSelection = self.billing_period_selection:jsonEncode()
 		end
 
 		return output
@@ -1151,6 +1258,16 @@ do
 			self.title = input.title
 		end
 
+		if input.billing_period_selection ~= nil then
+			self.billing_period_selection =
+				messages.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(input.billing_period_selection)
+		end
+
+		if input.billingPeriodSelection ~= nil then
+			self.billing_period_selection =
+				messages.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(input.billingPeriodSelection)
+		end
+
 		return self
 	end
 
@@ -1162,6 +1279,517 @@ do
 	messages.BuyRobuxSubscriptionProductData = _BuyRobuxSubscriptionProductDataImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.BuyRobuxSubscriptionProductData)
+end
+
+do
+	local _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl = {}
+	_BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.__index = _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl
+
+	function _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.new(
+		data: _BuyRobuxSubscriptionBillingPeriodSelectionDataPartialFields?
+	): BuyRobuxSubscriptionBillingPeriodSelectionData
+		return setmetatable({
+			title = if data == nil or data.title == nil then "" else data.title,
+			description = if data == nil or data.description == nil then "" else data.description,
+			best_value_text = if data == nil or data.best_value_text == nil then "" else data.best_value_text,
+			options = if data == nil or data.options == nil then {} else data.options,
+			terms_url_path = if data == nil or data.terms_url_path == nil then "" else data.terms_url_path,
+		}, _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl :: _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl)
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.encode(
+		self: BuyRobuxSubscriptionBillingPeriodSelectionData
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.title ~= nil and self.title ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.title)
+		end
+
+		if self.description ~= nil and self.description ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.description)
+		end
+
+		if self.best_value_text ~= nil and self.best_value_text ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.best_value_text)
+		end
+
+		if self.options ~= nil and #self.options > 0 then
+			for _, value in self.options do
+				local encoded = value:encode()
+				output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			end
+		end
+
+		if self.terms_url_path ~= nil and self.terms_url_path ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.terms_url_path)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.decode(
+		input: buffer
+	): BuyRobuxSubscriptionBillingPeriodSelectionData
+		local self = _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.title = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.description = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.best_value_text = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					table.insert(self.options, messages.BuyRobuxSubscriptionBillingPeriodOptionData.decode(value))
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.terms_url_path = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.jsonEncode(
+		self: BuyRobuxSubscriptionBillingPeriodSelectionData
+	): any
+		local output = {}
+
+		if self.title ~= nil and self.title ~= "" then
+			output.title = self.title
+		end
+
+		if self.description ~= nil and self.description ~= "" then
+			output.description = self.description
+		end
+
+		if self.best_value_text ~= nil and self.best_value_text ~= "" then
+			output.bestValueText = self.best_value_text
+		end
+
+		if self.options ~= nil and #self.options > 0 then
+			local newOutput = {}
+			for _, value in self.options do
+				table.insert(newOutput, value:jsonEncode())
+			end
+			output.options = newOutput
+		end
+
+		if self.terms_url_path ~= nil and self.terms_url_path ~= "" then
+			output.termsUrlPath = self.terms_url_path
+		end
+
+		return output
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.jsonDecode(
+		input: { [string]: any }
+	): BuyRobuxSubscriptionBillingPeriodSelectionData
+		local self = _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.new()
+
+		if input.title ~= nil then
+			self.title = input.title
+		end
+
+		if input.description ~= nil then
+			self.description = input.description
+		end
+
+		if input.best_value_text ~= nil then
+			self.best_value_text = input.best_value_text
+		end
+
+		if input.bestValueText ~= nil then
+			self.best_value_text = input.bestValueText
+		end
+
+		if input.options ~= nil then
+			local newOutput: { BuyRobuxSubscriptionBillingPeriodOptionData } = {}
+			for _, value in input.options do
+				table.insert(newOutput, messages.BuyRobuxSubscriptionBillingPeriodOptionData.jsonDecode(value))
+			end
+
+			self.options = newOutput
+		end
+
+		if input.terms_url_path ~= nil then
+			self.terms_url_path = input.terms_url_path
+		end
+
+		if input.termsUrlPath ~= nil then
+			self.terms_url_path = input.termsUrlPath
+		end
+
+		return self
+	end
+
+	_BuyRobuxSubscriptionBillingPeriodSelectionDataImpl.descriptor = {
+		name = "BuyRobuxSubscriptionBillingPeriodSelectionData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBillingPeriodSelectionData",
+	}
+
+	messages.BuyRobuxSubscriptionBillingPeriodSelectionData = _BuyRobuxSubscriptionBillingPeriodSelectionDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.BuyRobuxSubscriptionBillingPeriodSelectionData)
+end
+
+do
+	local _BuyRobuxSubscriptionBillingPeriodOptionDataImpl = {}
+	_BuyRobuxSubscriptionBillingPeriodOptionDataImpl.__index = _BuyRobuxSubscriptionBillingPeriodOptionDataImpl
+
+	function _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.new(
+		data: _BuyRobuxSubscriptionBillingPeriodOptionDataPartialFields?
+	): BuyRobuxSubscriptionBillingPeriodOptionData
+		return setmetatable({
+			product_id = if data == nil or data.product_id == nil then "" else data.product_id,
+			months = if data == nil or data.months == nil then 0 else data.months,
+			title = if data == nil or data.title == nil then "" else data.title,
+			description = if data == nil or data.description == nil then nil else data.description,
+			display_price = if data == nil or data.display_price == nil then "" else data.display_price,
+			strikethrough_display_price = if data == nil or data.strikethrough_display_price == nil
+				then nil
+				else data.strikethrough_display_price,
+			is_best_value = if data == nil or data.is_best_value == nil then false else data.is_best_value,
+			is_free_trial = if data == nil or data.is_free_trial == nil then false else data.is_free_trial,
+			button_text = if data == nil or data.button_text == nil then "" else data.button_text,
+			legal_text = if data == nil or data.legal_text == nil then "" else data.legal_text,
+		}, _BuyRobuxSubscriptionBillingPeriodOptionDataImpl :: _BuyRobuxSubscriptionBillingPeriodOptionDataImpl)
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.encode(
+		self: BuyRobuxSubscriptionBillingPeriodOptionData
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.product_id ~= nil and self.product_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.product_id)
+		end
+
+		if self.months ~= nil and self.months ~= 0 then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.months)
+		end
+
+		if self.title ~= nil and self.title ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.title)
+		end
+
+		if self.description ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.description)
+		end
+
+		if self.display_price ~= nil and self.display_price ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.display_price)
+		end
+
+		if self.strikethrough_display_price ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.strikethrough_display_price)
+		end
+
+		if self.is_best_value then
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_best_value then 1 else 0)
+		end
+
+		if self.is_free_trial then
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_free_trial then 1 else 0)
+		end
+
+		if self.button_text ~= nil and self.button_text ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.button_text)
+		end
+
+		if self.legal_text ~= nil and self.legal_text ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.legal_text)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.decode(
+		input: buffer
+	): BuyRobuxSubscriptionBillingPeriodOptionData
+		local self = _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 2 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.months = value
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_best_value = value ~= 0
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_free_trial = value ~= 0
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.product_id = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.title = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.description = buffer.tostring(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.display_price = buffer.tostring(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.strikethrough_display_price = buffer.tostring(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.button_text = buffer.tostring(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.legal_text = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.jsonEncode(
+		self: BuyRobuxSubscriptionBillingPeriodOptionData
+	): any
+		local output = {}
+
+		if self.product_id ~= nil and self.product_id ~= "" then
+			output.productId = self.product_id
+		end
+
+		if self.months ~= nil and self.months ~= 0 then
+			output.months = self.months
+		end
+
+		if self.title ~= nil and self.title ~= "" then
+			output.title = self.title
+		end
+
+		if self.description ~= nil then
+			output.description = self.description
+		end
+
+		if self.display_price ~= nil and self.display_price ~= "" then
+			output.displayPrice = self.display_price
+		end
+
+		if self.strikethrough_display_price ~= nil then
+			output.strikethroughDisplayPrice = self.strikethrough_display_price
+		end
+
+		if self.is_best_value then
+			output.isBestValue = self.is_best_value
+		end
+
+		if self.is_free_trial then
+			output.isFreeTrial = self.is_free_trial
+		end
+
+		if self.button_text ~= nil and self.button_text ~= "" then
+			output.buttonText = self.button_text
+		end
+
+		if self.legal_text ~= nil and self.legal_text ~= "" then
+			output.legalText = self.legal_text
+		end
+
+		return output
+	end
+
+	function _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.jsonDecode(
+		input: { [string]: any }
+	): BuyRobuxSubscriptionBillingPeriodOptionData
+		local self = _BuyRobuxSubscriptionBillingPeriodOptionDataImpl.new()
+
+		if input.product_id ~= nil then
+			self.product_id = input.product_id
+		end
+
+		if input.productId ~= nil then
+			self.product_id = input.productId
+		end
+
+		if input.months ~= nil then
+			self.months = input.months
+		end
+
+		if input.title ~= nil then
+			self.title = input.title
+		end
+
+		if input.description ~= nil then
+			self.description = input.description
+		end
+
+		if input.display_price ~= nil then
+			self.display_price = input.display_price
+		end
+
+		if input.displayPrice ~= nil then
+			self.display_price = input.displayPrice
+		end
+
+		if input.strikethrough_display_price ~= nil then
+			self.strikethrough_display_price = input.strikethrough_display_price
+		end
+
+		if input.strikethroughDisplayPrice ~= nil then
+			self.strikethrough_display_price = input.strikethroughDisplayPrice
+		end
+
+		if input.is_best_value ~= nil then
+			self.is_best_value = input.is_best_value
+		end
+
+		if input.isBestValue ~= nil then
+			self.is_best_value = input.isBestValue
+		end
+
+		if input.is_free_trial ~= nil then
+			self.is_free_trial = input.is_free_trial
+		end
+
+		if input.isFreeTrial ~= nil then
+			self.is_free_trial = input.isFreeTrial
+		end
+
+		if input.button_text ~= nil then
+			self.button_text = input.button_text
+		end
+
+		if input.buttonText ~= nil then
+			self.button_text = input.buttonText
+		end
+
+		if input.legal_text ~= nil then
+			self.legal_text = input.legal_text
+		end
+
+		if input.legalText ~= nil then
+			self.legal_text = input.legalText
+		end
+
+		return self
+	end
+
+	_BuyRobuxSubscriptionBillingPeriodOptionDataImpl.descriptor = {
+		name = "BuyRobuxSubscriptionBillingPeriodOptionData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBillingPeriodOptionData",
+	}
+
+	messages.BuyRobuxSubscriptionBillingPeriodOptionData = _BuyRobuxSubscriptionBillingPeriodOptionDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.BuyRobuxSubscriptionBillingPeriodOptionData)
 end
 
 do
@@ -1289,5 +1917,7 @@ return {
 	BuyRobuxInlineBadgeData = messages.BuyRobuxInlineBadgeData,
 	BuyRobuxBonusRobuxData = messages.BuyRobuxBonusRobuxData,
 	BuyRobuxSubscriptionProductData = messages.BuyRobuxSubscriptionProductData,
+	BuyRobuxSubscriptionBillingPeriodSelectionData = messages.BuyRobuxSubscriptionBillingPeriodSelectionData,
+	BuyRobuxSubscriptionBillingPeriodOptionData = messages.BuyRobuxSubscriptionBillingPeriodOptionData,
 	BuyRobuxSubscriptionBenefitData = messages.BuyRobuxSubscriptionBenefitData,
 }

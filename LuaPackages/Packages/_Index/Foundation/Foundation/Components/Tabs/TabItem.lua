@@ -4,23 +4,14 @@ local Packages = Foundation.Parent
 local React = require(Packages.React)
 
 local BuilderIcons = require(Packages.BuilderIcons)
-local Icon = require(Foundation.Components.Icon)
-local Image = require(Foundation.Components.Image)
-local StatusIndicator = require(Foundation.Components.StatusIndicator)
+local FillBehavior = require(Foundation.Enums.FillBehavior)
+local InputSize = require(Foundation.Enums.InputSize)
 local StatusIndicatorShape = require(Foundation.Enums.StatusIndicatorShape)
 local StatusIndicatorVariant = require(Foundation.Enums.StatusIndicatorVariant)
 local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local useTokens = require(Foundation.Providers.Style.useTokens)
-local migrationLookup = BuilderIcons.Migration["uiblox"]
-local FillBehavior = require(Foundation.Enums.FillBehavior)
-local Flags = require(Foundation.Utility.Flags)
-local InputSize = require(Foundation.Enums.InputSize)
-local getIconScale = require(Foundation.Utility.getIconScale)
-local iconMigrationUtils = require(Foundation.Utility.iconMigrationUtils)
-local isMigrated = iconMigrationUtils.isMigrated
-local isBuilderIconOrMigrated = iconMigrationUtils.isBuilderOrMigratedIcon
 
 local Constants = require(Foundation.Constants)
 
@@ -102,46 +93,7 @@ local function TabItem(props: TabItemProps, ref: React.Ref<GuiObject>?)
 		}
 	end, { tokens })
 
-	local icon: TabItemIcon? = React.useMemo(function()
-		if props.icon == nil then
-			return nil :: TabItemIcon?
-		elseif typeof(props.icon) == "string" then
-			return {
-				name = props.icon,
-				variant = BuilderIcons.IconVariant.Regular,
-			}
-		else
-			return props.icon
-		end
-	end, { props.icon })
-
-	local leadingAccessory: TabsAccessory? = nil
-	local trailingAccessory: TabsAccessory? = nil
-	if Flags.FoundationTabsAccessory then
-		leadingAccessory, trailingAccessory = resolve(props.leading, props.trailing, props.icon, props.indicator)
-	end
-
-	local _Icon: React.ReactNode
-	if icon and not Flags.FoundationTabsAccessory then
-		if isBuilderIconOrMigrated(icon.name) then
-			_Icon = React.createElement(Icon, {
-				name = if isMigrated(icon.name) then migrationLookup[icon.name].name else icon.name,
-				variant = if isMigrated(icon.name) then migrationLookup[icon.name].variant else icon.variant,
-				size = variantProps.icon.size,
-				style = contentStyle,
-			})
-		else
-			local intrinsicIconSize, scale = getIconScale(icon.name, variantProps.icon.size)
-			if intrinsicIconSize then
-				_Icon = React.createElement(Image, {
-					Image = icon.name,
-					Size = UDim2.fromOffset(intrinsicIconSize.X, intrinsicIconSize.Y),
-					imageStyle = contentStyle,
-					scale = scale,
-				})
-			end
-		end
-	end
+	local leadingAccessory, trailingAccessory = resolve(props.leading, props.trailing, props.icon, props.indicator)
 
 	return React.createElement(View, {
 		tag = variantProps.container.tag,
@@ -166,8 +118,7 @@ local function TabItem(props: TabItemProps, ref: React.Ref<GuiObject>?)
 			tag = variantProps.content.tag,
 			Size = variantProps.content.Size,
 		}, {
-			Icon = if not Flags.FoundationTabsAccessory and props.icon then _Icon else nil,
-			Leading = if Flags.FoundationTabsAccessory and leadingAccessory
+			Leading = if leadingAccessory
 				then React.createElement(TabItemAccessory, {
 					accessory = leadingAccessory,
 					contentStyle = contentStyle,
@@ -182,26 +133,7 @@ local function TabItem(props: TabItemProps, ref: React.Ref<GuiObject>?)
 				tag = variantProps.text.tag,
 				LayoutOrder = 2,
 			}),
-			Indicator = if not Flags.FoundationTabsAccessory and props.indicator
-				then React.createElement(
-					StatusIndicator,
-					if props.indicator.value
-						then {
-							value = props.indicator.value,
-							variant = props.indicator.variant :: StatusIndicator.StatusIndicatorNumericVariant,
-							max = props.indicator.max,
-							LayoutOrder = 3,
-							testId = `{props.testId}--indicator`,
-						}
-						else {
-							variant = props.indicator.variant,
-							shape = props.indicator.shape,
-							LayoutOrder = 3,
-							testId = `{props.testId}--indicator`,
-						}
-				)
-				else nil,
-			Trailing = if Flags.FoundationTabsAccessory and trailingAccessory
+			Trailing = if trailingAccessory
 				then React.createElement(TabItemAccessory, {
 					accessory = trailingAccessory,
 					contentStyle = contentStyle,

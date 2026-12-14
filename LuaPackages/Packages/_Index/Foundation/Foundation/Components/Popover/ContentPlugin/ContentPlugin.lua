@@ -227,7 +227,7 @@ local function PopoverContentPlugin(
 				onClose,
 				panelDepth,
 				parentId,
-				if Flags.FoundationPopoverPluginFocusable then isFocusable else nil,
+				isFocusable,
 				if Flags.FoundationPopoverPluginPoolReclaim then initialSize else nil
 			)
 		end,
@@ -249,7 +249,7 @@ local function PopoverContentPlugin(
 	local onPanelClose = React.useCallback(function()
 		if props.onPressedOutside then
 			-- Suppress the dismiss when the user clicks on the anchor button to dismiss — the anchor's toggle should handle.
-			if Flags.FoundationPopoverClickOutsideInGuiShadow and typeof(popoverContext.anchor) == "Instance" then
+			if typeof(popoverContext.anchor) == "Instance" then
 				local anchor = popoverContext.anchor :: GuiObject
 				if anchor.GuiState ~= Enum.GuiState.Idle then
 					return
@@ -281,7 +281,7 @@ local function PopoverContentPlugin(
 		position = position,
 		depth = panelDepth,
 		parentPopoverId = parentPluginPopoverId,
-		isFocusable = if Flags.FoundationPopoverPluginFocusable then props.isFocusable else nil :: never,
+		isFocusable = props.isFocusable,
 		initialSize = if Flags.FoundationPopoverPluginPoolReclaim then initialWidgetSize else nil :: never,
 	})
 
@@ -294,10 +294,6 @@ local function PopoverContentPlugin(
 	-- sides for the drop shadow, which can overlap the trigger button and block
 	-- input. Clicks in that region should behave like outside clicks.
 	React.useEffect(function()
-		if not Flags.FoundationPopoverClickOutsideInGuiShadow then
-			return
-		end
-
 		if not panel or not panel.container or not props.onPressedOutside then
 			return
 		end

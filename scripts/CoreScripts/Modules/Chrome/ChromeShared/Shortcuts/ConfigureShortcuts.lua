@@ -25,7 +25,6 @@ local FFlagConsoleChatUseChromeFocusUtils = SharedFlags.FFlagConsoleChatUseChrom
 local FFlagChromeShortcutChatOpenKeyboard = SharedFlags.FFlagChromeShortcutChatOpenKeyboard
 local FFlagAddSwitchTabHintsToIEM = SharedFlags.FFlagAddSwitchTabHintsToIEM
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlags.FFlagSideSheetFocusNav
 
 local ChromeFlags = Chrome.Flags
 local FFlagRespawnChromeShortcutTelemetry = require(ChromeFlags.FFlagRespawnChromeShortcutTelemetry)
@@ -279,7 +278,7 @@ function registerShortcuts()
 				then
 					ExpChatFocusNavigationStore.unfocusChatInputBar()
 				end
-				if isSideSheetEnabled and FFlagSideSheetFocusNav then
+				if isSideSheetEnabled then
 					if not getSideSheetVisibility() then
 						toggleSideSheet(true)
 					end

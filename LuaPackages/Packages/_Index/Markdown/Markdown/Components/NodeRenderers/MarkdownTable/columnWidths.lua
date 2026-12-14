@@ -84,8 +84,12 @@ local function measureColumnContentWidths(node: Types.Node, context: Types.Conte
 			local key = row.name .. getContentKey(cell)
 			local width = cellWidths[key] or previousCellWidths[key]
 			if not width then
-				local elements = Dash.filter(rowContext.processChildren(cell, rowContext), isInlineElement)
-				width = measureUnwrappedWidth(elements)
+				local children = rowContext.processChildren(cell, rowContext)
+				-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+				local recycled = rowContext.recycledInlineLayout
+				width = if recycled
+					then recycled.measureNaturalWidth(Dash.filter(children, recycled.isElement))
+					else measureUnwrappedWidth(Dash.filter(children, isInlineElement))
 			end
 
 			cellWidths[key] = width

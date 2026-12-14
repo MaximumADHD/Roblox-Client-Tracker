@@ -7,7 +7,6 @@ local ScrollView = require(Foundation.Components.ScrollView)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
-type Bindable<T> = Types.Bindable<T>
 type CommonProps = Types.CommonProps
 type SizeConstraint = Types.SizeConstraint
 type Tags = Types.Tags
@@ -16,7 +15,6 @@ type ScrollViewProps = {
 	ref: React.Ref<GuiObject>?,
 	sizeConstraint: SizeConstraint?,
 	tag: Tags?,
-	InputSink: Bindable<any>?,
 	-- Forwarded to ScrollView so callers can scroll the open menu (e.g. to the selection).
 	scrollingFrameRef: React.Ref<ScrollingFrame>?,
 }
@@ -88,7 +86,6 @@ local function BaseMenuScrollContainer(props: BaseMenuScrollContainerProps): Rea
 			ref = props.scrollViewProps.ref,
 			sizeConstraint = props.scrollViewProps.sizeConstraint,
 			tag = props.scrollViewProps.tag,
-			InputSink = props.scrollViewProps.InputSink,
 			scrollingFrameRef = props.scrollViewProps.scrollingFrameRef,
 			scroll = {
 				-- Setting XY works almost everywhere except the scroll itself, making the scroll container to be full content height.

@@ -34,7 +34,7 @@ export type MetadataVariantProps = {
 	container: { tag: string },
 	item: { tag: string, gap: number },
 	truncatedItem: { tag: string },
-	text: { tag: string, fontStyle: FontStyle, openTypeFeatures: string },
+	text: { tag: string, fontStyle: FontStyle, fontStyleOverride: FontStyle?, openTypeFeatures: string },
 	truncatedText: { tag: string },
 	wrappedText: { tag: string },
 	accessory: MetadataAccessoryVariant,
@@ -43,8 +43,8 @@ export type MetadataVariantProps = {
 local function variantsFactory(tokens: Tokens)
 	local common = {
 		container = { tag = "row align-y-center auto-xy" },
-		item = { tag = "row align-y-center gap-xsmall auto-xy", gap = tokens.Gap.XSmall },
-		truncatedItem = { tag = "row align-y-center shrink gap-xsmall auto-xy" },
+		item = { tag = "row align-y-center auto-xy" },
+		truncatedItem = { tag = "row align-y-center shrink auto-xy" },
 		text = { tag = "auto-xy content-default", openTypeFeatures = "zero, ss03" },
 		truncatedText = { tag = "shrink auto-xy text-truncate-split content-default" },
 		wrappedText = {
@@ -60,22 +60,60 @@ local function variantsFactory(tokens: Tokens)
 		},
 	}
 
+	local xsmallFontStyle: FontStyle = {
+		Font = tokens.Typography.BodySmall.Font,
+		FontSize = tokens.Typography.CaptionSmall.FontSize,
+		LineHeight = tokens.Typography.CaptionSmall.LineHeight,
+	}
+
 	local sizes: { [MetadataSize]: VariantProps } = {
 		[MetadataSize.Medium] = {
 			text = { tag = "text-body-medium", fontStyle = tokens.Typography.BodyMedium },
 			truncatedText = { tag = "text-body-medium" },
 			wrappedText = { tag = "text-body-medium" },
+			item = { tag = "gap-xsmall", gap = tokens.Gap.XSmall },
+			truncatedItem = { tag = "gap-xsmall" },
 		},
 		[MetadataSize.Small] = {
 			text = { tag = "text-body-small", fontStyle = tokens.Typography.BodySmall },
 			truncatedText = { tag = "text-body-small" },
 			wrappedText = { tag = "text-body-small" },
+			item = { tag = "gap-xsmall", gap = tokens.Gap.XSmall },
+			truncatedItem = { tag = "gap-xsmall" },
+		},
+		-- No body-xsmall tag exists, so XSmall sets its font style directly.
+		[MetadataSize.XSmall] = {
+			text = {
+				fontStyle = xsmallFontStyle,
+				fontStyleOverride = xsmallFontStyle,
+			},
+			item = { tag = "gap-xxsmall", gap = tokens.Gap.XXSmall },
+			truncatedItem = { tag = "gap-xxsmall" },
+			accessory = {
+				iconSize = IconSize.XSmall,
+				avatarSize = AvatarIconSize.XSmall,
+				width = tokens.Size.Size_300,
+				avatarWidth = tokens.Size.Size_300 + tokens.Padding.XXSmall,
+			},
 		},
 	}
 
-	local spacing: { [boolean]: VariantProps } = {
+	-- [isSpaced]
+	local standardSpacing: { [boolean]: VariantProps } = {
 		[true] = { container = { tag = "gap-small" } },
 		[false] = { container = { tag = "gap-xsmall" } },
+	}
+
+	-- [isSpaced]
+	local xsmallSpacing: { [boolean]: VariantProps } = {
+		[true] = { container = { tag = "gap-xsmall" } },
+		[false] = { container = { tag = "gap-xxsmall" } },
+	}
+
+	local spacing: { [MetadataSize]: { [boolean]: VariantProps } } = {
+		[MetadataSize.Medium] = standardSpacing,
+		[MetadataSize.Small] = standardSpacing,
+		[MetadataSize.XSmall] = xsmallSpacing,
 	}
 
 	return { common = common, sizes = sizes, spacing = spacing }
@@ -83,5 +121,5 @@ end
 
 return function(tokens: Tokens, size: MetadataSize, isSpaced: boolean): MetadataVariantProps
 	local variants = VariantsContext.useVariants("Metadata", variantsFactory, tokens)
-	return composeStyleVariant(variants.common, variants.sizes[size], variants.spacing[isSpaced])
+	return composeStyleVariant(variants.common, variants.sizes[size], variants.spacing[size][isSpaced])
 end

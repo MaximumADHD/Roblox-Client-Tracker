@@ -8,6 +8,7 @@ local AvatarIcon = require(Foundation.Components.AvatarIcon)
 local AvatarIconSize = require(Foundation.Enums.AvatarIconSize)
 local Icon = require(Foundation.Components.Icon)
 local IconSize = require(Foundation.Enums.IconSize)
+local Orientation = require(Foundation.Enums.Orientation)
 local StateLayerAffordance = require(Foundation.Enums.StateLayerAffordance)
 local StatusIndicator = require(Foundation.Components.StatusIndicator)
 local StatusIndicatorSize = require(Foundation.Enums.StatusIndicatorSize)
@@ -15,6 +16,7 @@ local StatusIndicatorVariant = require(Foundation.Enums.StatusIndicatorVariant)
 local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
+local useNavigationBarVariants = require(script.Parent.useNavigationBarVariants)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
 type NavigationBarIndicator = {
@@ -40,6 +42,7 @@ export type NavigationBarTabProps = {
 	isActive: boolean,
 	hasLabel: boolean,
 	isCapsule: boolean,
+	orientation: Orientation.Orientation,
 	onActivated: (id: Types.ItemId) -> (),
 	LayoutOrder: number,
 	testId: string,
@@ -49,6 +52,7 @@ local DEFAULT_INDICATOR_MAX = 99
 
 local function NavigationBarTab(props: NavigationBarTabProps, ref: React.Ref<GuiObject>?)
 	local tokens = useTokens()
+	local variants = useNavigationBarVariants(tokens, props.orientation, not props.isCapsule, props.hasLabel)
 	local item = props.item
 
 	local icon: React.ReactNode
@@ -79,7 +83,7 @@ local function NavigationBarTab(props: NavigationBarTabProps, ref: React.Ref<Gui
 
 	return React.createElement(View, {
 		LayoutOrder = props.LayoutOrder,
-		tag = "fill auto-y",
+		tag = variants.tab.tag,
 		onActivated = function()
 			props.onActivated(item.id)
 		end,
@@ -88,24 +92,13 @@ local function NavigationBarTab(props: NavigationBarTabProps, ref: React.Ref<Gui
 		testId = props.testId,
 	}, {
 		Content = React.createElement(View, {
-			tag = {
-				["col align-x-center"] = true,
-				["gap-xxsmall size-full-0 auto-y"] = not props.isCapsule,
-				["align-y-center"] = props.isCapsule,
-				["gap-xsmall size-full-1400"] = props.isCapsule and props.hasLabel,
-				["size-full-1200"] = props.isCapsule and not props.hasLabel,
-			},
-			padding = if not props.isCapsule
-				then {
-					top = UDim.new(0, tokens.Padding.XXSmall + tokens.Padding.Small),
-					bottom = UDim.new(0, tokens.Padding.XXSmall + tokens.Padding.Small),
-				}
-				else nil,
+			tag = variants.tabContent.tag,
+			padding = variants.tabContent.padding,
 			testId = `{props.testId}--content`,
 		}, {
 			Media = React.createElement(View, {
 				LayoutOrder = 1,
-				tag = "size-600",
+				tag = variants.media.tag,
 			}, {
 				Icon = icon,
 				Status = if item.indicator
@@ -143,7 +136,7 @@ local function NavigationBarTab(props: NavigationBarTabProps, ref: React.Ref<Gui
 				then React.createElement(Text, {
 					LayoutOrder = 2,
 					Text = item.text,
-					tag = "size-full-0 auto-y text-caption-small text-align-x-center text-truncate-end content-emphasis",
+					tag = variants.label.tag,
 					testId = `{props.testId}--label`,
 				})
 				else nil,

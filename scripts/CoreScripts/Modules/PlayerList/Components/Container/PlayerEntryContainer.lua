@@ -19,8 +19,6 @@ local FFlagReplacePlayerIconRoduxWithSignal = SharedFlags.FFlagReplacePlayerIcon
 
 local PlayerIconInfoStore = if FFlagReplacePlayerIconRoduxWithSignal then PlayerIconInfoStorePackage.PlayerIconInfoStore else nil::never
 
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
-
 type PlayerEntryViewProps = PlayerEntryView.PlayerEntryViewProps
 
 type LeaderboardStore = LeaderboardStore.LeaderboardStore
@@ -55,8 +53,6 @@ type PlayerEntryContainerProps = {
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
 
 	-- Focus nav data
-	prevFocusedEntry: React.RefObject<GuiObject?>?,
-	destroyedFocusedPlayerId: React.RefObject<number?>?,
 	registerPlayerInstance: RegisterPlayerInstance?,
 	unregisterPlayerInstance: UnregisterPlayerInstance?,
 	setSelectedPlayerId: SetSelectedPlayerId?,
@@ -96,11 +92,9 @@ local function PlayerEntryContainer(props: PlayerEntryContainerProps)
 				openDropdown = props.openDropdown,
 				closeDropdown = props.closeDropdown,
 				setDropDownPlayerDimensionY = props.setDropDownPlayerDimensionY,
-				prevFocusedEntry = props.prevFocusedEntry,
-				destroyedFocusedPlayerId = props.destroyedFocusedPlayerId,
-				registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then props.registerPlayerInstance else nil,
-				unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then props.unregisterPlayerInstance else nil,
-				setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then props.setSelectedPlayerId else nil,
+				registerPlayerInstance = props.registerPlayerInstance,
+				unregisterPlayerInstance = props.unregisterPlayerInstance,
+				setSelectedPlayerId = props.setSelectedPlayerId,
 				isSmallTouchDevice = props.isSmallTouchDevice,
 				isDirectionalPreferred = props.isDirectionalPreferred,
 			})

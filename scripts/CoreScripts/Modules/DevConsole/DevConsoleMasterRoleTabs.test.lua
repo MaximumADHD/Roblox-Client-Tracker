@@ -280,6 +280,12 @@ describe("DevConsoleVoiceDebugPlayerVisible role tabs", function()
 		if not ok then
 			error(result, ERROR_LEVEL_NO_POSITION_INFO)
 		end
-		expect(result.after.VoiceDebug.layoutOrder).toBe(14)
+		local maxBaseLayoutOrder = 0
+		for name, tab in result.after do
+			if name ~= "VoiceDebug" and name ~= "RequestOrchestrator" and tab.layoutOrder > maxBaseLayoutOrder then
+				maxBaseLayoutOrder = tab.layoutOrder
+			end
+		end
+		expect(result.after.VoiceDebug.layoutOrder).toBe(maxBaseLayoutOrder + 2)
 	end)
 end)

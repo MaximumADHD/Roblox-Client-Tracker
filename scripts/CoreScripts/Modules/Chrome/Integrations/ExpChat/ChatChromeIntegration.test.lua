@@ -20,9 +20,8 @@
 -- `FFlagSideSheetHeaderChatIcon` is read from the mocked `SharedFlags` table
 -- rather than the real flag, so these tests drive both branches explicitly and
 -- do not need an `if FFlagX` sweep guard.
--- Flags the module still reads for real (`ExpChatUnibarAvailabilityRefactor`,
--- `ChatIntegrationFixShortcut`) are swept by the runner, so every collaborator
--- they reach is mocked to a no-op.
+-- Flags the module still reads for real (`ExpChatSuppressWelcomeMessageUnibarUnread`) are
+-- swept by the runner, so every collaborator they reach is mocked to a no-op.
 
 local Chrome = script:FindFirstAncestor("Chrome")
 
@@ -312,6 +311,7 @@ end)
 
 local mockShouldSkipHistorical = false
 local mockHistoricalWindowMessageCount = 0
+local mockHistoricalWindowUnreadCount = 0
 local mockHistoricalCountSignalExists = true
 jest.mock(CorePackages.Workspace.Packages.ExpChat, function()
 	return {
@@ -331,6 +331,11 @@ jest.mock(CorePackages.Workspace.Packages.ExpChat, function()
 					getHistoricalWindowMessageCount = if mockHistoricalCountSignalExists
 						then function()
 							return mockHistoricalWindowMessageCount
+						end
+						else nil,
+					getHistoricalWindowUnreadCount = if mockHistoricalCountSignalExists
+						then function()
+							return mockHistoricalWindowUnreadCount
 						end
 						else nil,
 				}
@@ -379,11 +384,9 @@ end)
 -- result. This also side-steps Enum.TextChannelDisplayMode, which does not exist
 -- on the test engine.
 --
--- CLEANUP (ExpChatUseIsDefaultTextChannel, flag file
--- exp-chat-shared/src/Flags/GetFFlagExpChatUseIsDefaultTextChannel.lua): this stub
--- stays valid after the flag is removed -- it only asserts the badge handler
--- reacts to the helper's boolean. If you later reimplement the badge decision
--- inline instead of via shouldRenderTextChannelInDefaultWindow, revisit this mock.
+-- This stub only asserts the badge handler reacts to the helper's boolean. If the
+-- badge decision is ever reimplemented inline instead of via
+-- shouldRenderTextChannelInDefaultWindow, revisit this mock.
 local mockUniverseChatTabsEnabled = false
 local mockShouldRenderInDefaultWindow = true
 local fireClientAnalyticsSpy = jest.fn()
@@ -481,6 +484,7 @@ local mockSharedFlags = {
 	FFlagSideSheetHeaderChatIcon = false,
 	FFlagExpChatPerfTracking = false,
 	FFlagExpChatHistoricalMessagesUnibarUnread = false,
+	FFlagExpChatHistoricalUnreadExcludeLocalUser = false,
 	FFlagExpChatContinuousListeningChatIconDot = false,
 }
 jest.mock(CorePackages.Workspace.Packages.SharedFlags, function()
@@ -838,8 +842,8 @@ describe("ChatChromeIntegration unibar badge gating", function()
 		GameSettings.ChatVisible = originalChatVisible
 	end)
 
-	-- When the helper says the channel renders in the default window (flag off, or
-	-- AllTextChannels, or a default channel), a message bumps the unibar badge.
+	-- When the helper says the channel renders in the default window (AllTextChannels,
+	-- nil mode, or a default channel), a message bumps the unibar badge.
 	it("SHOULD badge WHEN the helper renders the channel in the default window", function()
 		mockShouldRenderInDefaultWindow = true
 		loadIntegrationForBadge()
@@ -921,6 +925,7 @@ describe("ChatChromeIntegration historical unread badge", function()
 		mockShouldRenderInDefaultWindow = true
 		mockShouldSkipHistorical = false
 		mockHistoricalWindowMessageCount = 0
+		mockHistoricalWindowUnreadCount = 0
 		mockHistoricalCountSignalExists = true
 		mockFriendsUnreadCount = 0
 		table.clear(messageReceivedHandlers)
@@ -932,6 +937,7 @@ describe("ChatChromeIntegration historical unread badge", function()
 		mockSharedFlags.FFlagExpChatCanShowFriendsTab = false
 		mockSharedFlags.FFlagRemoveFriendsChatUnibarEntrypoints = false
 		mockSharedFlags.FFlagExpChatHistoricalMessagesUnibarUnread = false
+		mockSharedFlags.FFlagExpChatHistoricalUnreadExcludeLocalUser = false
 		mockSharedFlags.FFlagExpChatInitializeWindowFromGameSettings = false
 	end)
 
@@ -947,6 +953,52 @@ describe("ChatChromeIntegration historical unread badge", function()
 		flushDetachedEffects()
 
 		expect(notificationFireCountSpy).toHaveBeenLastCalledWith(3)
+	end)
+
+	it("SHOULD badge every historical line WHEN the local user exclusion flag is off", function()
+		mockSharedFlags.FFlagExpChatHistoricalMessagesUnibarUnread = true
+		loadIntegrationForBadge()
+
+		mockHistoricalWindowMessageCount = 4
+		mockHistoricalWindowUnreadCount = 2
+		flushDetachedEffects()
+
+		expect(notificationFireCountSpy).toHaveBeenLastCalledWith(4)
+	end)
+
+	it("SHOULD badge only other users' historical lines WHEN the local user exclusion flag is on", function()
+		mockSharedFlags.FFlagExpChatHistoricalMessagesUnibarUnread = true
+		mockSharedFlags.FFlagExpChatHistoricalUnreadExcludeLocalUser = true
+		loadIntegrationForBadge()
+
+		mockHistoricalWindowMessageCount = 4
+		mockHistoricalWindowUnreadCount = 2
+		flushDetachedEffects()
+
+		expect(notificationFireCountSpy).toHaveBeenLastCalledWith(2)
+	end)
+
+	it("SHOULD acknowledge only other users' historical lines WHEN the window is opened", function()
+		mockSharedFlags.FFlagExpChatHistoricalMessagesUnibarUnread = true
+		mockSharedFlags.FFlagExpChatHistoricalUnreadExcludeLocalUser = true
+		loadIntegrationForBadge()
+		mockHistoricalWindowMessageCount = 4
+		mockHistoricalWindowUnreadCount = 2
+		flushDetachedEffects()
+
+		assert(updateChatVisibility ~= nil, "expected the integration to observe chat visibility")
+		chatWindowVisible = true
+		updateChatVisibility(true)
+		chatWindowVisible = false
+		updateChatVisibility(false)
+		notificationFireCountSpy:mockClear()
+		notificationClearSpy:mockClear()
+
+		mockHistoricalWindowMessageCount = 5
+		mockHistoricalWindowUnreadCount = 3
+		flushDetachedEffects()
+
+		expect(notificationFireCountSpy).toHaveBeenLastCalledWith(1)
 	end)
 
 	it("SHOULD lower the badge WHEN the cap trims the stored historical count", function()

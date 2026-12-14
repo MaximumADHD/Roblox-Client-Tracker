@@ -2,13 +2,13 @@ local Root = script:FindFirstAncestor("Utils").Parent
 local Packages = Root.Parent
 local NodeType = require(Root.Enums.NodeType)
 
-local isInlineElement = require(Packages.InlineLayout).Utils.isInlineElement
 local Dash = require(Packages.Dash)
 local ReactIs = require(Packages.ReactIs)
 
 export type NodeTypeConfig = {
 	children: { [NodeType.NodeType]: boolean },
-	validateRenderResult: (result: any) -> boolean,
+	-- isInlineElement checks one Element of whichever inline layout the viewer uses
+	validateRenderResult: (result: any, isInlineElement: (any) -> boolean) -> boolean,
 }
 
 local NodeTypeConfig = {
@@ -44,13 +44,13 @@ local NodeTypeConfig = {
 			[NodeType.InlineSpan] = true,
 			[NodeType.InlineLeaf] = true,
 		},
-		validateRenderResult = function(result: any)
+		validateRenderResult = function(result: any, isInlineElement: (any) -> boolean)
 			return result == nil or isInlineElement(result) or Dash.all(result, isInlineElement)
 		end,
 	},
 	[NodeType.InlineLeaf] = {
 		children = {},
-		validateRenderResult = function(result: any)
+		validateRenderResult = function(result: any, isInlineElement: (any) -> boolean)
 			return result == nil or isInlineElement(result)
 		end,
 	},

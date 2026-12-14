@@ -1,6 +1,4 @@
 local CorePackages = game:GetService("CorePackages")
-local CoreGui = game:GetService("CoreGui")
-local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 
 local Roact = require(CorePackages.Packages.Roact)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
@@ -17,11 +15,9 @@ local PlayerListAppMobile = require(PlayerList.Components.PresentationMobile.Pla
 local LayoutValues = require(Connection.LayoutValues)
 local LayoutValuesProvider = LayoutValues.Provider
 local CreateLayoutValues = require(PlayerList.CreateLayoutValues)
-local TenFootInterface = require(RobloxGui.Modules.TenFootInterface)
 local SetPlayerListVisibility = require(PlayerList.Actions.SetPlayerListVisibility)
 local PlayerListInitialVisibleState = require(PlayerList.PlayerListInitialVisibleState)
 
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListPackage.Flags.FFlagPlayerListTwoTabsOnLegacy
 local FFlagPlayerListKeepModalHiddenOnRemount = require(PlayerList.Flags.FFlagPlayerListKeepModalHiddenOnRemount)
 local PlatformLeaderboardContainer = PlayerListPackage.Container.PlatformLeaderboardContainer
@@ -51,9 +47,7 @@ function PlayerListSwitcher:render()
 	local innerTree = Roact.createElement(
 		LayoutValuesProvider,
 		{
-			layoutValues = CreateLayoutValues(
-				if FFlagEnableMobilePlayerListOnConsole then false else TenFootInterface:IsEnabled()
-			),
+			layoutValues = CreateLayoutValues(false),
 		},
 		self:wrapWithUiModeStyleProvider({
 			PlayerListApp = self.props.isSmallTouchDevice and Roact.createElement(PlayerListAppMobile, {

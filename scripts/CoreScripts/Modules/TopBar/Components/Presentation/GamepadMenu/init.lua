@@ -37,7 +37,6 @@ local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.P
 local BackpackModule = if not FFlagEnableNewBackpack then require(Modules.BackpackScript) else nil
 local EmotesModule = require(Modules.EmotesMenu.EmotesMenuMaster)
 local ChatModule = require(Modules.ChatSelector)
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local PlayerListMaster = require(Modules.PlayerList.PlayerListManager)
 
 local isNewInGameMenuEnabled = require(Modules.isNewInGameMenuEnabled)
@@ -101,7 +100,6 @@ local FFlagAddMenuNavigationToggleDialog = SharedFlags.FFlagAddMenuNavigationTog
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlags.FFlagExperienceMenuGamepadExposureEnabled
 local FFlagMountCoreGuiBackpack = require(Modules.Flags.FFlagMountCoreGuiBackpack)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local getFFlagExpChatAlwaysRunTCS = SharedFlags.getFFlagExpChatAlwaysRunTCS
 
@@ -191,10 +189,8 @@ function GamepadMenu:init()
 					local toggledIsGamepadMenuOpen = not self.props.isGamepadMenuOpen
 
 					-- Automatically close modal PlayerList when the gamepad menu is opened
-					if FFlagAddNewPlayerListMobileFocusNav then
-						if toggledIsGamepadMenuOpen and PlayerListMaster:GetIsModal() and PlayerListMaster:GetVisibility() then
-							PlayerListMaster:SetVisibility(false)
-						end
+					if toggledIsGamepadMenuOpen and PlayerListMaster:GetIsModal() and PlayerListMaster:GetVisibility() then
+						PlayerListMaster:SetVisibility(false)
 					end
 
 					self.props.setGamepadMenuOpen(toggledIsGamepadMenuOpen)

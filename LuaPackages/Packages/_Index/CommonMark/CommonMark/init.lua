@@ -43,6 +43,12 @@ local SourceLines = require(Root.parser.SourceLines)
 local SourceSpan = require(Root.node.SourceSpan)
 local SourceSpans = require(Root.node.SourceSpans)
 local StrikethroughExtension = require(Root.ext.gfm.strikethrough.StrikethroughExtension)
+local TableBlock = require(Root.ext.gfm.tables.TableBlock)
+local TableBody = require(Root.ext.gfm.tables.TableBody)
+local TableCell = require(Root.ext.gfm.tables.TableCell)
+local TableHead = require(Root.ext.gfm.tables.TableHead)
+local TableRow = require(Root.ext.gfm.tables.TableRow)
+local TablesExtension = require(Root.ext.gfm.tables.TablesExtension)
 local Visitor = require(Root.node.Visitor)
 
 -- The renderer's types come through internal/port/RendererTypes, which never runs, so requiring
@@ -88,6 +94,12 @@ export type Scanner = Scanner.Scanner
 export type SourceLine = SourceLine.SourceLine
 export type SourceLines = SourceLines.SourceLines
 export type SourceSpan = SourceSpan.SourceSpan
+export type TableBlock = TableBlock.TableBlock
+export type TableBody = TableBody.TableBody
+export type TableCell = TableCell.TableCell
+export type TableCellAlignment = TableCell.Alignment
+export type TableHead = TableHead.TableHead
+export type TableRow = TableRow.TableRow
 export type UrlSanitizer = typeof(require(Root.internal.port.RendererTypes).UrlSanitizer)
 export type Visitor = Visitor.Visitor
 
@@ -221,6 +233,10 @@ CommonMark.Ext = table.freeze({
 	Gfm = table.freeze({
 		Strikethrough = table.freeze({
 			StrikethroughExtension = StrikethroughExtension,
+		}),
+		Tables = table.freeze({
+			TableCell = TableCell,
+			TablesExtension = TablesExtension,
 		}),
 	}),
 })

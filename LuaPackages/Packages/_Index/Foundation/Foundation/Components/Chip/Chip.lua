@@ -7,7 +7,6 @@ local BuilderIcons = require(Packages.BuilderIcons)
 local IconVariant = BuilderIcons.IconVariant
 
 local Constants = require(Foundation.Constants)
-local Flags = require(Foundation.Utility.Flags)
 local PresentationContext = require(Foundation.Providers.Style.PresentationContext)
 local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
@@ -113,9 +112,7 @@ local function Chip(chipProps: ChipProps, ref: React.Ref<GuiObject>?)
 	end, { props.leading, props.icon, props.trailing } :: { unknown })
 
 	local hasText = props.text ~= nil and props.text ~= ""
-	local isIconOnly = if Flags.FoundationFixChipAccessoryLayout
-		then not hasText and (leading == nil) ~= (trailing == nil)
-		else nil
+	local isIconOnly = not hasText and (leading == nil) ~= (trailing == nil)
 	local variantProps =
 		useChipVariants(tokens, props.size, props.variant, props.isChecked, leading ~= nil, trailing ~= nil)
 	local cursorBorderWidth = math.floor(tokens.Stroke.Thicker)

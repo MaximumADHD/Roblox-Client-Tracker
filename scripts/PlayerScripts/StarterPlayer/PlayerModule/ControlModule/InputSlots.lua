@@ -75,6 +75,12 @@ local function updateAbilityActionMetadata()
 			local abilityName = slotMap[slot]
 			local hasAbility = abilityName ~= nil and abilityName ~= ""
 			local displayName = if hasAbility then abilityName else ""
+			if hasAbility then
+				local abilityDisplayName = avatarAbilitiesInterface:GetAbilityDisplayName(abilityName)
+				if type(abilityDisplayName) == "string" and abilityDisplayName ~= "" then
+					displayName = abilityDisplayName
+				end
+			end
 			local abilityConfig = if hasAbility then avatarAbilitiesInterface:GetAbilityConfig(abilityName) else nil
 
 			local function updateAction(target)
@@ -280,6 +286,23 @@ function InputSlots.setupSlotActions(player, isServerAuthority, eventBus)
 	avatarAbilitiesInterface:GetAbilitiesChangedSignal():Connect(updateSlotMap)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateSlotMap)
 	updateSlotMap()
+
+	local displayNameConnections = {}
+	local function watchAbilityDisplayNames()
+		for _, abilityName in avatarAbilitiesInterface:GetAbilities() do
+			if not displayNameConnections[abilityName] then
+				displayNameConnections[abilityName] = avatarAbilitiesInterface
+					:GetAbilityDisplayNameChangedSignal(abilityName)
+					:Connect(updateAbilityActionMetadata)
+			end
+		end
+	end
+
+	avatarAbilitiesInterface:GetAbilitiesChangedSignal():Connect(function()
+		watchAbilityDisplayNames()
+		updateAbilityActionMetadata()
+	end)
+	watchAbilityDisplayNames()
 
 	local function UpdateAbilityInPCS(abilityPlayer, abilityName, state)
 		local character = abilityPlayer.Character

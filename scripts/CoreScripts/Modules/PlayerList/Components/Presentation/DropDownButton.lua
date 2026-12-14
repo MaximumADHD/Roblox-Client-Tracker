@@ -29,10 +29,6 @@ local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Images = UIBlox.App.ImageSet.Images
 local ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled
 
-local PlayerList = Components.Parent
-local FFlagAllowDisplayingFoundationIconsForDropdown =
-	require(PlayerList.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
-
 local function isFoundationIconName(icon: any): boolean
 	return IconName[icon] ~= nil
 end
@@ -193,10 +189,7 @@ function DropDownButton:render()
 
 			local dropdownIcon
 			local iconProp = self.props.icon
-			if
-				(FFlagAllowDisplayingFoundationIconsForDropdown and isFoundationIconName(iconProp))
-				or FFlagCoreUiMigrateUIBloxToFoundation
-			then
+			if isFoundationIconName(iconProp) or FFlagCoreUiMigrateUIBloxToFoundation then
 				local iconName
 				local size
 				if isFoundationIconName(iconProp) then

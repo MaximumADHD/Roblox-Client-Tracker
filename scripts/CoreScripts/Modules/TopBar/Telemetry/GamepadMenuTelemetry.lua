@@ -49,16 +49,24 @@ function GamepadMenuTelemetry.onOptionSelected(props: GamepadMenuActionProps)
 		links = "https://github.rbx.com/Roblox/proto-schemas/pull/5803",
 	}
 
-	local standardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo"}
+	local standardizedFields: { Enum.TelemetryStandardizedField } = {
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+	}
 	local customFields = {
 		menu_option_name = props.menuOptionName,
 		used_shortcut = mapProp(props.usedShortcut, tostring),
 		is_toggle_open = mapProp(props.isToggleOpen, tostring),
 	}
 	if EngineFeatureTelemetryServicePlaySessionInfoEnabled then
-		table.insert(standardizedFields, "addPlaySessionId")
+		table.insert(standardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
-		standardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo"}
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+		}
 		customFields.playsessionid = AnalyticsService:GetPlaySessionId()
 	end
 

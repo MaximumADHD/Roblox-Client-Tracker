@@ -1,7 +1,7 @@
 local Foundation = script:FindFirstAncestor("Foundation")
 
 local AccessoryType = require(Foundation.Enums.AccessoryType)
-type AccessoryType = AccessoryType.AccessoryType
+type ListAccessoryKind = typeof(AccessoryType.Icon) | typeof(AccessoryType.Media) | typeof(AccessoryType.Avatar)
 
 local InputSize = require(Foundation.Enums.InputSize)
 type InputSize = InputSize.InputSize
@@ -15,7 +15,7 @@ type Tokens = Tokens.Tokens
 local VariantsContext = require(Foundation.Providers.Style.VariantsContext)
 
 local function variantsFactory(tokens: Tokens)
-	local accessorySize: { [AccessoryType]: { [InputSize]: number } } = {
+	local accessorySize: { [ListAccessoryKind]: { [InputSize]: number } } = {
 		[AccessoryType.Icon] = {
 			[InputSize.XSmall :: InputSize] = tokens.Size.Size_400,
 			[InputSize.Small] = tokens.Size.Size_500,
@@ -57,7 +57,7 @@ local function variantsFactory(tokens: Tokens)
 	}
 end
 
-return function(tokens: Tokens, size: InputSize, accessoryType: AccessoryType)
+return function(tokens: Tokens, size: InputSize, accessoryType: ListAccessoryKind)
 	local props = VariantsContext.useVariants("ListAccessory", variantsFactory, tokens)
 
 	return composeStyleVariant({

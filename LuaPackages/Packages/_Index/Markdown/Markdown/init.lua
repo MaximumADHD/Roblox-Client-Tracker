@@ -14,6 +14,7 @@ export type MarkdownViewerProps = MarkdownViewer.Props
 export type MarkdownRendererPropsType = Types.MarkdownRendererPropsType
 export type TextStyles = Types.TextStyles
 export type CodeStyles = Types.CodeStyles
+export type RecycledInlineElement = Types.RecycledInlineElement
 
 -- InlineLayout element-specific types
 export type LinkCallbackType = Types.LinkCallbackType

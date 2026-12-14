@@ -67,11 +67,18 @@ local function variantsFactory(tokens: Tokens)
 		},
 	}
 
+	local reactionGap: { [ChipSize]: UDim } = {
+		[ChipSize.Small :: ChipSize] = UDim.new(0, tokens.Size.Size_0),
+		[ChipSize.Medium] = UDim.new(0, tokens.Size.Size_100),
+		[ChipSize.Large] = UDim.new(0, tokens.Size.Size_100),
+	}
+
 	return {
 		textSpacing = textSpacing,
 		accessorySpacing = accessorySpacing,
 		accessorySize = accessorySize,
 		iconOnlySpacing = iconOnlySpacing,
+		reactionGap = reactionGap,
 	}
 end
 
@@ -98,6 +105,9 @@ return function(tokens: Tokens, size: ChipSize, isLeading: boolean, isCircular: 
 						left = props.textSpacing[position][size],
 						right = props.accessorySpacing[style][size],
 					},
+		},
+		reactions = {
+			gap = props.reactionGap[size],
 		},
 	})
 end

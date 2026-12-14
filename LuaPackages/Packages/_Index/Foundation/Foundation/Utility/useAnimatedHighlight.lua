@@ -6,6 +6,9 @@ local React = require(Packages.React)
 local ReactOtter = require(Packages.ReactOtter)
 
 local Flags = require(Foundation.Utility.Flags)
+local Orientation = require(Foundation.Enums.Orientation)
+local Types = require(Foundation.Components.Types)
+local useAnimatedHighlightByOrientation = require(Foundation.Utility.useAnimatedHighlightByOrientation)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
 local Wrappers = require(Foundation.Utility.Wrappers)
@@ -13,16 +16,26 @@ local Connection = Wrappers.Connection
 local Instance = Wrappers.Instance
 local Signal = Wrappers.Signal
 
-type GuiObjectRef = React.RefObject<GuiObject?>
+type GuiObjectRef = useAnimatedHighlightByOrientation.GuiObjectRef
 
-export type ItemRefs = { [string | number]: GuiObjectRef }
+type ItemRefs = useAnimatedHighlightByOrientation.ItemRefs
 
 local function useAnimatedHighlight(
-	activeItemId: number? | string?,
+	activeItemId: Types.ItemId?,
 	containerRef: GuiObjectRef,
 	itemRefs: ItemRefs,
 	...: any
 )
+	if Flags.FoundationAnimatedHighlightByOrientation then
+		local highlight =
+			useAnimatedHighlightByOrientation(Orientation.Horizontal, activeItemId, containerRef, itemRefs, { ... })
+		return {
+			activeItemHeight = highlight.crossSize,
+			highlightPosition = highlight.position,
+			highlightWidth = highlight.size,
+		}
+	end
+
 	local tokens = useTokens()
 	local easeConfig = React.useMemo(function()
 		return {
@@ -32,32 +45,26 @@ local function useAnimatedHighlight(
 	end, { tokens })
 
 	local previousItemId = React.useRef(activeItemId)
-	local settledItemId = if Flags.FoundationAnimatedHighlightSettling then React.useRef(activeItemId) else nil :: never
+	local settledItemId = React.useRef(activeItemId)
 
 	-- Only the position motor is watched. Position and width are separate motors driven with the
 	-- same config, so either one settling means the highlight has arrived.
-	local onHighlightSettled = if Flags.FoundationAnimatedHighlightSettling
-		then React.useCallback(function()
-			settledItemId.current = previousItemId.current
-		end, {})
-		else nil :: never
+	local onHighlightSettled = React.useCallback(function()
+		settledItemId.current = previousItemId.current
+	end, {})
 
-	local highlightPosition, setHighlightPosition =
-		ReactOtter.useAnimatedBinding(0, if Flags.FoundationAnimatedHighlightSettling then onHighlightSettled else nil)
+	local highlightPosition, setHighlightPosition = ReactOtter.useAnimatedBinding(0, onHighlightSettled)
 	local highlightWidth, setHighlightWidth = ReactOtter.useAnimatedBinding(0)
 	local activeItemHeight, setActiveItemHeight = React.useBinding(0)
 
-	local updateHighlight = React.useCallback(function(activeItemRef: GuiObjectRef, sameItem: boolean?)
+	local updateHighlight = React.useCallback(function(activeItemRef: GuiObjectRef)
 		if activeItemRef.current and containerRef.current then
 			local activeItemPosition = activeItemRef.current.AbsolutePosition.X
 			local currentContainerPosition = containerRef.current.AbsolutePosition.X
 			local positionOffset = activeItemPosition - currentContainerPosition
 			local itemSize = activeItemRef.current.AbsoluteSize.X
 
-			local shouldSnap = if Flags.FoundationAnimatedHighlightSettling
-				then activeItemId == settledItemId.current
-				else sameItem
-			if shouldSnap then
+			if activeItemId == settledItemId.current then
 				setHighlightWidth(ReactOtter.instant(itemSize) :: any)
 				setHighlightPosition(ReactOtter.instant(positionOffset) :: any)
 			else
@@ -74,11 +81,9 @@ local function useAnimatedHighlight(
 	React.useEffect(function()
 		if activeItemId then
 			local activeItemRef = itemRefs[activeItemId] :: GuiObjectRef?
-			local isSameItem = activeItemId == previousItemId.current
 			local function animateHighlight()
 				if activeItemRef then
-					-- Remove the second argument with Flags.FoundationAnimatedHighlightSettling
-					updateHighlight(activeItemRef, isSameItem)
+					updateHighlight(activeItemRef)
 				end
 			end
 
@@ -112,12 +117,11 @@ local function useAnimatedHighlight(
 		if activeItemId then
 			local activeItemRef = itemRefs[activeItemId] :: GuiObjectRef?
 			if activeItemRef and activeItemRef.current and containerRef.current then
-				-- Remove the second argument with Flags.FoundationAnimatedHighlightSettling
-				updateHighlight(activeItemRef, activeItemId == previousItemId.current)
+				updateHighlight(activeItemRef)
 			end
 			previousItemId.current = activeItemId
 		end
-	end, { activeItemId, ... })
+	end, { activeItemId, ... } :: { unknown })
 
 	return {
 		activeItemHeight = activeItemHeight,

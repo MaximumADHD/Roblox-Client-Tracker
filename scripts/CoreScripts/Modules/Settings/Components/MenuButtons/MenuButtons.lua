@@ -26,7 +26,6 @@ local View = Foundation.View
 local FFlagAddTraversalHistoryReactMenuButtons = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagGamepadIconSupportCheck = SharedFlags.FFlagGamepadIconSupportCheck
-local FFlagMenuButtonsUseGreyResumeButton = game:DefineFastFlag("MenuButtonsUseGreyResumeButton", false)
 local FFlagIEMFocusNavSupportNewButtons = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 
 type ButtonsData = { MenuButton.ButtonData }
@@ -157,7 +156,7 @@ local function MenuButtons(props: MenuButtonsProps)
 					gamepadButtonImage = resumeHintImage,
 					setGamepadButtonImage = setResumeHintImage,
 				},
-				isEmphasized = not FFlagMenuButtonsUseGreyResumeButton,
+				isEmphasized = true,
 				getIsDisabled = function()
 					return false
 				end,

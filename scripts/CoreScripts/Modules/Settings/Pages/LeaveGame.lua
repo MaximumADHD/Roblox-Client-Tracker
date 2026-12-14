@@ -58,8 +58,6 @@ local FFlagChromeShortcutRemoveRespawnOnLeavePage = SharedFlags.FFlagChromeShort
 local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 local PioneerLeaveReason = require(CorePackages.Workspace.Packages.PioneerUtils).PioneerLeaveReason
 local FFlagPioneerLeaveLogsOut = SharedFlags.FFlagPioneerLeaveLogsOut
-local FFlagConfirmationButtonsUseGreyButtons =
-	require(RobloxGui.Modules.Settings.Flags.FFlagConfirmationButtonsUseGreyButtons)
 local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
 	require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 
@@ -211,9 +209,7 @@ local function LeaveButtonsContainer(props: Props)
 			LeaveGameButton = React.createElement(Button, {
 				text = leaveButtonText,
 				size = InputSize.Large,
-				variant = if FFlagConfirmationButtonsUseGreyButtons
-					then ButtonVariant.Standard
-					else ButtonVariant.SoftEmphasis,
+				variant = ButtonVariant.SoftEmphasis,
 				width = UDim.new(0, if isTenFootInterface then 300 else 200),
 				LayoutOrder = 1,
 				ref = leaveButtonRef,

@@ -284,13 +284,24 @@ end
 local DOCS_LINK =
 	"https://roblox.atlassian.net/wiki/spaces/APEX/pages/3321660204/React+Profiler+Metric+Issues+and+Path+Forward#New-Metrics-%E2%9C%A8"
 
-local summaryStandardizedFields = { "addPlaceId", "addUniverseId", "addSessionId", "addOSInfo", "addSessionInfo" }
+local summaryStandardizedFields: { Enum.TelemetryStandardizedField } = {
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+}
 if EngineFeatureTelemetryServiceMemoryCPUInfoEnabled then
-	summaryStandardizedFields =
-		{ "addPlaceId", "addUniverseId", "addSessionId", "addOSInfo", "addSessionInfo", "addMemoryInfo", "addCPUInfo" }
+	summaryStandardizedFields = {
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddOsInfo,
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+		Enum.TelemetryStandardizedField.AddMemoryInfo,
+		Enum.TelemetryStandardizedField.AddCpuInfo,
+	}
 end
 if EngineFeatureTelemetryServicePlaySessionInfoEnabled then
-	table.insert(summaryStandardizedFields, "addPlaySessionId")
+	table.insert(summaryStandardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 end
 
 local SessionSummaryEvent = {

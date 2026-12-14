@@ -4,7 +4,6 @@ local Packages = Foundation.Parent
 local Constants = require(Foundation.Constants)
 local Dash = require(Packages.Dash)
 local Flags = require(Foundation.Utility.Flags)
-local Image = require(Foundation.Components.Image)
 local PopoverContext = require(script.Parent.Parent.PopoverContext)
 local View = require(Foundation.Components.View)
 local isPointInGuiObjectBounds = require(Foundation.Utility.isPointInGuiObjectBounds)
@@ -77,10 +76,6 @@ local radiusToTag: { [Radius]: string } = {
 	[Radius.Medium] = "radius-medium",
 	[Radius.Circle] = "radius-circle",
 }
-
-local SHADOW_IMAGE = Constants.SHADOW_IMAGE
-local SHADOW_SIZE = Constants.SHADOW_SIZE
-local SHADOW_VERTICAL_OFFSET = 2
 
 local function PopoverContent(contentProps: PopoverContentProps, forwardedRef: React.Ref<GuiObject>?)
 	local props = withDefaults(contentProps, defaultProps)
@@ -193,38 +188,16 @@ local function PopoverContent(contentProps: PopoverContentProps, forwardedRef: R
 					testId = `{popoverContext.testId}--backdrop`,
 				})
 				else nil,
-			Shadow = if Flags.FoundationPopoverOverlayShadow
-				then React.createElement(View, {
-					AnchorPoint = anchorPoint,
-					Size = contentSize,
-					Position = position:map(function(value: Vector2)
-						return UDim2.fromOffset(value.X, value.Y)
-					end),
-					ZIndex = 2,
-					tag = `shadow-overlay-300 {radiusToTag[props.radius]}`,
-					testId = `{popoverContext.testId}--shadow`,
-				})
-				else React.createElement(Image, {
-					AnchorPoint = anchorPoint,
-					Image = SHADOW_IMAGE,
-					Size = contentSize:map(function(value: UDim2)
-						return value + UDim2.fromOffset(SHADOW_SIZE, SHADOW_SIZE)
-					end),
-					Position = React.joinBindings({ position, anchorPoint }):map(function(values: { Vector2 })
-						local xShift = if values[2].X == 0 then -1 else 1
-						local yShift = if values[2].Y == 0 then -1 else 1
-						return UDim2.fromOffset(
-							values[1].X + SHADOW_SIZE / 2 * xShift,
-							values[1].Y + SHADOW_SIZE / 2 * yShift + SHADOW_VERTICAL_OFFSET
-						)
-					end),
-					ZIndex = 2,
-					slice = {
-						center = Rect.new(SHADOW_SIZE, SHADOW_SIZE, SHADOW_SIZE + 1, SHADOW_SIZE + 1),
-					},
-					imageStyle = tokens.Color.Extended.Black.Black_20,
-					testId = `{popoverContext.testId}--shadow`,
-				}),
+			Shadow = React.createElement(View, {
+				AnchorPoint = anchorPoint,
+				Size = contentSize,
+				Position = position:map(function(value: Vector2)
+					return UDim2.fromOffset(value.X, value.Y)
+				end),
+				ZIndex = 2,
+				tag = `shadow-overlay-300 {radiusToTag[props.radius]}`,
+				testId = `{popoverContext.testId}--shadow`,
+			}),
 			Arrow = if hasArrow
 				then React.createElement(View, {
 					Size = UDim2.fromOffset(arrowSide, arrowSide),

@@ -8,8 +8,6 @@ local withFoundationOrUIBloxStyle = require(CorePackages.Workspace.Packages.Core
 
 local ButtonType = UIBlox.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBlox.App.Dialog.Alert.InteractiveAlert
-local FFlagAddNewPlayerListMobileFocusNav =
-	require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local ActionModal = Roact.PureComponent:extend("ActionModal")
 
@@ -58,7 +56,7 @@ function ActionModal:render()
 				title = self.props.title,
 				bodyText = self.props.body,
 				richText = true,
-				isRoactGamepadEnabled = if FFlagAddNewPlayerListMobileFocusNav then false else nil,
+				isRoactGamepadEnabled = false,
 				buttonStackInfo = {
 					buttons = {
 						{

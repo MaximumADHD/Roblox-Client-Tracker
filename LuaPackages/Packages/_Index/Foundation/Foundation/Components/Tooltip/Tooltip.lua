@@ -6,8 +6,6 @@ type ReactNode = React.ReactNode
 
 local UserInputService = require(Foundation.Utility.Wrappers).Services.UserInputService
 
-local Flags = require(Foundation.Utility.Flags)
-
 local Constants = require(Foundation.Constants)
 local Logger = require(Foundation.Utility.Logger)
 local PopoverAlign = require(Foundation.Enums.PopoverAlign)
@@ -140,11 +138,9 @@ local function Tooltip(tooltipProps: TooltipProps)
 				radius = Radius.Small,
 				backgroundStyle = tokens.Inverse.Surface.Surface_0,
 				selectionGroup = false,
-				onPressedOutside = if Flags.FoundationTooltipPressedOutside
-					then function()
-						setIsOpen(false)
-					end
-					else nil,
+				onPressedOutside = function()
+					setIsOpen(false)
+				end,
 			},
 			React.createElement(View, {
 				tag = {

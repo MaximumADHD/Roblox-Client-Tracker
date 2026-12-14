@@ -15,7 +15,6 @@ local withDefaults = require(Foundation.Utility.withDefaults)
 local OwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local ElevationLayer = require(Foundation.Enums.ElevationLayer)
 type ElevationLayer = ElevationLayer.ElevationLayer
-local Constants = require(Foundation.Constants)
 local Flags = require(Foundation.Utility.Flags)
 
 local SheetContext = require(script.Parent.SheetContext)
@@ -29,7 +28,6 @@ local useHardwareInsets = require(script.Parent.useHardwareInsets)
 local useScreenHeight = require(script.Parent.useScreenHeight)
 
 local Backdrop = require(Foundation.Components.Backdrop)
-local Image = require(Foundation.Components.Image)
 local View = require(Foundation.Components.View)
 
 local usePreferences = require(Foundation.Providers.Preferences.usePreferences)
@@ -47,9 +45,6 @@ local defaultProps = {
 	defaultSnapPointIndex = 1,
 	testId = "--foundation-sheet",
 }
-
-local SHADOW_IMAGE = Constants.SHADOW_IMAGE
-local SHADOW_SIZE = Constants.SHADOW_SIZE
 
 --[[
 Critical damping is a type of damping that results in the fastest possible return to equilibrium without overshooting.
@@ -682,26 +677,14 @@ local function BottomSheet(sheetProps: SheetProps, ref: React.Ref<Instance>)
 							}, React.createElement(OwnerScope, { owner = elevation }, props.children)),
 						}),
 					}),
-					Shadow = if Flags.FoundationBottomSheetOverlayShadow
-						then React.createElement(View, {
-							-- lute-lint-ignore(mixedTagStrings) UIBLOX-5675
-							tag = "shadow-overlay-300 radius-large",
-							Size = UDim2.new(1, 0, 0, maxSheetHeight + BOTTOM_PADDING),
-							Position = UDim2.new(0, 0, 1, -maxSheetHeight),
-							ZIndex = 2,
-							testId = `{props.testId}--shadow`,
-						})
-						else React.createElement(Image, {
-							Image = SHADOW_IMAGE,
-							Size = UDim2.new(1, SHADOW_SIZE * 2, 0, maxSheetHeight + BOTTOM_PADDING + SHADOW_SIZE * 2),
-							Position = UDim2.new(-SHADOW_SIZE, 0, 1, -maxSheetHeight - SHADOW_SIZE),
-							ZIndex = 2,
-							slice = {
-								center = Rect.new(SHADOW_SIZE, SHADOW_SIZE, SHADOW_SIZE + 1, SHADOW_SIZE + 1),
-								scale = 2,
-							},
-							imageStyle = tokens.Color.Extended.Black.Black_10,
-						}),
+					Shadow = React.createElement(View, {
+						-- lute-lint-ignore(mixedTagStrings) UIBLOX-5675
+						tag = "shadow-overlay-300 radius-large",
+						Size = UDim2.new(1, 0, 0, maxSheetHeight + BOTTOM_PADDING),
+						Position = UDim2.new(0, 0, 1, -maxSheetHeight),
+						ZIndex = 2,
+						testId = `{props.testId}--shadow`,
+					}),
 					Backdrop = if Flags.FoundationBottomSheetInternalBackdrop
 						then React.createElement(Backdrop, {
 							transparency = backdropTransparency,

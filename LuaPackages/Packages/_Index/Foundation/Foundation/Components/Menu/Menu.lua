@@ -57,6 +57,8 @@ export type MenuProps = {
 	selectionGroup: Types.Bindable<boolean>? | Types.SelectionGroup?,
 	-- Studio plugins only. Retains hidden items after the first open to avoid mounting them again. Hidden items retain instances and active effects. Submenus close with the menu. Defaults to false.
 	keepMounted: boolean?,
+	-- Studio plugins only. Requests a keyboard-focusable popover window. Use this when the menu includes text inputs or other controls that require keyboard focus.
+	isFocusable: boolean?,
 } & Types.CommonProps
 
 local defaultProps = {
@@ -96,6 +98,7 @@ local function Menu(menuProps: MenuProps, ref: React.Ref<GuiObject>?)
 				selection = props.selection,
 				selectionGroup = props.selectionGroup,
 				keepMounted = props.keepMounted,
+				isFocusable = props.isFocusable,
 			},
 			React.createElement(React.Fragment, nil, {
 				Menu = React.createElement(BaseMenu.Root, {

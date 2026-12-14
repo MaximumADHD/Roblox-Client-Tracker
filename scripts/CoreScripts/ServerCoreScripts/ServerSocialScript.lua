@@ -29,6 +29,7 @@ local FStringRccInExperienceNameEnabledAllowList =
 local FFlagUseNewDirectChatAPI = game:DefineFastFlag("UseNewDirectChatAPI", false)
 local FFlagEnableCreatePartyNudge = game:DefineFastFlag("EnableCreatePartyNudge", false)
 local FFlagEnableCreatePartyNudgeWithVersion = game:DefineFastFlag("EnableCreatePartyNudgeWithVersion", false)
+local FFlagEnablePartyMemberInviteNudge = game:DefineFastFlag("EnablePartyMemberInviteNudge", false)
 local FFlagEnablePartyNudgeAfterJoin =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnablePartyNudgeAfterJoin
 local FFlagShowFriendJoinedYouToastForNonReferredJoins =
@@ -49,6 +50,7 @@ local FIntProfileSettingsMaxRequestsPerWindow = game:DefineFastInt("ProfileSetti
 local FIntProfileSettingsRateLimitWindowSeconds = game:DefineFastInt("ProfileSettingsRateLimitWindowSeconds", 60)
 local FFlagDisableRCCAntiHarrasmentAllowList = game:DefineFastFlag("DisableRCCAntiHarrasmentAllowList", false)
 local shouldShowFriendJoinedPlayerToast = require(RobloxGui.Modules.Server.shouldShowFriendJoinedPlayerToast)
+local PartyInviteNudge = require(RobloxGui.Modules.Server.PartyInviteNudge)
 local FFlagGatePrivateServerNudge = game:DefineFastFlag("GatePrivateServerNudge", false)
 
 local GET_MULTI_FOLLOW = "user/multi-following-exists"
@@ -404,21 +406,9 @@ local function canCreatePartyNudge(player)
 		return false
 	end
 
-	local partyAllowedOsPlatforms = {
-		["Windows"] = true,
-		["iOS"] = true,
-		["Android"] = true,
-		["OSX"] = true,
-		["Win32"] = true,
-		["Windows_Universal"] = true,
-	}
-
 	-- Gate party nudge for players that are not in a party
 	-- and for players who are on non party supported platforms
-	return player.PartyId == ""
-		and player.VRDevice == ""
-		and typeof(player.OsPlatform) == "string"
-		and partyAllowedOsPlatforms[player.OsPlatform]
+	return player.PartyId == "" and PartyInviteNudge.isOnPartySupportedDevice(player)
 end
 
 local sendFriendExperienceJoinToast = function(newPlayer)
@@ -446,16 +436,28 @@ local sendFriendExperienceJoinToast = function(newPlayer)
 		end
 	end
 
+	local joinerToastSentEarly = false
+	local partyInviteNudgeCreated = false
+	if FFlagEnablePartyMemberInviteNudge and FFlagEnablePartyNudgeAfterJoin and FFlagEnableCreatePartyNudge then
+		-- The joiner's toast doesn't depend on the nudge result, so it shouldn't wait on the request.
+		if not createPartyNudgeSuccess and #players > 0 then
+			RemoteEvent_ShowPlayerJoinedFriendsToast:FireClient(newPlayer)
+			joinerToastSentEarly = true
+		end
+		partyInviteNudgeCreated = PartyInviteNudge.tryCreate(followedPlayer, newPlayer, createPartyNudge)
+	end
+
 	if not createPartyNudgeSuccess and #players > 0 then
 		-- Both follower and followee are in the same server
 		if
 			followedPlayer
+			and not partyInviteNudgeCreated
 			and (not FFlagShowFriendJoinedYouToastForNonReferredJoins or shouldShowFriendJoinedPlayerToast(newPlayer))
 		then
 			RemoteEvent_ShowFriendJoinedPlayerToast:FireClient(followedPlayer, newPlayer)
 		end
 
-		if FFlagEnablePartyNudgeAfterJoin then
+		if FFlagEnablePartyNudgeAfterJoin and not joinerToastSentEarly then
 			RemoteEvent_ShowPlayerJoinedFriendsToast:FireClient(newPlayer)
 		end
 	end

@@ -37,7 +37,7 @@ local function usePanel(props: {
 		position = props.position,
 		depth = props.depth,
 		parentPopoverId = props.parentPopoverId,
-		isFocusable = if Flags.FoundationPopoverPluginFocusable then props.isFocusable else nil :: never,
+		isFocusable = props.isFocusable,
 		initialSize = if Flags.FoundationPopoverPluginPoolReclaim then props.initialSize else nil :: never,
 	})
 
@@ -85,7 +85,7 @@ local function usePanel(props: {
 					handleExternalClose,
 					registerProps.depth,
 					registerProps.parentPopoverId,
-					if Flags.FoundationPopoverPluginFocusable then registerProps.isFocusable else nil,
+					registerProps.isFocusable,
 					if Flags.FoundationPopoverPluginPoolReclaim then registerProps.initialSize else nil
 				)
 				if not ok then
@@ -124,7 +124,7 @@ local function usePanel(props: {
 					handleExternalClose,
 					registerPropsRef.current.depth,
 					registerPropsRef.current.parentPopoverId,
-					if Flags.FoundationPopoverPluginFocusable then registerPropsRef.current.isFocusable else nil,
+					registerPropsRef.current.isFocusable,
 					if Flags.FoundationPopoverPluginPoolReclaim then registerPropsRef.current.initialSize else nil
 				)
 				closePanelRef.current = onClose

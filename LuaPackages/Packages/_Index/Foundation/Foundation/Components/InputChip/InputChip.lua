@@ -3,8 +3,12 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariant = require(Foundation.Enums.CloseAffordanceVariant)
+local Flags = require(Foundation.Utility.Flags)
 local InputSize = require(Foundation.Enums.InputSize)
 type InputSize = InputSize.InputSize
 local Constants = require(Foundation.Constants)
@@ -60,15 +64,25 @@ local function InputChip(inputChipProps: InputChipProps, ref: React.Ref<GuiObjec
 				LayoutOrder = 2,
 				testId = `{props.testId}--close-container`,
 			}, {
-				CloseAffordance = React.createElement(CloseAffordance, {
-					onActivated = (if props.isDisabled then nil else props.onClose) :: () -> (),
-					size = InputSize.XSmall,
-					variant = CloseAffordanceVariant.Utility,
-					hasPadding = false,
-					Selectable = if props.isDisabled then false else nil,
-					LayoutOrder = 1,
-					testId = `{props.testId}--close`,
-				}),
+				CloseAffordance = if Flags.FoundationDeprecateCloseAffordance
+					then React.createElement(ActionAffordance, {
+						onActivated = (if props.isDisabled then nil else props.onClose) :: () -> (),
+						action = ActionAffordanceAction.Dismiss,
+						size = InputSize.XSmall,
+						variant = ActionAffordanceVariant.UtilityCompact,
+						Selectable = if props.isDisabled then false else nil,
+						LayoutOrder = 1,
+						testId = `{props.testId}--close`,
+					})
+					else React.createElement(CloseAffordance, {
+						onActivated = (if props.isDisabled then nil else props.onClose) :: () -> (),
+						size = InputSize.XSmall,
+						variant = CloseAffordanceVariant.Utility,
+						hasPadding = false,
+						Selectable = if props.isDisabled then false else nil,
+						LayoutOrder = 1,
+						testId = `{props.testId}--close`,
+					}),
 			}),
 		}
 	)

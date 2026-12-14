@@ -4,14 +4,14 @@ local Packages = Foundation.Parent
 local Dash = require(Packages.Dash)
 local React = require(Packages.React)
 
-local Breakpoint = require(Foundation.Enums.Breakpoint)
-local BreakpointConfig = require(Foundation.Utility.Responsive.BreakpointConfig)
 local Divider = require(Foundation.Components.Divider)
 local NavigationBarActiveIndicator = require(script.Parent.NavigationBarActiveIndicator)
 local NavigationBarTab = require(script.Parent.NavigationBarTab)
+local Orientation = require(Foundation.Enums.Orientation)
 local StateLayerAffordance = require(Foundation.Enums.StateLayerAffordance)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
+local useNavigationBarVariants = require(script.Parent.useNavigationBarVariants)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
@@ -29,15 +29,16 @@ export type NavigationBarProps = {
 	onActivated: ((id: Types.ItemId) -> ())?,
 	-- Docked is a full-width bar with a divider; undocked is a capsule inset from the screen edges
 	isDocked: boolean?,
-	-- Shows a label under each icon
+	-- Shows a label under each icon. Vertical bars always show icons only
 	hasLabels: boolean?,
+	-- Lays the tabs out in a row or a column. A vertical bar is always an undocked capsule
+	orientation: Orientation.Orientation?,
 } & Types.CommonProps
-
-local MAX_TABS_WIDTH = BreakpointConfig.widths[Breakpoint.Small]
 
 local defaultProps = {
 	isDocked = true,
 	hasLabels = true,
+	orientation = Orientation.Horizontal,
 	testId = "--foundation-navigation-bar",
 }
 
@@ -55,7 +56,12 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 	end, { props.onActivated })
 
 	local tokens = useTokens()
-	local isCapsule = not props.isDocked
+	local pillOverhang = tokens.Size.Size_200
+	local orientation: Orientation.Orientation = props.orientation
+	local variants = useNavigationBarVariants(tokens, orientation, props.isDocked, props.hasLabels)
+	local isVertical = orientation == Orientation.Vertical
+	local isCapsule = not props.isDocked or isVertical
+	local hasLabels = props.hasLabels and not isVertical
 	local containerRef = React.useRef<<GuiObject?>>(nil)
 	local capsuleTabsRef = React.useRef<<GuiObject?>>(nil)
 	local tabRefsCache = React.useRef<<{ [Types.ItemId]: React.RefObject<GuiObject?> }>>({})
@@ -79,10 +85,11 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 		activeItemId = activeItemId,
 		isVisible = hasActiveItem,
 		isCapsule = isCapsule,
+		orientation = orientation,
 		containerRef = indicatorContainerRef,
 		tabRefs = tabRefs,
 		items = props.items,
-		hasLabels = props.hasLabels,
+		hasLabels = hasLabels,
 		testId = `{props.testId}--active-indicator`,
 	})
 
@@ -91,8 +98,9 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 			key = tostring(item.id),
 			item = item,
 			isActive = item.id == activeItemId,
-			hasLabel = props.hasLabels,
+			hasLabel = hasLabels,
 			isCapsule = isCapsule,
+			orientation = orientation,
 			onActivated = onActivated,
 			LayoutOrder = index,
 			ref = tabRefs[item.id],
@@ -101,43 +109,50 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 	end)
 
 	if isCapsule then
+		local itemCount = #props.items
+		local tabGap = tokens.Size.Size_150
+		-- Size_2400 caps the pill, overhang included.
+		local tabMaxWidth = tokens.Size.Size_2400 - 2 * pillOverhang
+		local capsuleMaxWidth = itemCount * tabMaxWidth
+			+ math.max(itemCount - 1, 0) * tabGap
+			+ tokens.Padding.Medium * 2
+
+		-- Separate keys so the indicator remounts and re-measures along the new axis
+		local children: { [string]: React.ReactNode } = {
+			[orientation] = React.createElement(View, {
+				tag = variants.capsule.tag,
+				sizeConstraint = if not isVertical then { MaxSize = Vector2.new(capsuleMaxWidth, math.huge) } else nil,
+				onActivated = Dash.noop,
+				stateLayer = { affordance = StateLayerAffordance.None },
+				selection = { Selectable = false },
+				testId = `{props.testId}--capsule`,
+			}, {
+				ActiveIndicator = activeIndicator,
+				Tabs = React.createElement(View, {
+					tag = variants.tabs.tag,
+					layout = variants.tabs.layout,
+					ref = capsuleTabsRef,
+					ZIndex = 2,
+					testId = `{props.testId}--tabs`,
+				}, tabs),
+			}),
+		}
+
 		return React.createElement(
 			View,
 			withCommonProps(props, {
-				tag = "size-full-0 auto-y margin-x-small",
+				tag = variants.container.tag,
 				ref = ref,
 			}),
-			{
-				Capsule = React.createElement(View, {
-					tag = "position-top-center anchor-top-center size-full-0 auto-y padding-x-medium padding-y-xsmall stroke-standard stroke-default radius-circle bg-over-media-100",
-					sizeConstraint = { MaxSize = Vector2.new(MAX_TABS_WIDTH, math.huge) },
-					onActivated = Dash.noop,
-					stateLayer = { affordance = StateLayerAffordance.None },
-					selection = { Selectable = false },
-					testId = `{props.testId}--capsule`,
-				}, {
-					ActiveIndicator = activeIndicator,
-					Tabs = React.createElement(View, {
-						tag = "size-full-0 auto-y",
-						layout = {
-							FillDirection = Enum.FillDirection.Horizontal,
-							Padding = UDim.new(0, tokens.Size.Size_150),
-							SortOrder = Enum.SortOrder.LayoutOrder,
-						},
-						ref = capsuleTabsRef,
-						ZIndex = 2,
-						testId = `{props.testId}--tabs`,
-					}, tabs),
-				}),
-			}
+			children
 		)
 	end
 
 	return React.createElement(
 		View,
 		withCommonProps(props, {
-			tag = "size-full-0 auto-y",
-			backgroundStyle = tokens.Color.Common.NavigationBar,
+			tag = variants.container.tag,
+			backgroundStyle = variants.container.backgroundStyle,
 			onActivated = Dash.noop,
 			stateLayer = { affordance = StateLayerAffordance.None },
 			selection = { Selectable = false },
@@ -149,8 +164,8 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 				testId = `{props.testId}--divider`,
 			}),
 			Tabs = React.createElement(View, {
-				tag = "row gap-small position-top-center anchor-top-center size-full-0 auto-y margin-x-small",
-				sizeConstraint = { MaxSize = Vector2.new(MAX_TABS_WIDTH, math.huge) },
+				tag = variants.tabs.tag,
+				sizeConstraint = variants.tabs.sizeConstraint,
 				ZIndex = 2,
 				testId = `{props.testId}--tabs`,
 			}, tabs),

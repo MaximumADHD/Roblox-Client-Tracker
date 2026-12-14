@@ -13,6 +13,7 @@ local Tokens = require(Foundation.Providers.Style.Tokens)
 type Tokens = Tokens.Tokens
 
 local VariantsContext = require(Foundation.Providers.Style.VariantsContext)
+local useTextSizeOffset = require(Foundation.Providers.Style.useTextSizeOffset)
 
 type ListItemVariantProps = {
 	title: { tag: string },
@@ -25,7 +26,7 @@ local function variantsFactory(_tokens: Tokens)
 	local common = {
 		title = { tag = "auto-xy text-wrap text-align-x-left content-emphasis" },
 		metadata = { tag = "auto-xy text-align-x-left text-truncate-split" },
-		description = { tag = "auto-xy text-wrap text-align-x-left" },
+		description = { tag = "text-align-x-left" },
 	}
 
 	local sizes: { [InputSize]: VariantProps } = {
@@ -57,14 +58,31 @@ local function variantsFactory(_tokens: Tokens)
 		},
 	}
 
+	-- A clamped description stays on one line and the width ends it in an ellipsis. Otherwise it wraps.
+	local descriptionClamp: { [boolean]: VariantProps } = {
+		[true] = {
+			description = { tag = "size-full-0 auto-y text-truncate-end" },
+		},
+		[false] = {
+			description = { tag = "auto-xy text-wrap" },
+		},
+	}
+
 	return {
 		common = common,
 		sizes = sizes,
+		descriptionClamp = descriptionClamp,
 	}
 end
 
-return function(tokens: Tokens, size: InputSize): ListItemVariantProps
+return function(tokens: Tokens, size: InputSize, isDescriptionClamped: boolean): ListItemVariantProps
 	local props = VariantsContext.useVariants("ListItem", variantsFactory, tokens)
+	-- A larger text size wraps the description so it stays readable.
+	local textSizeOffset = useTextSizeOffset()
 
-	return composeStyleVariant(props.common, props.sizes[size])
+	return composeStyleVariant(
+		props.common,
+		props.sizes[size],
+		props.descriptionClamp[isDescriptionClamped and textSizeOffset <= 0]
+	)
 end

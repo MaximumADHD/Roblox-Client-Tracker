@@ -5,6 +5,10 @@ local PackageIndex = script.Parent._Index
 
 local Package = require(PackageIndex["StudioFoundation"]["StudioFoundation"])
 
+export type ConfirmDialogLink = Package.ConfirmDialogLink
+export type ConfirmDialogProps = Package.ConfirmDialogProps
+export type TextInputDialogInput = Package.TextInputDialogInput
+export type TextInputDialogProps = Package.TextInputDialogProps
 export type DialogAction = Package.DialogAction
 export type DialogContextType = Package.DialogContextType
 export type DialogEscapeButtonAction = Package.DialogEscapeButtonAction

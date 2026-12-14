@@ -55,6 +55,10 @@ local ScriptProfilerEngineFeature = game:GetEngineFeature("ScriptProfiler")
 
 local FFlagDevConsoleRequestOrchestratorTab = game:DefineFastFlag("DevConsoleRequestOrchestratorTab2", false)
 local FFlagDevConsoleAdminSeesDevTabs = game:DefineFastFlag("DevConsoleAdminSeesDevTabs", false)
+-- Tracks the engine's FFlagInputDebugDevConsole, which also gates the InputDebugService APIs the tab calls.
+local inputDebugTabEnabled = game:GetEngineFeature("InputDebugDevConsole")
+local inputDebugLayoutOffset = if inputDebugTabEnabled then 1 else 0
+local InputDebug = if inputDebugTabEnabled then require(Components.InputDebug.MainViewInputDebug) else nil :: never
 
 local VoiceChatServiceManager = require(CoreGui.RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 
@@ -114,6 +118,12 @@ local DEV_TAB_LIST = {
 		tab = LuauHeap,
 		layoutOrder = 12,
 	},
+	["Input Debug"] = if inputDebugTabEnabled
+		then {
+			tab = InputDebug,
+			layoutOrder = 13,
+		}
+		else nil,
 }
 
 local ADMIN_TAB_LIST = {
@@ -169,11 +179,11 @@ local PLAYER_TAB_LIST = {
 -- Admin/employee-only tabs appended to DEV_TAB_LIST for admins (see getAdminTabList).
 -- To expose a new admin-only tab, add an entry here; isEnabled is optional and gates
 -- the tab at call-time (omit for an always-on tab). layoutOrder values sit above the
--- developer tabs (which occupy 1–12) so admin tabs render after them.
+-- developer tabs (1–12, or 1–13 with Input Debug) so admin tabs render after them.
 local NEW_ADMIN_TABS = {
 	VoiceChat = {
 		tab = VoiceChat,
-		layoutOrder = 13,
+		layoutOrder = 13 + inputDebugLayoutOffset,
 		isEnabled = function()
 			-- Same as ADMIN_TAB_LIST.VoiceChat above: reachable only when the V2 override is off.
 			return not getFFlagVoiceDebugConsoleV2()
@@ -187,8 +197,8 @@ local NEW_ADMIN_TABS = {
 	-- apply() once the async availability check resolves.
 	VoiceDebug = {
 		tab = VoiceDebug,
-		layoutOrder = 14,
-		playerVisibleLayoutOrder = 13,
+		layoutOrder = 14 + inputDebugLayoutOffset,
+		playerVisibleLayoutOrder = 13 + inputDebugLayoutOffset,
 		isEnabled = function()
 			return voiceDevConsoleAvailable
 		end,
@@ -371,7 +381,7 @@ function DevConsoleMaster:refreshVoiceDevConsoleAvailability()
 			DEV_TAB_LIST.VoiceDebug = if voiceDevConsoleAvailable
 				then {
 					tab = VoiceDebugRoleTab.Creator,
-					layoutOrder = VoiceDebugRoleConstants.CREATOR_TAB_LAYOUT_ORDER,
+					layoutOrder = VoiceDebugRoleConstants.CREATOR_TAB_LAYOUT_ORDER + inputDebugLayoutOffset,
 				}
 				else nil
 		end

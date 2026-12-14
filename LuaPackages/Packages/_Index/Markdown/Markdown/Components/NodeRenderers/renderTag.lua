@@ -47,13 +47,12 @@ local HTML_TEXT_STYLES: { [string]: (context: Types.Context) -> any } = {
 	code = code,
 	kbd = code,
 }
+local recycledElements = require(script.Parent.recycledElements)
 
 local function renderTag(
 	node: Types.Node,
 	context: Types.Context
-): (
-	React.ReactElement | InlineLayout.InlineElement | { React.ReactElement | InlineLayout.InlineElement }
-)?
+): (React.ReactElement | Types.InlineElement | { React.ReactElement | Types.InlineElement })?
 	if node.text == "img" then
 		local imageSize = context.imageStyles.size
 		local width = if node.attributes and node.attributes.width
@@ -63,7 +62,16 @@ local function renderTag(
 			then node.attributes.height
 			else imageSize.Height.Offset
 
-		if context.isInline then
+		-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+		if context.isInline and context.recycledInlineLayout then
+			return recycledElements.image(
+				context.recycledInlineLayout,
+				if node.attributes and node.attributes.src then tostring(node.attributes.src) else "",
+				tonumber(width) or imageSize.Width.Offset,
+				tonumber(height) or imageSize.Height.Offset,
+				context.imageStyles
+			)
+		elseif context.isInline then
 			return ImageElement.new({
 				LayoutOrder = node.index,
 				Image = if node.attributes and node.attributes.src then node.attributes.src else "",

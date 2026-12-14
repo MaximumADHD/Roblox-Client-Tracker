@@ -16,6 +16,19 @@ local function renderInline(
 	context: Types.Context,
 	horizontalAlignment: Enum.HorizontalAlignment?
 ): React.ReactElement
+	-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+	local recycled = context.recycledInlineLayout
+	if recycled then
+		return React.createElement(recycled.InlineLayout, {
+			HorizontalAlignment = if Flags.FFlagMarkdownTables then horizontalAlignment else nil,
+			VerticalPadding = UDim.new(0, 0),
+			mergeText = true,
+			elements = Dash.filter(
+				context.processChildren(node, mergeContexts(context, { isInline = true })),
+				recycled.isElement
+			),
+		})
+	end
 	return React.createElement(InlineLayout, {
 		HorizontalAlignment = if Flags.FFlagMarkdownTables then horizontalAlignment else nil,
 		VerticalPadding = UDim.new(0, 0),

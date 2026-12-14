@@ -11,7 +11,6 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 
-local TenFootInterface = require(RobloxGui.Modules.TenFootInterface)
 local SettingsUtil = require(RobloxGui.Modules.Settings.Utility)
 local CachedPolicyService = require(CorePackages.Workspace.Packages.CachedPolicyService)
 
@@ -70,11 +69,8 @@ local FFlagBadgeVisibilitySettingEnabled =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagBadgeVisibilitySettingEnabled
 local FFlagLuaSupportMicroGamepadPreferredInput =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaSupportMicroGamepadPreferredInput
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableMobilePlayerListOnGamepad = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnGamepad
 local isReskinConsoleMobileRoute = PlayerListPackage.Common.isReskinConsoleMobileRoute
-local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListPackage.Flags.FFlagPlayerListIgnoreDevGamepadBindings
 local FFlagPlatformLeaderboardPersistStoreOnRemount =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlatformLeaderboardPersistStoreOnRemount
 
@@ -112,31 +108,17 @@ local function isCurrentReskinConsoleMobileRoute(preferredInput: Enum.PreferredI
 	})
 end
 
--- 10-foot (TV) layout is suppressed when either the reskin console-mobile routing or
--- master's mobile-on-console path applies. Otherwise fall back to TenFootInterface.
-local function resolveIsTenFoot(preferredInput: Enum.PreferredInput): boolean
-	return if isCurrentReskinConsoleMobileRoute(preferredInput) or FFlagEnableMobilePlayerListOnConsole
-		then false
-		else TenFootInterface:IsEnabled()
-end
-
 -- Uses ViewportDisplaySize rather than TenFootInterface — the latter is being retired
--- across PlayerList (see APPEXP-3354). Console requires Large + touch/gamepad and
--- FFlagEnableMobilePlayerListOnConsole. PC gamepad uses the same layout on any display
--- size when FFlagEnableMobilePlayerListOnGamepad is on (see isReskinConsoleMobileRoute).
+-- across PlayerList (see APPEXP-3354). Console requires Large + touch/gamepad. PC gamepad
+-- uses the same layout on any display size when FFlagEnableMobilePlayerListOnGamepad is on
+-- (see isReskinConsoleMobileRoute).
 local function isLargeConsoleLayout(preferredInput: Enum.PreferredInput): boolean
-	if isCurrentReskinConsoleMobileRoute(preferredInput) then
-		return true
-	end
-	if GuiService.ViewportDisplaySize ~= Enum.DisplaySize.Large or not isTouchOrGamepadInput(preferredInput) then
-		return false
-	end
-	return FFlagEnableMobilePlayerListOnConsole
+	return isCurrentReskinConsoleMobileRoute(preferredInput)
+		or (GuiService.ViewportDisplaySize == Enum.DisplaySize.Large and isTouchOrGamepadInput(preferredInput))
 end
 
 local function isSmallTouchScreen(preferredInput: Enum.PreferredInput)
-	local isSmallDisplay = FFlagAddNewPlayerListMobileFocusNav
-		and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
+	local isSmallDisplay = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 	return SettingsUtil:IsSmallTouchScreen()
 		or isLargeConsoleLayout(preferredInput)
 		or (isSmallDisplay and isTouchOrGamepadInput(preferredInput))
@@ -198,7 +180,7 @@ function PlayerListController.new()
 		self.store:dispatch(SetSmallTouchDevice(isSmallTouchScreen(UserInputService.PreferredInput)))
 	end)()
 
-	self.store:dispatch(SetTenFootInterface(resolveIsTenFoot(UserInputService.PreferredInput)))
+	self.store:dispatch(SetTenFootInterface(false))
 
 	coroutine.wrap(function()
 		self.store:dispatch(SetSubjectToChinaPolicies(CachedPolicyService:IsSubjectToChinaPolicies()))
@@ -255,7 +237,6 @@ function PlayerListController.new()
 	self.root = Roact.createElement(PlayerListContainer, {
 		leaderboardStore = LeaderboardStoreInstanceManager.getLeaderboardStoreInstance,
 		TopBarConstants = require(RobloxGui.Modules.TopBar.Constants),
-		isTenFoot = resolveIsTenFoot(UserInputService.PreferredInput),
 	}, {
 		PlayerListRoot = self.root,
 	})
@@ -302,24 +283,22 @@ function PlayerListController.new()
 end
 
 function PlayerListController:_updateMounted()
-	if not resolveIsTenFoot(UserInputService.PreferredInput) then
-		local shouldMount = self.coreGuiEnabled and self.topBarEnabled
-		if shouldMount and not self.mounted then
-			self._mountLeaderboardStore()
-			self._setIsUsingGamepad()
-			self.element = Roact.mount(self.root, CoreGui, "PlayerList")
-			self.mounted = true
-		elseif not shouldMount and self.mounted then
-			Roact.unmount(self.element)
-			self._unmountLeaderboardStore()
-			if self._unmountPlayerIconInfoStore then
-				self._unmountPlayerIconInfoStore()
-			end
-			self.mounted = false
-			if self.inspector then
-				self.inspector:destroy()
-				self.inspector = nil
-			end
+	local shouldMount = self.coreGuiEnabled and self.topBarEnabled
+	if shouldMount and not self.mounted then
+		self._mountLeaderboardStore()
+		self._setIsUsingGamepad()
+		self.element = Roact.mount(self.root, CoreGui, "PlayerList")
+		self.mounted = true
+	elseif not shouldMount and self.mounted then
+		Roact.unmount(self.element)
+		self._unmountLeaderboardStore()
+		if self._unmountPlayerIconInfoStore then
+			self._unmountPlayerIconInfoStore()
+		end
+		self.mounted = false
+		if self.inspector then
+			self.inspector:destroy()
+			self.inspector = nil
 		end
 	end
 end
@@ -330,22 +309,18 @@ function PlayerListController:_trackEnabled()
 			self.coreGuiEnabled = enabled
 			self:_updateMounted()
 			self.store:dispatch(SetPlayerListEnabled(enabled))
-			if FFlagPlayerListIgnoreDevGamepadBindings then
-				if not enabled then
-					GuiService:SetMenuIsOpen(false, PlayerListConstants.PLAYER_LIST_MENU)
-				end
+			if not enabled then
+				GuiService:SetMenuIsOpen(false, PlayerListConstants.PLAYER_LIST_MENU)
 			end
 		end
 	end)
 end
 
-if FFlagAddNewPlayerListMobileFocusNav then
-	function PlayerListController:GetIsModal()
-		if FFlagPlayerListReskin then
-			return isSmallTouchScreen(UserInputService.PreferredInput)
-		end
-		return self.store:getState().displayOptions.isSmallTouchDevice
+function PlayerListController:GetIsModal()
+	if FFlagPlayerListReskin then
+		return isSmallTouchScreen(UserInputService.PreferredInput)
 	end
+	return self.store:getState().displayOptions.isSmallTouchDevice
 end
 
 local preferredTransparencyChanged = UserGameSettings:GetPropertyChangedSignal("PreferredTransparency")
@@ -371,7 +346,6 @@ local function ReskinElement(options)
 			ReskinContainer = React.createElement(PlayerListContainer, {
 				leaderboardStore = LeaderboardStoreInstanceManager.getLeaderboardStoreInstance,
 				TopBarConstants = options.TopBarConstants,
-				isTenFoot = options.isTenFoot,
 			}, {
 				PlayerListPanel = React.createElement(PlayerListPanel, {
 					isSmallTouchDevice = options.isSmallTouchDevice,
@@ -423,17 +397,14 @@ function PlayerListController:_setupReskin()
 	local leaderboardTitle = translate("InGame.PlayerList.Leaderboard", "Leaderboard")
 
 	local preferredInput = UserInputService.PreferredInput
-	local isTenFoot = resolveIsTenFoot(preferredInput)
 	local isSmallTouchDevice = isSmallTouchScreen(preferredInput)
 
 	-- Foundation applies a 1.5x platform scale only for Device.Console (Foundation Tokens
-	-- getPlatformScale). Pass Device.Console for TV (isTenFoot) and mobile-on-console
-	-- (isLargeConsoleLayout — Large + touch/gamepad); desktop-Large-KB renders at desktop
-	-- size. Gating on ViewportDisplaySize alone would misclassify a desktop on a very
-	-- large monitor (same trap as APPEXP-3482 on the Small side).
-	local foundationDevice = if isTenFoot or isLargeConsoleLayout(preferredInput)
-		then Device.Console
-		else Device.Unknown
+	-- getPlatformScale). Pass Device.Console for mobile-on-console (isLargeConsoleLayout —
+	-- Large + touch/gamepad); desktop-Large-KB renders at desktop size. Gating on
+	-- ViewportDisplaySize alone would misclassify a desktop on a very large monitor (same
+	-- trap as APPEXP-3482 on the Small side).
+	local foundationDevice = if isLargeConsoleLayout(preferredInput) then Device.Console else Device.Unknown
 
 	local function restoreVisibilityOnDismiss()
 		if PlayerContextualMenuStore.takeSuppressNextDismissRestore() then
@@ -472,7 +443,7 @@ function PlayerListController:_setupReskin()
 	end
 	local function setStorePersistVisibility()
 		PlayerListVisibilityStore.setShouldPersistVisibility(
-			FFlagPlayerListPersistVisibility and not isSmallTouchDevice and not isTenFoot
+			FFlagPlayerListPersistVisibility and not isSmallTouchDevice
 		)
 	end
 	setStorePersistVisibility()
@@ -533,6 +504,7 @@ function PlayerListController:_setupReskin()
 	end
 
 	-- Remove with FFlagPlayerListContrastingTeamText
+	-- lute-lint-ignore(noNestedReactDefinitions): _setupReskin is an imperative controller method, not a component; this runs once to build the root element.
 	local function buildReskinElement()
 		return React.createElement(FoundationProvider, {
 			colorMode = ColorMode.Dark,
@@ -551,7 +523,6 @@ function PlayerListController:_setupReskin()
 				ReskinContainer = React.createElement(PlayerListContainer, {
 					leaderboardStore = LeaderboardStoreInstanceManager.getLeaderboardStoreInstance,
 					TopBarConstants = TopBarConstants,
-					isTenFoot = isTenFoot,
 				}, {
 					PlayerListPanel = React.createElement(PlayerListPanel, {
 						isSmallTouchDevice = isSmallTouchDevice,
@@ -674,7 +645,6 @@ function PlayerListController:_setupReskin()
 		root:render(if FFlagPlayerListContrastingTeamText
 			then createReskinElement({
 				isSmallTouchDevice = isSmallTouchDevice,
-				isTenFoot = isTenFoot,
 				foundationDevice = foundationDevice,
 				leaderboardTitle = leaderboardTitle,
 				TopBarConstants = TopBarConstants,

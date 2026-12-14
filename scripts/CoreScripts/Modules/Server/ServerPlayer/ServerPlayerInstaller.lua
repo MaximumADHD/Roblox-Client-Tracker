@@ -8,11 +8,7 @@ local Install = function ()
 	if (playerConfig == nil) then
 			playerConfig = Instance.new("ModuleScript")
 			playerConfig.Name = "PlayerSettings"
-			if ServerUtil.getFFlagServerCoreScriptSourceCode() then
-				playerConfig.Source = ServerUtil.getSourceForServerScript(script.Parent.DefaultServerPlayerModules:WaitForChild("PlayerSettings"))
-			else
-				playerConfig.Source = script.Parent.DefaultServerPlayerModules:WaitForChild("PlayerSettings").Source
-			end
+			playerConfig.Source = ServerUtil.getSourceForServerScript(script.Parent.DefaultServerPlayerModules:WaitForChild("PlayerSettings"))
 			playerConfig.Parent = game:GetService("StarterPlayer")
 			playerConfig.Archivable = false
 	end

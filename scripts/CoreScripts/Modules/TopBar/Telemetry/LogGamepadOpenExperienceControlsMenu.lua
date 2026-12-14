@@ -26,13 +26,22 @@ return function(isToggleOpen: boolean)
 		return
 	end
 
-	local standardizedFields
+	local standardizedFields: { Enum.TelemetryStandardizedField }
 	local customFields
 	if EngineFeatureTelemetryServicePlaySessionInfoEnabled then
-		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId", "addSessionInfo"}
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddPlaySessionId,
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+		}
 		customFields = { is_toggle_open = tostring(isToggleOpen), }
 	else
-		standardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo"}
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+		}
 		customFields = {
 			is_toggle_open = tostring(isToggleOpen),
 			playsessionid = AnalyticsService:GetPlaySessionId(),

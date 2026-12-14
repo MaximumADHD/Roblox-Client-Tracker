@@ -36,66 +36,50 @@ type BadgeVariantProps = {
 function variantsFactory(tokens: Tokens)
 	local common = {
 		container = {
-			tag = if Flags.FoundationBadgeBetaUpdate
-				then "row align-x-center align-y-center auto-xy"
-				else "row align-x-center align-y-center gap-xsmall",
+			tag = "row align-x-center align-y-center auto-xy",
 		},
 		text = {
-			tag = if Flags.FoundationBadgeBetaUpdate
-				then "auto-xy text-align-x-left text-truncate-split"
-				else "auto-xy text-label-small text-align-x-left text-truncate-split",
+			tag = "auto-xy text-align-x-left text-truncate-split",
 		},
 	}
 
 	local variants: { [BadgeVariant]: VariantProps } = {
 		[BadgeVariant.Alert] = {
 			container = {
-				backgroundStyle = if Flags.FoundationBadgeBetaUpdate
-					then {
-						-- Using Color3 and Transparency distinctly due to tokens used in spec not available yet in Luau
-						Color3 = tokens.Color.System.Alert.Color3,
-						Transparency = 0.8,
-					}
-					else tokens.Color.System.Alert,
+				backgroundStyle = {
+					-- Using Color3 and Transparency distinctly due to tokens used in spec not available yet in Luau
+					Color3 = tokens.Color.System.Alert.Color3,
+					Transparency = 0.8,
+				},
 			},
 			content = {
-				style = if Flags.FoundationBadgeBetaUpdate
-					then tokens.Color.Content.Emphasis
-					else tokens.DarkMode.Content.Emphasis,
+				style = tokens.Color.Content.Emphasis,
 			},
 			icon = { style = tokens.Color.System.Alert },
 		},
 		[BadgeVariant.Success] = {
 			container = {
-				backgroundStyle = if Flags.FoundationBadgeBetaUpdate
-					then {
-						-- Using Color3 and Transparency distinctly due to tokens used in spec not available yet in Luau
-						Color3 = tokens.Color.System.Success.Color3,
-						Transparency = 0.8,
-					}
-					else tokens.Color.System.Success,
+				backgroundStyle = {
+					-- Using Color3 and Transparency distinctly due to tokens used in spec not available yet in Luau
+					Color3 = tokens.Color.System.Success.Color3,
+					Transparency = 0.8,
+				},
 			},
 			content = {
-				style = if Flags.FoundationBadgeBetaUpdate
-					then tokens.Color.Content.Emphasis
-					else tokens.LightMode.Content.Emphasis,
+				style = tokens.Color.Content.Emphasis,
 			},
 			icon = { style = tokens.Color.System.Success },
 		},
 		[BadgeVariant.Warning] = {
 			container = {
-				backgroundStyle = if Flags.FoundationBadgeBetaUpdate
-					then {
-						-- Using Color3 and Transparency distinctly due to tokens used in spec not available yet in Luau
-						Color3 = tokens.Color.System.Warning.Color3,
-						Transparency = 0.8,
-					}
-					else tokens.Color.System.Warning,
+				backgroundStyle = {
+					-- Using Color3 and Transparency distinctly due to tokens used in spec not available yet in Luau
+					Color3 = tokens.Color.System.Warning.Color3,
+					Transparency = 0.8,
+				},
 			},
 			content = {
-				style = if Flags.FoundationBadgeBetaUpdate
-					then tokens.Color.Content.Emphasis
-					else tokens.LightMode.Content.Emphasis,
+				style = tokens.Color.Content.Emphasis,
 			},
 			icon = { style = tokens.Color.System.Warning },
 		},
@@ -117,17 +101,7 @@ function variantsFactory(tokens: Tokens)
 			},
 			icon = { style = tokens.Color.ActionStandard.Foreground },
 		},
-		[BadgeVariant.Neutral] = if Flags.FoundationBadgeBetaUpdate
-			then nil :: never
-			else {
-				container = {
-					backgroundStyle = tokens.Color.Shift.Shift_300,
-				},
-				content = {
-					style = tokens.Color.Content.Emphasis,
-				},
-				icon = { style = tokens.Color.ActionStandard.Foreground },
-			},
+		[BadgeVariant.Neutral] = nil :: never,
 		[BadgeVariant.OverMedia] = {
 			container = {
 				backgroundStyle = if Flags.FoundationBadgeOverMediaAdaptive
@@ -175,59 +149,46 @@ function variantsFactory(tokens: Tokens)
 		},
 	}
 
-	-- Remove with FoundationBadgeBetaUpdate
-	local iconOnly: { [boolean]: any } = if Flags.FoundationBadgeBetaUpdate
-		then nil :: never
-		else {
-			[true] = { container = { tag = "size-600" } },
-			[false] = { container = { tag = "size-0-600 auto-x padding-x-small" } },
-		}
-
-	local sizes: { [BadgeSize]: VariantProps } = if Flags.FoundationBadgeBetaUpdate
-		then {
-			[BadgeSize.XSmall] = {
-				container = { tag = "gap-xxsmall size-0-400 padding-x-xsmall" },
-				text = { tag = "text-caption-small" },
-				icon = { size = IconSize.XSmall },
-			},
-			[BadgeSize.Small] = {
-				container = { tag = "gap-xsmall size-0-600 padding-x-small" },
-				text = { tag = "text-caption-medium" },
-				icon = { size = IconSize.XSmall },
-			},
-			-- BadgeSize.Medium is deprecated. Mapping to Small for compatibility behind FoundationBadgeBetaUpdate
-			[BadgeSize.Medium] = {
-				container = { tag = "gap-xsmall size-0-600 padding-x-small" },
-				text = { tag = "text-caption-medium" },
-				icon = { size = IconSize.XSmall },
-			},
-		}
-		else nil :: never
+	local sizes: { [BadgeSize]: VariantProps } = {
+		[BadgeSize.XSmall] = {
+			container = { tag = "gap-xxsmall size-0-400 padding-x-xsmall" },
+			text = { tag = "text-caption-small" },
+			icon = { size = IconSize.XSmall },
+		},
+		[BadgeSize.Small] = {
+			container = { tag = "gap-xsmall size-0-600 padding-x-small" },
+			text = { tag = "text-caption-medium" },
+			icon = { size = IconSize.XSmall },
+		},
+		-- BadgeSize.Medium is deprecated and maps to Small for compatibility
+		[BadgeSize.Medium] = {
+			container = { tag = "gap-xsmall size-0-600 padding-x-small" },
+			text = { tag = "text-caption-medium" },
+			icon = { size = IconSize.XSmall },
+		},
+	}
 
 	local shapes: { [BadgeShape]: any } = {
 		[BadgeShape.Pill] = { container = { tag = "radius-circle" } },
 		[BadgeShape.Box] = { container = { tag = "radius-small" } },
 	}
 
-	local iconPlacement: { [IconPosition | typeof(Dash.None)]: any } = if Flags.FoundationBadgeBetaUpdate
-		then {
-			[IconPosition.Left] = {
-				text = { tag = "padding-right-xsmall" },
-			},
-			[IconPosition.Right] = {
-				text = { tag = "padding-left-xsmall" },
-			},
-			[Dash.None] = {
-				text = { tag = "padding-x-xsmall" },
-			},
-		}
-		else nil :: never
+	local iconPlacement: { [IconPosition | typeof(Dash.None)]: any } = {
+		[IconPosition.Left] = {
+			text = { tag = "padding-right-xsmall" },
+		},
+		[IconPosition.Right] = {
+			text = { tag = "padding-left-xsmall" },
+		},
+		[Dash.None] = {
+			text = { tag = "padding-x-xsmall" },
+		},
+	}
 
 	return {
 		common = common,
 		variants = variants,
 		shapes = shapes,
-		iconOnly = if Flags.FoundationBadgeBetaUpdate then nil :: never else iconOnly,
 		sizes = sizes,
 		iconPlacement = iconPlacement,
 	}
@@ -238,18 +199,14 @@ return function(
 	variant: BadgeVariant,
 	shape: BadgeShape,
 	size: BadgeSize,
-	iconPlacement: IconPosition?,
-	isIconOnly: boolean
+	iconPlacement: IconPosition?
 ): BadgeVariantProps
 	local props = VariantsContext.useVariants("Badge", variantsFactory, tokens)
 	return composeStyleVariant(
 		props.common,
 		props.variants[variant],
 		props.shapes[shape],
-		if Flags.FoundationBadgeBetaUpdate then props.sizes[size] else nil :: never,
-		if Flags.FoundationBadgeBetaUpdate
-			then props.iconPlacement[if iconPlacement then iconPlacement else Dash.None]
-			else nil :: never,
-		if Flags.FoundationBadgeBetaUpdate then nil :: never else props.iconOnly[isIconOnly]
+		props.sizes[size],
+		props.iconPlacement[if iconPlacement then iconPlacement else Dash.None]
 	)
 end

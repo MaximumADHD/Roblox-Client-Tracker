@@ -31,8 +31,6 @@ local Radius = require(Foundation.Enums.Radius)
 
 type InputSize = InputSize.InputSize
 
-local Flags = require(Foundation.Utility.Flags)
-
 local Accessory = require(script.Parent.BaseMenuItemAccessory)
 local BaseMenuContext = require(script.Parent.BaseMenuContext)
 local BaseMenuScrollContainer = require(script.Parent.BaseMenuScrollContainer)
@@ -76,26 +74,6 @@ local function resolveAccessory(
 	end
 	return prop
 end
-
--- remove when FoundationGuiObjectInputSinkProperty is cleaned up
-local function getInputSinkAll()
-	if not Flags.FoundationGuiObjectInputSinkProperty then
-		return nil
-	end
-
-	local hasFeature, enabled = pcall(game.GetEngineFeature, game, "GuiObjectInputSink")
-	if not hasFeature or not enabled then
-		return nil
-	end
-
-	local ok, value = pcall(function()
-		return (Enum :: any).InputSink.All
-	end)
-
-	return if ok then value else nil
-end
-
-local InputSinkAll = getInputSinkAll()
 
 local function getContainerPadding(container: any, menuHasCheck: boolean): Types.PaddingTable
 	local left = if menuHasCheck then container.paddingLeftWithCheck else container.paddingLeftWithoutCheck
@@ -361,12 +339,10 @@ local function BaseMenuItem(menuItemProps: BaseMenuItemProps, ref: React.Ref<Gui
 			maxHeight = submenuMaxHeight,
 			scrollViewProps = {
 				tag = variantProps.submenuContent.tag,
-				InputSink = InputSinkAll,
 			} :: ScrollContainerProps,
 		}, submenuInner)
 		else React.createElement(View, {
 			tag = variantProps.submenuContent.tag,
-			InputSink = InputSinkAll,
 		}, submenuInner)
 
 	return React.createElement(React.Fragment, nil, {

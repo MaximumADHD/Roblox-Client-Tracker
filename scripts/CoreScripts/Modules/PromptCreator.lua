@@ -22,6 +22,8 @@ local FFlagPromptCreatorTransientDialog = game:DefineFastFlag("PromptCreatorTran
 local RobloxGui = CoreGuiService:WaitForChild("RobloxGui")
 local CoreGuiModules = RobloxGui:WaitForChild("Modules")
 local TenFootInterface = require(CoreGuiModules:WaitForChild("TenFootInterface"))
+local FFlagVRFlatPresentationCoreScripts = require(CoreGuiModules.Flags.FFlagVRFlatPresentationCoreScripts)
+local VRService = if FFlagVRFlatPresentationCoreScripts then game:GetService("VRService") else nil
 local VRModules = CoreGuiModules:WaitForChild("VR")
 local VRDialogModule = require(VRModules:WaitForChild("Dialog"))
 
@@ -749,20 +751,31 @@ if not FFlagPromptCreatorTransientDialog then
 			IsVRMode = false
 			if PromptDialogVR then
 				PromptDialogVR:SetContent(nil)
+				if FFlagVRFlatPresentationCoreScripts then
+					PromptDialogVR:Close()
+				end
 			end
 			PromptDialog.Parent = RobloxGui
 		end
 	end
 
-	spawn(function()
-		OnVREnabled(UserInputService.VREnabled)
-	end)
-
-	UserInputService.Changed:connect(function(prop)
-		if prop == "VREnabled" then
+	if VRService then
+		spawn(function()
+			OnVREnabled(VRService.VREnabled)
+		end)
+		VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
+			OnVREnabled(VRService.VREnabled)
+		end)
+	else
+		spawn(function()
 			OnVREnabled(UserInputService.VREnabled)
-		end
-	end)
+		end)
+		UserInputService.Changed:connect(function(prop)
+			if prop == "VREnabled" then
+				OnVREnabled(UserInputService.VREnabled)
+			end
+		end)
+	end
 
 	GuiService.Changed:connect(function(prop)
 		if IsCurrentlyPrompting then

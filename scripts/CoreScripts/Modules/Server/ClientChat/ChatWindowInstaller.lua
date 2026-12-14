@@ -30,11 +30,7 @@ local function LoadLocalScript(location, name, parent)
 	end
 	local script = Instance.new("LocalScript")
 	script.Name = name
-	if ServerUtil.getFFlagServerCoreScriptSourceCode() then
-		script.Source = ServerUtil.getSourceForServerScript(originalModule)
-	else
-		script.Source = originalModule.Source
-	end
+	script.Source = ServerUtil.getSourceForServerScript(originalModule)
 	script.Parent = parent
 	return script
 end
@@ -48,11 +44,7 @@ local function LoadModule(location, name, parent)
 	end
 	local module = Instance.new("ModuleScript")
 	module.Name = name
-	if ServerUtil.getFFlagServerCoreScriptSourceCode() then
-		module.Source = ServerUtil.getSourceForServerScript(originalModule)
-	else
-		module.Source = originalModule.Source
-	end
+	module.Source = ServerUtil.getSourceForServerScript(originalModule)
 	module.Parent = parent
 	return module
 end

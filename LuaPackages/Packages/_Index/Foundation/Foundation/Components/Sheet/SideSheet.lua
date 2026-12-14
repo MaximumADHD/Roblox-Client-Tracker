@@ -6,6 +6,8 @@ local React = require(Packages.React)
 local ReactOtter = require(Packages.ReactOtter)
 local ReactRoblox = require(Packages.ReactRoblox)
 local useAnimatedBinding = ReactOtter.useAnimatedBinding
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceVariant = require(Foundation.Enums.CloseAffordanceVariant)
 local Constants = require(Foundation.Constants)
 local Flags = require(Foundation.Utility.Flags)
@@ -38,6 +40,7 @@ local childrenHasFullBleed = require(script.Parent.childrenHasFullBleed)
 local useHardwareInsets = require(script.Parent.useHardwareInsets)
 local useScreenSize = require(script.Parent.useScreenSize)
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
 local Backdrop = require(Foundation.Components.Backdrop)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
 local Image = require(Foundation.Components.Image)
@@ -176,18 +179,34 @@ local function DrawerSideSheet(sideSheetProps: SideSheetProps, ref: React.Ref<Gu
 					value = contextValue,
 				}, props.children)
 			),
-			CloseAffordance = React.createElement(CloseAffordance, {
-				onActivated = closeSheet,
-				ref = closeAffordanceRef,
-				NextSelectionDown = contentStartRef,
-				variant = if hasFullBleed then CloseAffordanceVariant.OverMedia else CloseAffordanceVariant.Utility,
-				Position = UDim2.new(1, -tokens.Margin.Small, 0, tokens.Margin.Small),
-				AnchorPoint = Vector2.new(1, 0),
-				Visible = hasHeader:map(function(value: boolean)
-					return not value
-				end),
-				testId = `{props.testId}--close-affordance`,
-			}),
+			CloseAffordance = if Flags.FoundationDeprecateCloseAffordance
+				then React.createElement(ActionAffordance, {
+					onActivated = closeSheet,
+					action = ActionAffordanceAction.Dismiss,
+					ref = closeAffordanceRef,
+					NextSelectionDown = contentStartRef,
+					variant = if hasFullBleed
+						then ActionAffordanceVariant.OverMedia
+						else ActionAffordanceVariant.Utility,
+					Position = UDim2.new(1, -tokens.Margin.Small, 0, tokens.Margin.Small),
+					AnchorPoint = Vector2.new(1, 0),
+					Visible = hasHeader:map(function(value: boolean)
+						return not value
+					end),
+					testId = `{props.testId}--close-affordance`,
+				})
+				else React.createElement(CloseAffordance, {
+					onActivated = closeSheet,
+					ref = closeAffordanceRef,
+					NextSelectionDown = contentStartRef,
+					variant = if hasFullBleed then CloseAffordanceVariant.OverMedia else CloseAffordanceVariant.Utility,
+					Position = UDim2.new(1, -tokens.Margin.Small, 0, tokens.Margin.Small),
+					AnchorPoint = Vector2.new(1, 0),
+					Visible = hasHeader:map(function(value: boolean)
+						return not value
+					end),
+					testId = `{props.testId}--close-affordance`,
+				}),
 		}),
 	})
 end
@@ -371,20 +390,36 @@ local function SideSheet(sideSheetProps: SideSheetProps, ref: React.Ref<GuiObjec
 							value = contextValue,
 						}, React.createElement(OwnerScope, { owner = elevation }, props.children))
 					),
-					CloseAffordance = React.createElement(CloseAffordance, {
-						onActivated = closeSheet,
-						ref = closeAffordanceRef,
-						NextSelectionDown = contentStartRef,
-						variant = if hasFullBleed
-							then CloseAffordanceVariant.OverMedia
-							else CloseAffordanceVariant.Utility,
-						Position = UDim2.new(1, -tokens.Margin.Small, 0, tokens.Margin.Small),
-						AnchorPoint = Vector2.new(1, 0),
-						Visible = hasHeader:map(function(value: boolean)
-							return not value
-						end),
-						testId = `{props.testId}--close-affordance`,
-					}),
+					CloseAffordance = if Flags.FoundationDeprecateCloseAffordance
+						then React.createElement(ActionAffordance, {
+							onActivated = closeSheet,
+							action = ActionAffordanceAction.Dismiss,
+							ref = closeAffordanceRef,
+							NextSelectionDown = contentStartRef,
+							variant = if hasFullBleed
+								then ActionAffordanceVariant.OverMedia
+								else ActionAffordanceVariant.Utility,
+							Position = UDim2.new(1, -tokens.Margin.Small, 0, tokens.Margin.Small),
+							AnchorPoint = Vector2.new(1, 0),
+							Visible = hasHeader:map(function(value: boolean)
+								return not value
+							end),
+							testId = `{props.testId}--close-affordance`,
+						})
+						else React.createElement(CloseAffordance, {
+							onActivated = closeSheet,
+							ref = closeAffordanceRef,
+							NextSelectionDown = contentStartRef,
+							variant = if hasFullBleed
+								then CloseAffordanceVariant.OverMedia
+								else CloseAffordanceVariant.Utility,
+							Position = UDim2.new(1, -tokens.Margin.Small, 0, tokens.Margin.Small),
+							AnchorPoint = Vector2.new(1, 0),
+							Visible = hasHeader:map(function(value: boolean)
+								return not value
+							end),
+							testId = `{props.testId}--close-affordance`,
+						}),
 				}),
 				Shadow = React.createElement(Image, {
 					Image = SHADOW_IMAGE,

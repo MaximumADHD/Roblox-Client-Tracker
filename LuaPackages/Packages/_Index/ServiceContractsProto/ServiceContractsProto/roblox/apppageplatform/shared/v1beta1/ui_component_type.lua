@@ -131,10 +131,12 @@ export type UiComponentType =
 	| "UI_COMPONENT_TYPE_AVATAR_ICON"
 	| "UI_COMPONENT_TYPE_LOADING"
 	| "UI_COMPONENT_TYPE_AVATAR"
+	| "UI_COMPONENT_TYPE_CHECKBOX"
 	| "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 	| "UI_COMPONENT_TYPE_FRAGMENT"
 	| "UI_COMPONENT_TYPE_EXPERIMENTAL"
 	| "UI_COMPONENT_TYPE_VERTICAL_FEED"
+	| "UI_COMPONENT_TYPE_SNAPPING_FEED"
 	| "UI_COMPONENT_TYPE_CATALOG_VIRTUALIZED_FEED"
 	| "UI_COMPONENT_TYPE_CATALOG_ITEM_GROUP"
 	| "UI_COMPONENT_TYPE_CATALOG_ITEM_CAROUSEL"
@@ -398,6 +400,8 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_LOADING"
 		elseif value == 294 then
 			return "UI_COMPONENT_TYPE_AVATAR"
+		elseif value == 295 then
+			return "UI_COMPONENT_TYPE_CHECKBOX"
 		elseif value == 300 then
 			return "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 		elseif value == 400 then
@@ -406,6 +410,8 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_EXPERIMENTAL"
 		elseif value == 500 then
 			return "UI_COMPONENT_TYPE_VERTICAL_FEED"
+		elseif value == 501 then
+			return "UI_COMPONENT_TYPE_SNAPPING_FEED"
 		elseif value == 600 then
 			return "UI_COMPONENT_TYPE_CATALOG_VIRTUALIZED_FEED"
 		elseif value == 601 then
@@ -694,6 +700,8 @@ messages.UiComponentType = {
 			return 293
 		elseif self == "UI_COMPONENT_TYPE_AVATAR" then
 			return 294
+		elseif self == "UI_COMPONENT_TYPE_CHECKBOX" then
+			return 295
 		elseif self == "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS" then
 			return 300
 		elseif self == "UI_COMPONENT_TYPE_FRAGMENT" then
@@ -702,6 +710,8 @@ messages.UiComponentType = {
 			return 401
 		elseif self == "UI_COMPONENT_TYPE_VERTICAL_FEED" then
 			return 500
+		elseif self == "UI_COMPONENT_TYPE_SNAPPING_FEED" then
+			return 501
 		elseif self == "UI_COMPONENT_TYPE_CATALOG_VIRTUALIZED_FEED" then
 			return 600
 		elseif self == "UI_COMPONENT_TYPE_CATALOG_ITEM_GROUP" then
@@ -990,6 +1000,8 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_LOADING"
 		elseif name == "UI_COMPONENT_TYPE_AVATAR" then
 			return "UI_COMPONENT_TYPE_AVATAR"
+		elseif name == "UI_COMPONENT_TYPE_CHECKBOX" then
+			return "UI_COMPONENT_TYPE_CHECKBOX"
 		elseif name == "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS" then
 			return "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 		elseif name == "UI_COMPONENT_TYPE_FRAGMENT" then
@@ -998,6 +1010,8 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_EXPERIMENTAL"
 		elseif name == "UI_COMPONENT_TYPE_VERTICAL_FEED" then
 			return "UI_COMPONENT_TYPE_VERTICAL_FEED"
+		elseif name == "UI_COMPONENT_TYPE_SNAPPING_FEED" then
+			return "UI_COMPONENT_TYPE_SNAPPING_FEED"
 		elseif name == "UI_COMPONENT_TYPE_CATALOG_VIRTUALIZED_FEED" then
 			return "UI_COMPONENT_TYPE_CATALOG_VIRTUALIZED_FEED"
 		elseif name == "UI_COMPONENT_TYPE_CATALOG_ITEM_GROUP" then

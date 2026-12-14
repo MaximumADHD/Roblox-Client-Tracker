@@ -21,9 +21,6 @@ local Reducer = require(Reducers.Reducer)
 
 local DropDownButton = require(script.Parent.DropDownButton)
 
-local FFlagAllowDisplayingFoundationIconsForDropdown =
-	require(PlayerList.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
-
 describe("DropDownButton", function()
 	it("should mount and unmount without errors", function()
 		local layoutValues = CreateLayoutValues(false)
@@ -39,7 +36,7 @@ describe("DropDownButton", function()
 					DropDownButton = Roact.createElement(DropDownButton, {
 						text = "test",
 						layoutOrder = 1,
-						icon = if FFlagAllowDisplayingFoundationIconsForDropdown then "Flag" else "",
+						icon = "Flag",
 						lastButton = false,
 						forceShowOptions = false,
 						screenSizeX = 800,

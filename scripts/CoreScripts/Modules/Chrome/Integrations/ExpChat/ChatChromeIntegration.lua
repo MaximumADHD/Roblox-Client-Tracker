@@ -66,6 +66,7 @@ local FFlagRemoveFriendsChatUnibarEntrypoints = SharedFlags.FFlagRemoveFriendsCh
 local FFlagExpChatCanShowFriendsTab = SharedFlags.FFlagExpChatCanShowFriendsTab
 local FFlagSideSheetHeaderChatIcon = SharedFlags.FFlagSideSheetHeaderChatIcon
 local FFlagExpChatHistoricalMessagesUnibarUnread = SharedFlags.FFlagExpChatHistoricalMessagesUnibarUnread
+local FFlagExpChatHistoricalUnreadExcludeLocalUser = SharedFlags.FFlagExpChatHistoricalUnreadExcludeLocalUser
 local FFlagExpChatContinuousListeningChatIconDot = SharedFlags.FFlagExpChatContinuousListeningChatIconDot
 local RedDot = if FFlagExpChatContinuousListeningChatIconDot then require(Chrome.Integrations.RedDot) else nil :: never
 local GetDictationStateStore = if FFlagExpChatContinuousListeningChatIconDot
@@ -81,7 +82,6 @@ local shouldRenderTextChannelInDefaultWindow = ExpChatShared.shouldRenderTextCha
 local getTextChannelDisplayMode = ExpChatShared.getTextChannelDisplayMode
 local FFlagExpChatSuppressWelcomeMessageUnibarUnread =
 	game:DefineFastFlag("ExpChatSuppressWelcomeMessageUnibarUnread", false)
-local FFlagExpChatUnibarAvailabilityRefactor = game:DefineFastFlag("ExpChatUnibarAvailabilityRefactor", false)
 local isInExperienceUIVREnabled =
 	require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local InExperienceUIVRIXP = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).InExperienceUIVRIXP
@@ -107,7 +107,10 @@ local acknowledgedHistoricalMessages = 0
 local hasObservedChatVisibility = false
 
 local function readHistoricalWindowMessageCount(scope: any): number
-	local countSignal = GetExpChatMessagesStore(scope).getHistoricalWindowMessageCount
+	local messagesStore = GetExpChatMessagesStore(scope)
+	local countSignal = if FFlagExpChatHistoricalUnreadExcludeLocalUser
+		then messagesStore.getHistoricalWindowUnreadCount
+		else messagesStore.getHistoricalWindowMessageCount
 	return if countSignal then countSignal(scope) else 0
 end
 
@@ -153,24 +156,12 @@ if not FFlagExpChatWindowSyncUnibar then
 	-- MappedSignal doesn't seem to fire in the event where the in-experience menu is closed, but does when it's opened, causing
 	-- the chat button to be hidden when the window is open. Using the signal directly fixes this issue
 	chatSelectorVisibilitySignal:connect(function(visible)
-		if FFlagExpChatUnibarAvailabilityRefactor then
-			ChatIconVisibleSignals.setVisibleViaChatSelector(visible)
-		else
-			if visible then
-				chatChromeIntegration.availability:pinned()
-			end
-		end
+		ChatIconVisibleSignals.setVisibleViaChatSelector(visible)
 	end)
 
 	local chatWindowToggled = ChatSelector.ChatWindowToggled
 	chatWindowToggled:connect(function(visible)
-		if FFlagExpChatUnibarAvailabilityRefactor then
-			ChatIconVisibleSignals.setVisibleViaChatSelector(visible)
-		else
-			if visible then
-				chatChromeIntegration.availability:pinned()
-			end
-		end
+		ChatIconVisibleSignals.setVisibleViaChatSelector(visible)
 	end)
 end
 
@@ -187,12 +178,6 @@ local chatVisibilitySignal = MappedSignal.new(chatSelectorVisibilitySignal, func
 	return chatVisibility
 end, function()
 	local isVisible = ChatSelector.GetVisibility()
-	if not FFlagExpChatUnibarAvailabilityRefactor then
-		-- Is there a less imperative way to do this?
-		if not isVisible and not localUserCanChat() then
-			chatChromeIntegration.availability:unavailable()
-		end
-	end
 
 	if not GuiService.MenuIsOpen then
 		-- chat is inhibited (visibility = false) during menu open; not user intent; don't save
@@ -349,31 +334,29 @@ chatChromeIntegration.chatOpenCapability = {
 	ensureOpenChat = ensureOpenChat,
 }
 
-if FFlagExpChatUnibarAvailabilityRefactor then
-	-- We are using a detached effect here because we don't have a great
-	-- place to keep our weak reference alive. This is because chrome registration
-	-- doesn't have a end-lifecycle well defined.
-	SignalsUtils.createDetachedEffect(function(scope)
-		local isAvailable = ChatIconVisibleSignals.getIsChatIconVisible(scope)
+-- We are using a detached effect here because we don't have a great
+-- place to keep our weak reference alive. This is because chrome registration
+-- doesn't have a end-lifecycle well defined.
+SignalsUtils.createDetachedEffect(function(scope)
+	local isAvailable = ChatIconVisibleSignals.getIsChatIconVisible(scope)
 
-		-- addresses the unibar button
-		if isAvailable then
-			chatChromeIntegration.availability:available()
-		else
-			chatChromeIntegration.availability:unavailable()
-		end
+	-- addresses the unibar button
+	if isAvailable then
+		chatChromeIntegration.availability:available()
+	else
+		chatChromeIntegration.availability:unavailable()
+	end
 
-		if FFlagExpChatWindowSyncUnibar then
-			local isWindowVisible = ChatIconVisibleSignals.getIsChatWindowVisible(scope)
-			-- addresses the chat window visibility
-			ExpChat.Events.ChatTopBarButtonActivated(isWindowVisible)
-		end
-	end)
+	if FFlagExpChatWindowSyncUnibar then
+		local isWindowVisible = ChatIconVisibleSignals.getIsChatWindowVisible(scope)
+		-- addresses the chat window visibility
+		ExpChat.Events.ChatTopBarButtonActivated(isWindowVisible)
+	end
+end)
 
-	ChromeUtils.setCoreGuiAvailability(chatChromeIntegration, Enum.CoreGuiType.Chat, function(enabled)
-		ChatIconVisibleSignals.setCoreGuiEnabled(enabled)
-	end)
-end
+ChromeUtils.setCoreGuiAvailability(chatChromeIntegration, Enum.CoreGuiType.Chat, function(enabled)
+	ChatIconVisibleSignals.setCoreGuiEnabled(enabled)
+end)
 
 if FFlagEnableConsoleExpControls then
 	SignalsUtils.createDetachedEffect(function(scope)
@@ -452,16 +435,7 @@ end)
 
 if not FFlagExpChatWindowSyncUnibar then
 	ChatSelector.ChatActiveChanged:connect(function(visible: boolean)
-		if FFlagExpChatUnibarAvailabilityRefactor then
-			ChatIconVisibleSignals.setChatActiveCalledByDeveloper(visible)
-		else
-			if visible then
-				local canLocalUserChat = localUserCanChat()
-				if not canLocalUserChat then
-					chatChromeIntegration.availability:available()
-				end
-			end
-		end
+		ChatIconVisibleSignals.setChatActiveCalledByDeveloper(visible)
 	end)
 end
 
@@ -531,29 +505,9 @@ coroutine.wrap(function()
 	end
 
 	local canChat = localUserCanChat()
-	if FFlagExpChatUnibarAvailabilityRefactor then
-		ChatIconVisibleSignals.setLocalUserChat(canChat)
-		if canChat then
-			setChatVisibilityOnLoad()
-		end
-	else
-		if canChat and chatChromeIntegration.availability then
-			ChromeUtils.setCoreGuiAvailability(chatChromeIntegration, Enum.CoreGuiType.Chat, function(enabled)
-				if enabled then
-					chatChromeIntegration.availability:pinned()
-				else
-					chatChromeIntegration.availability:unavailable()
-				end
-			end)
-
-			-- clone of ChatConnector.lua didMount()
-			local willEnableChat = GameSettings.ChatVisible
-			if ViewportUtil.isSmallTouchScreen() then
-				willEnableChat = false
-			end
-			chatVisibility = willEnableChat
-			ChatSelector:SetVisible(willEnableChat)
-		end
+	ChatIconVisibleSignals.setLocalUserChat(canChat)
+	if canChat then
+		setChatVisibilityOnLoad()
 	end
 
 	if FStringOpenChatOnJoinNotificationTypes ~= "" then

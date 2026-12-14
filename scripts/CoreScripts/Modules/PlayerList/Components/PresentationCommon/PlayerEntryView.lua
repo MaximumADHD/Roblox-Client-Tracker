@@ -2,7 +2,6 @@
 
 local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
-local GuiService = game:GetService("GuiService")
 
 local PresentationCommon = script.Parent
 local Components = PresentationCommon.Parent
@@ -15,7 +14,6 @@ local SignalsReact = require(CorePackages.Packages.SignalsReact)
 local UIBlox = require(CorePackages.Packages.UIBlox)
 local InExperienceCapabilities =
 	require(CorePackages.Workspace.Packages.InExperienceCapabilities).InExperienceCapabilities
-local ReactFocusNavigation = require(CorePackages.Packages.ReactFocusNavigation)
 local SharedFlags = CorePackages.Workspace.Packages.SharedFlags
 local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local LeaderboardStore = require(CorePackages.Workspace.Packages.LeaderboardStore)
@@ -24,7 +22,6 @@ local ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled
 
 local useLayoutValues = PlayerListPackage.Common.useLayoutValues
 local useStyle = UIBlox.Core.Style.useStyle
-local useFocusGuiObject = ReactFocusNavigation.useFocusGuiObject
 
 local Foundation = require(CorePackages.Packages.Foundation)
 local ControlState = Foundation.Enums.ControlState
@@ -42,9 +39,6 @@ local PlayerNameTag = require(Components.Presentation.PlayerNameTag)
 local PlayerListConstants = PlayerListPackage.Common.Constants
 
 local GetFFlagGateLeaderboardPlayerDropdownViaGUAC = require(SharedFlags).GetFFlagGateLeaderboardPlayerDropdownViaGUAC
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
-local FFlagRemoveNewPlayerListOverlay = PlayerListPackage.Flags.FFlagRemoveNewPlayerListOverlay
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 type PlayerIconInfoProps = PlayerIconInfoStorePackage.PlayerIconInfo
 type PlayerRelationshipProps = LeaderboardStore.PlayerRelationshipProps
 type PlayerEntry = LeaderboardStore.PlayerEntry
@@ -84,8 +78,6 @@ export type PlayerEntryViewProps = {
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
 
 	-- Focus nav data
-	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
-	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
 	registerPlayerInstance: RegisterPlayerInstance?,
 	unregisterPlayerInstance: UnregisterPlayerInstance?,
 	setSelectedPlayerId: SetSelectedPlayerId?,
@@ -247,10 +239,8 @@ local function PlayerEntryChildren(props: PlayerEntryChildrenProps)
 	-- Add desktop and tenfoot specific props
 	if isDirectionalPreferred then
 		statProps.backgroundStyle = backgroundStyle
-		if not FFlagRemoveNewPlayerListOverlay then
-			statProps.overlayStyle = overlayStyle
-			statProps.doubleOverlay = isPressed
-		end
+		statProps.overlayStyle = overlayStyle
+		statProps.doubleOverlay = isPressed
 	end
 
 	local gameStatsData = SignalsReact.useSignalState(Signals.createComputed(function(scope): { [string]: GameStat }
@@ -276,22 +266,20 @@ local function PlayerEntryChildren(props: PlayerEntryChildrenProps)
 	end
 
 	-- Add background extender for desktop non-tenfoot mode
-	if not FFlagRemoveNewPlayerListOverlay then
-		if not isSmallTouchDevice and not isDirectionalPreferred then
-			children.BackgroundExtender = React.createElement(CellExtender, {
-				layoutOrder = 100,
-				size = UDim2.new(0, layoutValues.ExtraContainerPadding, 1, 0),
-				backgroundStyle = {
-					Color = Color3.new(1, 1, 1),
-					Transparency = 1,
-				},
-				overlayStyle = {
-					Color = Color3.new(1, 1, 1),
-					Transparency = 1,
-				},
-				doubleOverlay = isPressed,
-			})
-		end
+	if not isSmallTouchDevice and not isDirectionalPreferred then
+		children.BackgroundExtender = React.createElement(CellExtender, {
+			layoutOrder = 100,
+			size = UDim2.new(0, layoutValues.ExtraContainerPadding, 1, 0),
+			backgroundStyle = {
+				Color = Color3.new(1, 1, 1),
+				Transparency = 1,
+			},
+			overlayStyle = {
+				Color = Color3.new(1, 1, 1),
+				Transparency = 1,
+			},
+			doubleOverlay = isPressed,
+		})
 	end
 	return React.createElement(React.Fragment, {}, children :: any)
 end
@@ -313,9 +301,6 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 	local isPressed, setIsPressed = React.useState(false)
 
 	local playerEntryRef = React.useRef(nil :: GuiObject?)
-	local entryFrameRef = if not FFlagAddNewPlayerListMobileFocusNav then React.useRef(nil :: GuiObject?) else nil :: never
-
-	local focusGuiObject = useFocusGuiObject()
 
 	local chromeEnabled = ChromeEnabled()
 	local layoutValues = useLayoutValues()
@@ -335,13 +320,11 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		if props.dropdownOpen and props.selectedPlayer == props.player then
 			props.closeDropdown()
 		else
-			if FFlagAddNewPlayerListMobileFocusNav then
-				if props.setSelectedPlayerId then
-					if props.titlePlayerEntry then
-						props.setSelectedPlayerId(PlayerListConstants.SELECTED_TITLE_PLAYER_ID)
-					else
-						props.setSelectedPlayerId(props.player.UserId)
-					end
+			if props.setSelectedPlayerId then
+				if props.titlePlayerEntry then
+					props.setSelectedPlayerId(PlayerListConstants.SELECTED_TITLE_PLAYER_ID)
+				else
+					props.setSelectedPlayerId(props.player.UserId)
 				end
 			end
 
@@ -499,15 +482,15 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 				return {
 					Font = style.Font.CaptionHeader.Font,
 					FontFace = normalizeFontFace(tokens.Typography.CaptionMedium.Font),
-					Size = if FFlagEnableMobilePlayerListOnConsole then layoutValues.PlayerNameTextSize else style.Font.CaptionHeader.RelativeSize * style.Font.BaseSize,
-					MinSize = if FFlagEnableMobilePlayerListOnConsole then layoutValues.PlayerNameTextSize else style.Font.Footer.RelativeMinSize * style.Font.BaseSize,
+					Size = layoutValues.PlayerNameTextSize,
+					MinSize = layoutValues.PlayerNameTextSize,
 				}
 			end
 			return {
 				Font = style.Font.CaptionBody.Font,
 				FontFace = normalizeFontFace(tokens.Typography.BodySmall.Font),
-				Size = if FFlagEnableMobilePlayerListOnConsole then layoutValues.PlayerNameTextSize else style.Font.CaptionBody.RelativeSize * style.Font.BaseSize,
-				MinSize = if FFlagEnableMobilePlayerListOnConsole then layoutValues.PlayerNameTextSize else style.Font.Footer.RelativeMinSize * style.Font.BaseSize,
+				Size = layoutValues.PlayerNameTextSize,
+				MinSize = layoutValues.PlayerNameTextSize,
 			}
 		end
 
@@ -547,19 +530,15 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 
 	local backgroundStyle = getBackgroundStyle()
 	local textStyle = getTextStyle()
-	local overlayStyle
-	if not FFlagRemoveNewPlayerListOverlay then
-		overlayStyle = getOverlayStyle()
-	end
+	local overlayStyle = getOverlayStyle()
 
 	local backgroundFrameProps = React.useMemo(function()
 		return {
 			size = UDim2.new(0, props.entrySizeX, 0, layoutValues.PlayerEntrySizeY),
 			isTeamFrame = false,
 			backgroundStyle = backgroundStyle,
-			overlayStyle = if FFlagRemoveNewPlayerListOverlay then nil else overlayStyle,
-			doubleOverlay = if FFlagRemoveNewPlayerListOverlay then nil else isPressed,
-			ref = if not FFlagAddNewPlayerListMobileFocusNav then entryFrameRef else nil,
+			overlayStyle = overlayStyle,
+			doubleOverlay = isPressed,
 
 			onActivated = onActivated,
 			onStateChanged = onStateChanged,
@@ -570,7 +549,6 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		backgroundStyle,
 		overlayStyle,
 		isPressed,
-		entryFrameRef,
 		onActivated,
 		onStateChanged,
 	}:: { any })
@@ -584,8 +562,8 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 			playerNameFont = playerNameFont,
 			isHovered = isHovered,
 			backgroundStyle = backgroundStyle :: any,
-			overlayStyle = if FFlagRemoveNewPlayerListOverlay then nil else overlayStyle,
-			isPressed = if FFlagRemoveNewPlayerListOverlay then nil else isPressed,
+			overlayStyle = overlayStyle,
+			isPressed = isPressed,
 			player = (props.player :: any) :: Player,
 			playerIconInfo = props.playerIconInfo,
 			playerRelationship = props.playerRelationship,
@@ -615,52 +593,16 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		backgroundFrameProps,
 	} :: { any })
 
-	if not FFlagAddNewPlayerListMobileFocusNav then
-		React.useEffect(function()
-			local selectionLostConnection = nil
-			local destroyingConnection = nil
-
-			if entryFrameRef.current and props.prevFocusedEntry and props.destroyedFocusedPlayerId then
-				local savedEntryFrame = entryFrameRef.current
-
-				selectionLostConnection = entryFrameRef.current.SelectionLost:Connect(function()
-					-- Store the previously focused object to refocus in the case that the currently focused player leaves
-					props.prevFocusedEntry.current = savedEntryFrame
-				end)
-
-				destroyingConnection = entryFrameRef.current.Destroying:Connect(function()
-					selectionLostConnection:Disconnect()
-
-					if GuiService.SelectedCoreObject == savedEntryFrame then
-						-- Store the player's id to refocus in the case that the player moves teams
-						props.destroyedFocusedPlayerId.current = props.player.UserId
-						focusGuiObject(nil)
-					end
-
-					destroyingConnection:Disconnect()
-				end)
+	React.useEffect(function()
+		return function()
+			if props.unregisterPlayerInstance then
+				props.unregisterPlayerInstance(props.player.UserId)
 			end
-
-			return function()
-				if selectionLostConnection then
-					selectionLostConnection:Disconnect()
-				end
-			end
-		end, { focusGuiObject, props.player, props.prevFocusedEntry, props.destroyedFocusedPlayerId, entryFrameRef.current } :: { any })
-	end
-
-	if FFlagAddNewPlayerListMobileFocusNav then
-		React.useEffect(function()
-			return function()
-				if props.unregisterPlayerInstance then
-					props.unregisterPlayerInstance(props.player.UserId)
-				end
-			end
-		end, { props.unregisterPlayerInstance, props.player } :: { any })
-	end
+		end
+	end, { props.unregisterPlayerInstance, props.player } :: { any })
 
 	local setPlayerEntryRef = React.useCallback(function(instance: GuiObject?)
-		if FFlagAddNewPlayerListMobileFocusNav and props.registerPlayerInstance then
+		if props.registerPlayerInstance then
 			props.registerPlayerInstance(props.player.UserId, instance, props.playerData.order)
 		end
 
@@ -694,14 +636,14 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 			Size = size,
 			BackgroundTransparency = 1,
 			LayoutOrder = layoutOrder,
-			ref = if FFlagAddNewPlayerListMobileFocusNav then setPlayerEntryRef else playerEntryRef,
+			ref = setPlayerEntryRef,
 		} :: any, React.createElement(PlayerEntryChildren, playerEntryChildrenProps))
 	else
 		return React.createElement("Frame", {
 			Size = size,
 			BackgroundTransparency = 1,
 			LayoutOrder = layoutOrder,
-			ref = if FFlagAddNewPlayerListMobileFocusNav then setPlayerEntryRef else playerEntryRef,
+			ref = setPlayerEntryRef,
 		} :: any, {
 			PlayerEntryContentFrame = React.createElement(
 				EntryFrameView,

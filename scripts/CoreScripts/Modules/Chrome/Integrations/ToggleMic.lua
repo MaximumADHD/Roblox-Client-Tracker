@@ -107,13 +107,12 @@ local showLoading = function(self)
 	VoiceChatServiceManager:ShowVoiceChatLoadingMessage()
 end
 
-local FFlagChangeToggleMicText = require(Chrome.Flags.FFlagChangeToggleMicText)
 local FFlagHideMicWhileJoinVoiceShown = SharedFlags.FFlagHideMicWhileJoinVoiceShown
 
 muteSelf = ChromeService:register({
 	--initialAvailability = ChromeService.AvailabilitySignal.Available,
 	id = "toggle_mic_mute",
-	label = if FFlagChangeToggleMicText then "CoreScripts.TopBar.Mic" else "CoreScripts.TopBar.ToggleMic",
+	label = "CoreScripts.TopBar.Mic",
 	sideSheetPlacement = SideSheetPlacement.Unibar,
 	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = toggleMic,

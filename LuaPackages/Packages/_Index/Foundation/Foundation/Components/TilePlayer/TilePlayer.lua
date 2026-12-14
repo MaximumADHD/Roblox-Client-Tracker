@@ -24,7 +24,7 @@ type UserPresence = UserPresence.UserPresence
 export type TilePlayerProps = {
 	-- Roblox user id of the player to show.
 	userId: Bindable<number>,
-	-- Presence shown on the avatar. Active and Away draw a status indicator that scales with the avatar; InExperience draws the avatar's ring. Defaults to `UserPresence.None`.
+	-- Presence shown on the avatar. Active and Away draw a status indicator that scales with the avatar. InExperience is deprecated: it still draws the avatar's ring, but use Active or Away instead. Defaults to `UserPresence.None`.
 	userPresence: UserPresence?,
 	-- When true, composites the player's equipped profile frame into the headshot.
 	includeProfileFrame: boolean?,

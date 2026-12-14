@@ -5,7 +5,6 @@ local GuiService = game:GetService("GuiService")
 local Roact = require(CorePackages.Packages.Roact)
 local React = require(CorePackages.Packages.React)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 
 local Components = script.Parent.Parent
 local PlayerList = Components.Parent
@@ -18,7 +17,6 @@ local SetPlayerListVisibility = require(PlayerList.Actions.SetPlayerListVisibili
 local ClosePlayerDropDown = require(PlayerList.Actions.ClosePlayerDropDown)
 
 local FFlagPlayerListReduceRerenders = require(PlayerList.Flags.FFlagPlayerListReduceRerenders)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local ContextActionsBinder = Roact.PureComponent:extend("ContextActionsBinder")
 
@@ -39,10 +37,8 @@ end
 
 function ContextActionsBinder:bindActions()
 	ContextActionService:BindCoreAction(TOGGLE_CONTEXT_ACTION_NAME, function(actionName, inputState, inputObject)
-		if FFlagAddNewPlayerListMobileFocusNav then
-			if self.props.displayOptions.isSmallTouchDevice then
-				return Enum.ContextActionResult.Pass
-			end
+		if self.props.displayOptions.isSmallTouchDevice then
+			return Enum.ContextActionResult.Pass
 		end
 
 		if GuiService.MenuIsOpen then
@@ -68,32 +64,22 @@ function ContextActionsBinder:bindActions()
 		end
 
 		-- Pass input if focus nav is not supported
-		if not (self.props.displayOptions.isTenFootInterface or (FFlagAddNewPlayerListMobileFocusNav and self.props.displayOptions.isSmallTouchDevice)) then
+		if not (self.props.displayOptions.isTenFootInterface or self.props.displayOptions.isSmallTouchDevice) then
 			return Enum.ContextActionResult.Pass
 		end
 
-		if FFlagAddNewPlayerListMobileFocusNav then
-			if self.props.playerDropDown.isVisible then
-				self.props.closePlayerDropDown()
-				return Enum.ContextActionResult.Sink
-			end
+		if self.props.playerDropDown.isVisible then
+			self.props.closePlayerDropDown()
+			return Enum.ContextActionResult.Sink
 		end
 
-		if FFlagAddNewPlayerListMobileFocusNav then
-			if self.props.displayOptions.isVisible then
-				self.props.setVisibility(false)
-				return Enum.ContextActionResult.Sink
-			end
-		else
-			if self.props.displayOptions.isVisible and self.props.displayOptions.isTenFootInterface then
-				self.props.setVisibility(false)
-				return Enum.ContextActionResult.Sink
-			end
+		if self.props.displayOptions.isVisible then
+			self.props.setVisibility(false)
+			return Enum.ContextActionResult.Sink
 		end
 
 		return Enum.ContextActionResult.Pass
-		-- TODO: Remove Enum.KeyCode.ButtonStart and duplicate Enum.KeyCode.ButtonB when FFlagAddNewPlayerListMobileFocusNav is enabled
-	end, false, Enum.KeyCode.ButtonB, if FFlagAddNewPlayerListMobileFocusNav then Enum.KeyCode.ButtonB else Enum.KeyCode.ButtonStart)
+	end, false, Enum.KeyCode.ButtonB)
 	self.boundPlayerListActions = true
 end
 
@@ -121,7 +107,7 @@ end
 local function mapStateToProps(state)
 	return {
 		displayOptions = state.displayOptions,
-		playerDropDown = if FFlagAddNewPlayerListMobileFocusNav then state.playerDropDown else nil,
+		playerDropDown = state.playerDropDown,
 	}
 end
 
@@ -130,11 +116,9 @@ local function mapDispatchToProps(dispatch)
 		setVisibility = function(value)
 			return dispatch(SetPlayerListVisibility(value))
 		end,
-		closePlayerDropDown = if FFlagAddNewPlayerListMobileFocusNav 
-			then function()
-				return dispatch(ClosePlayerDropDown())
-			end 
-			else nil,
+		closePlayerDropDown = function()
+			return dispatch(ClosePlayerDropDown())
+		end,
 	}
 end
 

@@ -4,6 +4,9 @@ local Packages = Foundation.Parent
 local BuilderIcons = require(Packages.BuilderIcons)
 local React = require(Packages.React)
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local AlertConstants = require(Foundation.Components.AlertActions.AlertConstants)
 local AlertSeverity = require(Foundation.Enums.AlertSeverity)
 local AlertVariant = require(Foundation.Enums.AlertVariant)
@@ -333,13 +336,22 @@ local function Alert(alertProps: AlertProps, ref: React.Ref<Instance>)
 		else nil
 
 	local close = if props.onClose
-		then React.createElement(CloseAffordance, {
-			onActivated = props.onClose,
-			size = InputSize.Small,
-			variant = CloseAffordanceVariant.Utility,
-			LayoutOrder = 4,
-			testId = `{props.testId}--close`,
-		})
+		then if Flags.FoundationDeprecateCloseAffordance
+			then React.createElement(ActionAffordance, {
+				onActivated = props.onClose,
+				action = ActionAffordanceAction.Dismiss,
+				size = InputSize.Small,
+				variant = ActionAffordanceVariant.Utility,
+				LayoutOrder = 4,
+				testId = `{props.testId}--close`,
+			})
+			else React.createElement(CloseAffordance, {
+				onActivated = props.onClose,
+				size = InputSize.Small,
+				variant = CloseAffordanceVariant.Utility,
+				LayoutOrder = 4,
+				testId = `{props.testId}--close`,
+			})
 		else nil
 
 	local content = if isStacked

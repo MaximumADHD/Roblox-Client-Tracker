@@ -154,16 +154,30 @@ local function InternalSlider(sliderProps: InternalSliderProps, forwardRef: Reac
 		isContained = props.isContained,
 	})
 
+	local getThumbValue = if Flags.FoundationSliderSharedCapture
+		then React.useCallback(function(index: number): number
+			return props.thumbs[index].value:getValue()
+		end, { props.thumbs })
+		else nil :: never
+	local stepThumb = if Flags.FoundationSliderSharedCapture
+		then React.useCallback(function(index: number, newValue: number)
+			sliderThumbs.updateThumbValue(index, sliderThumbs.clampToNeighbors(index, newValue))
+		end, { sliderThumbs.updateThumbValue, sliderThumbs.clampToNeighbors } :: { unknown })
+		else nil :: never
+
 	local capture = useSliderCapture({
-		thumbs = props.thumbs,
+		thumbCount = if Flags.FoundationSliderSharedCapture then #props.thumbs else nil :: never,
+		getValue = getThumbValue,
+		onStep = stepThumb,
+		thumbs = if Flags.FoundationSliderSharedCapture then nil else props.thumbs,
+		updateThumbValue = if Flags.FoundationSliderSharedCapture then nil else sliderThumbs.updateThumbValue,
+		clampToNeighbors = if Flags.FoundationSliderSharedCapture then nil else sliderThumbs.clampToNeighbors,
 		rootRef = ref,
 		range = props.range,
 		step = props.step,
 		isVertical = isVertical,
 		isDisabled = props.isDisabled,
 		lastInputMode = lastInputMode,
-		updateThumbValue = sliderThumbs.updateThumbValue,
-		clampToNeighbors = sliderThumbs.clampToNeighbors,
 		onCaptureStarted = props.onDragStarted,
 		onCaptureEnded = props.onDragEnded,
 	})

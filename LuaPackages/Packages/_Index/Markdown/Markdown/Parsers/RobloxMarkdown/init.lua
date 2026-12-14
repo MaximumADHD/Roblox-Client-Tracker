@@ -95,8 +95,8 @@ RobloxMarkdown.renderOptions = RENDER_OPTIONS
 -- The formatting tags extension as the profile configures it, whether or not the flag adds it
 RobloxMarkdown.formattingTagsExtension = FORMATTING_TAGS
 
-function RobloxMarkdown.parse(source: string): Document
-	return parser.parseDocument(source)
+function RobloxMarkdown.parse(source: string, options: EntryOptions?): Document
+	return parser.parseDocument(source, options)
 end
 
 -- The renderer AST and the places the adapter flattened (gaps)
@@ -108,8 +108,8 @@ end
 -- extension callbacks included. It returns the same `(ok, result)` shape as the existing parsers'
 -- safeParse, which MarkdownViewer's OnError path consumes, but via `pcall`: the raised value comes
 -- back unchanged, without the `debug.traceback` they append, and nothing is logged here.
-function RobloxMarkdown.safeParse(source: string): (boolean, any)
-	return pcall(RobloxMarkdown.parse, source)
+function RobloxMarkdown.safeParse(source: string, options: EntryOptions?): (boolean, any)
+	return pcall(RobloxMarkdown.parse, source, options)
 end
 
 function RobloxMarkdown.renderHtml(document: Node): string

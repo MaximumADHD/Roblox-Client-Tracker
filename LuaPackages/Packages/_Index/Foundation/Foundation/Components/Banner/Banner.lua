@@ -8,6 +8,7 @@ local Card = require(Foundation.Components.Card)
 local Types = require(Foundation.Components.Types)
 
 local BannerSize = require(Foundation.Enums.BannerSize)
+local BannerVariant = require(Foundation.Enums.BannerVariant)
 local ButtonVariant = require(Foundation.Enums.ButtonVariant)
 local CardDensity = require(Foundation.Enums.CardDensity)
 local CardHeaderSize = require(Foundation.Enums.CardHeaderSize)
@@ -21,20 +22,24 @@ local Thumbnail = require(script.Parent.Subcomponents.Thumbnail)
 local UpsellContent = require(script.Parent.Subcomponents.UpsellContent)
 
 type CardProps = Card.CardProps
+type CardVariant = CardVariant.CardVariant
+type BannerVariant = BannerVariant.BannerVariant
 
 export type BannerDensity = Thumbnail.BannerDensity
 
 export type BannerThumbnail = Thumbnail.BannerThumbnail
 
--- End image. A string uses the default width. A table can set width.
+-- End image. A string takes the banner height at 1:1. A table can set width.
 export type BannerMedia = string | {
 	-- Image asset or Foundation image key.
 	image: string,
-	-- End-image width in pixels. Defaults to the card end width (136) when omitted.
+	-- Fixed pixel width. Omit to take the banner height at 1:1.
 	width: number?,
 }
 
 type BannerSharedProps = {
+	-- Standard is bordered; Emphasis is filled. Defaults to Emphasis.
+	variant: BannerVariant?,
 	-- Padding density of the banner card. Defaults to `CardDensity.Default`.
 	density: BannerDensity?,
 	-- Primary heading of the banner.
@@ -84,8 +89,14 @@ export type SmallBannerProps = BannerSharedProps & {
 
 export type BannerProps = MediumBannerProps | SmallBannerProps
 
+local cardVariantByBannerVariant: { [BannerVariant]: CardVariant } = {
+	[BannerVariant.Standard] = CardVariant.Standard,
+	[BannerVariant.Emphasis] = CardVariant.Emphasis,
+}
+
 local defaultProps = {
 	size = BannerSize.Medium,
+	variant = BannerVariant.Emphasis :: BannerVariant,
 	density = CardDensity.Default :: BannerDensity,
 	testId = "--foundation-banner",
 }
@@ -95,7 +106,7 @@ local function Banner(bannerProps: BannerProps, ref: React.Ref<GuiObject>?)
 	local primaryAction = if bannerProps.actions then bannerProps.actions.primary else nil
 
 	local cardProps: CardProps = {
-		variant = CardVariant.Emphasis,
+		variant = cardVariantByBannerVariant[props.variant],
 		density = props.density,
 		headerSize = if props.density == CardDensity.Compact then CardHeaderSize.Small else CardHeaderSize.Medium,
 		onActivated = if primaryAction then primaryAction.onActivated else nil,

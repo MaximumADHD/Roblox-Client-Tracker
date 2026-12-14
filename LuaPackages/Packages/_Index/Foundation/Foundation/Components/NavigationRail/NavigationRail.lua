@@ -2,18 +2,20 @@ local Foundation = script:FindFirstAncestor("Foundation")
 local Packages = Foundation.Parent
 
 local React = require(Packages.React)
-local ReactOtter = require(Packages.ReactOtter)
 
 local Divider = require(Foundation.Components.Divider)
+local NavigationRailBreak = require(script.Parent.NavigationRailBreak)
 local NavigationRailItemContext = require(script.Parent.NavigationRailItem.NavigationRailItemContext)
 local NavigationRailTab = require(script.Parent.NavigationRailItem)
 local Orientation = require(Foundation.Enums.Orientation)
+local Pane = require(script.Parent.Pane.Pane)
+local PaneTypes = require(script.Parent.Pane.PaneTypes)
 local ScrollView = require(Foundation.Components.ScrollView)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local Visibility = require(Foundation.Enums.Visibility)
+local useEasedProgress = require(script.Parent.Pane.useEasedProgress)
 local useNavigationRailVariants = require(script.Parent.useNavigationRailVariants)
-local usePreferences = require(Foundation.Providers.Preferences.usePreferences)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
@@ -21,8 +23,23 @@ local withDefaults = require(Foundation.Utility.withDefaults)
 type NavigationRailItemIcon = NavigationRailTab.NavigationRailItemIcon
 type NavigationRailItemIndicator = NavigationRailTab.NavigationRailItemIndicator
 
+export type NavigationRailPane = PaneTypes.NavigationRailPane
+export type NavigationRailPaneGroup = PaneTypes.NavigationRailPaneGroup
+export type NavigationRailPaneItem = PaneTypes.NavigationRailPaneItem
+
+export type NavigationRailSectionBreak = {
+	-- Draws a divider above the title. Omit to show the title alone until the rail collapses, when the title becomes the line.
+	hasDivider: boolean?,
+	-- Stable identifier, unique among `items` and `footerItems`. Defaults the test id to `{rail testId}--break-{id}`.
+	id: Types.ItemId,
+	-- Title of the section. Omit it and set `hasDivider` to draw a line only. Becomes a divider while collapsed, unless `hasDivider` already draws one.
+	sectionTitle: string?,
+	-- Test id for the break. Defaults to `{rail testId}--break-{id}`.
+	testId: string?,
+}
+
 export type NavigationRailItem = {
-	-- Draws a divider above the row to start a new section.
+	-- **DEPRECATED**: Dividers moved to `NavigationRailSectionBreak`. Use a `NavigationRailSectionBreak` in `items` instead. Still accepted.
 	hasDivider: boolean?,
 	-- BuilderIcons name, `{ name, variant }`, `{ type = "Image", image }`, or `{ type = AccessoryType.Avatar, userId }`. A BuilderIcons name uses the filled weight while selected; an asset path, an image, or an avatar is left as given.
 	icon: NavigationRailItemIcon,
@@ -32,7 +49,7 @@ export type NavigationRailItem = {
 	indicator: NavigationRailItemIndicator?,
 	-- Called instead of the rail's `onActivated` when this row is activated, for rows that act rather than navigate.
 	onActivated: (() -> ())?,
-	-- Title drawn above the row to start a named section. Becomes a divider while collapsed, unless `hasDivider` already draws one. Both use the same padding.
+	-- **DEPRECATED**: Section titles moved to `NavigationRailSectionBreak`. Use a `NavigationRailSectionBreak` in `items` instead. Still accepted.
 	sectionTitle: string?,
 	-- Drawn instead of `icon` while the row is selected. Accepts the same values as `icon`. Defaults to `icon`.
 	selectedIcon: NavigationRailItemIcon?,
@@ -42,27 +59,31 @@ export type NavigationRailItem = {
 	text: string,
 }
 
+export type NavigationRailEntry = NavigationRailItem | NavigationRailSectionBreak
+
 export type NavigationRailProps = {
 	-- Id of the selected row. Leave it out when no row should be selected.
 	activeItemId: Types.ItemId?,
 	-- Draws a caption under each icon while collapsed. Expanding crossfades that caption with the side label and eases the selected box from the square to the wide row. Defaults to false, which keeps tooltips.
 	collapsedLabels: boolean?,
-	-- Content at the bottom, above `footerItems`, such as a promo card. The consumer adapts it to `isCollapsed`.
+	-- Content at the bottom, above `footerItems`, such as a promo card. Use `useNavigationRailCollapse` so it follows the rail's collapse.
 	footer: React.ReactNode?,
-	-- Rows at the bottom, below `footer`, such as a "Hide sidebar" toggle.
-	footerItems: { NavigationRailItem }?,
-	-- Content at the top, such as a logo, a "New" button, or a menu toggle. The consumer adapts it to `isCollapsed`.
+	-- Rows at the bottom, below `footer`, such as a "Hide sidebar" toggle. A `NavigationRailSectionBreak` may sit between them.
+	footerItems: { NavigationRailEntry }?,
+	-- Content at the top, such as a logo, a "New" button, or a menu toggle. Use `useNavigationRailCollapse` so it follows the rail's collapse.
 	header: React.ReactNode?,
 	-- Narrows the rail from 256px with icon and label to 72px icons with tooltips. An elevated Studio plugin omits those tooltips. Width eases between them, and snaps when reduced motion is on. Defaults to false.
 	isCollapsed: boolean?,
-	-- Rows in the body.
-	items: { NavigationRailItem },
+	-- Rows in the body. A `NavigationRailSectionBreak` may sit between them.
+	items: { NavigationRailEntry },
 	-- Called with the row id when a row without its own `onActivated` is activated.
 	onActivated: ((id: Types.ItemId) -> ())?,
 	-- Pins `footer` and `footerItems` to the bottom instead of scrolling them with the rows. Defaults to false.
 	stickyFooter: boolean?,
 	-- Pins `header` to the top instead of scrolling it with the rows. Defaults to false.
 	stickyHeader: boolean?,
+	-- Secondary navigation pane beside the rail with a Back row and grouped rows. The rail widens to hold it while `isOpen` is true.
+	pane: NavigationRailPane?,
 } & Types.CommonProps
 
 local defaultProps = {
@@ -77,7 +98,7 @@ type RenderItemsProps = {
 	activeItemId: Types.ItemId?,
 	collapsedLabels: boolean,
 	isCollapsed: boolean,
-	items: { NavigationRailItem },
+	items: { NavigationRailEntry },
 	onActivated: ((id: Types.ItemId) -> ())?,
 	testId: string,
 }
@@ -85,23 +106,35 @@ type RenderItemsProps = {
 local function renderItems(props: RenderItemsProps): { [string]: React.ReactNode }
 	local elements: { [string]: React.ReactNode } = {}
 
-	for index, item in props.items do
-		elements[tostring(item.id)] = React.createElement(NavigationRailTab, {
-			text = item.text,
-			icon = item.icon,
-			selectedIcon = item.selectedIcon,
-			indicator = item.indicator,
-			hasDivider = item.hasDivider,
-			sectionTitle = item.sectionTitle,
-			isActive = item.id == props.activeItemId,
-			isCollapsed = props.isCollapsed,
-			collapsedLabels = props.collapsedLabels,
-			id = item.id,
-			onActivated = item.onActivated,
-			onRailActivated = props.onActivated,
-			LayoutOrder = index,
-			testId = item.testId or `{props.testId}--item-{item.id}`,
-		})
+	for index, entry in props.items do
+		local row = entry :: NavigationRailItem
+		if row.text == nil then
+			local breakEntry = entry :: NavigationRailSectionBreak
+			elements[tostring(breakEntry.id)] = React.createElement(NavigationRailBreak, {
+				hasDivider = breakEntry.hasDivider,
+				sectionTitle = breakEntry.sectionTitle,
+				isCollapsed = props.isCollapsed,
+				LayoutOrder = index,
+				testId = breakEntry.testId or `{props.testId}--break-{breakEntry.id}`,
+			})
+		else
+			elements[tostring(row.id)] = React.createElement(NavigationRailTab, {
+				text = row.text,
+				icon = row.icon,
+				selectedIcon = row.selectedIcon,
+				indicator = row.indicator,
+				hasDivider = row.hasDivider,
+				sectionTitle = row.sectionTitle,
+				isActive = row.id == props.activeItemId,
+				isCollapsed = props.isCollapsed,
+				collapsedLabels = props.collapsedLabels,
+				id = row.id,
+				onActivated = row.onActivated,
+				onRailActivated = props.onActivated,
+				LayoutOrder = index,
+				testId = row.testId or `{props.testId}--item-{row.id}`,
+			})
+		end
 	end
 
 	return elements
@@ -110,39 +143,13 @@ end
 local function NavigationRail(navigationRailProps: NavigationRailProps, ref: React.Ref<GuiObject>?)
 	local props = withDefaults(navigationRailProps, defaultProps)
 	local tokens = useTokens()
-	local preferences = usePreferences()
 	local variantProps = useNavigationRailVariants(tokens, props.isCollapsed)
 
 	local backgroundStyle = tokens.Color.Common.NavigationBar
 	local targetWidth = variantProps.container.width
 	local widths = variantProps.widths
 
-	local isResizing, setIsResizing = React.useState(false)
-
-	local onWidthSettled = React.useCallback(function()
-		setIsResizing(false)
-	end, {})
-
-	local width, setWidthGoal = ReactOtter.useAnimatedBinding(targetWidth, onWidthSettled)
-
-	-- A reverse can aim at the last settled width while the binding is still between the two sizes.
-	local goalWidth = React.useRef(targetWidth)
-	if goalWidth.current ~= targetWidth then
-		goalWidth.current = targetWidth
-		setIsResizing(true)
-	end
-
-	React.useEffect(function()
-		if preferences.reducedMotion then
-			setWidthGoal(ReactOtter.instant(targetWidth) :: ReactOtter.Goal)
-			setIsResizing(false)
-		else
-			setWidthGoal(ReactOtter.ease(targetWidth, {
-				easingStyle = tokens.Ease.StandardOut,
-				duration = tokens.Time.Time_200,
-			}))
-		end
-	end, { targetWidth, preferences.reducedMotion, tokens.Ease.StandardOut, tokens.Time.Time_200 } :: { unknown })
+	local width, isResizing = useEasedProgress(targetWidth)
 
 	-- Rows keep the expanded layout until the width settles, then switch to icons or captions.
 	local areItemsCollapsed = props.isCollapsed and not isResizing
@@ -157,6 +164,23 @@ local function NavigationRail(navigationRailProps: NavigationRailProps, ref: Rea
 	local size = React.useMemo(function()
 		return width:map(function(value: number)
 			return UDim2.new(0, value, 1, 0)
+		end)
+	end, { width })
+
+	local pane = props.pane
+	local paneOpenProgress, isPaneAnimating = useEasedProgress(if pane ~= nil and pane.isOpen then 1 else 0)
+	local paneWidth = variantProps.widths.expanded
+
+	local containerSize = React.useMemo(function()
+		return React.joinBindings({ rail = width, pane = paneOpenProgress })
+			:map(function(values: { rail: number, pane: number })
+				return UDim2.new(0, values.rail + paneWidth * values.pane, 1, 0)
+			end)
+	end, { width, paneOpenProgress, paneWidth } :: { unknown })
+
+	local panePosition = React.useMemo(function()
+		return width:map(function(value: number)
+			return UDim2.fromOffset(value, 0)
 		end)
 	end, { width })
 
@@ -204,7 +228,9 @@ local function NavigationRail(navigationRailProps: NavigationRailProps, ref: Rea
 		then React.createElement(
 			View,
 			{
-				tag = if props.collapsedLabels then variantProps.labeledList.tag else variantProps.footerItems.tag,
+				tag = if props.collapsedLabels
+					then variantProps.labeledFooterItems.tag
+					else variantProps.footerItems.tag,
 				LayoutOrder = 2,
 				testId = `{props.testId}--footer-items`,
 			},
@@ -266,7 +292,7 @@ local function NavigationRail(navigationRailProps: NavigationRailProps, ref: Rea
 		withCommonProps(props, {
 			tag = variantProps.container.tag,
 			backgroundStyle = backgroundStyle,
-			Size = size,
+			Size = if pane ~= nil then containerSize else size,
 			selectionGroup = true,
 			ref = ref,
 		}),
@@ -274,6 +300,7 @@ local function NavigationRail(navigationRailProps: NavigationRailProps, ref: Rea
 			Content = React.createElement(NavigationRailItemContext.Provider, { value = itemContext }, {
 				Content = React.createElement(View, {
 					tag = variantProps.content.tag,
+					Size = size,
 				}, {
 					Header = if props.stickyHeader then header else nil,
 
@@ -311,6 +338,18 @@ local function NavigationRail(navigationRailProps: NavigationRailProps, ref: Rea
 					Footer = if props.stickyFooter then footer else nil,
 				}),
 			}),
+
+			Pane = if pane ~= nil
+				then React.createElement(Pane, {
+					isAnimating = isPaneAnimating,
+					openProgress = paneOpenProgress,
+					Position = panePosition,
+					railTestId = props.testId,
+					pane = pane,
+					testId = `{props.testId}--pane`,
+					width = paneWidth,
+				})
+				else nil,
 
 			Edge = React.createElement(Divider, {
 				orientation = Orientation.Vertical,

@@ -75,6 +75,5 @@ return {
 	decodeKey = decodeKey,
 	encodeCursorTypeKey = encodeCursorTypeKey,
 	decodeCursorTypeKey = decodeCursorTypeKey,
-	migrateCursorType = migrateCursorType,
 	mapCursorToKey = mapCursorToKey,
 }

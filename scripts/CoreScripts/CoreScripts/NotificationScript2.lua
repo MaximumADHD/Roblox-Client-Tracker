@@ -39,8 +39,6 @@ local FFlagCoreScriptShowTeleportPrompt = require(RobloxGui.Modules.Flags.FFlagC
 local FriendingUtility = require(RobloxGui.Modules.FriendingUtility)
 
 local FFlagClientToastNotificationsEnabled = game:GetEngineFeature("ClientToastNotificationsEnabled")
-local GetFFlagClientToastNotificationsRedirect =
-	require(RobloxGui.Modules.Flags.GetFFlagClientToastNotificationsRedirect)
 local GetFFlagFriendshipNotifsUseSendr = require(RobloxGui.Modules.Flags.GetFFlagFriendshipNotifsUseSendr)
 local FFlagNotificationsRenameFriendRequestToConnection =
 	game:DefineFastFlag("NotificationsRenameFriendRequestToConnection", false)
@@ -647,39 +645,6 @@ local function onSendNotificationInfo(notificationInfo)
 	local button1Text = notificationInfo.Button1Text
 	local button2Text = notificationInfo.Button2Text
 
-	if FFlagClientToastNotificationsEnabled and GetFFlagClientToastNotificationsRedirect() then
-		local buttons = {}
-
-		if button1Text and button1Text ~= "" then
-			table.insert(
-				buttons,
-				createNotificationButtonDetails(button1Text, Enum.NotificationButtonType.Primary, callback)
-			)
-		end
-
-		if button2Text and button2Text ~= "" then
-			table.insert(
-				buttons,
-				createNotificationButtonDetails(button2Text, Enum.NotificationButtonType.Secondary, callback)
-			)
-		end
-
-		local newNotificationInfo = {
-			Title = if notificationInfo.Autolocalize
-				then GameTranslator:TranslateGameText(CoreGui, notificationInfo.Title)
-				else notificationInfo.Title,
-			Text = if notificationInfo.AutoLocalize
-				then GameTranslator:TranslateGameText(CoreGui, notificationInfo.Text)
-				else notificationInfo.Text,
-			Icon = notificationInfo.Image,
-			OnDisplay = notificationInfo.OnDisplay,
-			OnDismiss = notificationInfo.OnDismiss,
-			Buttons = buttons,
-		};
-		(GuiService :: any):SendNotification(newNotificationInfo)
-		return
-	end
-
 	local notification = {}
 	local notificationFrame
 
@@ -778,15 +743,8 @@ local function createDeveloperNotification(notificationTable)
 				or nil
 			)
 
-			local button1Text
-			local button2Text
-			if FFlagClientToastNotificationsEnabled and GetFFlagClientToastNotificationsRedirect() then
-				button1Text = (type(notificationTable.Button1) == "string" and notificationTable.Button1 or nil)
-				button2Text = (type(notificationTable.Button2) == "string" and notificationTable.Button2 or nil)
-			else
-				button1Text = (type(notificationTable.Button1) == "string" and notificationTable.Button1 or "")
-				button2Text = (type(notificationTable.Button2) == "string" and notificationTable.Button2 or "")
-			end
+			local button1Text = (type(notificationTable.Button1) == "string" and notificationTable.Button1 or "")
+			local button2Text = (type(notificationTable.Button2) == "string" and notificationTable.Button2 or "")
 
 			-- AutoLocalize allows developers to disable automatic localization if they have pre-localized it. Defaults true.
 			local autoLocalize = notificationTable.AutoLocalize == nil or notificationTable.AutoLocalize == true

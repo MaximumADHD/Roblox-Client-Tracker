@@ -4,20 +4,24 @@ local Packages = Foundation.Parent
 local BuilderIcons = require(Packages.BuilderIcons)
 local React = require(Packages.React)
 
+local Badge = require(Foundation.Components.Badge)
+local CardHeaderSize = require(Foundation.Enums.CardHeaderSize)
 local Icon = require(Foundation.Components.Icon)
 local InputSize = require(Foundation.Enums.InputSize)
 local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 local getSharedVariants = require(Foundation.Components.Button.getSharedVariants)
-local useCardVariants = require(script.Parent.Parent.useCardVariants)
+local useCardHeaderVariants = require(script.Parent.Parent.useCardHeaderVariants)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
-type CardVariantProps = useCardVariants.CardVariantProps
+type BadgeAccessoryConfig = Types.BadgeAccessoryConfig
+type CardHeaderSize = CardHeaderSize.CardHeaderSize
 
 type CardHeaderProps = {
 	testId: string,
-	variantProps: CardVariantProps,
+	headerSize: CardHeaderSize,
+	badge: BadgeAccessoryConfig?,
 	eyebrow: string?,
 	icon: Types.IconConfig?,
 	title: string?,
@@ -28,7 +32,10 @@ type CardHeaderProps = {
 
 local function CardHeader(props: CardHeaderProps)
 	local tokens = useTokens()
-	local variantProps = props.variantProps
+	local badge = props.badge
+	local hasEyebrow = props.eyebrow ~= nil and props.title ~= nil
+	local isSingleLine = not hasEyebrow and props.description == nil and badge == nil
+	local variantProps = useCardHeaderVariants(tokens, props.headerSize, isSingleLine)
 	local titleGap = variantProps.titleRow.gap
 	local iconName = if typeof(props.icon) == "table" then props.icon.name else props.icon
 	local iconVariant: BuilderIcons.IconVariant? = if typeof(props.icon) == "table" then props.icon.variant else nil
@@ -42,11 +49,26 @@ local function CardHeader(props: CardHeaderProps)
 		LayoutOrder = 1,
 		testId = `{props.testId}--header-content`,
 	}, {
-		Eyebrow = if props.eyebrow and props.title ~= nil
+		Badge = if badge
+			then React.createElement(View, {
+				tag = variantProps.badge.tag,
+				LayoutOrder = 1,
+				testId = `{props.testId}--badge-container`,
+			}, {
+				Badge = React.createElement(Badge, {
+					text = badge.text,
+					icon = badge.icon,
+					variant = badge.variant,
+					size = variantProps.badge.size,
+					testId = `{props.testId}--badge`,
+				}),
+			})
+			else nil,
+		Eyebrow = if hasEyebrow
 			then React.createElement(Text, {
 				Text = props.eyebrow,
 				tag = variantProps.eyebrow.tag,
-				LayoutOrder = 1,
+				LayoutOrder = 2,
 				testId = `{props.testId}--eyebrow`,
 			})
 			else nil,
@@ -59,7 +81,7 @@ local function CardHeader(props: CardHeaderProps)
 						Padding = UDim.new(0, titleGap),
 					}
 					else nil,
-				LayoutOrder = 2,
+				LayoutOrder = 3,
 				testId = `{props.testId}--title-row`,
 			}, {
 				Icon = if iconName
@@ -93,7 +115,7 @@ local function CardHeader(props: CardHeaderProps)
 					}
 					else nil,
 				tag = variantProps.description.tag,
-				LayoutOrder = 3,
+				LayoutOrder = 4,
 				testId = `{props.testId}--description`,
 			})
 			else nil,

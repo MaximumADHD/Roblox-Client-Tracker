@@ -15,7 +15,6 @@ local Responsive = require(CorePackages.Workspace.Packages.Responsive)
 local InputModeStore = Responsive.GetInputModeStore(false)
 local IXPServiceWrapper = require(CorePackages.Workspace.Packages.IxpServiceWrapper).IXPServiceWrapper
 local ExperimentLayers = require(CorePackages.Workspace.Packages.ExperimentLayers).AppUserLayers
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local Signals = require(CorePackages.Packages.Signals)
 
 -- Modules
@@ -26,13 +25,17 @@ local FFlagConsoleChatUseChromeFocusUtils = SharedFlags.FFlagConsoleChatUseChrom
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlags.FFlagExperienceMenuGamepadExposureEnabled
 local EngineFeaturePTFBackButtonAlwaysAsButtonB = game:GetEngineFeature("PTFBackButtonAlwaysAsButtonB")
 
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
-
 local Modules = script.Parent.Parent.Parent
 local TopBar = Modules.TopBar
 
 local FFlagAddTopBarScrim = require(TopBar.Flags.FFlagAddTopBarScrim)
 local FFlagUseObservableDefaultForChromeFocused = require(TopBar.Flags.FFlagUseObservableDefaultForChromeFocused)
+local FFlagVRFlatPresentationCoreScripts = require(Modules.Flags.FFlagVRFlatPresentationCoreScripts)
+-- VRService.VRSessionActive only exists on engines with this feature.
+local FlatVRPresentationEnabled = FFlagVRFlatPresentationCoreScripts
+	and game:GetEngineFeature("VRFlatPresentationModeAvailable")
+local VRService = if FlatVRPresentationEnabled then game:GetService("VRService") else nil
+local IsFlatVRPresentation = require(TopBar.IsFlatVRPresentation)
 
 local isSpatial = AppCommonLib.isSpatial
 local TopBarTelemetry = require(TopBar:WaitForChild("Telemetry"))
@@ -63,7 +66,6 @@ local ExpChat = require(CorePackages.Workspace.Packages.ExpChat)
 local ExpChatFocusNavigationStore = ExpChat.Stores.GetFocusNavigationStore(false)
 
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlags.FFlagSideSheetFocusNav
 local getSideSheetVisibility = require(CorePackages.Workspace.Packages.InExperienceSideSheet).getSideSheetVisibility
 
 local ToastRoot = nil
@@ -178,7 +180,7 @@ function GamepadConnector.new(): GamepadConnector
 		end)
 
 		PlayerListManager:GetVisibilityChangedEvent().Event:Connect(function()
-			local isModal = if FFlagAddNewPlayerListMobileFocusNav then PlayerListManager:GetIsModal() else true
+			local isModal = PlayerListManager:GetIsModal()
 			self._playerListModalOpen:set(isModal and PlayerListManager:GetVisibility())
 		end)
 
@@ -192,6 +194,9 @@ function GamepadConnector.new(): GamepadConnector
 					or self._playerListModalOpen:get()
 					or (FFlagShowUnibarOnVirtualCursor and GamepadService.GamepadCursorEnabled)
 					or GamepadService.GamepadCursorEnabled
+					-- A VR session presented flat is aimed at with a laser, like touch, though its
+					-- LastInputType stays Gamepad.
+					or IsFlatVRPresentation(VRService)
 				self._showTopBar:set(showTopBar)
 				if showTopBar then
 					GuiService.CoreGuiNavigationEnabled = true
@@ -204,6 +209,10 @@ function GamepadConnector.new(): GamepadConnector
 			self._chromeFocused:connect(shouldShowTopBar)
 			self._tiltMenuOpen:connect(shouldShowTopBar)
 			GamepadService:GetPropertyChangedSignal("GamepadCursorEnabled"):Connect(shouldShowTopBar)
+			if VRService then
+				VRService:GetPropertyChangedSignal("VRSessionActive"):Connect(shouldShowTopBar)
+				VRService:GetPropertyChangedSignal("VREnabled"):Connect(shouldShowTopBar)
+			end
 			self._gamepadActive:connect(shouldShowTopBar, true)
 		end
 	end
@@ -342,7 +351,7 @@ function GamepadConnector:_toggleTopbar(actionName, userInputState, input): Enum
 			if ChromeService:integrations().nine_dot == nil then
 				return Enum.ContextActionResult.Pass
 			end
-			if isSideSheetEnabled and FFlagSideSheetFocusNav and getSideSheetVisibility() then
+			if isSideSheetEnabled and getSideSheetVisibility() then
 				return Enum.ContextActionResult.Pass
 			end
 			local isTopBarFocused = self:_isTopBarFocused()
@@ -358,11 +367,9 @@ function GamepadConnector:_toggleTopbar(actionName, userInputState, input): Enum
 			self:_toggleUnibarMenu()
 		end
 
-		if FFlagAddNewPlayerListMobileFocusNav then
-			-- Close modal PlayerList when the top bar is focused or closed
-			if PlayerListManager:GetIsModal() and PlayerListManager:GetVisibility() then
-				PlayerListManager:SetVisibility(false)
-			end
+		-- Close modal PlayerList when the top bar is focused or closed
+		if PlayerListManager:GetIsModal() and PlayerListManager:GetVisibility() then
+			PlayerListManager:SetVisibility(false)
 		end
 
 		return Enum.ContextActionResult.Sink

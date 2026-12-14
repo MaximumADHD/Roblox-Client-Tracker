@@ -85,6 +85,8 @@ local FFlagEnableExperienceGenericChallengeRenderingOnLoadingScript =
 local FFlagEnableRobloxCommerce = game:GetEngineFeature("EnableRobloxCommerce")
 local FFlagEnableLinkSharingEvent = game:DefineFastFlag("EnableLinkSharingEvent", false)
 local FFlagEnableShareSheet = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableShareSheet
+local FFlagMomentsInExperienceShareBroadcast =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagMomentsInExperienceShareBroadcast
 local FFlagUseUIOverlayForCloudPlay = require(CorePackages.Workspace.Packages.SharedFlags).FFlagUseUIOverlayForCloudPlay
 local FFlagPlayerFeedbackPromptEnabled = game:GetEngineFeature("PlayerFeedbackEnabled")
 local FFlagLuaAppInExperienceDetailsPrompt =
@@ -661,6 +663,10 @@ ScriptContext:AddCoreScriptLocal("CoreScripts/CoreGuiEnableAnalytics", RobloxGui
 
 if FFlagEnableLinkSharingEvent then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/OpenShareSheetWithLink", RobloxGui)
+end
+
+if FFlagMomentsInExperienceShareBroadcast then
+	ScriptContext:AddCoreScriptLocal("CoreScripts/MomentShareBroadcast", RobloxGui)
 end
 
 if FFlagEnableShareSheet then

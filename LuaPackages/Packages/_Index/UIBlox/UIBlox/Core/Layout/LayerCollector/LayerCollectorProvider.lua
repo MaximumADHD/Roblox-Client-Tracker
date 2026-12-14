@@ -79,6 +79,19 @@ function LayerCollectorProvider:didMount()
 	end
 end
 
+function LayerCollectorProvider:willUnmount()
+	-- The layer collector can outlive this provider, and its AbsoluteSize connection would
+	-- keep this provider and its whole tree alive.
+	if self.ancestryConnection then
+		self.ancestryConnection:Disconnect()
+		self.ancestryConnection = nil
+	end
+	if self.absoluteSizeConnection then
+		self.absoluteSizeConnection:Disconnect()
+		self.absoluteSizeConnection = nil
+	end
+end
+
 function LayerCollectorProvider:render()
 	return Roact.createElement(LayerCollectorContext.Provider, {
 		value = {

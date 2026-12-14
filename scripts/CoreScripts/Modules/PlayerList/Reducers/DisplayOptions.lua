@@ -6,8 +6,6 @@ local GuiService = game:GetService("GuiService")
 local Rodux = require(CorePackages.Packages.Rodux)
 local Cryo = require(CorePackages.Packages.Cryo)
 
-local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
-
 local PlayerList = script.Parent.Parent
 
 local Actions = script.Parent.Parent.Actions
@@ -24,13 +22,12 @@ local SetMinimized = require(Actions.SetMinimized)
 local SetSubjectToChinaPolicies = require(Actions.SetSubjectToChinaPolicies)
 
 local FFlagPlayerListPersistVisibility = require(PlayerList.Flags.FFlagPlayerListPersistVisibility)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local GameSettings = if FFlagPlayerListPersistVisibility then UserSettings().GameSettings else nil
 
 local initialDisplayOptions = {
 	isMinimized = false,
-	setVisible = if FFlagAddNewPlayerListMobileFocusNav then false else if FFlagPlayerListPersistVisibility then GameSettings.PlayerListVisible else true, --If the user wants the leaderboard visible or not
+	setVisible = false, --If the user wants the leaderboard visible or not
 	isVisible = true, --Visiblity based on all other display options
 	isSmallTouchDevice = false,
 	performanceStatsVisible = false,
@@ -71,15 +68,13 @@ local DisplayOptions = Rodux.createReducer(initialDisplayOptions, {
 
 	[SetPlayerListEnabled.name] = function(state, action)
 		local newSetVisible = nil
-		if FFlagAddNewPlayerListMobileFocusNav then
-			-- Ensure visibility is set to false if the player list is disabled
-			if not action.isEnabled then
-				newSetVisible = false
-			end
+		-- Ensure visibility is set to false if the player list is disabled
+		if not action.isEnabled then
+			newSetVisible = false
 		end
 		return updateIsVisible(Cryo.Dictionary.join(state, {
 			playerlistCoreGuiEnabled = action.isEnabled,
-			setVisible = if FFlagAddNewPlayerListMobileFocusNav then newSetVisible else nil,
+			setVisible = newSetVisible,
 		}))
 	end,
 

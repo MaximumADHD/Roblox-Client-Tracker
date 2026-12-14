@@ -48,6 +48,9 @@ export type DisplayLocation =
 	| "DISPLAY_LOCATION_USER_PROFILE_FRIEND_RECOMMENDATIONS"
 	| "DISPLAY_LOCATION_GAME_ITEM_DETAILS"
 	| "DISPLAY_LOCATION_CAMPAIGN"
+	| "DISPLAY_LOCATION_PARENTAL_CONTROLS"
+	| "DISPLAY_LOCATION_USER_PROFILE"
+	| "DISPLAY_LOCATION_REPLAY"
 	| number -- Unknown
 
 messages.DisplayLocation = {
@@ -122,6 +125,12 @@ messages.DisplayLocation = {
 			return "DISPLAY_LOCATION_GAME_ITEM_DETAILS"
 		elseif value == 34 then
 			return "DISPLAY_LOCATION_CAMPAIGN"
+		elseif value == 35 then
+			return "DISPLAY_LOCATION_PARENTAL_CONTROLS"
+		elseif value == 36 then
+			return "DISPLAY_LOCATION_USER_PROFILE"
+		elseif value == 37 then
+			return "DISPLAY_LOCATION_REPLAY"
 		else
 			return nil
 		end
@@ -198,6 +207,12 @@ messages.DisplayLocation = {
 			return 33
 		elseif self == "DISPLAY_LOCATION_CAMPAIGN" then
 			return 34
+		elseif self == "DISPLAY_LOCATION_PARENTAL_CONTROLS" then
+			return 35
+		elseif self == "DISPLAY_LOCATION_USER_PROFILE" then
+			return 36
+		elseif self == "DISPLAY_LOCATION_REPLAY" then
+			return 37
 		else
 			return self
 		end
@@ -274,6 +289,12 @@ messages.DisplayLocation = {
 			return "DISPLAY_LOCATION_GAME_ITEM_DETAILS"
 		elseif name == "DISPLAY_LOCATION_CAMPAIGN" then
 			return "DISPLAY_LOCATION_CAMPAIGN"
+		elseif name == "DISPLAY_LOCATION_PARENTAL_CONTROLS" then
+			return "DISPLAY_LOCATION_PARENTAL_CONTROLS"
+		elseif name == "DISPLAY_LOCATION_USER_PROFILE" then
+			return "DISPLAY_LOCATION_USER_PROFILE"
+		elseif name == "DISPLAY_LOCATION_REPLAY" then
+			return "DISPLAY_LOCATION_REPLAY"
 		else
 			return nil
 		end

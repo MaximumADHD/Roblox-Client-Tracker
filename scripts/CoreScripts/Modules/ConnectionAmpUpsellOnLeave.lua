@@ -94,8 +94,8 @@ local GameJoinUpsellImpressionEventConfig = if FFlagConnectionUpsellAnalytics
 	}
 	else nil :: never
 
-local standardizedFields: { string } = if FFlagConnectionUpsellAnalytics
-	then { "addSessionInfo", "addSessionId", "addOSInfo" }
+local standardizedFields: { Enum.TelemetryStandardizedField } = if FFlagConnectionUpsellAnalytics
+	then { Enum.TelemetryStandardizedField.AddSessionInfo, Enum.TelemetryStandardizedField.AddOsInfo }
 	else nil :: never
 
 local AgeCheckAnalyticsConfig: UpsellAnalyticsConfig = if FFlagConnectionUpsellAnalytics

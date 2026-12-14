@@ -3,7 +3,6 @@ local Packages = CorePackages.Packages
 local Signals = require(Packages.Signals)
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
-local GetFFlagExpChatGuacChatDisabledReason = SharedFlags.GetFFlagExpChatGuacChatDisabledReason
 local FFlagExpChatWindowSyncUnibar = SharedFlags.FFlagExpChatWindowSyncUnibar
 local FFlagEnableAEGIS2CommsFAEUpsell = SharedFlags.FFlagEnableAEGIS2CommsFAEUpsell
 
@@ -15,10 +14,7 @@ if FFlagExpChatOnShowIconChatAvailabilityStatus then
 	GetChatStatusStore = ExpChat.Stores.GetChatStatusStore
 end
 
-local UniversalAppPolicy
-if GetFFlagExpChatGuacChatDisabledReason() then
-	UniversalAppPolicy = require(CorePackages.Workspace.Packages.UniversalAppPolicy)
-end
+local UniversalAppPolicy = require(CorePackages.Workspace.Packages.UniversalAppPolicy)
 
 local function new(chatStatusStore: any?)
 	local getIsCoreGuiEnabled, setCoreGuiEnabled = Signals.createSignal(true)
@@ -30,11 +26,8 @@ local function new(chatStatusStore: any?)
 		getGameSettingsChatVisible, setGameSettingsChatVisible = Signals.createSignal(false)
 	end
 
-	local isChatDisabledRegionLocked = false
-	if GetFFlagExpChatGuacChatDisabledReason() and UniversalAppPolicy then
-		isChatDisabledRegionLocked = UniversalAppPolicy.getAppFeaturePolicies().getExperienceChatAvailability()
-			== "regionLocked"
-	end
+	local isChatDisabledRegionLocked = UniversalAppPolicy.getAppFeaturePolicies().getExperienceChatAvailability()
+		== "regionLocked"
 
 	local AegisIsEnabled = FFlagEnableAEGIS2CommsFAEUpsell and FFlagExpChatOnShowIconChatAvailabilityStatus
 
@@ -61,11 +54,7 @@ local function new(chatStatusStore: any?)
 			end
 		end
 
-		if GetFFlagExpChatGuacChatDisabledReason() and isChatDisabledRegionLocked then
-			return true
-		else
-			return false
-		end
+		return isChatDisabledRegionLocked
 	end)
 
 	local getIsChatWindowVisible

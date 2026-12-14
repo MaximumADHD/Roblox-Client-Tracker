@@ -204,4 +204,76 @@ describe("showLegacyVoiceRestriction", function()
 		expect(manager.Analytics.reportAcknowledgedNudge).never.toHaveBeenCalled()
 		expect(manager.PostRequest).never.toHaveBeenCalled()
 	end)
+
+	describe("proactive copy variant disclaimer overrides", function()
+		local NUDGE_VARIANT_FLAG = "ProactiveVoiceNudgeCopyVariant"
+		local TIMEOUT_VARIANT_FLAG = "ProactiveVoiceTimeoutCopyVariant"
+		local previousNudgeVariant: string
+		local previousTimeoutVariant: string
+
+		beforeEach(function()
+			previousNudgeVariant = game:SetFastStringForTesting(NUDGE_VARIANT_FLAG, "")
+			previousTimeoutVariant = game:SetFastStringForTesting(TIMEOUT_VARIANT_FLAG, "")
+			jest.resetModules()
+		end)
+
+		afterEach(function()
+			game:SetFastStringForTesting(NUDGE_VARIANT_FLAG, previousNudgeVariant)
+			game:SetFastStringForTesting(TIMEOUT_VARIANT_FLAG, previousTimeoutVariant)
+			jest.resetModules()
+		end)
+
+		local function showWithVariants(nudgeVariant: string, timeoutVariant: string, value)
+			game:SetFastStringForTesting(NUDGE_VARIANT_FLAG, nudgeVariant)
+			game:SetFastStringForTesting(TIMEOUT_VARIANT_FLAG, timeoutVariant)
+			jest.resetModules()
+
+			local freshSignal = require(
+				CorePackages.Workspace.Packages.UniversalFeatureRestrictions.featureRestrictionDisplayDirectSignal
+			)
+			local freshShow = require(script.Parent.showLegacyVoiceRestriction)
+			local received = jest.fn()
+			local connection = freshSignal:connect(received)
+
+			freshShow({
+				manager = manager,
+				settings = value,
+				trigger = "gameJoin",
+				isCurrent = function()
+					return true
+				end,
+			})
+			connection:disconnect()
+
+			return received.mock.calls[1][1]
+		end
+
+		it("omits disclaimerVariant when copy variant flags are empty", function()
+			local nudgePayload = showWithVariants("", "", nil)
+			local timeoutPayload = showWithVariants("", "", settings)
+
+			expect(nudgePayload.options.disclaimerVariant).toBeNil()
+			expect(timeoutPayload.options.disclaimerVariant).toBeNil()
+		end)
+
+		it("passes SendFeedback disclaimerVariant for VariantA and VariantB nudges", function()
+			local variantAPayload = showWithVariants("VariantA", "", nil)
+			expect(variantAPayload.options.disclaimerVariant).toBe("SendFeedback")
+
+			local variantBPayload = showWithVariants("VariantB", "", nil)
+			expect(variantBPayload.options.disclaimerVariant).toBe("SendFeedback")
+		end)
+
+		it("passes SendFeedback disclaimerVariant only for proactive VariantA timeouts", function()
+			local proactiveTimeoutPayload = showWithVariants("", "VariantA", settings)
+			expect(proactiveTimeoutPayload.options.disclaimerVariant).toBe("SendFeedback")
+
+			local nonNudgeTimeoutPayload = showWithVariants(
+				"",
+				"VariantA",
+				{ isBanned = true, banReason = 6, bannedUntil = { Seconds = 2000000000 } }
+			)
+			expect(nonNudgeTimeoutPayload.options.disclaimerVariant).toBeNil()
+		end)
+	end)
 end)

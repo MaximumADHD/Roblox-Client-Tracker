@@ -13,9 +13,9 @@ type RendererNode = Types.Node
 
 local RendererParser = {}
 
--- `options` (the old parser's second argument) reaches the adapter as `ctx.options`
+-- `options` (the old parser's second argument) reaches the prepareSource hooks and the adapter's `ctx.options`
 function RendererParser.parse(source: string, options: EntryOptions?): RendererNode
-	local ast = RobloxMarkdown.toRendererAst(RobloxMarkdown.parse(source), options)
+	local ast = RobloxMarkdown.toRendererAst(RobloxMarkdown.parse(source, options), options)
 	return ast
 end
 

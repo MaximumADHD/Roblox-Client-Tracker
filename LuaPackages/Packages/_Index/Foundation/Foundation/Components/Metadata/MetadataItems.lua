@@ -84,6 +84,7 @@ local function MetadataItems(props: MetadataItemsProps): React.ReactNode
 		if index > 1 and props.hasSeparator then
 			children[`Separator{index - 1}`] = React.createElement(Text, {
 				Text = SEPARATOR,
+				fontStyle = props.variantProps.text.fontStyleOverride,
 				tag = props.variantProps.text.tag,
 				LayoutOrder = index * 2 - 1,
 				testId = `{props.testId}--separator-{index - 1}`,

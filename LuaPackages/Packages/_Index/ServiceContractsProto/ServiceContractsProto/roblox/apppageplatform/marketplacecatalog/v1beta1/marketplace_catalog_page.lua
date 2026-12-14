@@ -39,6 +39,8 @@ type _MarketplaceCatalogPageRequestFields = {
 	context: string,
 	screen_size: string,
 	pagination: RequestPagination?,
+	config_key: string,
+	surface_key: string,
 }
 
 type _MarketplaceCatalogPageRequestPartialFields = {
@@ -46,6 +48,8 @@ type _MarketplaceCatalogPageRequestPartialFields = {
 	context: string?,
 	screen_size: string?,
 	pagination: RequestPagination?,
+	config_key: string?,
+	surface_key: string?,
 }
 
 export type MarketplaceCatalogPageRequest = typeof(setmetatable(
@@ -219,6 +223,8 @@ do
 			context = if data == nil or data.context == nil then "" else data.context,
 			screen_size = if data == nil or data.screen_size == nil then "" else data.screen_size,
 			pagination = if data == nil or data.pagination == nil then nil else data.pagination,
+			config_key = if data == nil or data.config_key == nil then "" else data.config_key,
+			surface_key = if data == nil or data.surface_key == nil then "" else data.surface_key,
 		}, _MarketplaceCatalogPageRequestImpl :: _MarketplaceCatalogPageRequestImpl)
 	end
 
@@ -245,6 +251,16 @@ do
 			local encoded = self.pagination:encode()
 			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.config_key ~= nil and self.config_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.config_key)
+		end
+
+		if self.surface_key ~= nil and self.surface_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -285,6 +301,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.pagination = messages.RequestPagination.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.config_key = buffer.tostring(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -329,6 +355,14 @@ do
 			output.pagination = self.pagination:jsonEncode()
 		end
 
+		if self.config_key ~= nil and self.config_key ~= "" then
+			output.configKey = self.config_key
+		end
+
+		if self.surface_key ~= nil and self.surface_key ~= "" then
+			output.surfaceKey = self.surface_key
+		end
+
 		return output
 	end
 
@@ -357,6 +391,22 @@ do
 
 		if input.pagination ~= nil then
 			self.pagination = messages.RequestPagination.jsonDecode(input.pagination)
+		end
+
+		if input.config_key ~= nil then
+			self.config_key = input.config_key
+		end
+
+		if input.configKey ~= nil then
+			self.config_key = input.configKey
+		end
+
+		if input.surface_key ~= nil then
+			self.surface_key = input.surface_key
+		end
+
+		if input.surfaceKey ~= nil then
+			self.surface_key = input.surfaceKey
 		end
 
 		return self

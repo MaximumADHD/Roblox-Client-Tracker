@@ -1,6 +1,7 @@
 --!nonstrict
 local CorePackages = game:GetService("CorePackages")
 local Constants = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants
+local FFlagEnableGetIsVipServerOwnerRemote = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableGetIsVipServerOwnerRemote
 local RobloxReplicatedStorage = game:GetService('RobloxReplicatedStorage')
 
 -- Get server type
@@ -21,3 +22,14 @@ local function getServerType()
 end
 
 RemoteFunction_GetServerType.OnServerInvoke = getServerType
+
+-- PrivateServerOwnerId isn't replicated, so clients ask whether they own this VIP server.
+if FFlagEnableGetIsVipServerOwnerRemote then
+    local GetIsVipServerOwner = Instance.new("RemoteFunction")
+    GetIsVipServerOwner.Name = "GetIsVipServerOwner"
+    GetIsVipServerOwner.Parent = RobloxReplicatedStorage
+
+    GetIsVipServerOwner.OnServerInvoke = function(player: Player)
+        return game.PrivateServerOwnerId ~= 0 and player.UserId == game.PrivateServerOwnerId
+    end
+end

@@ -4,6 +4,6 @@ local SafeFlags = require(Packages.SafeFlags)
 
 return {
 	FFlagMarkdownAssistantParity = SafeFlags.createGetFFlag("MarkdownAssistantParity")(),
-	FFlagMarkdownTables = SafeFlags.createGetFFlag("MarkdownTables")(),
-	FFlagMarkdownTagFallbacks = SafeFlags.createGetFFlag("MarkdownTagFallbacks")(),
+	FFlagMarkdownTables = SafeFlags.createGetFFlag("MarkdownTables2")(),
+	FFlagMarkdownTagFallbacks = SafeFlags.createGetFFlag("MarkdownTagFallbacks2")(),
 }

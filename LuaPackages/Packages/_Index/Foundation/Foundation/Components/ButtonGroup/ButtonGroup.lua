@@ -1,11 +1,13 @@
 local Foundation = script:FindFirstAncestor("Foundation")
 local Packages = Foundation.Parent
 
+local BuilderIcons = require(Packages.BuilderIcons)
 local React = require(Packages.React)
 
 local Button = require(Foundation.Components.Button)
 local ButtonVariant = require(Foundation.Enums.ButtonVariant)
 local FillBehavior = require(Foundation.Enums.FillBehavior)
+local IconButton = require(Foundation.Components.IconButton)
 local InputSize = require(Foundation.Enums.InputSize)
 local Orientation = require(Foundation.Enums.Orientation)
 local Types = require(Foundation.Components.Types)
@@ -17,33 +19,50 @@ local withDefaults = require(Foundation.Utility.withDefaults)
 type ButtonVariant = ButtonVariant.SupportedButtonVariant
 type FillBehavior = FillBehavior.FillBehavior
 type InputSize = InputSize.InputSize
+
+type IconButtonVariant =
+	typeof(ButtonVariant.Standard)
+	| typeof(ButtonVariant.Emphasis)
+	| typeof(ButtonVariant.SoftEmphasis)
+	| typeof(ButtonVariant.Utility)
+	| typeof(ButtonVariant.Alert)
+
+type IconName = string | {
+	name: string,
+	variant: BuilderIcons.IconVariant?,
+}
+
 -- InputSize.Large is not supported by ButtonGroup.
 export type ButtonGroupSize = typeof(InputSize.XSmall) | typeof(InputSize.Small) | typeof(InputSize.Medium)
 type Orientation = Orientation.Orientation
 
 export type ButtonGroupItem = {
+	-- Item type. Omit or use `Button` to render a Button.
+	kind: "Button" | "IconButton"?,
+	-- Called when the group item is activated.
+	onActivated: () -> (),
 	-- Label shown on the button. Omit for an icon-only button.
 	text: string?,
-	-- Called when the button is activated.
-	onActivated: () -> (),
-	-- Visual style of the button.
+	-- BuilderIcons name or icon config. Button items use string names.
+	icon: IconName?,
+	-- Visual style of the group item.
 	variant: ButtonVariant?,
-	-- When true, the button does not accept input.
+	-- When true, the item does not accept input.
 	isDisabled: boolean?,
-	-- When true, shows a spinner and blocks activation.
+	-- When true, shows a spinner and blocks activation on Button items.
 	isLoading: boolean?,
-	-- BuilderIcons name rendered beside the label, or alone when `text` is omitted.
-	icon: string?,
-	-- Delay in seconds before the button is enabled.
+	-- When true, the IconButton uses a circular hit target.
+	isCircular: boolean?,
+	-- Delay in seconds before the item is enabled.
 	inputDelay: number?,
-	-- Forwarded to the button instance.
+	-- Forwarded to the rendered instance.
 	ref: React.Ref<GuiObject>?,
-	-- Identifier for this button. Defaults from the group testId plus index.
+	-- Identifier for this item. Defaults from the group testId plus index.
 	testId: string?,
 }
 
 export type ButtonGroupProps = {
-	-- The buttons to render in the group.
+	-- Ordered items to render in the group.
 	buttons: { ButtonGroupItem },
 	-- Maximum number of buttons accepted by the group.
 	maxButtonCount: number?,
@@ -61,6 +80,14 @@ local defaultProps = {
 	orientation = Orientation.Horizontal,
 	size = InputSize.Medium,
 	testId = "--foundation-button-group",
+}
+
+local iconButtonVariants: { [ButtonVariant]: IconButtonVariant } = {
+	[ButtonVariant.Standard] = ButtonVariant.Standard,
+	[ButtonVariant.Emphasis] = ButtonVariant.Emphasis,
+	[ButtonVariant.SoftEmphasis] = ButtonVariant.SoftEmphasis,
+	[ButtonVariant.Utility] = ButtonVariant.Utility,
+	[ButtonVariant.Alert] = ButtonVariant.Alert,
 }
 
 local function ButtonGroup(buttonGroupProps: ButtonGroupProps, ref: React.Ref<GuiObject>?)
@@ -81,21 +108,41 @@ local function ButtonGroup(buttonGroupProps: ButtonGroupProps, ref: React.Ref<Gu
 	local buttons: { [string]: React.ReactNode } = {}
 
 	for i, buttonItem in props.buttons do
-		buttons[`{i}-{buttonItem.text}`] = React.createElement(Button, {
-			text = buttonItem.text,
-			onActivated = buttonItem.onActivated,
-			variant = buttonItem.variant,
-			isDisabled = buttonItem.isDisabled,
-			isLoading = buttonItem.isLoading,
-			icon = buttonItem.icon,
-			inputDelay = buttonItem.inputDelay,
-			ref = buttonItem.ref,
-			-- Group always controls these.
-			size = props.size,
-			fillBehavior = buttonFillBehavior,
-			LayoutOrder = i,
-			testId = buttonItem.testId or `{props.testId}--button-{i}`,
-		})
+		local itemType = buttonItem.kind or "Button"
+		local itemKey = `{i}-{buttonItem.text}`
+
+		if itemType == "IconButton" then
+			devAssert(buttonItem.icon ~= nil, `ButtonGroup: icon is required for IconButton items (index {i}).`)
+			buttons[itemKey] = React.createElement(IconButton, {
+				icon = buttonItem.icon :: IconName,
+				onActivated = buttonItem.onActivated,
+				variant = if buttonItem.variant then iconButtonVariants[buttonItem.variant] else nil,
+				isDisabled = buttonItem.isDisabled,
+				isCircular = buttonItem.isCircular,
+				inputDelay = buttonItem.inputDelay,
+				ref = buttonItem.ref,
+				-- Group always controls this.
+				size = props.size,
+				LayoutOrder = i,
+				testId = buttonItem.testId or `{props.testId}--button-{i}`,
+			})
+		else
+			buttons[itemKey] = React.createElement(Button, {
+				text = buttonItem.text,
+				onActivated = buttonItem.onActivated,
+				variant = buttonItem.variant,
+				isDisabled = buttonItem.isDisabled,
+				isLoading = buttonItem.isLoading,
+				icon = if typeof(buttonItem.icon) == "string" then buttonItem.icon else nil,
+				inputDelay = buttonItem.inputDelay,
+				ref = buttonItem.ref,
+				-- Group always controls these.
+				size = props.size,
+				fillBehavior = buttonFillBehavior,
+				LayoutOrder = i,
+				testId = buttonItem.testId or `{props.testId}--button-{i}`,
+			})
+		end
 	end
 
 	return React.createElement(

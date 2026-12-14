@@ -1,5 +1,6 @@
 -- The rules every profile starts from, for CommonMark's core nodes and Strikethrough (CommonMark
--- ships that extension, and its extension table can't carry Markdown's rules). Blocks:
+-- ships that extension, and its extension table can't carry Markdown's rules). Tables have theirs
+-- in Adapter/Tables/TablesExtension, which a profile lists. Blocks:
 --   Document → ROOT; Paragraph → PARAGRAPH; Heading → HEADING{depth}; ThematicBreak → DIVIDER;
 --   FencedCodeBlock and IndentedCodeBlock → CODE_BLOCK{language, text}, an indented block without
 --   a language; lists, list items and quotes as Rules.list and Rules.quote shape them;

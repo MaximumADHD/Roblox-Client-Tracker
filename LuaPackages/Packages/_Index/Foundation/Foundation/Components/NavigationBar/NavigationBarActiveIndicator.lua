@@ -4,15 +4,18 @@ local Packages = Foundation.Parent
 local React = require(Packages.React)
 
 local NavigationBarTab = require(script.Parent.NavigationBarTab)
+local Orientation = require(Foundation.Enums.Orientation)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
-local useAnimatedHighlight = require(Foundation.Utility.useAnimatedHighlight)
+local useAnimatedHighlightByOrientation = require(Foundation.Utility.useAnimatedHighlightByOrientation)
+local useNavigationBarVariants = require(script.Parent.useNavigationBarVariants)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
 export type NavigationBarActiveIndicatorProps = {
 	activeItemId: Types.ItemId?,
 	isVisible: boolean,
 	isCapsule: boolean,
+	orientation: Orientation.Orientation,
 	containerRef: { current: GuiObject? },
 	tabRefs: { [Types.ItemId]: React.RefObject<GuiObject?> },
 	items: { NavigationBarTab.NavigationBarItem },
@@ -22,34 +25,33 @@ export type NavigationBarActiveIndicatorProps = {
 
 local function NavigationBarActiveIndicator(props: NavigationBarActiveIndicatorProps)
 	local tokens = useTokens()
-	local highlight =
-		useAnimatedHighlight(props.activeItemId, props.containerRef, props.tabRefs, props.items, props.hasLabels)
+	local isVertical = props.orientation == Orientation.Vertical
+	local variants = useNavigationBarVariants(tokens, props.orientation, not props.isCapsule, props.hasLabels)
+	local indicator = variants.indicator
+	local highlightDeps: { unknown } = { props.items, props.hasLabels }
+	local highlight = useAnimatedHighlightByOrientation(
+		props.orientation,
+		props.activeItemId,
+		props.containerRef,
+		props.tabRefs,
+		highlightDeps
+	)
 
-	if props.isCapsule then
-		return React.createElement(View, {
-			tag = "radius-circle bg-shift-200",
-			Size = React.joinBindings({ highlight.highlightWidth, highlight.activeItemHeight })
-				:map(function(values: { number })
-					return UDim2.fromOffset(values[1] + 2 * tokens.Size.Size_200, values[2])
-				end),
-			Position = highlight.highlightPosition:map(function(x: number)
-				return UDim2.fromOffset(x - tokens.Size.Size_200, 0)
-			end),
-			Visible = props.isVisible,
-			testId = props.testId,
-		})
+	local function toOffset(along: number, across: number)
+		return if isVertical then UDim2.fromOffset(across, along) else UDim2.fromOffset(along, across)
 	end
 
 	return React.createElement(View, {
-		tag = "radius-circle bg-system-contrast",
-		Size = highlight.highlightWidth:map(function(width: number)
-			return UDim2.fromOffset(width, tokens.Size.Size_50)
+		tag = indicator.tag,
+		backgroundStyle = indicator.backgroundStyle,
+		Size = React.joinBindings({ highlight.size, highlight.crossSize }):map(function(values: { number })
+			return toOffset(values[1] + 2 * indicator.overhang, indicator.thickness or values[2] - 2 * indicator.inset)
 		end),
-		Position = highlight.highlightPosition:map(function(x: number)
-			return UDim2.fromOffset(x, 0)
+		Position = highlight.position:map(function(position: number)
+			return toOffset(position - indicator.overhang, indicator.inset)
 		end),
 		Visible = props.isVisible,
-		ZIndex = 3,
+		ZIndex = indicator.ZIndex,
 		testId = props.testId,
 	})
 end

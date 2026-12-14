@@ -22,7 +22,6 @@ local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
 local isMigrated = iconMigrationUtils.isMigrated
 local isBuilderIconOrMigrated = iconMigrationUtils.isBuilderOrMigratedIcon
-local Flags = require(Foundation.Utility.Flags)
 local useScaledValue = require(Foundation.Utility.useScaledValue)
 
 local BadgeVariant = require(Foundation.Enums.BadgeVariant)
@@ -70,8 +69,8 @@ local defaultProps = {
 -- DEPRECATED Primary, Secondary, and Neutral variants are scheduled for removal in the next major release (2.0)
 local deprecatedVariantsMapping: { [BadgeVariant]: BadgeVariant } = {
 	[BadgeVariant.Primary] = BadgeVariant.Contrast,
-	[BadgeVariant.Secondary] = if Flags.FoundationBadgeBetaUpdate then BadgeVariant.Standard else BadgeVariant.Neutral,
-	[BadgeVariant.Neutral] = if Flags.FoundationBadgeBetaUpdate then BadgeVariant.Standard else nil :: never,
+	[BadgeVariant.Secondary] = BadgeVariant.Standard,
+	[BadgeVariant.Neutral] = BadgeVariant.Standard,
 }
 
 local function Badge(badgeProps: BadgeProps, ref: React.Ref<GuiObject>?)
@@ -93,17 +92,9 @@ local function Badge(badgeProps: BadgeProps, ref: React.Ref<GuiObject>?)
 	end, { props.icon })
 
 	local hasText = props.text ~= nil and #props.text > 0
-	local isIconOnly = not hasText
-	local variantProps = useBadgeVariants(
-		tokens,
-		variant,
-		props.shape,
-		if Flags.FoundationBadgeBetaUpdate then props.size else nil :: never,
-		if Flags.FoundationBadgeBetaUpdate and icon then icon.position else nil,
-		if Flags.FoundationBadgeBetaUpdate then nil :: never else isIconOnly
-	)
+	local variantProps = useBadgeVariants(tokens, variant, props.shape, props.size, if icon then icon.position else nil)
 
-	local iconSize: IconSize = if Flags.FoundationBadgeBetaUpdate then variantProps.icon.size else IconSize.XSmall
+	local iconSize: IconSize = variantProps.icon.size
 	local iconDimensions = useIconSize(iconSize, true)
 
 	local BadgeIcon: React.ReactElement
@@ -114,11 +105,9 @@ local function Badge(badgeProps: BadgeProps, ref: React.Ref<GuiObject>?)
 				name = if isMigrated(icon.name) then migrationLookup[icon.name].name else icon.name,
 				variant = if isMigrated(icon.name)
 					then migrationLookup[icon.name].variant
-					else if Flags.FoundationBadgeBetaUpdate
-						then icon.variant or IconVariant.Filled -- default to filled after update
-						else icon.variant,
+					else icon.variant or IconVariant.Filled,
 				size = iconSize,
-				style = if Flags.FoundationBadgeBetaUpdate then variantProps.icon.style else variantProps.content.style,
+				style = variantProps.icon.style,
 				LayoutOrder = LayoutOrder,
 				testId = `{props.testId}--icon`,
 			})
@@ -132,9 +121,7 @@ local function Badge(badgeProps: BadgeProps, ref: React.Ref<GuiObject>?)
 					React.createElement(Image, {
 						Image = icon.name,
 						Size = UDim2.fromOffset(intrinsicIconSize.X, intrinsicIconSize.Y),
-						imageStyle = if Flags.FoundationBadgeBetaUpdate
-							then variantProps.icon.style
-							else variantProps.content.style,
+						imageStyle = variantProps.icon.style,
 						scale = scale,
 						AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromScale(0.5, 0.5),
@@ -164,11 +151,9 @@ local function Badge(badgeProps: BadgeProps, ref: React.Ref<GuiObject>?)
 					LayoutOrder = 2,
 					tag = variantProps.text.tag,
 					testId = `{props.testId}--text`,
-					sizeConstraint = if Flags.FoundationBadgeBetaUpdate
-						then {
-							MaxSize = Vector2.new(maxWidth, math.huge),
-						}
-						else nil,
+					sizeConstraint = {
+						MaxSize = Vector2.new(maxWidth, math.huge),
+					},
 				})
 				else nil,
 		}

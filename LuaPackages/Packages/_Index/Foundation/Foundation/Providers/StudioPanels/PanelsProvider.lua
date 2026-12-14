@@ -73,7 +73,7 @@ local function PanelsProvider(props: PanelsProviderProps): React.ReactNode
 				onClose,
 				depth,
 				parentPopoverId,
-				if Flags.FoundationPopoverPluginFocusable then isFocusable else nil,
+				isFocusable,
 				if Flags.FoundationPopoverPluginPoolReclaim then initialSize else nil
 			)
 

@@ -11,8 +11,6 @@ local HttpService = game:GetService("HttpService")
 local LoggingProtocol = require(CorePackages.Workspace.Packages.LoggingProtocol)
 local defaultLoggingProtocol = LoggingProtocol.default
 local EventStreamReporter = require(CorePackages.Workspace.Packages.TelemetryService).EventStreamReporter
-local FFlagAXEnableInspectAndBuyVersionAnalytics =
-	require(script.Parent.Parent.Flags.FFlagAXEnableInspectAndBuyVersionAnalytics)
 local UnifiedEventLogEnums = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).UnifiedEventLogEnums
 local UnifiedLoggingSurface =
 	require(CorePackages.Workspace.Packages.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
@@ -71,8 +69,7 @@ function Analytics.new(inspecteeUid, ctx, version: number?)
 	service.feature = "inspectAndBuy"
 	service.inspecteeUid = inspecteeUid
 	service.ctx = ctx
-	service.version = if FFlagAXEnableInspectAndBuyVersionAnalytics then version else nil
-
+	service.version = version 
 	function service.reportOpenInspectMenu()
 		local eventName = "inspectUser"
 		local additionalFields = {}
@@ -250,7 +247,7 @@ function Analytics:report(eventName, additionalFields)
 		inspecteeUid = self.inspecteeUid,
 		feature = INSPECT_TAG,
 		event_sender_api = MarketplaceEventSenderAPI.SEND_ROBLOX_TELEMETRY_EVENT,
-		inspectAndBuyVersion = if FFlagAXEnableInspectAndBuyVersionAnalytics then self.version else nil,
+		inspectAndBuyVersion = self.version ,
 	}
 
 	local fields = Cryo.Dictionary.join(requiredFields, additionalFields)

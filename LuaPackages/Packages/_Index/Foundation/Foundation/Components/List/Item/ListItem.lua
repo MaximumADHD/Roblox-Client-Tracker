@@ -7,9 +7,9 @@ local React = require(Packages.React)
 local Components = Foundation.Components
 local Checkbox = require(Components.Checkbox)
 local Divider = require(Components.Divider)
-local Flags = require(Foundation.Utility.Flags)
 local Icon = require(Components.Icon)
 local InputSize = require(Foundation.Enums.InputSize)
+local LineClamp = require(Foundation.Enums.LineClamp)
 local ListItemInputType = require(Foundation.Enums.ListItemInputType)
 local RadioGroup = require(Components.RadioGroup)
 local Text = require(Components.Text)
@@ -56,6 +56,10 @@ export type ListItemInput = "Chevron" | "None" | {
 	onActivated: ((boolean) -> ())?,
 }
 
+type ListItemLineClamp = {
+	description: LineClamp.LineClamp?,
+}
+
 export type ListItemProps = {
 	-- Leading accessory: an icon-name string, or a `ListAccessory` config (Avatar / Media / Icon).
 	leading: string? | ListAccessory,
@@ -70,6 +74,9 @@ export type ListItemProps = {
 	},
 	-- Secondary description line shown under the title.
 	description: string?,
+	-- Keeps the description on one line, ending it with an ellipsis when it does not fit: `{ description = LineClamp.OneLine }`.
+	-- Only one line is supported for now. Omit to wrap. The description wraps at a larger text size so it stays readable.
+	lineClamp: ListItemLineClamp?,
 	-- Activates the WHOLE item: runs when the row is tapped. As a plain function the trailing accessory
 	-- defaults to a chevron.
 	--
@@ -101,25 +108,20 @@ local defaultProps = {}
 
 local function ListItem(listItemProps: ListItemProps, ref: React.Ref<GuiObject>?)
 	local props = withDefaults(listItemProps, defaultProps)
-
-	-- A ListItem can be activated in exactly one place: either the whole item is tappable via a
-	-- top-level `onActivated`, or the trailing input handles its own activation via `input.onActivated`.
-	-- Allowing both is ambiguous, so it is disallowed.
-	if Flags.FoundationListItemDecoupledInput then
-		local hasItemOnActivated = props.onActivated ~= nil
-		local hasInputOnActivated = typeof(props.input) == "table" and (props.input :: any).onActivated ~= nil
-		devAssert(
-			not (hasItemOnActivated and hasInputOnActivated),
-			"ListItem: set `onActivated` on the item or on `input`, not both."
-		)
-	end
+	local hasItemOnActivated = props.onActivated ~= nil
+	local hasInputOnActivated = typeof(props.input) == "table" and (props.input :: any).onActivated ~= nil
+	devAssert(
+		not (hasItemOnActivated and hasInputOnActivated),
+		"ListItem: set `onActivated` on the item or on `input`, not both."
+	)
 
 	local listContext = useList()
 	local size: InputSize = listContext.size or InputSize.Medium
 
 	local tokens = useTokens()
 
-	local variantProps = useListItemVariants(tokens, size)
+	local isDescriptionClamped = props.lineClamp ~= nil and props.lineClamp.description == LineClamp.OneLine
+	local variantProps = useListItemVariants(tokens, size, isDescriptionClamped)
 	local accessoryVariants = useListAccessoryVariants(tokens, size, "Icon")
 
 	local textGapTag = DESCRIPTION_GAP_TAG[size]
@@ -140,9 +142,6 @@ local function ListItem(listItemProps: ListItemProps, ref: React.Ref<GuiObject>?
 	-- `input = ListItemInputType.None` for a tappable row with no trailing accessory.
 	type ResolvedInput = { type: ListItemInputType, isChecked: boolean?, onActivated: ((boolean) -> ())? }?
 	local resolvedInput: ResolvedInput = React.useMemo(function(): ResolvedInput
-		if not Flags.FoundationListItemDecoupledInput then
-			return nil
-		end
 		if props.input ~= nil then
 			if typeof(props.input) == "table" then
 				local config = props.input :: any
@@ -157,20 +156,6 @@ local function ListItem(listItemProps: ListItemProps, ref: React.Ref<GuiObject>?
 		end
 		return nil
 	end, { props.onActivated, props.input, isConfigTable } :: { any })
-
-	local legacyInputType: ListItemInputType? = React.useMemo(function()
-		if isConfigTable then
-			return (props.onActivated :: any).inputType :: any
-		end
-		return nil
-	end, { props.onActivated, isConfigTable } :: { any })
-
-	local legacyIsChecked: boolean? = React.useMemo(function()
-		if isConfigTable then
-			return (props.onActivated :: any).isChecked :: any
-		end
-		return nil
-	end, { props.onActivated, isConfigTable } :: { any })
 
 	local title: string? = React.useMemo(function()
 		if typeof(props.title) == "string" then
@@ -194,20 +179,14 @@ local function ListItem(listItemProps: ListItemProps, ref: React.Ref<GuiObject>?
 	end, { title })
 	props.testId = if props.testId then props.testId else `{listContext.testId}--item-{sanitizedTitle}`
 
-	local showInput = if Flags.FoundationListItemDecoupledInput
-		then resolvedInput ~= nil and resolvedInput.type ~= ListItemInputType.None
-		else props.onActivated ~= nil
-	local inputType: ListItemInputType? = if Flags.FoundationListItemDecoupledInput
-		then (if resolvedInput then resolvedInput.type else nil)
-		else legacyInputType
-	local isChecked: boolean? = if Flags.FoundationListItemDecoupledInput
-		then (if resolvedInput then resolvedInput.isChecked else nil)
-		else legacyIsChecked
+	local showInput = resolvedInput ~= nil and resolvedInput.type ~= ListItemInputType.None
+	local inputType: ListItemInputType? = if resolvedInput then resolvedInput.type else nil
+	local isChecked: boolean? = if resolvedInput then resolvedInput.isChecked else nil
 
 	-- The accessory's change handler takes priority; a plain row `onActivated` is the fallback so a
 	-- Checkbox/Toggle/Radio still activates a tappable row that didn't wire its own handler.
 	local onInputActivated = React.useCallback(function(checked: boolean)
-		if Flags.FoundationListItemDecoupledInput and resolvedInput and resolvedInput.onActivated then
+		if resolvedInput and resolvedInput.onActivated then
 			resolvedInput.onActivated(checked)
 		elseif onActivated then
 			onActivated()
@@ -293,6 +272,7 @@ local function ListItem(listItemProps: ListItemProps, ref: React.Ref<GuiObject>?
 								else nil,
 							Description = props.description and React.createElement(Text, {
 								Text = props.description,
+								testId = `{props.testId}--description`,
 								RichText = true,
 								tag = variantProps.description.tag,
 								LayoutOrder = 1,
@@ -310,10 +290,7 @@ local function ListItem(listItemProps: ListItemProps, ref: React.Ref<GuiObject>?
 								LayoutOrder = 3,
 							}, {
 								ActivatedIcon = if inputType == nil
-										or (
-											Flags.FoundationListItemDecoupledInput
-											and inputType == ListItemInputType.Chevron
-										)
+										or inputType == ListItemInputType.Chevron
 									then React.createElement(Icon, {
 										name = BuilderIcons.Icon.ChevronLargeRight,
 										size = variantProps.icon.size,

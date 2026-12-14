@@ -109,10 +109,15 @@ else
 		and TextChatService.CreateDefaultTextChannels
 end
 
+local FFlagExpChatTextChannelWindowWithoutPlatformIntegratedChat =
+	game:DefineFastFlag("ExpChatTextChannelWindowWithoutPlatformIntegratedChat", false)
 if
 	game:GetEngineFeature("TextChatServiceProtectedChatEnabled")
 	and game:DefineFastFlag("ExpChatTextChannelWindow", false)
-	and (TextChatService :: any):IsProtectedChatEnabled()
+	and (
+		FFlagExpChatTextChannelWindowWithoutPlatformIntegratedChat
+		or (TextChatService :: any):IsProtectedChatEnabled()
+	)
 then
 	local TextChannelWindow = require(CorePackages.Workspace.Packages.TextChannelWindow)
 	TextChannelWindow.start()

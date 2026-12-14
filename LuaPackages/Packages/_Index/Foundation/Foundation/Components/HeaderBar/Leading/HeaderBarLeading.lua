@@ -47,7 +47,7 @@ local function HeaderBarLeading(props: HeaderBarLeadingProps): React.ReactNode
 				Content = React.createElement(View, {
 					tag = "row align-y-center gap-small size-0-full auto-x",
 					LayoutOrder = 1,
-					onAbsoluteSizeChanged = function(instance)
+					onAbsoluteSizeChanged = function(instance: GuiObject)
 						if onSideWidthChanged then
 							onSideWidthChanged(HeaderBarSlot.Leading, instance.AbsoluteSize.X)
 						end

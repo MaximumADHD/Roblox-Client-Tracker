@@ -10,33 +10,16 @@ local expect = JestGlobals.expect
 local beforeEach = JestGlobals.beforeEach
 local afterEach = JestGlobals.afterEach
 
-local Roact = require(CorePackages.Packages.Roact)
-local waitUntil = require(CorePackages.Workspace.Packages.TestUtils).waitUntil
-
 local PlayerList = script.Parent
 local PlayerListController = require(PlayerList.PlayerListController)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 local FFlagEnableMobilePlayerListOnGamepad = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnGamepad
 local FFlagPlayerListReskin = PlayerListPackage.Flags.FFlagPlayerListReskin
 local FFlagPlayerListPersistVisibility = require(PlayerList.Flags.FFlagPlayerListPersistVisibility)
 
 it("should render PlayerList", function()
 	local _list = PlayerListController.new()
-	if FFlagAddNewPlayerListMobileFocusNav then
-		local PlayerListApp = CoreGui:FindFirstChild("PlayerListApp", true)
-		expect(PlayerListApp).toBeDefined()
-	else
-		local PlayerList = CoreGui:FindFirstChild("PlayerScrollList", true) :: Frame
-
-		expect(PlayerList).toBeDefined()
-		expect(PlayerList:IsA("Frame")).toEqual(true)
-
-		waitUntil(function()
-			Roact.act(function() end)
-			-- Player ID associated with roblox-cli LocalPlayer
-			return PlayerList:FindFirstChild("PlayerEntry_12345678", true) ~= nil
-		end, 2)
-	end
+	local PlayerListApp = CoreGui:FindFirstChild("PlayerListApp", true)
+	expect(PlayerListApp).toBeDefined()
 end)
 
 local function flipPreferredInputToGamepad(controller: any)

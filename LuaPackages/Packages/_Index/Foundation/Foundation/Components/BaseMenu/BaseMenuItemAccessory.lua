@@ -7,11 +7,11 @@ local Avatar = require(Foundation.Components.Avatar)
 local Badge = require(Foundation.Components.Badge)
 local Icon = require(Foundation.Components.Icon)
 local Image = require(Foundation.Components.Image)
+local StatusIndicator = require(Foundation.Components.StatusIndicator)
 local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
 
-local Flags = require(Foundation.Utility.Flags)
 local iconMigrationUtils = require(Foundation.Utility.iconMigrationUtils)
 local isBuilderOrMigratedIcon = iconMigrationUtils.isBuilderOrMigratedIcon
 local normalizeIconName = iconMigrationUtils.normalizeIconName
@@ -30,9 +30,10 @@ type IconAccessoryConfig = Types.IconAccessoryConfig
 type AvatarAccessoryConfig = Types.AvatarAccessoryConfig
 type HintAccessoryConfig = Types.HintAccessoryConfig
 type BadgeAccessoryConfig = Types.BadgeAccessoryConfig
+type StatusIndicatorAccessoryConfig = Types.StatusIndicatorAccessoryConfig
 
 export type LeadingAccessory = IconAccessoryConfig | AvatarAccessoryConfig
-export type TrailingAccessory = HintAccessoryConfig | BadgeAccessoryConfig
+export type TrailingAccessory = HintAccessoryConfig | BadgeAccessoryConfig | StatusIndicatorAccessoryConfig
 
 export type IconVariantTag = { tag: string, style: any, size: number }
 
@@ -78,7 +79,7 @@ local function Accessory(props: AccessoryProps): React.ReactNode
 		})
 	end
 
-	if accessory.type == "Hint" then
+	if accessory.type == AccessoryType.Hint then
 		return React.createElement(View, {
 			LayoutOrder = props.LayoutOrder,
 			tag = HINT_TAG,
@@ -91,7 +92,7 @@ local function Accessory(props: AccessoryProps): React.ReactNode
 		})
 	end
 
-	if accessory.type == "Badge" then
+	if accessory.type == AccessoryType.Badge then
 		return React.createElement(Badge, {
 			LayoutOrder = props.LayoutOrder,
 			text = accessory.text,
@@ -101,7 +102,27 @@ local function Accessory(props: AccessoryProps): React.ReactNode
 		})
 	end
 
-	if Flags.FoundationBaseMenuAccessorySizing and not isBuilderOrMigratedIcon(accessory.iconName) then
+	if accessory.type == AccessoryType.StatusIndicator then
+		return React.createElement(
+			StatusIndicator,
+			if accessory.value
+				then {
+					value = accessory.value,
+					variant = accessory.variant :: StatusIndicator.StatusIndicatorNumericVariant,
+					max = accessory.max,
+					LayoutOrder = props.LayoutOrder,
+					testId = props.testId,
+				}
+				else {
+					variant = accessory.variant,
+					shape = accessory.shape,
+					LayoutOrder = props.LayoutOrder,
+					testId = props.testId,
+				}
+		)
+	end
+
+	if not isBuilderOrMigratedIcon(accessory.iconName) then
 		return React.createElement(View, {
 			LayoutOrder = props.LayoutOrder,
 			tag = slotTag,
@@ -116,9 +137,7 @@ local function Accessory(props: AccessoryProps): React.ReactNode
 		})
 	end
 
-	local normalizedIcon = if Flags.FoundationBaseMenuAccessorySizing
-		then normalizeIconName(accessory.iconName)
-		else nil :: never
+	local normalizedIcon = normalizeIconName(accessory.iconName)
 
 	return React.createElement(View, {
 		LayoutOrder = props.LayoutOrder,
@@ -126,10 +145,8 @@ local function Accessory(props: AccessoryProps): React.ReactNode
 		testId = props.testId,
 	}, {
 		Icon = React.createElement(Icon, {
-			name = if Flags.FoundationBaseMenuAccessorySizing then normalizedIcon.name else accessory.iconName,
-			variant = if Flags.FoundationBaseMenuAccessorySizing
-				then normalizedIcon.variant or accessory.iconVariant
-				else accessory.iconVariant,
+			name = normalizedIcon.name,
+			variant = normalizedIcon.variant or accessory.iconVariant,
 			style = props.iconVariant.style,
 			size = props.iconVariant.size,
 		}),

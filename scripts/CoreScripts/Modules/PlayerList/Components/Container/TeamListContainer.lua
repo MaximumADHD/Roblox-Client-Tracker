@@ -13,8 +13,6 @@ local useLeaderboardStore = PlayerListPackage.Hooks.useLeaderboardStore
 
 local TeamListView = require(PlayerList.Components.PresentationCommon.TeamListView)
 
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
-
 type TeamListViewProps = TeamListView.TeamListViewProps
 
 type LeaderboardStore = LeaderboardStore.LeaderboardStore
@@ -36,7 +34,7 @@ type TeamListContainerProps = {
 	showTeamEntry: boolean,
 
 	-- Team data
-	teamId: TeamId?, -- Make non-optional when FFlagAddNewPlayerListMobileFocusNav is enabled
+	teamId: TeamId,
 	teamData: TeamEntry,
 	playerIconInfos: { [number]: PlayerIconInfo },
 	playerRelationships: { [number]: PlayerRelationshipProps },
@@ -45,8 +43,6 @@ type TeamListContainerProps = {
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
 
 	-- Focus nav data
-	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
-	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
 	registerTeamInstance: RegisterTeamInstance?,
 	unregisterTeamInstance: UnregisterTeamInstance?,
 	setSelectedPlayerId: SetSelectedPlayerId?,
@@ -79,28 +75,22 @@ local function TeamListContainer(props: TeamListContainerProps)
 		return true
 	end, { teamListCount, teamPlayersCount, props.teamData.name } :: { any })
 
-	local registerPlayerInstance: RegisterPlayerInstance?
-	local unregisterPlayerInstance: UnregisterPlayerInstance?
-	if FFlagAddNewPlayerListMobileFocusNav then 
-		registerPlayerInstance, unregisterPlayerInstance = React.useMemo(function(): (RegisterPlayerInstance?, UnregisterPlayerInstance?)
-			if props.registerTeamInstance and props.teamId then
-				local teamInstance = props.registerTeamInstance(props.teamId, props.teamData.order)
-				return teamInstance.registerPlayerInstance, teamInstance.unregisterPlayerInstance
-			else
-				return nil, nil
-			end
-		end, { props.registerTeamInstance, props.teamId, props.teamData } :: { any })
-	end
+	local registerPlayerInstance: RegisterPlayerInstance?, unregisterPlayerInstance: UnregisterPlayerInstance? = React.useMemo(function(): (RegisterPlayerInstance?, UnregisterPlayerInstance?)
+		if props.registerTeamInstance and props.teamId then
+			local teamInstance = props.registerTeamInstance(props.teamId, props.teamData.order)
+			return teamInstance.registerPlayerInstance, teamInstance.unregisterPlayerInstance
+		else
+			return nil, nil
+		end
+	end, { props.registerTeamInstance, props.teamId, props.teamData } :: { any })
 
-	if FFlagAddNewPlayerListMobileFocusNav then
-		React.useEffect(function()
-			return function()
-				if props.unregisterTeamInstance and props.teamId then
-					props.unregisterTeamInstance(props.teamId)
-				end
+	React.useEffect(function()
+		return function()
+			if props.unregisterTeamInstance and props.teamId then
+				props.unregisterTeamInstance(props.teamId)
 			end
-		end, { props.unregisterTeamInstance, props.teamId } :: { any })
-	end
+		end
+	end, { props.unregisterTeamInstance, props.teamId } :: { any })
 
 	return React.createElement(TeamListView, {
 		layoutOrder = layoutOrder,
@@ -112,11 +102,9 @@ local function TeamListContainer(props: TeamListContainerProps)
 		playerIconInfos = props.playerIconInfos,
 		playerRelationships = props.playerRelationships,
 		setDropDownPlayerDimensionY = props.setDropDownPlayerDimensionY,
-		prevFocusedEntry = props.prevFocusedEntry,
-		destroyedFocusedPlayerId = props.destroyedFocusedPlayerId,
-		registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then registerPlayerInstance else nil,
-		unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then unregisterPlayerInstance else nil,
-		setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then props.setSelectedPlayerId else nil,
+		registerPlayerInstance = registerPlayerInstance,
+		unregisterPlayerInstance = unregisterPlayerInstance,
+		setSelectedPlayerId = props.setSelectedPlayerId,
 		isSmallTouchDevice = props.isSmallTouchDevice,
 		isDirectionalPreferred = props.isDirectionalPreferred,
 	})

@@ -321,10 +321,6 @@ export type BaseGuiObjectProps = {
 	BorderMode: Bindable<Enum.BorderMode>?,
 	-- **Engine**: Whether descendants are clipped to this element's bounds.
 	ClipsDescendants: Bindable<boolean>?,
-	-- TODO: update when InputSink is available in all engine builds
-	-- InputSink: Bindable<Enum.InputSink>?,
-	-- Forwarded to `InputSink` only when that engine property exists.
-	InputSink: Bindable<any>?,
 	-- **Engine**: Rotation in degrees.
 	Rotation: Bindable<number>?,
 	-- **Engine**: Size of the element.

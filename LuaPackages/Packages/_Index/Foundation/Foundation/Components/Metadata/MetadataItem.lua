@@ -64,6 +64,7 @@ local function MetadataItem(props: MetadataItemProps): React.ReactNode
 			else nil,
 		Text = React.createElement(Text, {
 			Text = props.text,
+			fontStyle = props.variantProps.text.fontStyleOverride,
 			OpenTypeFeatures = props.variantProps.text.openTypeFeatures,
 			tag = if props.isWrapped
 				then props.variantProps.wrappedText.tag

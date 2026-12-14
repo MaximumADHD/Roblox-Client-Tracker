@@ -1,6 +1,5 @@
 local Foundation = script:FindFirstAncestor("Foundation")
 
-local Flags = require(Foundation.Utility.Flags)
 local PopoverAlign = require(Foundation.Enums.PopoverAlign)
 local PopoverSide = require(Foundation.Enums.PopoverSide)
 
@@ -98,15 +97,6 @@ local function calculateAlign(
 		end
 	end
 	return desiredAlign
-end
-
-local function adjustForOnScreenKeyboard(screenRect: Rect, keyboardPosition: Vector2, topGuiInset: Vector2): Rect
-	-- Keyboard position doesn't account for top bar insets, so we need to adjust for that
-	local adjustedKeyboardPosition = keyboardPosition - topGuiInset
-	-- TODO: either manually get the vertical top device inset or fix keyboard positioning in engine
-	--       right now keyboard position originates from the screen's 0,0 without any insets
-	local adjustedMaxY = math.min(screenRect.Max.Y, adjustedKeyboardPosition.Y)
-	return Rect.new(screenRect.Min, Vector2.new(screenRect.Max.X, adjustedMaxY))
 end
 
 local function calculatePositions(
@@ -215,10 +205,7 @@ local function calculatePositions(
 	pos[mainAxis] = math.clamp(
 		pos[mainAxis],
 		mainAxisScreenStart,
-		math.max(
-			mainAxisScreenEnd - mainAxisContentSize - mainAxisOffset,
-			if Flags.FoundationPopoverClampMinBound then mainAxisScreenStart else 0
-		)
+		math.max(mainAxisScreenEnd - mainAxisContentSize - mainAxisOffset, mainAxisScreenStart)
 	)
 	-- Adjust for screen's top-left offset
 	pos.X -= screen.Min.X
@@ -228,7 +215,6 @@ local function calculatePositions(
 end
 
 return {
-	adjustForOnScreenKeyboard = adjustForOnScreenKeyboard,
 	isOnScreen = isOnScreen,
 	clampRectToScreen = clampRectToScreen,
 	calculateSide = calculateSide,

@@ -63,7 +63,6 @@ local FFlagExperienceAgeRatingBadge =
 	require(CorePackages.Workspace.Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
 local MenuIconContext = require(script.Parent.Parent.Parent.TopBar.Components.MenuIconContext)
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlags.FFlagSideSheetFocusNav
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
 
 local FFlagAppChatEnabledChromeDropdownFtuxTooltip =
@@ -248,7 +247,7 @@ else
 end
 
 -- Hide shortcut bar if inventory was opened from side sheet
-if isSideSheetEnabled and FFlagSideSheetFocusNav and FFlagEnableConsoleExpControls then
+if isSideSheetEnabled and FFlagEnableConsoleExpControls then
 	backpackActivatedSignal:connect(function(isBackpackOpen)
 		ChromeService:setHideShortcutBar("Backpack", isBackpackOpen)
 	end)

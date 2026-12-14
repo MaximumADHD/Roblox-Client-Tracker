@@ -15,7 +15,6 @@ local Divider = Foundation.Divider
 
 local Utils = Root.Utils
 
-type InlineElement = InlineLayout.InlineElement
 local TextElement = InlineLayout.Components.InlineLayoutElements.TextElement
 local SelectableTextElement = InlineLayout.Components.InlineLayoutElements.SelectableTextElement
 local LinkElement = InlineLayout.Components.InlineLayoutElements.LinkElement
@@ -28,6 +27,7 @@ local TextStyle = require(Utils.TextStyle)
 local MarkdownTable = require(script.Parent.Parent.NodeRenderers.MarkdownTable)
 local renderInline = require(script.Parent.Parent.NodeRenderers.renderInline)
 local renderTag = require(script.Parent.Parent.NodeRenderers.renderTag)
+local recycledElements = require(script.Parent.Parent.NodeRenderers.recycledElements)
 local BulletList = MarkdownCore.Components.BulletList
 
 local getBaseTextElementEngineTags = TextStyle.getBaseTextElementEngineTags
@@ -35,6 +35,7 @@ local getCodeTextStyles = TextStyle.getCodeTextStyles
 local normalizeStyleFont = TextStyle.normalizeStyleFont
 
 local Types = require(Root.Types)
+type InlineElement = Types.InlineElement
 local Highlighter = MarkdownCore.Utils.Highlighter
 local getNodeTypeConfig = require(Root.Utils.getNodeTypeConfig)
 local isInlineElement = InlineLayout.Utils.isInlineElement
@@ -84,7 +85,9 @@ local function render(node: Types.Node?, context: Types.Context): Types.RenderRe
 
 	local result = renderer(node, context)
 	local nodeTypeConfig = getNodeTypeConfig(node)
-	if nodeTypeConfig and not nodeTypeConfig.validateRenderResult(result) then
+	-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+	local isElement = if context.recycledInlineLayout then context.recycledInlineLayout.isElement else isInlineElement
+	if nodeTypeConfig and not nodeTypeConfig.validateRenderResult(result, isElement) then
 		warn(`Invalid render result for node: {node.name} {node.text} of type: {node.type}`)
 	end
 
@@ -442,20 +445,26 @@ local function renderStyledText(node: Types.Node, context: Types.Context): { Inl
 end
 
 local function renderText(node: Types.Node, context: Types.Context): InlineElement
+	local font = if Flags.FFlagMarkdownAssistantParity
+		then context.textStyles.fontFace
+		else getFontFace(context.textStyles, DEFAULT_FONT)
+	local color = if typeof(context.textStyles.color) == "string"
+		then Color3.fromHex(context.textStyles.color)
+		else context.textStyles.color
+	-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+	if context.recycledInlineLayout then
+		return recycledElements.text(context.recycledInlineLayout, node, context.textStyles, font, color)
+	end
 	local textElementProps = {
 		LayoutOrder = node.index,
 		Text = processSoftBreaks(node.text :: string),
 		EngineTags = getBaseTextElementEngineTags(context.textStyles),
 		fontStyle = {
-			Font = if Flags.FFlagMarkdownAssistantParity
-				then context.textStyles.fontFace
-				else getFontFace(context.textStyles, DEFAULT_FONT),
+			Font = font,
 			FontSize = context.textStyles.textSize,
 		},
 		textStyle = {
-			Color3 = if typeof(context.textStyles.color) == "string"
-				then Color3.fromHex(context.textStyles.color)
-				else context.textStyles.color,
+			Color3 = color,
 			Transparency = context.textStyles.transparency,
 		},
 		viewTags = context.textStyles.viewTags,
@@ -468,7 +477,11 @@ local function renderText(node: Types.Node, context: Types.Context): InlineEleme
 	end
 end
 
-local function renderHardBreak(): InlineElement
+local function renderHardBreak(_node: Types.Node, context: Types.Context): InlineElement
+	-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+	if context.recycledInlineLayout then
+		return context.recycledInlineLayout.HardBreak
+	end
 	return HardBreakElement
 end
 
@@ -482,13 +495,18 @@ local function renderLink(node: Types.Node, context: Types.Context): InlineEleme
 			},
 		})
 	)
+	local function onActivated()
+		context.linkCallback(url)
+	end
+	-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+	if context.recycledInlineLayout then
+		return recycledElements.link(context.recycledInlineLayout, children, onActivated)
+	end
 	local filteredChildren = Dash.filter(children, function(child)
 		return isInlineElement(child) and child ~= HardBreakElement
 	end)
 	return LinkElement.new(filteredChildren, {
-		onActivated = function()
-			context.linkCallback(url)
-		end,
+		onActivated = onActivated,
 	})
 end
 
@@ -533,6 +551,17 @@ end
 
 local function renderImage(node: Types.Node, context: Types.Context): InlineElement
 	local url = (node.attributes and node.attributes.url or node.url or nil) :: string?
+	-- TODO: drop the old InlineLayout path once FFlagMarkdownRecycledInlineLayout is retired as true
+	if context.recycledInlineLayout then
+		local size = context.imageStyles.size or DEFAULT_IMAGE_SIZE
+		return recycledElements.image(
+			context.recycledInlineLayout,
+			url,
+			size.X.Offset,
+			size.Y.Offset,
+			context.imageStyles
+		)
+	end
 	return ImageElement.new({
 		LayoutOrder = node.index,
 		Image = url,
@@ -584,6 +613,7 @@ export type Props = {
 	markdownRendererProps: Types.MarkdownRendererPropsType?,
 	colorScheme: MarkdownCore.TokenColors?,
 	tokens: Foundation.Tokens,
+	recycledInlineLayout: Types.RecycledInlineLayout?,
 }
 
 function MarkdownRenderer.render(node: Types.Node, props: Props): React.ReactElement?
@@ -656,6 +686,7 @@ function MarkdownRenderer.render(node: Types.Node, props: Props): React.ReactEle
 		linkCallback = props.linkCallback or defaultLinkCallback,
 		colorScheme = props.colorScheme,
 		processChildren = processChildren,
+		recycledInlineLayout = props.recycledInlineLayout,
 	}, markdownRendererProps)
 	if usesContextRenderers then
 		-- MarkdownRenderer.renderers is shared by every viewer, and tables render again after this returns

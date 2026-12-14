@@ -31,7 +31,7 @@ type _GameDeveloperProductDataFields = {
 	status_tooltip: string,
 	base_price_in_robux: number,
 	is_discounted: boolean,
-	is_purchasable: boolean,
+	is_purchasable: boolean?,
 }
 
 type _GameDeveloperProductDataPartialFields = {
@@ -72,7 +72,7 @@ do
 				then 0
 				else data.base_price_in_robux,
 			is_discounted = if data == nil or data.is_discounted == nil then false else data.is_discounted,
-			is_purchasable = if data == nil or data.is_purchasable == nil then false else data.is_purchasable,
+			is_purchasable = if data == nil or data.is_purchasable == nil then nil else data.is_purchasable,
 		}, _GameDeveloperProductDataImpl :: _GameDeveloperProductDataImpl)
 	end
 
@@ -125,7 +125,7 @@ do
 			output, cursor = proto.writeVarInt(output, cursor, if self.is_discounted then 1 else 0)
 		end
 
-		if self.is_purchasable then
+		if self.is_purchasable ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.varint)
 			output, cursor = proto.writeVarInt(output, cursor, if self.is_purchasable then 1 else 0)
 		end
@@ -262,7 +262,7 @@ do
 			output.isDiscounted = self.is_discounted
 		end
 
-		if self.is_purchasable then
+		if self.is_purchasable ~= nil then
 			output.isPurchasable = self.is_purchasable
 		end
 

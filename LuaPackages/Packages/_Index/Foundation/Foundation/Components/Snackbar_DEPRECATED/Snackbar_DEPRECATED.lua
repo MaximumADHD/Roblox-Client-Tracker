@@ -6,9 +6,13 @@ local Dash = require(Packages.Dash)
 local React = require(Packages.React)
 
 local IconVariant = BuilderIcons.IconVariant
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariant = require(Foundation.Enums.CloseAffordanceVariant)
 local ColorNamespace = require(Foundation.Enums.ColorNamespace)
+local Flags = require(Foundation.Utility.Flags)
 local Icon = require(Foundation.Components.Icon)
 local InputSize = require(Foundation.Enums.InputSize)
 local PresentationContext = require(Foundation.Providers.Style.PresentationContext)
@@ -149,13 +153,22 @@ local function Snackbar(snackbarProps: SnackbarProps_DEPRECATED, ref: React.Ref<
 						else nil,
 
 					CloseAffordance = if props.onClose ~= nil
-						then React.createElement(CloseAffordance, {
-							LayoutOrder = 2,
-							onActivated = props.onClose,
-							size = InputSize.Small,
-							variant = CloseAffordanceVariant.Utility,
-							testId = `{props.testId}--close-affordance`,
-						})
+						then if Flags.FoundationDeprecateCloseAffordance
+							then React.createElement(ActionAffordance, {
+								LayoutOrder = 2,
+								onActivated = props.onClose,
+								action = ActionAffordanceAction.Dismiss,
+								size = InputSize.Small,
+								variant = ActionAffordanceVariant.Utility,
+								testId = `{props.testId}--close-affordance`,
+							})
+							else React.createElement(CloseAffordance, {
+								LayoutOrder = 2,
+								onActivated = props.onClose,
+								size = InputSize.Small,
+								variant = CloseAffordanceVariant.Utility,
+								testId = `{props.testId}--close-affordance`,
+							})
 						else nil,
 				})
 				else nil,

@@ -302,6 +302,12 @@ function AbilitiesKeybindBar:BindCharacterContext(characterContext: Instance?)
 					self:Rebuild()
 				end)
 			)
+			self.contextConnections:trackConnection(
+				action.Name .. "_DisplayName",
+				action:GetPropertyChangedSignal("DisplayName"):Connect(function()
+					self:Rebuild()
+				end)
+			)
 		end
 		for slot = 1, InputSlots.GetNumAbilitySlots() do
 			local action = characterContext:FindFirstChild("AbilityAction" .. slot)
@@ -324,6 +330,7 @@ function AbilitiesKeybindBar:BindCharacterContext(characterContext: Instance?)
 				if child:IsA("InputAction") and string.match(child.Name, "^AbilityAction%d+$") then
 					self.contextConnections:disconnect(child.Name .. "_Enabled")
 					self.contextConnections:disconnect(child.Name .. "_AttributeChanged")
+					self.contextConnections:disconnect(child.Name .. "_DisplayName")
 					self:Rebuild()
 				end
 			end)

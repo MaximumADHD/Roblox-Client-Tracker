@@ -38,14 +38,10 @@ local PlayerDropDown = require(Presentation.PlayerDropDown)
 local Connection = PlayerList.Components.Connection
 local EventConnections = require(Connection.EventConnections)
 local ContextActionsBinder = require(Connection.ContextActionsBinder)
-local TopStatConnector = require(Connection.TopStatConnector)
 local LayoutValues = require(Connection.LayoutValues)
 local WithLayoutValues = LayoutValues.WithLayoutValues
 
 local FFlagPlayerListFixMobileScrolling = require(PlayerList.Flags.FFlagPlayerListFixMobileScrolling)
-local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
-local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListPackage.Flags.FFlagPlayerListIgnoreDevGamepadBindings
-local FFlagPlayerListRemoveTopStat = require(PlayerList.Flags.FFlagPlayerListRemoveTopStat)
 
 local MOTOR_OPTIONS = {
 	dampingRatio = 1,
@@ -65,7 +61,12 @@ end
 
 local PlayerListApp = Roact.PureComponent:extend("PlayerListApp")
 
-local function playerListSizeFromViewportSize(self, viewportSize, uiScale, playerListSizeMinScaled: number?, playerListSizeMaxScaled: number?)
+local function playerListSizeFromViewportSize(
+	self,
+	viewportSize,
+	playerListSizeMinScaled: number?,
+	playerListSizeMaxScaled: number?
+)
 	-- Turn x/y into min/max to stay independent of aspect ratio
 	local vMin = math.min(viewportSize.x, viewportSize.y)
 	local vMax = math.max(viewportSize.x, viewportSize.y)
@@ -82,12 +83,12 @@ local function playerListSizeFromViewportSize(self, viewportSize, uiScale, playe
 	-- Set the size to the scaled min/max values if it exceeds (500, 600)
 	-- Clamp the max size to (500, 600)
 	-- Clamp the min size to 270x434, but always keep a 12px border on the edges
-	if FFlagEnableMobilePlayerListOnConsole and sMin > 500 then
+	if sMin > 500 then
 		sMin = playerListSizeMinScaled
 	else
 		sMin = math.clamp(sMin, math.min(270, vMin - BORDER_SIZE), 500)
 	end
-	if FFlagEnableMobilePlayerListOnConsole and sMax > 600 then
+	if sMax > 600 then
 		sMax = playerListSizeMaxScaled
 	else
 		sMax = math.clamp(sMax, math.min(434, vMax - BORDER_SIZE), 600)
@@ -96,12 +97,6 @@ local function playerListSizeFromViewportSize(self, viewportSize, uiScale, playe
 	-- Remap from min/max to x/y
 	local sX = viewportSize.x > viewportSize.y and sMax or sMin
 	local sY = viewportSize.y > viewportSize.x and sMax or sMin
-
-	-- Remove when FFlagEnableMobilePlayerListOnConsole is enabled
-	if not FFlagEnableMobilePlayerListOnConsole then
-		sX = sX * uiScale
-		sY = sY * uiScale
-	end
 
 	-- Increase y-axis border to avoid chrome overlap on landscape
 	if ChromeEnabled and viewportSize.y < viewportSize.x then
@@ -236,8 +231,8 @@ function PlayerListApp:render()
 	if not self.state.visible then
 		return Roact.createElement(ContextActionsBinder)
 	end
-	return WithLayoutValues(function(layoutValues)
-		layoutValues = if FFlagEnableMobilePlayerListOnConsole then self.props.layoutValues else layoutValues
+	return WithLayoutValues(function()
+		local layoutValues = self.props.layoutValues
 
 		local entrySize
 		if layoutValues.IsTenFoot then
@@ -274,9 +269,6 @@ function PlayerListApp:render()
 		end
 		childElements["EventConnections"] = Roact.createElement(EventConnections)
 		childElements["ContextActionsBindings"] = Roact.createElement(ContextActionsBinder)
-		if not FFlagPlayerListRemoveTopStat then
-			childElements["TopStatConnector"] = Roact.createElement(TopStatConnector)
-		end
 
 		return Roact.createElement("ImageButton", {
 			Active = self.props.displayOptions.isVisible,
@@ -309,7 +301,6 @@ function PlayerListApp:render()
 				Size = playerListSizeFromViewportSize(
 					self, 
 					Vector2.new(self.props.screenSizeX, self.props.screenSizeY), 
-					self.state.UiScale, 
 					layoutValues.PlayerListSizeMin, 
 					layoutValues.PlayerListSizeMax
 				),
@@ -342,10 +333,8 @@ function PlayerListApp:didUpdate(previousProps, previousState)
 	local isVisible = self.props.displayOptions.isVisible
 	local isDropDownVisible = self.props.isDropDownVisible
 
-	if FFlagPlayerListIgnoreDevGamepadBindings then
-		if isVisible ~= previousProps.displayOptions.isVisible then
-			GuiService:SetMenuIsOpen(isVisible, PlayerListConstants.PLAYER_LIST_MENU)
-		end
+	if isVisible ~= previousProps.displayOptions.isVisible then
+		GuiService:SetMenuIsOpen(isVisible, PlayerListConstants.PLAYER_LIST_MENU)
 	end
 
 	if isVisible then
@@ -416,11 +405,11 @@ local function mapDispatchToProps(dispatch)
 end
 
 local PlayerListAppWrapper = function(props)
-	local layoutValues = if FFlagEnableMobilePlayerListOnConsole then useLayoutValues() else nil
+	local layoutValues = useLayoutValues()
 	local tokens = useTokens()
 
 	return Roact.createElement(PlayerListApp, Cryo.Dictionary.join(props, {
-		layoutValues = if FFlagEnableMobilePlayerListOnConsole then layoutValues else nil,
+		layoutValues = layoutValues,
 		tokens = tokens,
 	}))
 end

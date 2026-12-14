@@ -1,7 +1,8 @@
 -- The plain CommonMark profile: the core parser with no options (so raw HTML, indented code and
 -- every core block type are on), adapted by the default rules and fallbacks. With
 -- FFlagMarkdownFormattingTags it has one extension, the inline formatting tags (ROACTCHAT-2959),
--- which pair the core's HtmlInline tags. MarkdownViewer uses it for `ParserProfile = "CommonMark"`.
+-- which pair the core's HtmlInline tags. With FFlagMarkdownCommonMarkTables and FFlagMarkdownTables2 on,
+-- it adds GFM tables. MarkdownViewer uses it for `ParserProfile = "CommonMark"`.
 
 local Root = script:FindFirstAncestor("Markdown")
 local Packages = Root.Parent
@@ -9,6 +10,8 @@ local Adapter = require(Root.Adapter)
 local CommonMark = require(Packages.CommonMark)
 local Flags = require(Root.Flags)
 local FormattingTagsExtension = require(Root.Parsers.FormattingTags.FormattingTagsExtension)
+local MarkdownCore = require(Packages.MarkdownCore)
+local TablesExtension = require(Root.Adapter.Tables.TablesExtension)
 local Types = require(Root.Types)
 local createParser = require(Root.Adapter.createParser)
 
@@ -24,7 +27,14 @@ type RendererNode = Types.Node
 -- The profile leaves maxInlineNesting at the core's default, 100 (CommonMark's Parser.Builder).
 local FORMATTING_TAGS: Extension = table.freeze(FormattingTagsExtension.create({ maxNesting = 100 }))
 
-local EXTENSIONS: { Extension } = table.freeze(if Flags.FFlagMarkdownFormattingTags then { FORMATTING_TAGS } else {})
+local extensions: { Extension } = {}
+if Flags.FFlagMarkdownFormattingTags then
+	table.insert(extensions, FORMATTING_TAGS)
+end
+if Flags.FFlagMarkdownCommonMarkTables and MarkdownCore.Flags.FFlagMarkdownTables then
+	table.insert(extensions, TablesExtension.create())
+end
+local EXTENSIONS: { Extension } = table.freeze(extensions)
 
 local parser = createParser({ extensions = EXTENSIONS })
 
@@ -40,8 +50,8 @@ CommonMarkProfile.renderOptions = RENDER_OPTIONS
 -- The formatting tags extension as the profile configures it, whether or not the flag adds it
 CommonMarkProfile.formattingTagsExtension = FORMATTING_TAGS
 
-function CommonMarkProfile.parse(source: string): Document
-	return parser.parseDocument(source)
+function CommonMarkProfile.parse(source: string, options: EntryOptions?): Document
+	return parser.parseDocument(source, options)
 end
 
 function CommonMarkProfile.toRendererAst(document: Node, options: EntryOptions?): (RendererNode, { Gap })
@@ -49,8 +59,8 @@ function CommonMarkProfile.toRendererAst(document: Node, options: EntryOptions?)
 end
 
 -- Like RobloxMarkdown.safeParse: plain pcall, the raised value comes back unchanged.
-function CommonMarkProfile.safeParse(source: string): (boolean, any)
-	return pcall(CommonMarkProfile.parse, source)
+function CommonMarkProfile.safeParse(source: string, options: EntryOptions?): (boolean, any)
+	return pcall(CommonMarkProfile.parse, source, options)
 end
 
 function CommonMarkProfile.renderHtml(document: Node): string

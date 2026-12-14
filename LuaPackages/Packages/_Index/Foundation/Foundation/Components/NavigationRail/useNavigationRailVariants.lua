@@ -21,6 +21,7 @@ type NavigationRailVariantProps = {
 	footerItems: { tag: string },
 	header: { tag: string },
 	items: { heldWidth: number, tag: string },
+	labeledFooterItems: { tag: string },
 	labeledList: { tag: string },
 	widths: { collapsed: number, expanded: number },
 }
@@ -43,15 +44,17 @@ local function variantsFactory(tokens: Tokens)
 		container = {
 			tag = "clip",
 		},
+		-- Sized from the rail width, so a pane can sit beside it in the container.
+		-- Clips at the rail edge, so wide header and footer content stays out of the pane.
 		content = {
-			tag = "col size-full-full",
+			tag = "col clip",
 		},
 		edge = {
 			AnchorPoint = Vector2.new(1, 0),
 			Position = UDim2.fromScale(1, 0),
 		},
 		footerItems = {
-			tag = "col gap-xxsmall size-full-0 auto-y padding-x-medium padding-bottom-small padding-top-xxsmall",
+			tag = "col gap-small size-full-0 auto-y padding-x-medium padding-bottom-small padding-top-xxsmall",
 		},
 		-- Same inset when collapsed, so the block and the gap under it do not change. Text clips with the width.
 		header = {
@@ -61,7 +64,11 @@ local function variantsFactory(tokens: Tokens)
 		-- Matches the padding-x-medium inset on the expanded body and footer.
 		items = {
 			heldWidth = expandedWidth - 2 * tokens.Size.Size_300,
-			tag = "col gap-xxsmall size-full-0 auto-y padding-x-medium",
+			tag = "col gap-small size-full-0 auto-y padding-x-medium",
+		},
+		-- Captions are placed from the rail edge, so this column has no horizontal inset.
+		labeledFooterItems = {
+			tag = "col gap-small size-full-0 auto-y padding-bottom-small",
 		},
 		labeledList = {
 			tag = "col gap-small size-full-0 auto-y",

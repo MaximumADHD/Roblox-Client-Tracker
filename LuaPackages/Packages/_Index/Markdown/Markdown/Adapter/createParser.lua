@@ -28,7 +28,7 @@ export type Parser = {
 	parse: (source: string, options: EntryOptions?) -> RendererNode,
 	-- `parse` under pcall, read from the parser table so a spy on it takes effect
 	safeParse: (source: string, options: EntryOptions?) -> (boolean, any),
-	parseDocument: (source: string) -> Document,
+	parseDocument: (source: string, options: EntryOptions?) -> Document,
 	toRendererAst: (document: ParserNode, options: EntryOptions?) -> (RendererNode, { Gap }),
 }
 
@@ -48,18 +48,35 @@ local function createParser(config: ParserConfig?): Parser
 	table.freeze(parserOptions)
 	local adapter = Adapter.build(allExtensions)
 
+	local sourceHooks = table.create(#allExtensions)
+	for _, extension in allExtensions do
+		local adapterExtension = extension :: Adapter.AdapterExtension
+		local prepareSource = adapterExtension.prepareSource
+		if prepareSource ~= nil then
+			table.insert(sourceHooks, prepareSource)
+		end
+	end
+
 	local parser = {} :: Parser
 	parser.parseOptions = parserOptions
-	function parser.parseDocument(source: string): Document
+
+	function parser.parseDocument(source: string, options: EntryOptions?): Document
+		local hookOptions = options or {}
+		for _, prepareSource in sourceHooks do
+			source = prepareSource(source, hookOptions, parserOptions)
+		end
 		return CommonMark.parse(source, parserOptions)
 	end
+
 	function parser.toRendererAst(document: ParserNode, options: EntryOptions?): (RendererNode, { Gap })
 		return adapter.toRendererAst(document, options)
 	end
+
 	function parser.parse(source: string, options: EntryOptions?): RendererNode
-		local ast = parser.toRendererAst(parser.parseDocument(source), options)
+		local ast = parser.toRendererAst(parser.parseDocument(source, options), options)
 		return ast
 	end
+
 	function parser.safeParse(source: string, options: EntryOptions?): (boolean, any)
 		-- Without options, parse gets the source alone, as before options existed
 		if options == nil then
@@ -67,6 +84,7 @@ local function createParser(config: ParserConfig?): Parser
 		end
 		return pcall(parser.parse, source, options)
 	end
+
 	return parser
 end
 

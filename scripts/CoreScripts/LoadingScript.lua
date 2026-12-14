@@ -13,6 +13,15 @@ local numArgs = select("#", ...)
 if PLACE_ID_FROM_ENGINE <= 0 and numArgs > 0 then
 	PLACE_ID_FROM_ENGINE = select(1, ...)
 end
+local FFlagLoadingScreenSharedUniverseId =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagLoadingScreenSharedUniverseId
+local FFlagGameJoinRatingDisplayController =
+	require(CorePackages.Workspace.Packages.ProgressLoading.FFlagGameJoinRatingDisplayController)
+local SHOWED_MATURITY_RATING = if FFlagGameJoinRatingDisplayController
+	then numArgs >= 2 and select(2, ...) == true
+	else nil
+local universeIdArg = if FFlagLoadingScreenSharedUniverseId and numArgs >= 3 then select(3, ...) else nil
+local UNIVERSE_ID_HINT = if type(universeIdArg) == "number" and universeIdArg > 0 then universeIdArg else nil
 
 local FFlagEnableExperienceGenericChallengeRenderingOnLoadingScript = game:DefineFastFlag("EnableExperienceGenericChallengeRenderingOnLoadingScript", false)
 
@@ -39,4 +48,9 @@ end
 local TARGET_EXPERIENCE_REFRESH_RATE = 72
 
 local loadingScript = require(CorePackages.Workspace.Packages.ExperienceLoadingScript).loadingScript
-coroutine.wrap(loadingScript)(PLACE_ID_FROM_ENGINE, TARGET_EXPERIENCE_REFRESH_RATE)
+coroutine.wrap(loadingScript)(
+	PLACE_ID_FROM_ENGINE,
+	TARGET_EXPERIENCE_REFRESH_RATE,
+	UNIVERSE_ID_HINT,
+	SHOWED_MATURITY_RATING
+)

@@ -19,7 +19,11 @@ local function sendEventToTelemetryV2(props: Props)
 		links = "https://github.rbx.com/Roblox/proto-schemas/pull/5803",
 	}
 
-	local standardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo"}
+	local standardizedFields: { Enum.TelemetryStandardizedField } = {
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+	}
 	local customFields = {
 		integration_id = props.integrationId,
 		is_toggle_on = tostring(props.isToggleOn),
@@ -27,7 +31,7 @@ local function sendEventToTelemetryV2(props: Props)
 	}
 
 	if EngineFeatureTelemetryServicePlaySessionInfoEnabled then
-		table.insert(standardizedFields, "addPlaySessionId")
+		table.insert(standardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
 		customFields["playsessionid"] = AnalyticsService:GetPlaySessionId()
 	end

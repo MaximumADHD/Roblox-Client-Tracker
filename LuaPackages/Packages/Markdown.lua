@@ -14,6 +14,7 @@ export type MarkdownViewerProps = Package.MarkdownViewerProps
 export type MarkdownRendererPropsType = Package.MarkdownRendererPropsType
 export type TextStyles = Package.TextStyles
 export type CodeStyles = Package.CodeStyles
+export type RecycledInlineElement = Package.RecycledInlineElement
 export type LinkCallbackType = Package.LinkCallbackType
 export type ParserDocument = Package.ParserDocument
 export type ParserNode = Package.ParserNode

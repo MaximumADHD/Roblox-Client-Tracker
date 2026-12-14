@@ -55,11 +55,15 @@ function ReactPageAnalytics.new(): ReactPageAnalytics
 end
 
 function ReactPageAnalytics:_logEventWithStandardizedFields(eventConfig: TelemetryEventConfig, ctx: string, customFields: { [string]: unknown }?)
-	local standardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo"}
+	local standardizedFields: { Enum.TelemetryStandardizedField } = {
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+	}
 	local eventCustomFields: { [string]: unknown } = customFields or {}
 
 	if EngineFeatureTelemetryServicePlaySessionInfoEnabled then
-		table.insert(standardizedFields, "addPlaySessionId")
+		table.insert(standardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
 		eventCustomFields.playsessionid = AnalyticsService:GetPlaySessionId()
 	end

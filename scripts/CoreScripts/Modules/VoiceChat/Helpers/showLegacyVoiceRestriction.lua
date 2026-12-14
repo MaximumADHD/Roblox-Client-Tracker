@@ -53,7 +53,7 @@ local function showLegacyVoiceRestriction(props: Props)
 		nudgeUserId, nudgeSessionId = manager:GetNudgeAnalyticsData()
 	end
 
-	local detail = buildLegacyVoiceRestrictionDetail({
+	local detail, disclaimerVariant: UFR.DisclaimerVariant? = buildLegacyVoiceRestrictionDetail({
 		settings = settings,
 		userId = userId,
 		now = DateTime.now().UnixTimestamp,
@@ -115,6 +115,7 @@ local function showLegacyVoiceRestriction(props: Props)
 		onShown = onShown,
 		onDismiss = onDismiss,
 		onAppeal = if restrictionType == "Nudge" or restrictionType == "NudgeBan" then onAppeal else nil,
+		disclaimerVariant = disclaimerVariant,
 	})
 end
 

@@ -4,6 +4,9 @@ local Packages = Foundation.Parent
 local React = require(Packages.React)
 local ReactUtils = require(Packages.ReactUtils)
 
+local ActionAffordance = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceAction = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariant = require(Foundation.Enums.ActionAffordanceVariant)
 local AlertActions = require(Foundation.Components.AlertActions)
 local AlertConstants = require(Foundation.Components.AlertActions.AlertConstants)
 local AlertSeverity = require(Foundation.Enums.AlertSeverity)
@@ -11,6 +14,7 @@ local BuilderIcons = require(Packages.BuilderIcons)
 local CloseAffordance = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariant = require(Foundation.Enums.CloseAffordanceVariant)
 local ControlState = require(Foundation.Enums.ControlState)
+local Flags = require(Foundation.Utility.Flags)
 local Icon = require(Foundation.Components.Icon)
 local IconSize = require(Foundation.Enums.IconSize)
 local InputSize = require(Foundation.Enums.InputSize)
@@ -133,13 +137,22 @@ local function FeedbackAlert(feedbackAlertProps: FeedbackAlertProps, ref: React.
 						else nil,
 				}),
 				Close = if props.onClose ~= nil
-					then React.createElement(CloseAffordance, {
-						onActivated = props.onClose,
-						size = InputSize.XSmall,
-						variant = CloseAffordanceVariant.Utility,
-						LayoutOrder = 3,
-						testId = `{props.testId}--close`,
-					})
+					then if Flags.FoundationDeprecateCloseAffordance
+						then React.createElement(ActionAffordance, {
+							onActivated = props.onClose,
+							action = ActionAffordanceAction.Dismiss,
+							size = InputSize.XSmall,
+							variant = ActionAffordanceVariant.Utility,
+							LayoutOrder = 3,
+							testId = `{props.testId}--close`,
+						})
+						else React.createElement(CloseAffordance, {
+							onActivated = props.onClose,
+							size = InputSize.XSmall,
+							variant = CloseAffordanceVariant.Utility,
+							LayoutOrder = 3,
+							testId = `{props.testId}--close`,
+						})
 					else nil,
 			}),
 			Description = if props.description

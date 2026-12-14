@@ -1,9 +1,10 @@
 -- Flattens blocks into a renderer TextBlock (QUOTE, LIST_ITEM), which shows only inline content
 -- (Elvis, 2026-10-07: quotes and list items holding blocks are flattened for now). Each block
 -- becomes one or more lines: a paragraph or heading its inline content, a code block one TEXT per
--- line, an HTML block its literal, a thematic break "---", and a list its items' blocks, each one
--- or more lines, the first starting with the item's marker as text, indented two spaces per
--- nesting level; an item's later blocks are separated by one BREAK. Lines are separated by a
+-- line, an HTML block its literal, a thematic break "---", a table one line per row (its cells'
+-- plain text joined by " | "), and a list its items' blocks, each one or more lines, the first
+-- starting with the item's marker as text, indented two spaces per nesting level; an item's later
+-- blocks are separated by one BREAK. Lines are separated by a
 -- BREAK; the blocks given, and those directly in a nested quote, are separated by two, the way a
 -- blank quote line separated paragraphs in the existing parser. Content already in the target
 -- counts as an earlier block, so appending to it starts with two BREAKs. A block that draws
@@ -17,8 +18,10 @@ local Packages = Root.Parent
 local Children = require(script.Parent.Children)
 local CommonMark = require(Packages.CommonMark)
 local ListMarkers = require(script.Parent.ListMarkers)
+local PlainText = require(script.Parent.PlainText)
 local Registry = require(script.Parent.Registry)
 local RendererNodes = require(script.Parent.RendererNodes)
+local TableKind = require(script.Parent.Tables.TableKind)
 local Types = require(Root.Types)
 
 type ParserNode = CommonMark.Node
@@ -60,6 +63,33 @@ local function codeLines(literal: string?): { string }
 		code = string.sub(code, 1, -2)
 	end
 	return string.split(code, "\n")
+end
+
+-- One line of cell text per row; a row with no text draws nothing, so it is left out. A pipe in a
+-- cell is escaped so it isn't taken for a boundary between cells.
+local function tableRows(registry: Registry, table_: ParserNode): { string }
+	local rows: { string } = {}
+	local section = table_:getFirstChild()
+	while section ~= nil do
+		local row = section:getFirstChild()
+		while row ~= nil do
+			local cells: { string } = {}
+			local hasText = false
+			local cell = row:getFirstChild()
+			while cell ~= nil do
+				local text = string.gsub(PlainText(registry, cell), "\n", " ")
+				hasText = hasText or text ~= ""
+				table.insert(cells, (string.gsub(text, "|", "\\|")))
+				cell = cell:getNext()
+			end
+			if hasText then
+				table.insert(rows, table.concat(cells, " | "))
+			end
+			row = row:getNext()
+		end
+		section = section:getNext()
+	end
+	return rows
 end
 
 -- Pushes entries so that they pop in the order given.
@@ -181,6 +211,23 @@ function FlattenBlocks.resume(f: Flattening): ({ ParserNode }?, ParserNode?)
 				RendererNodes.appendText(out, literal)
 			end
 			endLine(f, line)
+		elseif kind == TableKind.TableBlock then
+			local rowEntry = entry
+			local drewRow = false
+			for _, rowText in tableRows(f._registry, block) do
+				local line = beginLine(f, rowEntry)
+				RendererNodes.appendText(out, rowText)
+				endLine(f, line)
+				if not drewRow then
+					drewRow = true
+					rowEntry = table.clone(entry)
+					rowEntry.separator = "line"
+					rowEntry.prefix = nil
+				end
+			end
+			if not drewRow then
+				endLine(f, beginLine(f, entry))
+			end
 		elseif kind == "ThematicBreak" then
 			local line = beginLine(f, entry)
 			RendererNodes.appendText(out, "---")
