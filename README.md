@@ -8,7 +8,11 @@
 
 # What is this?
 
-The **Roblox Client Tracker** is an unofficial change tracker which aims to provide detailed difflogs for changes to Roblox's engine. It generates information by datamining builds of Roblox Studio retrieved from their CDN, using various publicly discovered developer channels of Roblox. The data that is analyzed and presented in this repository is generated using publicly reverse engineered Roblox protocols and file formats.
+The **Roblox Client Tracker** is an **unofficial** change tracker which aims to provide detailed diff-logs for changes to Roblox's engine. It generates information by datamining builds of Roblox Studio retrieved from their CDN. The data that is analyzed and presented in this repository is generated using publicly reverse engineered Roblox protocols and file formats. 
+
+The original goal of this project was to fill the information void on product changes, back when Roblox was slow to communicate updates. Nowadays, it’s used to give power users a heads up on what’s actively being changed and added to the engine.
+
+**Roblox Client Tracker is not directly associated with, or operated by, Roblox Corporation.** Any storage of assets and code owned by Roblox in this repository are mirrors of content derived from Roblox Studio for the purposes of diffing. Branding is creatively remixed in what the author of this project believes is in good taste (while begrudgingly acknowledging it does not hold legal merit 😔)
 
 # Source Code
 
