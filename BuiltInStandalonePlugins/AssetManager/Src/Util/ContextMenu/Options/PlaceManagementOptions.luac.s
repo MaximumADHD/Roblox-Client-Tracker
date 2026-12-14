@@ -247,65 +247,65 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Src"]
-       18 GETTABLEKS                       R3 R3 K8 ["Resources"]
-       20 GETTABLEKS                       R3 R3 K9 ["Constants"]
+       11 GETTABLEKS                       R2 R2 K7 ["Resources"]
+       13 GETTABLEKS                       R2 R2 K8 ["Constants"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K6 ["Src"]
+       20 GETTABLEKS                       R3 R3 K9 ["Types"]
        22 CALL                             R2 1 1
        23 GETIMPORT                        R3 K5 [require]
        25 GETTABLEKS                       R4 R0 K6 ["Src"]
        27 GETTABLEKS                       R4 R4 K10 ["Util"]
-       29 GETTABLEKS                       R4 R4 K11 ["Dialogs"]
-       31 GETTABLEKS                       R4 R4 K12 ["openConfirmPlaceRemoval"]
+       29 GETTABLEKS                       R4 R4 K11 ["PlaceManagement"]
+       31 GETTABLEKS                       R4 R4 K12 ["addNewPlace"]
        33 CALL                             R3 1 1
        34 GETIMPORT                        R4 K5 [require]
        36 GETTABLEKS                       R5 R0 K6 ["Src"]
        38 GETTABLEKS                       R5 R5 K10 ["Util"]
-       40 GETTABLEKS                       R5 R5 K13 ["PlaceManagement"]
-       42 GETTABLEKS                       R5 R5 K14 ["addNewPlace"]
+       40 GETTABLEKS                       R5 R5 K13 ["Dialogs"]
+       42 GETTABLEKS                       R5 R5 K14 ["openConfirmPlaceRemoval"]
        44 CALL                             R4 1 1
        45 DUPCLOSURE                       R5 K15 [PROTO_0]
-       46 CAPTURE                          VAL R2
+       46 CAPTURE                          VAL R1
        47 DUPCLOSURE                       R6 K16 [PROTO_1]
-       48 CAPTURE                          VAL R1
+       48 CAPTURE                          VAL R2
        49 DUPTABLE                         R7 K23 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "AddNewPlace", ["OnItemClicked"], ["ShouldRender"]}]
        50 DUPCLOSURE                       R8 K24 [PROTO_2]
-       51 CAPTURE                          VAL R4
+       51 CAPTURE                          VAL R3
        52 SETTABLEKS                       R8 R7 K21 ["OnItemClicked"]
        54 DUPCLOSURE                       R8 K25 [PROTO_3]
-       55 CAPTURE                          VAL R1
+       55 CAPTURE                          VAL R2
        56 SETTABLEKS                       R8 R7 K22 ["ShouldRender"]
        58 DUPTABLE                         R8 K27 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "OpenFolder", ["OnItemClicked"], ["ShouldRender"]}]
        59 DUPCLOSURE                       R9 K28 [PROTO_4]
-       60 CAPTURE                          VAL R1
+       60 CAPTURE                          VAL R2
        61 SETTABLEKS                       R9 R8 K21 ["OnItemClicked"]
        63 DUPCLOSURE                       R9 K29 [PROTO_5]
-       64 CAPTURE                          VAL R1
+       64 CAPTURE                          VAL R2
        65 SETTABLEKS                       R9 R8 K22 ["ShouldRender"]
        67 DUPTABLE                         R9 K31 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Rename", ["OnItemClicked"], ["ShouldRender"]}]
        68 DUPCLOSURE                       R10 K32 [PROTO_6]
-       69 CAPTURE                          VAL R1
+       69 CAPTURE                          VAL R2
        70 SETTABLEKS                       R10 R9 K21 ["OnItemClicked"]
        72 DUPCLOSURE                       R10 K33 [PROTO_7]
-       73 CAPTURE                          VAL R1
+       73 CAPTURE                          VAL R2
        74 SETTABLEKS                       R10 R9 K22 ["ShouldRender"]
        76 DUPTABLE                         R10 K35 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ViewPlaceHistory", ["OnItemClicked"], ["ShouldRender"]}]
        77 DUPCLOSURE                       R11 K36 [PROTO_8]
-       78 CAPTURE                          VAL R1
+       78 CAPTURE                          VAL R2
        79 CAPTURE                          VAL R5
        80 SETTABLEKS                       R11 R10 K21 ["OnItemClicked"]
        82 DUPCLOSURE                       R11 K37 [PROTO_9]
-       83 CAPTURE                          VAL R1
+       83 CAPTURE                          VAL R2
        84 SETTABLEKS                       R11 R10 K22 ["ShouldRender"]
        86 DUPTABLE                         R11 K39 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "RemoveFromExperience", ["OnItemClicked"], ["ShouldRender"]}]
        87 DUPCLOSURE                       R12 K40 [PROTO_10]
-       88 CAPTURE                          VAL R1
-       89 CAPTURE                          VAL R3
+       88 CAPTURE                          VAL R2
+       89 CAPTURE                          VAL R4
        90 SETTABLEKS                       R12 R11 K21 ["OnItemClicked"]
        92 DUPCLOSURE                       R12 K41 [PROTO_11]
-       93 CAPTURE                          VAL R1
+       93 CAPTURE                          VAL R2
        94 SETTABLEKS                       R12 R11 K22 ["ShouldRender"]
        96 NEWTABLE                         R12 0 5
        98 MOVE                             R13 R8

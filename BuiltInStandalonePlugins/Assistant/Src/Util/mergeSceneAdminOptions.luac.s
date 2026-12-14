@@ -6,76 +6,76 @@ PROTO_0:
         5 RETURN                           R0 -1
 
 PROTO_1:
-        0 NEWCLOSURE                       R2 P0
-        1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          VAL R0
-        3 FASTPCALL                        pcall 1 ; [+2]
-        4 GETIMPORT                        R1 K1 [pcall]
-        6 CALL                             R1 1 2
-        7 JUMPIFNOT                        R1 ; [+8]
-        8 FASTCALL1                        TYPEOF R2 ; [+3]
-        9 MOVE                             R4 R2
-       10 GETIMPORT                        R3 K3 [typeof]
-       12 CALL                             R3 1 1
-       13 JUMPIFNOTEQKS                    R3 K4 ["table"] ; [+2]
-       15 RETURN                           R2 1
-       16 LOADNIL                          R3
-       17 RETURN                           R3 1
+        0 JUMPIFEQKNIL                     R0 ; [+3]
+        2 JUMPIFNOTEQKS                    R0 K0 [""] ; [+3]
+        4 LOADNIL                          R1
+        5 RETURN                           R1 1
+        6 NEWCLOSURE                       R2 P0
+        7 CAPTURE                          UPVAL U0
+        8 CAPTURE                          VAL R0
+        9 FASTPCALL                        pcall 1 ; [+2]
+       10 GETIMPORT                        R1 K2 [pcall]
+       12 CALL                             R1 1 2
+       13 JUMPIFNOT                        R1 ; [+8]
+       14 FASTCALL1                        TYPEOF R2 ; [+3]
+       15 MOVE                             R4 R2
+       16 GETIMPORT                        R3 K4 [typeof]
+       18 CALL                             R3 1 1
+       19 JUMPIFNOTEQKS                    R3 K5 ["table"] ; [+2]
+       21 RETURN                           R2 1
+       22 LOADNIL                          R3
+       23 RETURN                           R3 1
 
 PROTO_2:
-        0 JUMPIFEQKS                       R1 K0 [""] ; [+3]
-        2 MOVE                             R2 R1
-        3 JUMP                             ; [+1]
+        0 JUMPIFEQKNIL                     R0 ; [+3]
+        2 JUMPIFNOTEQKS                    R0 K0 [""] ; [+3]
         4 LOADNIL                          R2
-        5 JUMPIFEQKNIL                     R0 ; [+3]
-        7 JUMPIFNOTEQKS                    R0 K0 [""] ; [+2]
-        9 RETURN                           R2 1
-       10 JUMPIFNOTEQKNIL                  R2 ; [+2]
-       12 RETURN                           R0 1
-       13 NEWCLOSURE                       R5 P0
-       14 CAPTURE                          UPVAL U0
-       15 CAPTURE                          VAL R0
-       16 FASTPCALL                        pcall 1 ; [+2]
-       17 GETIMPORT                        R4 K2 [pcall]
-       19 CALL                             R4 1 2
-       20 JUMPIFNOT                        R4 ; [+9]
-       21 FASTCALL1                        TYPEOF R5 ; [+3]
-       22 MOVE                             R7 R5
-       23 GETIMPORT                        R6 K4 [typeof]
-       25 CALL                             R6 1 1
-       26 JUMPIFNOTEQKS                    R6 K5 ["table"] ; [+3]
-       28 MOVE                             R3 R5
-       29 JUMP                             ; [+1]
-       30 LOADNIL                          R3
-       31 NEWCLOSURE                       R6 P0
-       32 CAPTURE                          UPVAL U0
-       33 CAPTURE                          VAL R2
-       34 FASTPCALL                        pcall 1 ; [+2]
-       35 GETIMPORT                        R5 K2 [pcall]
-       37 CALL                             R5 1 2
-       38 JUMPIFNOT                        R5 ; [+9]
-       39 FASTCALL1                        TYPEOF R6 ; [+3]
-       40 MOVE                             R8 R6
-       41 GETIMPORT                        R7 K4 [typeof]
-       43 CALL                             R7 1 1
-       44 JUMPIFNOTEQKS                    R7 K5 ["table"] ; [+3]
-       46 MOVE                             R4 R6
-       47 JUMP                             ; [+1]
-       48 LOADNIL                          R4
-       49 JUMPIFEQKNIL                     R3 ; [+3]
-       51 JUMPIFNOTEQKNIL                  R4 ; [+2]
-       53 RETURN                           R0 1
-       54 MOVE                             R5 R3
-       55 LOADNIL                          R6
-       56 LOADNIL                          R7
-       57 FORGPREP                         R5
-       58 SETTABLE                         R9 R4 R8
-       59 FORGLOOP                         R5 2 ; [-2]
-       61 GETUPVAL                         R5 0
-       62 MOVE                             R7 R4
-       63 NAMECALL                         R5 R5 K6 ["JSONEncode"]
-       65 CALL                             R5 2 -1
-       66 RETURN                           R5 -1
+        5 JUMP                             ; [+18]
+        6 NEWCLOSURE                       R4 P0
+        7 CAPTURE                          UPVAL U0
+        8 CAPTURE                          VAL R0
+        9 FASTPCALL                        pcall 1 ; [+2]
+       10 GETIMPORT                        R3 K2 [pcall]
+       12 CALL                             R3 1 2
+       13 JUMPIFNOT                        R3 ; [+9]
+       14 FASTCALL1                        TYPEOF R4 ; [+3]
+       15 MOVE                             R6 R4
+       16 GETIMPORT                        R5 K4 [typeof]
+       18 CALL                             R5 1 1
+       19 JUMPIFNOTEQKS                    R5 K5 ["table"] ; [+3]
+       21 MOVE                             R2 R4
+       22 JUMP                             ; [+1]
+       23 LOADNIL                          R2
+       24 JUMPIFEQKNIL                     R1 ; [+3]
+       26 JUMPIFNOTEQKS                    R1 K0 [""] ; [+3]
+       28 LOADNIL                          R3
+       29 JUMP                             ; [+18]
+       30 NEWCLOSURE                       R5 P0
+       31 CAPTURE                          UPVAL U0
+       32 CAPTURE                          VAL R1
+       33 FASTPCALL                        pcall 1 ; [+2]
+       34 GETIMPORT                        R4 K2 [pcall]
+       36 CALL                             R4 1 2
+       37 JUMPIFNOT                        R4 ; [+9]
+       38 FASTCALL1                        TYPEOF R5 ; [+3]
+       39 MOVE                             R7 R5
+       40 GETIMPORT                        R6 K4 [typeof]
+       42 CALL                             R6 1 1
+       43 JUMPIFNOTEQKS                    R6 K5 ["table"] ; [+3]
+       45 MOVE                             R3 R5
+       46 JUMP                             ; [+1]
+       47 LOADNIL                          R3
+       48 JUMPIFEQKNIL                     R2 ; [+3]
+       50 JUMPIFNOTEQKNIL                  R3 ; [+3]
+       52 OR                               R4 R2 R3
+       53 RETURN                           R4 1
+       54 MOVE                             R4 R2
+       55 LOADNIL                          R5
+       56 LOADNIL                          R6
+       57 FORGPREP                         R4
+       58 SETTABLE                         R8 R3 R7
+       59 FORGLOOP                         R4 2 ; [-2]
+       61 RETURN                           R3 1
 
 MAIN:
         0 PREPVARARGS                      0

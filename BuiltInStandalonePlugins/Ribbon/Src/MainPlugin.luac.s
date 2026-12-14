@@ -844,7 +844,17 @@ PROTO_29:
       632 MOVE                             R25 R22
       633 CALL                             R23 2 1
       634 SETTABLEKS                       R23 R0 K126 ["controlSignalStore"]
-      636 RETURN                           R0 0
+      636 GETUPVAL                         R24 25
+      637 CALL                             R24 0 1
+      638 JUMPIFNOT                        R24 ; [+6]
+      639 GETUPVAL                         R23 26
+      640 GETTABLEKS                       R23 R23 K127 ["create"]
+      642 MOVE                             R24 R2
+      643 CALL                             R23 1 1
+      644 JUMP                             ; [+1]
+      645 LOADNIL                          R23
+      646 SETTABLEKS                       R23 R0 K128 ["teamTestsApi"]
+      648 RETURN                           R0 0
 
 PROTO_30:
         0 GETUPVAL                         R0 0
@@ -1079,189 +1089,225 @@ PROTO_36:
        19 GETTABLEKS                       R1 R0 K4 ["controlSignalStore"]
        21 NAMECALL                         R1 R1 K5 ["destroy"]
        23 CALL                             R1 1 0
-       24 RETURN                           R0 0
+       24 GETTABLEKS                       R1 R0 K6 ["teamTestsApi"]
+       26 JUMPIFNOT                        R1 ; [+5]
+       27 GETTABLEKS                       R1 R0 K6 ["teamTestsApi"]
+       29 GETTABLEKS                       R1 R1 K5 ["destroy"]
+       31 CALL                             R1 0 0
+       32 RETURN                           R0 0
 
 PROTO_37:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R0 K1 ["state"]
         4 GETTABLEKS                       R3 R1 K2 ["Plugin"]
-        6 DUPTABLE                         R4 K7 [{"Surface", "AddTools", "ManageTabs", "SystemMenu"}]
+        6 DUPTABLE                         R4 K8 [{"Surface", "AddTools", "ManageTabs", "CameraControlsTooltip", "SystemMenu"}]
         7 GETUPVAL                         R5 0
-        8 GETTABLEKS                       R5 R5 K8 ["createElement"]
+        8 GETTABLEKS                       R5 R5 K9 ["createElement"]
        10 GETUPVAL                         R6 1
-       11 DUPTABLE                         R7 K24 [{"CustomTools", "Design", "Expanded", "Floating", "FloatingDesign", "OnResize", "OnUncoveredRectsChange", "IsSystemMenuInWindow", "OpenFloating", "CancelOpenFloating", "ToggleFloating", "ShowLabels", "ShowFloating", "Plugin", "PluginUri", "Scale"}]
-       12 GETTABLEKS                       R8 R2 K25 ["customTools"]
-       14 SETTABLEKS                       R8 R7 K9 ["CustomTools"]
-       16 GETTABLEKS                       R8 R0 K26 ["design"]
-       18 SETTABLEKS                       R8 R7 K10 ["Design"]
-       20 GETTABLEKS                       R8 R2 K27 ["expanded"]
-       22 SETTABLEKS                       R8 R7 K11 ["Expanded"]
-       24 GETTABLEKS                       R8 R1 K12 ["Floating"]
-       26 SETTABLEKS                       R8 R7 K12 ["Floating"]
-       28 GETTABLEKS                       R8 R0 K28 ["floatingDesign"]
-       30 SETTABLEKS                       R8 R7 K13 ["FloatingDesign"]
-       32 GETTABLEKS                       R8 R0 K29 ["onResize"]
-       34 SETTABLEKS                       R8 R7 K14 ["OnResize"]
-       36 GETTABLEKS                       R8 R0 K15 ["OnUncoveredRectsChange"]
-       38 SETTABLEKS                       R8 R7 K15 ["OnUncoveredRectsChange"]
+       11 DUPTABLE                         R7 K25 [{"CustomTools", "Design", "Expanded", "Floating", "FloatingDesign", "OnResize", "OnUncoveredRectsChange", "IsSystemMenuInWindow", "OpenFloating", "CancelOpenFloating", "ToggleFloating", "ShowLabels", "ShowFloating", "Plugin", "PluginUri", "Scale"}]
+       12 GETTABLEKS                       R8 R2 K26 ["customTools"]
+       14 SETTABLEKS                       R8 R7 K10 ["CustomTools"]
+       16 GETTABLEKS                       R8 R0 K27 ["design"]
+       18 SETTABLEKS                       R8 R7 K11 ["Design"]
+       20 GETTABLEKS                       R8 R2 K28 ["expanded"]
+       22 SETTABLEKS                       R8 R7 K12 ["Expanded"]
+       24 GETTABLEKS                       R8 R1 K13 ["Floating"]
+       26 SETTABLEKS                       R8 R7 K13 ["Floating"]
+       28 GETTABLEKS                       R8 R0 K29 ["floatingDesign"]
+       30 SETTABLEKS                       R8 R7 K14 ["FloatingDesign"]
+       32 GETTABLEKS                       R8 R0 K30 ["onResize"]
+       34 SETTABLEKS                       R8 R7 K15 ["OnResize"]
+       36 GETTABLEKS                       R8 R0 K16 ["OnUncoveredRectsChange"]
+       38 SETTABLEKS                       R8 R7 K16 ["OnUncoveredRectsChange"]
        40 GETUPVAL                         R9 2
        41 CALL                             R9 0 1
        42 JUMPIFNOT                        R9 ; [+7]
-       43 GETTABLEKS                       R9 R1 K30 ["SystemMenuWidget"]
+       43 GETTABLEKS                       R9 R1 K31 ["SystemMenuWidget"]
        45 JUMPIFNOTEQKNIL                  R9 ; [+2]
        47 LOADB                            R8 0 +1
        48 LOADB                            R8 1
        49 JUMP                             ; [+1]
        50 LOADNIL                          R8
-       51 SETTABLEKS                       R8 R7 K16 ["IsSystemMenuInWindow"]
-       53 GETTABLEKS                       R8 R0 K31 ["openFloating"]
-       55 SETTABLEKS                       R8 R7 K17 ["OpenFloating"]
+       51 SETTABLEKS                       R8 R7 K17 ["IsSystemMenuInWindow"]
+       53 GETTABLEKS                       R8 R0 K32 ["openFloating"]
+       55 SETTABLEKS                       R8 R7 K18 ["OpenFloating"]
        57 GETUPVAL                         R9 3
        58 CALL                             R9 0 1
        59 JUMPIFNOT                        R9 ; [+3]
-       60 GETTABLEKS                       R8 R0 K32 ["cancelOpenFloating"]
+       60 GETTABLEKS                       R8 R0 K33 ["cancelOpenFloating"]
        62 JUMP                             ; [+1]
        63 LOADNIL                          R8
-       64 SETTABLEKS                       R8 R7 K18 ["CancelOpenFloating"]
-       66 GETTABLEKS                       R8 R0 K33 ["toggleFloating"]
-       68 SETTABLEKS                       R8 R7 K19 ["ToggleFloating"]
-       70 GETTABLEKS                       R8 R2 K34 ["showLabels"]
-       72 SETTABLEKS                       R8 R7 K20 ["ShowLabels"]
-       74 GETTABLEKS                       R8 R2 K35 ["showFloating"]
-       76 SETTABLEKS                       R8 R7 K21 ["ShowFloating"]
+       64 SETTABLEKS                       R8 R7 K19 ["CancelOpenFloating"]
+       66 GETTABLEKS                       R8 R0 K34 ["toggleFloating"]
+       68 SETTABLEKS                       R8 R7 K20 ["ToggleFloating"]
+       70 GETTABLEKS                       R8 R2 K35 ["showLabels"]
+       72 SETTABLEKS                       R8 R7 K21 ["ShowLabels"]
+       74 GETTABLEKS                       R8 R2 K36 ["showFloating"]
+       76 SETTABLEKS                       R8 R7 K22 ["ShowFloating"]
        78 SETTABLEKS                       R3 R7 K2 ["Plugin"]
-       80 GETTABLEKS                       R8 R0 K36 ["pluginUri"]
-       82 SETTABLEKS                       R8 R7 K22 ["PluginUri"]
-       84 GETTABLEKS                       R8 R2 K37 ["scale"]
-       86 SETTABLEKS                       R8 R7 K23 ["Scale"]
+       80 GETTABLEKS                       R8 R0 K37 ["pluginUri"]
+       82 SETTABLEKS                       R8 R7 K23 ["PluginUri"]
+       84 GETTABLEKS                       R8 R2 K38 ["scale"]
+       86 SETTABLEKS                       R8 R7 K24 ["Scale"]
        88 CALL                             R5 2 1
        89 SETTABLEKS                       R5 R4 K3 ["Surface"]
        91 GETUPVAL                         R5 0
-       92 GETTABLEKS                       R5 R5 K8 ["createElement"]
+       92 GETTABLEKS                       R5 R5 K9 ["createElement"]
        94 GETUPVAL                         R6 4
-       95 DUPTABLE                         R7 K39 [{"ActiveTabIdentifier", "CustomTools"}]
-       96 GETTABLEKS                       R9 R2 K40 ["activeTab"]
+       95 DUPTABLE                         R7 K40 [{"ActiveTabIdentifier", "CustomTools"}]
+       96 GETTABLEKS                       R9 R2 K41 ["activeTab"]
        98 JUMPIFNOT                        R9 ; [+5]
-       99 GETTABLEKS                       R8 R2 K40 ["activeTab"]
-      101 GETTABLEKS                       R8 R8 K41 ["Identifier"]
+       99 GETTABLEKS                       R8 R2 K41 ["activeTab"]
+      101 GETTABLEKS                       R8 R8 K42 ["Identifier"]
       103 JUMP                             ; [+1]
       104 LOADNIL                          R8
-      105 SETTABLEKS                       R8 R7 K38 ["ActiveTabIdentifier"]
-      107 GETTABLEKS                       R8 R2 K25 ["customTools"]
-      109 SETTABLEKS                       R8 R7 K9 ["CustomTools"]
+      105 SETTABLEKS                       R8 R7 K39 ["ActiveTabIdentifier"]
+      107 GETTABLEKS                       R8 R2 K26 ["customTools"]
+      109 SETTABLEKS                       R8 R7 K10 ["CustomTools"]
       111 CALL                             R5 2 1
       112 SETTABLEKS                       R5 R4 K4 ["AddTools"]
       114 GETUPVAL                         R5 0
-      115 GETTABLEKS                       R5 R5 K8 ["createElement"]
+      115 GETTABLEKS                       R5 R5 K9 ["createElement"]
       117 GETUPVAL                         R6 5
       118 CALL                             R5 1 1
       119 SETTABLEKS                       R5 R4 K5 ["ManageTabs"]
-      121 GETTABLEKS                       R6 R1 K30 ["SystemMenuWidget"]
-      123 JUMPIFNOT                        R6 ; [+42]
-      124 GETUPVAL                         R5 6
-      125 GETTABLEKS                       R5 R5 K42 ["createPortal"]
-      127 GETUPVAL                         R6 0
-      128 GETTABLEKS                       R6 R6 K8 ["createElement"]
-      130 GETUPVAL                         R7 7
-      131 DUPTABLE                         R8 K46 [{"onStyleSheetChange", "overlayGui", "plugin"}]
-      132 GETTABLEKS                       R9 R0 K47 ["onFoundationStyleSheetChange"]
-      134 SETTABLEKS                       R9 R8 K43 ["onStyleSheetChange"]
-      136 GETTABLEKS                       R9 R1 K30 ["SystemMenuWidget"]
-      138 SETTABLEKS                       R9 R8 K44 ["overlayGui"]
-      140 SETTABLEKS                       R3 R8 K45 ["plugin"]
-      142 DUPTABLE                         R9 K49 [{"Menu"}]
-      143 GETUPVAL                         R10 0
-      144 GETTABLEKS                       R10 R10 K8 ["createElement"]
-      146 GETUPVAL                         R11 8
-      147 DUPTABLE                         R12 K51 [{"Plugin", "OnUncoveredRectsChange", "IsSystemMenuVisible"}]
-      148 SETTABLEKS                       R3 R12 K2 ["Plugin"]
-      150 GETTABLEKS                       R13 R0 K15 ["OnUncoveredRectsChange"]
-      152 SETTABLEKS                       R13 R12 K15 ["OnUncoveredRectsChange"]
-      154 GETTABLEKS                       R13 R1 K50 ["IsSystemMenuVisible"]
-      156 SETTABLEKS                       R13 R12 K50 ["IsSystemMenuVisible"]
-      158 CALL                             R10 2 1
-      159 SETTABLEKS                       R10 R9 K48 ["Menu"]
-      161 CALL                             R6 3 1
-      162 GETTABLEKS                       R7 R1 K30 ["SystemMenuWidget"]
-      164 CALL                             R5 2 1
-      165 JUMP                             ; [+1]
-      166 LOADNIL                          R5
-      167 SETTABLEKS                       R5 R4 K6 ["SystemMenu"]
-      169 GETUPVAL                         R5 9
-      170 GETTABLEKS                       R5 R5 K52 ["provide"]
-      172 NEWTABLE                         R6 0 7
-      174 GETUPVAL                         R7 10
-      175 GETTABLEKS                       R7 R7 K53 ["new"]
-      177 MOVE                             R8 R3
-      178 CALL                             R7 1 1
-      179 GETTABLEKS                       R8 R0 K54 ["mouse"]
-      181 GETUPVAL                         R9 11
-      182 GETTABLEKS                       R9 R9 K53 ["new"]
-      184 GETTABLEKS                       R10 R1 K55 ["Widget"]
-      186 CALL                             R9 1 1
-      187 GETUPVAL                         R10 12
-      188 GETTABLEKS                       R10 R10 K53 ["new"]
-      190 GETTABLEKS                       R11 R0 K26 ["design"]
-      192 CALL                             R10 1 1
-      193 GETTABLEKS                       R11 R0 K56 ["theme"]
-      195 GETTABLEKS                       R12 R0 K57 ["localization"]
-      197 GETTABLEKS                       R13 R0 K58 ["analytics"]
-      199 SETLIST                          R6 R7 7 [1]
-      201 DUPTABLE                         R7 K60 [{"ContextStack"}]
-      202 GETUPVAL                         R8 0
-      203 GETTABLEKS                       R8 R8 K8 ["createElement"]
-      205 GETUPVAL                         R9 13
-      206 DUPTABLE                         R10 K62 [{"providers"}]
-      207 NEWTABLE                         R11 0 5
-      209 GETUPVAL                         R12 0
-      210 GETTABLEKS                       R12 R12 K8 ["createElement"]
-      212 GETUPVAL                         R13 7
-      213 DUPTABLE                         R14 K63 [{"onStyleSheetChange"}]
-      214 GETTABLEKS                       R15 R0 K47 ["onFoundationStyleSheetChange"]
-      216 SETTABLEKS                       R15 R14 K43 ["onStyleSheetChange"]
-      218 CALL                             R12 2 1
-      219 GETUPVAL                         R13 0
-      220 GETTABLEKS                       R13 R13 K8 ["createElement"]
-      222 GETUPVAL                         R14 14
-      223 GETTABLEKS                       R14 R14 K64 ["Provider"]
-      225 DUPTABLE                         R15 K66 [{"value"}]
-      226 GETTABLEKS                       R16 R0 K67 ["controlSignalStore"]
-      228 SETTABLEKS                       R16 R15 K65 ["value"]
-      230 CALL                             R13 2 1
-      231 GETUPVAL                         R14 0
-      232 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      234 GETUPVAL                         R15 15
-      235 DUPTABLE                         R16 K68 [{"CustomTools"}]
-      236 GETTABLEKS                       R17 R2 K25 ["customTools"]
-      238 SETTABLEKS                       R17 R16 K9 ["CustomTools"]
-      240 CALL                             R14 2 1
-      241 GETUPVAL                         R15 0
-      242 GETTABLEKS                       R15 R15 K8 ["createElement"]
-      244 GETUPVAL                         R16 16
-      245 GETTABLEKS                       R16 R16 K64 ["Provider"]
-      247 DUPTABLE                         R17 K66 [{"value"}]
-      248 DUPTABLE                         R18 K70 [{"mode"}]
-      249 GETTABLEKS                       R20 R2 K71 ["compactDensity"]
-      251 JUMPIFNOT                        R20 ; [+2]
-      252 LOADK                            R19 K72 ["DensityCompact"]
-      253 JUMP                             ; [+1]
-      254 LOADK                            R19 K73 ["DensityDefault"]
-      255 SETTABLEKS                       R19 R18 K69 ["mode"]
-      257 SETTABLEKS                       R18 R17 K65 ["value"]
-      259 CALL                             R15 2 1
-      260 GETUPVAL                         R16 0
-      261 GETTABLEKS                       R16 R16 K8 ["createElement"]
-      263 GETUPVAL                         R17 17
-      264 DUPTABLE                         R18 K74 [{"Plugin"}]
-      265 SETTABLEKS                       R3 R18 K2 ["Plugin"]
-      267 CALL                             R16 2 -1
-      268 SETLIST                          R11 R12 -1 [1]
-      270 SETTABLEKS                       R11 R10 K61 ["providers"]
-      272 MOVE                             R11 R4
-      273 CALL                             R8 3 1
-      274 SETTABLEKS                       R8 R7 K59 ["ContextStack"]
-      276 CALL                             R5 2 -1
-      277 RETURN                           R5 -1
+      121 GETUPVAL                         R6 6
+      122 CALL                             R6 0 1
+      123 JUMPIFNOT                        R6 ; [+24]
+      124 GETTABLEKS                       R6 R2 K28 ["expanded"]
+      126 JUMPIFNOT                        R6 ; [+21]
+      127 GETUPVAL                         R5 0
+      128 GETTABLEKS                       R5 R5 K9 ["createElement"]
+      130 GETUPVAL                         R6 7
+      131 DUPTABLE                         R7 K46 [{"Plugin", "AnchorUri", "Widget", "OnStyleSheetChange"}]
+      132 SETTABLEKS                       R3 R7 K2 ["Plugin"]
+      134 GETTABLEKS                       R8 R0 K47 ["widgetUri"]
+      136 SETTABLEKS                       R8 R7 K43 ["AnchorUri"]
+      138 GETTABLEKS                       R8 R1 K44 ["Widget"]
+      140 SETTABLEKS                       R8 R7 K44 ["Widget"]
+      142 GETTABLEKS                       R8 R0 K48 ["onFoundationStyleSheetChange"]
+      144 SETTABLEKS                       R8 R7 K45 ["OnStyleSheetChange"]
+      146 CALL                             R5 2 1
+      147 JUMP                             ; [+1]
+      148 LOADNIL                          R5
+      149 SETTABLEKS                       R5 R4 K6 ["CameraControlsTooltip"]
+      151 GETTABLEKS                       R6 R1 K31 ["SystemMenuWidget"]
+      153 JUMPIFNOT                        R6 ; [+42]
+      154 GETUPVAL                         R5 8
+      155 GETTABLEKS                       R5 R5 K49 ["createPortal"]
+      157 GETUPVAL                         R6 0
+      158 GETTABLEKS                       R6 R6 K9 ["createElement"]
+      160 GETUPVAL                         R7 9
+      161 DUPTABLE                         R8 K53 [{"onStyleSheetChange", "overlayGui", "plugin"}]
+      162 GETTABLEKS                       R9 R0 K48 ["onFoundationStyleSheetChange"]
+      164 SETTABLEKS                       R9 R8 K50 ["onStyleSheetChange"]
+      166 GETTABLEKS                       R9 R1 K31 ["SystemMenuWidget"]
+      168 SETTABLEKS                       R9 R8 K51 ["overlayGui"]
+      170 SETTABLEKS                       R3 R8 K52 ["plugin"]
+      172 DUPTABLE                         R9 K55 [{"Menu"}]
+      173 GETUPVAL                         R10 0
+      174 GETTABLEKS                       R10 R10 K9 ["createElement"]
+      176 GETUPVAL                         R11 10
+      177 DUPTABLE                         R12 K57 [{"Plugin", "OnUncoveredRectsChange", "IsSystemMenuVisible"}]
+      178 SETTABLEKS                       R3 R12 K2 ["Plugin"]
+      180 GETTABLEKS                       R13 R0 K16 ["OnUncoveredRectsChange"]
+      182 SETTABLEKS                       R13 R12 K16 ["OnUncoveredRectsChange"]
+      184 GETTABLEKS                       R13 R1 K56 ["IsSystemMenuVisible"]
+      186 SETTABLEKS                       R13 R12 K56 ["IsSystemMenuVisible"]
+      188 CALL                             R10 2 1
+      189 SETTABLEKS                       R10 R9 K54 ["Menu"]
+      191 CALL                             R6 3 1
+      192 GETTABLEKS                       R7 R1 K31 ["SystemMenuWidget"]
+      194 CALL                             R5 2 1
+      195 JUMP                             ; [+1]
+      196 LOADNIL                          R5
+      197 SETTABLEKS                       R5 R4 K7 ["SystemMenu"]
+      199 GETUPVAL                         R5 11
+      200 GETTABLEKS                       R5 R5 K58 ["provide"]
+      202 NEWTABLE                         R6 0 7
+      204 GETUPVAL                         R7 12
+      205 GETTABLEKS                       R7 R7 K59 ["new"]
+      207 MOVE                             R8 R3
+      208 CALL                             R7 1 1
+      209 GETTABLEKS                       R8 R0 K60 ["mouse"]
+      211 GETUPVAL                         R9 13
+      212 GETTABLEKS                       R9 R9 K59 ["new"]
+      214 GETTABLEKS                       R10 R1 K44 ["Widget"]
+      216 CALL                             R9 1 1
+      217 GETUPVAL                         R10 14
+      218 GETTABLEKS                       R10 R10 K59 ["new"]
+      220 GETTABLEKS                       R11 R0 K27 ["design"]
+      222 CALL                             R10 1 1
+      223 GETTABLEKS                       R11 R0 K61 ["theme"]
+      225 GETTABLEKS                       R12 R0 K62 ["localization"]
+      227 GETTABLEKS                       R13 R0 K63 ["analytics"]
+      229 SETLIST                          R6 R7 7 [1]
+      231 DUPTABLE                         R7 K65 [{"ContextStack"}]
+      232 GETUPVAL                         R8 0
+      233 GETTABLEKS                       R8 R8 K9 ["createElement"]
+      235 GETUPVAL                         R9 15
+      236 DUPTABLE                         R10 K67 [{"providers"}]
+      237 NEWTABLE                         R11 0 6
+      239 GETUPVAL                         R12 0
+      240 GETTABLEKS                       R12 R12 K9 ["createElement"]
+      242 GETUPVAL                         R13 9
+      243 DUPTABLE                         R14 K68 [{"onStyleSheetChange"}]
+      244 GETTABLEKS                       R15 R0 K48 ["onFoundationStyleSheetChange"]
+      246 SETTABLEKS                       R15 R14 K50 ["onStyleSheetChange"]
+      248 CALL                             R12 2 1
+      249 GETUPVAL                         R13 0
+      250 GETTABLEKS                       R13 R13 K9 ["createElement"]
+      252 GETUPVAL                         R14 16
+      253 GETTABLEKS                       R14 R14 K69 ["Provider"]
+      255 DUPTABLE                         R15 K71 [{"value"}]
+      256 GETTABLEKS                       R16 R0 K72 ["controlSignalStore"]
+      258 SETTABLEKS                       R16 R15 K70 ["value"]
+      260 CALL                             R13 2 1
+      261 GETUPVAL                         R14 0
+      262 GETTABLEKS                       R14 R14 K9 ["createElement"]
+      264 GETUPVAL                         R15 17
+      265 DUPTABLE                         R16 K73 [{"CustomTools"}]
+      266 GETTABLEKS                       R17 R2 K26 ["customTools"]
+      268 SETTABLEKS                       R17 R16 K10 ["CustomTools"]
+      270 CALL                             R14 2 1
+      271 GETUPVAL                         R15 0
+      272 GETTABLEKS                       R15 R15 K9 ["createElement"]
+      274 GETUPVAL                         R16 18
+      275 GETTABLEKS                       R16 R16 K69 ["Provider"]
+      277 DUPTABLE                         R17 K71 [{"value"}]
+      278 DUPTABLE                         R18 K75 [{"mode"}]
+      279 GETTABLEKS                       R20 R2 K76 ["compactDensity"]
+      281 JUMPIFNOT                        R20 ; [+2]
+      282 LOADK                            R19 K77 ["DensityCompact"]
+      283 JUMP                             ; [+1]
+      284 LOADK                            R19 K78 ["DensityDefault"]
+      285 SETTABLEKS                       R19 R18 K74 ["mode"]
+      287 SETTABLEKS                       R18 R17 K70 ["value"]
+      289 CALL                             R15 2 1
+      290 GETUPVAL                         R16 0
+      291 GETTABLEKS                       R16 R16 K9 ["createElement"]
+      293 GETUPVAL                         R17 19
+      294 DUPTABLE                         R18 K79 [{"Plugin"}]
+      295 SETTABLEKS                       R3 R18 K2 ["Plugin"]
+      297 CALL                             R16 2 1
+      298 GETTABLEKS                       R18 R0 K80 ["teamTestsApi"]
+      300 JUMPIFNOT                        R18 ; [+11]
+      301 GETUPVAL                         R17 0
+      302 GETTABLEKS                       R17 R17 K9 ["createElement"]
+      304 GETUPVAL                         R18 20
+      305 DUPTABLE                         R19 K82 [{"Api"}]
+      306 GETTABLEKS                       R20 R0 K80 ["teamTestsApi"]
+      308 SETTABLEKS                       R20 R19 K81 ["Api"]
+      310 CALL                             R17 2 1
+      311 JUMP                             ; [+1]
+      312 LOADNIL                          R17
+      313 SETLIST                          R11 R12 6 [1]
+      315 SETTABLEKS                       R11 R10 K66 ["providers"]
+      317 MOVE                             R11 R4
+      318 CALL                             R8 3 1
+      319 SETTABLEKS                       R8 R7 K64 ["ContextStack"]
+      321 CALL                             R5 2 -1
+      322 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1358,163 +1404,195 @@ MAIN:
       160 CALL                             R26 1 1
       161 GETIMPORT                        R27 K5 [require]
       163 GETTABLEKS                       R28 R0 K13 ["Src"]
-      165 GETTABLEKS                       R28 R28 K19 ["Components"]
-      167 GETTABLEKS                       R28 R28 K41 ["AddTools"]
-      169 CALL                             R27 1 1
-      170 GETIMPORT                        R28 K5 [require]
-      172 GETTABLEKS                       R29 R0 K13 ["Src"]
-      174 GETTABLEKS                       R29 R29 K19 ["Components"]
-      176 GETTABLEKS                       R29 R29 K42 ["ManageTabs"]
-      178 CALL                             R28 1 1
-      179 GETIMPORT                        R29 K5 [require]
-      181 GETTABLEKS                       R30 R0 K13 ["Src"]
-      183 GETTABLEKS                       R30 R30 K19 ["Components"]
-      185 GETTABLEKS                       R30 R30 K43 ["SystemMenu"]
-      187 CALL                             R29 1 1
-      188 GETTABLEKS                       R30 R0 K13 ["Src"]
-      190 GETTABLEKS                       R30 R30 K44 ["Resources"]
-      192 GETTABLEKS                       R30 R30 K45 ["Localization"]
-      194 GETTABLEKS                       R30 R30 K46 ["SourceStrings"]
-      196 GETTABLEKS                       R31 R0 K13 ["Src"]
-      198 GETTABLEKS                       R31 R31 K44 ["Resources"]
-      200 GETTABLEKS                       R31 R31 K45 ["Localization"]
-      202 GETTABLEKS                       R31 R31 K47 ["LocalizedStrings"]
-      204 GETTABLEKS                       R32 R17 K48 ["Design"]
-      206 GETTABLEKS                       R33 R7 K21 ["Util"]
-      208 GETTABLEKS                       R33 R33 K49 ["StudioUri"]
-      210 GETTABLEKS                       R34 R12 K21 ["Util"]
-      212 GETTABLEKS                       R34 R34 K50 ["Signal"]
-      214 GETIMPORT                        R35 K5 [require]
-      216 GETTABLEKS                       R36 R0 K13 ["Src"]
-      218 GETTABLEKS                       R36 R36 K21 ["Util"]
-      220 GETTABLEKS                       R36 R36 K51 ["FloatingRibbonHider"]
-      222 CALL                             R35 1 1
-      223 GETIMPORT                        R36 K5 [require]
-      225 GETTABLEKS                       R37 R0 K13 ["Src"]
-      227 GETTABLEKS                       R37 R37 K21 ["Util"]
-      229 GETTABLEKS                       R37 R37 K52 ["RibbonResizer"]
-      231 CALL                             R36 1 1
-      232 GETIMPORT                        R37 K5 [require]
-      234 GETTABLEKS                       R38 R0 K6 ["Packages"]
-      236 GETTABLEKS                       R38 R38 K53 ["Dash"]
-      238 CALL                             R37 1 1
-      239 GETTABLEKS                       R38 R37 K54 ["append"]
-      241 GETTABLEKS                       R39 R37 K55 ["map"]
-      243 GETIMPORT                        R40 K5 [require]
-      245 GETTABLEKS                       R41 R0 K13 ["Src"]
-      247 GETTABLEKS                       R41 R41 K19 ["Components"]
-      249 GETTABLEKS                       R41 R41 K56 ["MainView"]
-      251 CALL                             R40 1 1
-      252 GETIMPORT                        R41 K5 [require]
-      254 GETTABLEKS                       R42 R0 K13 ["Src"]
-      256 GETTABLEKS                       R42 R42 K57 ["Hooks"]
-      258 GETTABLEKS                       R42 R42 K58 ["TooltipSettings"]
-      260 CALL                             R41 1 1
-      261 GETIMPORT                        R42 K10 [game]
-      263 LOADK                            R44 K59 ["RibbonFloatingShowDelayMillis"]
-      264 LOADN                            R45 300
-      265 NAMECALL                         R42 R42 K60 ["DefineFastInt"]
-      267 CALL                             R42 3 1
-      268 GETIMPORT                        R43 K5 [require]
-      270 GETTABLEKS                       R44 R0 K13 ["Src"]
-      272 GETTABLEKS                       R44 R44 K14 ["SharedFlags"]
-      274 GETTABLEKS                       R44 R44 K61 ["getFFlagRibbonCancelShowFloatingTask"]
-      276 CALL                             R43 1 1
-      277 GETIMPORT                        R44 K5 [require]
-      279 GETTABLEKS                       R45 R0 K13 ["Src"]
-      281 GETTABLEKS                       R45 R45 K14 ["SharedFlags"]
-      283 GETTABLEKS                       R45 R45 K62 ["getFeatureStudioCustomWindowChrome"]
-      285 CALL                             R44 1 1
-      286 GETTABLEKS                       R45 R1 K63 ["PureComponent"]
-      288 LOADK                            R47 K64 ["MainPlugin"]
-      289 NAMECALL                         R45 R45 K65 ["extend"]
-      291 CALL                             R45 2 1
-      292 NEWTABLE                         R46 0 6
-      294 LOADK                            R47 K66 ["PluginStylesDarkTheme"]
-      295 LOADK                            R48 K67 ["PluginStylesLightTheme"]
-      296 LOADK                            R49 K68 ["ShowLabelsTokens"]
-      297 LOADK                            R50 K69 ["HideLabelsTokens"]
-      298 LOADK                            R51 K70 ["DensityCompact"]
-      299 LOADK                            R52 K71 ["DensityDefault"]
-      300 SETLIST                          R46 R47 6 [1]
-      302 LOADK                            R47 K72 ["MODERN_RIBBON"]
-      303 LOADN                            R48 0
-      304 JUMPIFNOTLT                      R48 R6 ; [+7]
-      306 LOADK                            R48 K73 ["MODERN_RIBBON_%*"]
-      307 MOVE                             R50 R6
-      308 NAMECALL                         R48 R48 K74 ["format"]
-      310 CALL                             R48 2 1
-      311 MOVE                             R47 R48
-      312 LOADK                            R48 K75 ["%*:ShowFloating"]
-      313 MOVE                             R50 R47
-      314 NAMECALL                         R48 R48 K74 ["format"]
-      316 CALL                             R48 2 1
-      317 LOADK                            R49 K76 ["%*:ShowLabels"]
-      318 MOVE                             R51 R47
-      319 NAMECALL                         R49 R49 K74 ["format"]
-      321 CALL                             R49 2 1
-      322 LOADK                            R50 K77 ["%*:CompactDensity"]
-      323 MOVE                             R52 R47
-      324 NAMECALL                         R50 R50 K74 ["format"]
-      326 CALL                             R50 2 1
-      327 DUPCLOSURE                       R51 K78 [PROTO_0]
-      328 CAPTURE                          VAL R49
-      329 CAPTURE                          VAL R50
-      330 CAPTURE                          VAL R3
-      331 CAPTURE                          VAL R5
-      332 SETGLOBAL                        R51 K79 ["getRibbonDefaultSettingsFromIXP"]
-      334 DUPCLOSURE                       R51 K80 [PROTO_29]
-      335 CAPTURE                          VAL R48
-      336 CAPTURE                          VAL R4
-      337 CAPTURE                          VAL R49
-      338 CAPTURE                          VAL R50
-      339 CAPTURE                          VAL R33
-      340 CAPTURE                          VAL R36
-      341 CAPTURE                          VAL R35
-      342 CAPTURE                          VAL R17
-      343 CAPTURE                          VAL R30
-      344 CAPTURE                          VAL R31
-      345 CAPTURE                          VAL R9
-      346 CAPTURE                          VAL R34
-      347 CAPTURE                          VAL R7
-      348 CAPTURE                          VAL R38
-      349 CAPTURE                          VAL R18
-      350 CAPTURE                          VAL R0
-      351 CAPTURE                          VAL R46
-      352 CAPTURE                          VAL R15
-      353 CAPTURE                          VAL R21
-      354 CAPTURE                          VAL R41
-      355 CAPTURE                          VAL R39
-      356 CAPTURE                          VAL R44
-      357 CAPTURE                          VAL R43
-      358 CAPTURE                          VAL R42
-      359 CAPTURE                          VAL R25
-      360 SETTABLEKS                       R51 R45 K81 ["init"]
-      362 DUPCLOSURE                       R51 K82 [PROTO_34]
-      363 CAPTURE                          VAL R38
-      364 SETTABLEKS                       R51 R45 K83 ["didMount"]
-      366 DUPCLOSURE                       R51 K84 [PROTO_35]
-      367 SETTABLEKS                       R51 R45 K85 ["didUpdate"]
-      369 DUPCLOSURE                       R51 K86 [PROTO_36]
-      370 SETTABLEKS                       R51 R45 K87 ["willUnmount"]
-      372 DUPCLOSURE                       R51 K88 [PROTO_37]
-      373 CAPTURE                          VAL R1
-      374 CAPTURE                          VAL R40
-      375 CAPTURE                          VAL R44
-      376 CAPTURE                          VAL R43
-      377 CAPTURE                          VAL R27
-      378 CAPTURE                          VAL R28
-      379 CAPTURE                          VAL R2
-      380 CAPTURE                          VAL R8
-      381 CAPTURE                          VAL R29
-      382 CAPTURE                          VAL R17
-      383 CAPTURE                          VAL R19
-      384 CAPTURE                          VAL R20
-      385 CAPTURE                          VAL R32
-      386 CAPTURE                          VAL R11
-      387 CAPTURE                          VAL R26
-      388 CAPTURE                          VAL R22
-      389 CAPTURE                          VAL R24
-      390 CAPTURE                          VAL R23
-      391 SETTABLEKS                       R51 R45 K89 ["render"]
-      393 RETURN                           R45 1
+      165 GETTABLEKS                       R28 R28 K21 ["Util"]
+      167 GETTABLEKS                       R28 R28 K41 ["TeamTests"]
+      169 GETTABLEKS                       R28 R28 K42 ["TeamTestsApi"]
+      171 CALL                             R27 1 1
+      172 GETIMPORT                        R28 K5 [require]
+      174 GETTABLEKS                       R29 R0 K13 ["Src"]
+      176 GETTABLEKS                       R29 R29 K19 ["Components"]
+      178 GETTABLEKS                       R29 R29 K43 ["TeamTestsProvider"]
+      180 CALL                             R28 1 1
+      181 GETIMPORT                        R29 K5 [require]
+      183 GETTABLEKS                       R30 R0 K13 ["Src"]
+      185 GETTABLEKS                       R30 R30 K19 ["Components"]
+      187 GETTABLEKS                       R30 R30 K44 ["AddTools"]
+      189 CALL                             R29 1 1
+      190 GETIMPORT                        R30 K5 [require]
+      192 GETTABLEKS                       R31 R0 K13 ["Src"]
+      194 GETTABLEKS                       R31 R31 K19 ["Components"]
+      196 GETTABLEKS                       R31 R31 K45 ["TemporaryCameraCallout"]
+      198 GETTABLEKS                       R31 R31 K46 ["CameraControlsTooltip"]
+      200 CALL                             R30 1 1
+      201 GETIMPORT                        R31 K5 [require]
+      203 GETTABLEKS                       R32 R0 K13 ["Src"]
+      205 GETTABLEKS                       R32 R32 K19 ["Components"]
+      207 GETTABLEKS                       R32 R32 K47 ["ManageTabs"]
+      209 CALL                             R31 1 1
+      210 GETIMPORT                        R32 K5 [require]
+      212 GETTABLEKS                       R33 R0 K13 ["Src"]
+      214 GETTABLEKS                       R33 R33 K19 ["Components"]
+      216 GETTABLEKS                       R33 R33 K48 ["SystemMenu"]
+      218 CALL                             R32 1 1
+      219 GETTABLEKS                       R33 R0 K13 ["Src"]
+      221 GETTABLEKS                       R33 R33 K49 ["Resources"]
+      223 GETTABLEKS                       R33 R33 K50 ["Localization"]
+      225 GETTABLEKS                       R33 R33 K51 ["SourceStrings"]
+      227 GETTABLEKS                       R34 R0 K13 ["Src"]
+      229 GETTABLEKS                       R34 R34 K49 ["Resources"]
+      231 GETTABLEKS                       R34 R34 K50 ["Localization"]
+      233 GETTABLEKS                       R34 R34 K52 ["LocalizedStrings"]
+      235 GETTABLEKS                       R35 R17 K53 ["Design"]
+      237 GETTABLEKS                       R36 R7 K21 ["Util"]
+      239 GETTABLEKS                       R36 R36 K54 ["StudioUri"]
+      241 GETTABLEKS                       R37 R12 K21 ["Util"]
+      243 GETTABLEKS                       R37 R37 K55 ["Signal"]
+      245 GETIMPORT                        R38 K5 [require]
+      247 GETTABLEKS                       R39 R0 K13 ["Src"]
+      249 GETTABLEKS                       R39 R39 K21 ["Util"]
+      251 GETTABLEKS                       R39 R39 K56 ["FloatingRibbonHider"]
+      253 CALL                             R38 1 1
+      254 GETIMPORT                        R39 K5 [require]
+      256 GETTABLEKS                       R40 R0 K13 ["Src"]
+      258 GETTABLEKS                       R40 R40 K21 ["Util"]
+      260 GETTABLEKS                       R40 R40 K57 ["RibbonResizer"]
+      262 CALL                             R39 1 1
+      263 GETIMPORT                        R40 K5 [require]
+      265 GETTABLEKS                       R41 R0 K6 ["Packages"]
+      267 GETTABLEKS                       R41 R41 K58 ["Dash"]
+      269 CALL                             R40 1 1
+      270 GETTABLEKS                       R41 R40 K59 ["append"]
+      272 GETTABLEKS                       R42 R40 K60 ["map"]
+      274 GETIMPORT                        R43 K5 [require]
+      276 GETTABLEKS                       R44 R0 K13 ["Src"]
+      278 GETTABLEKS                       R44 R44 K19 ["Components"]
+      280 GETTABLEKS                       R44 R44 K61 ["MainView"]
+      282 CALL                             R43 1 1
+      283 GETIMPORT                        R44 K5 [require]
+      285 GETTABLEKS                       R45 R0 K13 ["Src"]
+      287 GETTABLEKS                       R45 R45 K62 ["Hooks"]
+      289 GETTABLEKS                       R45 R45 K63 ["TooltipSettings"]
+      291 CALL                             R44 1 1
+      292 GETIMPORT                        R45 K10 [game]
+      294 LOADK                            R47 K64 ["RibbonFloatingShowDelayMillis"]
+      295 LOADN                            R48 300
+      296 NAMECALL                         R45 R45 K65 ["DefineFastInt"]
+      298 CALL                             R45 3 1
+      299 GETIMPORT                        R46 K5 [require]
+      301 GETTABLEKS                       R47 R0 K13 ["Src"]
+      303 GETTABLEKS                       R47 R47 K14 ["SharedFlags"]
+      305 GETTABLEKS                       R47 R47 K66 ["getFFlagRibbonCancelShowFloatingTask"]
+      307 CALL                             R46 1 1
+      308 GETIMPORT                        R47 K5 [require]
+      310 GETTABLEKS                       R48 R0 K13 ["Src"]
+      312 GETTABLEKS                       R48 R48 K14 ["SharedFlags"]
+      314 GETTABLEKS                       R48 R48 K67 ["getFeatureStudioCustomWindowChrome"]
+      316 CALL                             R47 1 1
+      317 GETIMPORT                        R48 K5 [require]
+      319 GETTABLEKS                       R49 R0 K13 ["Src"]
+      321 GETTABLEKS                       R49 R49 K14 ["SharedFlags"]
+      323 GETTABLEKS                       R49 R49 K68 ["getFFlagRibbonCameraControlsTooltip"]
+      325 CALL                             R48 1 1
+      326 GETIMPORT                        R49 K5 [require]
+      328 GETTABLEKS                       R50 R0 K13 ["Src"]
+      330 GETTABLEKS                       R50 R50 K14 ["SharedFlags"]
+      332 GETTABLEKS                       R50 R50 K69 ["getFeatureStudioStandaloneTeamTestSessions"]
+      334 CALL                             R49 1 1
+      335 GETTABLEKS                       R50 R1 K70 ["PureComponent"]
+      337 LOADK                            R52 K71 ["MainPlugin"]
+      338 NAMECALL                         R50 R50 K72 ["extend"]
+      340 CALL                             R50 2 1
+      341 NEWTABLE                         R51 0 6
+      343 LOADK                            R52 K73 ["PluginStylesDarkTheme"]
+      344 LOADK                            R53 K74 ["PluginStylesLightTheme"]
+      345 LOADK                            R54 K75 ["ShowLabelsTokens"]
+      346 LOADK                            R55 K76 ["HideLabelsTokens"]
+      347 LOADK                            R56 K77 ["DensityCompact"]
+      348 LOADK                            R57 K78 ["DensityDefault"]
+      349 SETLIST                          R51 R52 6 [1]
+      351 LOADK                            R52 K79 ["MODERN_RIBBON"]
+      352 LOADN                            R53 0
+      353 JUMPIFNOTLT                      R53 R6 ; [+7]
+      355 LOADK                            R53 K80 ["MODERN_RIBBON_%*"]
+      356 MOVE                             R55 R6
+      357 NAMECALL                         R53 R53 K81 ["format"]
+      359 CALL                             R53 2 1
+      360 MOVE                             R52 R53
+      361 LOADK                            R53 K82 ["%*:ShowFloating"]
+      362 MOVE                             R55 R52
+      363 NAMECALL                         R53 R53 K81 ["format"]
+      365 CALL                             R53 2 1
+      366 LOADK                            R54 K83 ["%*:ShowLabels"]
+      367 MOVE                             R56 R52
+      368 NAMECALL                         R54 R54 K81 ["format"]
+      370 CALL                             R54 2 1
+      371 LOADK                            R55 K84 ["%*:CompactDensity"]
+      372 MOVE                             R57 R52
+      373 NAMECALL                         R55 R55 K81 ["format"]
+      375 CALL                             R55 2 1
+      376 DUPCLOSURE                       R56 K85 [PROTO_0]
+      377 CAPTURE                          VAL R54
+      378 CAPTURE                          VAL R55
+      379 CAPTURE                          VAL R3
+      380 CAPTURE                          VAL R5
+      381 SETGLOBAL                        R56 K86 ["getRibbonDefaultSettingsFromIXP"]
+      383 DUPCLOSURE                       R56 K87 [PROTO_29]
+      384 CAPTURE                          VAL R53
+      385 CAPTURE                          VAL R4
+      386 CAPTURE                          VAL R54
+      387 CAPTURE                          VAL R55
+      388 CAPTURE                          VAL R36
+      389 CAPTURE                          VAL R39
+      390 CAPTURE                          VAL R38
+      391 CAPTURE                          VAL R17
+      392 CAPTURE                          VAL R33
+      393 CAPTURE                          VAL R34
+      394 CAPTURE                          VAL R9
+      395 CAPTURE                          VAL R37
+      396 CAPTURE                          VAL R7
+      397 CAPTURE                          VAL R41
+      398 CAPTURE                          VAL R18
+      399 CAPTURE                          VAL R0
+      400 CAPTURE                          VAL R51
+      401 CAPTURE                          VAL R15
+      402 CAPTURE                          VAL R21
+      403 CAPTURE                          VAL R44
+      404 CAPTURE                          VAL R42
+      405 CAPTURE                          VAL R47
+      406 CAPTURE                          VAL R46
+      407 CAPTURE                          VAL R45
+      408 CAPTURE                          VAL R25
+      409 CAPTURE                          VAL R49
+      410 CAPTURE                          VAL R27
+      411 SETTABLEKS                       R56 R50 K88 ["init"]
+      413 DUPCLOSURE                       R56 K89 [PROTO_34]
+      414 CAPTURE                          VAL R41
+      415 SETTABLEKS                       R56 R50 K90 ["didMount"]
+      417 DUPCLOSURE                       R56 K91 [PROTO_35]
+      418 SETTABLEKS                       R56 R50 K92 ["didUpdate"]
+      420 DUPCLOSURE                       R56 K93 [PROTO_36]
+      421 SETTABLEKS                       R56 R50 K94 ["willUnmount"]
+      423 DUPCLOSURE                       R56 K95 [PROTO_37]
+      424 CAPTURE                          VAL R1
+      425 CAPTURE                          VAL R43
+      426 CAPTURE                          VAL R47
+      427 CAPTURE                          VAL R46
+      428 CAPTURE                          VAL R29
+      429 CAPTURE                          VAL R31
+      430 CAPTURE                          VAL R48
+      431 CAPTURE                          VAL R30
+      432 CAPTURE                          VAL R2
+      433 CAPTURE                          VAL R8
+      434 CAPTURE                          VAL R32
+      435 CAPTURE                          VAL R17
+      436 CAPTURE                          VAL R19
+      437 CAPTURE                          VAL R20
+      438 CAPTURE                          VAL R35
+      439 CAPTURE                          VAL R11
+      440 CAPTURE                          VAL R26
+      441 CAPTURE                          VAL R22
+      442 CAPTURE                          VAL R24
+      443 CAPTURE                          VAL R23
+      444 CAPTURE                          VAL R28
+      445 SETTABLEKS                       R56 R50 K96 ["render"]
+      447 RETURN                           R50 1

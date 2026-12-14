@@ -16,61 +16,57 @@ PROTO_0:
        14 JUMPIF                           R0 ; [+3]
        15 GETUPVAL                         R0 5
        16 CALL                             R0 0 1
-       17 JUMPIFNOT                        R0 ; [+60]
-       18 DUPTABLE                         R0 K14 [{[1], ["collisionHitAndTouchDetectionSetting"], ["collisionMethodSetting"], ["collisionSizeSetting"] = {0, 0, 0}, ["characterControllerModeSetting"], ["defaultAbilitiesEnableClimbingSetting"] = True, ["defaultAbilitiesEnableFallingDownSetting"] = True, ["defaultAbilitiesEnableGettingUpSetting"] = True, ["defaultAbilitiesEnableJumpingSetting"] = True, ["defaultAbilitiesEnableRunningSetting"] = True, ["defaultAbilitiesEnableSittingSetting"] = True, ["defaultAbilitiesEnableSwimmingSetting"] = True}]
-       19 GETIMPORT                        R1 K18 [Enum.AvatarSettingsCollisionMode.Default]
+       17 JUMPIFNOT                        R0 ; [+56]
+       18 DUPTABLE                         R0 K13 [{[1], ["collisionHitAndTouchDetectionSetting"], ["collisionSizeSetting"] = {0, 0, 0}, ["characterControllerModeSetting"], ["defaultAbilitiesEnableClimbingSetting"] = True, ["defaultAbilitiesEnableFallingDownSetting"] = True, ["defaultAbilitiesEnableGettingUpSetting"] = True, ["defaultAbilitiesEnableJumpingSetting"] = True, ["defaultAbilitiesEnableRunningSetting"] = True, ["defaultAbilitiesEnableSittingSetting"] = True, ["defaultAbilitiesEnableSwimmingSetting"] = True}]
+       19 GETIMPORT                        R1 K17 [Enum.AvatarSettingsCollisionMode.Default]
        21 SETTABLEKS                       R1 R0 K0 ["collisionSetting"]
-       23 GETIMPORT                        R1 K21 [Enum.AvatarSettingsHitAndTouchDetectionMode.UseCollider]
+       23 GETIMPORT                        R1 K20 [Enum.AvatarSettingsHitAndTouchDetectionMode.UseCollider]
        25 SETTABLEKS                       R1 R0 K1 ["collisionHitAndTouchDetectionSetting"]
-       27 GETIMPORT                        R1 K24 [Enum.AvatarSettingsLegacyCollisionMode.InnerBoxColliders]
-       29 SETTABLEKS                       R1 R0 K2 ["collisionMethodSetting"]
-       31 GETIMPORT                        R1 K27 [Enum.AvatarSettingsCharacterControllerMode.LegacyHumanoid]
-       33 SETTABLEKS                       R1 R0 K5 ["characterControllerModeSetting"]
-       35 GETUPVAL                         R1 3
-       36 CALL                             R1 0 1
-       37 JUMPIFNOT                        R1 ; [+3]
-       38 LOADB                            R1 1
-       39 SETTABLEKS                       R1 R0 K28 ["collisionBodyPartsCollidableOnDeathSetting"]
-       41 GETUPVAL                         R1 4
-       42 CALL                             R1 0 1
-       43 JUMPIFNOT                        R1 ; [+3]
-       44 LOADK                            R1 K4 [{0, 0, 0}]
-       45 SETTABLEKS                       R1 R0 K29 ["collisionHitboxSizeSetting"]
-       47 GETUPVAL                         R1 1
-       48 CALL                             R1 0 1
-       49 JUMPIFNOT                        R1 ; [+6]
-       50 LOADB                            R1 1
-       51 SETTABLEKS                       R1 R0 K30 ["defaultAbilitiesEnableCrouchingSetting"]
-       53 LOADB                            R1 1
-       54 SETTABLEKS                       R1 R0 K31 ["defaultAbilitiesEnableSprintingSetting"]
-       56 GETUPVAL                         R1 2
-       57 CALL                             R1 0 1
-       58 JUMPIFNOT                        R1 ; [+3]
-       59 LOADB                            R1 1
-       60 SETTABLEKS                       R1 R0 K32 ["defaultAbilitiesEnableTurningSetting"]
-       62 GETUPVAL                         R1 5
-       63 CALL                             R1 0 1
-       64 JUMPIFNOT                        R1 ; [+3]
-       65 LOADB                            R1 0
-       66 SETTABLEKS                       R1 R0 K33 ["highFidelityMotionEnabledSetting"]
-       68 GETUPVAL                         R1 0
-       69 CALL                             R1 0 1
-       70 JUMPIFNOT                        R1 ; [+6]
-       71 LOADB                            R1 1
-       72 SETTABLEKS                       R1 R0 K34 ["defaultAbilitiesEnableHoldingSetting"]
-       74 LOADB                            R1 1
-       75 SETTABLEKS                       R1 R0 K35 ["defaultAbilitiesEnableReachingSetting"]
-       77 RETURN                           R0 1
-       78 DUPTABLE                         R0 K36 [{[1], ["collisionHitAndTouchDetectionSetting"], ["collisionMethodSetting"], ["collisionSizeSetting"] = {0, 0, 0}, ["characterControllerModeSetting"], ["defaultAbilitiesEnableRunningSetting"] = True, ["defaultAbilitiesEnableJumpingSetting"] = True, ["defaultAbilitiesEnableSittingSetting"] = True, ["defaultAbilitiesEnableFallingDownSetting"] = True, ["defaultAbilitiesEnableGettingUpSetting"] = True, ["defaultAbilitiesEnableClimbingSetting"] = True, ["defaultAbilitiesEnableSwimmingSetting"] = True}]
-       79 GETIMPORT                        R1 K18 [Enum.AvatarSettingsCollisionMode.Default]
-       81 SETTABLEKS                       R1 R0 K0 ["collisionSetting"]
-       83 GETIMPORT                        R1 K21 [Enum.AvatarSettingsHitAndTouchDetectionMode.UseCollider]
-       85 SETTABLEKS                       R1 R0 K1 ["collisionHitAndTouchDetectionSetting"]
-       87 GETIMPORT                        R1 K24 [Enum.AvatarSettingsLegacyCollisionMode.InnerBoxColliders]
-       89 SETTABLEKS                       R1 R0 K2 ["collisionMethodSetting"]
-       91 GETIMPORT                        R1 K27 [Enum.AvatarSettingsCharacterControllerMode.LegacyHumanoid]
-       93 SETTABLEKS                       R1 R0 K5 ["characterControllerModeSetting"]
-       95 RETURN                           R0 1
+       27 GETIMPORT                        R1 K23 [Enum.AvatarSettingsCharacterControllerMode.LegacyHumanoid]
+       29 SETTABLEKS                       R1 R0 K4 ["characterControllerModeSetting"]
+       31 GETUPVAL                         R1 3
+       32 CALL                             R1 0 1
+       33 JUMPIFNOT                        R1 ; [+3]
+       34 LOADB                            R1 1
+       35 SETTABLEKS                       R1 R0 K24 ["collisionBodyPartsCollidableOnDeathSetting"]
+       37 GETUPVAL                         R1 4
+       38 CALL                             R1 0 1
+       39 JUMPIFNOT                        R1 ; [+3]
+       40 LOADK                            R1 K3 [{0, 0, 0}]
+       41 SETTABLEKS                       R1 R0 K25 ["collisionHitboxSizeSetting"]
+       43 GETUPVAL                         R1 1
+       44 CALL                             R1 0 1
+       45 JUMPIFNOT                        R1 ; [+6]
+       46 LOADB                            R1 1
+       47 SETTABLEKS                       R1 R0 K26 ["defaultAbilitiesEnableCrouchingSetting"]
+       49 LOADB                            R1 1
+       50 SETTABLEKS                       R1 R0 K27 ["defaultAbilitiesEnableSprintingSetting"]
+       52 GETUPVAL                         R1 2
+       53 CALL                             R1 0 1
+       54 JUMPIFNOT                        R1 ; [+3]
+       55 LOADB                            R1 1
+       56 SETTABLEKS                       R1 R0 K28 ["defaultAbilitiesEnableTurningSetting"]
+       58 GETUPVAL                         R1 5
+       59 CALL                             R1 0 1
+       60 JUMPIFNOT                        R1 ; [+3]
+       61 LOADB                            R1 0
+       62 SETTABLEKS                       R1 R0 K29 ["highFidelityMotionEnabledSetting"]
+       64 GETUPVAL                         R1 0
+       65 CALL                             R1 0 1
+       66 JUMPIFNOT                        R1 ; [+6]
+       67 LOADB                            R1 1
+       68 SETTABLEKS                       R1 R0 K30 ["defaultAbilitiesEnableHoldingSetting"]
+       70 LOADB                            R1 1
+       71 SETTABLEKS                       R1 R0 K31 ["defaultAbilitiesEnableReachingSetting"]
+       73 RETURN                           R0 1
+       74 DUPTABLE                         R0 K32 [{[1], ["collisionHitAndTouchDetectionSetting"], ["collisionSizeSetting"] = {0, 0, 0}, ["characterControllerModeSetting"], ["defaultAbilitiesEnableRunningSetting"] = True, ["defaultAbilitiesEnableJumpingSetting"] = True, ["defaultAbilitiesEnableSittingSetting"] = True, ["defaultAbilitiesEnableFallingDownSetting"] = True, ["defaultAbilitiesEnableGettingUpSetting"] = True, ["defaultAbilitiesEnableClimbingSetting"] = True, ["defaultAbilitiesEnableSwimmingSetting"] = True}]
+       75 GETIMPORT                        R1 K17 [Enum.AvatarSettingsCollisionMode.Default]
+       77 SETTABLEKS                       R1 R0 K0 ["collisionSetting"]
+       79 GETIMPORT                        R1 K20 [Enum.AvatarSettingsHitAndTouchDetectionMode.UseCollider]
+       81 SETTABLEKS                       R1 R0 K1 ["collisionHitAndTouchDetectionSetting"]
+       83 GETIMPORT                        R1 K23 [Enum.AvatarSettingsCharacterControllerMode.LegacyHumanoid]
+       85 SETTABLEKS                       R1 R0 K4 ["characterControllerModeSetting"]
+       87 RETURN                           R0 1
 
 MAIN:
         0 PREPVARARGS                      0

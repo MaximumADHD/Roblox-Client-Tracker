@@ -11,22 +11,30 @@ PROTO_0:
        12 JUMP                             ; [+1]
        13 MOVE                             R4 R2
        14 SETTABLE                         R4 R3 R1
-       15 GETUPVAL                         R4 1
-       16 GETTABLE                         R3 R4 R1
-       17 JUMPIFNOT                        R3 ; [+15]
-       18 MOVE                             R4 R3
-       19 FASTCALL1                        TYPEOF R2 ; [+3]
-       20 MOVE                             R7 R2
-       21 GETIMPORT                        R6 K1 [typeof]
-       23 CALL                             R6 1 1
-       24 JUMPIFNOTEQKS                    R6 K2 ["table"] ; [+6]
-       26 GETIMPORT                        R5 K4 [table.clone]
-       28 MOVE                             R6 R2
-       29 CALL                             R5 1 1
-       30 JUMP                             ; [+1]
-       31 MOVE                             R5 R2
-       32 CALL                             R4 1 0
-       33 RETURN                           R0 0
+       15 GETIMPORT                        R3 K4 [table.clone]
+       17 GETUPVAL                         R5 1
+       18 GETTABLE                         R4 R5 R1
+       19 JUMPIF                           R4 ; [+2]
+       20 NEWTABLE                         R4 0 0
+       22 CALL                             R3 1 1
+       23 MOVE                             R4 R3
+       24 LOADNIL                          R5
+       25 LOADNIL                          R6
+       26 FORGPREP                         R4
+       27 MOVE                             R9 R8
+       28 FASTCALL1                        TYPEOF R2 ; [+3]
+       29 MOVE                             R12 R2
+       30 GETIMPORT                        R11 K1 [typeof]
+       32 CALL                             R11 1 1
+       33 JUMPIFNOTEQKS                    R11 K2 ["table"] ; [+6]
+       35 GETIMPORT                        R10 K4 [table.clone]
+       37 MOVE                             R11 R2
+       38 CALL                             R10 1 1
+       39 JUMP                             ; [+1]
+       40 MOVE                             R10 R2
+       41 CALL                             R9 1 0
+       42 FORGLOOP                         R4 2 ; [-16]
+       44 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R3 0
@@ -44,21 +52,43 @@ PROTO_1:
        15 RETURN                           R3 1
 
 PROTO_2:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R1 1
-        2 LOADNIL                          R2
-        3 SETTABLE                         R2 R0 R1
-        4 RETURN                           R0 0
+        0 NEWTABLE                         R0 0 0
+        2 GETUPVAL                         R2 0
+        3 GETUPVAL                         R3 1
+        4 GETTABLE                         R1 R2 R3
+        5 JUMPIF                           R1 ; [+2]
+        6 NEWTABLE                         R1 0 0
+        8 MOVE                             R2 R1
+        9 LOADNIL                          R3
+       10 LOADNIL                          R4
+       11 FORGPREP                         R2
+       12 GETUPVAL                         R7 2
+       13 JUMPIFEQ                         R5 R7 ; [+2]
+       15 SETTABLE                         R6 R0 R5
+       16 FORGLOOP                         R2 2 ; [-5]
+       18 GETUPVAL                         R2 0
+       19 GETUPVAL                         R3 1
+       20 SETTABLE                         R0 R2 R3
+       21 RETURN                           R0 0
 
 PROTO_3:
-        0 GETUPVAL                         R3 0
-        1 SETTABLE                         R2 R3 R1
-        2 DUPTABLE                         R3 K1 [{"Disconnect"}]
-        3 NEWCLOSURE                       R4 P0
-        4 CAPTURE                          UPVAL U0
-        5 CAPTURE                          VAL R1
-        6 SETTABLEKS                       R4 R3 K0 ["Disconnect"]
-        8 RETURN                           R3 1
+        0 NEWTABLE                         R3 0 0
+        2 GETIMPORT                        R4 K2 [table.clone]
+        4 GETUPVAL                         R6 0
+        5 GETTABLE                         R5 R6 R1
+        6 JUMPIF                           R5 ; [+2]
+        7 NEWTABLE                         R5 0 0
+        9 CALL                             R4 1 1
+       10 SETTABLE                         R2 R4 R3
+       11 GETUPVAL                         R5 0
+       12 SETTABLE                         R4 R5 R1
+       13 DUPTABLE                         R5 K4 [{"Disconnect"}]
+       14 NEWCLOSURE                       R6 P0
+       15 CAPTURE                          UPVAL U0
+       16 CAPTURE                          VAL R1
+       17 CAPTURE                          VAL R3
+       18 SETTABLEKS                       R6 R5 K3 ["Disconnect"]
+       20 RETURN                           R5 1
 
 PROTO_4:
         0 PREPVARARGS                      2

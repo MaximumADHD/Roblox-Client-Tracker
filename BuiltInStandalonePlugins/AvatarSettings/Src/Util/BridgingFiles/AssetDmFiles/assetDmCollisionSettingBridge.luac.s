@@ -64,39 +64,32 @@ PROTO_2:
        56 CALL                             R4 3 0
        57 GETUPVAL                         R4 4
        58 MOVE                             R5 R0
-       59 DUPTABLE                         R6 K19 [{["ruleInstance"], ["property"] = "LegacyCollisionMode"}]
+       59 DUPTABLE                         R6 K19 [{["ruleInstance"], ["property"] = "SingleColliderSize"}]
        60 SETTABLEKS                       R1 R6 K11 ["ruleInstance"]
        62 GETUPVAL                         R7 5
-       63 GETTABLEKS                       R7 R7 K20 ["collisionMethodSetting"]
+       63 GETTABLEKS                       R7 R7 K20 ["collisionSizeSetting"]
        65 CALL                             R4 3 0
-       66 GETUPVAL                         R4 4
-       67 MOVE                             R5 R0
-       68 DUPTABLE                         R6 K22 [{["ruleInstance"], ["property"] = "SingleColliderSize"}]
-       69 SETTABLEKS                       R1 R6 K11 ["ruleInstance"]
-       71 GETUPVAL                         R7 5
-       72 GETTABLEKS                       R7 R7 K23 ["collisionSizeSetting"]
-       74 CALL                             R4 3 0
-       75 GETUPVAL                         R4 6
-       76 CALL                             R4 0 1
-       77 JUMPIFNOT                        R4 ; [+9]
-       78 GETUPVAL                         R4 4
-       79 MOVE                             R5 R0
-       80 DUPTABLE                         R6 K25 [{["ruleInstance"], ["property"] = "BodyPartsCollidableOnDeath"}]
-       81 SETTABLEKS                       R1 R6 K11 ["ruleInstance"]
-       83 GETUPVAL                         R7 5
-       84 GETTABLEKS                       R7 R7 K26 ["collisionBodyPartsCollidableOnDeathSetting"]
-       86 CALL                             R4 3 0
-       87 GETUPVAL                         R4 7
-       88 CALL                             R4 0 1
-       89 JUMPIFNOT                        R4 ; [+9]
-       90 GETUPVAL                         R4 4
-       91 MOVE                             R5 R0
-       92 DUPTABLE                         R6 K28 [{["ruleInstance"], ["property"] = "HitboxSize"}]
-       93 SETTABLEKS                       R1 R6 K11 ["ruleInstance"]
-       95 GETUPVAL                         R7 5
-       96 GETTABLEKS                       R7 R7 K29 ["collisionHitboxSizeSetting"]
-       98 CALL                             R4 3 0
-       99 RETURN                           R0 0
+       66 GETUPVAL                         R4 6
+       67 CALL                             R4 0 1
+       68 JUMPIFNOT                        R4 ; [+9]
+       69 GETUPVAL                         R4 4
+       70 MOVE                             R5 R0
+       71 DUPTABLE                         R6 K22 [{["ruleInstance"], ["property"] = "BodyPartsCollidableOnDeath"}]
+       72 SETTABLEKS                       R1 R6 K11 ["ruleInstance"]
+       74 GETUPVAL                         R7 5
+       75 GETTABLEKS                       R7 R7 K23 ["collisionBodyPartsCollidableOnDeathSetting"]
+       77 CALL                             R4 3 0
+       78 GETUPVAL                         R4 7
+       79 CALL                             R4 0 1
+       80 JUMPIFNOT                        R4 ; [+9]
+       81 GETUPVAL                         R4 4
+       82 MOVE                             R5 R0
+       83 DUPTABLE                         R6 K25 [{["ruleInstance"], ["property"] = "HitboxSize"}]
+       84 SETTABLEKS                       R1 R6 K11 ["ruleInstance"]
+       86 GETUPVAL                         R7 5
+       87 GETTABLEKS                       R7 R7 K26 ["collisionHitboxSizeSetting"]
+       89 CALL                             R4 3 0
+       90 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

@@ -211,10 +211,24 @@ PROTO_8:
       115 GETTABLEKS                       R2 R2 K39 ["createRef"]
       117 CALL                             R2 0 1
       118 SETTABLEKS                       R2 R0 K40 ["loadingImageRef"]
-      120 NEWCLOSURE                       R2 P7
-      121 CAPTURE                          VAL R0
-      122 SETTABLEKS                       R2 R0 K41 ["onRequestToLoadImage"]
-      124 RETURN                           R0 0
+      120 GETUPVAL                         R3 6
+      121 CALL                             R3 0 1
+      122 JUMPIFNOT                        R3 ; [+12]
+      123 GETUPVAL                         R2 0
+      124 GETTABLEKS                       R2 R2 K41 ["Design"]
+      126 GETTABLEKS                       R2 R2 K1 ["new"]
+      128 GETUPVAL                         R3 7
+      129 GETTABLEKS                       R4 R1 K27 ["Plugin"]
+      131 GETUPVAL                         R5 8
+      132 CALL                             R3 2 -1
+      133 CALL                             R2 -1 1
+      134 JUMP                             ; [+1]
+      135 LOADNIL                          R2
+      136 SETTABLEKS                       R2 R0 K42 ["design"]
+      138 NEWCLOSURE                       R2 P7
+      139 CAPTURE                          VAL R0
+      140 SETTABLEKS                       R2 R0 K43 ["onRequestToLoadImage"]
+      142 RETURN                           R0 0
 
 PROTO_9:
         0 GETTABLEKS                       R1 R0 K0 ["state"]
@@ -222,7 +236,14 @@ PROTO_9:
         4 JUMPIFNOT                        R1 ; [+3]
         5 GETTABLEKS                       R1 R0 K2 ["reportClose"]
         7 CALL                             R1 0 0
-        8 RETURN                           R0 0
+        8 GETTABLEKS                       R1 R0 K3 ["design"]
+       10 JUMPIFNOT                        R1 ; [+8]
+       11 GETTABLEKS                       R1 R0 K3 ["design"]
+       13 NAMECALL                         R1 R1 K4 ["destroy"]
+       15 CALL                             R1 1 0
+       16 LOADNIL                          R1
+       17 SETTABLEKS                       R1 R0 K3 ["design"]
+       19 RETURN                           R0 0
 
 PROTO_10:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -231,7 +252,7 @@ PROTO_10:
         6 GETTABLEKS                       R4 R2 K3 ["enabled"]
         8 GETUPVAL                         R5 0
         9 GETTABLEKS                       R5 R5 K4 ["provide"]
-       11 NEWTABLE                         R6 0 5
+       11 NEWTABLE                         R6 0 6
        13 GETUPVAL                         R7 1
        14 GETTABLEKS                       R7 R7 K5 ["new"]
        16 MOVE                             R8 R3
@@ -245,85 +266,86 @@ PROTO_10:
        26 CALL                             R9 0 1
        27 GETTABLEKS                       R10 R0 K7 ["localization"]
        29 GETTABLEKS                       R11 R0 K8 ["analytics"]
-       31 SETLIST                          R6 R7 5 [1]
-       33 DUPTABLE                         R7 K11 [{"InstanceUnderEditManager", "MainWidget"}]
-       34 GETUPVAL                         R8 4
-       35 GETTABLEKS                       R8 R8 K12 ["createElement"]
-       37 GETUPVAL                         R9 5
-       38 DUPTABLE                         R10 K21 [{"WidgetEnabled", "InstanceUnderEditChanged", "InstancePropertyChanged", "SliceRectChanged", "LoadingChanged", "InitialEditorInstanceRequest", "RequestToLoadImage", "LoadingImageRef"}]
-       39 SETTABLEKS                       R4 R10 K13 ["WidgetEnabled"]
-       41 GETTABLEKS                       R11 R0 K22 ["onInstanceUnderEditChanged"]
-       43 SETTABLEKS                       R11 R10 K14 ["InstanceUnderEditChanged"]
-       45 GETTABLEKS                       R11 R0 K23 ["onInstancePropertyChanged"]
-       47 SETTABLEKS                       R11 R10 K15 ["InstancePropertyChanged"]
-       49 GETTABLEKS                       R11 R0 K24 ["onSliceRectChanged"]
-       51 SETTABLEKS                       R11 R10 K16 ["SliceRectChanged"]
-       53 GETTABLEKS                       R11 R0 K25 ["onLoadingChanged"]
-       55 SETTABLEKS                       R11 R10 K17 ["LoadingChanged"]
-       57 GETTABLEKS                       R11 R1 K18 ["InitialEditorInstanceRequest"]
-       59 SETTABLEKS                       R11 R10 K18 ["InitialEditorInstanceRequest"]
-       61 GETTABLEKS                       R11 R0 K26 ["onRequestToLoadImage"]
-       63 SETTABLEKS                       R11 R10 K19 ["RequestToLoadImage"]
-       65 GETTABLEKS                       R11 R0 K27 ["loadingImageRef"]
-       67 SETTABLEKS                       R11 R10 K20 ["LoadingImageRef"]
-       69 CALL                             R8 2 1
-       70 SETTABLEKS                       R8 R7 K9 ["InstanceUnderEditManager"]
-       72 GETUPVAL                         R8 4
-       73 GETTABLEKS                       R8 R8 K12 ["createElement"]
-       75 GETUPVAL                         R9 6
-       76 DUPTABLE                         R10 K39 [{["Id"] = "SliceEditor", ["Enabled"], ["Title"], ["InitialDockState"], ["ZIndexBehavior"], ["Size"], ["MinSize"], ["OnClose"], ["ShouldRestore"] = False}]
-       77 SETTABLEKS                       R4 R10 K30 ["Enabled"]
-       79 GETTABLEKS                       R11 R2 K40 ["title"]
-       81 SETTABLEKS                       R11 R10 K31 ["Title"]
-       83 GETIMPORT                        R11 K43 [Enum.InitialDockState.Float]
-       85 SETTABLEKS                       R11 R10 K32 ["InitialDockState"]
-       87 GETIMPORT                        R11 K45 [Enum.ZIndexBehavior.Global]
-       89 SETTABLEKS                       R11 R10 K33 ["ZIndexBehavior"]
-       91 GETUPVAL                         R11 7
-       92 GETTABLEKS                       R11 R11 K46 ["WIDGET_SIZE"]
-       94 SETTABLEKS                       R11 R10 K34 ["Size"]
-       96 GETUPVAL                         R11 7
-       97 GETTABLEKS                       R11 R11 K46 ["WIDGET_SIZE"]
-       99 SETTABLEKS                       R11 R10 K35 ["MinSize"]
-      101 GETTABLEKS                       R11 R0 K47 ["onClose"]
-      103 SETTABLEKS                       R11 R10 K36 ["OnClose"]
-      105 DUPTABLE                         R11 K48 [{"SliceEditor"}]
-      106 MOVE                             R12 R4
-      107 JUMPIFNOT                        R12 ; [+54]
-      108 GETUPVAL                         R12 4
-      109 GETTABLEKS                       R12 R12 K12 ["createElement"]
-      111 GETUPVAL                         R13 8
-      112 DUPTABLE                         R14 K59 [{"onClose", "pixelDimensions", "selectedObject", "sliceRect", "revertSliceRect", "loading", "imageRectSize", "imageRectOffset", "imageColor3", "resampleMode", "contentIdToLoad", "loadingImageRef"}]
-      113 GETTABLEKS                       R15 R0 K47 ["onClose"]
-      115 SETTABLEKS                       R15 R14 K47 ["onClose"]
-      117 GETTABLEKS                       R15 R2 K49 ["pixelDimensions"]
-      119 SETTABLEKS                       R15 R14 K49 ["pixelDimensions"]
-      121 GETTABLEKS                       R15 R2 K60 ["selectedInstance"]
-      123 SETTABLEKS                       R15 R14 K50 ["selectedObject"]
-      125 GETTABLEKS                       R15 R2 K51 ["sliceRect"]
-      127 SETTABLEKS                       R15 R14 K51 ["sliceRect"]
-      129 GETTABLEKS                       R15 R2 K52 ["revertSliceRect"]
-      131 SETTABLEKS                       R15 R14 K52 ["revertSliceRect"]
-      133 GETTABLEKS                       R15 R2 K53 ["loading"]
-      135 SETTABLEKS                       R15 R14 K53 ["loading"]
-      137 GETTABLEKS                       R15 R2 K54 ["imageRectSize"]
-      139 SETTABLEKS                       R15 R14 K54 ["imageRectSize"]
-      141 GETTABLEKS                       R15 R2 K55 ["imageRectOffset"]
-      143 SETTABLEKS                       R15 R14 K55 ["imageRectOffset"]
-      145 GETTABLEKS                       R15 R2 K56 ["imageColor3"]
-      147 SETTABLEKS                       R15 R14 K56 ["imageColor3"]
-      149 GETTABLEKS                       R15 R2 K57 ["resampleMode"]
-      151 SETTABLEKS                       R15 R14 K57 ["resampleMode"]
-      153 GETTABLEKS                       R15 R2 K58 ["contentIdToLoad"]
-      155 SETTABLEKS                       R15 R14 K58 ["contentIdToLoad"]
-      157 GETTABLEKS                       R15 R0 K27 ["loadingImageRef"]
-      159 SETTABLEKS                       R15 R14 K27 ["loadingImageRef"]
-      161 CALL                             R12 2 1
-      162 SETTABLEKS                       R12 R11 K29 ["SliceEditor"]
-      164 CALL                             R8 3 1
-      165 SETTABLEKS                       R8 R7 K10 ["MainWidget"]
-      167 CALL                             R5 2 -1
-      168 RETURN                           R5 -1
+       31 GETTABLEKS                       R12 R0 K9 ["design"]
+       33 SETLIST                          R6 R7 6 [1]
+       35 DUPTABLE                         R7 K12 [{"InstanceUnderEditManager", "MainWidget"}]
+       36 GETUPVAL                         R8 4
+       37 GETTABLEKS                       R8 R8 K13 ["createElement"]
+       39 GETUPVAL                         R9 5
+       40 DUPTABLE                         R10 K22 [{"WidgetEnabled", "InstanceUnderEditChanged", "InstancePropertyChanged", "SliceRectChanged", "LoadingChanged", "InitialEditorInstanceRequest", "RequestToLoadImage", "LoadingImageRef"}]
+       41 SETTABLEKS                       R4 R10 K14 ["WidgetEnabled"]
+       43 GETTABLEKS                       R11 R0 K23 ["onInstanceUnderEditChanged"]
+       45 SETTABLEKS                       R11 R10 K15 ["InstanceUnderEditChanged"]
+       47 GETTABLEKS                       R11 R0 K24 ["onInstancePropertyChanged"]
+       49 SETTABLEKS                       R11 R10 K16 ["InstancePropertyChanged"]
+       51 GETTABLEKS                       R11 R0 K25 ["onSliceRectChanged"]
+       53 SETTABLEKS                       R11 R10 K17 ["SliceRectChanged"]
+       55 GETTABLEKS                       R11 R0 K26 ["onLoadingChanged"]
+       57 SETTABLEKS                       R11 R10 K18 ["LoadingChanged"]
+       59 GETTABLEKS                       R11 R1 K19 ["InitialEditorInstanceRequest"]
+       61 SETTABLEKS                       R11 R10 K19 ["InitialEditorInstanceRequest"]
+       63 GETTABLEKS                       R11 R0 K27 ["onRequestToLoadImage"]
+       65 SETTABLEKS                       R11 R10 K20 ["RequestToLoadImage"]
+       67 GETTABLEKS                       R11 R0 K28 ["loadingImageRef"]
+       69 SETTABLEKS                       R11 R10 K21 ["LoadingImageRef"]
+       71 CALL                             R8 2 1
+       72 SETTABLEKS                       R8 R7 K10 ["InstanceUnderEditManager"]
+       74 GETUPVAL                         R8 4
+       75 GETTABLEKS                       R8 R8 K13 ["createElement"]
+       77 GETUPVAL                         R9 6
+       78 DUPTABLE                         R10 K40 [{["Id"] = "SliceEditor", ["Enabled"], ["Title"], ["InitialDockState"], ["ZIndexBehavior"], ["Size"], ["MinSize"], ["OnClose"], ["ShouldRestore"] = False}]
+       79 SETTABLEKS                       R4 R10 K31 ["Enabled"]
+       81 GETTABLEKS                       R11 R2 K41 ["title"]
+       83 SETTABLEKS                       R11 R10 K32 ["Title"]
+       85 GETIMPORT                        R11 K44 [Enum.InitialDockState.Float]
+       87 SETTABLEKS                       R11 R10 K33 ["InitialDockState"]
+       89 GETIMPORT                        R11 K46 [Enum.ZIndexBehavior.Global]
+       91 SETTABLEKS                       R11 R10 K34 ["ZIndexBehavior"]
+       93 GETUPVAL                         R11 7
+       94 GETTABLEKS                       R11 R11 K47 ["WIDGET_SIZE"]
+       96 SETTABLEKS                       R11 R10 K35 ["Size"]
+       98 GETUPVAL                         R11 7
+       99 GETTABLEKS                       R11 R11 K47 ["WIDGET_SIZE"]
+      101 SETTABLEKS                       R11 R10 K36 ["MinSize"]
+      103 GETTABLEKS                       R11 R0 K48 ["onClose"]
+      105 SETTABLEKS                       R11 R10 K37 ["OnClose"]
+      107 DUPTABLE                         R11 K49 [{"SliceEditor"}]
+      108 MOVE                             R12 R4
+      109 JUMPIFNOT                        R12 ; [+54]
+      110 GETUPVAL                         R12 4
+      111 GETTABLEKS                       R12 R12 K13 ["createElement"]
+      113 GETUPVAL                         R13 8
+      114 DUPTABLE                         R14 K60 [{"onClose", "pixelDimensions", "selectedObject", "sliceRect", "revertSliceRect", "loading", "imageRectSize", "imageRectOffset", "imageColor3", "resampleMode", "contentIdToLoad", "loadingImageRef"}]
+      115 GETTABLEKS                       R15 R0 K48 ["onClose"]
+      117 SETTABLEKS                       R15 R14 K48 ["onClose"]
+      119 GETTABLEKS                       R15 R2 K50 ["pixelDimensions"]
+      121 SETTABLEKS                       R15 R14 K50 ["pixelDimensions"]
+      123 GETTABLEKS                       R15 R2 K61 ["selectedInstance"]
+      125 SETTABLEKS                       R15 R14 K51 ["selectedObject"]
+      127 GETTABLEKS                       R15 R2 K52 ["sliceRect"]
+      129 SETTABLEKS                       R15 R14 K52 ["sliceRect"]
+      131 GETTABLEKS                       R15 R2 K53 ["revertSliceRect"]
+      133 SETTABLEKS                       R15 R14 K53 ["revertSliceRect"]
+      135 GETTABLEKS                       R15 R2 K54 ["loading"]
+      137 SETTABLEKS                       R15 R14 K54 ["loading"]
+      139 GETTABLEKS                       R15 R2 K55 ["imageRectSize"]
+      141 SETTABLEKS                       R15 R14 K55 ["imageRectSize"]
+      143 GETTABLEKS                       R15 R2 K56 ["imageRectOffset"]
+      145 SETTABLEKS                       R15 R14 K56 ["imageRectOffset"]
+      147 GETTABLEKS                       R15 R2 K57 ["imageColor3"]
+      149 SETTABLEKS                       R15 R14 K57 ["imageColor3"]
+      151 GETTABLEKS                       R15 R2 K58 ["resampleMode"]
+      153 SETTABLEKS                       R15 R14 K58 ["resampleMode"]
+      155 GETTABLEKS                       R15 R2 K59 ["contentIdToLoad"]
+      157 SETTABLEKS                       R15 R14 K59 ["contentIdToLoad"]
+      159 GETTABLEKS                       R15 R0 K28 ["loadingImageRef"]
+      161 SETTABLEKS                       R15 R14 K28 ["loadingImageRef"]
+      163 CALL                             R12 2 1
+      164 SETTABLEKS                       R12 R11 K30 ["SliceEditor"]
+      166 CALL                             R8 3 1
+      167 SETTABLEKS                       R8 R7 K11 ["MainWidget"]
+      169 CALL                             R5 2 -1
+      170 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -354,59 +376,69 @@ MAIN:
        44 GETTABLEKS                       R6 R3 K13 ["ContextServices"]
        46 GETTABLEKS                       R7 R6 K14 ["Plugin"]
        48 GETTABLEKS                       R8 R6 K15 ["Mouse"]
-       50 GETIMPORT                        R9 K4 [require]
-       52 GETTABLEKS                       R10 R0 K9 ["Src"]
-       54 GETTABLEKS                       R10 R10 K16 ["Resources"]
-       56 GETTABLEKS                       R10 R10 K17 ["MakeTheme"]
-       58 CALL                             R9 1 1
-       59 GETTABLEKS                       R10 R0 K9 ["Src"]
-       61 GETTABLEKS                       R10 R10 K16 ["Resources"]
-       63 GETTABLEKS                       R10 R10 K18 ["Localization"]
-       65 GETTABLEKS                       R10 R10 K19 ["SourceStrings"]
-       67 GETTABLEKS                       R11 R0 K9 ["Src"]
-       69 GETTABLEKS                       R11 R11 K16 ["Resources"]
-       71 GETTABLEKS                       R11 R11 K18 ["Localization"]
-       73 GETTABLEKS                       R11 R11 K20 ["LocalizedStrings"]
-       75 GETIMPORT                        R12 K4 [require]
-       77 GETTABLEKS                       R13 R0 K9 ["Src"]
-       79 GETTABLEKS                       R13 R13 K21 ["Components"]
-       81 GETTABLEKS                       R13 R13 K22 ["SliceEditorMain"]
-       83 CALL                             R12 1 1
-       84 GETIMPORT                        R13 K4 [require]
-       86 GETTABLEKS                       R14 R0 K9 ["Src"]
-       88 GETTABLEKS                       R14 R14 K21 ["Components"]
-       90 GETTABLEKS                       R14 R14 K23 ["InstanceUnderEditManager"]
-       92 CALL                             R13 1 1
-       93 GETIMPORT                        R14 K4 [require]
-       95 GETTABLEKS                       R15 R0 K9 ["Src"]
-       97 GETTABLEKS                       R15 R15 K16 ["Resources"]
-       99 GETTABLEKS                       R15 R15 K24 ["AnalyticsHandlers"]
-      101 CALL                             R14 1 1
-      102 GETTABLEKS                       R15 R3 K25 ["UI"]
-      104 GETTABLEKS                       R16 R15 K26 ["DockWidget"]
-      106 GETTABLEKS                       R17 R1 K27 ["PureComponent"]
-      108 LOADK                            R19 K28 ["MainPlugin"]
-      109 NAMECALL                         R17 R17 K29 ["extend"]
-      111 CALL                             R17 2 1
-      112 DUPCLOSURE                       R18 K30 [PROTO_8]
-      113 CAPTURE                          VAL R6
-      114 CAPTURE                          VAL R10
-      115 CAPTURE                          VAL R11
-      116 CAPTURE                          VAL R14
-      117 CAPTURE                          VAL R1
-      118 CAPTURE                          VAL R2
-      119 SETTABLEKS                       R18 R17 K31 ["init"]
-      121 DUPCLOSURE                       R18 K32 [PROTO_9]
-      122 SETTABLEKS                       R18 R17 K33 ["willUnmount"]
-      124 DUPCLOSURE                       R18 K34 [PROTO_10]
-      125 CAPTURE                          VAL R6
-      126 CAPTURE                          VAL R7
-      127 CAPTURE                          VAL R8
-      128 CAPTURE                          VAL R9
-      129 CAPTURE                          VAL R1
-      130 CAPTURE                          VAL R13
-      131 CAPTURE                          VAL R16
-      132 CAPTURE                          VAL R4
-      133 CAPTURE                          VAL R12
-      134 SETTABLEKS                       R18 R17 K35 ["render"]
-      136 RETURN                           R17 1
+       50 GETTABLEKS                       R9 R3 K16 ["Styling"]
+       52 GETTABLEKS                       R9 R9 K17 ["registerPluginStyles"]
+       54 GETIMPORT                        R10 K4 [require]
+       56 GETTABLEKS                       R11 R0 K9 ["Src"]
+       58 GETTABLEKS                       R11 R11 K18 ["Resources"]
+       60 GETTABLEKS                       R11 R11 K19 ["MakeTheme"]
+       62 CALL                             R10 1 1
+       63 GETIMPORT                        R11 K4 [require]
+       65 GETTABLEKS                       R12 R0 K9 ["Src"]
+       67 GETTABLEKS                       R12 R12 K20 ["Flags"]
+       69 GETTABLEKS                       R12 R12 K21 ["getFFlag9SliceEditorMigrateStyledDialog"]
+       71 CALL                             R11 1 1
+       72 GETTABLEKS                       R12 R0 K9 ["Src"]
+       74 GETTABLEKS                       R12 R12 K18 ["Resources"]
+       76 GETTABLEKS                       R12 R12 K22 ["Localization"]
+       78 GETTABLEKS                       R12 R12 K23 ["SourceStrings"]
+       80 GETTABLEKS                       R13 R0 K9 ["Src"]
+       82 GETTABLEKS                       R13 R13 K18 ["Resources"]
+       84 GETTABLEKS                       R13 R13 K22 ["Localization"]
+       86 GETTABLEKS                       R13 R13 K24 ["LocalizedStrings"]
+       88 GETIMPORT                        R14 K4 [require]
+       90 GETTABLEKS                       R15 R0 K9 ["Src"]
+       92 GETTABLEKS                       R15 R15 K25 ["Components"]
+       94 GETTABLEKS                       R15 R15 K26 ["SliceEditorMain"]
+       96 CALL                             R14 1 1
+       97 GETIMPORT                        R15 K4 [require]
+       99 GETTABLEKS                       R16 R0 K9 ["Src"]
+      101 GETTABLEKS                       R16 R16 K25 ["Components"]
+      103 GETTABLEKS                       R16 R16 K27 ["InstanceUnderEditManager"]
+      105 CALL                             R15 1 1
+      106 GETIMPORT                        R16 K4 [require]
+      108 GETTABLEKS                       R17 R0 K9 ["Src"]
+      110 GETTABLEKS                       R17 R17 K18 ["Resources"]
+      112 GETTABLEKS                       R17 R17 K28 ["AnalyticsHandlers"]
+      114 CALL                             R16 1 1
+      115 GETTABLEKS                       R17 R3 K29 ["UI"]
+      117 GETTABLEKS                       R18 R17 K30 ["DockWidget"]
+      119 GETTABLEKS                       R19 R1 K31 ["PureComponent"]
+      121 LOADK                            R21 K32 ["MainPlugin"]
+      122 NAMECALL                         R19 R19 K33 ["extend"]
+      124 CALL                             R19 2 1
+      125 DUPCLOSURE                       R20 K34 [PROTO_8]
+      126 CAPTURE                          VAL R6
+      127 CAPTURE                          VAL R12
+      128 CAPTURE                          VAL R13
+      129 CAPTURE                          VAL R16
+      130 CAPTURE                          VAL R1
+      131 CAPTURE                          VAL R2
+      132 CAPTURE                          VAL R11
+      133 CAPTURE                          VAL R9
+      134 CAPTURE                          VAL R0
+      135 SETTABLEKS                       R20 R19 K35 ["init"]
+      137 DUPCLOSURE                       R20 K36 [PROTO_9]
+      138 SETTABLEKS                       R20 R19 K37 ["willUnmount"]
+      140 DUPCLOSURE                       R20 K38 [PROTO_10]
+      141 CAPTURE                          VAL R6
+      142 CAPTURE                          VAL R7
+      143 CAPTURE                          VAL R8
+      144 CAPTURE                          VAL R10
+      145 CAPTURE                          VAL R1
+      146 CAPTURE                          VAL R15
+      147 CAPTURE                          VAL R18
+      148 CAPTURE                          VAL R4
+      149 CAPTURE                          VAL R14
+      150 SETTABLEKS                       R20 R19 K39 ["render"]
+      152 RETURN                           R19 1

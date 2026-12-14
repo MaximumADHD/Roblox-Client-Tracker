@@ -27,65 +27,184 @@ PROTO_7:
         5 RETURN                           R2 1
 
 PROTO_8:
-        0 MOVE                             R1 R0
-        1 JUMPIF                           R1 ; [+1]
-        2 GETUPVAL                         R1 0
-        3 GETTABLEKS                       R3 R1 K0 ["alignFrontAngle"]
-        5 GETUPVAL                         R4 1
-        6 GETTABLEKS                       R4 R4 K0 ["alignFrontAngle"]
-        8 JUMPIFEQKNIL                     R3 ; [+3]
-       10 MOVE                             R2 R3
-       11 JUMP                             ; [+1]
-       12 MOVE                             R2 R4
-       13 GETTABLEKS                       R4 R1 K1 ["r15Plus"]
-       15 GETUPVAL                         R5 1
-       16 GETTABLEKS                       R5 R5 K1 ["r15Plus"]
-       18 JUMPIFEQKNIL                     R4 ; [+3]
-       20 MOVE                             R3 R4
-       21 JUMP                             ; [+1]
-       22 MOVE                             R3 R5
-       23 GETTABLEKS                       R5 R1 K2 ["decalToDynamicHead"]
-       25 GETUPVAL                         R6 1
-       26 GETTABLEKS                       R6 R6 K2 ["decalToDynamicHead"]
+        0 DUPTABLE                         R1 K4 [{"EnableCaging", "EnableR15Split", "EnableFACSShim", "EnableImproveFacialCaging"}]
+        1 GETIMPORT                        R3 K7 [table.find]
+        3 MOVE                             R4 R0
+        4 LOADK                            R5 K8 ["Caging"]
+        5 CALL                             R3 2 1
+        6 JUMPIFNOTEQKNIL                  R3 ; [+2]
+        8 LOADB                            R2 0 +1
+        9 LOADB                            R2 1
+       10 SETTABLEKS                       R2 R1 K0 ["EnableCaging"]
+       12 GETIMPORT                        R3 K7 [table.find]
+       14 MOVE                             R4 R0
+       15 LOADK                            R5 K9 ["R15Split"]
+       16 CALL                             R3 2 1
+       17 JUMPIFNOTEQKNIL                  R3 ; [+2]
+       19 LOADB                            R2 0 +1
+       20 LOADB                            R2 1
+       21 SETTABLEKS                       R2 R1 K1 ["EnableR15Split"]
+       23 GETIMPORT                        R3 K7 [table.find]
+       25 MOVE                             R4 R0
+       26 LOADK                            R5 K10 ["FACSShim"]
+       27 CALL                             R3 2 1
+       28 JUMPIFNOTEQKNIL                  R3 ; [+2]
+       30 LOADB                            R2 0 +1
+       31 LOADB                            R2 1
+       32 SETTABLEKS                       R2 R1 K2 ["EnableFACSShim"]
+       34 GETIMPORT                        R3 K7 [table.find]
+       36 MOVE                             R4 R0
+       37 LOADK                            R5 K11 ["ImproveFacialCaging"]
+       38 CALL                             R3 2 1
+       39 JUMPIFNOTEQKNIL                  R3 ; [+2]
+       41 LOADB                            R2 0 +1
+       42 LOADB                            R2 1
+       43 SETTABLEKS                       R2 R1 K3 ["EnableImproveFacialCaging"]
+       45 RETURN                           R1 1
+
+PROTO_9:
+        0 JUMPIFNOTEQKNIL                  R0 ; [+3]
+        2 LOADB                            R1 0
+        3 RETURN                           R1 1
+        4 GETTABLEKS                       R3 R0 K0 ["Layered"]
+        6 GETTABLEKS                       R4 R0 K1 ["EyeLayered"]
+        8 ADD                              R2 R3 R4
+        9 GETTABLEKS                       R3 R0 K2 ["Rigid"]
+       11 ADD                              R1 R2 R3
+       12 LOADB                            R2 0
+       13 GETTABLEKS                       R3 R0 K3 ["Body"]
+       15 JUMPIFNOTEQKN                    R3 K4 [0] ; [+6]
+       17 LOADN                            R3 0
+       18 JUMPIFLT                         R3 R1 ; [+2]
+       20 LOADB                            R2 0 +1
+       21 LOADB                            R2 1
+       22 RETURN                           R2 1
+
+PROTO_10:
+        0 MOVE                             R2 R0
+        1 JUMPIF                           R2 ; [+1]
+        2 GETUPVAL                         R2 0
+        3 GETUPVAL                         R4 1
+        4 GETTABLEKS                       R4 R4 K0 ["EngineFeatureAvatarAutosetupNonHumanoidRiggingOption"]
+        6 JUMPIFNOT                        R4 ; [+11]
+        7 GETTABLEKS                       R4 R2 K1 ["nonHumanoidRigging"]
+        9 GETUPVAL                         R5 2
+       10 GETTABLEKS                       R5 R5 K1 ["nonHumanoidRigging"]
+       12 JUMPIFEQKNIL                     R4 ; [+3]
+       14 MOVE                             R3 R4
+       15 JUMP                             ; [+3]
+       16 MOVE                             R3 R5
+       17 JUMP                             ; [+1]
+       18 LOADNIL                          R3
+       19 GETUPVAL                         R4 1
+       20 GETTABLEKS                       R4 R4 K2 ["FFlagAssistantAvatarAutoSetupModular"]
+       22 JUMPIFNOT                        R4 ; [+69]
+       23 GETTABLEKS                       R5 R2 K3 ["r15Plus"]
+       25 GETUPVAL                         R6 2
+       26 GETTABLEKS                       R6 R6 K3 ["r15Plus"]
        28 JUMPIFEQKNIL                     R5 ; [+3]
        30 MOVE                             R4 R5
        31 JUMP                             ; [+1]
        32 MOVE                             R4 R6
-       33 GETTABLEKS                       R6 R1 K3 ["enableAdditionalHeadProcessing"]
-       35 GETUPVAL                         R7 1
-       36 GETTABLEKS                       R7 R7 K3 ["enableAdditionalHeadProcessing"]
-       38 JUMPIFEQKNIL                     R6 ; [+3]
-       40 MOVE                             R5 R6
-       41 JUMP                             ; [+1]
-       42 MOVE                             R5 R7
-       43 GETTABLEKS                       R6 R1 K4 ["setupType"]
-       45 JUMPIFNOTEQKS                    R6 K5 ["Development"] ; [+27]
-       47 DUPTABLE                         R6 K14 [{["SetupType"] = "Development", ["AlignFrontAngle"], ["R15Plus"], ["ClothingOnly"] = False, ["EnableAdditionalHeadProcessing"], ["DecalToDynamicHead"], ["DecimationOptions"]}]
-       48 SETTABLEKS                       R2 R6 K7 ["AlignFrontAngle"]
-       50 SETTABLEKS                       R3 R6 K8 ["R15Plus"]
-       52 SETTABLEKS                       R5 R6 K11 ["EnableAdditionalHeadProcessing"]
-       54 SETTABLEKS                       R4 R6 K12 ["DecalToDynamicHead"]
-       56 GETTABLEKS                       R9 R1 K15 ["reduceTriangles"]
-       58 GETUPVAL                         R10 1
-       59 GETTABLEKS                       R10 R10 K15 ["reduceTriangles"]
-       61 JUMPIFEQKNIL                     R9 ; [+3]
-       63 MOVE                             R8 R9
-       64 JUMP                             ; [+1]
-       65 MOVE                             R8 R10
-       66 JUMPIFNOT                        R8 ; [+2]
-       67 LOADK                            R7 K16 ["EverythingEnabled"]
-       68 JUMP                             ; [+1]
-       69 LOADK                            R7 K17 ["Unspecified"]
-       70 SETTABLEKS                       R7 R6 K13 ["DecimationOptions"]
-       72 RETURN                           R6 1
-       73 DUPTABLE                         R6 K20 [{["SetupType"] = "Platform", ["AlignFrontAngle"], ["R15Plus"], ["ClothingOnly"] = False, ["EnableAdditionalHeadProcessing"], ["DecalToDynamicHead"], ["shouldCreateTemplateBody"] = False}]
-       74 SETTABLEKS                       R2 R6 K7 ["AlignFrontAngle"]
-       76 SETTABLEKS                       R3 R6 K8 ["R15Plus"]
-       78 SETTABLEKS                       R5 R6 K11 ["EnableAdditionalHeadProcessing"]
-       80 SETTABLEKS                       R4 R6 K12 ["DecalToDynamicHead"]
-       82 RETURN                           R6 1
+       33 GETUPVAL                         R5 1
+       34 GETTABLEKS                       R5 R5 K4 ["EngineFeatureAvatarAutosetupPipelineStageSelectOption"]
+       36 JUMPIFNOT                        R5 ; [+23]
+       37 JUMPIFNOTEQKNIL                  R1 ; [+3]
+       39 LOADB                            R6 0
+       40 JUMP                             ; [+18]
+       41 GETTABLEKS                       R9 R1 K5 ["Layered"]
+       43 GETTABLEKS                       R10 R1 K6 ["EyeLayered"]
+       45 ADD                              R8 R9 R10
+       46 GETTABLEKS                       R9 R1 K7 ["Rigid"]
+       48 ADD                              R7 R8 R9
+       49 LOADB                            R6 0
+       50 GETTABLEKS                       R8 R1 K8 ["Body"]
+       52 JUMPIFNOTEQKN                    R8 K9 [0] ; [+6]
+       54 LOADN                            R8 0
+       55 JUMPIFLT                         R8 R7 ; [+2]
+       57 LOADB                            R6 0 +1
+       58 LOADB                            R6 1
+       59 NOT                              R5 R6
+       60 JUMPIFNOT                        R5 ; [+3]
+       61 GETTABLEKS                       R6 R2 K10 ["stages"]
+       63 JUMP                             ; [+1]
+       64 LOADNIL                          R6
+       65 JUMPIFEQKNIL                     R6 ; [+5]
+       67 GETUPVAL                         R7 3
+       68 MOVE                             R8 R6
+       69 CALL                             R7 1 1
+       70 JUMP                             ; [+1]
+       71 LOADNIL                          R7
+       72 GETTABLEKS                       R8 R2 K11 ["setupType"]
+       74 JUMPIFNOTEQKS                    R8 K12 ["Development"] ; [+9]
+       76 DUPTABLE                         R8 K17 [{["SetupType"] = "Development", ["R15Plus"], ["NonHumanoidRigging"], ["PipelineStageSelect"]}]
+       77 SETTABLEKS                       R4 R8 K14 ["R15Plus"]
+       79 SETTABLEKS                       R3 R8 K15 ["NonHumanoidRigging"]
+       81 SETTABLEKS                       R7 R8 K16 ["PipelineStageSelect"]
+       83 RETURN                           R8 1
+       84 DUPTABLE                         R8 K19 [{["SetupType"] = "Platform", ["R15Plus"], ["NonHumanoidRigging"], ["PipelineStageSelect"]}]
+       85 SETTABLEKS                       R4 R8 K14 ["R15Plus"]
+       87 SETTABLEKS                       R3 R8 K15 ["NonHumanoidRigging"]
+       89 SETTABLEKS                       R7 R8 K16 ["PipelineStageSelect"]
+       91 RETURN                           R8 1
+       92 GETTABLEKS                       R5 R2 K20 ["alignFrontAngle"]
+       94 GETUPVAL                         R6 2
+       95 GETTABLEKS                       R6 R6 K20 ["alignFrontAngle"]
+       97 JUMPIFEQKNIL                     R5 ; [+3]
+       99 MOVE                             R4 R5
+      100 JUMP                             ; [+1]
+      101 MOVE                             R4 R6
+      102 GETTABLEKS                       R6 R2 K3 ["r15Plus"]
+      104 GETUPVAL                         R7 2
+      105 GETTABLEKS                       R7 R7 K3 ["r15Plus"]
+      107 JUMPIFEQKNIL                     R6 ; [+3]
+      109 MOVE                             R5 R6
+      110 JUMP                             ; [+1]
+      111 MOVE                             R5 R7
+      112 GETTABLEKS                       R7 R2 K21 ["decalToDynamicHead"]
+      114 GETUPVAL                         R8 2
+      115 GETTABLEKS                       R8 R8 K21 ["decalToDynamicHead"]
+      117 JUMPIFEQKNIL                     R7 ; [+3]
+      119 MOVE                             R6 R7
+      120 JUMP                             ; [+1]
+      121 MOVE                             R6 R8
+      122 GETTABLEKS                       R8 R2 K22 ["enableAdditionalHeadProcessing"]
+      124 GETUPVAL                         R9 2
+      125 GETTABLEKS                       R9 R9 K22 ["enableAdditionalHeadProcessing"]
+      127 JUMPIFEQKNIL                     R8 ; [+3]
+      129 MOVE                             R7 R8
+      130 JUMP                             ; [+1]
+      131 MOVE                             R7 R9
+      132 GETTABLEKS                       R8 R2 K11 ["setupType"]
+      134 JUMPIFNOTEQKS                    R8 K12 ["Development"] ; [+29]
+      136 DUPTABLE                         R8 K29 [{["SetupType"] = "Development", ["AlignFrontAngle"], ["R15Plus"], ["ClothingOnly"] = False, ["EnableAdditionalHeadProcessing"], ["DecalToDynamicHead"], ["NonHumanoidRigging"], ["DecimationOptions"]}]
+      137 SETTABLEKS                       R4 R8 K23 ["AlignFrontAngle"]
+      139 SETTABLEKS                       R5 R8 K14 ["R15Plus"]
+      141 SETTABLEKS                       R7 R8 K26 ["EnableAdditionalHeadProcessing"]
+      143 SETTABLEKS                       R6 R8 K27 ["DecalToDynamicHead"]
+      145 SETTABLEKS                       R3 R8 K15 ["NonHumanoidRigging"]
+      147 GETTABLEKS                       R11 R2 K30 ["reduceTriangles"]
+      149 GETUPVAL                         R12 2
+      150 GETTABLEKS                       R12 R12 K30 ["reduceTriangles"]
+      152 JUMPIFEQKNIL                     R11 ; [+3]
+      154 MOVE                             R10 R11
+      155 JUMP                             ; [+1]
+      156 MOVE                             R10 R12
+      157 JUMPIFNOT                        R10 ; [+2]
+      158 LOADK                            R9 K31 ["EverythingEnabled"]
+      159 JUMP                             ; [+1]
+      160 LOADK                            R9 K32 ["Unspecified"]
+      161 SETTABLEKS                       R9 R8 K28 ["DecimationOptions"]
+      163 RETURN                           R8 1
+      164 DUPTABLE                         R8 K34 [{["SetupType"] = "Platform", ["AlignFrontAngle"], ["R15Plus"], ["ClothingOnly"] = False, ["EnableAdditionalHeadProcessing"], ["DecalToDynamicHead"], ["NonHumanoidRigging"], ["shouldCreateTemplateBody"] = False}]
+      165 SETTABLEKS                       R4 R8 K23 ["AlignFrontAngle"]
+      167 SETTABLEKS                       R5 R8 K14 ["R15Plus"]
+      169 SETTABLEKS                       R7 R8 K26 ["EnableAdditionalHeadProcessing"]
+      171 SETTABLEKS                       R6 R8 K27 ["DecalToDynamicHead"]
+      173 SETTABLEKS                       R3 R8 K15 ["NonHumanoidRigging"]
+      175 RETURN                           R8 1
 
-PROTO_9:
+PROTO_11:
         0 GETTABLEKS                       R1 R0 K0 ["jobId"]
         2 JUMPIFEQKNIL                     R1 ; [+17]
         4 GETTABLEKS                       R1 R0 K0 ["jobId"]
@@ -104,7 +223,7 @@ PROTO_9:
        22 CALL                             R1 1 0
        23 RETURN                           R0 0
 
-PROTO_10:
+PROTO_12:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOTEQKNIL                  R0 ; [+2]
         3 RETURN                           R0 0
@@ -115,7 +234,7 @@ PROTO_10:
         9 CALL                             R1 1 0
        10 RETURN                           R0 0
 
-PROTO_11:
+PROTO_13:
         0 GETUPVAL                         R1 0
         1 JUMPIFEQKNIL                     R1 ; [+23]
         3 GETTABLEKS                       R1 R0 K0 ["jobStatus"]
@@ -156,7 +275,7 @@ PROTO_11:
        56 CALL                             R2 1 0
        57 RETURN                           R0 0
 
-PROTO_12:
+PROTO_14:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+10]
         2 GETUPVAL                         R0 1
@@ -177,7 +296,7 @@ PROTO_12:
        19 CALL                             R0 4 -1
        20 RETURN                           R0 -1
 
-PROTO_13:
+PROTO_15:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -210,7 +329,7 @@ PROTO_13:
        35 CALL                             R3 1 0
        36 RETURN                           R0 0
 
-PROTO_14:
+PROTO_16:
         0 GETTABLEKS                       R1 R0 K0 ["model"]
         2 GETTABLEKS                       R2 R0 K1 ["analytics"]
         4 JUMPIF                           R2 ; [+1]
@@ -238,228 +357,243 @@ PROTO_14:
        33 MOVE                             R6 R7
        34 GETUPVAL                         R7 4
        35 GETTABLEKS                       R8 R0 K7 ["options"]
-       37 CALL                             R7 1 1
-       38 LOADK                            R9 K8 ["AutoSetupClientJob_"]
-       39 GETUPVAL                         R10 5
-       40 NAMECALL                         R10 R10 K9 ["GenerateGUID"]
-       42 CALL                             R10 1 1
-       43 CONCAT                           R8 R9 R10
-       44 GETIMPORT                        R9 K12 [os.clock]
-       46 CALL                             R9 0 1
-       47 GETTABLEKS                       R10 R2 K13 ["onRequested"]
-       49 MOVE                             R11 R8
-       50 LOADK                            R12 K14 [""]
-       51 MOVE                             R13 R6
-       52 CALL                             R10 3 0
-       53 GETTABLEKS                       R10 R2 K15 ["onOptions"]
-       55 MOVE                             R11 R7
-       56 MOVE                             R12 R8
-       57 CALL                             R10 2 0
-       58 GETUPVAL                         R11 6
-       59 GETTABLEKS                       R11 R11 K16 ["serializeModel"]
-       61 MOVE                             R12 R5
-       62 FASTPCALL                        pcall 2 ; [+2]
-       63 GETIMPORT                        R10 K18 [pcall]
-       65 CALL                             R10 2 2
-       66 JUMPIFEQ                         R5 R1 ; [+4]
-       68 NAMECALL                         R12 R5 K19 ["Destroy"]
-       70 CALL                             R12 1 0
-       71 JUMPIF                           R10 ; [+18]
-       72 GETTABLEKS                       R12 R2 K20 ["onFailure"]
-       74 GETIMPORT                        R14 K12 [os.clock]
-       76 CALL                             R14 0 1
-       77 SUB                              R13 R14 R9
-       78 LOADK                            R14 K21 ["no model uploaded"]
-       79 LOADK                            R15 K14 [""]
-       80 CALL                             R12 3 0
-       81 GETIMPORT                        R12 K23 [error]
-       83 LOADK                            R13 K24 ["AvatarAutoSetup: failed to serialize model: %*"]
-       84 MOVE                             R15 R11
-       85 NAMECALL                         R13 R13 K25 ["format"]
-       87 CALL                             R13 2 1
-       88 LOADN                            R14 0
-       89 CALL                             R12 2 0
-       90 GETUPVAL                         R12 6
-       91 GETTABLEKS                       R12 R12 K26 ["canUseSerializedInstance"]
-       93 MOVE                             R13 R11
-       94 CALL                             R12 1 1
-       95 LOADK                            R13 K21 ["no model uploaded"]
-       96 JUMPIF                           R12 ; [+28]
-       97 GETUPVAL                         R15 6
-       98 GETTABLEKS                       R15 R15 K27 ["uploadModelAsync"]
-      100 MOVE                             R16 R11
-      101 FASTPCALL                        pcall 2 ; [+2]
-      102 GETIMPORT                        R14 K18 [pcall]
-      104 CALL                             R14 2 2
-      105 JUMPIF                           R14 ; [+18]
-      106 GETTABLEKS                       R16 R2 K20 ["onFailure"]
-      108 GETIMPORT                        R18 K12 [os.clock]
-      110 CALL                             R18 0 1
-      111 SUB                              R17 R18 R9
-      112 LOADK                            R18 K21 ["no model uploaded"]
-      113 LOADK                            R19 K14 [""]
-      114 CALL                             R16 3 0
-      115 GETIMPORT                        R16 K23 [error]
-      117 LOADK                            R17 K28 ["AvatarAutoSetup: failed to upload model: %*"]
-      118 MOVE                             R19 R15
-      119 NAMECALL                         R17 R17 K25 ["format"]
-      121 CALL                             R17 2 1
-      122 LOADN                            R18 0
-      123 CALL                             R16 2 0
-      124 MOVE                             R13 R15
-      125 LOADK                            R14 K14 [""]
-      126 NEWCLOSURE                       R15 P0
-      127 CAPTURE                          REF R14
-      128 CAPTURE                          VAL R2
-      129 CAPTURE                          VAL R8
-      130 CAPTURE                          VAL R4
-      131 GETUPVAL                         R17 7
-      132 GETTABLEKS                       R17 R17 K30 ["FIntAssistantAvatarAutoSetupIdleTimeoutMs"]
-      134 DIVK                             R16 R17 K29 [1000]
-      135 GETIMPORT                        R17 K12 [os.clock]
-      137 CALL                             R17 0 1
-      138 LOADNIL                          R18
-      139 LOADNIL                          R19
-      140 LOADNIL                          R20
-      141 NEWCLOSURE                       R21 P1
-      142 CAPTURE                          REF R20
-      143 NEWCLOSURE                       R22 P2
-      144 CAPTURE                          REF R18
-      145 CAPTURE                          REF R17
-      146 CAPTURE                          REF R19
-      147 CAPTURE                          VAL R3
-      148 CAPTURE                          REF R20
-      149 DUPTABLE                         R23 K33 [{["status"] = "Running"}]
-      150 GETIMPORT                        R24 K36 [task.spawn]
-      152 NEWCLOSURE                       R25 P3
-      153 CAPTURE                          VAL R12
-      154 CAPTURE                          UPVAL U6
-      155 CAPTURE                          VAL R11
-      156 CAPTURE                          VAL R22
-      157 CAPTURE                          VAL R15
-      158 CAPTURE                          VAL R7
-      159 CAPTURE                          REF R13
-      160 CAPTURE                          REF R23
-      161 CAPTURE                          REF R20
-      162 CALL                             R24 1 0
-      163 GETTABLEKS                       R24 R23 K31 ["status"]
-      165 JUMPIFNOTEQKS                    R24 K32 ["Running"] ; [+24]
-      167 JUMPIFNOTEQKNIL                  R19 ; [+22]
-      169 GETIMPORT                        R26 K12 [os.clock]
-      171 CALL                             R26 0 1
-      172 SUB                              R25 R26 R17
-      173 SUB                              R24 R16 R25
-      174 LOADN                            R25 0
-      175 JUMPIFLE                         R24 R25 ; [+14]
-      177 GETIMPORT                        R25 K39 [coroutine.running]
-      179 CALL                             R25 0 1
-      180 MOVE                             R20 R25
-      181 GETIMPORT                        R25 K41 [task.delay]
-      183 MOVE                             R26 R24
-      184 MOVE                             R27 R21
-      185 CALL                             R25 2 0
-      186 GETIMPORT                        R25 K43 [coroutine.yield]
-      188 CALL                             R25 0 0
-      189 JUMPBACK                         ; [-27]
-      190 JUMPIFNOTEQKNIL                  R19 ; [+5]
-      192 GETTABLEKS                       R24 R23 K31 ["status"]
-      194 JUMPIFNOTEQKS                    R24 K32 ["Running"] ; [+41]
-      196 GETUPVAL                         R24 6
-      197 GETTABLEKS                       R24 R24 K44 ["cancelAutoSetup"]
-      199 MOVE                             R25 R14
-      200 CALL                             R24 1 0
-      201 GETTABLEKS                       R24 R2 K20 ["onFailure"]
-      203 GETIMPORT                        R26 K12 [os.clock]
-      205 CALL                             R26 0 1
-      206 SUB                              R25 R26 R9
-      207 MOVE                             R26 R13
-      208 LOADK                            R27 K14 [""]
-      209 CALL                             R24 3 0
-      210 JUMPIFEQKNIL                     R19 ; [+10]
-      212 GETIMPORT                        R24 K23 [error]
-      214 LOADK                            R25 K45 ["AvatarAutoSetup: engine reported %*"]
-      215 MOVE                             R27 R19
-      216 NAMECALL                         R25 R25 K25 ["format"]
-      218 CALL                             R25 2 1
-      219 LOADN                            R26 0
-      220 CALL                             R24 2 0
-      221 DIVK                             R26 R16 K47 [60]
-      222 ADDK                             R25 R26 K46 [0.5]
-      223 FASTCALL1                        MATH_FLOOR R25 ; [+2]
-      224 GETIMPORT                        R24 K50 [math.floor]
-      226 CALL                             R24 1 1
-      227 GETIMPORT                        R25 K23 [error]
-      229 LOADK                            R26 K51 ["AvatarAutoSetup: auto-setup timed out (no progress for %* min)"]
-      230 MOVE                             R28 R24
-      231 NAMECALL                         R26 R26 K25 ["format"]
-      233 CALL                             R26 2 1
-      234 LOADN                            R27 0
-      235 CALL                             R25 2 0
-      236 GETTABLEKS                       R24 R23 K31 ["status"]
-      238 JUMPIFNOTEQKS                    R24 K52 ["Failed"] ; [+20]
-      240 GETTABLEKS                       R24 R2 K20 ["onFailure"]
-      242 GETIMPORT                        R26 K12 [os.clock]
-      244 CALL                             R26 0 1
-      245 SUB                              R25 R26 R9
-      246 MOVE                             R26 R13
-      247 LOADK                            R27 K14 [""]
-      248 CALL                             R24 3 0
-      249 GETIMPORT                        R24 K23 [error]
-      251 LOADK                            R25 K53 ["AvatarAutoSetup: engine call failed: %*"]
-      252 GETTABLEKS                       R27 R23 K22 ["error"]
-      254 NAMECALL                         R25 R25 K25 ["format"]
-      256 CALL                             R25 2 1
-      257 LOADN                            R26 0
-      258 CALL                             R24 2 0
-      259 GETTABLEKS                       R24 R23 K0 ["model"]
-      261 GETUPVAL                         R25 8
-      262 GETTABLEKS                       R25 R25 K54 ["removeClassificationPrefixes"]
-      264 MOVE                             R26 R24
-      265 CALL                             R25 1 0
-      266 GETUPVAL                         R25 8
-      267 GETTABLEKS                       R25 R25 K55 ["addAnimateScript"]
-      269 MOVE                             R26 R24
-      270 CALL                             R25 1 0
-      271 GETUPVAL                         R25 9
-      272 LOADK                            R27 K56 ["AvatarAutoSetup"]
-      273 LOADK                            R28 K57 ["Avatar Auto Setup"]
-      274 NAMECALL                         R25 R25 K58 ["TryBeginRecording"]
-      276 CALL                             R25 3 1
-      277 LOADK                            R26 K59 ["%*_autosetup"]
-      278 GETTABLEKS                       R28 R1 K60 ["Name"]
-      280 NAMECALL                         R26 R26 K25 ["format"]
-      282 CALL                             R26 2 1
-      283 SETTABLEKS                       R26 R24 K60 ["Name"]
-      285 GETTABLEKS                       R26 R24 K61 ["Parent"]
-      287 JUMPIFNOTEQKNIL                  R26 ; [+4]
-      289 GETUPVAL                         R26 10
-      290 SETTABLEKS                       R26 R24 K61 ["Parent"]
-      292 GETUPVAL                         R26 8
-      293 GETTABLEKS                       R26 R26 K62 ["setPivotOffset"]
-      295 MOVE                             R27 R24
-      296 CALL                             R26 1 0
-      297 GETUPVAL                         R26 8
-      298 GETTABLEKS                       R26 R26 K63 ["positionInWorkspace"]
-      300 MOVE                             R27 R24
-      301 MOVE                             R28 R1
-      302 CALL                             R26 2 0
-      303 JUMPIFEQKNIL                     R25 ; [+8]
-      305 GETUPVAL                         R26 9
-      306 MOVE                             R28 R25
-      307 GETIMPORT                        R29 K67 [Enum.FinishRecordingOperation.Commit]
-      309 NAMECALL                         R26 R26 K68 ["FinishRecording"]
-      311 CALL                             R26 3 0
-      312 GETTABLEKS                       R26 R2 K69 ["onFinish"]
-      314 GETIMPORT                        R28 K12 [os.clock]
-      316 CALL                             R28 0 1
-      317 SUB                              R27 R28 R9
-      318 MOVE                             R28 R13
-      319 LOADK                            R29 K14 [""]
-      320 CALL                             R26 3 0
-      321 CLOSEUPVALS                      R13
-      322 RETURN                           R24 1
+       37 MOVE                             R9 R6
+       38 CALL                             R7 2 1
+       39 LOADK                            R9 K8 ["AutoSetupClientJob_"]
+       40 GETUPVAL                         R10 5
+       41 NAMECALL                         R10 R10 K9 ["GenerateGUID"]
+       43 CALL                             R10 1 1
+       44 CONCAT                           R8 R9 R10
+       45 GETIMPORT                        R9 K12 [os.clock]
+       47 CALL                             R9 0 1
+       48 GETTABLEKS                       R10 R2 K13 ["onRequested"]
+       50 MOVE                             R11 R8
+       51 LOADK                            R12 K14 [""]
+       52 MOVE                             R13 R6
+       53 CALL                             R10 3 0
+       54 GETTABLEKS                       R10 R2 K15 ["onOptions"]
+       56 MOVE                             R11 R7
+       57 MOVE                             R12 R8
+       58 CALL                             R10 2 0
+       59 GETUPVAL                         R11 6
+       60 GETTABLEKS                       R11 R11 K16 ["serializeModel"]
+       62 MOVE                             R12 R5
+       63 FASTPCALL                        pcall 2 ; [+2]
+       64 GETIMPORT                        R10 K18 [pcall]
+       66 CALL                             R10 2 2
+       67 JUMPIFEQ                         R5 R1 ; [+4]
+       69 NAMECALL                         R12 R5 K19 ["Destroy"]
+       71 CALL                             R12 1 0
+       72 JUMPIF                           R10 ; [+18]
+       73 GETTABLEKS                       R12 R2 K20 ["onFailure"]
+       75 GETIMPORT                        R14 K12 [os.clock]
+       77 CALL                             R14 0 1
+       78 SUB                              R13 R14 R9
+       79 LOADK                            R14 K21 ["no model uploaded"]
+       80 LOADK                            R15 K14 [""]
+       81 CALL                             R12 3 0
+       82 GETIMPORT                        R12 K23 [error]
+       84 LOADK                            R13 K24 ["AvatarAutoSetup: failed to serialize model: %*"]
+       85 MOVE                             R15 R11
+       86 NAMECALL                         R13 R13 K25 ["format"]
+       88 CALL                             R13 2 1
+       89 LOADN                            R14 0
+       90 CALL                             R12 2 0
+       91 GETUPVAL                         R12 6
+       92 GETTABLEKS                       R12 R12 K26 ["canUseSerializedInstance"]
+       94 MOVE                             R13 R11
+       95 CALL                             R12 1 1
+       96 LOADK                            R13 K21 ["no model uploaded"]
+       97 JUMPIF                           R12 ; [+28]
+       98 GETUPVAL                         R15 6
+       99 GETTABLEKS                       R15 R15 K27 ["uploadModelAsync"]
+      101 MOVE                             R16 R11
+      102 FASTPCALL                        pcall 2 ; [+2]
+      103 GETIMPORT                        R14 K18 [pcall]
+      105 CALL                             R14 2 2
+      106 JUMPIF                           R14 ; [+18]
+      107 GETTABLEKS                       R16 R2 K20 ["onFailure"]
+      109 GETIMPORT                        R18 K12 [os.clock]
+      111 CALL                             R18 0 1
+      112 SUB                              R17 R18 R9
+      113 LOADK                            R18 K21 ["no model uploaded"]
+      114 LOADK                            R19 K14 [""]
+      115 CALL                             R16 3 0
+      116 GETIMPORT                        R16 K23 [error]
+      118 LOADK                            R17 K28 ["AvatarAutoSetup: failed to upload model: %*"]
+      119 MOVE                             R19 R15
+      120 NAMECALL                         R17 R17 K25 ["format"]
+      122 CALL                             R17 2 1
+      123 LOADN                            R18 0
+      124 CALL                             R16 2 0
+      125 MOVE                             R13 R15
+      126 LOADK                            R14 K14 [""]
+      127 NEWCLOSURE                       R15 P0
+      128 CAPTURE                          REF R14
+      129 CAPTURE                          VAL R2
+      130 CAPTURE                          VAL R8
+      131 CAPTURE                          VAL R4
+      132 GETUPVAL                         R17 7
+      133 GETTABLEKS                       R17 R17 K30 ["FIntAssistantAvatarAutoSetupIdleTimeoutMs"]
+      135 DIVK                             R16 R17 K29 [1000]
+      136 GETIMPORT                        R17 K12 [os.clock]
+      138 CALL                             R17 0 1
+      139 LOADNIL                          R18
+      140 LOADNIL                          R19
+      141 LOADNIL                          R20
+      142 NEWCLOSURE                       R21 P1
+      143 CAPTURE                          REF R20
+      144 NEWCLOSURE                       R22 P2
+      145 CAPTURE                          REF R18
+      146 CAPTURE                          REF R17
+      147 CAPTURE                          REF R19
+      148 CAPTURE                          VAL R3
+      149 CAPTURE                          REF R20
+      150 DUPTABLE                         R23 K33 [{["status"] = "Running"}]
+      151 GETIMPORT                        R24 K36 [task.spawn]
+      153 NEWCLOSURE                       R25 P3
+      154 CAPTURE                          VAL R12
+      155 CAPTURE                          UPVAL U6
+      156 CAPTURE                          VAL R11
+      157 CAPTURE                          VAL R22
+      158 CAPTURE                          VAL R15
+      159 CAPTURE                          VAL R7
+      160 CAPTURE                          REF R13
+      161 CAPTURE                          REF R23
+      162 CAPTURE                          REF R20
+      163 CALL                             R24 1 0
+      164 GETTABLEKS                       R24 R23 K31 ["status"]
+      166 JUMPIFNOTEQKS                    R24 K32 ["Running"] ; [+24]
+      168 JUMPIFNOTEQKNIL                  R19 ; [+22]
+      170 GETIMPORT                        R26 K12 [os.clock]
+      172 CALL                             R26 0 1
+      173 SUB                              R25 R26 R17
+      174 SUB                              R24 R16 R25
+      175 LOADN                            R25 0
+      176 JUMPIFLE                         R24 R25 ; [+14]
+      178 GETIMPORT                        R25 K39 [coroutine.running]
+      180 CALL                             R25 0 1
+      181 MOVE                             R20 R25
+      182 GETIMPORT                        R25 K41 [task.delay]
+      184 MOVE                             R26 R24
+      185 MOVE                             R27 R21
+      186 CALL                             R25 2 0
+      187 GETIMPORT                        R25 K43 [coroutine.yield]
+      189 CALL                             R25 0 0
+      190 JUMPBACK                         ; [-27]
+      191 JUMPIFNOTEQKNIL                  R19 ; [+5]
+      193 GETTABLEKS                       R24 R23 K31 ["status"]
+      195 JUMPIFNOTEQKS                    R24 K32 ["Running"] ; [+41]
+      197 GETUPVAL                         R24 6
+      198 GETTABLEKS                       R24 R24 K44 ["cancelAutoSetup"]
+      200 MOVE                             R25 R14
+      201 CALL                             R24 1 0
+      202 GETTABLEKS                       R24 R2 K20 ["onFailure"]
+      204 GETIMPORT                        R26 K12 [os.clock]
+      206 CALL                             R26 0 1
+      207 SUB                              R25 R26 R9
+      208 MOVE                             R26 R13
+      209 LOADK                            R27 K14 [""]
+      210 CALL                             R24 3 0
+      211 JUMPIFEQKNIL                     R19 ; [+10]
+      213 GETIMPORT                        R24 K23 [error]
+      215 LOADK                            R25 K45 ["AvatarAutoSetup: engine reported %*"]
+      216 MOVE                             R27 R19
+      217 NAMECALL                         R25 R25 K25 ["format"]
+      219 CALL                             R25 2 1
+      220 LOADN                            R26 0
+      221 CALL                             R24 2 0
+      222 DIVK                             R26 R16 K47 [60]
+      223 ADDK                             R25 R26 K46 [0.5]
+      224 FASTCALL1                        MATH_FLOOR R25 ; [+2]
+      225 GETIMPORT                        R24 K50 [math.floor]
+      227 CALL                             R24 1 1
+      228 GETIMPORT                        R25 K23 [error]
+      230 LOADK                            R26 K51 ["AvatarAutoSetup: auto-setup timed out (no progress for %* min)"]
+      231 MOVE                             R28 R24
+      232 NAMECALL                         R26 R26 K25 ["format"]
+      234 CALL                             R26 2 1
+      235 LOADN                            R27 0
+      236 CALL                             R25 2 0
+      237 GETTABLEKS                       R24 R23 K31 ["status"]
+      239 JUMPIFNOTEQKS                    R24 K52 ["Failed"] ; [+20]
+      241 GETTABLEKS                       R24 R2 K20 ["onFailure"]
+      243 GETIMPORT                        R26 K12 [os.clock]
+      245 CALL                             R26 0 1
+      246 SUB                              R25 R26 R9
+      247 MOVE                             R26 R13
+      248 LOADK                            R27 K14 [""]
+      249 CALL                             R24 3 0
+      250 GETIMPORT                        R24 K23 [error]
+      252 LOADK                            R25 K53 ["AvatarAutoSetup: engine call failed: %*"]
+      253 GETTABLEKS                       R27 R23 K22 ["error"]
+      255 NAMECALL                         R25 R25 K25 ["format"]
+      257 CALL                             R25 2 1
+      258 LOADN                            R26 0
+      259 CALL                             R24 2 0
+      260 GETTABLEKS                       R24 R23 K0 ["model"]
+      262 GETUPVAL                         R26 7
+      263 GETTABLEKS                       R26 R26 K54 ["FFlagAssistantAvatarAutoSetupModular"]
+      265 NOT                              R25 R26
+      266 JUMPIF                           R25 ; [+6]
+      267 GETTABLEKS                       R26 R24 K55 ["PrimaryPart"]
+      269 JUMPIFNOTEQKNIL                  R26 ; [+2]
+      271 LOADB                            R25 0 +1
+      272 LOADB                            R25 1
+      273 GETUPVAL                         R26 8
+      274 GETTABLEKS                       R26 R26 K56 ["removeClassificationPrefixes"]
+      276 MOVE                             R27 R24
+      277 CALL                             R26 1 0
+      278 JUMPIFNOT                        R25 ; [+6]
+      279 GETUPVAL                         R26 8
+      280 GETTABLEKS                       R26 R26 K57 ["addAnimateScript"]
+      282 MOVE                             R27 R24
+      283 CALL                             R26 1 0
+      284 JUMP                             ; [+5]
+      285 GETUPVAL                         R26 8
+      286 GETTABLEKS                       R26 R26 K58 ["cleanStageSelectionResult"]
+      288 MOVE                             R27 R24
+      289 CALL                             R26 1 0
+      290 GETUPVAL                         R26 9
+      291 LOADK                            R28 K59 ["AvatarAutoSetup"]
+      292 LOADK                            R29 K60 ["Avatar Auto Setup"]
+      293 NAMECALL                         R26 R26 K61 ["TryBeginRecording"]
+      295 CALL                             R26 3 1
+      296 LOADK                            R27 K62 ["%*_autosetup"]
+      297 GETTABLEKS                       R29 R1 K63 ["Name"]
+      299 NAMECALL                         R27 R27 K25 ["format"]
+      301 CALL                             R27 2 1
+      302 SETTABLEKS                       R27 R24 K63 ["Name"]
+      304 GETTABLEKS                       R27 R24 K64 ["Parent"]
+      306 JUMPIFNOTEQKNIL                  R27 ; [+4]
+      308 GETUPVAL                         R27 10
+      309 SETTABLEKS                       R27 R24 K64 ["Parent"]
+      311 GETUPVAL                         R27 8
+      312 GETTABLEKS                       R27 R27 K65 ["setPivotOffset"]
+      314 MOVE                             R28 R24
+      315 CALL                             R27 1 0
+      316 GETUPVAL                         R27 8
+      317 GETTABLEKS                       R27 R27 K66 ["positionInWorkspace"]
+      319 MOVE                             R28 R24
+      320 MOVE                             R29 R1
+      321 CALL                             R27 2 0
+      322 JUMPIFEQKNIL                     R26 ; [+8]
+      324 GETUPVAL                         R27 9
+      325 MOVE                             R29 R26
+      326 GETIMPORT                        R30 K70 [Enum.FinishRecordingOperation.Commit]
+      328 NAMECALL                         R27 R27 K71 ["FinishRecording"]
+      330 CALL                             R27 3 0
+      331 GETTABLEKS                       R27 R2 K72 ["onFinish"]
+      333 GETIMPORT                        R29 K12 [os.clock]
+      335 CALL                             R29 0 1
+      336 SUB                              R28 R29 R9
+      337 MOVE                             R29 R13
+      338 LOADK                            R30 K14 [""]
+      339 CALL                             R27 3 0
+      340 CLOSEUPVALS                      R13
+      341 RETURN                           R24 1
 
-PROTO_15:
+PROTO_17:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["cancelAutoSetup"]
         3 MOVE                             R2 R0
@@ -529,27 +663,31 @@ MAIN:
        96 CALL                             R11 1 1
        97 NEWTABLE                         R12 2 0
        99 GETIMPORT                        R13 K24 [table.freeze]
-      101 DUPTABLE                         R14 K43 [{["alignFrontAngle"] = False, ["r15Plus"] = False, ["enableAdditionalHeadProcessing"] = True, ["decalToDynamicHead"] = False, ["reduceTriangles"] = False}]
+      101 DUPTABLE                         R14 K44 [{["alignFrontAngle"] = False, ["r15Plus"] = False, ["enableAdditionalHeadProcessing"] = True, ["decalToDynamicHead"] = False, ["nonHumanoidRigging"] = False, ["reduceTriangles"] = False}]
       102 CALL                             R13 1 1
-      103 DUPCLOSURE                       R14 K44 [PROTO_7]
+      103 DUPCLOSURE                       R14 K45 [PROTO_7]
       104 NEWTABLE                         R15 0 0
-      106 DUPCLOSURE                       R16 K45 [PROTO_8]
-      107 CAPTURE                          VAL R15
-      108 CAPTURE                          VAL R13
-      109 DUPCLOSURE                       R17 K46 [PROTO_14]
-      110 CAPTURE                          VAL R11
-      111 CAPTURE                          VAL R9
-      112 CAPTURE                          VAL R10
-      113 CAPTURE                          VAL R4
-      114 CAPTURE                          VAL R16
-      115 CAPTURE                          VAL R2
-      116 CAPTURE                          VAL R5
-      117 CAPTURE                          VAL R6
-      118 CAPTURE                          VAL R7
-      119 CAPTURE                          VAL R1
-      120 CAPTURE                          VAL R3
-      121 SETTABLEKS                       R17 R12 K47 ["autoSetupAsync"]
-      123 DUPCLOSURE                       R17 K48 [PROTO_15]
-      124 CAPTURE                          VAL R5
-      125 SETTABLEKS                       R17 R12 K49 ["cancelAutoSetup"]
-      127 RETURN                           R12 1
+      106 DUPCLOSURE                       R16 K46 [PROTO_8]
+      107 DUPCLOSURE                       R17 K47 [PROTO_9]
+      108 DUPCLOSURE                       R18 K48 [PROTO_10]
+      109 CAPTURE                          VAL R15
+      110 CAPTURE                          VAL R6
+      111 CAPTURE                          VAL R13
+      112 CAPTURE                          VAL R16
+      113 DUPCLOSURE                       R19 K49 [PROTO_16]
+      114 CAPTURE                          VAL R11
+      115 CAPTURE                          VAL R9
+      116 CAPTURE                          VAL R10
+      117 CAPTURE                          VAL R4
+      118 CAPTURE                          VAL R18
+      119 CAPTURE                          VAL R2
+      120 CAPTURE                          VAL R5
+      121 CAPTURE                          VAL R6
+      122 CAPTURE                          VAL R7
+      123 CAPTURE                          VAL R1
+      124 CAPTURE                          VAL R3
+      125 SETTABLEKS                       R19 R12 K50 ["autoSetupAsync"]
+      127 DUPCLOSURE                       R19 K51 [PROTO_17]
+      128 CAPTURE                          VAL R5
+      129 SETTABLEKS                       R19 R12 K52 ["cancelAutoSetup"]
+      131 RETURN                           R12 1

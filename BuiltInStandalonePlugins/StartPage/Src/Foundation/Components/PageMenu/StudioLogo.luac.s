@@ -27,31 +27,38 @@ PROTO_2:
        13 GETUPVAL                         R3 0
        14 GETTABLEKS                       R3 R3 K2 ["createElement"]
        16 GETUPVAL                         R4 1
-       17 DUPTABLE                         R5 K6 [{["LayoutOrder"], ["tag"] = "row align-x-left align-y-center gap-medium auto-xy padding-medium radius-medium"}]
+       17 DUPTABLE                         R5 K6 [{["LayoutOrder"], ["tag"] = "row align-x-left align-y-center gap-large auto-xy padding-medium radius-medium"}]
        18 GETTABLEKS                       R6 R0 K3 ["LayoutOrder"]
        20 SETTABLEKS                       R6 R5 K3 ["LayoutOrder"]
        22 DUPTABLE                         R6 K9 [{"Image", "Text"}]
        23 GETUPVAL                         R7 0
        24 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       26 GETUPVAL                         R8 2
-       27 DUPTABLE                         R9 K13 [{["LayoutOrder"] = 1, ["Image"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Medium/StudioLogo.png", ["tag"] = "size-600 content-default"}]
-       28 CALL                             R7 2 1
-       29 SETTABLEKS                       R7 R6 K7 ["Image"]
-       31 GETTABLEKS                       R8 R0 K14 ["isCollapsed"]
-       33 JUMPIFNOT                        R8 ; [+2]
-       34 LOADNIL                          R7
-       35 JUMP                             ; [+11]
-       36 GETUPVAL                         R7 0
-       37 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       39 GETUPVAL                         R8 2
-       40 DUPTABLE                         R9 K22 [{["Size"], ["LayoutOrder"] = 2, ["Image"] = "rbxasset://textures/StartPage/RobloxStudioLockup.png", ["imageStyle"], ["testId"] = "--start-page-StudioLogo-lockup", ["tag"] = "content-default"}]
-       41 GETUPVAL                         R10 3
-       42 SETTABLEKS                       R10 R9 K15 ["Size"]
-       44 SETTABLEKS                       R2 R9 K18 ["imageStyle"]
-       46 CALL                             R7 2 1
-       47 SETTABLEKS                       R7 R6 K8 ["Text"]
-       49 CALL                             R3 3 -1
-       50 RETURN                           R3 -1
+       26 GETUPVAL                         R8 1
+       27 DUPTABLE                         R9 K12 [{["LayoutOrder"] = 1, ["tag"] = "row align-x-center align-y-center size-600"}]
+       28 DUPTABLE                         R10 K14 [{"Logo"}]
+       29 GETUPVAL                         R11 0
+       30 GETTABLEKS                       R11 R11 K2 ["createElement"]
+       32 GETUPVAL                         R12 2
+       33 DUPTABLE                         R13 K17 [{["Image"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Medium/StudioLogo.png", ["tag"] = "size-full content-default"}]
+       34 CALL                             R11 2 1
+       35 SETTABLEKS                       R11 R10 K13 ["Logo"]
+       37 CALL                             R7 3 1
+       38 SETTABLEKS                       R7 R6 K7 ["Image"]
+       40 GETTABLEKS                       R8 R0 K18 ["isCollapsed"]
+       42 JUMPIFNOT                        R8 ; [+2]
+       43 LOADNIL                          R7
+       44 JUMP                             ; [+11]
+       45 GETUPVAL                         R7 0
+       46 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       48 GETUPVAL                         R8 2
+       49 DUPTABLE                         R9 K26 [{["Size"], ["LayoutOrder"] = 2, ["Image"] = "rbxasset://textures/StartPage/RobloxStudioLockup.png", ["imageStyle"], ["testId"] = "--start-page-StudioLogo-lockup", ["tag"] = "content-default"}]
+       50 GETUPVAL                         R10 3
+       51 SETTABLEKS                       R10 R9 K19 ["Size"]
+       53 SETTABLEKS                       R2 R9 K22 ["imageStyle"]
+       55 CALL                             R7 2 1
+       56 SETTABLEKS                       R7 R6 K8 ["Text"]
+       58 CALL                             R3 3 -1
+       59 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

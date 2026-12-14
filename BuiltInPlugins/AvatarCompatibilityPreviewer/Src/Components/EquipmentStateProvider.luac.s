@@ -163,126 +163,116 @@ PROTO_10:
         4 GETTABLEKS                       R2 R2 K1 ["Context"]
         6 CALL                             R1 1 1
         7 GETTABLEKS                       R1 R1 K2 ["userCatalogFolder"]
-        9 GETUPVAL                         R3 2
-       10 CALL                             R3 0 1
-       11 JUMPIFNOT                        R3 ; [+10]
-       12 GETUPVAL                         R2 0
-       13 GETTABLEKS                       R2 R2 K0 ["useContext"]
-       15 GETUPVAL                         R3 3
-       16 GETTABLEKS                       R3 R3 K1 ["Context"]
-       18 CALL                             R2 1 1
-       19 GETTABLEKS                       R2 R2 K3 ["marketplaceCatalogFolder"]
-       21 JUMP                             ; [+1]
-       22 LOADNIL                          R2
-       23 GETUPVAL                         R3 0
-       24 GETTABLEKS                       R3 R3 K4 ["useMemo"]
-       26 NEWCLOSURE                       R4 P0
-       27 CAPTURE                          VAL R1
-       28 CAPTURE                          UPVAL U4
-       29 CAPTURE                          VAL R2
-       30 NEWTABLE                         R5 0 2
-       32 MOVE                             R6 R1
-       33 GETUPVAL                         R8 2
-       34 CALL                             R8 0 1
-       35 JUMPIFNOT                        R8 ; [+2]
-       36 MOVE                             R7 R2
-       37 JUMP                             ; [+1]
-       38 LOADNIL                          R7
-       39 SETLIST                          R5 R6 2 [1]
-       41 CALL                             R3 2 1
-       42 GETUPVAL                         R4 5
-       43 GETTABLEKS                       R5 R0 K5 ["root"]
-       45 LOADK                            R6 K6 ["equippedItems"]
-       46 NEWTABLE                         R7 0 0
-       48 MOVE                             R8 R3
-       49 CALL                             R4 4 2
-       50 GETUPVAL                         R6 6
-       51 MOVE                             R7 R5
-       52 LOADB                            R8 0
-       53 CALL                             R6 2 1
-       54 GETUPVAL                         R7 6
-       55 MOVE                             R8 R5
-       56 LOADB                            R9 1
-       57 CALL                             R7 2 1
-       58 GETUPVAL                         R8 0
-       59 GETTABLEKS                       R8 R8 K7 ["useCallback"]
-       61 NEWCLOSURE                       R9 P1
-       62 CAPTURE                          VAL R5
-       63 NEWTABLE                         R10 0 2
-       65 MOVE                             R11 R4
-       66 MOVE                             R12 R5
-       67 SETLIST                          R10 R11 2 [1]
-       69 CALL                             R8 2 1
-       70 GETUPVAL                         R9 7
-       71 MOVE                             R10 R5
-       72 CALL                             R9 1 1
-       73 GETUPVAL                         R10 8
-       74 MOVE                             R11 R5
-       75 CALL                             R10 1 1
-       76 GETUPVAL                         R11 0
-       77 GETTABLEKS                       R11 R11 K7 ["useCallback"]
-       79 NEWCLOSURE                       R12 P2
-       80 CAPTURE                          VAL R5
-       81 NEWTABLE                         R13 0 1
-       83 MOVE                             R14 R5
-       84 SETLIST                          R13 R14 1 [1]
-       86 CALL                             R11 2 1
-       87 GETUPVAL                         R12 0
-       88 GETTABLEKS                       R12 R12 K7 ["useCallback"]
-       90 NEWCLOSURE                       R13 P3
-       91 CAPTURE                          VAL R5
-       92 NEWTABLE                         R14 0 1
-       94 MOVE                             R15 R5
-       95 SETLIST                          R14 R15 1 [1]
-       97 CALL                             R12 2 1
-       98 GETUPVAL                         R13 9
-       99 MOVE                             R14 R4
-      100 CALL                             R13 1 1
-      101 GETUPVAL                         R14 10
-      102 CALL                             R14 0 1
-      103 GETUPVAL                         R15 0
-      104 GETTABLEKS                       R15 R15 K7 ["useCallback"]
-      106 NEWCLOSURE                       R16 P4
-      107 CAPTURE                          VAL R14
-      108 NEWTABLE                         R17 0 0
-      110 CALL                             R15 2 1
-      111 GETUPVAL                         R16 0
-      112 GETTABLEKS                       R16 R16 K7 ["useCallback"]
-      114 NEWCLOSURE                       R17 P5
-      115 CAPTURE                          VAL R5
-      116 CAPTURE                          UPVAL U11
-      117 NEWTABLE                         R18 0 2
-      119 MOVE                             R19 R5
-      120 GETTABLEKS                       R20 R0 K5 ["root"]
-      122 SETLIST                          R18 R19 2 [1]
-      124 CALL                             R16 2 1
-      125 DUPTABLE                         R17 K19 [{"equippedItems", "addEquippedItem", "removeEquippedItem", "removeAllEquippedItems", "moveEquippedItemsToIndex", "cleanAllEquippedItems", "hideEquippedItem", "showEquippedItem", "setHideAllEquippedItems", "avatarAssets", "startIgnoringChildren", "isIgnoringChildren"}]
-      126 SETTABLEKS                       R4 R17 K6 ["equippedItems"]
-      128 SETTABLEKS                       R9 R17 K8 ["addEquippedItem"]
-      130 SETTABLEKS                       R10 R17 K9 ["removeEquippedItem"]
-      132 SETTABLEKS                       R11 R17 K10 ["removeAllEquippedItems"]
-      134 SETTABLEKS                       R12 R17 K11 ["moveEquippedItemsToIndex"]
-      136 SETTABLEKS                       R16 R17 K12 ["cleanAllEquippedItems"]
-      138 SETTABLEKS                       R7 R17 K13 ["hideEquippedItem"]
-      140 SETTABLEKS                       R6 R17 K14 ["showEquippedItem"]
-      142 SETTABLEKS                       R8 R17 K15 ["setHideAllEquippedItems"]
-      144 SETTABLEKS                       R13 R17 K16 ["avatarAssets"]
-      146 SETTABLEKS                       R15 R17 K17 ["startIgnoringChildren"]
-      148 GETTABLEKS                       R19 R14 K20 ["amount"]
-      150 LOADN                            R20 0
-      151 JUMPIFLT                         R20 R19 ; [+2]
-      153 LOADB                            R18 0 +1
-      154 LOADB                            R18 1
-      155 SETTABLEKS                       R18 R17 K18 ["isIgnoringChildren"]
-      157 GETUPVAL                         R18 0
-      158 GETTABLEKS                       R18 R18 K21 ["createElement"]
-      160 GETUPVAL                         R19 12
-      161 GETTABLEKS                       R19 R19 K22 ["Provider"]
-      163 DUPTABLE                         R20 K24 [{"value"}]
-      164 SETTABLEKS                       R17 R20 K23 ["value"]
-      166 GETTABLEKS                       R21 R0 K25 ["children"]
-      168 CALL                             R18 3 -1
-      169 RETURN                           R18 -1
+        9 GETUPVAL                         R2 0
+       10 GETTABLEKS                       R2 R2 K0 ["useContext"]
+       12 GETUPVAL                         R3 2
+       13 GETTABLEKS                       R3 R3 K1 ["Context"]
+       15 CALL                             R2 1 1
+       16 GETTABLEKS                       R2 R2 K3 ["marketplaceCatalogFolder"]
+       18 GETUPVAL                         R3 0
+       19 GETTABLEKS                       R3 R3 K4 ["useMemo"]
+       21 NEWCLOSURE                       R4 P0
+       22 CAPTURE                          VAL R1
+       23 CAPTURE                          UPVAL U3
+       24 CAPTURE                          VAL R2
+       25 NEWTABLE                         R5 0 2
+       27 MOVE                             R6 R1
+       28 MOVE                             R7 R2
+       29 SETLIST                          R5 R6 2 [1]
+       31 CALL                             R3 2 1
+       32 GETUPVAL                         R4 4
+       33 GETTABLEKS                       R5 R0 K5 ["root"]
+       35 LOADK                            R6 K6 ["equippedItems"]
+       36 NEWTABLE                         R7 0 0
+       38 MOVE                             R8 R3
+       39 CALL                             R4 4 2
+       40 GETUPVAL                         R6 5
+       41 MOVE                             R7 R5
+       42 LOADB                            R8 0
+       43 CALL                             R6 2 1
+       44 GETUPVAL                         R7 5
+       45 MOVE                             R8 R5
+       46 LOADB                            R9 1
+       47 CALL                             R7 2 1
+       48 GETUPVAL                         R8 0
+       49 GETTABLEKS                       R8 R8 K7 ["useCallback"]
+       51 NEWCLOSURE                       R9 P1
+       52 CAPTURE                          VAL R5
+       53 NEWTABLE                         R10 0 2
+       55 MOVE                             R11 R4
+       56 MOVE                             R12 R5
+       57 SETLIST                          R10 R11 2 [1]
+       59 CALL                             R8 2 1
+       60 GETUPVAL                         R9 6
+       61 MOVE                             R10 R5
+       62 CALL                             R9 1 1
+       63 GETUPVAL                         R10 7
+       64 MOVE                             R11 R5
+       65 CALL                             R10 1 1
+       66 GETUPVAL                         R11 0
+       67 GETTABLEKS                       R11 R11 K7 ["useCallback"]
+       69 NEWCLOSURE                       R12 P2
+       70 CAPTURE                          VAL R5
+       71 NEWTABLE                         R13 0 1
+       73 MOVE                             R14 R5
+       74 SETLIST                          R13 R14 1 [1]
+       76 CALL                             R11 2 1
+       77 GETUPVAL                         R12 0
+       78 GETTABLEKS                       R12 R12 K7 ["useCallback"]
+       80 NEWCLOSURE                       R13 P3
+       81 CAPTURE                          VAL R5
+       82 NEWTABLE                         R14 0 1
+       84 MOVE                             R15 R5
+       85 SETLIST                          R14 R15 1 [1]
+       87 CALL                             R12 2 1
+       88 GETUPVAL                         R13 8
+       89 MOVE                             R14 R4
+       90 CALL                             R13 1 1
+       91 GETUPVAL                         R14 9
+       92 CALL                             R14 0 1
+       93 GETUPVAL                         R15 0
+       94 GETTABLEKS                       R15 R15 K7 ["useCallback"]
+       96 NEWCLOSURE                       R16 P4
+       97 CAPTURE                          VAL R14
+       98 NEWTABLE                         R17 0 0
+      100 CALL                             R15 2 1
+      101 GETUPVAL                         R16 0
+      102 GETTABLEKS                       R16 R16 K7 ["useCallback"]
+      104 NEWCLOSURE                       R17 P5
+      105 CAPTURE                          VAL R5
+      106 CAPTURE                          UPVAL U10
+      107 NEWTABLE                         R18 0 2
+      109 MOVE                             R19 R5
+      110 GETTABLEKS                       R20 R0 K5 ["root"]
+      112 SETLIST                          R18 R19 2 [1]
+      114 CALL                             R16 2 1
+      115 DUPTABLE                         R17 K19 [{"equippedItems", "addEquippedItem", "removeEquippedItem", "removeAllEquippedItems", "moveEquippedItemsToIndex", "cleanAllEquippedItems", "hideEquippedItem", "showEquippedItem", "setHideAllEquippedItems", "avatarAssets", "startIgnoringChildren", "isIgnoringChildren"}]
+      116 SETTABLEKS                       R4 R17 K6 ["equippedItems"]
+      118 SETTABLEKS                       R9 R17 K8 ["addEquippedItem"]
+      120 SETTABLEKS                       R10 R17 K9 ["removeEquippedItem"]
+      122 SETTABLEKS                       R11 R17 K10 ["removeAllEquippedItems"]
+      124 SETTABLEKS                       R12 R17 K11 ["moveEquippedItemsToIndex"]
+      126 SETTABLEKS                       R16 R17 K12 ["cleanAllEquippedItems"]
+      128 SETTABLEKS                       R7 R17 K13 ["hideEquippedItem"]
+      130 SETTABLEKS                       R6 R17 K14 ["showEquippedItem"]
+      132 SETTABLEKS                       R8 R17 K15 ["setHideAllEquippedItems"]
+      134 SETTABLEKS                       R13 R17 K16 ["avatarAssets"]
+      136 SETTABLEKS                       R15 R17 K17 ["startIgnoringChildren"]
+      138 GETTABLEKS                       R19 R14 K20 ["amount"]
+      140 LOADN                            R20 0
+      141 JUMPIFLT                         R20 R19 ; [+2]
+      143 LOADB                            R18 0 +1
+      144 LOADB                            R18 1
+      145 SETTABLEKS                       R18 R17 K18 ["isIgnoringChildren"]
+      147 GETUPVAL                         R18 0
+      148 GETTABLEKS                       R18 R18 K21 ["createElement"]
+      150 GETUPVAL                         R19 11
+      151 GETTABLEKS                       R19 R19 K22 ["Provider"]
+      153 DUPTABLE                         R20 K24 [{"value"}]
+      154 SETTABLEKS                       R17 R20 K23 ["value"]
+      156 GETTABLEKS                       R21 R0 K25 ["children"]
+      158 CALL                             R18 3 -1
+      159 RETURN                           R18 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -353,23 +343,17 @@ MAIN:
       117 GETTABLEKS                       R14 R14 K16 ["Hooks"]
       119 GETTABLEKS                       R14 R14 K22 ["useIncrementedState"]
       121 CALL                             R13 1 1
-      122 GETIMPORT                        R14 K4 [require]
-      124 GETTABLEKS                       R15 R0 K7 ["Src"]
-      126 GETTABLEKS                       R15 R15 K23 ["Flags"]
-      128 GETTABLEKS                       R15 R15 K24 ["getFFlagAvatarPreviewerLookComposer"]
-      130 CALL                             R14 1 1
-      131 DUPCLOSURE                       R15 K25 [PROTO_10]
-      132 CAPTURE                          VAL R1
-      133 CAPTURE                          VAL R6
-      134 CAPTURE                          VAL R14
-      135 CAPTURE                          VAL R7
-      136 CAPTURE                          VAL R4
-      137 CAPTURE                          VAL R11
-      138 CAPTURE                          VAL R12
-      139 CAPTURE                          VAL R9
-      140 CAPTURE                          VAL R10
-      141 CAPTURE                          VAL R8
-      142 CAPTURE                          VAL R13
-      143 CAPTURE                          VAL R2
-      144 CAPTURE                          VAL R3
-      145 RETURN                           R15 1
+      122 DUPCLOSURE                       R14 K23 [PROTO_10]
+      123 CAPTURE                          VAL R1
+      124 CAPTURE                          VAL R6
+      125 CAPTURE                          VAL R7
+      126 CAPTURE                          VAL R4
+      127 CAPTURE                          VAL R11
+      128 CAPTURE                          VAL R12
+      129 CAPTURE                          VAL R9
+      130 CAPTURE                          VAL R10
+      131 CAPTURE                          VAL R8
+      132 CAPTURE                          VAL R13
+      133 CAPTURE                          VAL R2
+      134 CAPTURE                          VAL R3
+      135 RETURN                           R14 1

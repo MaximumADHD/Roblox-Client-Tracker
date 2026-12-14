@@ -134,154 +134,158 @@ PROTO_3:
        22 SETTABLEKS                       R3 R2 K9 ["_explorerItems"]
        24 NEWTABLE                         R3 0 0
        26 SETTABLEKS                       R3 R2 K10 ["_scopes"]
-       28 LOADB                            R3 0
-       29 SETTABLEKS                       R3 R2 K11 ["_groupsLoaded"]
-       31 NEWTABLE                         R3 0 0
-       33 SETTABLEKS                       R3 R2 K12 ["_headers"]
+       28 NEWTABLE                         R3 0 0
+       30 SETTABLEKS                       R3 R2 K11 ["_partialScopes"]
+       32 LOADB                            R3 0
+       33 SETTABLEKS                       R3 R2 K12 ["_groupsLoaded"]
        35 NEWTABLE                         R3 0 0
-       37 SETTABLEKS                       R3 R2 K13 ["_visibleInventories"]
-       39 LOADNIL                          R3
-       40 SETTABLEKS                       R3 R2 K14 ["_stagedFolder"]
-       42 LOADNIL                          R3
-       43 SETTABLEKS                       R3 R2 K15 ["_recentlyCreatedFolder"]
-       45 NEWTABLE                         R3 0 1
-       47 DUPTABLE                         R4 K17 [{"ScopeUid"}]
-       48 GETTABLEKS                       R5 R0 K3 ["PluginController"]
-       50 NAMECALL                         R5 R5 K18 ["getCurrentScope"]
-       52 CALL                             R5 1 1
-       53 GETTABLEKS                       R5 R5 K19 ["Uid"]
-       55 SETTABLEKS                       R5 R4 K16 ["ScopeUid"]
-       57 SETLIST                          R3 R4 1 [1]
-       59 SETTABLEKS                       R3 R2 K20 ["_historyRingBuffer"]
-       61 LOADN                            R3 1
-       62 SETTABLEKS                       R3 R2 K21 ["_historyBufferIndex"]
-       64 NEWTABLE                         R3 0 0
-       66 SETTABLEKS                       R3 R2 K22 ["_expansion"]
-       68 LOADN                            R3 0
-       69 SETTABLEKS                       R3 R2 K23 ["_pendingFolderFetchCount"]
-       71 LOADN                            R3 0
-       72 SETTABLEKS                       R3 R2 K24 ["_folderFetchEpoch"]
-       74 NEWTABLE                         R3 0 0
-       76 SETTABLEKS                       R3 R2 K25 ["_groupOptions"]
+       37 SETTABLEKS                       R3 R2 K13 ["_headers"]
+       39 NEWTABLE                         R3 0 0
+       41 SETTABLEKS                       R3 R2 K14 ["_visibleInventories"]
+       43 LOADNIL                          R3
+       44 SETTABLEKS                       R3 R2 K15 ["_stagedFolder"]
+       46 LOADNIL                          R3
+       47 SETTABLEKS                       R3 R2 K16 ["_recentlyCreatedFolder"]
+       49 NEWTABLE                         R3 0 1
+       51 DUPTABLE                         R4 K18 [{"ScopeUid"}]
+       52 GETTABLEKS                       R5 R0 K3 ["PluginController"]
+       54 NAMECALL                         R5 R5 K19 ["getCurrentScope"]
+       56 CALL                             R5 1 1
+       57 GETTABLEKS                       R5 R5 K20 ["Uid"]
+       59 SETTABLEKS                       R5 R4 K17 ["ScopeUid"]
+       61 SETLIST                          R3 R4 1 [1]
+       63 SETTABLEKS                       R3 R2 K21 ["_historyRingBuffer"]
+       65 LOADN                            R3 1
+       66 SETTABLEKS                       R3 R2 K22 ["_historyBufferIndex"]
+       68 NEWTABLE                         R3 0 0
+       70 SETTABLEKS                       R3 R2 K23 ["_expansion"]
+       72 LOADN                            R3 0
+       73 SETTABLEKS                       R3 R2 K24 ["_pendingFolderFetchCount"]
+       75 LOADN                            R3 0
+       76 SETTABLEKS                       R3 R2 K25 ["_folderFetchEpoch"]
        78 NEWTABLE                         R3 0 0
-       80 SETTABLEKS                       R3 R2 K26 ["_toggleSet"]
-       82 LOADB                            R3 0
-       83 SETTABLEKS                       R3 R2 K27 ["_showScopeOptions"]
-       85 NEWTABLE                         R3 0 0
-       87 SETTABLEKS                       R3 R2 K28 ["_hiddenInventories"]
+       80 SETTABLEKS                       R3 R2 K26 ["_groupOptions"]
+       82 NEWTABLE                         R3 0 0
+       84 SETTABLEKS                       R3 R2 K27 ["_toggleSet"]
+       86 LOADB                            R3 0
+       87 SETTABLEKS                       R3 R2 K28 ["_showScopeOptions"]
        89 NEWTABLE                         R3 0 0
-       91 SETTABLEKS                       R3 R2 K29 ["_newItemNotifs"]
+       91 SETTABLEKS                       R3 R2 K29 ["_hiddenInventories"]
        93 NEWTABLE                         R3 0 0
-       95 SETTABLEKS                       R3 R2 K30 ["_folderReadyMap"]
-       97 NEWTABLE                         R3 0 0
-       99 SETTABLEKS                       R3 R2 K31 ["_connections"]
-      101 GETUPVAL                         R3 0
-      102 GETTABLEKS                       R3 R3 K32 ["new"]
-      104 CALL                             R3 0 1
-      105 SETTABLEKS                       R3 R2 K33 ["OnExplorerItemsChanged"]
-      107 GETUPVAL                         R3 0
-      108 GETTABLEKS                       R3 R3 K32 ["new"]
-      110 CALL                             R3 0 1
-      111 SETTABLEKS                       R3 R2 K34 ["OnExpansionChanged"]
-      113 GETUPVAL                         R3 0
-      114 GETTABLEKS                       R3 R3 K32 ["new"]
-      116 CALL                             R3 0 1
-      117 SETTABLEKS                       R3 R2 K35 ["OnGroupOptionsChanged"]
-      119 GETUPVAL                         R3 0
-      120 GETTABLEKS                       R3 R3 K32 ["new"]
-      122 CALL                             R3 0 1
-      123 SETTABLEKS                       R3 R2 K36 ["OnShowScopeOptionsChanged"]
-      125 GETUPVAL                         R3 0
-      126 GETTABLEKS                       R3 R3 K32 ["new"]
-      128 CALL                             R3 0 1
-      129 SETTABLEKS                       R3 R2 K37 ["OnToggleSetChanged"]
-      131 GETUPVAL                         R3 0
-      132 GETTABLEKS                       R3 R3 K32 ["new"]
-      134 CALL                             R3 0 1
-      135 SETTABLEKS                       R3 R2 K38 ["OnScopeNotificationsChanged"]
-      137 GETUPVAL                         R3 0
-      138 GETTABLEKS                       R3 R3 K32 ["new"]
-      140 CALL                             R3 0 1
-      141 SETTABLEKS                       R3 R2 K39 ["OnHistoryChanged"]
-      143 GETUPVAL                         R3 0
-      144 GETTABLEKS                       R3 R3 K32 ["new"]
-      146 CALL                             R3 0 1
-      147 SETTABLEKS                       R3 R2 K40 ["OnRestoreSearchState"]
-      149 GETUPVAL                         R3 0
-      150 GETTABLEKS                       R3 R3 K32 ["new"]
-      152 CALL                             R3 0 1
-      153 SETTABLEKS                       R3 R2 K41 ["OnFolderReadyMapChanged"]
-      155 GETUPVAL                         R5 1
-      156 FASTCALL2                        SETMETATABLE R2 R5 ; [+4]
-      158 MOVE                             R4 R2
-      159 GETIMPORT                        R3 K43 [setmetatable]
-      161 CALL                             R3 2 0
-      162 GETUPVAL                         R3 2
-      163 GETTABLEKS                       R3 R3 K44 ["asList"]
-      165 GETUPVAL                         R4 2
-      166 GETTABLEKS                       R4 R4 K45 ["SidebarHeader"]
-      168 CALL                             R3 1 3
-      169 FORGPREP                         R3
-      170 GETTABLEKS                       R8 R2 K12 ["_headers"]
-      172 DUPTABLE                         R9 K49 [{"Type", "Name", "Id", "Uid"}]
-      173 GETUPVAL                         R10 2
-      174 GETTABLEKS                       R10 R10 K50 ["ScopeType"]
-      176 GETTABLEKS                       R10 R10 K51 ["Header"]
-      178 SETTABLEKS                       R10 R9 K46 ["Type"]
-      180 SETTABLEKS                       R7 R9 K47 ["Name"]
-      182 SETTABLEKS                       R6 R9 K48 ["Id"]
-      184 GETUPVAL                         R10 3
-      185 GETUPVAL                         R11 2
-      186 GETTABLEKS                       R11 R11 K50 ["ScopeType"]
-      188 GETTABLEKS                       R11 R11 K51 ["Header"]
-      190 MOVE                             R12 R6
-      191 CALL                             R10 2 1
-      192 SETTABLEKS                       R10 R9 K19 ["Uid"]
-      194 SETTABLE                         R9 R8 R7
-      195 FORGLOOP                         R3 2 ; [-26]
-      197 NAMECALL                         R3 R2 K52 ["_addUserAndExperienceScopes"]
-      199 CALL                             R3 1 0
-      200 NAMECALL                         R3 R2 K53 ["_addRecentUploads"]
-      202 CALL                             R3 1 0
-      203 NAMECALL                         R3 R2 K54 ["_updateRenderTree"]
-      205 CALL                             R3 1 0
-      206 GETTABLEKS                       R4 R2 K31 ["_connections"]
-      208 GETTABLEKS                       R5 R2 K4 ["_pluginController"]
-      210 GETTABLEKS                       R5 R5 K55 ["OnGameInfoFetched"]
-      212 NEWCLOSURE                       R7 P0
-      213 CAPTURE                          VAL R2
-      214 CAPTURE                          UPVAL U3
-      215 CAPTURE                          UPVAL U2
-      216 NAMECALL                         R5 R5 K56 ["Connect"]
-      218 CALL                             R5 2 -1
-      219 FASTCALL                         TABLE_INSERT ; [+2]
-      220 GETIMPORT                        R3 K59 [table.insert]
-      222 CALL                             R3 -1 0
-      223 GETTABLEKS                       R4 R2 K31 ["_connections"]
-      225 GETTABLEKS                       R5 R2 K4 ["_pluginController"]
-      227 GETTABLEKS                       R5 R5 K60 ["OnNewAssetFetched"]
-      229 NEWCLOSURE                       R7 P1
-      230 CAPTURE                          VAL R2
-      231 CAPTURE                          UPVAL U2
-      232 CAPTURE                          UPVAL U4
-      233 NAMECALL                         R5 R5 K56 ["Connect"]
-      235 CALL                             R5 2 -1
-      236 FASTCALL                         TABLE_INSERT ; [+2]
-      237 GETIMPORT                        R3 K59 [table.insert]
-      239 CALL                             R3 -1 0
-      240 GETTABLEKS                       R4 R2 K31 ["_connections"]
-      242 GETTABLEKS                       R5 R2 K4 ["_pluginController"]
-      244 GETTABLEKS                       R5 R5 K61 ["OnCurrentScopeChanged"]
-      246 NEWCLOSURE                       R7 P2
-      247 CAPTURE                          VAL R2
-      248 NAMECALL                         R5 R5 K56 ["Connect"]
-      250 CALL                             R5 2 -1
-      251 FASTCALL                         TABLE_INSERT ; [+2]
-      252 GETIMPORT                        R3 K59 [table.insert]
-      254 CALL                             R3 -1 0
-      255 NAMECALL                         R3 R2 K62 ["refreshScopes"]
-      257 CALL                             R3 1 0
-      258 RETURN                           R2 1
+       95 SETTABLEKS                       R3 R2 K30 ["_newItemNotifs"]
+       97 LOADB                            R3 0
+       98 SETTABLEKS                       R3 R2 K31 ["_destroyed"]
+      100 NEWTABLE                         R3 0 0
+      102 SETTABLEKS                       R3 R2 K32 ["_folderReadyMap"]
+      104 NEWTABLE                         R3 0 0
+      106 SETTABLEKS                       R3 R2 K33 ["_connections"]
+      108 GETUPVAL                         R3 0
+      109 GETTABLEKS                       R3 R3 K34 ["new"]
+      111 CALL                             R3 0 1
+      112 SETTABLEKS                       R3 R2 K35 ["OnExplorerItemsChanged"]
+      114 GETUPVAL                         R3 0
+      115 GETTABLEKS                       R3 R3 K34 ["new"]
+      117 CALL                             R3 0 1
+      118 SETTABLEKS                       R3 R2 K36 ["OnExpansionChanged"]
+      120 GETUPVAL                         R3 0
+      121 GETTABLEKS                       R3 R3 K34 ["new"]
+      123 CALL                             R3 0 1
+      124 SETTABLEKS                       R3 R2 K37 ["OnGroupOptionsChanged"]
+      126 GETUPVAL                         R3 0
+      127 GETTABLEKS                       R3 R3 K34 ["new"]
+      129 CALL                             R3 0 1
+      130 SETTABLEKS                       R3 R2 K38 ["OnShowScopeOptionsChanged"]
+      132 GETUPVAL                         R3 0
+      133 GETTABLEKS                       R3 R3 K34 ["new"]
+      135 CALL                             R3 0 1
+      136 SETTABLEKS                       R3 R2 K39 ["OnToggleSetChanged"]
+      138 GETUPVAL                         R3 0
+      139 GETTABLEKS                       R3 R3 K34 ["new"]
+      141 CALL                             R3 0 1
+      142 SETTABLEKS                       R3 R2 K40 ["OnScopeNotificationsChanged"]
+      144 GETUPVAL                         R3 0
+      145 GETTABLEKS                       R3 R3 K34 ["new"]
+      147 CALL                             R3 0 1
+      148 SETTABLEKS                       R3 R2 K41 ["OnHistoryChanged"]
+      150 GETUPVAL                         R3 0
+      151 GETTABLEKS                       R3 R3 K34 ["new"]
+      153 CALL                             R3 0 1
+      154 SETTABLEKS                       R3 R2 K42 ["OnRestoreSearchState"]
+      156 GETUPVAL                         R3 0
+      157 GETTABLEKS                       R3 R3 K34 ["new"]
+      159 CALL                             R3 0 1
+      160 SETTABLEKS                       R3 R2 K43 ["OnFolderReadyMapChanged"]
+      162 GETUPVAL                         R5 1
+      163 FASTCALL2                        SETMETATABLE R2 R5 ; [+4]
+      165 MOVE                             R4 R2
+      166 GETIMPORT                        R3 K45 [setmetatable]
+      168 CALL                             R3 2 0
+      169 GETUPVAL                         R3 2
+      170 GETTABLEKS                       R3 R3 K46 ["asList"]
+      172 GETUPVAL                         R4 2
+      173 GETTABLEKS                       R4 R4 K47 ["SidebarHeader"]
+      175 CALL                             R3 1 3
+      176 FORGPREP                         R3
+      177 GETTABLEKS                       R8 R2 K13 ["_headers"]
+      179 DUPTABLE                         R9 K51 [{"Type", "Name", "Id", "Uid"}]
+      180 GETUPVAL                         R10 2
+      181 GETTABLEKS                       R10 R10 K52 ["ScopeType"]
+      183 GETTABLEKS                       R10 R10 K53 ["Header"]
+      185 SETTABLEKS                       R10 R9 K48 ["Type"]
+      187 SETTABLEKS                       R7 R9 K49 ["Name"]
+      189 SETTABLEKS                       R6 R9 K50 ["Id"]
+      191 GETUPVAL                         R10 3
+      192 GETUPVAL                         R11 2
+      193 GETTABLEKS                       R11 R11 K52 ["ScopeType"]
+      195 GETTABLEKS                       R11 R11 K53 ["Header"]
+      197 MOVE                             R12 R6
+      198 CALL                             R10 2 1
+      199 SETTABLEKS                       R10 R9 K20 ["Uid"]
+      201 SETTABLE                         R9 R8 R7
+      202 FORGLOOP                         R3 2 ; [-26]
+      204 NAMECALL                         R3 R2 K54 ["_addUserAndExperienceScopes"]
+      206 CALL                             R3 1 0
+      207 NAMECALL                         R3 R2 K55 ["_addRecentUploads"]
+      209 CALL                             R3 1 0
+      210 NAMECALL                         R3 R2 K56 ["_updateRenderTree"]
+      212 CALL                             R3 1 0
+      213 GETTABLEKS                       R4 R2 K33 ["_connections"]
+      215 GETTABLEKS                       R5 R2 K4 ["_pluginController"]
+      217 GETTABLEKS                       R5 R5 K57 ["OnGameInfoFetched"]
+      219 NEWCLOSURE                       R7 P0
+      220 CAPTURE                          VAL R2
+      221 CAPTURE                          UPVAL U3
+      222 CAPTURE                          UPVAL U2
+      223 NAMECALL                         R5 R5 K58 ["Connect"]
+      225 CALL                             R5 2 -1
+      226 FASTCALL                         TABLE_INSERT ; [+2]
+      227 GETIMPORT                        R3 K61 [table.insert]
+      229 CALL                             R3 -1 0
+      230 GETTABLEKS                       R4 R2 K33 ["_connections"]
+      232 GETTABLEKS                       R5 R2 K4 ["_pluginController"]
+      234 GETTABLEKS                       R5 R5 K62 ["OnNewAssetFetched"]
+      236 NEWCLOSURE                       R7 P1
+      237 CAPTURE                          VAL R2
+      238 CAPTURE                          UPVAL U2
+      239 CAPTURE                          UPVAL U4
+      240 NAMECALL                         R5 R5 K58 ["Connect"]
+      242 CALL                             R5 2 -1
+      243 FASTCALL                         TABLE_INSERT ; [+2]
+      244 GETIMPORT                        R3 K61 [table.insert]
+      246 CALL                             R3 -1 0
+      247 GETTABLEKS                       R4 R2 K33 ["_connections"]
+      249 GETTABLEKS                       R5 R2 K4 ["_pluginController"]
+      251 GETTABLEKS                       R5 R5 K63 ["OnCurrentScopeChanged"]
+      253 NEWCLOSURE                       R7 P2
+      254 CAPTURE                          VAL R2
+      255 NAMECALL                         R5 R5 K58 ["Connect"]
+      257 CALL                             R5 2 -1
+      258 FASTCALL                         TABLE_INSERT ; [+2]
+      259 GETIMPORT                        R3 K61 [table.insert]
+      261 CALL                             R3 -1 0
+      262 NAMECALL                         R3 R2 K64 ["refreshScopes"]
+      264 CALL                             R3 1 0
+      265 RETURN                           R2 1
 
 PROTO_4:
         0 GETUPVAL                         R1 0
@@ -296,10 +300,12 @@ PROTO_5:
         2 RETURN                           R1 1
 
 PROTO_6:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R2 R0 K0 ["_connections"]
-        3 CALL                             R1 1 0
-        4 RETURN                           R0 0
+        0 LOADB                            R1 1
+        1 SETTABLEKS                       R1 R0 K0 ["_destroyed"]
+        3 GETUPVAL                         R1 0
+        4 GETTABLEKS                       R2 R0 K1 ["_connections"]
+        6 CALL                             R1 1 0
+        7 RETURN                           R0 0
 
 PROTO_7:
         0 JUMPIF                           R1 ; [+1]
@@ -333,83 +339,84 @@ PROTO_8:
        19 RETURN                           R1 1
 
 PROTO_9:
-        0 GETUPVAL                         R1 0
-        1 MOVE                             R3 R0
-        2 NAMECALL                         R1 R1 K0 ["getScopeWithUid"]
-        4 CALL                             R1 2 1
-        5 NOT                              R2 R1
-        6 JUMPIF                           R2 ; [+3]
-        7 GETTABLEKS                       R3 R1 K1 ["Children"]
-        9 NOT                              R2 R3
-       10 RETURN                           R2 1
+        0 GETUPVAL                         R2 0
+        1 MOVE                             R4 R0
+        2 NAMECALL                         R2 R2 K0 ["hasCompleteChildren"]
+        4 CALL                             R2 2 1
+        5 NOT                              R1 R2
+        6 RETURN                           R1 1
 
 PROTO_10:
-        0 GETTABLEKS                       R4 R0 K0 ["_expansion"]
-        2 GETTABLE                         R3 R4 R1
-        3 JUMPIFNOTEQ                      R2 R3 ; [+2]
+        0 GETTABLEKS                       R5 R0 K0 ["_expansion"]
+        2 GETTABLE                         R4 R5 R1
+        3 JUMPIFNOTEQ                      R2 R4 ; [+2]
         5 RETURN                           R0 0
-        6 JUMPIFNOT                        R2 ; [+19]
-        7 MOVE                             R5 R1
-        8 NAMECALL                         R3 R0 K1 ["getScopeWithUid"]
-       10 CALL                             R3 2 1
-       11 JUMPIFNOT                        R3 ; [+14]
-       12 GETUPVAL                         R6 0
-       13 GETTABLEKS                       R6 R6 K2 ["filter"]
-       15 GETTABLEKS                       R7 R3 K3 ["Children"]
-       17 JUMPIF                           R7 ; [+2]
-       18 NEWTABLE                         R7 0 0
-       20 NEWCLOSURE                       R8 P0
+        6 JUMPIFNOT                        R2 ; [+20]
+        7 MOVE                             R6 R1
+        8 NAMECALL                         R4 R0 K1 ["getScopeWithUid"]
+       10 CALL                             R4 2 1
+       11 JUMPIFNOT                        R4 ; [+15]
+       12 GETUPVAL                         R7 0
+       13 GETTABLEKS                       R7 R7 K2 ["filter"]
+       15 GETTABLEKS                       R8 R4 K3 ["Children"]
+       17 JUMPIF                           R8 ; [+2]
+       18 NEWTABLE                         R8 0 0
+       20 NEWCLOSURE                       R9 P0
        21 CAPTURE                          VAL R0
-       22 CALL                             R6 2 -1
-       23 NAMECALL                         R4 R0 K4 ["fetchFolders"]
-       25 CALL                             R4 -1 0
-       26 GETTABLEKS                       R3 R0 K0 ["_expansion"]
-       28 SETTABLE                         R2 R3 R1
-       29 GETTABLEKS                       R3 R0 K5 ["OnExpansionChanged"]
-       31 GETIMPORT                        R5 K8 [table.clone]
-       33 GETTABLEKS                       R6 R0 K0 ["_expansion"]
-       35 CALL                             R5 1 -1
-       36 NAMECALL                         R3 R3 K9 ["Fire"]
-       38 CALL                             R3 -1 0
-       39 RETURN                           R0 0
+       22 CALL                             R7 2 1
+       23 MOVE                             R8 R3
+       24 NAMECALL                         R5 R0 K4 ["fetchFolders"]
+       26 CALL                             R5 3 0
+       27 GETTABLEKS                       R4 R0 K0 ["_expansion"]
+       29 SETTABLE                         R2 R4 R1
+       30 GETTABLEKS                       R4 R0 K5 ["OnExpansionChanged"]
+       32 GETIMPORT                        R6 K8 [table.clone]
+       34 GETTABLEKS                       R7 R0 K0 ["_expansion"]
+       36 CALL                             R6 1 -1
+       37 NAMECALL                         R4 R4 K9 ["Fire"]
+       39 CALL                             R4 -1 0
+       40 RETURN                           R0 0
 
 PROTO_11:
-        0 GETTABLEKS                       R2 R1 K0 ["Parent"]
-        2 JUMPIFNOT                        R2 ; [+6]
-        3 GETTABLEKS                       R3 R0 K1 ["_scopes"]
-        5 GETTABLEKS                       R4 R1 K0 ["Parent"]
-        7 GETTABLE                         R2 R3 R4
-        8 JUMPIF                           R2 ; [+1]
+        0 GETTABLEKS                       R3 R1 K0 ["Parent"]
+        2 JUMPIFNOT                        R3 ; [+6]
+        3 GETTABLEKS                       R4 R0 K1 ["_scopes"]
+        5 GETTABLEKS                       R5 R1 K0 ["Parent"]
+        7 GETTABLE                         R3 R4 R5
+        8 JUMPIF                           R3 ; [+1]
         9 RETURN                           R0 0
-       10 GETTABLEKS                       R4 R1 K0 ["Parent"]
-       12 LOADB                            R5 1
-       13 NAMECALL                         R2 R0 K2 ["_setExpansion"]
-       15 CALL                             R2 3 0
-       16 GETTABLEKS                       R3 R0 K1 ["_scopes"]
-       18 GETTABLEKS                       R4 R1 K0 ["Parent"]
-       20 GETTABLE                         R2 R3 R4
-       21 MOVE                             R5 R2
-       22 NAMECALL                         R3 R0 K3 ["_expandAncestorsRecursive"]
-       24 CALL                             R3 2 0
-       25 RETURN                           R0 0
+       10 GETTABLEKS                       R5 R1 K0 ["Parent"]
+       12 LOADB                            R6 1
+       13 MOVE                             R7 R2
+       14 NAMECALL                         R3 R0 K2 ["_setExpansion"]
+       16 CALL                             R3 4 0
+       17 GETTABLEKS                       R4 R0 K1 ["_scopes"]
+       19 GETTABLEKS                       R5 R1 K0 ["Parent"]
+       21 GETTABLE                         R3 R4 R5
+       22 MOVE                             R6 R3
+       23 MOVE                             R7 R2
+       24 NAMECALL                         R4 R0 K3 ["_expandAncestorsRecursive"]
+       26 CALL                             R4 3 0
+       27 RETURN                           R0 0
 
 PROTO_12:
-        0 MOVE                             R4 R1
-        1 NAMECALL                         R2 R0 K0 ["getScopeWithUid"]
-        3 CALL                             R2 2 1
-        4 JUMPIF                           R2 ; [+9]
-        5 GETUPVAL                         R3 0
-        6 LOADK                            R4 K1 ["Cannot reveal scope %* in sidebar, it is not registered"]
-        7 MOVE                             R6 R1
-        8 NAMECALL                         R4 R4 K2 ["format"]
-       10 CALL                             R4 2 1
-       11 LOADK                            R5 K3 ["WARN"]
-       12 CALL                             R3 2 0
+        0 MOVE                             R5 R1
+        1 NAMECALL                         R3 R0 K0 ["getScopeWithUid"]
+        3 CALL                             R3 2 1
+        4 JUMPIF                           R3 ; [+9]
+        5 GETUPVAL                         R4 0
+        6 LOADK                            R5 K1 ["Cannot reveal scope %* in sidebar, it is not registered"]
+        7 MOVE                             R7 R1
+        8 NAMECALL                         R5 R5 K2 ["format"]
+       10 CALL                             R5 2 1
+       11 LOADK                            R6 K3 ["WARN"]
+       12 CALL                             R4 2 0
        13 RETURN                           R0 0
-       14 MOVE                             R5 R2
-       15 NAMECALL                         R3 R0 K4 ["_expandAncestorsRecursive"]
-       17 CALL                             R3 2 0
-       18 RETURN                           R0 0
+       14 MOVE                             R6 R3
+       15 MOVE                             R7 R2
+       16 NAMECALL                         R4 R0 K4 ["_expandAncestorsRecursive"]
+       18 CALL                             R4 3 0
+       19 RETURN                           R0 0
 
 PROTO_13:
         0 GETTABLEKS                       R1 R0 K0 ["_expansion"]
@@ -734,14 +741,70 @@ PROTO_25:
         3 RETURN                           R2 1
 
 PROTO_26:
+        0 GETTABLEKS                       R3 R0 K0 ["_scopes"]
+        2 GETTABLE                         R2 R3 R1
+        3 LOADB                            R3 0
+        4 JUMPIFEQKNIL                     R2 ; [+10]
+        6 LOADB                            R3 0
+        7 GETTABLEKS                       R4 R2 K1 ["Children"]
+        9 JUMPIFEQKNIL                     R4 ; [+5]
+       11 GETTABLEKS                       R5 R0 K2 ["_partialScopes"]
+       13 GETTABLE                         R4 R5 R1
+       14 NOT                              R3 R4
+       15 RETURN                           R3 1
+
+PROTO_27:
+        0 GETTABLEKS                       R3 R0 K0 ["_scopes"]
+        2 GETTABLEKS                       R4 R1 K1 ["Uid"]
+        4 GETTABLE                         R2 R3 R4
+        5 JUMPIFNOT                        R2 ; [+4]
+        6 GETTABLEKS                       R3 R2 K2 ["Parent"]
+        8 JUMPIFNOT                        R3 ; [+1]
+        9 RETURN                           R2 1
+       10 JUMPIFNOT                        R2 ; [+6]
+       11 GETTABLEKS                       R3 R1 K2 ["Parent"]
+       13 SETTABLEKS                       R3 R2 K2 ["Parent"]
+       15 MOVE                             R1 R2
+       16 JUMP                             ; [+5]
+       17 GETTABLEKS                       R3 R0 K0 ["_scopes"]
+       19 GETTABLEKS                       R4 R1 K1 ["Uid"]
+       21 SETTABLE                         R1 R3 R4
+       22 GETTABLEKS                       R3 R1 K2 ["Parent"]
+       24 JUMPIFNOT                        R3 ; [+5]
+       25 GETTABLEKS                       R4 R0 K0 ["_scopes"]
+       27 GETTABLEKS                       R5 R1 K2 ["Parent"]
+       29 GETTABLE                         R3 R4 R5
+       30 JUMPIFNOT                        R3 ; [+26]
+       31 GETIMPORT                        R4 K5 [table.find]
+       33 GETTABLEKS                       R5 R3 K6 ["Children"]
+       35 JUMPIF                           R5 ; [+2]
+       36 NEWTABLE                         R5 0 0
+       38 GETTABLEKS                       R6 R1 K1 ["Uid"]
+       40 CALL                             R4 2 1
+       41 JUMPIF                           R4 ; [+15]
+       42 GETTABLEKS                       R4 R3 K6 ["Children"]
+       44 JUMPIF                           R4 ; [+6]
+       45 GETTABLEKS                       R4 R0 K7 ["_partialScopes"]
+       47 GETTABLEKS                       R5 R3 K1 ["Uid"]
+       49 LOADB                            R6 1
+       50 SETTABLE                         R6 R4 R5
+       51 MOVE                             R6 R3
+       52 GETTABLEKS                       R7 R1 K1 ["Uid"]
+       54 NAMECALL                         R4 R0 K8 ["_addScopeToChildren"]
+       56 CALL                             R4 3 0
+       57 NAMECALL                         R4 R0 K9 ["_updateRenderTree"]
+       59 CALL                             R4 1 0
+       60 RETURN                           R1 1
+
+PROTO_28:
         0 GETTABLEKS                       R1 R0 K0 ["_groupsLoaded"]
         2 RETURN                           R1 1
 
-PROTO_27:
+PROTO_29:
         0 GETTABLEKS                       R1 R0 K0 ["_visibleInventories"]
         2 RETURN                           R1 1
 
-PROTO_28:
+PROTO_30:
         0 GETTABLEKS                       R1 R0 K0 ["_scopes"]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K1 ["RecentUploads"]
@@ -751,7 +814,7 @@ PROTO_28:
        10 SETTABLE                         R3 R1 R2
        11 RETURN                           R0 0
 
-PROTO_29:
+PROTO_31:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginController"]
         2 NAMECALL                         R1 R1 K1 ["getUser"]
         4 CALL                             R1 1 1
@@ -772,7 +835,7 @@ PROTO_29:
        30 CALL                             R3 1 0
        31 RETURN                           R0 0
 
-PROTO_30:
+PROTO_32:
         0 NEWTABLE                         R3 0 0
         2 MOVE                             R4 R1
         3 LOADNIL                          R5
@@ -782,28 +845,45 @@ PROTO_30:
         7 MOVE                             R10 R8
         8 MOVE                             R11 R2
         9 CALL                             R9 2 1
-       10 GETTABLEKS                       R12 R9 K0 ["Uid"]
-       12 FASTCALL2                        TABLE_INSERT R3 R12 ; [+4]
-       14 MOVE                             R11 R3
-       15 GETIMPORT                        R10 K3 [table.insert]
-       17 CALL                             R10 2 0
-       18 GETTABLEKS                       R10 R0 K4 ["_scopes"]
-       20 GETTABLEKS                       R11 R9 K0 ["Uid"]
-       22 SETTABLE                         R9 R10 R11
-       23 FORGLOOP                         R4 2 ; [-18]
-       25 MOVE                             R6 R3
-       26 NAMECALL                         R4 R0 K5 ["_sortChildrenByName"]
-       28 CALL                             R4 2 0
-       29 JUMPIFNOT                        R2 ; [+9]
-       30 GETTABLEKS                       R5 R0 K4 ["_scopes"]
-       32 GETTABLE                         R4 R5 R2
-       33 JUMPIFNOT                        R4 ; [+5]
-       34 GETTABLEKS                       R5 R0 K4 ["_scopes"]
-       36 GETTABLE                         R4 R5 R2
-       37 SETTABLEKS                       R3 R4 K6 ["Children"]
-       39 RETURN                           R0 0
+       10 GETTABLEKS                       R11 R0 K0 ["_scopes"]
+       12 GETTABLEKS                       R12 R9 K1 ["Uid"]
+       14 GETTABLE                         R10 R11 R12
+       15 GETUPVAL                         R11 1
+       16 CALL                             R11 0 1
+       17 JUMPIFNOT                        R11 ; [+14]
+       18 JUMPIFNOT                        R10 ; [+13]
+       19 GETTABLEKS                       R11 R9 K2 ["Name"]
+       21 SETTABLEKS                       R11 R10 K2 ["Name"]
+       23 GETTABLEKS                       R11 R9 K3 ["Parent"]
+       25 SETTABLEKS                       R11 R10 K3 ["Parent"]
+       27 GETTABLEKS                       R11 R9 K4 ["Path"]
+       29 SETTABLEKS                       R11 R10 K4 ["Path"]
+       31 JUMP                             ; [+5]
+       32 GETTABLEKS                       R11 R0 K0 ["_scopes"]
+       34 GETTABLEKS                       R12 R9 K1 ["Uid"]
+       36 SETTABLE                         R9 R11 R12
+       37 GETTABLEKS                       R13 R9 K1 ["Uid"]
+       39 FASTCALL2                        TABLE_INSERT R3 R13 ; [+4]
+       41 MOVE                             R12 R3
+       42 GETIMPORT                        R11 K7 [table.insert]
+       44 CALL                             R11 2 0
+       45 FORGLOOP                         R4 2 ; [-40]
+       47 MOVE                             R6 R3
+       48 NAMECALL                         R4 R0 K8 ["_sortChildrenByName"]
+       50 CALL                             R4 2 0
+       51 JUMPIFNOT                        R2 ; [+13]
+       52 GETTABLEKS                       R5 R0 K0 ["_scopes"]
+       54 GETTABLE                         R4 R5 R2
+       55 JUMPIFNOT                        R4 ; [+9]
+       56 GETTABLEKS                       R5 R0 K0 ["_scopes"]
+       58 GETTABLE                         R4 R5 R2
+       59 SETTABLEKS                       R3 R4 K9 ["Children"]
+       61 GETTABLEKS                       R4 R0 K10 ["_partialScopes"]
+       63 LOADNIL                          R5
+       64 SETTABLE                         R5 R4 R2
+       65 RETURN                           R0 0
 
-PROTO_31:
+PROTO_33:
         0 GETTABLEKS                       R2 R1 K0 ["Type"]
         2 GETUPVAL                         R3 0
         3 GETTABLEKS                       R3 R3 K1 ["ScopeType"]
@@ -820,29 +900,55 @@ PROTO_31:
        20 CALL                             R3 2 -1
        21 RETURN                           R3 -1
 
-PROTO_32:
-        0 GETIMPORT                        R1 K2 [table.clone]
-        2 GETUPVAL                         R2 0
-        3 GETTABLEKS                       R2 R2 K3 ["_folderReadyMap"]
-        5 CALL                             R1 1 1
-        6 GETUPVAL                         R2 1
-        7 SETTABLE                         R0 R1 R2
-        8 GETUPVAL                         R2 0
-        9 SETTABLEKS                       R1 R2 K3 ["_folderReadyMap"]
-       11 GETUPVAL                         R2 0
-       12 GETTABLEKS                       R2 R2 K4 ["OnFolderReadyMapChanged"]
-       14 NAMECALL                         R2 R2 K5 ["Fire"]
-       16 CALL                             R2 1 0
-       17 RETURN                           R0 0
+PROTO_34:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["_destroyed"]
+        3 JUMPIFNOT                        R1 ; [+1]
+        4 RETURN                           R0 0
+        5 GETIMPORT                        R1 K3 [table.clone]
+        7 GETUPVAL                         R2 0
+        8 GETTABLEKS                       R2 R2 K4 ["_folderReadyMap"]
+       10 CALL                             R1 1 1
+       11 GETUPVAL                         R2 1
+       12 SETTABLE                         R0 R1 R2
+       13 GETUPVAL                         R2 0
+       14 SETTABLEKS                       R1 R2 K4 ["_folderReadyMap"]
+       16 GETUPVAL                         R2 0
+       17 GETTABLEKS                       R2 R2 K5 ["OnFolderReadyMapChanged"]
+       19 NAMECALL                         R2 R2 K6 ["Fire"]
+       21 CALL                             R2 1 0
+       22 RETURN                           R0 0
 
-PROTO_33:
+PROTO_35:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["InventoryFolderStatus"]
+        3 GETTABLEKS                       R0 R0 K1 ["FoldersNotReady"]
+        5 GETUPVAL                         R1 1
+        6 GETTABLEKS                       R1 R1 K2 ["_destroyed"]
+        8 JUMPIFNOT                        R1 ; [+1]
+        9 RETURN                           R0 0
+       10 GETIMPORT                        R1 K5 [table.clone]
+       12 GETUPVAL                         R2 1
+       13 GETTABLEKS                       R2 R2 K6 ["_folderReadyMap"]
+       15 CALL                             R1 1 1
+       16 GETUPVAL                         R2 2
+       17 SETTABLE                         R0 R1 R2
+       18 GETUPVAL                         R2 1
+       19 SETTABLEKS                       R1 R2 K6 ["_folderReadyMap"]
+       21 GETUPVAL                         R2 1
+       22 GETTABLEKS                       R2 R2 K7 ["OnFolderReadyMapChanged"]
+       24 NAMECALL                         R2 R2 K8 ["Fire"]
+       26 CALL                             R2 1 0
+       27 RETURN                           R0 0
+
+PROTO_36:
         0 MOVE                             R2 R1
         1 LOADNIL                          R3
         2 LOADNIL                          R4
         3 FORGPREP                         R2
         4 GETTABLEKS                       R8 R0 K0 ["_scopes"]
         6 GETTABLE                         R7 R8 R6
-        7 JUMPIFNOT                        R7 ; [+32]
+        7 JUMPIFNOT                        R7 ; [+37]
         8 GETTABLEKS                       R8 R0 K1 ["_folderReadyMap"]
        10 LOADNIL                          R9
        11 SETTABLE                         R9 R8 R6
@@ -862,15 +968,20 @@ PROTO_33:
        30 MOVE                             R10 R7
        31 NAMECALL                         R8 R8 K5 ["fetchInventoryFolderReadyAsync"]
        33 CALL                             R8 2 1
-       34 NEWCLOSURE                       R11 P0
+       34 NEWCLOSURE                       R9 P0
        35 CAPTURE                          VAL R0
        36 CAPTURE                          VAL R6
-       37 NAMECALL                         R9 R8 K7 ["andThen"]
-       39 CALL                             R9 2 0
-       40 FORGLOOP                         R2 2 ; [-37]
-       42 RETURN                           R0 0
+       37 MOVE                             R12 R9
+       38 NEWCLOSURE                       R13 P1
+       39 CAPTURE                          UPVAL U2
+       40 CAPTURE                          VAL R0
+       41 CAPTURE                          VAL R6
+       42 NAMECALL                         R10 R8 K7 ["andThen"]
+       44 CALL                             R10 3 0
+       45 FORGLOOP                         R2 2 ; [-42]
+       47 RETURN                           R0 0
 
-PROTO_34:
+PROTO_37:
         0 GETIMPORT                        R1 K2 [table.clone]
         2 GETTABLEKS                       R2 R0 K3 ["_visibleInventories"]
         4 CALL                             R1 1 1
@@ -889,7 +1000,7 @@ PROTO_34:
        25 CALL                             R3 2 0
        26 RETURN                           R0 0
 
-PROTO_35:
+PROTO_38:
         0 GETIMPORT                        R2 K2 [table.find]
         2 GETUPVAL                         R3 0
         3 GETTABLEKS                       R3 R3 K3 ["RootAccountScopeTypes"]
@@ -905,7 +1016,7 @@ PROTO_35:
        19 GETTABLE                         R2 R3 R4
        20 RETURN                           R2 1
 
-PROTO_36:
+PROTO_39:
         0 JUMPIF                           R1 ; [+2]
         1 LOADB                            R2 0
         2 RETURN                           R2 1
@@ -928,7 +1039,7 @@ PROTO_36:
        27 LOADB                            R2 1
        28 RETURN                           R2 1
 
-PROTO_37:
+PROTO_40:
         0 MOVE                             R5 R2
         1 NAMECALL                         R3 R0 K0 ["getScopeWithUid"]
         3 CALL                             R3 2 1
@@ -947,7 +1058,7 @@ PROTO_37:
        21 LOADB                            R4 0
        22 RETURN                           R4 1
 
-PROTO_38:
+PROTO_41:
         0 GETTABLEKS                       R1 R0 K0 ["_pendingFolderFetchCount"]
         2 SUBK                             R1 R1 K1 [1]
         3 SETTABLEKS                       R1 R0 K0 ["_pendingFolderFetchCount"]
@@ -957,7 +1068,7 @@ PROTO_38:
        11 CALL                             R1 1 0
        12 RETURN                           R0 0
 
-PROTO_39:
+PROTO_42:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["NewFolderUid"]
         3 JUMPIFNOTEQ                      R1 R2 ; [+3]
@@ -969,7 +1080,7 @@ PROTO_39:
        11 CALL                             R2 2 -1
        12 RETURN                           R2 -1
 
-PROTO_40:
+PROTO_43:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["getScopeRoot"]
@@ -981,7 +1092,7 @@ PROTO_40:
        11 CALL                             R1 1 1
        12 RETURN                           R1 1
 
-PROTO_41:
+PROTO_44:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["_folderFetchEpoch"]
@@ -999,7 +1110,7 @@ PROTO_41:
        17 GETUPVAL                         R7 1
        18 GETTABLEKS                       R7 R7 K2 ["_expansion"]
        20 GETTABLE                         R6 R7 R4
-       21 JUMPIFNOT                        R6 ; [+14]
+       21 JUMPIFNOT                        R6 ; [+15]
        22 GETUPVAL                         R7 1
        23 GETTABLEKS                       R7 R7 K3 ["_scopes"]
        25 GETTABLE                         R6 R7 R4
@@ -1008,18 +1119,19 @@ PROTO_41:
        29 NEWTABLE                         R6 0 0
        31 GETUPVAL                         R7 1
        32 MOVE                             R9 R6
-       33 NAMECALL                         R7 R7 K5 ["fetchFolders"]
-       35 CALL                             R7 2 0
-       36 FORGLOOP                         R1 2 ; [-26]
-       38 GETUPVAL                         R1 1
-       39 NAMECALL                         R1 R1 K6 ["_updateRenderTree"]
-       41 CALL                             R1 1 0
-       42 GETUPVAL                         R1 1
-       43 NAMECALL                         R1 R1 K7 ["_decrementPendingFolderFetchCountAndCleanUp"]
-       45 CALL                             R1 1 0
-       46 RETURN                           R0 0
+       33 GETUPVAL                         R10 2
+       34 NAMECALL                         R7 R7 K5 ["fetchFolders"]
+       36 CALL                             R7 3 0
+       37 FORGLOOP                         R1 2 ; [-27]
+       39 GETUPVAL                         R1 1
+       40 NAMECALL                         R1 R1 K6 ["_updateRenderTree"]
+       42 CALL                             R1 1 0
+       43 GETUPVAL                         R1 1
+       44 NAMECALL                         R1 R1 K7 ["_decrementPendingFolderFetchCountAndCleanUp"]
+       46 CALL                             R1 1 0
+       47 RETURN                           R0 0
 
-PROTO_42:
+PROTO_45:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["_folderFetchEpoch"]
@@ -1037,45 +1149,47 @@ PROTO_42:
        18 CALL                             R1 1 0
        19 RETURN                           R0 0
 
-PROTO_43:
-        0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["collectArray"]
-        3 MOVE                             R3 R1
-        4 NEWCLOSURE                       R4 P0
+PROTO_46:
+        0 GETUPVAL                         R3 0
+        1 GETTABLEKS                       R3 R3 K0 ["collectArray"]
+        3 MOVE                             R4 R1
+        4 NEWCLOSURE                       R5 P0
         5 CAPTURE                          UPVAL U1
         6 CAPTURE                          VAL R0
-        7 CALL                             R2 2 1
-        8 GETUPVAL                         R3 0
-        9 GETTABLEKS                       R3 R3 K1 ["map"]
-       11 MOVE                             R4 R2
-       12 NEWCLOSURE                       R5 P1
+        7 CALL                             R3 2 1
+        8 GETUPVAL                         R4 0
+        9 GETTABLEKS                       R4 R4 K1 ["map"]
+       11 MOVE                             R5 R3
+       12 NEWCLOSURE                       R6 P1
        13 CAPTURE                          VAL R0
-       14 CALL                             R3 2 1
-       15 GETTABLEKS                       R4 R0 K2 ["_folderFetchEpoch"]
-       17 GETTABLEKS                       R5 R0 K3 ["_pendingFolderFetchCount"]
-       19 LENGTH                           R6 R2
-       20 ADD                              R5 R5 R6
-       21 SETTABLEKS                       R5 R0 K3 ["_pendingFolderFetchCount"]
-       23 GETTABLEKS                       R5 R0 K4 ["_networking"]
-       25 DUPTABLE                         R7 K7 [{"Scopes", "Roots"}]
-       26 SETTABLEKS                       R2 R7 K5 ["Scopes"]
-       28 SETTABLEKS                       R3 R7 K6 ["Roots"]
-       30 NEWCLOSURE                       R8 P2
-       31 CAPTURE                          VAL R4
-       32 CAPTURE                          VAL R0
-       33 NEWCLOSURE                       R9 P3
-       34 CAPTURE                          VAL R4
-       35 CAPTURE                          VAL R0
-       36 CAPTURE                          UPVAL U2
-       37 NAMECALL                         R5 R5 K8 ["fetchFoldersAsync"]
-       39 CALL                             R5 4 0
-       40 RETURN                           R0 0
+       14 CALL                             R4 2 1
+       15 GETTABLEKS                       R5 R0 K2 ["_folderFetchEpoch"]
+       17 GETTABLEKS                       R6 R0 K3 ["_pendingFolderFetchCount"]
+       19 LENGTH                           R7 R3
+       20 ADD                              R6 R6 R7
+       21 SETTABLEKS                       R6 R0 K3 ["_pendingFolderFetchCount"]
+       23 GETTABLEKS                       R6 R0 K4 ["_networking"]
+       25 DUPTABLE                         R8 K8 [{"Scopes", "Roots", "Silent"}]
+       26 SETTABLEKS                       R3 R8 K5 ["Scopes"]
+       28 SETTABLEKS                       R4 R8 K6 ["Roots"]
+       30 SETTABLEKS                       R2 R8 K7 ["Silent"]
+       32 NEWCLOSURE                       R9 P2
+       33 CAPTURE                          VAL R5
+       34 CAPTURE                          VAL R0
+       35 CAPTURE                          VAL R2
+       36 NEWCLOSURE                       R10 P3
+       37 CAPTURE                          VAL R5
+       38 CAPTURE                          VAL R0
+       39 CAPTURE                          UPVAL U2
+       40 NAMECALL                         R6 R6 K9 ["fetchFoldersAsync"]
+       42 CALL                             R6 4 0
+       43 RETURN                           R0 0
 
-PROTO_44:
+PROTO_47:
         0 GETTABLEKS                       R1 R0 K0 ["_stagedFolder"]
         2 RETURN                           R1 1
 
-PROTO_45:
+PROTO_48:
         0 GETTABLEKS                       R1 R0 K0 ["_stagedFolder"]
         2 JUMPIFNOTEQKNIL                  R1 ; [+2]
         4 RETURN                           R0 0
@@ -1094,7 +1208,7 @@ PROTO_45:
        24 CALL                             R2 1 0
        25 RETURN                           R0 0
 
-PROTO_46:
+PROTO_49:
         0 LOADNIL                          R3
         1 JUMPIF                           R1 ; [+46]
         2 MOVE                             R4 R2
@@ -1141,16 +1255,16 @@ PROTO_46:
        67 CALL                             R4 1 0
        68 RETURN                           R0 0
 
-PROTO_47:
+PROTO_50:
         0 GETTABLEKS                       R1 R0 K0 ["_recentlyCreatedFolder"]
         2 RETURN                           R1 1
 
-PROTO_48:
+PROTO_51:
         0 LOADNIL                          R1
         1 SETTABLEKS                       R1 R0 K0 ["_recentlyCreatedFolder"]
         3 RETURN                           R0 0
 
-PROTO_49:
+PROTO_52:
         0 GETUPVAL                         R1 0
         1 ADDK                             R1 R1 K0 [1]
         2 SETUPVAL                         R1 0
@@ -1187,7 +1301,7 @@ PROTO_49:
        42 LOADB                            R1 0
        43 RETURN                           R1 1
 
-PROTO_50:
+PROTO_53:
         0 LOADN                            R2 0
         1 NEWCLOSURE                       R3 P0
         2 CAPTURE                          REF R2
@@ -1216,7 +1330,7 @@ PROTO_50:
        30 CLOSEUPVALS                      R2
        31 RETURN                           R4 1
 
-PROTO_51:
+PROTO_54:
         0 GETTABLEKS                       R2 R0 K0 ["_scopes"]
         2 GETTABLEKS                       R3 R1 K1 ["Uid"]
         4 SETTABLE                         R1 R2 R3
@@ -1251,7 +1365,7 @@ PROTO_51:
        49 CALL                             R4 2 0
        50 RETURN                           R0 0
 
-PROTO_52:
+PROTO_55:
         0 GETTABLEKS                       R3 R0 K0 ["_scopes"]
         2 GETTABLEKS                       R4 R1 K1 ["Uid"]
         4 GETTABLE                         R2 R3 R4
@@ -1275,7 +1389,7 @@ PROTO_52:
        32 CALL                             R3 1 0
        33 RETURN                           R0 0
 
-PROTO_53:
+PROTO_56:
         0 GETUPVAL                         R2 0
         1 MOVE                             R3 R1
         2 CALL                             R2 1 1
@@ -1284,7 +1398,7 @@ PROTO_53:
         6 CALL                             R3 2 0
         7 RETURN                           R0 0
 
-PROTO_54:
+PROTO_57:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["_scopes"]
         3 GETTABLE                         R2 R3 R0
@@ -1316,7 +1430,7 @@ PROTO_54:
        36 LOADB                            R4 0
        37 RETURN                           R4 1
 
-PROTO_55:
+PROTO_58:
         0 GETIMPORT                        R2 K2 [table.sort]
         2 MOVE                             R3 R1
         3 NEWCLOSURE                       R4 P0
@@ -1326,7 +1440,7 @@ PROTO_55:
         7 CALL                             R2 2 0
         8 RETURN                           R1 1
 
-PROTO_56:
+PROTO_59:
         0 GETTABLEKS                       R3 R1 K0 ["Children"]
         2 JUMPIF                           R3 ; [+4]
         3 NEWTABLE                         R3 0 0
@@ -1341,14 +1455,14 @@ PROTO_56:
        19 CALL                             R3 2 0
        20 RETURN                           R0 0
 
-PROTO_57:
+PROTO_60:
         0 GETUPVAL                         R2 0
         1 JUMPIFNOTEQ                      R0 R2 ; [+2]
         3 LOADB                            R1 0 +1
         4 LOADB                            R1 1
         5 RETURN                           R1 1
 
-PROTO_58:
+PROTO_61:
         0 GETTABLEKS                       R3 R0 K0 ["_scopes"]
         2 GETTABLE                         R2 R3 R1
         3 JUMPIFNOTEQKNIL                  R2 ; [+2]
@@ -1368,68 +1482,88 @@ PROTO_58:
        22 GETTABLEKS                       R4 R0 K0 ["_scopes"]
        24 GETTABLEKS                       R5 R2 K4 ["Parent"]
        26 GETTABLE                         R3 R4 R5
-       27 JUMPIFNOT                        R3 ; [+3]
-       28 GETTABLEKS                       R4 R3 K1 ["Children"]
-       30 JUMPIF                           R4 ; [+1]
-       31 RETURN                           R0 0
-       32 GETUPVAL                         R4 1
-       33 GETTABLEKS                       R4 R4 K5 ["filter"]
-       35 GETTABLEKS                       R5 R3 K1 ["Children"]
-       37 NEWCLOSURE                       R6 P0
-       38 CAPTURE                          VAL R1
-       39 CALL                             R4 2 1
-       40 LENGTH                           R6 R4
-       41 LOADN                            R7 0
-       42 JUMPIFNOTLT                      R7 R6 ; [+3]
-       44 MOVE                             R5 R4
-       45 JUMP                             ; [+1]
-       46 LOADNIL                          R5
-       47 SETTABLEKS                       R5 R3 K1 ["Children"]
-       49 GETTABLEKS                       R5 R0 K0 ["_scopes"]
-       51 LOADNIL                          R6
-       52 SETTABLE                         R6 R5 R1
-       53 NAMECALL                         R5 R0 K6 ["_updateRenderTree"]
-       55 CALL                             R5 1 0
-       56 GETTABLEKS                       R5 R0 K7 ["_pluginController"]
-       58 NAMECALL                         R5 R5 K8 ["getCurrentScope"]
-       60 CALL                             R5 1 1
-       61 GETTABLEKS                       R5 R5 K9 ["Uid"]
-       63 JUMPIFEQ                         R5 R1 ; [+2]
-       65 RETURN                           R0 0
-       66 JUMPIFNOT                        R3 ; [+7]
-       67 GETTABLEKS                       R5 R0 K7 ["_pluginController"]
-       69 MOVE                             R7 R3
-       70 NAMECALL                         R5 R5 K10 ["setCurrentScope"]
-       72 CALL                             R5 2 0
-       73 RETURN                           R0 0
-       74 GETTABLEKS                       R6 R2 K11 ["Type"]
-       76 GETUPVAL                         R7 2
-       77 GETTABLEKS                       R7 R7 K12 ["ScopeType"]
-       79 GETTABLEKS                       R7 R7 K13 ["Folder"]
-       81 JUMPIFNOTEQ                      R6 R7 ; [+9]
-       83 GETTABLEKS                       R6 R2 K14 ["Path"]
-       85 JUMPIFNOT                        R6 ; [+5]
-       86 MOVE                             R7 R2
-       87 NAMECALL                         R5 R0 K15 ["getScopeRoot"]
-       89 CALL                             R5 2 1
-       90 JUMP                             ; [+5]
-       91 GETTABLEKS                       R5 R0 K7 ["_pluginController"]
-       93 NAMECALL                         R5 R5 K16 ["getUser"]
-       95 CALL                             R5 1 1
-       96 GETTABLEKS                       R6 R0 K7 ["_pluginController"]
-       98 MOVE                             R8 R5
-       99 NAMECALL                         R6 R6 K10 ["setCurrentScope"]
-      101 CALL                             R6 2 0
-      102 RETURN                           R0 0
+       27 GETUPVAL                         R4 1
+       28 CALL                             R4 0 1
+       29 JUMPIFNOT                        R4 ; [+16]
+       30 LOADB                            R4 0
+       31 GETTABLEKS                       R5 R2 K5 ["Type"]
+       33 GETUPVAL                         R6 2
+       34 GETTABLEKS                       R6 R6 K6 ["ScopeType"]
+       36 GETTABLEKS                       R6 R6 K7 ["Folder"]
+       38 JUMPIFNOTEQ                      R5 R6 ; [+7]
+       40 GETTABLEKS                       R5 R2 K4 ["Parent"]
+       42 JUMPIFEQKNIL                     R5 ; [+2]
+       44 LOADB                            R4 0 +1
+       45 LOADB                            R4 1
+       46 JUMPIF                           R4 ; [+5]
+       47 JUMPIFNOT                        R3 ; [+3]
+       48 GETTABLEKS                       R5 R3 K1 ["Children"]
+       50 JUMPIF                           R5 ; [+1]
+       51 RETURN                           R0 0
+       52 JUMPIFNOT                        R3 ; [+20]
+       53 GETTABLEKS                       R5 R3 K1 ["Children"]
+       55 JUMPIFNOT                        R5 ; [+17]
+       56 GETUPVAL                         R5 3
+       57 GETTABLEKS                       R5 R5 K8 ["filter"]
+       59 GETTABLEKS                       R6 R3 K1 ["Children"]
+       61 NEWCLOSURE                       R7 P0
+       62 CAPTURE                          VAL R1
+       63 CALL                             R5 2 1
+       64 LENGTH                           R7 R5
+       65 LOADN                            R8 0
+       66 JUMPIFNOTLT                      R8 R7 ; [+3]
+       68 MOVE                             R6 R5
+       69 JUMP                             ; [+1]
+       70 LOADNIL                          R6
+       71 SETTABLEKS                       R6 R3 K1 ["Children"]
+       73 GETTABLEKS                       R5 R0 K0 ["_scopes"]
+       75 LOADNIL                          R6
+       76 SETTABLE                         R6 R5 R1
+       77 GETTABLEKS                       R5 R0 K9 ["_partialScopes"]
+       79 LOADNIL                          R6
+       80 SETTABLE                         R6 R5 R1
+       81 NAMECALL                         R5 R0 K10 ["_updateRenderTree"]
+       83 CALL                             R5 1 0
+       84 GETTABLEKS                       R5 R0 K11 ["_pluginController"]
+       86 NAMECALL                         R5 R5 K12 ["getCurrentScope"]
+       88 CALL                             R5 1 1
+       89 GETTABLEKS                       R5 R5 K13 ["Uid"]
+       91 JUMPIFEQ                         R5 R1 ; [+2]
+       93 RETURN                           R0 0
+       94 JUMPIFNOT                        R3 ; [+7]
+       95 GETTABLEKS                       R5 R0 K11 ["_pluginController"]
+       97 MOVE                             R7 R3
+       98 NAMECALL                         R5 R5 K14 ["setCurrentScope"]
+      100 CALL                             R5 2 0
+      101 RETURN                           R0 0
+      102 GETTABLEKS                       R6 R2 K5 ["Type"]
+      104 GETUPVAL                         R7 2
+      105 GETTABLEKS                       R7 R7 K6 ["ScopeType"]
+      107 GETTABLEKS                       R7 R7 K7 ["Folder"]
+      109 JUMPIFNOTEQ                      R6 R7 ; [+9]
+      111 GETTABLEKS                       R6 R2 K15 ["Path"]
+      113 JUMPIFNOT                        R6 ; [+5]
+      114 MOVE                             R7 R2
+      115 NAMECALL                         R5 R0 K16 ["getScopeRoot"]
+      117 CALL                             R5 2 1
+      118 JUMPIF                           R5 ; [+5]
+      119 GETTABLEKS                       R5 R0 K11 ["_pluginController"]
+      121 NAMECALL                         R5 R5 K17 ["getUser"]
+      123 CALL                             R5 1 1
+      124 GETTABLEKS                       R6 R0 K11 ["_pluginController"]
+      126 MOVE                             R8 R5
+      127 NAMECALL                         R6 R6 K14 ["setCurrentScope"]
+      129 CALL                             R6 2 0
+      130 RETURN                           R0 0
 
-PROTO_59:
+PROTO_62:
         0 GETUPVAL                         R2 0
         1 JUMPIFNOTEQ                      R0 R2 ; [+2]
         3 LOADB                            R1 0 +1
         4 LOADB                            R1 1
         5 RETURN                           R1 1
 
-PROTO_60:
+PROTO_63:
         0 MOVE                             R7 R1
         1 NAMECALL                         R5 R0 K0 ["getScopeWithUid"]
         3 CALL                             R5 2 1
@@ -1485,23 +1619,25 @@ PROTO_60:
        66 CALL                             R8 1 0
        67 RETURN                           R0 0
 
-PROTO_61:
+PROTO_64:
         0 NEWTABLE                         R1 0 0
         2 SETTABLEKS                       R1 R0 K0 ["_scopes"]
         4 NEWTABLE                         R1 0 0
-        6 SETTABLEKS                       R1 R0 K1 ["_visibleInventories"]
-        8 LOADN                            R1 0
-        9 SETTABLEKS                       R1 R0 K2 ["_pendingFolderFetchCount"]
-       11 GETTABLEKS                       R1 R0 K3 ["_folderFetchEpoch"]
-       13 ADDK                             R1 R1 K4 [1]
-       14 SETTABLEKS                       R1 R0 K3 ["_folderFetchEpoch"]
-       16 NAMECALL                         R1 R0 K5 ["_addRecentUploads"]
-       18 CALL                             R1 1 0
-       19 NAMECALL                         R1 R0 K6 ["_addUserAndExperienceScopes"]
-       21 CALL                             R1 1 0
-       22 RETURN                           R0 0
+        6 SETTABLEKS                       R1 R0 K1 ["_partialScopes"]
+        8 NEWTABLE                         R1 0 0
+       10 SETTABLEKS                       R1 R0 K2 ["_visibleInventories"]
+       12 LOADN                            R1 0
+       13 SETTABLEKS                       R1 R0 K3 ["_pendingFolderFetchCount"]
+       15 GETTABLEKS                       R1 R0 K4 ["_folderFetchEpoch"]
+       17 ADDK                             R1 R1 K5 [1]
+       18 SETTABLEKS                       R1 R0 K4 ["_folderFetchEpoch"]
+       20 NAMECALL                         R1 R0 K6 ["_addRecentUploads"]
+       22 CALL                             R1 1 0
+       23 NAMECALL                         R1 R0 K7 ["_addUserAndExperienceScopes"]
+       25 CALL                             R1 1 0
+       26 RETURN                           R0 0
 
-PROTO_62:
+PROTO_65:
         0 GETUPVAL                         R1 0
         1 NAMECALL                         R1 R1 K0 ["_resetScopes"]
         3 CALL                             R1 1 0
@@ -1549,7 +1685,7 @@ PROTO_62:
        62 CALL                             R2 1 0
        63 RETURN                           R0 0
 
-PROTO_63:
+PROTO_66:
         0 GETUPVAL                         R1 0
         1 LOADK                            R2 K0 ["Error fetching groups: %*"]
         2 MOVE                             R4 R0
@@ -1558,13 +1694,13 @@ PROTO_63:
         6 CALL                             R1 1 0
         7 RETURN                           R0 0
 
-PROTO_64:
+PROTO_67:
         0 NAMECALL                         R1 R0 K0 ["_clearHistory"]
         2 CALL                             R1 1 0
         3 NEWCLOSURE                       R1 P0
         4 CAPTURE                          VAL R0
         5 CAPTURE                          UPVAL U0
-        6 DUPCLOSURE                       R2 K1 [PROTO_63]
+        6 DUPCLOSURE                       R2 K1 [PROTO_66]
         7 CAPTURE                          UPVAL U1
         8 GETUPVAL                         R3 2
         9 CALL                             R3 0 1
@@ -1585,15 +1721,15 @@ PROTO_64:
        29 CALL                             R3 3 0
        30 RETURN                           R0 0
 
-PROTO_65:
+PROTO_68:
         0 GETTABLEKS                       R1 R0 K0 ["_explorerItems"]
         2 RETURN                           R1 1
 
-PROTO_66:
+PROTO_69:
         0 GETTABLEKS                       R1 R0 K0 ["_expansion"]
         2 RETURN                           R1 1
 
-PROTO_67:
+PROTO_70:
         0 GETTABLEKS                       R3 R0 K0 ["_hiddenInventories"]
         2 GETTABLE                         R2 R3 R1
         3 JUMPIF                           R2 ; [+5]
@@ -1610,18 +1746,18 @@ PROTO_67:
        18 CALL                             R2 1 0
        19 RETURN                           R0 0
 
-PROTO_68:
+PROTO_71:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["keys"]
         3 GETTABLEKS                       R2 R0 K1 ["_hiddenInventories"]
         5 CALL                             R1 1 -1
         6 RETURN                           R1 -1
 
-PROTO_69:
+PROTO_72:
         0 GETTABLEKS                       R1 R0 K0 ["_showScopeOptions"]
         2 RETURN                           R1 1
 
-PROTO_70:
+PROTO_73:
         0 LOADB                            R1 1
         1 SETTABLEKS                       R1 R0 K0 ["_showScopeOptions"]
         3 GETTABLEKS                       R1 R0 K1 ["OnShowScopeOptionsChanged"]
@@ -1630,7 +1766,7 @@ PROTO_70:
         8 CALL                             R1 2 0
         9 RETURN                           R0 0
 
-PROTO_71:
+PROTO_74:
         0 GETTABLEKS                       R1 R0 K0 ["_toggleSet"]
         2 LOADNIL                          R2
         3 LOADNIL                          R3
@@ -1650,7 +1786,7 @@ PROTO_71:
        24 CALL                             R1 1 0
        25 RETURN                           R0 0
 
-PROTO_72:
+PROTO_75:
         0 JUMPIFNOT                        R1 ; [+3]
         1 NAMECALL                         R2 R0 K0 ["_saveGroupOptions"]
         3 CALL                             R2 1 0
@@ -1672,11 +1808,11 @@ PROTO_72:
        29 CALL                             R2 1 0
        30 RETURN                           R0 0
 
-PROTO_73:
+PROTO_76:
         0 GETTABLEKS                       R1 R0 K0 ["_groupOptions"]
         2 RETURN                           R1 1
 
-PROTO_74:
+PROTO_77:
         0 GETTABLEKS                       R3 R0 K0 ["_toggleSet"]
         2 GETTABLE                         R2 R3 R1
         3 JUMPIFNOT                        R2 ; [+5]
@@ -1695,7 +1831,7 @@ PROTO_74:
        22 CALL                             R2 -1 0
        23 RETURN                           R0 0
 
-PROTO_75:
+PROTO_78:
         0 LOADB                            R4 0
         1 MOVE                             R5 R1
         2 NAMECALL                         R2 R0 K0 ["_getAvailableInventories"]
@@ -1707,7 +1843,7 @@ PROTO_75:
        13 CALL                             R2 2 0
        14 RETURN                           R0 0
 
-PROTO_76:
+PROTO_79:
         0 NAMECALL                         R2 R0 K0 ["getVisibleInventories"]
         2 CALL                             R2 1 3
         3 FORGPREP                         R2
@@ -1726,7 +1862,7 @@ PROTO_76:
        22 LOADB                            R2 1
        23 RETURN                           R2 1
 
-PROTO_77:
+PROTO_80:
         0 GETTABLEKS                       R1 R0 K0 ["_groupOptions"]
         2 LOADNIL                          R2
         3 LOADNIL                          R3
@@ -1741,11 +1877,11 @@ PROTO_77:
        14 LOADB                            R1 1
        15 RETURN                           R1 1
 
-PROTO_78:
+PROTO_81:
         0 GETTABLEKS                       R1 R0 K0 ["_toggleSet"]
         2 RETURN                           R1 1
 
-PROTO_79:
+PROTO_82:
         0 NAMECALL                         R1 R0 K0 ["hasAllOptionsChecked"]
         2 CALL                             R1 1 1
         3 GETTABLEKS                       R2 R0 K1 ["_groupOptions"]
@@ -1778,13 +1914,13 @@ PROTO_79:
        41 CALL                             R2 -1 0
        42 RETURN                           R0 0
 
-PROTO_80:
+PROTO_83:
         0 SUBK                             R4 R1 K0 [1]
         1 MODK                             R3 R4 K1 [502]
         2 ADDK                             R2 R3 K0 [1]
         3 RETURN                           R2 1
 
-PROTO_81:
+PROTO_84:
         0 GETTABLEKS                       R3 R0 K0 ["_historyRingBuffer"]
         2 GETTABLEKS                       R4 R0 K1 ["_historyBufferIndex"]
         4 GETTABLE                         R2 R3 R4
@@ -1850,7 +1986,7 @@ PROTO_81:
        93 CALL                             R4 1 0
        94 RETURN                           R0 0
 
-PROTO_82:
+PROTO_85:
         0 GETTABLEKS                       R4 R0 K0 ["_historyBufferIndex"]
         2 NAMECALL                         R2 R0 K1 ["_getHistoryRingIndex"]
         4 CALL                             R2 2 1
@@ -1861,7 +1997,7 @@ PROTO_82:
        12 CALL                             R3 1 0
        13 RETURN                           R0 0
 
-PROTO_83:
+PROTO_86:
         0 GETTABLEKS                       R5 R0 K0 ["_historyBufferIndex"]
         2 ADD                              R4 R5 R1
         3 NAMECALL                         R2 R0 K1 ["_getHistoryRingIndex"]
@@ -1909,7 +2045,7 @@ PROTO_83:
        64 CALL                             R3 1 0
        65 RETURN                           R0 0
 
-PROTO_84:
+PROTO_87:
         0 GETTABLEKS                       R4 R0 K1 ["_historyBufferIndex"]
         2 SUBK                             R3 R4 K0 [1]
         3 NAMECALL                         R1 R0 K2 ["_getHistoryRingIndex"]
@@ -1921,7 +2057,7 @@ PROTO_84:
        12 LOADB                            R2 1
        13 RETURN                           R2 1
 
-PROTO_85:
+PROTO_88:
         0 GETTABLEKS                       R4 R0 K1 ["_historyBufferIndex"]
         2 ADDK                             R3 R4 K0 [1]
         3 NAMECALL                         R1 R0 K2 ["_getHistoryRingIndex"]
@@ -1933,7 +2069,7 @@ PROTO_85:
        12 LOADB                            R2 1
        13 RETURN                           R2 1
 
-PROTO_86:
+PROTO_89:
         0 NAMECALL                         R1 R0 K0 ["getHistoryAtStart"]
         2 CALL                             R1 1 1
         3 JUMPIF                           R1 ; [+4]
@@ -1942,7 +2078,7 @@ PROTO_86:
         7 CALL                             R1 2 0
         8 RETURN                           R0 0
 
-PROTO_87:
+PROTO_90:
         0 NAMECALL                         R1 R0 K0 ["getHistoryAtEnd"]
         2 CALL                             R1 1 1
         3 JUMPIF                           R1 ; [+4]
@@ -1951,7 +2087,7 @@ PROTO_87:
         7 CALL                             R1 2 0
         8 RETURN                           R0 0
 
-PROTO_88:
+PROTO_91:
         0 GETTABLEKS                       R2 R0 K0 ["_historyRingBuffer"]
         2 GETTABLEKS                       R3 R0 K1 ["_historyBufferIndex"]
         4 GETTABLE                         R1 R2 R3
@@ -1966,7 +2102,7 @@ PROTO_88:
        19 CALL                             R2 1 0
        20 RETURN                           R0 0
 
-PROTO_89:
+PROTO_92:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginController"]
         2 NAMECALL                         R1 R1 K1 ["getPlugin"]
         4 CALL                             R1 1 -1
@@ -2030,210 +2166,222 @@ MAIN:
        96 GETIMPORT                        R15 K5 [require]
        98 GETTABLEKS                       R16 R0 K17 ["Src"]
       100 GETTABLEKS                       R16 R16 K25 ["Flags"]
-      102 GETTABLEKS                       R16 R16 K26 ["getFFlagAmrUseAssetManagementNetworking"]
+      102 GETTABLEKS                       R16 R16 K26 ["getFFlagAmrFixUnregisteredFolderScope"]
       104 CALL                             R15 1 1
-      105 LOADK                            R18 K27 ["ExplorerController"]
-      106 NAMECALL                         R16 R7 K28 ["extend"]
-      108 CALL                             R16 2 1
-      109 DUPCLOSURE                       R17 K29 [PROTO_3]
-      110 CAPTURE                          VAL R8
-      111 CAPTURE                          VAL R16
-      112 CAPTURE                          VAL R12
-      113 CAPTURE                          VAL R3
-      114 CAPTURE                          VAL R14
-      115 SETTABLEKS                       R17 R16 K30 ["new"]
-      117 DUPCLOSURE                       R17 K31 [PROTO_4]
-      118 CAPTURE                          VAL R16
-      119 SETTABLEKS                       R17 R16 K32 ["mock"]
-      121 DUPCLOSURE                       R17 K33 [PROTO_5]
-      122 SETTABLEKS                       R17 R16 K34 ["getIsMock"]
-      124 DUPCLOSURE                       R17 K35 [PROTO_6]
-      125 CAPTURE                          VAL R9
-      126 SETTABLEKS                       R17 R16 K36 ["destroy"]
-      128 DUPCLOSURE                       R17 K37 [PROTO_7]
-      129 SETTABLEKS                       R17 R16 K38 ["populateSavedSettings"]
-      131 DUPCLOSURE                       R17 K39 [PROTO_8]
-      132 CAPTURE                          VAL R12
-      133 SETTABLEKS                       R17 R16 K40 ["_isOmnisearchEnabled"]
-      135 DUPCLOSURE                       R17 K41 [PROTO_10]
-      136 CAPTURE                          VAL R4
-      137 SETTABLEKS                       R17 R16 K42 ["_setExpansion"]
-      139 DUPCLOSURE                       R17 K43 [PROTO_11]
-      140 SETTABLEKS                       R17 R16 K44 ["_expandAncestorsRecursive"]
-      142 DUPCLOSURE                       R17 K45 [PROTO_12]
-      143 CAPTURE                          VAL R11
-      144 SETTABLEKS                       R17 R16 K46 ["revealScope"]
-      146 DUPCLOSURE                       R17 K47 [PROTO_13]
-      147 SETTABLEKS                       R17 R16 K48 ["_cleanStaleExpandedScopes"]
-      149 DUPCLOSURE                       R17 K49 [PROTO_14]
-      150 CAPTURE                          VAL R11
-      151 SETTABLEKS                       R17 R16 K50 ["toggleExpansion"]
-      153 DUPCLOSURE                       R17 K51 [PROTO_15]
-      154 CAPTURE                          VAL R12
-      155 CAPTURE                          VAL R14
-      156 CAPTURE                          VAL R3
-      157 SETTABLEKS                       R17 R16 K52 ["_updateRenderTree"]
-      159 DUPCLOSURE                       R17 K53 [PROTO_16]
-      160 SETTABLEKS                       R17 R16 K54 ["_updateVisibleInventories"]
-      162 DUPCLOSURE                       R17 K55 [PROTO_18]
+      105 GETIMPORT                        R16 K5 [require]
+      107 GETTABLEKS                       R17 R0 K17 ["Src"]
+      109 GETTABLEKS                       R17 R17 K25 ["Flags"]
+      111 GETTABLEKS                       R17 R17 K27 ["getFFlagAmrUseAssetManagementNetworking"]
+      113 CALL                             R16 1 1
+      114 LOADK                            R19 K28 ["ExplorerController"]
+      115 NAMECALL                         R17 R7 K29 ["extend"]
+      117 CALL                             R17 2 1
+      118 DUPCLOSURE                       R18 K30 [PROTO_3]
+      119 CAPTURE                          VAL R8
+      120 CAPTURE                          VAL R17
+      121 CAPTURE                          VAL R12
+      122 CAPTURE                          VAL R3
+      123 CAPTURE                          VAL R14
+      124 SETTABLEKS                       R18 R17 K31 ["new"]
+      126 DUPCLOSURE                       R18 K32 [PROTO_4]
+      127 CAPTURE                          VAL R17
+      128 SETTABLEKS                       R18 R17 K33 ["mock"]
+      130 DUPCLOSURE                       R18 K34 [PROTO_5]
+      131 SETTABLEKS                       R18 R17 K35 ["getIsMock"]
+      133 DUPCLOSURE                       R18 K36 [PROTO_6]
+      134 CAPTURE                          VAL R9
+      135 SETTABLEKS                       R18 R17 K37 ["destroy"]
+      137 DUPCLOSURE                       R18 K38 [PROTO_7]
+      138 SETTABLEKS                       R18 R17 K39 ["populateSavedSettings"]
+      140 DUPCLOSURE                       R18 K40 [PROTO_8]
+      141 CAPTURE                          VAL R12
+      142 SETTABLEKS                       R18 R17 K41 ["_isOmnisearchEnabled"]
+      144 DUPCLOSURE                       R18 K42 [PROTO_10]
+      145 CAPTURE                          VAL R4
+      146 SETTABLEKS                       R18 R17 K43 ["_setExpansion"]
+      148 DUPCLOSURE                       R18 K44 [PROTO_11]
+      149 SETTABLEKS                       R18 R17 K45 ["_expandAncestorsRecursive"]
+      151 DUPCLOSURE                       R18 K46 [PROTO_12]
+      152 CAPTURE                          VAL R11
+      153 SETTABLEKS                       R18 R17 K47 ["revealScope"]
+      155 DUPCLOSURE                       R18 K48 [PROTO_13]
+      156 SETTABLEKS                       R18 R17 K49 ["_cleanStaleExpandedScopes"]
+      158 DUPCLOSURE                       R18 K50 [PROTO_14]
+      159 CAPTURE                          VAL R11
+      160 SETTABLEKS                       R18 R17 K51 ["toggleExpansion"]
+      162 DUPCLOSURE                       R18 K52 [PROTO_15]
       163 CAPTURE                          VAL R12
-      164 CAPTURE                          VAL R1
-      165 SETTABLEKS                       R17 R16 K56 ["_getAvailableInventories"]
-      167 DUPCLOSURE                       R17 K57 [PROTO_19]
-      168 CAPTURE                          VAL R3
-      169 CAPTURE                          VAL R12
-      170 SETTABLEKS                       R17 R16 K58 ["_generateProjectCustomScopes"]
-      172 DUPCLOSURE                       R17 K59 [PROTO_20]
-      173 CAPTURE                          VAL R3
-      174 CAPTURE                          VAL R12
-      175 SETTABLEKS                       R17 R16 K60 ["getProjectPlacesScope"]
-      177 DUPCLOSURE                       R17 K61 [PROTO_21]
-      178 SETTABLEKS                       R17 R16 K62 ["getScopeNotifications"]
-      180 DUPCLOSURE                       R17 K63 [PROTO_22]
-      181 SETTABLEKS                       R17 R16 K64 ["notifyNewItemsInScope"]
-      183 DUPCLOSURE                       R17 K65 [PROTO_23]
-      184 SETTABLEKS                       R17 R16 K66 ["_setNewItemNotif"]
-      186 DUPCLOSURE                       R17 K67 [PROTO_24]
-      187 SETTABLEKS                       R17 R16 K68 ["_toggleNewItemNotif"]
-      189 DUPCLOSURE                       R17 K69 [PROTO_25]
-      190 SETTABLEKS                       R17 R16 K70 ["getScopeWithUid"]
-      192 DUPCLOSURE                       R17 K71 [PROTO_26]
-      193 SETTABLEKS                       R17 R16 K72 ["hasLoadedGroups"]
-      195 DUPCLOSURE                       R17 K73 [PROTO_27]
-      196 SETTABLEKS                       R17 R16 K74 ["getVisibleInventories"]
-      198 DUPCLOSURE                       R17 K75 [PROTO_28]
-      199 CAPTURE                          VAL R14
-      200 SETTABLEKS                       R17 R16 K76 ["_addRecentUploads"]
-      202 DUPCLOSURE                       R17 K77 [PROTO_29]
-      203 SETTABLEKS                       R17 R16 K78 ["_addUserAndExperienceScopes"]
-      205 DUPCLOSURE                       R17 K79 [PROTO_30]
-      206 CAPTURE                          VAL R13
-      207 SETTABLEKS                       R17 R16 K80 ["convertFoldersToScopes"]
-      209 DUPCLOSURE                       R17 K81 [PROTO_31]
-      210 CAPTURE                          VAL R12
-      211 CAPTURE                          VAL R10
-      212 SETTABLEKS                       R17 R16 K82 ["getScopeRoot"]
-      214 DUPCLOSURE                       R17 K83 [PROTO_33]
-      215 CAPTURE                          VAL R15
-      216 CAPTURE                          VAL R1
-      217 SETTABLEKS                       R17 R16 K84 ["requestFolderReadiness"]
-      219 DUPCLOSURE                       R17 K85 [PROTO_34]
-      220 SETTABLEKS                       R17 R16 K86 ["_fetchFolderReadinessForAllInventories"]
-      222 DUPCLOSURE                       R17 K87 [PROTO_35]
-      223 CAPTURE                          VAL R14
-      224 CAPTURE                          VAL R12
-      225 SETTABLEKS                       R17 R16 K88 ["getFolderReadinessStatus"]
-      227 DUPCLOSURE                       R17 K89 [PROTO_36]
-      228 CAPTURE                          VAL R14
-      229 CAPTURE                          VAL R12
-      230 SETTABLEKS                       R17 R16 K90 ["isFolderReadyForScope"]
-      232 DUPCLOSURE                       R17 K91 [PROTO_37]
-      233 SETTABLEKS                       R17 R16 K92 ["isAncestor"]
-      235 DUPCLOSURE                       R17 K93 [PROTO_38]
-      236 SETTABLEKS                       R17 R16 K94 ["_decrementPendingFolderFetchCountAndCleanUp"]
-      238 DUPCLOSURE                       R17 K95 [PROTO_43]
-      239 CAPTURE                          VAL R4
+      164 CAPTURE                          VAL R14
+      165 CAPTURE                          VAL R3
+      166 SETTABLEKS                       R18 R17 K53 ["_updateRenderTree"]
+      168 DUPCLOSURE                       R18 K54 [PROTO_16]
+      169 SETTABLEKS                       R18 R17 K55 ["_updateVisibleInventories"]
+      171 DUPCLOSURE                       R18 K56 [PROTO_18]
+      172 CAPTURE                          VAL R12
+      173 CAPTURE                          VAL R1
+      174 SETTABLEKS                       R18 R17 K57 ["_getAvailableInventories"]
+      176 DUPCLOSURE                       R18 K58 [PROTO_19]
+      177 CAPTURE                          VAL R3
+      178 CAPTURE                          VAL R12
+      179 SETTABLEKS                       R18 R17 K59 ["_generateProjectCustomScopes"]
+      181 DUPCLOSURE                       R18 K60 [PROTO_20]
+      182 CAPTURE                          VAL R3
+      183 CAPTURE                          VAL R12
+      184 SETTABLEKS                       R18 R17 K61 ["getProjectPlacesScope"]
+      186 DUPCLOSURE                       R18 K62 [PROTO_21]
+      187 SETTABLEKS                       R18 R17 K63 ["getScopeNotifications"]
+      189 DUPCLOSURE                       R18 K64 [PROTO_22]
+      190 SETTABLEKS                       R18 R17 K65 ["notifyNewItemsInScope"]
+      192 DUPCLOSURE                       R18 K66 [PROTO_23]
+      193 SETTABLEKS                       R18 R17 K67 ["_setNewItemNotif"]
+      195 DUPCLOSURE                       R18 K68 [PROTO_24]
+      196 SETTABLEKS                       R18 R17 K69 ["_toggleNewItemNotif"]
+      198 DUPCLOSURE                       R18 K70 [PROTO_25]
+      199 SETTABLEKS                       R18 R17 K71 ["getScopeWithUid"]
+      201 DUPCLOSURE                       R18 K72 [PROTO_26]
+      202 SETTABLEKS                       R18 R17 K73 ["hasCompleteChildren"]
+      204 DUPCLOSURE                       R18 K74 [PROTO_27]
+      205 SETTABLEKS                       R18 R17 K75 ["placeScope"]
+      207 DUPCLOSURE                       R18 K76 [PROTO_28]
+      208 SETTABLEKS                       R18 R17 K77 ["hasLoadedGroups"]
+      210 DUPCLOSURE                       R18 K78 [PROTO_29]
+      211 SETTABLEKS                       R18 R17 K79 ["getVisibleInventories"]
+      213 DUPCLOSURE                       R18 K80 [PROTO_30]
+      214 CAPTURE                          VAL R14
+      215 SETTABLEKS                       R18 R17 K81 ["_addRecentUploads"]
+      217 DUPCLOSURE                       R18 K82 [PROTO_31]
+      218 SETTABLEKS                       R18 R17 K83 ["_addUserAndExperienceScopes"]
+      220 DUPCLOSURE                       R18 K84 [PROTO_32]
+      221 CAPTURE                          VAL R13
+      222 CAPTURE                          VAL R15
+      223 SETTABLEKS                       R18 R17 K85 ["convertFoldersToScopes"]
+      225 DUPCLOSURE                       R18 K86 [PROTO_33]
+      226 CAPTURE                          VAL R12
+      227 CAPTURE                          VAL R10
+      228 SETTABLEKS                       R18 R17 K87 ["getScopeRoot"]
+      230 DUPCLOSURE                       R18 K88 [PROTO_36]
+      231 CAPTURE                          VAL R16
+      232 CAPTURE                          VAL R1
+      233 CAPTURE                          VAL R12
+      234 SETTABLEKS                       R18 R17 K89 ["requestFolderReadiness"]
+      236 DUPCLOSURE                       R18 K90 [PROTO_37]
+      237 SETTABLEKS                       R18 R17 K91 ["_fetchFolderReadinessForAllInventories"]
+      239 DUPCLOSURE                       R18 K92 [PROTO_38]
       240 CAPTURE                          VAL R14
-      241 CAPTURE                          VAL R11
-      242 SETTABLEKS                       R17 R16 K96 ["fetchFolders"]
-      244 DUPCLOSURE                       R17 K97 [PROTO_44]
-      245 SETTABLEKS                       R17 R16 K98 ["getStagedFolder"]
-      247 DUPCLOSURE                       R17 K99 [PROTO_45]
-      248 CAPTURE                          VAL R14
-      249 SETTABLEKS                       R17 R16 K100 ["removeStagedFolder"]
-      251 DUPCLOSURE                       R17 K101 [PROTO_46]
-      252 CAPTURE                          VAL R12
-      253 CAPTURE                          VAL R14
-      254 SETTABLEKS                       R17 R16 K102 ["stageFolder"]
-      256 DUPCLOSURE                       R17 K103 [PROTO_47]
-      257 SETTABLEKS                       R17 R16 K104 ["getRecentlyCreatedFolder"]
-      259 DUPCLOSURE                       R17 K105 [PROTO_48]
-      260 SETTABLEKS                       R17 R16 K106 ["clearRecentlyCreatedFolder"]
-      262 DUPCLOSURE                       R17 K107 [PROTO_50]
-      263 CAPTURE                          VAL R14
-      264 SETTABLEKS                       R17 R16 K108 ["getFolderIndex"]
-      266 DUPCLOSURE                       R17 K109 [PROTO_51]
-      267 SETTABLEKS                       R17 R16 K110 ["handleCreatedFolder"]
-      269 DUPCLOSURE                       R17 K111 [PROTO_52]
-      270 SETTABLEKS                       R17 R16 K112 ["handleRenamedFolder"]
-      272 DUPCLOSURE                       R17 K113 [PROTO_53]
-      273 CAPTURE                          VAL R2
-      274 SETTABLEKS                       R17 R16 K114 ["handleDeletedFolder"]
-      276 DUPCLOSURE                       R17 K115 [PROTO_55]
-      277 CAPTURE                          VAL R1
-      278 CAPTURE                          VAL R11
-      279 SETTABLEKS                       R17 R16 K116 ["_sortChildrenByName"]
-      281 DUPCLOSURE                       R17 K117 [PROTO_56]
-      282 SETTABLEKS                       R17 R16 K118 ["_addScopeToChildren"]
-      284 DUPCLOSURE                       R17 K119 [PROTO_58]
-      285 CAPTURE                          VAL R11
-      286 CAPTURE                          VAL R4
-      287 CAPTURE                          VAL R12
-      288 SETTABLEKS                       R17 R16 K120 ["_removeScope"]
-      290 DUPCLOSURE                       R17 K121 [PROTO_60]
-      291 CAPTURE                          VAL R2
-      292 CAPTURE                          VAL R11
-      293 CAPTURE                          VAL R4
-      294 SETTABLEKS                       R17 R16 K122 ["moveScopes"]
-      296 DUPCLOSURE                       R17 K123 [PROTO_61]
-      297 SETTABLEKS                       R17 R16 K124 ["_resetScopes"]
-      299 DUPCLOSURE                       R17 K125 [PROTO_64]
-      300 CAPTURE                          VAL R4
-      301 CAPTURE                          VAL R11
-      302 CAPTURE                          VAL R15
-      303 CAPTURE                          VAL R1
-      304 SETTABLEKS                       R17 R16 K126 ["refreshScopes"]
-      306 DUPCLOSURE                       R17 K127 [PROTO_65]
-      307 SETTABLEKS                       R17 R16 K128 ["getExplorerItems"]
-      309 DUPCLOSURE                       R17 K129 [PROTO_66]
-      310 SETTABLEKS                       R17 R16 K130 ["getExpansion"]
-      312 DUPCLOSURE                       R17 K131 [PROTO_67]
-      313 SETTABLEKS                       R17 R16 K132 ["toggleVisibleInventory"]
-      315 DUPCLOSURE                       R17 K133 [PROTO_68]
-      316 CAPTURE                          VAL R4
-      317 SETTABLEKS                       R17 R16 K134 ["getHiddenInventories"]
-      319 DUPCLOSURE                       R17 K135 [PROTO_69]
-      320 SETTABLEKS                       R17 R16 K136 ["getShowScopeOptions"]
-      322 DUPCLOSURE                       R17 K137 [PROTO_70]
-      323 SETTABLEKS                       R17 R16 K138 ["enableScopeOptions"]
-      325 DUPCLOSURE                       R17 K139 [PROTO_71]
-      326 CAPTURE                          VAL R4
-      327 SETTABLEKS                       R17 R16 K140 ["_saveGroupOptions"]
-      329 DUPCLOSURE                       R17 K141 [PROTO_72]
-      330 SETTABLEKS                       R17 R16 K142 ["closeScopeOptions"]
-      332 DUPCLOSURE                       R17 K143 [PROTO_73]
-      333 SETTABLEKS                       R17 R16 K144 ["getGroupOptions"]
-      335 DUPCLOSURE                       R17 K145 [PROTO_74]
-      336 SETTABLEKS                       R17 R16 K146 ["toggleScopeOption"]
-      338 DUPCLOSURE                       R17 K147 [PROTO_75]
-      339 SETTABLEKS                       R17 R16 K148 ["updateScopeOptions"]
-      341 DUPCLOSURE                       R17 K149 [PROTO_76]
-      342 SETTABLEKS                       R17 R16 K150 ["isScopeOptionChecked"]
-      344 DUPCLOSURE                       R17 K151 [PROTO_77]
-      345 SETTABLEKS                       R17 R16 K152 ["hasAllOptionsChecked"]
-      347 DUPCLOSURE                       R17 K153 [PROTO_78]
-      348 SETTABLEKS                       R17 R16 K154 ["getToggleSet"]
-      350 DUPCLOSURE                       R17 K155 [PROTO_79]
-      351 SETTABLEKS                       R17 R16 K156 ["toggleSelectAllOptions"]
-      353 DUPCLOSURE                       R17 K157 [PROTO_80]
-      354 SETTABLEKS                       R17 R16 K158 ["_getHistoryRingIndex"]
-      356 DUPCLOSURE                       R17 K159 [PROTO_81]
-      357 SETTABLEKS                       R17 R16 K160 ["addToHistory"]
-      359 DUPCLOSURE                       R17 K161 [PROTO_82]
-      360 SETTABLEKS                       R17 R16 K162 ["updateCurrentHistoryItem"]
-      362 DUPCLOSURE                       R17 K163 [PROTO_83]
-      363 CAPTURE                          VAL R11
-      364 SETTABLEKS                       R17 R16 K164 ["_goToHistory"]
-      366 DUPCLOSURE                       R17 K165 [PROTO_84]
-      367 SETTABLEKS                       R17 R16 K166 ["getHistoryAtStart"]
-      369 DUPCLOSURE                       R17 K167 [PROTO_85]
-      370 SETTABLEKS                       R17 R16 K168 ["getHistoryAtEnd"]
-      372 DUPCLOSURE                       R17 K169 [PROTO_86]
-      373 SETTABLEKS                       R17 R16 K170 ["backHistory"]
-      375 DUPCLOSURE                       R17 K171 [PROTO_87]
-      376 SETTABLEKS                       R17 R16 K172 ["forwardHistory"]
-      378 DUPCLOSURE                       R17 K173 [PROTO_88]
-      379 SETTABLEKS                       R17 R16 K174 ["_clearHistory"]
-      381 DUPCLOSURE                       R17 K175 [PROTO_89]
-      382 SETTABLEKS                       R17 R16 K176 ["getPlugin"]
-      384 RETURN                           R16 1
+      241 CAPTURE                          VAL R12
+      242 SETTABLEKS                       R18 R17 K93 ["getFolderReadinessStatus"]
+      244 DUPCLOSURE                       R18 K94 [PROTO_39]
+      245 CAPTURE                          VAL R14
+      246 CAPTURE                          VAL R12
+      247 SETTABLEKS                       R18 R17 K95 ["isFolderReadyForScope"]
+      249 DUPCLOSURE                       R18 K96 [PROTO_40]
+      250 SETTABLEKS                       R18 R17 K97 ["isAncestor"]
+      252 DUPCLOSURE                       R18 K98 [PROTO_41]
+      253 SETTABLEKS                       R18 R17 K99 ["_decrementPendingFolderFetchCountAndCleanUp"]
+      255 DUPCLOSURE                       R18 K100 [PROTO_46]
+      256 CAPTURE                          VAL R4
+      257 CAPTURE                          VAL R14
+      258 CAPTURE                          VAL R11
+      259 SETTABLEKS                       R18 R17 K101 ["fetchFolders"]
+      261 DUPCLOSURE                       R18 K102 [PROTO_47]
+      262 SETTABLEKS                       R18 R17 K103 ["getStagedFolder"]
+      264 DUPCLOSURE                       R18 K104 [PROTO_48]
+      265 CAPTURE                          VAL R14
+      266 SETTABLEKS                       R18 R17 K105 ["removeStagedFolder"]
+      268 DUPCLOSURE                       R18 K106 [PROTO_49]
+      269 CAPTURE                          VAL R12
+      270 CAPTURE                          VAL R14
+      271 SETTABLEKS                       R18 R17 K107 ["stageFolder"]
+      273 DUPCLOSURE                       R18 K108 [PROTO_50]
+      274 SETTABLEKS                       R18 R17 K109 ["getRecentlyCreatedFolder"]
+      276 DUPCLOSURE                       R18 K110 [PROTO_51]
+      277 SETTABLEKS                       R18 R17 K111 ["clearRecentlyCreatedFolder"]
+      279 DUPCLOSURE                       R18 K112 [PROTO_53]
+      280 CAPTURE                          VAL R14
+      281 SETTABLEKS                       R18 R17 K113 ["getFolderIndex"]
+      283 DUPCLOSURE                       R18 K114 [PROTO_54]
+      284 SETTABLEKS                       R18 R17 K115 ["handleCreatedFolder"]
+      286 DUPCLOSURE                       R18 K116 [PROTO_55]
+      287 SETTABLEKS                       R18 R17 K117 ["handleRenamedFolder"]
+      289 DUPCLOSURE                       R18 K118 [PROTO_56]
+      290 CAPTURE                          VAL R2
+      291 SETTABLEKS                       R18 R17 K119 ["handleDeletedFolder"]
+      293 DUPCLOSURE                       R18 K120 [PROTO_58]
+      294 CAPTURE                          VAL R1
+      295 CAPTURE                          VAL R11
+      296 SETTABLEKS                       R18 R17 K121 ["_sortChildrenByName"]
+      298 DUPCLOSURE                       R18 K122 [PROTO_59]
+      299 SETTABLEKS                       R18 R17 K123 ["_addScopeToChildren"]
+      301 DUPCLOSURE                       R18 K124 [PROTO_61]
+      302 CAPTURE                          VAL R11
+      303 CAPTURE                          VAL R15
+      304 CAPTURE                          VAL R12
+      305 CAPTURE                          VAL R4
+      306 SETTABLEKS                       R18 R17 K125 ["_removeScope"]
+      308 DUPCLOSURE                       R18 K126 [PROTO_63]
+      309 CAPTURE                          VAL R2
+      310 CAPTURE                          VAL R11
+      311 CAPTURE                          VAL R4
+      312 SETTABLEKS                       R18 R17 K127 ["moveScopes"]
+      314 DUPCLOSURE                       R18 K128 [PROTO_64]
+      315 SETTABLEKS                       R18 R17 K129 ["_resetScopes"]
+      317 DUPCLOSURE                       R18 K130 [PROTO_67]
+      318 CAPTURE                          VAL R4
+      319 CAPTURE                          VAL R11
+      320 CAPTURE                          VAL R16
+      321 CAPTURE                          VAL R1
+      322 SETTABLEKS                       R18 R17 K131 ["refreshScopes"]
+      324 DUPCLOSURE                       R18 K132 [PROTO_68]
+      325 SETTABLEKS                       R18 R17 K133 ["getExplorerItems"]
+      327 DUPCLOSURE                       R18 K134 [PROTO_69]
+      328 SETTABLEKS                       R18 R17 K135 ["getExpansion"]
+      330 DUPCLOSURE                       R18 K136 [PROTO_70]
+      331 SETTABLEKS                       R18 R17 K137 ["toggleVisibleInventory"]
+      333 DUPCLOSURE                       R18 K138 [PROTO_71]
+      334 CAPTURE                          VAL R4
+      335 SETTABLEKS                       R18 R17 K139 ["getHiddenInventories"]
+      337 DUPCLOSURE                       R18 K140 [PROTO_72]
+      338 SETTABLEKS                       R18 R17 K141 ["getShowScopeOptions"]
+      340 DUPCLOSURE                       R18 K142 [PROTO_73]
+      341 SETTABLEKS                       R18 R17 K143 ["enableScopeOptions"]
+      343 DUPCLOSURE                       R18 K144 [PROTO_74]
+      344 CAPTURE                          VAL R4
+      345 SETTABLEKS                       R18 R17 K145 ["_saveGroupOptions"]
+      347 DUPCLOSURE                       R18 K146 [PROTO_75]
+      348 SETTABLEKS                       R18 R17 K147 ["closeScopeOptions"]
+      350 DUPCLOSURE                       R18 K148 [PROTO_76]
+      351 SETTABLEKS                       R18 R17 K149 ["getGroupOptions"]
+      353 DUPCLOSURE                       R18 K150 [PROTO_77]
+      354 SETTABLEKS                       R18 R17 K151 ["toggleScopeOption"]
+      356 DUPCLOSURE                       R18 K152 [PROTO_78]
+      357 SETTABLEKS                       R18 R17 K153 ["updateScopeOptions"]
+      359 DUPCLOSURE                       R18 K154 [PROTO_79]
+      360 SETTABLEKS                       R18 R17 K155 ["isScopeOptionChecked"]
+      362 DUPCLOSURE                       R18 K156 [PROTO_80]
+      363 SETTABLEKS                       R18 R17 K157 ["hasAllOptionsChecked"]
+      365 DUPCLOSURE                       R18 K158 [PROTO_81]
+      366 SETTABLEKS                       R18 R17 K159 ["getToggleSet"]
+      368 DUPCLOSURE                       R18 K160 [PROTO_82]
+      369 SETTABLEKS                       R18 R17 K161 ["toggleSelectAllOptions"]
+      371 DUPCLOSURE                       R18 K162 [PROTO_83]
+      372 SETTABLEKS                       R18 R17 K163 ["_getHistoryRingIndex"]
+      374 DUPCLOSURE                       R18 K164 [PROTO_84]
+      375 SETTABLEKS                       R18 R17 K165 ["addToHistory"]
+      377 DUPCLOSURE                       R18 K166 [PROTO_85]
+      378 SETTABLEKS                       R18 R17 K167 ["updateCurrentHistoryItem"]
+      380 DUPCLOSURE                       R18 K168 [PROTO_86]
+      381 CAPTURE                          VAL R11
+      382 SETTABLEKS                       R18 R17 K169 ["_goToHistory"]
+      384 DUPCLOSURE                       R18 K170 [PROTO_87]
+      385 SETTABLEKS                       R18 R17 K171 ["getHistoryAtStart"]
+      387 DUPCLOSURE                       R18 K172 [PROTO_88]
+      388 SETTABLEKS                       R18 R17 K173 ["getHistoryAtEnd"]
+      390 DUPCLOSURE                       R18 K174 [PROTO_89]
+      391 SETTABLEKS                       R18 R17 K175 ["backHistory"]
+      393 DUPCLOSURE                       R18 K176 [PROTO_90]
+      394 SETTABLEKS                       R18 R17 K177 ["forwardHistory"]
+      396 DUPCLOSURE                       R18 K178 [PROTO_91]
+      397 SETTABLEKS                       R18 R17 K179 ["_clearHistory"]
+      399 DUPCLOSURE                       R18 K180 [PROTO_92]
+      400 SETTABLEKS                       R18 R17 K181 ["getPlugin"]
+      402 RETURN                           R17 1

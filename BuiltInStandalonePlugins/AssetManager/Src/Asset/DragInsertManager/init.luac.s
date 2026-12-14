@@ -52,19 +52,18 @@ PROTO_1:
         4 LOADK                            R8 K0 ["VideoFrame"]
         5 NAMECALL                         R6 R5 K1 ["IsA"]
         7 CALL                             R6 2 1
-        8 JUMPIFNOT                        R6 ; [+17]
+        8 JUMPIFNOT                        R6 ; [+14]
         9 GETIMPORT                        R6 K4 [Instance.new]
        11 LOADK                            R7 K5 ["SurfaceGui"]
        12 CALL                             R6 1 1
        13 GETTABLEKS                       R7 R5 K6 ["Name"]
        15 SETTABLEKS                       R7 R6 K6 ["Name"]
        17 SETTABLEKS                       R6 R5 K7 ["Parent"]
-       19 GETIMPORT                        R7 K9 [game]
-       21 GETTABLEKS                       R7 R7 K10 ["Workspace"]
-       23 SETTABLEKS                       R7 R6 K7 ["Parent"]
-       25 SETTABLE                         R6 R0 R4
-       26 FORGLOOP                         R1 2 ; [-23]
-       28 RETURN                           R0 0
+       19 GETUPVAL                         R7 0
+       20 SETTABLEKS                       R7 R6 K7 ["Parent"]
+       22 SETTABLE                         R6 R0 R4
+       23 FORGLOOP                         R1 2 ; [-20]
+       25 RETURN                           R0 0
 
 PROTO_2:
         0 NAMECALL                         R2 R1 K0 ["GetDescendants"]
@@ -137,64 +136,70 @@ PROTO_5:
         8 RETURN                           R0 0
 
 PROTO_6:
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["Destroy"]
+        3 CALL                             R0 1 0
+        4 RETURN                           R0 0
+
+PROTO_7:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["_active"]
-        3 JUMPIF                           R1 ; [+15]
+        3 JUMPIF                           R1 ; [+14]
         4 GETTABLEKS                       R1 R0 K1 ["Instances"]
         6 LOADNIL                          R2
         7 LOADNIL                          R3
         8 FORGPREP                         R1
-        9 GETTABLEKS                       R7 R5 K2 ["Destroy"]
-       11 MOVE                             R8 R5
-       12 FASTPCALL                        pcall 2 ; [+2]
-       13 GETIMPORT                        R6 K4 [pcall]
-       15 CALL                             R6 2 0
-       16 FORGLOOP                         R1 2 ; [-8]
-       18 RETURN                           R0 0
-       19 GETUPVAL                         R1 1
-       20 GETTABLEKS                       R2 R0 K1 ["Instances"]
-       22 CALL                             R1 1 0
-       23 GETUPVAL                         R1 0
-       24 GETTABLEKS                       R2 R0 K1 ["Instances"]
-       26 SETTABLEKS                       R2 R1 K5 ["_loadedInstances"]
-       28 GETUPVAL                         R1 2
-       29 JUMPIF                           R1 ; [+13]
-       30 GETUPVAL                         R1 0
-       31 GETTABLEKS                       R1 R1 K5 ["_loadedInstances"]
-       33 LOADNIL                          R2
-       34 LOADNIL                          R3
-       35 FORGPREP                         R1
-       36 GETUPVAL                         R6 0
-       37 MOVE                             R8 R5
-       38 NAMECALL                         R6 R6 K6 ["_registerTransparencyChanged"]
-       40 CALL                             R6 2 0
-       41 FORGLOOP                         R1 2 ; [-6]
-       43 GETUPVAL                         R1 0
-       44 GETTABLEKS                       R1 R1 K7 ["_raycastParams"]
-       46 GETUPVAL                         R2 0
-       47 GETTABLEKS                       R2 R2 K5 ["_loadedInstances"]
-       49 SETTABLEKS                       R2 R1 K8 ["FilterDescendantsInstances"]
-       51 GETUPVAL                         R1 0
-       52 GETTABLEKS                       R1 R1 K9 ["_placer3D"]
-       54 NAMECALL                         R1 R1 K10 ["hideIndicator"]
-       56 CALL                             R1 1 0
-       57 GETUPVAL                         R1 0
-       58 GETTABLEKS                       R1 R1 K11 ["_placer2D"]
-       60 NAMECALL                         R1 R1 K10 ["hideIndicator"]
-       62 CALL                             R1 1 0
-       63 GETUPVAL                         R1 0
-       64 NAMECALL                         R1 R1 K12 ["_updateLoadedInstances"]
-       66 CALL                             R1 1 0
-       67 GETUPVAL                         R1 0
-       68 GETTABLEKS                       R1 R1 K13 ["_dropped"]
-       70 JUMPIFNOT                        R1 ; [+5]
-       71 GETUPVAL                         R1 0
-       72 LOADB                            R3 0
-       73 NAMECALL                         R1 R1 K14 ["_stopImpl"]
-       75 CALL                             R1 2 0
-       76 RETURN                           R0 0
+        9 NEWCLOSURE                       R7 P0
+       10 CAPTURE                          VAL R5
+       11 FASTPCALL                        pcall 1 ; [+2]
+       12 GETIMPORT                        R6 K3 [pcall]
+       14 CALL                             R6 1 0
+       15 FORGLOOP                         R1 2 ; [-7]
+       17 RETURN                           R0 0
+       18 GETUPVAL                         R1 1
+       19 GETTABLEKS                       R2 R0 K1 ["Instances"]
+       21 CALL                             R1 1 0
+       22 GETUPVAL                         R1 0
+       23 GETTABLEKS                       R2 R0 K1 ["Instances"]
+       25 SETTABLEKS                       R2 R1 K4 ["_loadedInstances"]
+       27 GETUPVAL                         R1 2
+       28 JUMPIF                           R1 ; [+13]
+       29 GETUPVAL                         R1 0
+       30 GETTABLEKS                       R1 R1 K4 ["_loadedInstances"]
+       32 LOADNIL                          R2
+       33 LOADNIL                          R3
+       34 FORGPREP                         R1
+       35 GETUPVAL                         R6 0
+       36 MOVE                             R8 R5
+       37 NAMECALL                         R6 R6 K5 ["_registerTransparencyChanged"]
+       39 CALL                             R6 2 0
+       40 FORGLOOP                         R1 2 ; [-6]
+       42 GETUPVAL                         R1 0
+       43 GETTABLEKS                       R1 R1 K6 ["_raycastParams"]
+       45 GETUPVAL                         R2 0
+       46 GETTABLEKS                       R2 R2 K4 ["_loadedInstances"]
+       48 SETTABLEKS                       R2 R1 K7 ["FilterDescendantsInstances"]
+       50 GETUPVAL                         R1 0
+       51 GETTABLEKS                       R1 R1 K8 ["_placer3D"]
+       53 NAMECALL                         R1 R1 K9 ["hideIndicator"]
+       55 CALL                             R1 1 0
+       56 GETUPVAL                         R1 0
+       57 GETTABLEKS                       R1 R1 K10 ["_placer2D"]
+       59 NAMECALL                         R1 R1 K9 ["hideIndicator"]
+       61 CALL                             R1 1 0
+       62 GETUPVAL                         R1 0
+       63 NAMECALL                         R1 R1 K11 ["_updateLoadedInstances"]
+       65 CALL                             R1 1 0
+       66 GETUPVAL                         R1 0
+       67 GETTABLEKS                       R1 R1 K12 ["_dropped"]
+       69 JUMPIFNOT                        R1 ; [+5]
+       70 GETUPVAL                         R1 0
+       71 LOADB                            R3 0
+       72 NAMECALL                         R1 R1 K13 ["_stopImpl"]
+       74 CALL                             R1 2 0
+       75 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 GETTABLEKS                       R7 R0 K0 ["_active"]
         2 JUMPIFNOT                        R7 ; [+1]
         3 RETURN                           R0 0
@@ -370,7 +375,7 @@ PROTO_7:
       228 CLOSEUPVALS                      R7
       229 RETURN                           R0 0
 
-PROTO_8:
+PROTO_9:
         0 JUMPIFNOT                        R1 ; [+8]
         1 GETIMPORT                        R6 K2 [CFrame.new]
         3 MOVE                             R7 R1
@@ -380,18 +385,18 @@ PROTO_8:
         8 CALL                             R3 2 0
         9 RETURN                           R0 0
 
-PROTO_9:
+PROTO_10:
         0 JUMPIFNOT                        R1 ; [+2]
         1 SETTABLEKS                       R1 R0 K0 ["Position"]
         3 RETURN                           R0 0
 
-PROTO_10:
+PROTO_11:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 SETTABLEKS                       R1 R0 K0 ["Face"]
         4 RETURN                           R0 0
 
-PROTO_11:
+PROTO_12:
         0 JUMPIFNOT                        R1 ; [+14]
         1 GETTABLEKS                       R3 R0 K0 ["Parent"]
         3 JUMPIFEQ                         R3 R1 ; [+3]
@@ -405,7 +410,7 @@ PROTO_11:
        14 CALL                             R3 1 0
        15 RETURN                           R0 0
 
-PROTO_12:
+PROTO_13:
         0 GETTABLEKS                       R1 R0 K0 ["_placer3D"]
         2 GETTABLEKS                       R2 R0 K1 ["_placer2D"]
         4 NAMECALL                         R3 R1 K2 ["getLastHitPosition"]
@@ -464,55 +469,61 @@ PROTO_12:
        74 FORGLOOP                         R7 2 ; [-50]
        76 RETURN                           R0 0
 
-PROTO_13:
+PROTO_14:
         0 GETTABLEKS                       R1 R0 K0 ["_active"]
         2 JUMPIF                           R1 ; [+1]
         3 RETURN                           R0 0
-        4 GETIMPORT                        R1 K2 [workspace]
-        6 GETTABLEKS                       R1 R1 K3 ["CurrentCamera"]
-        8 JUMPIF                           R1 ; [+1]
+        4 GETUPVAL                         R1 0
+        5 GETTABLEKS                       R1 R1 K1 ["CurrentCamera"]
+        7 JUMPIFNOTEQKNIL                  R1 ; [+2]
         9 RETURN                           R0 0
-       10 GETUPVAL                         R2 0
-       11 NAMECALL                         R2 R2 K4 ["GetMouseLocation"]
+       10 GETUPVAL                         R2 1
+       11 NAMECALL                         R2 R2 K2 ["GetMouseLocation"]
        13 CALL                             R2 1 1
        14 LOADB                            R3 0
        15 LOADNIL                          R4
-       16 GETTABLEKS                       R5 R0 K5 ["_dropped"]
-       18 JUMPIF                           R5 ; [+31]
-       19 GETTABLEKS                       R6 R0 K6 ["_lastMousePos"]
+       16 GETTABLEKS                       R5 R0 K3 ["_dropped"]
+       18 JUMPIF                           R5 ; [+30]
+       19 GETTABLEKS                       R6 R0 K4 ["_lastMousePos"]
        21 SUB                              R5 R2 R6
-       22 GETTABLEKS                       R5 R5 K7 ["Magnitude"]
+       22 GETTABLEKS                       R5 R5 K5 ["Magnitude"]
        24 LOADN                            R6 1
-       25 JUMPIFNOTLE                      R6 R5 ; [+24]
+       25 JUMPIFNOTLE                      R6 R5 ; [+23]
        27 LOADB                            R3 1
-       28 SETTABLEKS                       R2 R0 K6 ["_lastMousePos"]
-       30 GETTABLEKS                       R7 R2 K8 ["X"]
-       32 GETTABLEKS                       R8 R2 K9 ["Y"]
-       34 NAMECALL                         R5 R1 K10 ["ViewportPointToRay"]
+       28 SETTABLEKS                       R2 R0 K4 ["_lastMousePos"]
+       30 GETTABLEKS                       R7 R2 K6 ["X"]
+       32 GETTABLEKS                       R8 R2 K7 ["Y"]
+       34 NAMECALL                         R5 R1 K8 ["ViewportPointToRay"]
        36 CALL                             R5 3 1
-       37 GETIMPORT                        R6 K2 [workspace]
-       39 GETTABLEKS                       R8 R5 K11 ["Origin"]
-       41 GETTABLEKS                       R10 R5 K13 ["Direction"]
-       43 MULK                             R9 R10 K12 [2048]
-       44 GETTABLEKS                       R10 R0 K14 ["_raycastParams"]
-       46 NAMECALL                         R6 R6 K15 ["Raycast"]
-       48 CALL                             R6 4 1
-       49 MOVE                             R4 R6
-       50 GETTABLEKS                       R5 R0 K16 ["_placer3D"]
-       52 MOVE                             R7 R3
-       53 MOVE                             R8 R4
-       54 NAMECALL                         R5 R5 K17 ["tick"]
-       56 CALL                             R5 3 0
-       57 GETTABLEKS                       R5 R0 K18 ["_placer2D"]
-       59 MOVE                             R7 R3
-       60 MOVE                             R8 R4
-       61 NAMECALL                         R5 R5 K17 ["tick"]
-       63 CALL                             R5 3 0
-       64 NAMECALL                         R5 R0 K19 ["_updateLoadedInstances"]
-       66 CALL                             R5 1 0
-       67 RETURN                           R0 0
+       37 GETUPVAL                         R6 0
+       38 GETTABLEKS                       R8 R5 K9 ["Origin"]
+       40 GETTABLEKS                       R10 R5 K11 ["Direction"]
+       42 MULK                             R9 R10 K10 [2048]
+       43 GETTABLEKS                       R10 R0 K12 ["_raycastParams"]
+       45 NAMECALL                         R6 R6 K13 ["Raycast"]
+       47 CALL                             R6 4 1
+       48 MOVE                             R4 R6
+       49 GETTABLEKS                       R5 R0 K14 ["_placer3D"]
+       51 MOVE                             R7 R3
+       52 MOVE                             R8 R4
+       53 NAMECALL                         R5 R5 K15 ["tick"]
+       55 CALL                             R5 3 0
+       56 GETTABLEKS                       R5 R0 K16 ["_placer2D"]
+       58 MOVE                             R7 R3
+       59 MOVE                             R8 R4
+       60 NAMECALL                         R5 R5 K15 ["tick"]
+       62 CALL                             R5 3 0
+       63 NAMECALL                         R5 R0 K17 ["_updateLoadedInstances"]
+       65 CALL                             R5 1 0
+       66 RETURN                           R0 0
 
-PROTO_14:
+PROTO_15:
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["Destroy"]
+        3 CALL                             R0 1 0
+        4 RETURN                           R0 0
+
+PROTO_16:
         0 GETTABLEKS                       R2 R0 K0 ["_heartbeatConnection"]
         2 JUMPIFNOT                        R2 ; [+6]
         3 NAMECALL                         R3 R2 K1 ["Disconnect"]
@@ -529,24 +540,24 @@ PROTO_14:
        20 SETTABLEKS                       R3 R0 K5 ["_insertPromise"]
        22 NAMECALL                         R3 R0 K6 ["_resetTransparencyChanged"]
        24 CALL                             R3 1 0
-       25 JUMPIFNOT                        R1 ; [+14]
+       25 JUMPIFNOT                        R1 ; [+13]
        26 GETTABLEKS                       R3 R0 K7 ["_loadedInstances"]
        28 LOADNIL                          R4
        29 LOADNIL                          R5
        30 FORGPREP                         R3
-       31 GETTABLEKS                       R9 R7 K8 ["Destroy"]
-       33 MOVE                             R10 R7
-       34 FASTPCALL                        pcall 2 ; [+2]
-       35 GETIMPORT                        R8 K10 [pcall]
-       37 CALL                             R8 2 0
-       38 FORGLOOP                         R3 2 ; [-8]
-       40 NEWTABLE                         R3 0 0
-       42 SETTABLEKS                       R3 R0 K7 ["_loadedInstances"]
-       44 LOADB                            R3 0
-       45 SETTABLEKS                       R3 R0 K11 ["_active"]
-       47 RETURN                           R0 0
+       31 NEWCLOSURE                       R9 P0
+       32 CAPTURE                          VAL R7
+       33 FASTPCALL                        pcall 1 ; [+2]
+       34 GETIMPORT                        R8 K9 [pcall]
+       36 CALL                             R8 1 0
+       37 FORGLOOP                         R3 2 ; [-7]
+       39 NEWTABLE                         R3 0 0
+       41 SETTABLEKS                       R3 R0 K7 ["_loadedInstances"]
+       43 LOADB                            R3 0
+       44 SETTABLEKS                       R3 R0 K10 ["_active"]
+       46 RETURN                           R0 0
 
-PROTO_15:
+PROTO_17:
         0 GETTABLEKS                       R3 R0 K0 ["_active"]
         2 JUMPIF                           R3 ; [+1]
         3 RETURN                           R0 0
@@ -598,119 +609,125 @@ MAIN:
         9 LOADK                            R3 K4 ["UserInputService"]
        10 NAMECALL                         R1 R1 K3 ["GetService"]
        12 CALL                             R1 2 1
-       13 GETIMPORT                        R2 K6 [script]
-       15 LOADK                            R4 K7 ["AssetManager"]
-       16 NAMECALL                         R2 R2 K8 ["FindFirstAncestor"]
+       13 GETIMPORT                        R2 K1 [game]
+       15 LOADK                            R4 K5 ["Workspace"]
+       16 NAMECALL                         R2 R2 K3 ["GetService"]
        18 CALL                             R2 2 1
-       19 GETIMPORT                        R3 K10 [require]
-       21 GETTABLEKS                       R4 R2 K11 ["Packages"]
-       23 GETTABLEKS                       R4 R4 K12 ["AssetInsertFramework"]
-       25 CALL                             R3 1 1
-       26 GETIMPORT                        R4 K10 [require]
-       28 GETTABLEKS                       R5 R2 K11 ["Packages"]
-       30 GETTABLEKS                       R5 R5 K13 ["Promise"]
-       32 CALL                             R4 1 1
-       33 GETIMPORT                        R5 K10 [require]
-       35 GETTABLEKS                       R6 R2 K14 ["Src"]
-       37 GETTABLEKS                       R6 R6 K15 ["Types"]
-       39 CALL                             R5 1 1
-       40 GETIMPORT                        R6 K10 [require]
-       42 GETTABLEKS                       R7 R2 K14 ["Src"]
-       44 GETTABLEKS                       R7 R7 K16 ["Asset"]
-       46 GETTABLEKS                       R7 R7 K17 ["Util"]
-       48 GETTABLEKS                       R7 R7 K18 ["filterAssetInsertData"]
-       50 CALL                             R6 1 1
-       51 GETIMPORT                        R7 K10 [require]
-       53 GETTABLEKS                       R8 R2 K14 ["Src"]
-       55 GETTABLEKS                       R8 R8 K16 ["Asset"]
-       57 GETTABLEKS                       R8 R8 K17 ["Util"]
-       59 GETTABLEKS                       R8 R8 K19 ["DEPRECATED_publishDraftAssetsForInsert"]
-       61 CALL                             R7 1 1
-       62 GETTABLEKS                       R8 R3 K20 ["Utils"]
-       64 GETTABLEKS                       R8 R8 K21 ["publishInventoryDraftAssetsForInsert"]
-       66 GETIMPORT                        R9 K10 [require]
-       68 GETTABLEKS                       R10 R2 K14 ["Src"]
-       70 GETTABLEKS                       R10 R10 K17 ["Util"]
-       72 GETTABLEKS                       R10 R10 K22 ["logIfDebug"]
-       74 CALL                             R9 1 1
-       75 GETIMPORT                        R10 K10 [require]
-       77 GETTABLEKS                       R11 R2 K14 ["Src"]
-       79 GETTABLEKS                       R11 R11 K23 ["Flags"]
-       81 GETTABLEKS                       R11 R11 K24 ["getFFlagAmrPublishDraftAssetsOnInsert"]
-       83 CALL                             R10 1 1
-       84 GETIMPORT                        R11 K10 [require]
-       86 GETTABLEKS                       R12 R2 K14 ["Src"]
-       88 GETTABLEKS                       R12 R12 K23 ["Flags"]
-       90 GETTABLEKS                       R12 R12 K25 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
-       92 CALL                             R11 1 1
-       93 GETIMPORT                        R12 K10 [require]
-       95 GETIMPORT                        R13 K6 [script]
-       97 GETTABLEKS                       R13 R13 K26 ["Placer3D"]
-       99 CALL                             R12 1 1
-      100 GETIMPORT                        R13 K10 [require]
-      102 GETIMPORT                        R14 K6 [script]
-      104 GETTABLEKS                       R14 R14 K27 ["Placer2D"]
-      106 CALL                             R13 1 1
-      107 NEWTABLE                         R14 4 0
-      109 GETIMPORT                        R15 K31 [Enum.AssetType.Model]
-      111 LOADB                            R16 1
-      112 SETTABLE                         R16 R14 R15
-      113 GETIMPORT                        R15 K33 [Enum.AssetType.Mesh]
-      115 LOADB                            R16 1
-      116 SETTABLE                         R16 R14 R15
-      117 GETIMPORT                        R15 K35 [Enum.AssetType.MeshPart]
-      119 LOADB                            R16 1
-      120 SETTABLE                         R16 R14 R15
-      121 NEWTABLE                         R15 4 0
-      123 GETIMPORT                        R16 K37 [Enum.AssetType.Decal]
+       19 GETIMPORT                        R3 K7 [script]
+       21 LOADK                            R5 K8 ["AssetManager"]
+       22 NAMECALL                         R3 R3 K9 ["FindFirstAncestor"]
+       24 CALL                             R3 2 1
+       25 GETIMPORT                        R4 K11 [require]
+       27 GETTABLEKS                       R5 R3 K12 ["Packages"]
+       29 GETTABLEKS                       R5 R5 K13 ["AssetInsertFramework"]
+       31 CALL                             R4 1 1
+       32 GETIMPORT                        R5 K11 [require]
+       34 GETTABLEKS                       R6 R3 K14 ["Src"]
+       36 GETTABLEKS                       R6 R6 K15 ["Asset"]
+       38 GETTABLEKS                       R6 R6 K16 ["Util"]
+       40 GETTABLEKS                       R6 R6 K17 ["DEPRECATED_publishDraftAssetsForInsert"]
+       42 CALL                             R5 1 1
+       43 GETIMPORT                        R6 K11 [require]
+       45 GETTABLEKS                       R7 R3 K12 ["Packages"]
+       47 GETTABLEKS                       R7 R7 K18 ["Promise"]
+       49 CALL                             R6 1 1
+       50 GETIMPORT                        R7 K11 [require]
+       52 GETTABLEKS                       R8 R3 K14 ["Src"]
+       54 GETTABLEKS                       R8 R8 K19 ["Types"]
+       56 CALL                             R7 1 1
+       57 GETIMPORT                        R8 K11 [require]
+       59 GETTABLEKS                       R9 R3 K14 ["Src"]
+       61 GETTABLEKS                       R9 R9 K15 ["Asset"]
+       63 GETTABLEKS                       R9 R9 K16 ["Util"]
+       65 GETTABLEKS                       R9 R9 K20 ["filterAssetInsertData"]
+       67 CALL                             R8 1 1
+       68 GETTABLEKS                       R9 R4 K21 ["Utils"]
+       70 GETTABLEKS                       R9 R9 K22 ["publishInventoryDraftAssetsForInsert"]
+       72 GETIMPORT                        R10 K11 [require]
+       74 GETTABLEKS                       R11 R3 K14 ["Src"]
+       76 GETTABLEKS                       R11 R11 K23 ["Flags"]
+       78 GETTABLEKS                       R11 R11 K24 ["getFFlagAmrPublishDraftAssetsOnInsert"]
+       80 CALL                             R10 1 1
+       81 GETIMPORT                        R11 K11 [require]
+       83 GETTABLEKS                       R12 R3 K14 ["Src"]
+       85 GETTABLEKS                       R12 R12 K23 ["Flags"]
+       87 GETTABLEKS                       R12 R12 K25 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
+       89 CALL                             R11 1 1
+       90 GETIMPORT                        R12 K11 [require]
+       92 GETTABLEKS                       R13 R3 K14 ["Src"]
+       94 GETTABLEKS                       R13 R13 K16 ["Util"]
+       96 GETTABLEKS                       R13 R13 K26 ["logIfDebug"]
+       98 CALL                             R12 1 1
+       99 GETIMPORT                        R13 K11 [require]
+      101 GETIMPORT                        R14 K7 [script]
+      103 GETTABLEKS                       R14 R14 K27 ["Placer2D"]
+      105 CALL                             R13 1 1
+      106 GETIMPORT                        R14 K11 [require]
+      108 GETIMPORT                        R15 K7 [script]
+      110 GETTABLEKS                       R15 R15 K28 ["Placer3D"]
+      112 CALL                             R14 1 1
+      113 NEWTABLE                         R15 4 0
+      115 GETIMPORT                        R16 K32 [Enum.AssetType.Model]
+      117 LOADB                            R17 1
+      118 SETTABLE                         R17 R15 R16
+      119 GETIMPORT                        R16 K34 [Enum.AssetType.Mesh]
+      121 LOADB                            R17 1
+      122 SETTABLE                         R17 R15 R16
+      123 GETIMPORT                        R16 K36 [Enum.AssetType.MeshPart]
       125 LOADB                            R17 1
       126 SETTABLE                         R17 R15 R16
-      127 GETIMPORT                        R16 K39 [Enum.AssetType.Image]
-      129 LOADB                            R17 1
-      130 SETTABLE                         R17 R15 R16
-      131 GETIMPORT                        R16 K41 [Enum.AssetType.Video]
-      133 LOADB                            R17 1
-      134 SETTABLE                         R17 R15 R16
-      135 NEWTABLE                         R16 16 0
-      137 SETTABLEKS                       R16 R16 K42 ["__index"]
-      139 DUPCLOSURE                       R17 K43 [PROTO_0]
-      140 CAPTURE                          VAL R16
-      141 CAPTURE                          VAL R12
-      142 CAPTURE                          VAL R13
-      143 CAPTURE                          VAL R10
-      144 SETTABLEKS                       R17 R16 K44 ["new"]
-      146 DUPCLOSURE                       R17 K45 [PROTO_1]
-      147 DUPCLOSURE                       R18 K46 [PROTO_2]
-      148 SETTABLEKS                       R18 R16 K47 ["_registerTransparencyChanged"]
-      150 DUPCLOSURE                       R18 K48 [PROTO_3]
-      151 SETTABLEKS                       R18 R16 K49 ["_resetTransparencyChanged"]
-      153 DUPCLOSURE                       R18 K50 [PROTO_4]
-      154 SETTABLEKS                       R18 R16 K51 ["setInventoryPublishStates"]
-      156 DUPCLOSURE                       R18 K52 [PROTO_7]
-      157 CAPTURE                          VAL R14
-      158 CAPTURE                          VAL R15
-      159 CAPTURE                          VAL R0
-      160 CAPTURE                          VAL R10
-      161 CAPTURE                          VAL R11
-      162 CAPTURE                          VAL R8
-      163 CAPTURE                          VAL R7
-      164 CAPTURE                          VAL R9
-      165 CAPTURE                          VAL R6
-      166 CAPTURE                          VAL R3
-      167 CAPTURE                          VAL R17
-      168 SETTABLEKS                       R18 R16 K53 ["start"]
-      170 DUPCLOSURE                       R18 K54 [PROTO_8]
-      171 DUPCLOSURE                       R19 K55 [PROTO_9]
-      172 DUPCLOSURE                       R20 K56 [PROTO_11]
-      173 DUPCLOSURE                       R21 K57 [PROTO_12]
-      174 SETTABLEKS                       R21 R16 K58 ["_updateLoadedInstances"]
-      176 DUPCLOSURE                       R21 K59 [PROTO_13]
-      177 CAPTURE                          VAL R1
-      178 SETTABLEKS                       R21 R16 K60 ["tick"]
-      180 DUPCLOSURE                       R21 K61 [PROTO_14]
-      181 SETTABLEKS                       R21 R16 K62 ["_stopImpl"]
-      183 DUPCLOSURE                       R21 K63 [PROTO_15]
-      184 CAPTURE                          VAL R10
-      185 CAPTURE                          VAL R4
-      186 SETTABLEKS                       R21 R16 K64 ["stop"]
-      188 RETURN                           R16 1
+      127 NEWTABLE                         R16 4 0
+      129 GETIMPORT                        R17 K38 [Enum.AssetType.Decal]
+      131 LOADB                            R18 1
+      132 SETTABLE                         R18 R16 R17
+      133 GETIMPORT                        R17 K40 [Enum.AssetType.Image]
+      135 LOADB                            R18 1
+      136 SETTABLE                         R18 R16 R17
+      137 GETIMPORT                        R17 K42 [Enum.AssetType.Video]
+      139 LOADB                            R18 1
+      140 SETTABLE                         R18 R16 R17
+      141 NEWTABLE                         R17 16 0
+      143 SETTABLEKS                       R17 R17 K43 ["__index"]
+      145 DUPCLOSURE                       R18 K44 [PROTO_0]
+      146 CAPTURE                          VAL R17
+      147 CAPTURE                          VAL R14
+      148 CAPTURE                          VAL R13
+      149 CAPTURE                          VAL R10
+      150 SETTABLEKS                       R18 R17 K45 ["new"]
+      152 DUPCLOSURE                       R18 K46 [PROTO_1]
+      153 CAPTURE                          VAL R2
+      154 DUPCLOSURE                       R19 K47 [PROTO_2]
+      155 SETTABLEKS                       R19 R17 K48 ["_registerTransparencyChanged"]
+      157 DUPCLOSURE                       R19 K49 [PROTO_3]
+      158 SETTABLEKS                       R19 R17 K50 ["_resetTransparencyChanged"]
+      160 DUPCLOSURE                       R19 K51 [PROTO_4]
+      161 SETTABLEKS                       R19 R17 K52 ["setInventoryPublishStates"]
+      163 DUPCLOSURE                       R19 K53 [PROTO_8]
+      164 CAPTURE                          VAL R15
+      165 CAPTURE                          VAL R16
+      166 CAPTURE                          VAL R0
+      167 CAPTURE                          VAL R10
+      168 CAPTURE                          VAL R11
+      169 CAPTURE                          VAL R9
+      170 CAPTURE                          VAL R5
+      171 CAPTURE                          VAL R12
+      172 CAPTURE                          VAL R8
+      173 CAPTURE                          VAL R4
+      174 CAPTURE                          VAL R18
+      175 SETTABLEKS                       R19 R17 K54 ["start"]
+      177 DUPCLOSURE                       R19 K55 [PROTO_9]
+      178 DUPCLOSURE                       R20 K56 [PROTO_10]
+      179 DUPCLOSURE                       R21 K57 [PROTO_12]
+      180 DUPCLOSURE                       R22 K58 [PROTO_13]
+      181 SETTABLEKS                       R22 R17 K59 ["_updateLoadedInstances"]
+      183 DUPCLOSURE                       R22 K60 [PROTO_14]
+      184 CAPTURE                          VAL R2
+      185 CAPTURE                          VAL R1
+      186 SETTABLEKS                       R22 R17 K61 ["tick"]
+      188 DUPCLOSURE                       R22 K62 [PROTO_16]
+      189 SETTABLEKS                       R22 R17 K63 ["_stopImpl"]
+      191 DUPCLOSURE                       R22 K64 [PROTO_17]
+      192 CAPTURE                          VAL R10
+      193 CAPTURE                          VAL R6
+      194 SETTABLEKS                       R22 R17 K65 ["stop"]
+      196 RETURN                           R17 1

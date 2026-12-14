@@ -148,40 +148,40 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Framework"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["React"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K10 ["Framework"]
+       23 GETTABLEKS                       R4 R0 K9 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Types"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R3 K11 ["ContextServices"]
+       28 GETTABLEKS                       R4 R1 K11 ["ContextServices"]
        30 GETTABLEKS                       R5 R4 K12 ["Localization"]
        32 GETIMPORT                        R6 K5 [require]
-       34 GETTABLEKS                       R7 R0 K8 ["Src"]
+       34 GETTABLEKS                       R7 R0 K9 ["Src"]
        36 GETTABLEKS                       R7 R7 K13 ["Controllers"]
        38 GETTABLEKS                       R7 R7 K14 ["SearchController"]
        40 CALL                             R6 1 1
        41 GETIMPORT                        R7 K5 [require]
-       43 GETTABLEKS                       R8 R0 K8 ["Src"]
+       43 GETTABLEKS                       R8 R0 K9 ["Src"]
        45 GETTABLEKS                       R8 R8 K15 ["Flags"]
-       47 GETTABLEKS                       R8 R8 K16 ["getFFlagAmrEnableTextDocuments"]
+       47 GETTABLEKS                       R8 R8 K16 ["getFFlagAmrEnableAnimatedImage"]
        49 CALL                             R7 1 1
        50 GETIMPORT                        R8 K5 [require]
-       52 GETTABLEKS                       R9 R0 K8 ["Src"]
+       52 GETTABLEKS                       R9 R0 K9 ["Src"]
        54 GETTABLEKS                       R9 R9 K15 ["Flags"]
-       56 GETTABLEKS                       R9 R9 K17 ["getFFlagAmrEnableAnimatedImage"]
+       56 GETTABLEKS                       R9 R9 K17 ["getFFlagAmrEnableTextDocuments"]
        58 CALL                             R8 1 1
        59 GETIMPORT                        R9 K5 [require]
-       61 GETTABLEKS                       R10 R0 K8 ["Src"]
+       61 GETTABLEKS                       R10 R0 K9 ["Src"]
        63 GETTABLEKS                       R10 R10 K18 ["Hooks"]
        65 GETTABLEKS                       R10 R10 K19 ["useGameInfo"]
        67 CALL                             R9 1 1
        68 GETIMPORT                        R10 K5 [require]
-       70 GETTABLEKS                       R11 R0 K8 ["Src"]
+       70 GETTABLEKS                       R11 R0 K9 ["Src"]
        72 GETTABLEKS                       R11 R11 K18 ["Hooks"]
        74 GETTABLEKS                       R11 R11 K20 ["useSearchInfo"]
        76 CALL                             R10 1 1
@@ -190,8 +190,8 @@ MAIN:
        79 CAPTURE                          VAL R6
        80 CAPTURE                          VAL R9
        81 CAPTURE                          VAL R10
-       82 CAPTURE                          VAL R2
-       83 CAPTURE                          VAL R1
-       84 CAPTURE                          VAL R7
-       85 CAPTURE                          VAL R8
+       82 CAPTURE                          VAL R3
+       83 CAPTURE                          VAL R2
+       84 CAPTURE                          VAL R8
+       85 CAPTURE                          VAL R7
        86 RETURN                           R11 1

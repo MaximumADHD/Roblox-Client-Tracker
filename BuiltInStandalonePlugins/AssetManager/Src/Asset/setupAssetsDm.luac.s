@@ -320,25 +320,25 @@ MAIN:
        49 GETTABLEKS                       R8 R0 K15 ["Src"]
        51 GETTABLEKS                       R8 R8 K16 ["Asset"]
        53 GETTABLEKS                       R8 R8 K13 ["Util"]
-       55 GETTABLEKS                       R8 R8 K19 ["handleInvokeRequestInsert"]
+       55 GETTABLEKS                       R8 R8 K19 ["handleInvokeOnAddToExperience"]
        57 CALL                             R7 1 1
        58 GETIMPORT                        R8 K9 [require]
        60 GETTABLEKS                       R9 R0 K15 ["Src"]
        62 GETTABLEKS                       R9 R9 K16 ["Asset"]
        64 GETTABLEKS                       R9 R9 K13 ["Util"]
-       66 GETTABLEKS                       R9 R9 K20 ["handleInvokeOnSelectItems"]
+       66 GETTABLEKS                       R9 R9 K20 ["handleInvokeOnPublishItems"]
        68 CALL                             R8 1 1
        69 GETIMPORT                        R9 K9 [require]
        71 GETTABLEKS                       R10 R0 K15 ["Src"]
        73 GETTABLEKS                       R10 R10 K16 ["Asset"]
        75 GETTABLEKS                       R10 R10 K13 ["Util"]
-       77 GETTABLEKS                       R10 R10 K21 ["handleInvokeOnAddToExperience"]
+       77 GETTABLEKS                       R10 R10 K21 ["handleInvokeOnSelectItems"]
        79 CALL                             R9 1 1
        80 GETIMPORT                        R10 K9 [require]
        82 GETTABLEKS                       R11 R0 K15 ["Src"]
        84 GETTABLEKS                       R11 R11 K16 ["Asset"]
        86 GETTABLEKS                       R11 R11 K13 ["Util"]
-       88 GETTABLEKS                       R11 R11 K22 ["handleInvokeOnPublishItems"]
+       88 GETTABLEKS                       R11 R11 K22 ["handleInvokeRequestInsert"]
        90 CALL                             R10 1 1
        91 GETIMPORT                        R11 K9 [require]
        93 GETTABLEKS                       R12 R0 K15 ["Src"]
@@ -364,12 +364,12 @@ MAIN:
       129 GETIMPORT                        R15 K9 [require]
       131 GETTABLEKS                       R16 R0 K15 ["Src"]
       133 GETTABLEKS                       R16 R16 K24 ["Flags"]
-      135 GETTABLEKS                       R16 R16 K28 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
+      135 GETTABLEKS                       R16 R16 K28 ["getFFlagAmrPublishDraftsOnShare"]
       137 CALL                             R15 1 1
       138 GETIMPORT                        R16 K9 [require]
       140 GETTABLEKS                       R17 R0 K15 ["Src"]
       142 GETTABLEKS                       R17 R17 K24 ["Flags"]
-      144 GETTABLEKS                       R17 R17 K29 ["getFFlagAmrPublishDraftsOnShare"]
+      144 GETTABLEKS                       R17 R17 K29 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
       146 CALL                             R16 1 1
       147 GETIMPORT                        R17 K9 [require]
       149 GETTABLEKS                       R18 R0 K15 ["Src"]
@@ -379,17 +379,17 @@ MAIN:
       156 DUPCLOSURE                       R18 K31 [PROTO_14]
       157 CAPTURE                          VAL R4
       158 CAPTURE                          VAL R3
-      159 CAPTURE                          VAL R7
+      159 CAPTURE                          VAL R10
       160 CAPTURE                          VAL R12
-      161 CAPTURE                          VAL R9
+      161 CAPTURE                          VAL R7
       162 CAPTURE                          VAL R14
       163 CAPTURE                          VAL R17
       164 CAPTURE                          VAL R1
-      165 CAPTURE                          VAL R10
-      166 CAPTURE                          VAL R16
+      165 CAPTURE                          VAL R8
+      166 CAPTURE                          VAL R15
       167 CAPTURE                          VAL R11
       168 CAPTURE                          VAL R5
-      169 CAPTURE                          VAL R15
-      170 CAPTURE                          VAL R8
+      169 CAPTURE                          VAL R16
+      170 CAPTURE                          VAL R9
       171 CAPTURE                          VAL R13
       172 RETURN                           R18 1

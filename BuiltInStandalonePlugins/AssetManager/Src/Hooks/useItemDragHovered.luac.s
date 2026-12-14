@@ -210,31 +210,31 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K9 ["React"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K6 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["cleanConnections"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K6 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Controllers"]
-       36 GETTABLEKS                       R5 R5 K13 ["Input"]
-       38 CALL                             R4 1 1
-       39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K6 ["Src"]
-       43 GETTABLEKS                       R6 R6 K12 ["Controllers"]
-       45 GETTABLEKS                       R6 R6 K14 ["ItemsController"]
+       11 GETTABLEKS                       R2 R2 K7 ["Controllers"]
+       13 GETTABLEKS                       R2 R2 K8 ["Input"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K6 ["Src"]
+       20 GETTABLEKS                       R3 R3 K7 ["Controllers"]
+       22 GETTABLEKS                       R3 R3 K9 ["ItemsController"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K6 ["Src"]
+       29 GETTABLEKS                       R4 R4 K7 ["Controllers"]
+       31 GETTABLEKS                       R4 R4 K10 ["LayoutController"]
+       33 CALL                             R3 1 1
+       34 GETIMPORT                        R4 K5 [require]
+       36 GETTABLEKS                       R5 R0 K11 ["Packages"]
+       38 GETTABLEKS                       R5 R5 K12 ["React"]
+       40 CALL                             R4 1 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K6 ["Src"]
+       45 GETTABLEKS                       R6 R6 K13 ["Types"]
        47 CALL                             R5 1 1
        48 GETIMPORT                        R6 K5 [require]
        50 GETTABLEKS                       R7 R0 K6 ["Src"]
-       52 GETTABLEKS                       R7 R7 K12 ["Controllers"]
-       54 GETTABLEKS                       R7 R7 K15 ["LayoutController"]
+       52 GETTABLEKS                       R7 R7 K14 ["Util"]
+       54 GETTABLEKS                       R7 R7 K15 ["cleanConnections"]
        56 CALL                             R6 1 1
        57 GETIMPORT                        R7 K5 [require]
        59 GETTABLEKS                       R8 R0 K6 ["Src"]
@@ -242,13 +242,13 @@ MAIN:
        63 GETTABLEKS                       R8 R8 K17 ["useSearchInfo"]
        65 CALL                             R7 1 1
        66 DUPCLOSURE                       R8 K18 [PROTO_0]
-       67 CAPTURE                          VAL R1
+       67 CAPTURE                          VAL R5
        68 DUPCLOSURE                       R9 K19 [PROTO_7]
-       69 CAPTURE                          VAL R4
-       70 CAPTURE                          VAL R5
-       71 CAPTURE                          VAL R6
-       72 CAPTURE                          VAL R2
+       69 CAPTURE                          VAL R1
+       70 CAPTURE                          VAL R2
+       71 CAPTURE                          VAL R3
+       72 CAPTURE                          VAL R4
        73 CAPTURE                          VAL R7
-       74 CAPTURE                          VAL R1
-       75 CAPTURE                          VAL R3
+       74 CAPTURE                          VAL R5
+       75 CAPTURE                          VAL R6
        76 RETURN                           R9 1

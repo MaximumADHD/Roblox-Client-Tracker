@@ -136,56 +136,70 @@ PROTO_7:
        77 NEWTABLE                         R4 0 0
        79 CALL                             R2 2 1
        80 SETTABLEKS                       R2 R0 K31 ["analytics"]
-       82 NEWCLOSURE                       R2 P1
-       83 CAPTURE                          UPVAL U7
-       84 CAPTURE                          UPVAL U8
-       85 CAPTURE                          VAL R0
-       86 CAPTURE                          UPVAL U9
-       87 SETTABLEKS                       R2 R0 K32 ["log"]
-       89 GETUPVAL                         R2 10
-       90 GETTABLEKS                       R2 R2 K12 ["new"]
-       92 LOADK                            R3 K33 ["Toolbox"]
-       93 CALL                             R2 1 1
-       94 SETTABLEKS                       R2 R0 K34 ["toolboxConnection"]
-       96 GETUPVAL                         R2 11
-       97 GETTABLEKS                       R2 R2 K35 ["Src"]
-       99 GETTABLEKS                       R2 R2 K20 ["Tutorials"]
-      101 LOADK                            R4 K36 ["StudioTour3"]
-      102 NAMECALL                         R2 R2 K37 ["FindFirstChild"]
-      104 CALL                             R2 2 1
-      105 JUMPIFNOT                        R2 ; [+29]
-      106 LOADK                            R5 K38 ["ModuleScript"]
-      107 NAMECALL                         R3 R2 K39 ["IsA"]
-      109 CALL                             R3 2 1
-      110 JUMPIFNOT                        R3 ; [+24]
-      111 GETIMPORT                        R3 K41 [require]
-      113 MOVE                             R4 R2
-      114 CALL                             R3 1 1
-      115 GETUPVAL                         R4 12
-      116 GETTABLEKS                       R4 R4 K12 ["new"]
-      118 GETIMPORT                        R5 K43 [game]
-      120 MOVE                             R6 R3
-      121 GETTABLEKS                       R7 R0 K28 ["localization"]
-      123 GETTABLEKS                       R8 R0 K34 ["toolboxConnection"]
-      125 GETTABLEKS                       R9 R1 K44 ["Plugin"]
-      127 CALL                             R4 5 1
-      128 SETTABLEKS                       R4 R0 K45 ["tutorial"]
-      130 GETTABLEKS                       R6 R0 K45 ["tutorial"]
-      132 NAMECALL                         R4 R0 K46 ["loadTutorial"]
-      134 CALL                             R4 2 0
-      135 NEWCLOSURE                       R3 P2
-      136 CAPTURE                          VAL R0
-      137 SETTABLEKS                       R3 R0 K47 ["onBack"]
-      139 NEWCLOSURE                       R3 P3
-      140 CAPTURE                          VAL R0
-      141 SETTABLEKS                       R3 R0 K48 ["onNext"]
-      143 DUPCLOSURE                       R3 K49 [PROTO_5]
-      144 CAPTURE                          UPVAL U8
-      145 SETTABLEKS                       R3 R0 K50 ["onQuit"]
-      147 NEWCLOSURE                       R3 P5
-      148 CAPTURE                          VAL R0
-      149 SETTABLEKS                       R3 R0 K51 ["onSelectTopic"]
-      151 RETURN                           R0 0
+       82 GETUPVAL                         R3 7
+       83 CALL                             R3 0 1
+       84 JUMPIFNOT                        R3 ; [+12]
+       85 GETUPVAL                         R2 3
+       86 GETTABLEKS                       R2 R2 K32 ["Design"]
+       88 GETTABLEKS                       R2 R2 K12 ["new"]
+       90 GETUPVAL                         R3 8
+       91 GETTABLEKS                       R4 R1 K33 ["Plugin"]
+       93 GETUPVAL                         R5 9
+       94 CALL                             R3 2 -1
+       95 CALL                             R2 -1 1
+       96 JUMP                             ; [+1]
+       97 LOADNIL                          R2
+       98 SETTABLEKS                       R2 R0 K34 ["design"]
+      100 NEWCLOSURE                       R2 P1
+      101 CAPTURE                          UPVAL U10
+      102 CAPTURE                          UPVAL U11
+      103 CAPTURE                          VAL R0
+      104 CAPTURE                          UPVAL U12
+      105 SETTABLEKS                       R2 R0 K35 ["log"]
+      107 GETUPVAL                         R2 13
+      108 GETTABLEKS                       R2 R2 K12 ["new"]
+      110 LOADK                            R3 K36 ["Toolbox"]
+      111 CALL                             R2 1 1
+      112 SETTABLEKS                       R2 R0 K37 ["toolboxConnection"]
+      114 GETUPVAL                         R2 9
+      115 GETTABLEKS                       R2 R2 K38 ["Src"]
+      117 GETTABLEKS                       R2 R2 K20 ["Tutorials"]
+      119 LOADK                            R4 K39 ["StudioTour3"]
+      120 NAMECALL                         R2 R2 K40 ["FindFirstChild"]
+      122 CALL                             R2 2 1
+      123 JUMPIFNOT                        R2 ; [+29]
+      124 LOADK                            R5 K41 ["ModuleScript"]
+      125 NAMECALL                         R3 R2 K42 ["IsA"]
+      127 CALL                             R3 2 1
+      128 JUMPIFNOT                        R3 ; [+24]
+      129 GETIMPORT                        R3 K44 [require]
+      131 MOVE                             R4 R2
+      132 CALL                             R3 1 1
+      133 GETUPVAL                         R4 14
+      134 GETTABLEKS                       R4 R4 K12 ["new"]
+      136 GETIMPORT                        R5 K46 [game]
+      138 MOVE                             R6 R3
+      139 GETTABLEKS                       R7 R0 K28 ["localization"]
+      141 GETTABLEKS                       R8 R0 K37 ["toolboxConnection"]
+      143 GETTABLEKS                       R9 R1 K33 ["Plugin"]
+      145 CALL                             R4 5 1
+      146 SETTABLEKS                       R4 R0 K47 ["tutorial"]
+      148 GETTABLEKS                       R6 R0 K47 ["tutorial"]
+      150 NAMECALL                         R4 R0 K48 ["loadTutorial"]
+      152 CALL                             R4 2 0
+      153 NEWCLOSURE                       R3 P2
+      154 CAPTURE                          VAL R0
+      155 SETTABLEKS                       R3 R0 K49 ["onBack"]
+      157 NEWCLOSURE                       R3 P3
+      158 CAPTURE                          VAL R0
+      159 SETTABLEKS                       R3 R0 K50 ["onNext"]
+      161 DUPCLOSURE                       R3 K51 [PROTO_5]
+      162 CAPTURE                          UPVAL U11
+      163 SETTABLEKS                       R3 R0 K52 ["onQuit"]
+      165 NEWCLOSURE                       R3 P5
+      166 CAPTURE                          VAL R0
+      167 SETTABLEKS                       R3 R0 K53 ["onSelectTopic"]
+      169 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R0 0
@@ -251,7 +265,14 @@ PROTO_11:
         3 GETTABLEKS                       R1 R0 K0 ["connection"]
         5 NAMECALL                         R1 R1 K1 ["Disconnect"]
         7 CALL                             R1 1 0
-        8 RETURN                           R0 0
+        8 GETTABLEKS                       R1 R0 K2 ["design"]
+       10 JUMPIFNOT                        R1 ; [+8]
+       11 GETTABLEKS                       R1 R0 K2 ["design"]
+       13 NAMECALL                         R1 R1 K3 ["destroy"]
+       15 CALL                             R1 1 0
+       16 LOADNIL                          R1
+       17 SETTABLEKS                       R1 R0 K2 ["design"]
+       19 RETURN                           R0 0
 
 PROTO_12:
         0 GETUPVAL                         R0 0
@@ -556,7 +577,7 @@ PROTO_25:
        67 LOADNIL                          R7
        68 GETUPVAL                         R8 2
        69 GETTABLEKS                       R8 R8 K27 ["provide"]
-       71 NEWTABLE                         R9 0 6
+       71 NEWTABLE                         R9 0 7
        73 GETUPVAL                         R10 2
        74 GETTABLEKS                       R10 R10 K3 ["Plugin"]
        76 GETTABLEKS                       R10 R10 K28 ["new"]
@@ -575,52 +596,53 @@ PROTO_25:
        94 CALL                             R13 0 1
        95 GETTABLEKS                       R14 R0 K6 ["localization"]
        97 GETTABLEKS                       R15 R0 K31 ["analytics"]
-       99 SETLIST                          R9 R10 6 [1]
-      101 DUPTABLE                         R10 K33 [{"View"}]
-      102 JUMPIFNOT                        R5 ; [+49]
-      103 GETUPVAL                         R11 0
-      104 GETTABLEKS                       R11 R11 K12 ["createElement"]
-      106 GETUPVAL                         R12 6
-      107 DUPTABLE                         R13 K39 [{["Title"], ["Enabled"], ["Modal"] = True, ["Size"], ["OnClose"]}]
-      108 GETTABLEKS                       R14 R0 K6 ["localization"]
-      110 LOADK                            R16 K40 ["Completed"]
-      111 LOADK                            R17 K9 ["Title"]
-      112 NAMECALL                         R14 R14 K10 ["getText"]
-      114 CALL                             R14 3 1
-      115 MOVE                             R16 R6
-      116 NAMECALL                         R14 R14 K41 ["format"]
-      118 CALL                             R14 2 1
-      119 SETTABLEKS                       R14 R13 K9 ["Title"]
-      121 SETTABLEKS                       R5 R13 K34 ["Enabled"]
-      123 GETUPVAL                         R14 7
-      124 SETTABLEKS                       R14 R13 K37 ["Size"]
-      126 NEWCLOSURE                       R14 P0
-      127 CAPTURE                          VAL R0
-      128 SETTABLEKS                       R14 R13 K38 ["OnClose"]
-      130 DUPTABLE                         R14 K43 [{"Content"}]
-      131 GETUPVAL                         R15 0
-      132 GETTABLEKS                       R15 R15 K12 ["createElement"]
-      134 GETUPVAL                         R16 8
-      135 DUPTABLE                         R17 K46 [{"Name", "OnClose", "OnReturn"}]
-      136 SETTABLEKS                       R6 R17 K44 ["Name"]
-      138 NEWCLOSURE                       R18 P1
-      139 CAPTURE                          VAL R0
-      140 SETTABLEKS                       R18 R17 K38 ["OnClose"]
-      142 NEWCLOSURE                       R18 P2
-      143 CAPTURE                          VAL R0
-      144 CAPTURE                          UPVAL U9
-      145 SETTABLEKS                       R18 R17 K45 ["OnReturn"]
-      147 CALL                             R15 2 1
-      148 SETTABLEKS                       R15 R14 K42 ["Content"]
-      150 CALL                             R11 3 1
-      151 JUMP                             ; [+4]
-      152 JUMPIF                           R4 ; [+2]
-      153 MOVE                             R11 R7
-      154 JUMP                             ; [+1]
-      155 LOADNIL                          R11
-      156 SETTABLEKS                       R11 R10 K32 ["View"]
-      158 CALL                             R8 2 -1
-      159 RETURN                           R8 -1
+       99 GETTABLEKS                       R16 R0 K32 ["design"]
+      101 SETLIST                          R9 R10 7 [1]
+      103 DUPTABLE                         R10 K34 [{"View"}]
+      104 JUMPIFNOT                        R5 ; [+49]
+      105 GETUPVAL                         R11 0
+      106 GETTABLEKS                       R11 R11 K12 ["createElement"]
+      108 GETUPVAL                         R12 6
+      109 DUPTABLE                         R13 K40 [{["Title"], ["Enabled"], ["Modal"] = True, ["Size"], ["OnClose"]}]
+      110 GETTABLEKS                       R14 R0 K6 ["localization"]
+      112 LOADK                            R16 K41 ["Completed"]
+      113 LOADK                            R17 K9 ["Title"]
+      114 NAMECALL                         R14 R14 K10 ["getText"]
+      116 CALL                             R14 3 1
+      117 MOVE                             R16 R6
+      118 NAMECALL                         R14 R14 K42 ["format"]
+      120 CALL                             R14 2 1
+      121 SETTABLEKS                       R14 R13 K9 ["Title"]
+      123 SETTABLEKS                       R5 R13 K35 ["Enabled"]
+      125 GETUPVAL                         R14 7
+      126 SETTABLEKS                       R14 R13 K38 ["Size"]
+      128 NEWCLOSURE                       R14 P0
+      129 CAPTURE                          VAL R0
+      130 SETTABLEKS                       R14 R13 K39 ["OnClose"]
+      132 DUPTABLE                         R14 K44 [{"Content"}]
+      133 GETUPVAL                         R15 0
+      134 GETTABLEKS                       R15 R15 K12 ["createElement"]
+      136 GETUPVAL                         R16 8
+      137 DUPTABLE                         R17 K47 [{"Name", "OnClose", "OnReturn"}]
+      138 SETTABLEKS                       R6 R17 K45 ["Name"]
+      140 NEWCLOSURE                       R18 P1
+      141 CAPTURE                          VAL R0
+      142 SETTABLEKS                       R18 R17 K39 ["OnClose"]
+      144 NEWCLOSURE                       R18 P2
+      145 CAPTURE                          VAL R0
+      146 CAPTURE                          UPVAL U9
+      147 SETTABLEKS                       R18 R17 K46 ["OnReturn"]
+      149 CALL                             R15 2 1
+      150 SETTABLEKS                       R15 R14 K43 ["Content"]
+      152 CALL                             R11 3 1
+      153 JUMP                             ; [+4]
+      154 JUMPIF                           R4 ; [+2]
+      155 MOVE                             R11 R7
+      156 JUMP                             ; [+1]
+      157 LOADNIL                          R11
+      158 SETTABLEKS                       R11 R10 K33 ["View"]
+      160 CALL                             R8 2 -1
+      161 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -707,86 +729,95 @@ MAIN:
       142 GETTABLEKS                       R24 R24 K27 ["Telemetry"]
       144 GETTABLEKS                       R24 R24 K34 ["TelemetryProtocolTypes"]
       146 CALL                             R23 1 1
-      147 GETIMPORT                        R24 K37 [Vector2.new]
-      149 LOADN                            R25 460
-      150 LOADN                            R26 300
-      151 CALL                             R24 2 1
-      152 GETTABLEKS                       R25 R0 K26 ["Src"]
-      154 GETTABLEKS                       R25 R25 K38 ["Resources"]
-      156 GETTABLEKS                       R25 R25 K39 ["Localization"]
-      158 GETTABLEKS                       R25 R25 K40 ["SourceStrings"]
-      160 GETTABLEKS                       R26 R0 K26 ["Src"]
-      162 GETTABLEKS                       R26 R26 K38 ["Resources"]
-      164 GETTABLEKS                       R26 R26 K39 ["Localization"]
-      166 GETTABLEKS                       R26 R26 K41 ["LocalizedStrings"]
-      168 GETIMPORT                        R27 K4 [require]
-      170 GETTABLEKS                       R28 R0 K26 ["Src"]
-      172 GETTABLEKS                       R28 R28 K42 ["Reducers"]
-      174 GETTABLEKS                       R28 R28 K43 ["MainReducer"]
-      176 CALL                             R27 1 1
-      177 GETIMPORT                        R28 K4 [require]
-      179 GETTABLEKS                       R29 R0 K26 ["Src"]
-      181 GETTABLEKS                       R29 R29 K38 ["Resources"]
-      183 GETTABLEKS                       R29 R29 K44 ["MakeTheme"]
-      185 CALL                             R28 1 1
-      186 GETIMPORT                        R29 K4 [require]
-      188 GETTABLEKS                       R30 R0 K26 ["Src"]
-      190 GETTABLEKS                       R30 R30 K21 ["Util"]
-      192 GETTABLEKS                       R30 R30 K45 ["Tutorial"]
-      194 CALL                             R29 1 1
-      195 GETTABLEKS                       R30 R0 K26 ["Src"]
-      197 GETTABLEKS                       R30 R30 K46 ["Components"]
+      147 GETTABLEKS                       R24 R10 K35 ["Styling"]
+      149 GETTABLEKS                       R24 R24 K36 ["registerPluginStyles"]
+      151 GETIMPORT                        R25 K4 [require]
+      153 GETTABLEKS                       R26 R0 K26 ["Src"]
+      155 GETTABLEKS                       R26 R26 K37 ["Flags"]
+      157 GETTABLEKS                       R26 R26 K38 ["getFFlagTutorialsMigrateStyledDialog"]
+      159 CALL                             R25 1 1
+      160 GETIMPORT                        R26 K41 [Vector2.new]
+      162 LOADN                            R27 460
+      163 LOADN                            R28 300
+      164 CALL                             R26 2 1
+      165 GETTABLEKS                       R27 R0 K26 ["Src"]
+      167 GETTABLEKS                       R27 R27 K42 ["Resources"]
+      169 GETTABLEKS                       R27 R27 K43 ["Localization"]
+      171 GETTABLEKS                       R27 R27 K44 ["SourceStrings"]
+      173 GETTABLEKS                       R28 R0 K26 ["Src"]
+      175 GETTABLEKS                       R28 R28 K42 ["Resources"]
+      177 GETTABLEKS                       R28 R28 K43 ["Localization"]
+      179 GETTABLEKS                       R28 R28 K45 ["LocalizedStrings"]
+      181 GETIMPORT                        R29 K4 [require]
+      183 GETTABLEKS                       R30 R0 K26 ["Src"]
+      185 GETTABLEKS                       R30 R30 K46 ["Reducers"]
+      187 GETTABLEKS                       R30 R30 K47 ["MainReducer"]
+      189 CALL                             R29 1 1
+      190 GETIMPORT                        R30 K4 [require]
+      192 GETTABLEKS                       R31 R0 K26 ["Src"]
+      194 GETTABLEKS                       R31 R31 K42 ["Resources"]
+      196 GETTABLEKS                       R31 R31 K48 ["MakeTheme"]
+      198 CALL                             R30 1 1
       199 GETIMPORT                        R31 K4 [require]
-      201 GETTABLEKS                       R32 R30 K47 ["CompletedTutorialDialog"]
-      203 CALL                             R31 1 1
-      204 GETIMPORT                        R32 K4 [require]
-      206 GETTABLEKS                       R33 R30 K48 ["TourWidget"]
-      208 CALL                             R32 1 1
-      209 GETTABLEKS                       R33 R1 K49 ["PureComponent"]
-      211 LOADK                            R35 K50 ["AssetRoot"]
-      212 NAMECALL                         R33 R33 K51 ["extend"]
-      214 CALL                             R33 2 1
-      215 DUPCLOSURE                       R34 K52 [PROTO_7]
-      216 CAPTURE                          VAL R2
-      217 CAPTURE                          VAL R27
-      218 CAPTURE                          VAL R17
-      219 CAPTURE                          VAL R14
-      220 CAPTURE                          VAL R25
-      221 CAPTURE                          VAL R26
-      222 CAPTURE                          VAL R10
-      223 CAPTURE                          VAL R6
-      224 CAPTURE                          VAL R5
-      225 CAPTURE                          VAL R8
-      226 CAPTURE                          VAL R13
-      227 CAPTURE                          VAL R0
-      228 CAPTURE                          VAL R29
-      229 SETTABLEKS                       R34 R33 K53 ["init"]
-      231 DUPCLOSURE                       R34 K54 [PROTO_9]
-      232 SETTABLEKS                       R34 R33 K55 ["didMount"]
-      234 DUPCLOSURE                       R34 K56 [PROTO_10]
-      235 SETTABLEKS                       R34 R33 K57 ["createWidget"]
-      237 DUPCLOSURE                       R34 K58 [PROTO_11]
-      238 SETTABLEKS                       R34 R33 K59 ["willUnmount"]
-      240 DUPCLOSURE                       R34 K60 [PROTO_21]
-      241 CAPTURE                          VAL R1
-      242 CAPTURE                          VAL R9
-      243 CAPTURE                          VAL R18
-      244 CAPTURE                          VAL R20
-      245 CAPTURE                          VAL R19
-      246 CAPTURE                          VAL R21
-      247 CAPTURE                          VAL R8
-      248 CAPTURE                          VAL R22
-      249 SETTABLEKS                       R34 R33 K61 ["loadTutorial"]
-      251 DUPCLOSURE                       R34 K62 [PROTO_25]
-      252 CAPTURE                          VAL R1
-      253 CAPTURE                          VAL R32
-      254 CAPTURE                          VAL R14
-      255 CAPTURE                          VAL R16
-      256 CAPTURE                          VAL R15
-      257 CAPTURE                          VAL R28
-      258 CAPTURE                          VAL R12
-      259 CAPTURE                          VAL R24
-      260 CAPTURE                          VAL R31
-      261 CAPTURE                          VAL R5
-      262 SETTABLEKS                       R34 R33 K63 ["render"]
-      264 RETURN                           R33 1
+      201 GETTABLEKS                       R32 R0 K26 ["Src"]
+      203 GETTABLEKS                       R32 R32 K21 ["Util"]
+      205 GETTABLEKS                       R32 R32 K49 ["Tutorial"]
+      207 CALL                             R31 1 1
+      208 GETTABLEKS                       R32 R0 K26 ["Src"]
+      210 GETTABLEKS                       R32 R32 K50 ["Components"]
+      212 GETIMPORT                        R33 K4 [require]
+      214 GETTABLEKS                       R34 R32 K51 ["CompletedTutorialDialog"]
+      216 CALL                             R33 1 1
+      217 GETIMPORT                        R34 K4 [require]
+      219 GETTABLEKS                       R35 R32 K52 ["TourWidget"]
+      221 CALL                             R34 1 1
+      222 GETTABLEKS                       R35 R1 K53 ["PureComponent"]
+      224 LOADK                            R37 K54 ["AssetRoot"]
+      225 NAMECALL                         R35 R35 K55 ["extend"]
+      227 CALL                             R35 2 1
+      228 DUPCLOSURE                       R36 K56 [PROTO_7]
+      229 CAPTURE                          VAL R2
+      230 CAPTURE                          VAL R29
+      231 CAPTURE                          VAL R17
+      232 CAPTURE                          VAL R14
+      233 CAPTURE                          VAL R27
+      234 CAPTURE                          VAL R28
+      235 CAPTURE                          VAL R10
+      236 CAPTURE                          VAL R25
+      237 CAPTURE                          VAL R24
+      238 CAPTURE                          VAL R0
+      239 CAPTURE                          VAL R6
+      240 CAPTURE                          VAL R5
+      241 CAPTURE                          VAL R8
+      242 CAPTURE                          VAL R13
+      243 CAPTURE                          VAL R31
+      244 SETTABLEKS                       R36 R35 K57 ["init"]
+      246 DUPCLOSURE                       R36 K58 [PROTO_9]
+      247 SETTABLEKS                       R36 R35 K59 ["didMount"]
+      249 DUPCLOSURE                       R36 K60 [PROTO_10]
+      250 SETTABLEKS                       R36 R35 K61 ["createWidget"]
+      252 DUPCLOSURE                       R36 K62 [PROTO_11]
+      253 SETTABLEKS                       R36 R35 K63 ["willUnmount"]
+      255 DUPCLOSURE                       R36 K64 [PROTO_21]
+      256 CAPTURE                          VAL R1
+      257 CAPTURE                          VAL R9
+      258 CAPTURE                          VAL R18
+      259 CAPTURE                          VAL R20
+      260 CAPTURE                          VAL R19
+      261 CAPTURE                          VAL R21
+      262 CAPTURE                          VAL R8
+      263 CAPTURE                          VAL R22
+      264 SETTABLEKS                       R36 R35 K65 ["loadTutorial"]
+      266 DUPCLOSURE                       R36 K66 [PROTO_25]
+      267 CAPTURE                          VAL R1
+      268 CAPTURE                          VAL R34
+      269 CAPTURE                          VAL R14
+      270 CAPTURE                          VAL R16
+      271 CAPTURE                          VAL R15
+      272 CAPTURE                          VAL R30
+      273 CAPTURE                          VAL R12
+      274 CAPTURE                          VAL R26
+      275 CAPTURE                          VAL R33
+      276 CAPTURE                          VAL R5
+      277 SETTABLEKS                       R36 R35 K67 ["render"]
+      279 RETURN                           R35 1

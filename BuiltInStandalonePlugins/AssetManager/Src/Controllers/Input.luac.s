@@ -94,125 +94,123 @@ PROTO_5:
        12 RETURN                           R0 0
 
 PROTO_6:
-        0 DUPTABLE                         R2 K33 [{[1], ["_pluginController"], ["_layoutController"], ["_itemsController"], ["_searchController"], ["_explorerController"], ["_pressedKeys"], ["_lastPressed"], ["_keyHoldDetector"], ["_lastClickMousePosition"], ["_lastZone"] = , ["_dragging"] = False, ["_dragInfo"] = , ["_isDragInGui"] = True, ["_invalidDragHoverPosition"] = , ["_mouseTrackerInstance"] = , ["_doubleClickDetector"], ["_doubleClickQueued"] = False, ["_resolvingDoubleClick"] = False, ["isDoubleClick"] = False, ["clickDelay"] = 0.2, ["_connections"], ["_threads"], ["_widgetRegistered"] = False, ["OnDrag"], ["OnDrop"], ["OnDragMove"], ["OnEnterViewport"], ["OnMouseMove"]}]
+        0 DUPTABLE                         R2 K32 [{[1], ["_pluginController"], ["_layoutController"], ["_itemsController"], ["_searchController"], ["_explorerController"], ["_pressedKeys"], ["_keyHoldDetector"], ["_lastClickMousePosition"], ["_lastZone"] = , ["_dragging"] = False, ["_dragInfo"] = , ["_isDragInGui"] = True, ["_invalidDragHoverPosition"] = , ["_mouseTrackerInstance"] = , ["_doubleClickDetector"], ["_doubleClickQueued"] = False, ["_resolvingDoubleClick"] = False, ["isDoubleClick"] = False, ["clickDelay"] = 0.2, ["_connections"], ["_threads"], ["_widgetRegistered"] = False, ["OnDrag"], ["OnDrop"], ["OnDragMove"], ["OnEnterViewport"], ["OnMouseMove"]}]
         1 SETTABLEKS                       R1 R2 K0 ["_isMock"]
-        3 GETTABLEKS                       R3 R0 K34 ["PluginController"]
+        3 GETTABLEKS                       R3 R0 K33 ["PluginController"]
         5 SETTABLEKS                       R3 R2 K1 ["_pluginController"]
-        7 GETTABLEKS                       R3 R0 K35 ["LayoutController"]
+        7 GETTABLEKS                       R3 R0 K34 ["LayoutController"]
         9 SETTABLEKS                       R3 R2 K2 ["_layoutController"]
-       11 GETTABLEKS                       R3 R0 K36 ["ItemsController"]
+       11 GETTABLEKS                       R3 R0 K35 ["ItemsController"]
        13 SETTABLEKS                       R3 R2 K3 ["_itemsController"]
-       15 GETTABLEKS                       R3 R0 K37 ["SearchController"]
+       15 GETTABLEKS                       R3 R0 K36 ["SearchController"]
        17 SETTABLEKS                       R3 R2 K4 ["_searchController"]
-       19 GETTABLEKS                       R3 R0 K38 ["ExplorerController"]
+       19 GETTABLEKS                       R3 R0 K37 ["ExplorerController"]
        21 SETTABLEKS                       R3 R2 K5 ["_explorerController"]
        23 NEWTABLE                         R3 0 0
        25 SETTABLEKS                       R3 R2 K6 ["_pressedKeys"]
-       27 GETIMPORT                        R3 K42 [Enum.KeyCode.Unknown]
-       29 SETTABLEKS                       R3 R2 K7 ["_lastPressed"]
-       31 GETUPVAL                         R3 0
-       32 GETTABLEKS                       R3 R3 K43 ["new"]
-       34 CALL                             R3 0 1
-       35 SETTABLEKS                       R3 R2 K8 ["_keyHoldDetector"]
-       37 GETIMPORT                        R3 K45 [Vector2.new]
-       39 CALL                             R3 0 1
-       40 SETTABLEKS                       R3 R2 K9 ["_lastClickMousePosition"]
-       42 GETUPVAL                         R3 1
-       43 GETTABLEKS                       R3 R3 K43 ["new"]
-       45 CALL                             R3 0 1
-       46 SETTABLEKS                       R3 R2 K19 ["_doubleClickDetector"]
+       27 GETUPVAL                         R3 0
+       28 GETTABLEKS                       R3 R3 K38 ["new"]
+       30 CALL                             R3 0 1
+       31 SETTABLEKS                       R3 R2 K7 ["_keyHoldDetector"]
+       33 GETIMPORT                        R3 K40 [Vector2.new]
+       35 CALL                             R3 0 1
+       36 SETTABLEKS                       R3 R2 K8 ["_lastClickMousePosition"]
+       38 GETUPVAL                         R3 1
+       39 GETTABLEKS                       R3 R3 K38 ["new"]
+       41 CALL                             R3 0 1
+       42 SETTABLEKS                       R3 R2 K18 ["_doubleClickDetector"]
+       44 NEWTABLE                         R3 0 0
+       46 SETTABLEKS                       R3 R2 K24 ["_connections"]
        48 NEWTABLE                         R3 0 0
-       50 SETTABLEKS                       R3 R2 K25 ["_connections"]
-       52 NEWTABLE                         R3 0 0
-       54 SETTABLEKS                       R3 R2 K26 ["_threads"]
-       56 GETUPVAL                         R3 2
-       57 GETTABLEKS                       R3 R3 K43 ["new"]
-       59 CALL                             R3 0 1
-       60 SETTABLEKS                       R3 R2 K28 ["OnDrag"]
-       62 GETUPVAL                         R3 2
-       63 GETTABLEKS                       R3 R3 K43 ["new"]
-       65 CALL                             R3 0 1
-       66 SETTABLEKS                       R3 R2 K29 ["OnDrop"]
-       68 GETUPVAL                         R3 2
-       69 GETTABLEKS                       R3 R3 K43 ["new"]
-       71 CALL                             R3 0 1
-       72 SETTABLEKS                       R3 R2 K30 ["OnDragMove"]
-       74 GETUPVAL                         R3 2
-       75 GETTABLEKS                       R3 R3 K43 ["new"]
-       77 CALL                             R3 0 1
-       78 SETTABLEKS                       R3 R2 K31 ["OnEnterViewport"]
-       80 GETUPVAL                         R3 2
-       81 GETTABLEKS                       R3 R3 K43 ["new"]
-       83 CALL                             R3 0 1
-       84 SETTABLEKS                       R3 R2 K32 ["OnMouseMove"]
-       86 GETUPVAL                         R5 3
-       87 FASTCALL2                        SETMETATABLE R2 R5 ; [+4]
-       89 MOVE                             R4 R2
-       90 GETIMPORT                        R3 K47 [setmetatable]
-       92 CALL                             R3 2 0
-       93 GETTABLEKS                       R3 R2 K8 ["_keyHoldDetector"]
-       95 NEWCLOSURE                       R5 P0
-       96 CAPTURE                          VAL R2
-       97 NAMECALL                         R3 R3 K48 ["setCallback"]
-       99 CALL                             R3 2 0
-      100 GETTABLEKS                       R3 R2 K2 ["_layoutController"]
-      102 NAMECALL                         R3 R3 K49 ["getPluginGui"]
-      104 CALL                             R3 1 1
-      105 GETTABLEKS                       R5 R2 K25 ["_connections"]
-      107 GETTABLEKS                       R6 R3 K50 ["PluginDragEntered"]
-      109 NEWCLOSURE                       R8 P1
-      110 CAPTURE                          UPVAL U4
-      111 CAPTURE                          VAL R2
-      112 NAMECALL                         R6 R6 K51 ["Connect"]
-      114 CALL                             R6 2 -1
-      115 FASTCALL                         TABLE_INSERT ; [+2]
-      116 GETIMPORT                        R4 K54 [table.insert]
-      118 CALL                             R4 -1 0
-      119 GETTABLEKS                       R5 R2 K25 ["_connections"]
-      121 GETTABLEKS                       R6 R3 K55 ["PluginDragLeft"]
-      123 NEWCLOSURE                       R8 P2
-      124 CAPTURE                          UPVAL U4
-      125 CAPTURE                          VAL R2
-      126 NAMECALL                         R6 R6 K51 ["Connect"]
-      128 CALL                             R6 2 -1
-      129 FASTCALL                         TABLE_INSERT ; [+2]
-      130 GETIMPORT                        R4 K54 [table.insert]
-      132 CALL                             R4 -1 0
-      133 GETTABLEKS                       R5 R2 K25 ["_connections"]
-      135 GETTABLEKS                       R6 R3 K56 ["PluginDragDropped"]
-      137 NEWCLOSURE                       R8 P3
-      138 CAPTURE                          VAL R2
-      139 CAPTURE                          UPVAL U4
-      140 NAMECALL                         R6 R6 K51 ["Connect"]
-      142 CALL                             R6 2 -1
-      143 FASTCALL                         TABLE_INSERT ; [+2]
-      144 GETIMPORT                        R4 K54 [table.insert]
-      146 CALL                             R4 -1 0
-      147 GETTABLEKS                       R5 R2 K25 ["_connections"]
-      149 GETTABLEKS                       R6 R3 K57 ["WindowFocusReleased"]
-      151 NEWCLOSURE                       R8 P4
-      152 CAPTURE                          VAL R2
-      153 NAMECALL                         R6 R6 K51 ["Connect"]
-      155 CALL                             R6 2 -1
-      156 FASTCALL                         TABLE_INSERT ; [+2]
-      157 GETIMPORT                        R4 K54 [table.insert]
-      159 CALL                             R4 -1 0
-      160 GETTABLEKS                       R5 R2 K25 ["_connections"]
-      162 GETTABLEKS                       R6 R2 K2 ["_layoutController"]
-      164 GETTABLEKS                       R6 R6 K58 ["OnPluginFrameSet"]
-      166 NEWCLOSURE                       R8 P5
-      167 CAPTURE                          VAL R2
-      168 CAPTURE                          UPVAL U4
-      169 NAMECALL                         R6 R6 K51 ["Connect"]
-      171 CALL                             R6 2 -1
-      172 FASTCALL                         TABLE_INSERT ; [+2]
-      173 GETIMPORT                        R4 K54 [table.insert]
-      175 CALL                             R4 -1 0
-      176 NAMECALL                         R4 R2 K59 ["_registerMouseTrackerAsync"]
-      178 CALL                             R4 1 0
-      179 NAMECALL                         R4 R2 K60 ["_connectViewportDragEvents"]
-      181 CALL                             R4 1 0
-      182 RETURN                           R2 1
+       50 SETTABLEKS                       R3 R2 K25 ["_threads"]
+       52 GETUPVAL                         R3 2
+       53 GETTABLEKS                       R3 R3 K38 ["new"]
+       55 CALL                             R3 0 1
+       56 SETTABLEKS                       R3 R2 K27 ["OnDrag"]
+       58 GETUPVAL                         R3 2
+       59 GETTABLEKS                       R3 R3 K38 ["new"]
+       61 CALL                             R3 0 1
+       62 SETTABLEKS                       R3 R2 K28 ["OnDrop"]
+       64 GETUPVAL                         R3 2
+       65 GETTABLEKS                       R3 R3 K38 ["new"]
+       67 CALL                             R3 0 1
+       68 SETTABLEKS                       R3 R2 K29 ["OnDragMove"]
+       70 GETUPVAL                         R3 2
+       71 GETTABLEKS                       R3 R3 K38 ["new"]
+       73 CALL                             R3 0 1
+       74 SETTABLEKS                       R3 R2 K30 ["OnEnterViewport"]
+       76 GETUPVAL                         R3 2
+       77 GETTABLEKS                       R3 R3 K38 ["new"]
+       79 CALL                             R3 0 1
+       80 SETTABLEKS                       R3 R2 K31 ["OnMouseMove"]
+       82 GETUPVAL                         R5 3
+       83 FASTCALL2                        SETMETATABLE R2 R5 ; [+4]
+       85 MOVE                             R4 R2
+       86 GETIMPORT                        R3 K42 [setmetatable]
+       88 CALL                             R3 2 0
+       89 GETTABLEKS                       R3 R2 K7 ["_keyHoldDetector"]
+       91 NEWCLOSURE                       R5 P0
+       92 CAPTURE                          VAL R2
+       93 NAMECALL                         R3 R3 K43 ["setCallback"]
+       95 CALL                             R3 2 0
+       96 GETTABLEKS                       R3 R2 K2 ["_layoutController"]
+       98 NAMECALL                         R3 R3 K44 ["getPluginGui"]
+      100 CALL                             R3 1 1
+      101 GETTABLEKS                       R5 R2 K24 ["_connections"]
+      103 GETTABLEKS                       R6 R3 K45 ["PluginDragEntered"]
+      105 NEWCLOSURE                       R8 P1
+      106 CAPTURE                          UPVAL U4
+      107 CAPTURE                          VAL R2
+      108 NAMECALL                         R6 R6 K46 ["Connect"]
+      110 CALL                             R6 2 -1
+      111 FASTCALL                         TABLE_INSERT ; [+2]
+      112 GETIMPORT                        R4 K49 [table.insert]
+      114 CALL                             R4 -1 0
+      115 GETTABLEKS                       R5 R2 K24 ["_connections"]
+      117 GETTABLEKS                       R6 R3 K50 ["PluginDragLeft"]
+      119 NEWCLOSURE                       R8 P2
+      120 CAPTURE                          UPVAL U4
+      121 CAPTURE                          VAL R2
+      122 NAMECALL                         R6 R6 K46 ["Connect"]
+      124 CALL                             R6 2 -1
+      125 FASTCALL                         TABLE_INSERT ; [+2]
+      126 GETIMPORT                        R4 K49 [table.insert]
+      128 CALL                             R4 -1 0
+      129 GETTABLEKS                       R5 R2 K24 ["_connections"]
+      131 GETTABLEKS                       R6 R3 K51 ["PluginDragDropped"]
+      133 NEWCLOSURE                       R8 P3
+      134 CAPTURE                          VAL R2
+      135 CAPTURE                          UPVAL U4
+      136 NAMECALL                         R6 R6 K46 ["Connect"]
+      138 CALL                             R6 2 -1
+      139 FASTCALL                         TABLE_INSERT ; [+2]
+      140 GETIMPORT                        R4 K49 [table.insert]
+      142 CALL                             R4 -1 0
+      143 GETTABLEKS                       R5 R2 K24 ["_connections"]
+      145 GETTABLEKS                       R6 R3 K52 ["WindowFocusReleased"]
+      147 NEWCLOSURE                       R8 P4
+      148 CAPTURE                          VAL R2
+      149 NAMECALL                         R6 R6 K46 ["Connect"]
+      151 CALL                             R6 2 -1
+      152 FASTCALL                         TABLE_INSERT ; [+2]
+      153 GETIMPORT                        R4 K49 [table.insert]
+      155 CALL                             R4 -1 0
+      156 GETTABLEKS                       R5 R2 K24 ["_connections"]
+      158 GETTABLEKS                       R6 R2 K2 ["_layoutController"]
+      160 GETTABLEKS                       R6 R6 K53 ["OnPluginFrameSet"]
+      162 NEWCLOSURE                       R8 P5
+      163 CAPTURE                          VAL R2
+      164 CAPTURE                          UPVAL U4
+      165 NAMECALL                         R6 R6 K46 ["Connect"]
+      167 CALL                             R6 2 -1
+      168 FASTCALL                         TABLE_INSERT ; [+2]
+      169 GETIMPORT                        R4 K49 [table.insert]
+      171 CALL                             R4 -1 0
+      172 NAMECALL                         R4 R2 K54 ["_registerMouseTrackerAsync"]
+      174 CALL                             R4 1 0
+      175 NAMECALL                         R4 R2 K55 ["_connectViewportDragEvents"]
+      177 CALL                             R4 1 0
+      178 RETURN                           R2 1
 
 PROTO_7:
         0 GETUPVAL                         R1 0
@@ -941,11 +939,11 @@ PROTO_36:
        25 GETTABLEKS                       R2 R0 K11 ["_doubleClickQueued"]
        27 JUMPIFNOT                        R2 ; [+5]
        28 GETVARARGS                       R4 -1
-       29 NAMECALL                         R2 R0 K12 ["_handleBrowserDoubleClick"]
+       29 NAMECALL                         R2 R0 K12 ["_handleBrowserDoubleClickAsync"]
        31 CALL                             R2 -1 0
        32 RETURN                           R0 0
        33 GETVARARGS                       R4 -1
-       34 NAMECALL                         R2 R0 K13 ["_waitForSelectionDoubleClick"]
+       34 NAMECALL                         R2 R0 K13 ["_waitForSelectionDoubleClickAsync"]
        36 CALL                             R2 -1 0
        37 GETTABLEKS                       R2 R0 K11 ["_doubleClickQueued"]
        39 JUMPIFNOT                        R2 ; [+1]
@@ -1070,6 +1068,38 @@ PROTO_43:
        70 RETURN                           R6 1
 
 PROTO_44:
+        0 GETUPVAL                         R2 0
+        1 CALL                             R2 0 1
+        2 JUMPIFNOT                        R2 ; [+3]
+        3 GETUPVAL                         R2 1
+        4 CALL                             R2 0 1
+        5 JUMPIF                           R2 ; [+2]
+        6 LOADB                            R2 0
+        7 RETURN                           R2 1
+        8 GETTABLEKS                       R2 R0 K0 ["_dragInfo"]
+       10 JUMPIFNOT                        R2 ; [+9]
+       11 GETTABLEKS                       R3 R2 K1 ["SourceZone"]
+       13 GETUPVAL                         R4 2
+       14 GETTABLEKS                       R4 R4 K2 ["UiZone"]
+       16 GETTABLEKS                       R4 R4 K3 ["Browser"]
+       18 JUMPIFEQ                         R3 R4 ; [+3]
+       20 LOADB                            R3 0
+       21 RETURN                           R3 1
+       22 GETTABLEKS                       R3 R1 K4 ["Uid"]
+       24 GETTABLEKS                       R4 R0 K5 ["_pluginController"]
+       26 NAMECALL                         R4 R4 K6 ["getGameInfo"]
+       28 CALL                             R4 1 1
+       29 GETTABLEKS                       R4 R4 K4 ["Uid"]
+       31 JUMPIFEQ                         R3 R4 ; [+3]
+       33 LOADB                            R3 0
+       34 RETURN                           R3 1
+       35 GETTABLEKS                       R3 R0 K7 ["_itemsController"]
+       37 GETTABLEKS                       R5 R2 K8 ["DraggedItems"]
+       39 NAMECALL                         R3 R3 K9 ["canAddItemsToExperience"]
+       41 CALL                             R3 2 -1
+       42 RETURN                           R3 -1
+
+PROTO_45:
         0 GETTABLEKS                       R3 R0 K0 ["_dragging"]
         2 JUMPIFNOT                        R3 ; [+7]
         3 GETTABLEKS                       R3 R0 K1 ["_isDragInGui"]
@@ -1102,42 +1132,48 @@ PROTO_44:
        38 LOADB                            R9 0
        39 RETURN                           R9 1
        40 FORGLOOP                         R4 2 ; [-7]
-       42 GETTABLEKS                       R4 R0 K7 ["_lastZone"]
-       44 GETUPVAL                         R5 1
-       45 GETTABLEKS                       R5 R5 K8 ["UiZone"]
-       47 GETTABLEKS                       R5 R5 K9 ["Sidebar"]
-       49 JUMPIFNOTEQ                      R4 R5 ; [+7]
-       51 MOVE                             R6 R3
-       52 MOVE                             R7 R1
-       53 NAMECALL                         R4 R0 K10 ["_isValidSidebarDrag"]
-       55 CALL                             R4 3 -1
-       56 RETURN                           R4 -1
-       57 GETTABLEKS                       R4 R0 K7 ["_lastZone"]
-       59 GETUPVAL                         R5 1
-       60 GETTABLEKS                       R5 R5 K8 ["UiZone"]
-       62 GETTABLEKS                       R5 R5 K11 ["Browser"]
-       64 JUMPIFNOTEQ                      R4 R5 ; [+7]
-       66 MOVE                             R6 R3
-       67 MOVE                             R7 R1
-       68 NAMECALL                         R4 R0 K12 ["_isValidBrowserDrag"]
-       70 CALL                             R4 3 -1
-       71 RETURN                           R4 -1
-       72 GETUPVAL                         R4 2
-       73 LOADK                            R5 K13 ["Checking drag for unexpected zone"]
-       74 LOADK                            R6 K14 ["WARN"]
-       75 CALL                             R4 2 0
-       76 LOADB                            R4 0
-       77 RETURN                           R4 1
+       42 MOVE                             R6 R3
+       43 NAMECALL                         R4 R0 K7 ["isAddToExperienceDrag"]
+       45 CALL                             R4 2 1
+       46 JUMPIFNOT                        R4 ; [+2]
+       47 LOADB                            R4 1
+       48 RETURN                           R4 1
+       49 GETTABLEKS                       R4 R0 K8 ["_lastZone"]
+       51 GETUPVAL                         R5 1
+       52 GETTABLEKS                       R5 R5 K9 ["UiZone"]
+       54 GETTABLEKS                       R5 R5 K10 ["Sidebar"]
+       56 JUMPIFNOTEQ                      R4 R5 ; [+7]
+       58 MOVE                             R6 R3
+       59 MOVE                             R7 R1
+       60 NAMECALL                         R4 R0 K11 ["_isValidSidebarDrag"]
+       62 CALL                             R4 3 -1
+       63 RETURN                           R4 -1
+       64 GETTABLEKS                       R4 R0 K8 ["_lastZone"]
+       66 GETUPVAL                         R5 1
+       67 GETTABLEKS                       R5 R5 K9 ["UiZone"]
+       69 GETTABLEKS                       R5 R5 K12 ["Browser"]
+       71 JUMPIFNOTEQ                      R4 R5 ; [+7]
+       73 MOVE                             R6 R3
+       74 MOVE                             R7 R1
+       75 NAMECALL                         R4 R0 K13 ["_isValidBrowserDrag"]
+       77 CALL                             R4 3 -1
+       78 RETURN                           R4 -1
+       79 GETUPVAL                         R4 2
+       80 LOADK                            R5 K14 ["Checking drag for unexpected zone"]
+       81 LOADK                            R6 K15 ["WARN"]
+       82 CALL                             R4 2 0
+       83 LOADB                            R4 0
+       84 RETURN                           R4 1
 
-PROTO_45:
+PROTO_46:
         0 SETTABLEKS                       R1 R0 K0 ["_invalidDragHoverPosition"]
         2 RETURN                           R0 0
 
-PROTO_46:
+PROTO_47:
         0 GETTABLEKS                       R1 R0 K0 ["_invalidDragHoverPosition"]
         2 RETURN                           R1 1
 
-PROTO_47:
+PROTO_48:
         0 NAMECALL                         R1 R0 K0 ["getMousePosition"]
         2 CALL                             R1 1 1
         3 GETTABLEKS                       R2 R0 K1 ["_dragging"]
@@ -1282,169 +1318,184 @@ MAIN:
        35 GETTABLEKS                       R7 R7 K15 ["Signal"]
        37 GETIMPORT                        R8 K5 [require]
        39 GETTABLEKS                       R9 R0 K16 ["Src"]
-       41 GETTABLEKS                       R9 R9 K13 ["Util"]
-       43 GETTABLEKS                       R9 R9 K17 ["cleanConnections"]
+       41 GETTABLEKS                       R9 R9 K17 ["Resources"]
+       43 GETTABLEKS                       R9 R9 K18 ["Constants"]
        45 CALL                             R8 1 1
        46 GETIMPORT                        R9 K5 [require]
        48 GETTABLEKS                       R10 R0 K16 ["Src"]
-       50 GETTABLEKS                       R10 R10 K18 ["Resources"]
-       52 GETTABLEKS                       R10 R10 K19 ["Constants"]
+       50 GETTABLEKS                       R10 R10 K13 ["Util"]
+       52 GETTABLEKS                       R10 R10 K19 ["KeyHoldDetector"]
        54 CALL                             R9 1 1
        55 GETIMPORT                        R10 K5 [require]
        57 GETTABLEKS                       R11 R0 K16 ["Src"]
-       59 GETTABLEKS                       R11 R11 K13 ["Util"]
-       61 GETTABLEKS                       R11 R11 K20 ["encodeDragData"]
+       59 GETTABLEKS                       R11 R11 K17 ["Resources"]
+       61 GETTABLEKS                       R11 R11 K20 ["StyleConstants"]
        63 CALL                             R10 1 1
        64 GETIMPORT                        R11 K5 [require]
        66 GETTABLEKS                       R12 R0 K16 ["Src"]
-       68 GETTABLEKS                       R12 R12 K13 ["Util"]
-       70 GETTABLEKS                       R12 R12 K21 ["getDragInfoIcon"]
-       72 CALL                             R11 1 1
-       73 GETIMPORT                        R12 K5 [require]
-       75 GETTABLEKS                       R13 R0 K16 ["Src"]
-       77 GETTABLEKS                       R13 R13 K13 ["Util"]
-       79 GETTABLEKS                       R13 R13 K22 ["isAudioPreviewable"]
-       81 CALL                             R12 1 1
-       82 GETIMPORT                        R13 K5 [require]
-       84 GETTABLEKS                       R14 R0 K16 ["Src"]
-       86 GETTABLEKS                       R14 R14 K13 ["Util"]
-       88 GETTABLEKS                       R14 R14 K23 ["KeyHoldDetector"]
-       90 CALL                             R13 1 1
-       91 GETIMPORT                        R14 K5 [require]
-       93 GETTABLEKS                       R15 R0 K16 ["Src"]
-       95 GETTABLEKS                       R15 R15 K13 ["Util"]
-       97 GETTABLEKS                       R15 R15 K24 ["logIfDebug"]
-       99 CALL                             R14 1 1
-      100 GETIMPORT                        R15 K5 [require]
-      102 GETTABLEKS                       R16 R0 K16 ["Src"]
-      104 GETTABLEKS                       R16 R16 K18 ["Resources"]
-      106 GETTABLEKS                       R16 R16 K25 ["StyleConstants"]
-      108 CALL                             R15 1 1
-      109 GETIMPORT                        R16 K5 [require]
-      111 GETTABLEKS                       R17 R0 K16 ["Src"]
-      113 GETTABLEKS                       R17 R17 K26 ["Types"]
+       68 GETTABLEKS                       R12 R12 K21 ["Types"]
+       70 CALL                             R11 1 1
+       71 GETIMPORT                        R12 K5 [require]
+       73 GETTABLEKS                       R13 R0 K16 ["Src"]
+       75 GETTABLEKS                       R13 R13 K13 ["Util"]
+       77 GETTABLEKS                       R13 R13 K22 ["cleanConnections"]
+       79 CALL                             R12 1 1
+       80 GETIMPORT                        R13 K5 [require]
+       82 GETTABLEKS                       R14 R0 K16 ["Src"]
+       84 GETTABLEKS                       R14 R14 K13 ["Util"]
+       86 GETTABLEKS                       R14 R14 K23 ["encodeDragData"]
+       88 CALL                             R13 1 1
+       89 GETIMPORT                        R14 K5 [require]
+       91 GETTABLEKS                       R15 R0 K16 ["Src"]
+       93 GETTABLEKS                       R15 R15 K13 ["Util"]
+       95 GETTABLEKS                       R15 R15 K24 ["getDragInfoIcon"]
+       97 CALL                             R14 1 1
+       98 GETIMPORT                        R15 K5 [require]
+      100 GETTABLEKS                       R16 R0 K16 ["Src"]
+      102 GETTABLEKS                       R16 R16 K25 ["Flags"]
+      104 GETTABLEKS                       R16 R16 K26 ["getFFlagAmrAddToExperience"]
+      106 CALL                             R15 1 1
+      107 GETIMPORT                        R16 K5 [require]
+      109 GETTABLEKS                       R17 R0 K16 ["Src"]
+      111 GETTABLEKS                       R17 R17 K25 ["Flags"]
+      113 GETTABLEKS                       R17 R17 K27 ["getFFlagAmrAssetDetailView"]
       115 CALL                             R16 1 1
       116 GETIMPORT                        R17 K5 [require]
       118 GETTABLEKS                       R18 R0 K16 ["Src"]
-      120 GETTABLEKS                       R18 R18 K27 ["Flags"]
-      122 GETTABLEKS                       R18 R18 K28 ["getFFlagAmrAssetDetailView"]
+      120 GETTABLEKS                       R18 R18 K25 ["Flags"]
+      122 GETTABLEKS                       R18 R18 K28 ["getFFlagAmrDragPayloadAssets"]
       124 CALL                             R17 1 1
       125 GETIMPORT                        R18 K5 [require]
       127 GETTABLEKS                       R19 R0 K16 ["Src"]
-      129 GETTABLEKS                       R19 R19 K27 ["Flags"]
-      131 GETTABLEKS                       R19 R19 K29 ["getFFlagAmrDragPayloadAssets"]
+      129 GETTABLEKS                       R19 R19 K25 ["Flags"]
+      131 GETTABLEKS                       R19 R19 K29 ["getFFlagAmrDragToAddToExperience"]
       133 CALL                             R18 1 1
       134 GETIMPORT                        R19 K5 [require]
       136 GETTABLEKS                       R20 R0 K16 ["Src"]
-      138 GETTABLEKS                       R20 R20 K27 ["Flags"]
+      138 GETTABLEKS                       R20 R20 K25 ["Flags"]
       140 GETTABLEKS                       R20 R20 K30 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
       142 CALL                             R19 1 1
       143 GETIMPORT                        R20 K5 [require]
       145 GETTABLEKS                       R21 R0 K16 ["Src"]
-      147 GETTABLEKS                       R21 R21 K27 ["Flags"]
+      147 GETTABLEKS                       R21 R21 K25 ["Flags"]
       149 GETTABLEKS                       R21 R21 K31 ["getFFlagAmrUseQWidgetPopovers"]
       151 CALL                             R20 1 1
-      152 LOADK                            R23 K32 ["Input"]
-      153 NAMECALL                         R21 R5 K33 ["extend"]
-      155 CALL                             R21 2 1
-      156 DUPCLOSURE                       R22 K34 [PROTO_6]
-      157 CAPTURE                          VAL R13
-      158 CAPTURE                          VAL R6
-      159 CAPTURE                          VAL R7
-      160 CAPTURE                          VAL R21
-      161 CAPTURE                          VAL R14
-      162 SETTABLEKS                       R22 R21 K35 ["new"]
-      164 DUPCLOSURE                       R22 K36 [PROTO_7]
-      165 CAPTURE                          VAL R21
-      166 SETTABLEKS                       R22 R21 K37 ["mock"]
-      168 DUPCLOSURE                       R22 K38 [PROTO_8]
-      169 CAPTURE                          VAL R8
-      170 SETTABLEKS                       R22 R21 K39 ["destroy"]
-      172 DUPCLOSURE                       R22 K40 [PROTO_12]
-      173 CAPTURE                          VAL R14
-      174 CAPTURE                          VAL R19
-      175 SETTABLEKS                       R22 R21 K41 ["_connectViewportDragEvents"]
-      177 DUPCLOSURE                       R22 K42 [PROTO_13]
-      178 SETTABLEKS                       R22 R21 K43 ["getPlugin"]
-      180 DUPCLOSURE                       R22 K44 [PROTO_18]
-      181 CAPTURE                          VAL R9
-      182 CAPTURE                          VAL R20
-      183 SETTABLEKS                       R22 R21 K45 ["_registerMouseTrackerAsync"]
-      185 DUPCLOSURE                       R22 K46 [PROTO_20]
-      186 CAPTURE                          VAL R9
-      187 SETTABLEKS                       R22 R21 K47 ["_registerWidgetAsync"]
-      189 DUPCLOSURE                       R22 K48 [PROTO_22]
-      190 CAPTURE                          VAL R9
-      191 SETTABLEKS                       R22 R21 K49 ["_deregisterWidgetAsync"]
-      193 DUPCLOSURE                       R22 K50 [PROTO_23]
-      194 SETTABLEKS                       R22 R21 K51 ["_registerMod"]
-      196 DUPCLOSURE                       R22 K52 [PROTO_24]
-      197 SETTABLEKS                       R22 R21 K53 ["getMousePosition"]
-      199 DUPCLOSURE                       R22 K54 [PROTO_25]
-      200 SETTABLEKS                       R22 R21 K55 ["_isArrowKey"]
-      202 DUPCLOSURE                       R22 K56 [PROTO_26]
-      203 CAPTURE                          VAL R16
-      204 SETTABLEKS                       R22 R21 K57 ["_handleBrowserArrowInput"]
-      206 DUPCLOSURE                       R22 K58 [PROTO_27]
-      207 SETTABLEKS                       R22 R21 K59 ["_toggleDetailsDrawer"]
-      209 DUPCLOSURE                       R22 K60 [PROTO_28]
-      210 CAPTURE                          VAL R12
-      211 SETTABLEKS                       R22 R21 K61 ["_toggleDrawerAudioPlayback"]
-      213 DUPCLOSURE                       R22 K62 [PROTO_29]
-      214 CAPTURE                          VAL R16
-      215 CAPTURE                          VAL R17
-      216 SETTABLEKS                       R22 R21 K63 ["handleKeyDown"]
-      218 DUPCLOSURE                       R22 K64 [PROTO_30]
-      219 SETTABLEKS                       R22 R21 K65 ["handleKeyUp"]
-      221 DUPCLOSURE                       R22 K66 [PROTO_31]
-      222 SETTABLEKS                       R22 R21 K67 ["_checkBrowserDoubleClick"]
-      224 DUPCLOSURE                       R22 K68 [PROTO_32]
-      225 SETTABLEKS                       R22 R21 K69 ["_handleBrowserDoubleClick"]
-      227 DUPCLOSURE                       R22 K70 [PROTO_33]
-      228 SETTABLEKS                       R22 R21 K71 ["_waitForSelectionDoubleClick"]
-      230 DUPCLOSURE                       R22 K72 [PROTO_34]
-      231 CAPTURE                          VAL R16
-      232 SETTABLEKS                       R22 R21 K73 ["handleMouse1Click"]
-      234 DUPCLOSURE                       R22 K74 [PROTO_35]
-      235 CAPTURE                          VAL R16
-      236 SETTABLEKS                       R22 R21 K75 ["handleMouse1Down"]
-      238 DUPCLOSURE                       R22 K76 [PROTO_36]
-      239 CAPTURE                          VAL R16
-      240 SETTABLEKS                       R22 R21 K77 ["handleMouse1Up"]
-      242 DUPCLOSURE                       R22 K78 [PROTO_37]
-      243 CAPTURE                          VAL R16
-      244 SETTABLEKS                       R22 R21 K79 ["handleMouse2Click"]
-      246 DUPCLOSURE                       R22 K80 [PROTO_38]
-      247 SETTABLEKS                       R22 R21 K81 ["isMouse1Down"]
-      249 DUPCLOSURE                       R22 K82 [PROTO_39]
-      250 SETTABLEKS                       R22 R21 K83 ["isDragging"]
-      252 DUPCLOSURE                       R22 K84 [PROTO_40]
-      253 SETTABLEKS                       R22 R21 K85 ["getLastZoneClicked"]
-      255 DUPCLOSURE                       R22 K86 [PROTO_41]
-      256 SETTABLEKS                       R22 R21 K87 ["getDragInfo"]
-      258 DUPCLOSURE                       R22 K88 [PROTO_42]
-      259 SETTABLEKS                       R22 R21 K89 ["_isValidSidebarDrag"]
-      261 DUPCLOSURE                       R22 K90 [PROTO_43]
-      262 CAPTURE                          VAL R16
-      263 CAPTURE                          VAL R2
-      264 SETTABLEKS                       R22 R21 K91 ["_isValidBrowserDrag"]
-      266 DUPCLOSURE                       R22 K92 [PROTO_44]
-      267 CAPTURE                          VAL R2
-      268 CAPTURE                          VAL R16
-      269 CAPTURE                          VAL R14
-      270 SETTABLEKS                       R22 R21 K93 ["isValidDragForTarget"]
-      272 DUPCLOSURE                       R22 K94 [PROTO_45]
-      273 SETTABLEKS                       R22 R21 K95 ["setInvalidDragHoverPosition"]
-      275 DUPCLOSURE                       R22 K96 [PROTO_46]
-      276 SETTABLEKS                       R22 R21 K97 ["getInvalidDragHoverPosition"]
-      278 DUPCLOSURE                       R22 K98 [PROTO_47]
-      279 CAPTURE                          VAL R20
-      280 CAPTURE                          VAL R16
-      281 CAPTURE                          VAL R14
-      282 CAPTURE                          VAL R17
-      283 CAPTURE                          VAL R11
-      284 CAPTURE                          VAL R18
-      285 CAPTURE                          VAL R10
-      286 CAPTURE                          VAL R15
-      287 SETTABLEKS                       R22 R21 K99 ["_updateDrag"]
-      289 RETURN                           R21 1
+      152 GETIMPORT                        R21 K5 [require]
+      154 GETTABLEKS                       R22 R0 K16 ["Src"]
+      156 GETTABLEKS                       R22 R22 K13 ["Util"]
+      158 GETTABLEKS                       R22 R22 K32 ["isAudioPreviewable"]
+      160 CALL                             R21 1 1
+      161 GETIMPORT                        R22 K5 [require]
+      163 GETTABLEKS                       R23 R0 K16 ["Src"]
+      165 GETTABLEKS                       R23 R23 K13 ["Util"]
+      167 GETTABLEKS                       R23 R23 K33 ["logIfDebug"]
+      169 CALL                             R22 1 1
+      170 LOADK                            R25 K34 ["Input"]
+      171 NAMECALL                         R23 R5 K35 ["extend"]
+      173 CALL                             R23 2 1
+      174 DUPCLOSURE                       R24 K36 [PROTO_6]
+      175 CAPTURE                          VAL R9
+      176 CAPTURE                          VAL R6
+      177 CAPTURE                          VAL R7
+      178 CAPTURE                          VAL R23
+      179 CAPTURE                          VAL R22
+      180 SETTABLEKS                       R24 R23 K37 ["new"]
+      182 DUPCLOSURE                       R24 K38 [PROTO_7]
+      183 CAPTURE                          VAL R23
+      184 SETTABLEKS                       R24 R23 K39 ["mock"]
+      186 DUPCLOSURE                       R24 K40 [PROTO_8]
+      187 CAPTURE                          VAL R12
+      188 SETTABLEKS                       R24 R23 K41 ["destroy"]
+      190 DUPCLOSURE                       R24 K42 [PROTO_12]
+      191 CAPTURE                          VAL R22
+      192 CAPTURE                          VAL R19
+      193 SETTABLEKS                       R24 R23 K43 ["_connectViewportDragEvents"]
+      195 DUPCLOSURE                       R24 K44 [PROTO_13]
+      196 SETTABLEKS                       R24 R23 K45 ["getPlugin"]
+      198 DUPCLOSURE                       R24 K46 [PROTO_18]
+      199 CAPTURE                          VAL R8
+      200 CAPTURE                          VAL R20
+      201 SETTABLEKS                       R24 R23 K47 ["_registerMouseTrackerAsync"]
+      203 DUPCLOSURE                       R24 K48 [PROTO_20]
+      204 CAPTURE                          VAL R8
+      205 SETTABLEKS                       R24 R23 K49 ["_registerWidgetAsync"]
+      207 DUPCLOSURE                       R24 K50 [PROTO_22]
+      208 CAPTURE                          VAL R8
+      209 SETTABLEKS                       R24 R23 K51 ["_deregisterWidgetAsync"]
+      211 DUPCLOSURE                       R24 K52 [PROTO_23]
+      212 SETTABLEKS                       R24 R23 K53 ["_registerMod"]
+      214 DUPCLOSURE                       R24 K54 [PROTO_24]
+      215 SETTABLEKS                       R24 R23 K55 ["getMousePosition"]
+      217 DUPCLOSURE                       R24 K56 [PROTO_25]
+      218 SETTABLEKS                       R24 R23 K57 ["_isArrowKey"]
+      220 DUPCLOSURE                       R24 K58 [PROTO_26]
+      221 CAPTURE                          VAL R11
+      222 SETTABLEKS                       R24 R23 K59 ["_handleBrowserArrowInput"]
+      224 DUPCLOSURE                       R24 K60 [PROTO_27]
+      225 SETTABLEKS                       R24 R23 K61 ["_toggleDetailsDrawer"]
+      227 DUPCLOSURE                       R24 K62 [PROTO_28]
+      228 CAPTURE                          VAL R21
+      229 SETTABLEKS                       R24 R23 K63 ["_toggleDrawerAudioPlayback"]
+      231 DUPCLOSURE                       R24 K64 [PROTO_29]
+      232 CAPTURE                          VAL R11
+      233 CAPTURE                          VAL R16
+      234 SETTABLEKS                       R24 R23 K65 ["handleKeyDown"]
+      236 DUPCLOSURE                       R24 K66 [PROTO_30]
+      237 SETTABLEKS                       R24 R23 K67 ["handleKeyUp"]
+      239 DUPCLOSURE                       R24 K68 [PROTO_31]
+      240 SETTABLEKS                       R24 R23 K69 ["_checkBrowserDoubleClick"]
+      242 DUPCLOSURE                       R24 K70 [PROTO_32]
+      243 SETTABLEKS                       R24 R23 K71 ["_handleBrowserDoubleClickAsync"]
+      245 DUPCLOSURE                       R24 K72 [PROTO_33]
+      246 SETTABLEKS                       R24 R23 K73 ["_waitForSelectionDoubleClickAsync"]
+      248 DUPCLOSURE                       R24 K74 [PROTO_34]
+      249 CAPTURE                          VAL R11
+      250 SETTABLEKS                       R24 R23 K75 ["handleMouse1Click"]
+      252 DUPCLOSURE                       R24 K76 [PROTO_35]
+      253 CAPTURE                          VAL R11
+      254 SETTABLEKS                       R24 R23 K77 ["handleMouse1Down"]
+      256 DUPCLOSURE                       R24 K78 [PROTO_36]
+      257 CAPTURE                          VAL R11
+      258 SETTABLEKS                       R24 R23 K79 ["handleMouse1Up"]
+      260 DUPCLOSURE                       R24 K80 [PROTO_37]
+      261 CAPTURE                          VAL R11
+      262 SETTABLEKS                       R24 R23 K81 ["handleMouse2Click"]
+      264 DUPCLOSURE                       R24 K82 [PROTO_38]
+      265 SETTABLEKS                       R24 R23 K83 ["isMouse1Down"]
+      267 DUPCLOSURE                       R24 K84 [PROTO_39]
+      268 SETTABLEKS                       R24 R23 K85 ["isDragging"]
+      270 DUPCLOSURE                       R24 K86 [PROTO_40]
+      271 SETTABLEKS                       R24 R23 K87 ["getLastZoneClicked"]
+      273 DUPCLOSURE                       R24 K88 [PROTO_41]
+      274 SETTABLEKS                       R24 R23 K89 ["getDragInfo"]
+      276 DUPCLOSURE                       R24 K90 [PROTO_42]
+      277 SETTABLEKS                       R24 R23 K91 ["_isValidSidebarDrag"]
+      279 DUPCLOSURE                       R24 K92 [PROTO_43]
+      280 CAPTURE                          VAL R11
+      281 CAPTURE                          VAL R2
+      282 SETTABLEKS                       R24 R23 K93 ["_isValidBrowserDrag"]
+      284 DUPCLOSURE                       R24 K94 [PROTO_44]
+      285 CAPTURE                          VAL R15
+      286 CAPTURE                          VAL R18
+      287 CAPTURE                          VAL R11
+      288 SETTABLEKS                       R24 R23 K95 ["isAddToExperienceDrag"]
+      290 DUPCLOSURE                       R24 K96 [PROTO_45]
+      291 CAPTURE                          VAL R2
+      292 CAPTURE                          VAL R11
+      293 CAPTURE                          VAL R22
+      294 SETTABLEKS                       R24 R23 K97 ["isValidDragForTarget"]
+      296 DUPCLOSURE                       R24 K98 [PROTO_46]
+      297 SETTABLEKS                       R24 R23 K99 ["setInvalidDragHoverPosition"]
+      299 DUPCLOSURE                       R24 K100 [PROTO_47]
+      300 SETTABLEKS                       R24 R23 K101 ["getInvalidDragHoverPosition"]
+      302 DUPCLOSURE                       R24 K102 [PROTO_48]
+      303 CAPTURE                          VAL R20
+      304 CAPTURE                          VAL R11
+      305 CAPTURE                          VAL R22
+      306 CAPTURE                          VAL R16
+      307 CAPTURE                          VAL R14
+      308 CAPTURE                          VAL R17
+      309 CAPTURE                          VAL R13
+      310 CAPTURE                          VAL R10
+      311 SETTABLEKS                       R24 R23 K103 ["_updateDrag"]
+      313 RETURN                           R23 1

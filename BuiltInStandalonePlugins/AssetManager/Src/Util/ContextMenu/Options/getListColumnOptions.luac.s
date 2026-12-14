@@ -76,12 +76,12 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Src"]
-       18 GETTABLEKS                       R3 R3 K8 ["Util"]
-       20 GETTABLEKS                       R3 R3 K9 ["Images"]
+       11 GETTABLEKS                       R2 R2 K7 ["Util"]
+       13 GETTABLEKS                       R2 R2 K8 ["Images"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K6 ["Src"]
+       20 GETTABLEKS                       R3 R3 K9 ["Types"]
        22 CALL                             R2 1 1
        23 GETIMPORT                        R3 K5 [require]
        25 GETTABLEKS                       R4 R0 K6 ["Src"]
@@ -89,45 +89,49 @@ MAIN:
        29 GETTABLEKS                       R4 R4 K11 ["getFFlagAmrEnableVersioning"]
        31 CALL                             R3 1 1
        32 NEWTABLE                         R4 8 0
-       34 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
+       34 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
        36 GETTABLEKS                       R5 R5 K13 ["DisplayName"]
        38 LOADB                            R6 1
        39 SETTABLE                         R6 R4 R5
-       40 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
+       40 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
        42 GETTABLEKS                       R5 R5 K14 ["ModerationStatus"]
        44 LOADB                            R6 1
        45 SETTABLE                         R6 R4 R5
-       46 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
+       46 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
        48 GETTABLEKS                       R5 R5 K15 ["DraftStatus"]
        50 LOADB                            R6 1
        51 SETTABLE                         R6 R4 R5
-       52 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
+       52 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
        54 GETTABLEKS                       R5 R5 K16 ["IsPackage"]
        56 LOADB                            R6 1
        57 SETTABLE                         R6 R4 R5
-       58 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
+       58 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
        60 GETTABLEKS                       R5 R5 K17 ["Archived"]
        62 LOADB                            R6 1
        63 SETTABLE                         R6 R4 R5
-       64 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
+       64 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
        66 GETTABLEKS                       R5 R5 K18 ["Path"]
        68 LOADB                            R6 1
        69 SETTABLE                         R6 R4 R5
-       70 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
-       72 GETTABLEKS                       R5 R5 K19 ["SearchRank"]
+       70 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
+       72 GETTABLEKS                       R5 R5 K19 ["BranchSourcePlaceId"]
        74 LOADB                            R6 1
        75 SETTABLE                         R6 R4 R5
-       76 MOVE                             R5 R3
-       77 CALL                             R5 0 1
-       78 JUMPIF                           R5 ; [+6]
-       79 GETTABLEKS                       R5 R1 K12 ["AssetInfoField"]
-       81 GETTABLEKS                       R5 R5 K20 ["VersionNumber"]
-       83 LOADB                            R6 1
-       84 SETTABLE                         R6 R4 R5
-       85 DUPCLOSURE                       R5 K21 [PROTO_0]
-       86 CAPTURE                          VAL R4
-       87 DUPCLOSURE                       R6 K22 [PROTO_4]
-       88 CAPTURE                          VAL R1
-       89 CAPTURE                          VAL R4
-       90 CAPTURE                          VAL R2
-       91 RETURN                           R6 1
+       76 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
+       78 GETTABLEKS                       R5 R5 K20 ["SearchRank"]
+       80 LOADB                            R6 1
+       81 SETTABLE                         R6 R4 R5
+       82 MOVE                             R5 R3
+       83 CALL                             R5 0 1
+       84 JUMPIF                           R5 ; [+6]
+       85 GETTABLEKS                       R5 R2 K12 ["AssetInfoField"]
+       87 GETTABLEKS                       R5 R5 K21 ["VersionNumber"]
+       89 LOADB                            R6 1
+       90 SETTABLE                         R6 R4 R5
+       91 DUPCLOSURE                       R5 K22 [PROTO_0]
+       92 CAPTURE                          VAL R4
+       93 DUPCLOSURE                       R6 K23 [PROTO_4]
+       94 CAPTURE                          VAL R2
+       95 CAPTURE                          VAL R4
+       96 CAPTURE                          VAL R1
+       97 RETURN                           R6 1

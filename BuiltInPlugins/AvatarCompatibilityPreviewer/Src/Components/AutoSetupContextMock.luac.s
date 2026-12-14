@@ -222,64 +222,68 @@ PROTO_11:
        68 RETURN                           R7 -1
 
 PROTO_12:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["onAutoSetup"]
-        3 CALL                             R0 0 0
-        4 GETUPVAL                         R0 0
-        5 GETTABLEKS                       R0 R0 K1 ["signal"]
-        7 JUMPIFEQKNIL                     R0 ; [+7]
-        9 GETUPVAL                         R0 0
-       10 GETTABLEKS                       R0 R0 K1 ["signal"]
-       12 NAMECALL                         R0 R0 K2 ["Wait"]
-       14 CALL                             R0 1 0
-       15 GETUPVAL                         R0 0
-       16 GETTABLEKS                       R0 R0 K3 ["result"]
-       18 RETURN                           R0 1
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["onAutoSetup"]
+        3 MOVE                             R2 R0
+        4 CALL                             R1 1 0
+        5 GETUPVAL                         R1 0
+        6 GETTABLEKS                       R1 R1 K1 ["signal"]
+        8 JUMPIFEQKNIL                     R1 ; [+7]
+       10 GETUPVAL                         R1 0
+       11 GETTABLEKS                       R1 R1 K1 ["signal"]
+       13 NAMECALL                         R1 R1 K2 ["Wait"]
+       15 CALL                             R1 1 0
+       16 GETUPVAL                         R1 0
+       17 GETTABLEKS                       R1 R1 K3 ["result"]
+       19 RETURN                           R1 1
 
 PROTO_13:
-        0 GETUPVAL                         R4 0
-        1 GETTABLEKS                       R4 R4 K0 ["onAutoSetup"]
-        3 CALL                             R4 0 0
-        4 GETUPVAL                         R4 0
-        5 GETTABLEKS                       R4 R4 K1 ["signal"]
-        7 JUMPIFEQKNIL                     R4 ; [+7]
-        9 GETUPVAL                         R4 0
-       10 GETTABLEKS                       R4 R4 K1 ["signal"]
-       12 NAMECALL                         R4 R4 K2 ["Wait"]
-       14 CALL                             R4 1 0
-       15 GETUPVAL                         R3 0
-       16 GETTABLEKS                       R3 R3 K3 ["result"]
-       18 RETURN                           R3 1
-
-PROTO_14:
         0 GETUPVAL                         R5 0
         1 GETTABLEKS                       R5 R5 K0 ["onAutoSetup"]
-        3 CALL                             R5 0 0
-        4 GETUPVAL                         R5 0
-        5 GETTABLEKS                       R5 R5 K1 ["signal"]
-        7 JUMPIFEQKNIL                     R5 ; [+7]
-        9 GETUPVAL                         R5 0
-       10 GETTABLEKS                       R5 R5 K1 ["signal"]
-       12 NAMECALL                         R5 R5 K2 ["Wait"]
-       14 CALL                             R5 1 0
-       15 GETUPVAL                         R4 0
-       16 GETTABLEKS                       R4 R4 K3 ["result"]
-       18 RETURN                           R4 1
+        3 MOVE                             R6 R3
+        4 CALL                             R5 1 0
+        5 GETUPVAL                         R5 0
+        6 GETTABLEKS                       R5 R5 K1 ["signal"]
+        8 JUMPIFEQKNIL                     R5 ; [+7]
+       10 GETUPVAL                         R5 0
+       11 GETTABLEKS                       R5 R5 K1 ["signal"]
+       13 NAMECALL                         R5 R5 K2 ["Wait"]
+       15 CALL                             R5 1 0
+       16 GETUPVAL                         R4 0
+       17 GETTABLEKS                       R4 R4 K3 ["result"]
+       19 RETURN                           R4 1
+
+PROTO_14:
+        0 GETUPVAL                         R6 0
+        1 GETTABLEKS                       R6 R6 K0 ["onAutoSetup"]
+        3 MOVE                             R7 R4
+        4 CALL                             R6 1 0
+        5 GETUPVAL                         R6 0
+        6 GETTABLEKS                       R6 R6 K1 ["signal"]
+        8 JUMPIFEQKNIL                     R6 ; [+7]
+       10 GETUPVAL                         R6 0
+       11 GETTABLEKS                       R6 R6 K1 ["signal"]
+       13 NAMECALL                         R6 R6 K2 ["Wait"]
+       15 CALL                             R6 1 0
+       16 GETUPVAL                         R5 0
+       17 GETTABLEKS                       R5 R5 K3 ["result"]
+       19 RETURN                           R5 1
 
 PROTO_15:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["onAutoSetup"]
-        3 CALL                             R3 0 0
-        4 GETUPVAL                         R3 0
-        5 GETTABLEKS                       R3 R3 K1 ["signal"]
-        7 JUMPIFEQKNIL                     R3 ; [+7]
-        9 GETUPVAL                         R3 0
-       10 GETTABLEKS                       R3 R3 K1 ["signal"]
-       12 NAMECALL                         R3 R3 K2 ["Wait"]
-       14 CALL                             R3 1 0
-       15 GETUPVAL                         R2 0
-       16 GETTABLEKS                       R2 R2 K3 ["result"]
-       18 RETURN                           R2 1
+        3 LOADNIL                          R4
+        4 CALL                             R3 1 0
+        5 GETUPVAL                         R3 0
+        6 GETTABLEKS                       R3 R3 K1 ["signal"]
+        8 JUMPIFEQKNIL                     R3 ; [+7]
+       10 GETUPVAL                         R3 0
+       11 GETTABLEKS                       R3 R3 K1 ["signal"]
+       13 NAMECALL                         R3 R3 K2 ["Wait"]
+       15 CALL                             R3 1 0
+       16 GETUPVAL                         R2 0
+       17 GETTABLEKS                       R2 R2 K3 ["result"]
+       19 RETURN                           R2 1
 
 PROTO_16:
         0 LOADK                            R1 K0 ["SERIALIZED_MODEL_DUMMY"]

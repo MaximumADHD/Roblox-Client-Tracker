@@ -142,53 +142,39 @@ MAIN:
        56 CALL                             R6 1 1
        57 GETIMPORT                        R7 K5 [require]
        59 GETTABLEKS                       R8 R0 K9 ["Src"]
-       61 GETTABLEKS                       R8 R8 K16 ["Flags"]
-       63 GETTABLEKS                       R8 R8 K17 ["getFFlagAvatarPreviewerLookComposer"]
+       61 GETTABLEKS                       R8 R8 K16 ["Util"]
+       63 GETTABLEKS                       R8 R8 K17 ["Constants"]
        65 CALL                             R7 1 1
        66 GETIMPORT                        R8 K5 [require]
        68 GETTABLEKS                       R9 R0 K9 ["Src"]
-       70 GETTABLEKS                       R9 R9 K18 ["Util"]
-       72 GETTABLEKS                       R9 R9 K19 ["Constants"]
+       70 GETTABLEKS                       R9 R9 K16 ["Util"]
+       72 GETTABLEKS                       R9 R9 K18 ["EquipmentStateContext"]
        74 CALL                             R8 1 1
        75 GETIMPORT                        R9 K5 [require]
-       77 GETTABLEKS                       R10 R0 K9 ["Src"]
-       79 GETTABLEKS                       R10 R10 K18 ["Util"]
-       81 GETTABLEKS                       R10 R10 K20 ["EquipmentStateContext"]
+       77 GETIMPORT                        R10 K1 [script]
+       79 GETTABLEKS                       R10 R10 K19 ["Parent"]
+       81 GETTABLEKS                       R10 R10 K20 ["StageType"]
        83 CALL                             R9 1 1
-       84 GETIMPORT                        R10 K5 [require]
-       86 GETIMPORT                        R11 K1 [script]
-       88 GETTABLEKS                       R11 R11 K21 ["Parent"]
-       90 GETTABLEKS                       R11 R11 K22 ["StageType"]
-       92 CALL                             R10 1 1
-       93 GETTABLEKS                       R11 R1 K23 ["ContextServices"]
-       95 GETTABLEKS                       R11 R11 K24 ["Localization"]
-       97 DUPTABLE                         R12 K28 [{"tabs", "render", "getPreviewCameraModifications"}]
-       98 MOVE                             R14 R7
-       99 CALL                             R14 0 1
-      100 JUMPIFNOT                        R14 ; [+9]
-      101 NEWTABLE                         R13 0 4
-      103 LOADK                            R14 K29 ["animations_face"]
-      104 LOADK                            R15 K30 ["body_face"]
-      105 LOADK                            R16 K31 ["makeup"]
-      106 LOADK                            R17 K32 ["accessories_face"]
-      107 SETLIST                          R13 R14 4 [1]
-      109 JUMP                             ; [+7]
-      110 NEWTABLE                         R13 0 3
-      112 LOADK                            R14 K29 ["animations_face"]
-      113 LOADK                            R15 K32 ["accessories_face"]
-      114 LOADK                            R16 K31 ["makeup"]
-      115 SETLIST                          R13 R14 3 [1]
-      117 SETTABLEKS                       R13 R12 K25 ["tabs"]
-      119 DUPCLOSURE                       R13 K33 [PROTO_0]
-      120 CAPTURE                          VAL R11
-      121 CAPTURE                          VAL R2
-      122 CAPTURE                          VAL R9
-      123 CAPTURE                          VAL R6
-      124 CAPTURE                          VAL R8
-      125 CAPTURE                          VAL R5
-      126 CAPTURE                          VAL R3
-      127 CAPTURE                          VAL R4
-      128 SETTABLEKS                       R13 R12 K26 ["render"]
-      130 DUPCLOSURE                       R13 K34 [PROTO_1]
-      131 SETTABLEKS                       R13 R12 K27 ["getPreviewCameraModifications"]
-      133 RETURN                           R12 1
+       84 GETTABLEKS                       R10 R1 K21 ["ContextServices"]
+       86 GETTABLEKS                       R10 R10 K22 ["Localization"]
+       88 DUPTABLE                         R11 K26 [{"tabs", "render", "getPreviewCameraModifications"}]
+       89 NEWTABLE                         R12 0 4
+       91 LOADK                            R13 K27 ["animations_face"]
+       92 LOADK                            R14 K28 ["body_face"]
+       93 LOADK                            R15 K29 ["makeup"]
+       94 LOADK                            R16 K30 ["accessories_face"]
+       95 SETLIST                          R12 R13 4 [1]
+       97 SETTABLEKS                       R12 R11 K23 ["tabs"]
+       99 DUPCLOSURE                       R12 K31 [PROTO_0]
+      100 CAPTURE                          VAL R10
+      101 CAPTURE                          VAL R2
+      102 CAPTURE                          VAL R8
+      103 CAPTURE                          VAL R6
+      104 CAPTURE                          VAL R7
+      105 CAPTURE                          VAL R5
+      106 CAPTURE                          VAL R3
+      107 CAPTURE                          VAL R4
+      108 SETTABLEKS                       R12 R11 K24 ["render"]
+      110 DUPCLOSURE                       R12 K32 [PROTO_1]
+      111 SETTABLEKS                       R12 R11 K25 ["getPreviewCameraModifications"]
+      113 RETURN                           R11 1

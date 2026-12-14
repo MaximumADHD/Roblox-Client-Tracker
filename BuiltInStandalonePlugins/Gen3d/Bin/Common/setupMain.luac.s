@@ -66,75 +66,71 @@ PROTO_1:
        84 SETTABLEKS                       R8 R13 K18 ["Networking"]
        86 CALL                             R11 2 1
        87 SETTABLEKS                       R11 R10 K12 ["Texture"]
-       89 GETUPVAL                         R11 2
-       90 GETTABLEKS                       R11 R11 K22 ["getFFlagGen3dSceneGenSurface"]
-       92 CALL                             R11 0 1
-       93 JUMPIFNOT                        R11 ; [+33]
-       94 GETTABLEKS                       R11 R3 K14 ["createElement"]
-       96 MOVE                             R12 R6
-       97 DUPTABLE                         R13 K19 [{"Plugin", "PluginLoaderContext", "ToggleActionTriggered", "Networking"}]
-       98 SETTABLEKS                       R0 R13 K15 ["Plugin"]
-      100 GETUPVAL                         R15 2
-      101 GETTABLEKS                       R15 R15 K20 ["getFFlagGen3dUseActionsDirectly"]
-      103 CALL                             R15 0 1
-      104 JUMPIFNOT                        R15 ; [+2]
-      105 LOADNIL                          R14
-      106 JUMP                             ; [+1]
-      107 MOVE                             R14 R1
-      108 SETTABLEKS                       R14 R13 K16 ["PluginLoaderContext"]
-      110 GETUPVAL                         R15 2
-      111 GETTABLEKS                       R15 R15 K20 ["getFFlagGen3dUseActionsDirectly"]
-      113 CALL                             R15 0 1
-      114 JUMPIFNOT                        R15 ; [+4]
-      115 GETTABLEKS                       R15 R2 K23 ["ToggleSceneGen"]
-      117 GETTABLE                         R14 R9 R15
-      118 JUMP                             ; [+1]
-      119 LOADNIL                          R14
-      120 SETTABLEKS                       R14 R13 K17 ["ToggleActionTriggered"]
-      122 SETTABLEKS                       R8 R13 K18 ["Networking"]
-      124 CALL                             R11 2 1
-      125 SETTABLEKS                       R11 R10 K24 ["SceneGen"]
-      127 GETUPVAL                         R12 2
-      128 GETTABLEKS                       R12 R12 K20 ["getFFlagGen3dUseActionsDirectly"]
-      130 CALL                             R12 0 1
-      131 JUMPIFNOT                        R12 ; [+4]
-      132 GETTABLEKS                       R12 R2 K25 ["Generate"]
-      134 GETTABLE                         R11 R9 R12
-      135 JUMP                             ; [+1]
-      136 LOADNIL                          R11
-      137 GETUPVAL                         R12 2
-      138 GETTABLEKS                       R12 R12 K26 ["getFFlagGen3dMeshGen"]
-      140 CALL                             R12 0 1
-      141 JUMPIFNOT                        R12 ; [+14]
-      142 JUMPIFNOT                        R11 ; [+13]
-      143 GETTABLEKS                       R12 R3 K14 ["createElement"]
-      145 MOVE                             R13 R7
-      146 DUPTABLE                         R14 K28 [{"Plugin", "MeshGenActionTriggered", "Networking"}]
-      147 SETTABLEKS                       R0 R14 K15 ["Plugin"]
-      149 SETTABLEKS                       R11 R14 K27 ["MeshGenActionTriggered"]
-      151 SETTABLEKS                       R8 R14 K18 ["Networking"]
-      153 CALL                             R12 2 1
-      154 SETTABLEKS                       R12 R10 K29 ["MeshGen"]
-      156 GETTABLEKS                       R12 R3 K14 ["createElement"]
-      158 GETTABLEKS                       R13 R3 K30 ["Fragment"]
-      160 LOADNIL                          R14
-      161 MOVE                             R15 R10
-      162 CALL                             R12 3 1
-      163 GETIMPORT                        R13 K33 [Instance.new]
-      165 LOADK                            R14 K34 ["Frame"]
-      166 CALL                             R13 1 1
-      167 GETTABLEKS                       R14 R4 K35 ["createRoot"]
-      169 MOVE                             R15 R13
-      170 CALL                             R14 1 1
-      171 MOVE                             R17 R12
-      172 NAMECALL                         R15 R14 K36 ["render"]
-      174 CALL                             R15 2 0
-      175 GETTABLEKS                       R15 R0 K37 ["Unloading"]
-      177 NEWCLOSURE                       R17 P0
-      178 CAPTURE                          VAL R14
-      179 NAMECALL                         R15 R15 K38 ["Connect"]
-      181 CALL                             R15 2 0
-      182 RETURN                           R0 0
+       89 GETTABLEKS                       R11 R3 K14 ["createElement"]
+       91 MOVE                             R12 R6
+       92 DUPTABLE                         R13 K19 [{"Plugin", "PluginLoaderContext", "ToggleActionTriggered", "Networking"}]
+       93 SETTABLEKS                       R0 R13 K15 ["Plugin"]
+       95 GETUPVAL                         R15 2
+       96 GETTABLEKS                       R15 R15 K20 ["getFFlagGen3dUseActionsDirectly"]
+       98 CALL                             R15 0 1
+       99 JUMPIFNOT                        R15 ; [+2]
+      100 LOADNIL                          R14
+      101 JUMP                             ; [+1]
+      102 MOVE                             R14 R1
+      103 SETTABLEKS                       R14 R13 K16 ["PluginLoaderContext"]
+      105 GETUPVAL                         R15 2
+      106 GETTABLEKS                       R15 R15 K20 ["getFFlagGen3dUseActionsDirectly"]
+      108 CALL                             R15 0 1
+      109 JUMPIFNOT                        R15 ; [+4]
+      110 GETTABLEKS                       R15 R2 K22 ["ToggleSceneGen"]
+      112 GETTABLE                         R14 R9 R15
+      113 JUMP                             ; [+1]
+      114 LOADNIL                          R14
+      115 SETTABLEKS                       R14 R13 K17 ["ToggleActionTriggered"]
+      117 SETTABLEKS                       R8 R13 K18 ["Networking"]
+      119 CALL                             R11 2 1
+      120 SETTABLEKS                       R11 R10 K23 ["SceneGen"]
+      122 GETUPVAL                         R12 2
+      123 GETTABLEKS                       R12 R12 K20 ["getFFlagGen3dUseActionsDirectly"]
+      125 CALL                             R12 0 1
+      126 JUMPIFNOT                        R12 ; [+4]
+      127 GETTABLEKS                       R12 R2 K24 ["Generate"]
+      129 GETTABLE                         R11 R9 R12
+      130 JUMP                             ; [+1]
+      131 LOADNIL                          R11
+      132 GETUPVAL                         R12 2
+      133 GETTABLEKS                       R12 R12 K25 ["getFFlagGen3dMeshGen"]
+      135 CALL                             R12 0 1
+      136 JUMPIFNOT                        R12 ; [+14]
+      137 JUMPIFNOT                        R11 ; [+13]
+      138 GETTABLEKS                       R12 R3 K14 ["createElement"]
+      140 MOVE                             R13 R7
+      141 DUPTABLE                         R14 K27 [{"Plugin", "MeshGenActionTriggered", "Networking"}]
+      142 SETTABLEKS                       R0 R14 K15 ["Plugin"]
+      144 SETTABLEKS                       R11 R14 K26 ["MeshGenActionTriggered"]
+      146 SETTABLEKS                       R8 R14 K18 ["Networking"]
+      148 CALL                             R12 2 1
+      149 SETTABLEKS                       R12 R10 K28 ["MeshGen"]
+      151 GETTABLEKS                       R12 R3 K14 ["createElement"]
+      153 GETTABLEKS                       R13 R3 K29 ["Fragment"]
+      155 LOADNIL                          R14
+      156 MOVE                             R15 R10
+      157 CALL                             R12 3 1
+      158 GETIMPORT                        R13 K32 [Instance.new]
+      160 LOADK                            R14 K33 ["Frame"]
+      161 CALL                             R13 1 1
+      162 GETTABLEKS                       R14 R4 K34 ["createRoot"]
+      164 MOVE                             R15 R13
+      165 CALL                             R14 1 1
+      166 MOVE                             R17 R12
+      167 NAMECALL                         R15 R14 K35 ["render"]
+      169 CALL                             R15 2 0
+      170 GETTABLEKS                       R15 R0 K36 ["Unloading"]
+      172 NEWCLOSURE                       R17 P0
+      173 CAPTURE                          VAL R14
+      174 NAMECALL                         R15 R15 K37 ["Connect"]
+      176 CALL                             R15 2 0
+      177 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

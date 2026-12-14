@@ -55,55 +55,52 @@ PROTO_1:
        60 SETTABLEKS                       R3 R0 K12 ["_initialWorldCFrame"]
        62 GETIMPORT                        R3 K9 [CFrame.identity]
        64 GETTABLEKS                       R4 R0 K14 ["_hrd"]
-       66 JUMPIFNOT                        R4 ; [+63]
-       67 GETUPVAL                         R4 1
-       68 CALL                             R4 0 1
-       69 JUMPIFNOT                        R4 ; [+26]
-       70 GETTABLEKS                       R4 R0 K14 ["_hrd"]
-       72 LOADK                            R6 K15 ["DigitsRigDescription"]
-       73 NAMECALL                         R4 R4 K16 ["IsA"]
-       75 CALL                             R4 2 1
-       76 JUMPIFNOT                        R4 ; [+19]
-       77 GETTABLEKS                       R4 R0 K14 ["_hrd"]
-       79 GETUPVAL                         R5 2
-       80 GETTABLEKS                       R5 R5 K17 ["getRigLabelForJoint"]
-       82 MOVE                             R6 R4
-       83 GETTABLEKS                       R7 R0 K6 ["_initialJoint"]
-       85 CALL                             R5 2 1
-       86 JUMPIFNOT                        R5 ; [+43]
-       87 MOVE                             R8 R5
-       88 NAMECALL                         R6 R4 K18 ["GetTposeAdjustment"]
-       90 CALL                             R6 2 1
-       91 JUMPIF                           R6 ; [+2]
-       92 GETIMPORT                        R6 K9 [CFrame.identity]
-       94 MOVE                             R3 R6
-       95 JUMP                             ; [+34]
-       96 GETTABLEKS                       R4 R0 K14 ["_hrd"]
-       98 LOADK                            R6 K19 ["HumanoidRigDescription"]
-       99 NAMECALL                         R4 R4 K16 ["IsA"]
-      101 CALL                             R4 2 1
-      102 JUMPIFNOT                        R4 ; [+27]
-      103 GETUPVAL                         R4 0
-      104 GETTABLEKS                       R4 R4 K20 ["bodyRigLabels"]
-      106 LOADNIL                          R5
-      107 LOADNIL                          R6
-      108 FORGPREP                         R4
-      109 GETTABLEKS                       R9 R0 K14 ["_hrd"]
-      111 MOVE                             R12 R8
-      112 NAMECALL                         R10 R9 K21 ["GetJoint"]
-      114 CALL                             R10 2 1
-      115 GETTABLEKS                       R11 R0 K6 ["_initialJoint"]
-      117 JUMPIFNOTEQ                      R10 R11 ; [+10]
-      119 MOVE                             R12 R8
-      120 NAMECALL                         R10 R9 K18 ["GetTposeAdjustment"]
-      122 CALL                             R10 2 1
-      123 JUMPIF                           R10 ; [+2]
-      124 GETIMPORT                        R10 K9 [CFrame.identity]
-      126 MOVE                             R3 R10
-      127 JUMP                             ; [+2]
-      128 FORGLOOP                         R4 2 ; [-20]
-      130 SETTABLEKS                       R3 R0 K22 ["_initialTPoseAdjustment"]
-      132 RETURN                           R0 0
+       66 JUMPIFNOT                        R4 ; [+60]
+       67 GETTABLEKS                       R4 R0 K14 ["_hrd"]
+       69 LOADK                            R6 K15 ["DigitsRigDescription"]
+       70 NAMECALL                         R4 R4 K16 ["IsA"]
+       72 CALL                             R4 2 1
+       73 JUMPIFNOT                        R4 ; [+19]
+       74 GETTABLEKS                       R4 R0 K14 ["_hrd"]
+       76 GETUPVAL                         R5 1
+       77 GETTABLEKS                       R5 R5 K17 ["getRigLabelForJoint"]
+       79 MOVE                             R6 R4
+       80 GETTABLEKS                       R7 R0 K6 ["_initialJoint"]
+       82 CALL                             R5 2 1
+       83 JUMPIFNOT                        R5 ; [+43]
+       84 MOVE                             R8 R5
+       85 NAMECALL                         R6 R4 K18 ["GetTposeAdjustment"]
+       87 CALL                             R6 2 1
+       88 JUMPIF                           R6 ; [+2]
+       89 GETIMPORT                        R6 K9 [CFrame.identity]
+       91 MOVE                             R3 R6
+       92 JUMP                             ; [+34]
+       93 GETTABLEKS                       R4 R0 K14 ["_hrd"]
+       95 LOADK                            R6 K19 ["HumanoidRigDescription"]
+       96 NAMECALL                         R4 R4 K16 ["IsA"]
+       98 CALL                             R4 2 1
+       99 JUMPIFNOT                        R4 ; [+27]
+      100 GETUPVAL                         R4 0
+      101 GETTABLEKS                       R4 R4 K20 ["bodyRigLabels"]
+      103 LOADNIL                          R5
+      104 LOADNIL                          R6
+      105 FORGPREP                         R4
+      106 GETTABLEKS                       R9 R0 K14 ["_hrd"]
+      108 MOVE                             R12 R8
+      109 NAMECALL                         R10 R9 K21 ["GetJoint"]
+      111 CALL                             R10 2 1
+      112 GETTABLEKS                       R11 R0 K6 ["_initialJoint"]
+      114 JUMPIFNOTEQ                      R10 R11 ; [+10]
+      116 MOVE                             R12 R8
+      117 NAMECALL                         R10 R9 K18 ["GetTposeAdjustment"]
+      119 CALL                             R10 2 1
+      120 JUMPIF                           R10 ; [+2]
+      121 GETIMPORT                        R10 K9 [CFrame.identity]
+      123 MOVE                             R3 R10
+      124 JUMP                             ; [+2]
+      125 FORGLOOP                         R4 2 ; [-20]
+      127 SETTABLEKS                       R3 R0 K22 ["_initialTPoseAdjustment"]
+      129 RETURN                           R0 0
 
 PROTO_2:
         0 GETTABLEKS                       R2 R0 K0 ["_initialJoint"]
@@ -176,28 +173,22 @@ MAIN:
        27 GETTABLEKS                       R4 R4 K7 ["Utils"]
        29 GETTABLEKS                       R4 R4 K11 ["DigitsRigUtils"]
        31 CALL                             R3 1 1
-       32 GETIMPORT                        R4 K5 [require]
-       34 GETTABLEKS                       R5 R0 K6 ["Src"]
-       36 GETTABLEKS                       R5 R5 K12 ["Flags"]
-       38 GETTABLEKS                       R5 R5 K13 ["getFFlagAdaptiveAnimationHandRig"]
-       40 CALL                             R4 1 1
-       41 NEWTABLE                         R5 8 0
-       43 SETTABLEKS                       R5 R5 K14 ["__index"]
-       45 DUPCLOSURE                       R6 K15 [PROTO_0]
-       46 CAPTURE                          VAL R5
-       47 SETTABLEKS                       R6 R5 K16 ["new"]
-       49 DUPCLOSURE                       R6 K17 [PROTO_1]
-       50 CAPTURE                          VAL R2
-       51 CAPTURE                          VAL R4
-       52 CAPTURE                          VAL R3
-       53 SETTABLEKS                       R6 R5 K18 ["beginDrag"]
-       55 DUPCLOSURE                       R6 K19 [PROTO_2]
-       56 SETTABLEKS                       R6 R5 K20 ["updateDrag"]
-       58 DUPCLOSURE                       R6 K21 [PROTO_3]
-       59 CAPTURE                          VAL R1
-       60 SETTABLEKS                       R6 R5 K22 ["endDrag"]
-       62 DUPCLOSURE                       R6 K23 [PROTO_4]
-       63 SETTABLEKS                       R6 R5 K24 ["getMinMaxSizes"]
-       65 DUPCLOSURE                       R6 K25 [PROTO_5]
-       66 SETTABLEKS                       R6 R5 K26 ["render"]
-       68 RETURN                           R5 1
+       32 NEWTABLE                         R4 8 0
+       34 SETTABLEKS                       R4 R4 K12 ["__index"]
+       36 DUPCLOSURE                       R5 K13 [PROTO_0]
+       37 CAPTURE                          VAL R4
+       38 SETTABLEKS                       R5 R4 K14 ["new"]
+       40 DUPCLOSURE                       R5 K15 [PROTO_1]
+       41 CAPTURE                          VAL R2
+       42 CAPTURE                          VAL R3
+       43 SETTABLEKS                       R5 R4 K16 ["beginDrag"]
+       45 DUPCLOSURE                       R5 K17 [PROTO_2]
+       46 SETTABLEKS                       R5 R4 K18 ["updateDrag"]
+       48 DUPCLOSURE                       R5 K19 [PROTO_3]
+       49 CAPTURE                          VAL R1
+       50 SETTABLEKS                       R5 R4 K20 ["endDrag"]
+       52 DUPCLOSURE                       R5 K21 [PROTO_4]
+       53 SETTABLEKS                       R5 R4 K22 ["getMinMaxSizes"]
+       55 DUPCLOSURE                       R5 K23 [PROTO_5]
+       56 SETTABLEKS                       R5 R4 K24 ["render"]
+       58 RETURN                           R4 1

@@ -195,36 +195,42 @@ PROTO_7:
        46 GETUPVAL                         R8 1
        47 GETTABLEKS                       R8 R8 K19 ["createElement"]
        49 GETUPVAL                         R9 2
-       50 DUPTABLE                         R10 K25 [{"Title", "Buttons", "OnClose", "OnButtonPressed", "MinContentSize"}]
+       50 DUPTABLE                         R10 K26 [{"Title", "Buttons", "OnClose", "OnButtonPressed", "MinContentSize", "DialogUri"}]
        51 GETTABLEKS                       R11 R0 K14 ["localization"]
-       53 LOADK                            R13 K26 ["Error"]
-       54 LOADK                            R14 K27 ["WindowTitle"]
+       53 LOADK                            R13 K27 ["Error"]
+       54 LOADK                            R14 K28 ["WindowTitle"]
        55 NAMECALL                         R11 R11 K16 ["getText"]
        57 CALL                             R11 3 1
        58 SETTABLEKS                       R11 R10 K20 ["Title"]
        60 SETTABLEKS                       R5 R10 K21 ["Buttons"]
        62 SETTABLEKS                       R6 R10 K22 ["OnClose"]
        64 SETTABLEKS                       R7 R10 K23 ["OnButtonPressed"]
-       66 GETIMPORT                        R11 K30 [Vector2.new]
+       66 GETIMPORT                        R11 K31 [Vector2.new]
        68 LOADN                            R12 400
        69 LOADN                            R13 110
        70 CALL                             R11 2 1
        71 SETTABLEKS                       R11 R10 K24 ["MinContentSize"]
-       73 DUPTABLE                         R11 K32 [{"Content"}]
-       74 GETUPVAL                         R12 1
-       75 GETTABLEKS                       R12 R12 K19 ["createElement"]
-       77 GETUPVAL                         R13 3
-       78 DUPTABLE                         R14 K38 [{["LayoutOrder"] = 1, ["ErrorMap"], ["ExistingPackageId"] = -1, ["UploadWidgetItem"]}]
-       79 SETTABLEKS                       R4 R14 K35 ["ErrorMap"]
-       81 GETUPVAL                         R15 4
-       82 GETTABLEKS                       R15 R15 K29 ["new"]
-       84 CALL                             R15 0 1
-       85 SETTABLEKS                       R15 R14 K37 ["UploadWidgetItem"]
-       87 CALL                             R12 2 1
-       88 SETTABLEKS                       R12 R11 K31 ["Content"]
-       90 CALL                             R8 3 -1
-       91 CLOSEUPVALS                      R1
-       92 RETURN                           R8 -1
+       73 GETUPVAL                         R11 3
+       74 GETTABLEKS                       R11 R11 K32 ["fromWidget"]
+       76 LOADK                            R12 K33 ["AssetImporter"]
+       77 LOADK                            R13 K34 ["QuickImportFailure"]
+       78 CALL                             R11 2 1
+       79 SETTABLEKS                       R11 R10 K25 ["DialogUri"]
+       81 DUPTABLE                         R11 K36 [{"Content"}]
+       82 GETUPVAL                         R12 1
+       83 GETTABLEKS                       R12 R12 K19 ["createElement"]
+       85 GETUPVAL                         R13 4
+       86 DUPTABLE                         R14 K42 [{["LayoutOrder"] = 1, ["ErrorMap"], ["ExistingPackageId"] = -1, ["UploadWidgetItem"]}]
+       87 SETTABLEKS                       R4 R14 K39 ["ErrorMap"]
+       89 GETUPVAL                         R15 5
+       90 GETTABLEKS                       R15 R15 K30 ["new"]
+       92 CALL                             R15 0 1
+       93 SETTABLEKS                       R15 R14 K41 ["UploadWidgetItem"]
+       95 CALL                             R12 2 1
+       96 SETTABLEKS                       R12 R11 K35 ["Content"]
+       98 CALL                             R8 3 -1
+       99 CLOSEUPVALS                      R1
+      100 RETURN                           R8 -1
 
 PROTO_8:
         0 GETUPVAL                         R1 0
@@ -352,86 +358,93 @@ MAIN:
        40 GETTABLEKS                       R7 R0 K12 ["Packages"]
        42 GETTABLEKS                       R7 R7 K15 ["React"]
        44 CALL                             R6 1 1
-       45 GETTABLEKS                       R7 R4 K16 ["ContextServices"]
-       47 GETTABLEKS                       R7 R7 K17 ["Localization"]
-       49 GETIMPORT                        R8 K5 [require]
-       51 GETTABLEKS                       R9 R0 K6 ["Src"]
-       53 GETTABLEKS                       R9 R9 K18 ["Types"]
-       55 CALL                             R8 1 1
-       56 GETIMPORT                        R9 K5 [require]
-       58 GETTABLEKS                       R10 R0 K6 ["Src"]
-       60 GETTABLEKS                       R10 R10 K19 ["Components"]
-       62 GETTABLEKS                       R10 R10 K20 ["Dialogs"]
-       64 GETTABLEKS                       R10 R10 K21 ["AdHocDialogue"]
-       66 CALL                             R9 1 1
-       67 GETIMPORT                        R10 K5 [require]
-       69 GETTABLEKS                       R11 R0 K6 ["Src"]
-       71 GETTABLEKS                       R11 R11 K19 ["Components"]
-       73 GETTABLEKS                       R11 R11 K20 ["Dialogs"]
-       75 GETTABLEKS                       R11 R11 K22 ["UploadWidgets"]
-       77 GETTABLEKS                       R11 R11 K23 ["FailureWidget"]
-       79 CALL                             R10 1 1
-       80 GETIMPORT                        R11 K5 [require]
-       82 GETTABLEKS                       R12 R0 K6 ["Src"]
-       84 GETTABLEKS                       R12 R12 K18 ["Types"]
-       86 GETTABLEKS                       R12 R12 K24 ["QueuedSession"]
-       88 CALL                             R11 1 1
-       89 GETIMPORT                        R12 K5 [require]
-       91 GETTABLEKS                       R13 R0 K6 ["Src"]
-       93 GETTABLEKS                       R13 R13 K25 ["Controllers"]
-       95 GETTABLEKS                       R13 R13 K26 ["PresetController"]
-       97 CALL                             R12 1 1
-       98 GETIMPORT                        R13 K5 [require]
-      100 GETTABLEKS                       R14 R0 K6 ["Src"]
-      102 GETTABLEKS                       R14 R14 K27 ["Thunks"]
-      104 GETTABLEKS                       R14 R14 K28 ["InsertModelInWorkspace"]
-      106 CALL                             R13 1 1
-      107 GETIMPORT                        R14 K5 [require]
-      109 GETTABLEKS                       R15 R0 K6 ["Src"]
-      111 GETTABLEKS                       R15 R15 K7 ["Utility"]
-      113 GETTABLEKS                       R15 R15 K29 ["reportUploadedAssetId"]
-      115 CALL                             R14 1 1
-      116 GETTABLEKS                       R15 R0 K6 ["Src"]
-      118 GETTABLEKS                       R15 R15 K30 ["Resources"]
-      120 GETTABLEKS                       R15 R15 K17 ["Localization"]
-      122 GETTABLEKS                       R15 R15 K31 ["LocalizedStrings"]
-      124 GETTABLEKS                       R16 R0 K6 ["Src"]
-      126 GETTABLEKS                       R16 R16 K30 ["Resources"]
-      128 GETTABLEKS                       R16 R16 K17 ["Localization"]
-      130 GETTABLEKS                       R16 R16 K32 ["SourceStrings"]
-      132 GETIMPORT                        R17 K5 [require]
-      134 GETTABLEKS                       R18 R0 K6 ["Src"]
-      136 GETTABLEKS                       R18 R18 K33 ["QuickImporter"]
-      138 GETTABLEKS                       R18 R18 K34 ["QuickImportActionUri"]
-      140 CALL                             R17 1 1
-      141 NEWTABLE                         R18 8 0
-      143 SETTABLEKS                       R18 R18 K35 ["__index"]
-      145 DUPCLOSURE                       R19 K36 [PROTO_0]
-      146 CAPTURE                          VAL R7
-      147 CAPTURE                          VAL R16
-      148 CAPTURE                          VAL R15
-      149 CAPTURE                          VAL R12
-      150 CAPTURE                          VAL R18
-      151 SETTABLEKS                       R19 R18 K37 ["new"]
-      153 DUPCLOSURE                       R19 K38 [PROTO_2]
-      154 CAPTURE                          VAL R17
-      155 CAPTURE                          VAL R2
-      156 SETTABLEKS                       R19 R18 K39 ["registerAction"]
-      158 DUPCLOSURE                       R19 K40 [PROTO_3]
-      159 SETTABLEKS                       R19 R18 K41 ["destroy"]
-      161 DUPCLOSURE                       R19 K42 [PROTO_4]
-      162 CAPTURE                          VAL R5
-      163 SETTABLEKS                       R19 R18 K43 ["_importFailed"]
-      165 DUPCLOSURE                       R19 K44 [PROTO_7]
-      166 CAPTURE                          VAL R3
-      167 CAPTURE                          VAL R6
-      168 CAPTURE                          VAL R9
-      169 CAPTURE                          VAL R10
-      170 CAPTURE                          VAL R11
-      171 SETTABLEKS                       R19 R18 K45 ["_createFailureDialog"]
-      173 DUPCLOSURE                       R19 K46 [PROTO_10]
-      174 CAPTURE                          VAL R2
-      175 CAPTURE                          VAL R14
-      176 CAPTURE                          VAL R13
-      177 SETTABLEKS                       R19 R18 K47 ["run"]
-      179 RETURN                           R18 1
+       45 GETIMPORT                        R7 K5 [require]
+       47 GETTABLEKS                       R8 R0 K12 ["Packages"]
+       49 GETTABLEKS                       R8 R8 K16 ["StudioFoundation"]
+       51 CALL                             R7 1 1
+       52 GETTABLEKS                       R8 R4 K17 ["ContextServices"]
+       54 GETTABLEKS                       R8 R8 K18 ["Localization"]
+       56 GETTABLEKS                       R9 R7 K19 ["Util"]
+       58 GETTABLEKS                       R9 R9 K20 ["StudioUri"]
+       60 GETIMPORT                        R10 K5 [require]
+       62 GETTABLEKS                       R11 R0 K6 ["Src"]
+       64 GETTABLEKS                       R11 R11 K21 ["Types"]
+       66 CALL                             R10 1 1
+       67 GETIMPORT                        R11 K5 [require]
+       69 GETTABLEKS                       R12 R0 K6 ["Src"]
+       71 GETTABLEKS                       R12 R12 K22 ["Components"]
+       73 GETTABLEKS                       R12 R12 K23 ["Dialogs"]
+       75 GETTABLEKS                       R12 R12 K24 ["AdHocDialogue"]
+       77 CALL                             R11 1 1
+       78 GETIMPORT                        R12 K5 [require]
+       80 GETTABLEKS                       R13 R0 K6 ["Src"]
+       82 GETTABLEKS                       R13 R13 K22 ["Components"]
+       84 GETTABLEKS                       R13 R13 K23 ["Dialogs"]
+       86 GETTABLEKS                       R13 R13 K25 ["UploadWidgets"]
+       88 GETTABLEKS                       R13 R13 K26 ["FailureWidget"]
+       90 CALL                             R12 1 1
+       91 GETIMPORT                        R13 K5 [require]
+       93 GETTABLEKS                       R14 R0 K6 ["Src"]
+       95 GETTABLEKS                       R14 R14 K21 ["Types"]
+       97 GETTABLEKS                       R14 R14 K27 ["QueuedSession"]
+       99 CALL                             R13 1 1
+      100 GETIMPORT                        R14 K5 [require]
+      102 GETTABLEKS                       R15 R0 K6 ["Src"]
+      104 GETTABLEKS                       R15 R15 K28 ["Controllers"]
+      106 GETTABLEKS                       R15 R15 K29 ["PresetController"]
+      108 CALL                             R14 1 1
+      109 GETIMPORT                        R15 K5 [require]
+      111 GETTABLEKS                       R16 R0 K6 ["Src"]
+      113 GETTABLEKS                       R16 R16 K30 ["Thunks"]
+      115 GETTABLEKS                       R16 R16 K31 ["InsertModelInWorkspace"]
+      117 CALL                             R15 1 1
+      118 GETIMPORT                        R16 K5 [require]
+      120 GETTABLEKS                       R17 R0 K6 ["Src"]
+      122 GETTABLEKS                       R17 R17 K7 ["Utility"]
+      124 GETTABLEKS                       R17 R17 K32 ["reportUploadedAssetId"]
+      126 CALL                             R16 1 1
+      127 GETTABLEKS                       R17 R0 K6 ["Src"]
+      129 GETTABLEKS                       R17 R17 K33 ["Resources"]
+      131 GETTABLEKS                       R17 R17 K18 ["Localization"]
+      133 GETTABLEKS                       R17 R17 K34 ["LocalizedStrings"]
+      135 GETTABLEKS                       R18 R0 K6 ["Src"]
+      137 GETTABLEKS                       R18 R18 K33 ["Resources"]
+      139 GETTABLEKS                       R18 R18 K18 ["Localization"]
+      141 GETTABLEKS                       R18 R18 K35 ["SourceStrings"]
+      143 GETIMPORT                        R19 K5 [require]
+      145 GETTABLEKS                       R20 R0 K6 ["Src"]
+      147 GETTABLEKS                       R20 R20 K36 ["QuickImporter"]
+      149 GETTABLEKS                       R20 R20 K37 ["QuickImportActionUri"]
+      151 CALL                             R19 1 1
+      152 NEWTABLE                         R20 8 0
+      154 SETTABLEKS                       R20 R20 K38 ["__index"]
+      156 DUPCLOSURE                       R21 K39 [PROTO_0]
+      157 CAPTURE                          VAL R8
+      158 CAPTURE                          VAL R18
+      159 CAPTURE                          VAL R17
+      160 CAPTURE                          VAL R14
+      161 CAPTURE                          VAL R20
+      162 SETTABLEKS                       R21 R20 K40 ["new"]
+      164 DUPCLOSURE                       R21 K41 [PROTO_2]
+      165 CAPTURE                          VAL R19
+      166 CAPTURE                          VAL R2
+      167 SETTABLEKS                       R21 R20 K42 ["registerAction"]
+      169 DUPCLOSURE                       R21 K43 [PROTO_3]
+      170 SETTABLEKS                       R21 R20 K44 ["destroy"]
+      172 DUPCLOSURE                       R21 K45 [PROTO_4]
+      173 CAPTURE                          VAL R5
+      174 SETTABLEKS                       R21 R20 K46 ["_importFailed"]
+      176 DUPCLOSURE                       R21 K47 [PROTO_7]
+      177 CAPTURE                          VAL R3
+      178 CAPTURE                          VAL R6
+      179 CAPTURE                          VAL R11
+      180 CAPTURE                          VAL R9
+      181 CAPTURE                          VAL R12
+      182 CAPTURE                          VAL R13
+      183 SETTABLEKS                       R21 R20 K48 ["_createFailureDialog"]
+      185 DUPCLOSURE                       R21 K49 [PROTO_10]
+      186 CAPTURE                          VAL R2
+      187 CAPTURE                          VAL R16
+      188 CAPTURE                          VAL R15
+      189 SETTABLEKS                       R21 R20 K50 ["run"]
+      191 RETURN                           R20 1

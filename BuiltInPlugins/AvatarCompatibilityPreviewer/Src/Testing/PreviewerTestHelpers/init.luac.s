@@ -336,6 +336,11 @@ PROTO_19:
         4 RETURN                           R0 0
 
 PROTO_20:
+        0 GETIMPORT                        R0 K2 [task.wait]
+        2 CALL                             R0 0 0
+        3 RETURN                           R0 0
+
+PROTO_21:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+1]
         2 RETURN                           R0 0
@@ -346,15 +351,32 @@ PROTO_20:
         8 NEWCLOSURE                       R1 P0
         9 CAPTURE                          UPVAL U2
        10 CALL                             R0 1 0
-       11 GETUPVAL                         R0 3
-       12 NAMECALL                         R0 R0 K1 ["Destroy"]
-       14 CALL                             R0 1 0
-       15 GETUPVAL                         R0 4
-       16 NAMECALL                         R0 R0 K1 ["Destroy"]
-       18 CALL                             R0 1 0
-       19 RETURN                           R0 0
+       11 GETIMPORT                        R1 K4 [os.clock]
+       13 CALL                             R1 0 1
+       14 ADDK                             R0 R1 K1 [1]
+       15 GETUPVAL                         R2 3
+       16 GETTABLEKS                       R2 R2 K5 ["plugin"]
+       18 GETTABLEKS                       R2 R2 K6 ["subWindows"]
+       20 LENGTH                           R1 R2
+       21 LOADN                            R2 0
+       22 JUMPIFNOTLT                      R2 R1 ; [+12]
+       24 GETIMPORT                        R1 K4 [os.clock]
+       26 CALL                             R1 0 1
+       27 JUMPIFNOTLT                      R1 R0 ; [+7]
+       29 GETUPVAL                         R1 1
+       30 GETTABLEKS                       R1 R1 K0 ["act"]
+       32 DUPCLOSURE                       R2 K7 [PROTO_20]
+       33 CALL                             R1 1 0
+       34 JUMPBACK                         ; [-20]
+       35 GETUPVAL                         R1 4
+       36 NAMECALL                         R1 R1 K8 ["Destroy"]
+       38 CALL                             R1 1 0
+       39 GETUPVAL                         R1 5
+       40 NAMECALL                         R1 R1 K8 ["Destroy"]
+       42 CALL                             R1 1 0
+       43 RETURN                           R0 0
 
-PROTO_21:
+PROTO_22:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["selectionService"]
         3 GETUPVAL                         R2 1
@@ -362,7 +384,7 @@ PROTO_21:
         6 CALL                             R0 2 0
         7 RETURN                           R0 0
 
-PROTO_22:
+PROTO_23:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["act"]
         3 NEWCLOSURE                       R2 P0
@@ -371,20 +393,20 @@ PROTO_22:
         6 CALL                             R1 1 0
         7 RETURN                           R0 0
 
-PROTO_23:
+PROTO_24:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["selectionService"]
         3 NAMECALL                         R0 R0 K1 ["Get"]
         5 CALL                             R0 1 -1
         6 RETURN                           R0 -1
 
-PROTO_24:
+PROTO_25:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["analyticsService"]
         3 GETTABLEKS                       R0 R0 K1 ["lastEvent"]
         5 RETURN                           R0 1
 
-PROTO_25:
+PROTO_26:
         0 GETUPVAL                         R4 0
         1 GETTABLEKS                       R4 R4 K0 ["analyticsEvents"]
         3 LENGTH                           R3 R4
@@ -401,13 +423,13 @@ PROTO_25:
        17 LOADNIL                          R1
        18 RETURN                           R1 1
 
-PROTO_26:
+PROTO_27:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["plugin"]
         3 GETTABLEKS                       R0 R0 K1 ["subWindows"]
         5 RETURN                           R0 1
 
-PROTO_27:
+PROTO_28:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["plugin"]
         3 MOVE                             R3 R0
@@ -415,20 +437,58 @@ PROTO_27:
         6 CALL                             R1 2 -1
         7 RETURN                           R1 -1
 
-PROTO_28:
-        0 GETUPVAL                         R3 0
-        1 GETTABLEKS                       R3 R3 K0 ["TestHelpers"]
-        3 GETTABLEKS                       R3 R3 K1 ["getContentRoot"]
-        5 MOVE                             R4 R0
-        6 CALL                             R3 1 1
-        7 GETTABLEKS                       R3 R3 K2 ["SolidBackground"]
-        9 GETTABLEKS                       R3 R3 K3 ["ButtonContainer"]
-       11 GETTABLE                         R2 R3 R1
-       12 GETTABLEKS                       R2 R2 K4 ["Contents"]
-       14 GETTABLEKS                       R2 R2 K5 ["TextButton"]
-       16 RETURN                           R2 1
-
 PROTO_29:
+        0 GETUPVAL                         R2 0
+        1 CALL                             R2 0 1
+        2 JUMPIFNOT                        R2 ; [+30]
+        3 LOADK                            R4 K0 ["PrimaryAndSecondary"]
+        4 LOADB                            R5 1
+        5 NAMECALL                         R2 R0 K1 ["FindFirstChild"]
+        7 CALL                             R2 3 1
+        8 FASTCALL2K                       ASSERT R2 K2 ; [+5]
+       10 MOVE                             R4 R2
+       11 LOADK                            R5 K2 ["Foundation dialog button group not found"]
+       12 GETIMPORT                        R3 K4 [assert]
+       14 CALL                             R3 2 0
+       15 JUMPIFNOTEQKN                    R1 K5 [1] ; [+8]
+       17 LOADK                            R6 K6 ["Secondary"]
+       18 NAMECALL                         R4 R2 K1 ["FindFirstChild"]
+       20 CALL                             R4 2 1
+       21 JUMPIFNOT                        R4 ; [+2]
+       22 LOADK                            R3 K6 ["Secondary"]
+       23 JUMP                             ; [+1]
+       24 LOADK                            R3 K7 ["Primary"]
+       25 GETTABLE                         R4 R2 R3
+       26 LOADK                            R8 K8 ["GuiButton"]
+       27 LOADB                            R9 1
+       28 NAMECALL                         R6 R4 K9 ["FindFirstChildWhichIsA"]
+       30 CALL                             R6 3 1
+       31 OR                               R5 R6 R4
+       32 RETURN                           R5 1
+       33 GETUPVAL                         R3 1
+       34 GETTABLEKS                       R3 R3 K10 ["TestHelpers"]
+       36 GETTABLEKS                       R3 R3 K11 ["getContentRoot"]
+       38 MOVE                             R4 R0
+       39 CALL                             R3 1 1
+       40 GETTABLEKS                       R3 R3 K12 ["SolidBackground"]
+       42 GETTABLEKS                       R3 R3 K13 ["ButtonContainer"]
+       44 GETTABLE                         R2 R3 R1
+       45 GETTABLEKS                       R2 R2 K14 ["Contents"]
+       47 GETTABLEKS                       R2 R2 K15 ["TextButton"]
+       49 RETURN                           R2 1
+
+PROTO_30:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R1 1
+        2 GETTABLEKS                       R1 R1 K0 ["getStyledDialogButton"]
+        4 GETUPVAL                         R2 2
+        5 GETUPVAL                         R3 3
+        6 CALL                             R1 2 1
+        7 DUPTABLE                         R2 K4 [{["resizeAncestors"] = True, ["forceResize"] = True}]
+        8 CALL                             R0 2 0
+        9 RETURN                           R0 0
+
+PROTO_31:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
         3 GETUPVAL                         R1 1
@@ -439,29 +499,97 @@ PROTO_29:
         9 CALL                             R0 -1 0
        10 RETURN                           R0 0
 
-PROTO_30:
-        0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["act"]
-        3 NEWCLOSURE                       R3 P0
-        4 CAPTURE                          UPVAL U1
-        5 CAPTURE                          UPVAL U2
-        6 CAPTURE                          VAL R0
-        7 CAPTURE                          VAL R1
-        8 CALL                             R2 1 0
-        9 RETURN                           R0 0
-
-PROTO_31:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["TestHelpers"]
-        3 GETTABLEKS                       R1 R1 K1 ["getContentRoot"]
-        5 MOVE                             R2 R0
-        6 CALL                             R1 1 1
-        7 GETTABLEKS                       R1 R1 K2 ["SolidBackground"]
-        9 GETTABLEKS                       R1 R1 K3 ["Contents"]
-       11 GETTABLEKS                       R1 R1 K3 ["Contents"]
-       13 RETURN                           R1 1
-
 PROTO_32:
+        0 GETUPVAL                         R2 0
+        1 CALL                             R2 0 1
+        2 JUMPIFNOT                        R2 ; [+10]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K0 ["act"]
+        6 NEWCLOSURE                       R3 P0
+        7 CAPTURE                          UPVAL U2
+        8 CAPTURE                          UPVAL U3
+        9 CAPTURE                          VAL R0
+       10 CAPTURE                          VAL R1
+       11 CALL                             R2 1 0
+       12 RETURN                           R0 0
+       13 GETUPVAL                         R2 1
+       14 GETTABLEKS                       R2 R2 K0 ["act"]
+       16 NEWCLOSURE                       R3 P1
+       17 CAPTURE                          UPVAL U4
+       18 CAPTURE                          UPVAL U3
+       19 CAPTURE                          VAL R0
+       20 CAPTURE                          VAL R1
+       21 CALL                             R2 1 0
+       22 RETURN                           R0 0
+
+PROTO_33:
+        0 GETIMPORT                        R0 K2 [task.wait]
+        2 CALL                             R0 0 0
+        3 RETURN                           R0 0
+
+PROTO_34:
+        0 GETIMPORT                        R2 K3 [os.clock]
+        2 CALL                             R2 0 1
+        3 ADDK                             R1 R2 K0 [1]
+        4 GETTABLEKS                       R2 R0 K4 ["Parent"]
+        6 JUMPIFNOT                        R2 ; [+11]
+        7 GETIMPORT                        R2 K3 [os.clock]
+        9 CALL                             R2 0 1
+       10 JUMPIFNOTLT                      R2 R1 ; [+7]
+       12 GETUPVAL                         R2 0
+       13 GETTABLEKS                       R2 R2 K5 ["act"]
+       15 DUPCLOSURE                       R3 K6 [PROTO_33]
+       16 CALL                             R2 1 0
+       17 JUMPBACK                         ; [-14]
+       18 RETURN                           R0 0
+
+PROTO_35:
+        0 LOADB                            R1 1
+        1 LOADK                            R4 K0 ["SolidBackground"]
+        2 LOADB                            R5 1
+        3 NAMECALL                         R2 R0 K1 ["FindFirstChild"]
+        5 CALL                             R2 3 1
+        6 JUMPIFNOTEQKNIL                  R2 ; [+14]
+        8 GETUPVAL                         R2 0
+        9 GETTABLEKS                       R2 R2 K2 ["within"]
+       11 MOVE                             R3 R0
+       12 CALL                             R2 1 1
+       13 GETTABLEKS                       R2 R2 K3 ["queryByTestId"]
+       15 LOADK                            R3 K4 ["--dialog"]
+       16 CALL                             R2 1 1
+       17 JUMPIFNOTEQKNIL                  R2 ; [+2]
+       19 LOADB                            R1 0 +1
+       20 LOADB                            R1 1
+       21 RETURN                           R1 1
+
+PROTO_36:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+17]
+        3 LOADK                            R3 K0 ["Contents"]
+        4 LOADB                            R4 1
+        5 NAMECALL                         R1 R0 K1 ["FindFirstChild"]
+        7 CALL                             R1 3 1
+        8 FASTCALL2K                       ASSERT R1 K2 ; [+5]
+       10 MOVE                             R3 R1
+       11 LOADK                            R4 K2 ["Foundation dialog contents not found"]
+       12 GETIMPORT                        R2 K4 [assert]
+       14 CALL                             R2 2 0
+       15 LOADK                            R4 K5 ["GuiObject"]
+       16 NAMECALL                         R2 R1 K6 ["FindFirstChildWhichIsA"]
+       18 CALL                             R2 2 -1
+       19 RETURN                           R2 -1
+       20 GETUPVAL                         R1 1
+       21 GETTABLEKS                       R1 R1 K7 ["TestHelpers"]
+       23 GETTABLEKS                       R1 R1 K8 ["getContentRoot"]
+       25 MOVE                             R2 R0
+       26 CALL                             R1 1 1
+       27 GETTABLEKS                       R1 R1 K9 ["SolidBackground"]
+       29 GETTABLEKS                       R1 R1 K0 ["Contents"]
+       31 GETTABLEKS                       R1 R1 K0 ["Contents"]
+       33 RETURN                           R1 1
+
+PROTO_37:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["within"]
         3 MOVE                             R3 R0
@@ -470,24 +598,30 @@ PROTO_32:
         7 MOVE                             R3 R1
         8 DUPTABLE                         R4 K4 [{["exact"] = False}]
         9 CALL                             R2 2 1
-       10 LOADK                            R5 K5 ["GuiButton"]
-       11 NAMECALL                         R3 R2 K6 ["FindFirstAncestorWhichIsA"]
-       13 CALL                             R3 2 1
-       14 LOADK                            R6 K7 ["Button with text \"%*\" not found"]
-       15 MOVE                             R8 R1
-       16 NAMECALL                         R6 R6 K8 ["format"]
-       18 CALL                             R6 2 1
-       19 FASTCALL2                        ASSERT R3 R6 ; [+4]
-       21 MOVE                             R5 R3
-       22 GETIMPORT                        R4 K10 [assert]
-       24 CALL                             R4 2 0
-       25 GETUPVAL                         R4 1
-       26 MOVE                             R5 R3
-       27 DUPTABLE                         R6 K14 [{["resizeAncestors"] = True, ["forceResize"] = True}]
-       28 CALL                             R4 2 0
-       29 RETURN                           R0 0
+       10 LOADK                            R6 K5 ["GuiButton"]
+       11 NAMECALL                         R4 R2 K6 ["IsA"]
+       13 CALL                             R4 2 1
+       14 JUMPIFNOT                        R4 ; [+2]
+       15 MOVE                             R3 R2
+       16 JUMP                             ; [+4]
+       17 LOADK                            R5 K5 ["GuiButton"]
+       18 NAMECALL                         R3 R2 K7 ["FindFirstAncestorWhichIsA"]
+       20 CALL                             R3 2 1
+       21 LOADK                            R6 K8 ["Button with text \"%*\" not found"]
+       22 MOVE                             R8 R1
+       23 NAMECALL                         R6 R6 K9 ["format"]
+       25 CALL                             R6 2 1
+       26 FASTCALL2                        ASSERT R3 R6 ; [+4]
+       28 MOVE                             R5 R3
+       29 GETIMPORT                        R4 K11 [assert]
+       31 CALL                             R4 2 0
+       32 GETUPVAL                         R4 1
+       33 MOVE                             R5 R3
+       34 DUPTABLE                         R6 K15 [{["resizeAncestors"] = True, ["forceResize"] = True}]
+       35 CALL                             R4 2 0
+       36 RETURN                           R0 0
 
-PROTO_33:
+PROTO_38:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["within"]
         3 MOVE                             R4 R0
@@ -514,11 +648,11 @@ PROTO_33:
        29 CALL                             R3 2 0
        30 RETURN                           R0 0
 
-PROTO_34:
+PROTO_39:
         0 GETUPVAL                         R0 0
         1 RETURN                           R0 1
 
-PROTO_35:
+PROTO_40:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["select"]
         3 NEWTABLE                         R1 0 1
@@ -533,7 +667,7 @@ PROTO_35:
        16 CALL                             R0 1 -1
        17 RETURN                           R0 -1
 
-PROTO_36:
+PROTO_41:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R1
         2 JUMPIF                           R4 ; [+1]
@@ -563,7 +697,7 @@ PROTO_36:
        33 FORGLOOP                         R4 2 ; [-10]
        35 RETURN                           R3 1
 
-PROTO_37:
+PROTO_42:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R1
         2 JUMPIF                           R4 ; [+1]
@@ -630,7 +764,7 @@ PROTO_37:
        85 CALL                             R6 2 -1
        86 RETURN                           R6 -1
 
-PROTO_38:
+PROTO_43:
         0 GETUPVAL                         R2 0
         1 MOVE                             R3 R0
         2 MOVE                             R4 R1
@@ -648,21 +782,21 @@ PROTO_38:
        17 CALL                             R3 2 1
        18 RETURN                           R3 1
 
-PROTO_39:
+PROTO_44:
         0 GETUPVAL                         R2 0
         1 MOVE                             R3 R0
         2 MOVE                             R4 R1
         3 CALL                             R2 2 1
         4 RETURN                           R2 1
 
-PROTO_40:
+PROTO_45:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
         3 GETUPVAL                         R1 1
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_41:
+PROTO_46:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["expectInstanceByPath"]
         3 MOVE                             R3 R0
@@ -688,7 +822,7 @@ PROTO_41:
        28 CALL                             R3 1 0
        29 RETURN                           R0 0
 
-PROTO_42:
+PROTO_47:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["click"]
@@ -696,7 +830,7 @@ PROTO_42:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_43:
+PROTO_48:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -713,7 +847,7 @@ PROTO_43:
        17 CALL                             R2 1 0
        18 RETURN                           R0 0
 
-PROTO_44:
+PROTO_49:
         0 NEWTABLE                         R1 0 0
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K0 ["ui"]
@@ -741,7 +875,7 @@ PROTO_44:
        34 FORGLOOP                         R2 2 ; [-26]
        36 RETURN                           R1 1
 
-PROTO_45:
+PROTO_50:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["TestHelpers"]
         3 GETTABLEKS                       R0 R0 K1 ["getContentRoot"]
@@ -759,12 +893,12 @@ PROTO_45:
        20 CALL                             R1 0 0
        21 RETURN                           R0 0
 
-PROTO_46:
+PROTO_51:
         0 GETIMPORT                        R0 K2 [task.wait]
         2 CALL                             R0 0 0
         3 RETURN                           R0 0
 
-PROTO_47:
+PROTO_52:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["act"]
         3 NEWCLOSURE                       R3 P0
@@ -775,11 +909,11 @@ PROTO_47:
         8 CALL                             R2 1 0
         9 GETUPVAL                         R2 0
        10 GETTABLEKS                       R2 R2 K0 ["act"]
-       12 DUPCLOSURE                       R3 K1 [PROTO_46]
+       12 DUPCLOSURE                       R3 K1 [PROTO_51]
        13 CALL                             R2 1 0
        14 RETURN                           R0 0
 
-PROTO_48:
+PROTO_53:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["resize"]
         3 LOADN                            R1 1024
@@ -787,7 +921,7 @@ PROTO_48:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_49:
+PROTO_54:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["TopLevelDetector"]
         2 NAMECALL                         R0 R0 K1 ["FindFirstChild"]
@@ -826,7 +960,7 @@ PROTO_49:
        53 SETTABLEKS                       R3 R0 K16 ["Size"]
        55 RETURN                           R0 0
 
-PROTO_50:
+PROTO_55:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["click"]
@@ -834,7 +968,7 @@ PROTO_50:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_51:
+PROTO_56:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["click"]
@@ -842,7 +976,7 @@ PROTO_51:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_52:
+PROTO_57:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["act"]
         3 NEWCLOSURE                       R3 P0
@@ -915,7 +1049,7 @@ PROTO_52:
        90 CALL                             R5 1 0
        91 RETURN                           R0 0
 
-PROTO_53:
+PROTO_58:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["expectInstanceByPath"]
         3 MOVE                             R3 R0
@@ -965,7 +1099,7 @@ PROTO_53:
        63 CALL                             R3 1 0
        64 RETURN                           R0 0
 
-PROTO_54:
+PROTO_59:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["instanceByPath"]
         3 LOADK                            R2 K1 ["AvatarScreen"]
@@ -975,7 +1109,7 @@ PROTO_54:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_55:
+PROTO_60:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["instanceByPath"]
         3 LOADK                            R2 K1 ["AvatarScreen.Contents.Tabs.AssetPalettes.PickTabMenu"]
@@ -985,7 +1119,7 @@ PROTO_55:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_56:
+PROTO_61:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["instanceByPath"]
         3 LOADK                            R2 K1 ["AvatarScreen.Contents.Tabs.TabBar.PickTabMenu"]
@@ -995,7 +1129,7 @@ PROTO_56:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_57:
+PROTO_62:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["TopLevelDetector"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -1005,7 +1139,7 @@ PROTO_57:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_58:
+PROTO_63:
         0 GETIMPORT                        R1 K2 [os.clock]
         2 CALL                             R1 0 1
         3 GETIMPORT                        R3 K2 [os.clock]
@@ -1029,14 +1163,14 @@ PROTO_58:
        28 CALL                             R2 1 0
        29 RETURN                           R0 0
 
-PROTO_59:
+PROTO_64:
         0 GETUPVAL                         R1 0
         1 LOADK                            R2 K0 ["AvatarScreen.Contents.Tabs.TabBar.ScrollingFrame.Scroller.Tabs"]
         2 MOVE                             R3 R0
         3 CALL                             R1 2 0
         4 RETURN                           R0 0
 
-PROTO_60:
+PROTO_65:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["AvatarScreen"]
@@ -1045,7 +1179,7 @@ PROTO_60:
         7 CALL                             R1 2 0
         8 RETURN                           R0 0
 
-PROTO_61:
+PROTO_66:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["clickPath"]
         3 LOADK                            R2 K1 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.ScrollingFrame.Scroller.item_builtin_%*.Contents.TextButton"]
@@ -1055,7 +1189,7 @@ PROTO_61:
         8 CALL                             R1 1 0
         9 RETURN                           R0 0
 
-PROTO_62:
+PROTO_67:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["clickPath"]
         3 LOADK                            R2 K1 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.ScrollingFrame.Scroller.item_instance_%*.Contents.TextButton"]
@@ -1065,7 +1199,7 @@ PROTO_62:
         8 CALL                             R1 1 0
         9 RETURN                           R0 0
 
-PROTO_63:
+PROTO_68:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.ScrollingFrame.Scroller"]
@@ -1124,7 +1258,7 @@ PROTO_63:
        76 SETTABLEKS                       R2 R3 K22 ["instances"]
        78 RETURN                           R3 1
 
-PROTO_64:
+PROTO_69:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
         3 GETUPVAL                         R1 0
@@ -1157,7 +1291,7 @@ PROTO_64:
        44 CALL                             R1 1 0
        45 RETURN                           R0 0
 
-PROTO_65:
+PROTO_70:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["AvatarScreen"]
         3 GETTABLEKS                       R1 R1 K1 ["selectedPaletteText"]
@@ -1171,7 +1305,7 @@ PROTO_65:
        15 CALL                             R0 2 1
        16 RETURN                           R0 1
 
-PROTO_66:
+PROTO_71:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["instanceByPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.Contents.Contents.Preview.DummyPreview.DummyPreview.WorldModel.Dummy"]
@@ -1184,7 +1318,7 @@ PROTO_66:
        12 CALL                             R1 1 1
        13 RETURN                           R1 1
 
-PROTO_67:
+PROTO_72:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.Contents.Contents.Preview.DummyPreview.DummyPreview"]
@@ -1209,56 +1343,48 @@ PROTO_67:
        30 GETTABLEKS                       R2 R1 K9 ["CFrame"]
        32 RETURN                           R2 1
 
-PROTO_68:
+PROTO_73:
         0 GETUPVAL                         R0 0
-        1 CALL                             R0 0 1
-        2 JUMPIFNOT                        R0 ; [+50]
-        3 GETUPVAL                         R0 1
-        4 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
-        6 LOADK                            R1 K1 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.AddItemButton.SplitButtonContainer.AddButton"]
-        7 CALL                             R0 1 1
-        8 JUMPIFNOTEQKNIL                  R0 ; [+2]
-       10 LOADB                            R2 0 +1
-       11 LOADB                            R2 1
-       12 LOADK                            R3 K2 ["Add item button not found\nClosest match: %*"]
-       13 GETUPVAL                         R5 1
-       14 GETTABLEKS                       R5 R5 K3 ["debugPath"]
-       16 LOADK                            R6 K4 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.AddItemButton.SplitButtonContainer"]
-       17 CALL                             R5 1 1
-       18 NAMECALL                         R3 R3 K5 ["format"]
-       20 CALL                             R3 2 1
-       21 FASTCALL2                        ASSERT R2 R3 ; [+3]
-       23 GETIMPORT                        R1 K7 [assert]
-       25 CALL                             R1 2 0
-       26 LOADK                            R4 K8 ["GuiButton"]
-       27 NAMECALL                         R2 R0 K9 ["IsA"]
-       29 CALL                             R2 2 1
-       30 JUMPIFNOT                        R2 ; [+2]
-       31 MOVE                             R1 R0
-       32 JUMP                             ; [+5]
-       33 LOADK                            R3 K8 ["GuiButton"]
-       34 LOADB                            R4 1
-       35 NAMECALL                         R1 R0 K10 ["FindFirstChildWhichIsA"]
-       37 CALL                             R1 3 1
-       38 JUMPIFNOTEQKNIL                  R1 ; [+2]
-       40 LOADB                            R3 0 +1
-       41 LOADB                            R3 1
-       42 FASTCALL2K                       ASSERT R3 K11 ; [+4]
-       44 LOADK                            R4 K11 ["Add item button has no clickable GuiButton"]
-       45 GETIMPORT                        R2 K7 [assert]
-       47 CALL                             R2 2 0
-       48 GETUPVAL                         R2 2
-       49 MOVE                             R3 R1
-       50 DUPTABLE                         R4 K15 [{["resizeAncestors"] = True, ["forceResize"] = True}]
-       51 CALL                             R2 2 0
-       52 RETURN                           R0 0
-       53 GETUPVAL                         R0 1
-       54 GETTABLEKS                       R0 R0 K16 ["clickPath"]
-       56 LOADK                            R1 K17 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.AddItemButton.Inner.Contents.TextButton"]
-       57 CALL                             R0 1 0
-       58 RETURN                           R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
+        3 LOADK                            R1 K1 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.AddItemButton.SplitButtonContainer.AddButton"]
+        4 CALL                             R0 1 1
+        5 JUMPIFNOTEQKNIL                  R0 ; [+2]
+        7 LOADB                            R2 0 +1
+        8 LOADB                            R2 1
+        9 LOADK                            R3 K2 ["Add item button not found\nClosest match: %*"]
+       10 GETUPVAL                         R5 0
+       11 GETTABLEKS                       R5 R5 K3 ["debugPath"]
+       13 LOADK                            R6 K4 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.AddItemButton.SplitButtonContainer"]
+       14 CALL                             R5 1 1
+       15 NAMECALL                         R3 R3 K5 ["format"]
+       17 CALL                             R3 2 1
+       18 FASTCALL2                        ASSERT R2 R3 ; [+3]
+       20 GETIMPORT                        R1 K7 [assert]
+       22 CALL                             R1 2 0
+       23 LOADK                            R4 K8 ["GuiButton"]
+       24 NAMECALL                         R2 R0 K9 ["IsA"]
+       26 CALL                             R2 2 1
+       27 JUMPIFNOT                        R2 ; [+2]
+       28 MOVE                             R1 R0
+       29 JUMP                             ; [+5]
+       30 LOADK                            R3 K8 ["GuiButton"]
+       31 LOADB                            R4 1
+       32 NAMECALL                         R1 R0 K10 ["FindFirstChildWhichIsA"]
+       34 CALL                             R1 3 1
+       35 JUMPIFNOTEQKNIL                  R1 ; [+2]
+       37 LOADB                            R3 0 +1
+       38 LOADB                            R3 1
+       39 FASTCALL2K                       ASSERT R3 K11 ; [+4]
+       41 LOADK                            R4 K11 ["Add item button has no clickable GuiButton"]
+       42 GETIMPORT                        R2 K7 [assert]
+       44 CALL                             R2 2 0
+       45 GETUPVAL                         R2 1
+       46 MOVE                             R3 R1
+       47 DUPTABLE                         R4 K15 [{["resizeAncestors"] = True, ["forceResize"] = True}]
+       48 CALL                             R2 2 0
+       49 RETURN                           R0 0
 
-PROTO_69:
+PROTO_74:
         0 LOADK                            R4 K0 ["ImageLabel"]
         1 NAMECALL                         R2 R0 K1 ["IsA"]
         3 CALL                             R2 2 1
@@ -1268,7 +1394,7 @@ PROTO_69:
         8 MOVE                             R1 R0
         9 RETURN                           R1 1
 
-PROTO_70:
+PROTO_75:
         0 GETTABLEKS                       R3 R0 K0 ["yPosition"]
         2 GETTABLEKS                       R4 R1 K0 ["yPosition"]
         4 JUMPIFLT                         R3 R4 ; [+2]
@@ -1276,9 +1402,9 @@ PROTO_70:
         7 LOADB                            R2 1
         8 RETURN                           R2 1
 
-PROTO_71:
-        0 DUPCLOSURE                       R0 K0 [PROTO_69]
-        1 DUPCLOSURE                       R1 K1 [PROTO_70]
+PROTO_76:
+        0 DUPCLOSURE                       R0 K0 [PROTO_74]
+        1 DUPCLOSURE                       R1 K1 [PROTO_75]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K2 ["expectInstanceByPath"]
         5 LOADK                            R3 K3 ["AvatarScreen.Contents.Contents.Preview.EquippedItemsSidebar"]
@@ -1362,35 +1488,35 @@ PROTO_71:
       121 SETTABLEKS                       R4 R5 K30 ["otherEquipment"]
       123 RETURN                           R5 1
 
-PROTO_72:
+PROTO_77:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.StageSelect.Contents.Publish"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_73:
+PROTO_78:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.StageSelect.Contents.CheckBody"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_74:
+PROTO_79:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.StageSelect.Contents.CheckFace"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_75:
+PROTO_80:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.StageSelect.SettingsButton"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_76:
+PROTO_81:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -1404,7 +1530,7 @@ PROTO_76:
        13 CALL                             R1 2 -1
        14 RETURN                           R1 -1
 
-PROTO_77:
+PROTO_82:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -1418,7 +1544,7 @@ PROTO_77:
        13 LOADB                            R0 1
        14 RETURN                           R0 1
 
-PROTO_78:
+PROTO_83:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -1432,7 +1558,7 @@ PROTO_78:
        13 LOADB                            R0 1
        14 RETURN                           R0 1
 
-PROTO_79:
+PROTO_84:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["click"]
@@ -1440,7 +1566,7 @@ PROTO_79:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_80:
+PROTO_85:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["within"]
         3 GETUPVAL                         R1 1
@@ -1466,31 +1592,40 @@ PROTO_80:
        28 CALL                             R1 1 0
        29 RETURN                           R0 0
 
-PROTO_81:
+PROTO_86:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["AvatarScreen.StageSelect.Contents.Back.Button"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_82:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
+PROTO_87:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["getStyledDialogContent"]
         3 GETUPVAL                         R2 1
-        4 GETTABLEKS                       R2 R2 K1 ["getStyledDialogContent"]
-        6 GETUPVAL                         R3 2
-        7 CALL                             R2 1 1
-        8 GETTABLEKS                       R2 R2 K2 ["Stars"]
-       10 GETTABLEKS                       R2 R2 K2 ["Stars"]
-       12 LOADK                            R3 K3 ["Star%*"]
-       13 GETUPVAL                         R5 3
-       14 NAMECALL                         R3 R3 K4 ["format"]
-       16 CALL                             R3 2 1
-       17 GETTABLE                         R1 R2 R3
-       18 CALL                             R0 1 0
-       19 RETURN                           R0 0
+        4 CALL                             R1 1 1
+        5 GETTABLEKS                       R1 R1 K1 ["Stars"]
+        7 GETTABLEKS                       R1 R1 K1 ["Stars"]
+        9 LOADK                            R2 K2 ["Star%*"]
+       10 GETUPVAL                         R4 2
+       11 NAMECALL                         R2 R2 K3 ["format"]
+       13 CALL                             R2 2 1
+       14 GETTABLE                         R0 R1 R2
+       15 GETUPVAL                         R1 3
+       16 CALL                             R1 0 1
+       17 JUMPIFNOT                        R1 ; [+5]
+       18 GETUPVAL                         R1 4
+       19 MOVE                             R2 R0
+       20 DUPTABLE                         R3 K7 [{["resizeAncestors"] = True, ["forceResize"] = True}]
+       21 CALL                             R1 2 0
+       22 RETURN                           R0 0
+       23 GETUPVAL                         R1 5
+       24 GETTABLEKS                       R1 R1 K8 ["clickInstance"]
+       26 MOVE                             R2 R0
+       27 CALL                             R1 1 0
+       28 RETURN                           R0 0
 
-PROTO_83:
+PROTO_88:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["clickPath"]
         3 LOADK                            R2 K1 ["AvatarScreen.Contents.Contents.Preview.ContextualSurveyDialogButton"]
@@ -1502,19 +1637,21 @@ PROTO_83:
        10 GETUPVAL                         R2 1
        11 GETTABLEKS                       R2 R2 K3 ["act"]
        13 NEWCLOSURE                       R3 P0
-       14 CAPTURE                          UPVAL U2
-       15 CAPTURE                          UPVAL U0
-       16 CAPTURE                          VAL R1
-       17 CAPTURE                          VAL R0
-       18 CALL                             R2 1 0
-       19 GETUPVAL                         R2 0
-       20 GETTABLEKS                       R2 R2 K4 ["clickStyledDialogButton"]
-       22 MOVE                             R3 R1
-       23 LOADN                            R4 1
-       24 CALL                             R2 2 0
-       25 RETURN                           R0 0
+       14 CAPTURE                          UPVAL U0
+       15 CAPTURE                          VAL R1
+       16 CAPTURE                          VAL R0
+       17 CAPTURE                          UPVAL U2
+       18 CAPTURE                          UPVAL U3
+       19 CAPTURE                          UPVAL U4
+       20 CALL                             R2 1 0
+       21 GETUPVAL                         R2 0
+       22 GETTABLEKS                       R2 R2 K4 ["clickStyledDialogButton"]
+       24 MOVE                             R3 R1
+       25 LOADN                            R4 1
+       26 CALL                             R2 2 0
+       27 RETURN                           R0 0
 
-PROTO_84:
+PROTO_89:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["Mouse"]
         3 GETTABLEKS                       R0 R0 K1 ["SendMouseMoveEvent"]
@@ -1530,7 +1667,7 @@ PROTO_84:
        19 CALL                             R0 0 0
        20 RETURN                           R0 0
 
-PROTO_85:
+PROTO_90:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["AvatarScreen"]
         3 GETTABLEKS                       R0 R0 K1 ["getSidebarItems"]
@@ -1593,7 +1730,7 @@ PROTO_85:
        82 CALL                             R4 1 0
        83 RETURN                           R0 0
 
-PROTO_86:
+PROTO_91:
         0 GETTABLEKS                       R2 R0 K0 ["AbsolutePosition"]
         2 GETTABLEKS                       R2 R2 K1 ["Y"]
         4 GETTABLEKS                       R3 R1 K0 ["AbsolutePosition"]
@@ -1616,14 +1753,14 @@ PROTO_86:
        34 LOADB                            R2 1
        35 RETURN                           R2 1
 
-PROTO_87:
+PROTO_92:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
         3 GETUPVAL                         R1 1
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_88:
+PROTO_93:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["act"]
         3 NEWCLOSURE                       R1 P0
@@ -1632,7 +1769,7 @@ PROTO_88:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_89:
+PROTO_94:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["AvatarScreen"]
         3 GETTABLEKS                       R2 R2 K1 ["selectedPaletteKey"]
@@ -1653,7 +1790,7 @@ PROTO_89:
        25 CALL                             R1 2 1
        26 GETIMPORT                        R2 K11 [table.sort]
        28 MOVE                             R3 R1
-       29 DUPCLOSURE                       R4 K12 [PROTO_86]
+       29 DUPCLOSURE                       R4 K12 [PROTO_91]
        30 CALL                             R2 2 0
        31 MOVE                             R2 R1
        32 LOADNIL                          R3
@@ -1679,7 +1816,7 @@ PROTO_89:
        59 FORGLOOP                         R2 2 ; [-25]
        61 RETURN                           R0 1
 
-PROTO_90:
+PROTO_95:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Decal"]
         3 CALL                             R1 1 1
@@ -1727,7 +1864,7 @@ PROTO_90:
        64 CALL                             R5 0 0
        65 RETURN                           R0 0
 
-PROTO_91:
+PROTO_96:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["Mouse"]
         3 GETTABLEKS                       R0 R0 K1 ["SendMouseMoveEvent"]
@@ -1753,7 +1890,7 @@ PROTO_91:
        33 CALL                             R0 0 0
        34 RETURN                           R0 0
 
-PROTO_92:
+PROTO_97:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["expectInstanceByPath"]
         3 LOADK                            R2 K1 ["AvatarScreen.Contents.Contents.CatalogContainer.CatalogContainer.Catalog.ScrollingFrame.Scroller"]
@@ -1840,7 +1977,7 @@ PROTO_92:
       110 CLOSEUPVALS                      R3
       111 RETURN                           R0 0
 
-PROTO_93:
+PROTO_98:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["Mouse"]
         3 GETTABLEKS                       R0 R0 K1 ["SendMouseMoveEvent"]
@@ -1852,21 +1989,21 @@ PROTO_93:
        11 CALL                             R0 0 0
        12 RETURN                           R0 0
 
-PROTO_94:
+PROTO_99:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["act"]
-        3 DUPCLOSURE                       R1 K1 [PROTO_93]
+        3 DUPCLOSURE                       R1 K1 [PROTO_98]
         4 CAPTURE                          UPVAL U1
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_95:
+PROTO_100:
         0 LOADK                            R3 K0 ["MakeupDescription"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 -1
         4 RETURN                           R1 -1
 
-PROTO_96:
+PROTO_101:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["AvatarScreen"]
         3 GETTABLEKS                       R0 R0 K1 ["getDummy"]
@@ -1884,11 +2021,11 @@ PROTO_96:
        19 GETTABLEKS                       R2 R2 K7 ["count"]
        21 NAMECALL                         R3 R1 K8 ["GetChildren"]
        23 CALL                             R3 1 1
-       24 DUPCLOSURE                       R4 K9 [PROTO_95]
+       24 DUPCLOSURE                       R4 K9 [PROTO_100]
        25 CALL                             R2 2 -1
        26 RETURN                           R2 -1
 
-PROTO_97:
+PROTO_102:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["instanceByPath"]
         3 LOADK                            R1 K1 ["Children.ErrorAlert.Alert.Contents.Description"]
@@ -1907,7 +2044,7 @@ PROTO_97:
        20 GETTABLEKS                       R1 R0 K7 ["Text"]
        22 RETURN                           R1 1
 
-PROTO_98:
+PROTO_103:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["instanceByPath"]
         3 LOADK                            R1 K1 ["Children.GenerationCard.TitlePane.Title"]
@@ -1926,21 +2063,21 @@ PROTO_98:
        20 GETTABLEKS                       R1 R0 K7 ["Text"]
        22 RETURN                           R1 1
 
-PROTO_99:
+PROTO_104:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
         3 LOADK                            R1 K1 ["Children.Contents.SplitView.Pane 1.Child.ModelPreview.ModelPreview.ViewportFrame.WorldModel.Dummy"]
         4 CALL                             R0 1 1
         5 RETURN                           R0 1
 
-PROTO_100:
+PROTO_105:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Children.Controls.Controls.Contents.Start"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_101:
+PROTO_106:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Children.GenerationCard"]
@@ -1950,13 +2087,13 @@ PROTO_101:
         8 LOADN                            R1 1
         9 CALL                             R0 1 1
        10 GETUPVAL                         R1 0
-       11 GETTABLEKS                       R1 R1 K3 ["clickStyledDialogButton"]
+       11 GETTABLEKS                       R1 R1 K3 ["clickButtonInDialog"]
        13 MOVE                             R2 R0
-       14 LOADN                            R3 1
+       14 LOADK                            R3 K4 ["CancelPromptYes"]
        15 CALL                             R1 2 0
        16 RETURN                           R0 0
 
-PROTO_102:
+PROTO_107:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["AutoSetupScreen"]
         3 GETTABLEKS                       R1 R1 K1 ["isActive"]
@@ -1974,7 +2111,7 @@ PROTO_102:
        20 LOADB                            R0 1
        21 RETURN                           R0 1
 
-PROTO_103:
+PROTO_108:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["AutoSetupScreen"]
         3 GETTABLEKS                       R1 R1 K1 ["getDummy"]
@@ -1984,14 +2121,14 @@ PROTO_103:
         9 LOADB                            R0 1
        10 RETURN                           R0 1
 
-PROTO_104:
+PROTO_109:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Children.Contents.SplitView.Pane 1.Child.ToggleBar.Toggle"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_105:
+PROTO_110:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["act"]
         3 GETIMPORT                        R3 K3 [task.wait]
@@ -2068,21 +2205,21 @@ PROTO_105:
       105 CALL                             R6 2 0
       106 RETURN                           R0 0
 
-PROTO_106:
+PROTO_111:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Children.StageSelect.SettingsButton"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_107:
+PROTO_112:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Children.StageSelect.Contents.Back.Button"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_108:
+PROTO_113:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["TopLevelDetector"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -2092,14 +2229,14 @@ PROTO_108:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_109:
+PROTO_114:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
         3 GETUPVAL                         R1 1
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_110:
+PROTO_115:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["TopLevelDetector"]
         2 NAMECALL                         R0 R0 K1 ["FindFirstChild"]
@@ -2117,32 +2254,14 @@ PROTO_110:
        18 CALL                             R1 1 0
        19 RETURN                           R0 0
 
-PROTO_111:
+PROTO_116:
         0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 GETTABLEKS                       R2 R2 K0 ["X"]
-        4 GETUPVAL                         R3 1
-        5 GETTABLEKS                       R3 R3 K1 ["Y"]
-        7 LOADN                            R4 0
-        8 LOADB                            R5 1
-        9 GETIMPORT                        R6 K3 [game]
-       11 LOADN                            R7 0
-       12 NAMECALL                         R0 R0 K4 ["SendMouseButtonEvent"]
-       14 CALL                             R0 7 0
-       15 GETUPVAL                         R0 0
-       16 GETUPVAL                         R2 1
-       17 GETTABLEKS                       R2 R2 K0 ["X"]
-       19 GETUPVAL                         R3 1
-       20 GETTABLEKS                       R3 R3 K1 ["Y"]
-       22 LOADN                            R4 0
-       23 LOADB                            R5 0
-       24 GETIMPORT                        R6 K3 [game]
-       26 LOADN                            R7 0
-       27 NAMECALL                         R0 R0 K4 ["SendMouseButtonEvent"]
-       29 CALL                             R0 7 0
-       30 RETURN                           R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
+        3 GETUPVAL                         R1 1
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
 
-PROTO_112:
+PROTO_117:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["TopLevelDetector"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -2152,49 +2271,39 @@ PROTO_112:
         8 LOADK                            R4 K2 ["Settings popup not open"]
         9 GETIMPORT                        R2 K4 [assert]
        11 CALL                             R2 2 0
-       12 NAMECALL                         R2 R1 K5 ["GetDescendants"]
-       14 CALL                             R2 1 3
-       15 FORGPREP                         R2
-       16 LOADK                            R9 K6 ["TextLabel"]
-       17 NAMECALL                         R7 R6 K7 ["IsA"]
-       19 CALL                             R7 2 1
-       20 JUMPIFNOT                        R7 ; [+36]
-       21 GETIMPORT                        R7 K10 [string.find]
-       23 GETTABLEKS                       R8 R6 K11 ["Text"]
-       25 MOVE                             R9 R0
-       26 LOADN                            R10 1
-       27 LOADB                            R11 1
-       28 CALL                             R7 4 1
-       29 JUMPIFNOT                        R7 ; [+27]
-       30 GETTABLEKS                       R7 R6 K12 ["AbsolutePosition"]
-       32 GETTABLEKS                       R8 R6 K13 ["AbsoluteSize"]
-       34 GETIMPORT                        R9 K16 [Vector2.new]
-       36 GETTABLEKS                       R11 R7 K17 ["X"]
-       38 GETTABLEKS                       R13 R8 K17 ["X"]
-       40 DIVK                             R12 R13 K18 [2]
-       41 ADD                              R10 R11 R12
-       42 GETTABLEKS                       R12 R7 K19 ["Y"]
-       44 GETTABLEKS                       R14 R8 K19 ["Y"]
-       46 DIVK                             R13 R14 K18 [2]
-       47 ADD                              R11 R12 R13
-       48 CALL                             R9 2 1
-       49 GETUPVAL                         R10 1
-       50 GETTABLEKS                       R10 R10 K20 ["act"]
-       52 NEWCLOSURE                       R11 P0
-       53 CAPTURE                          UPVAL U2
-       54 CAPTURE                          VAL R9
-       55 CALL                             R10 1 0
-       56 RETURN                           R0 0
-       57 FORGLOOP                         R2 2 ; [-42]
-       59 GETIMPORT                        R2 K22 [error]
-       61 LOADK                            R3 K23 ["Setup type with key \"%*\" not found in settings"]
-       62 MOVE                             R5 R0
-       63 NAMECALL                         R3 R3 K24 ["format"]
-       65 CALL                             R3 2 1
-       66 CALL                             R2 1 0
-       67 RETURN                           R0 0
+       12 GETUPVAL                         R2 1
+       13 GETTABLEKS                       R2 R2 K5 ["within"]
+       15 MOVE                             R3 R1
+       16 CALL                             R2 1 1
+       17 GETTABLEKS                       R2 R2 K6 ["getByText"]
+       19 LOADK                            R3 K7 [".%*:"]
+       20 MOVE                             R5 R0
+       21 NAMECALL                         R3 R3 K8 ["format"]
+       23 CALL                             R3 2 1
+       24 DUPTABLE                         R4 K11 [{["exact"] = False}]
+       25 CALL                             R2 2 1
+       26 LOADK                            R5 K12 ["GuiButton"]
+       27 NAMECALL                         R3 R2 K13 ["FindFirstAncestorWhichIsA"]
+       29 CALL                             R3 2 1
+       30 JUMPIFEQKNIL                     R3 ; [+11]
+       32 MOVE                             R6 R1
+       33 NAMECALL                         R4 R3 K14 ["IsDescendantOf"]
+       35 CALL                             R4 2 1
+       36 JUMPIFNOT                        R4 ; [+5]
+       37 GETUPVAL                         R4 2
+       38 MOVE                             R5 R3
+       39 DUPTABLE                         R6 K18 [{["resizeAncestors"] = True, ["forceResize"] = True}]
+       40 CALL                             R4 2 0
+       41 RETURN                           R0 0
+       42 GETUPVAL                         R4 3
+       43 GETTABLEKS                       R4 R4 K19 ["act"]
+       45 NEWCLOSURE                       R5 P0
+       46 CAPTURE                          UPVAL U4
+       47 CAPTURE                          VAL R2
+       48 CALL                             R4 1 0
+       49 RETURN                           R0 0
 
-PROTO_113:
+PROTO_118:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["AutoSetupScreen"]
         3 GETTABLEKS                       R0 R0 K1 ["clickSettings"]
@@ -2202,7 +2311,7 @@ PROTO_113:
         6 GETUPVAL                         R0 0
         7 GETTABLEKS                       R0 R0 K0 ["AutoSetupScreen"]
         9 GETTABLEKS                       R0 R0 K2 ["clickSettingsSetupType"]
-       11 LOADK                            R1 K3 [".AlignFront:"]
+       11 LOADK                            R1 K3 ["AlignFront"]
        12 CALL                             R0 1 0
        13 GETUPVAL                         R0 0
        14 GETTABLEKS                       R0 R0 K0 ["AutoSetupScreen"]
@@ -2210,7 +2319,7 @@ PROTO_113:
        18 CALL                             R0 0 0
        19 RETURN                           R0 0
 
-PROTO_114:
+PROTO_119:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["expectInstanceByPath"]
         3 LOADK                            R1 K1 ["Children.Contents.SplitView.Pane 1.Child.ModelPreview.ModelPreview.ViewportFrame"]
@@ -2235,7 +2344,7 @@ PROTO_114:
        30 GETTABLEKS                       R2 R1 K9 ["CFrame"]
        32 RETURN                           R2 1
 
-PROTO_115:
+PROTO_120:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["instanceByPath"]
         3 LOADK                            R2 K1 ["Provider.Buttons"]
@@ -2245,14 +2354,14 @@ PROTO_115:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_116:
+PROTO_121:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Provider.Buttons.AddSelected"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_117:
+PROTO_122:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2267,14 +2376,14 @@ PROTO_117:
        15 LOADB                            R0 1
        16 RETURN                           R0 1
 
-PROTO_118:
+PROTO_123:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-creation-generate"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_119:
+PROTO_124:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2288,7 +2397,7 @@ PROTO_119:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_120:
+PROTO_125:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2302,7 +2411,7 @@ PROTO_120:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_121:
+PROTO_126:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2316,7 +2425,7 @@ PROTO_121:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_122:
+PROTO_127:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["within"]
         3 GETUPVAL                         R4 1
@@ -2333,7 +2442,7 @@ PROTO_122:
        17 LOADB                            R1 1
        18 RETURN                           R1 1
 
-PROTO_123:
+PROTO_128:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["within"]
         3 GETUPVAL                         R3 1
@@ -2350,7 +2459,7 @@ PROTO_123:
        18 LOADB                            R1 1
        19 RETURN                           R1 1
 
-PROTO_124:
+PROTO_129:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2364,7 +2473,7 @@ PROTO_124:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_125:
+PROTO_130:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["clickByTestId"]
         3 LOADK                            R2 K1 ["avatar-chat-pipeline--item-%*"]
@@ -2374,7 +2483,7 @@ PROTO_125:
         8 CALL                             R1 1 0
         9 RETURN                           R0 0
 
-PROTO_126:
+PROTO_131:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["clickByTestId"]
         3 LOADK                            R2 K1 ["avatar-chat-pipeline--item-%*--selected"]
@@ -2384,7 +2493,7 @@ PROTO_126:
         8 CALL                             R1 1 0
         9 RETURN                           R0 0
 
-PROTO_127:
+PROTO_132:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2398,14 +2507,14 @@ PROTO_127:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_128:
+PROTO_133:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-dynamic-head-checkbox"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_129:
+PROTO_134:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2419,28 +2528,28 @@ PROTO_129:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_130:
+PROTO_135:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-r15-plus-checkbox"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_131:
+PROTO_136:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-pipeline--item-full"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_132:
+PROTO_137:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-generation-options-dismiss"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_133:
+PROTO_138:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2454,7 +2563,7 @@ PROTO_133:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_134:
+PROTO_139:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2468,7 +2577,7 @@ PROTO_134:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_135:
+PROTO_140:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2482,7 +2591,7 @@ PROTO_135:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_136:
+PROTO_141:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2506,7 +2615,7 @@ PROTO_136:
        26 LOADB                            R2 1
        27 RETURN                           R2 1
 
-PROTO_137:
+PROTO_142:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2530,21 +2639,21 @@ PROTO_137:
        26 LOADB                            R2 1
        27 RETURN                           R2 1
 
-PROTO_138:
+PROTO_143:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-progress-stages"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_139:
+PROTO_144:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-generating-cancel"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_140:
+PROTO_145:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2557,7 +2666,7 @@ PROTO_140:
        12 LOADB                            R0 1
        13 RETURN                           R0 1
 
-PROTO_141:
+PROTO_146:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["within"]
         3 GETUPVAL                         R1 1
@@ -2590,7 +2699,7 @@ PROTO_141:
        40 LOADB                            R2 1
        41 RETURN                           R2 1
 
-PROTO_142:
+PROTO_147:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["within"]
         3 GETUPVAL                         R1 1
@@ -2631,7 +2740,7 @@ PROTO_142:
        49 JUMPBACK                         ; [-25]
        50 RETURN                           R0 0
 
-PROTO_143:
+PROTO_148:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["within"]
         3 GETUPVAL                         R1 1
@@ -2665,14 +2774,14 @@ PROTO_143:
        40 JUMPBACK                         ; [-25]
        41 RETURN                           R0 0
 
-PROTO_144:
+PROTO_149:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-preview-image"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_145:
+PROTO_150:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2685,7 +2794,7 @@ PROTO_145:
        12 LOADB                            R0 1
        13 RETURN                           R0 1
 
-PROTO_146:
+PROTO_151:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["within"]
         3 GETUPVAL                         R1 1
@@ -2730,7 +2839,7 @@ PROTO_146:
        54 JUMPBACK                         ; [-25]
        55 RETURN                           R0 0
 
-PROTO_147:
+PROTO_152:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2744,7 +2853,7 @@ PROTO_147:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_148:
+PROTO_153:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2758,7 +2867,7 @@ PROTO_148:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_149:
+PROTO_154:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2772,7 +2881,7 @@ PROTO_149:
        14 LOADB                            R0 1
        15 RETURN                           R0 1
 
-PROTO_150:
+PROTO_155:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2784,7 +2893,7 @@ PROTO_150:
        11 LENGTH                           R0 R1
        12 RETURN                           R0 1
 
-PROTO_151:
+PROTO_156:
         0 GETTABLEKS                       R3 R0 K0 ["LayoutOrder"]
         2 GETTABLEKS                       R4 R1 K0 ["LayoutOrder"]
         4 JUMPIFLT                         R3 R4 ; [+2]
@@ -2792,7 +2901,7 @@ PROTO_151:
         7 LOADB                            R2 1
         8 RETURN                           R2 1
 
-PROTO_152:
+PROTO_157:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["click"]
@@ -2800,7 +2909,7 @@ PROTO_152:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_153:
+PROTO_158:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["click"]
@@ -2808,7 +2917,7 @@ PROTO_153:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_154:
+PROTO_159:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["within"]
         3 GETUPVAL                         R3 1
@@ -2819,7 +2928,7 @@ PROTO_154:
        10 CALL                             R2 1 1
        11 GETIMPORT                        R3 K6 [table.sort]
        13 MOVE                             R4 R2
-       14 DUPCLOSURE                       R5 K7 [PROTO_151]
+       14 DUPCLOSURE                       R5 K7 [PROTO_156]
        15 CALL                             R3 2 0
        16 GETTABLE                         R3 R2 R0
        17 JUMPIFNOTEQKNIL                  R3 ; [+2]
@@ -2868,14 +2977,14 @@ PROTO_154:
        73 CALL                             R5 1 0
        74 RETURN                           R0 0
 
-PROTO_155:
+PROTO_160:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 LOADK                            R3 K0 ["avatar-chat-regenerate"]
         3 CALL                             R1 2 0
         4 RETURN                           R0 0
 
-PROTO_156:
+PROTO_161:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["fireEvent"]
         3 GETTABLEKS                       R0 R0 K1 ["change"]
@@ -2888,7 +2997,7 @@ PROTO_156:
        13 CALL                             R0 2 0
        14 RETURN                           R0 0
 
-PROTO_157:
+PROTO_162:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["within"]
         3 GETUPVAL                         R2 1
@@ -2906,14 +3015,117 @@ PROTO_157:
        18 CALL                             R2 1 0
        19 RETURN                           R0 0
 
-PROTO_158:
+PROTO_163:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-send"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_159:
+PROTO_164:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
+        3 LOADK                            R1 K1 ["avatar-chat-attach-reference-image"]
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
+
+PROTO_165:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["Mouse"]
+        3 GETTABLEKS                       R0 R0 K1 ["SendMouseMoveEvent"]
+        5 GETUPVAL                         R2 1
+        6 GETTABLEKS                       R2 R2 K2 ["AbsolutePosition"]
+        8 GETTABLEKS                       R2 R2 K3 ["X"]
+       10 GETUPVAL                         R4 1
+       11 GETTABLEKS                       R4 R4 K5 ["AbsoluteSize"]
+       13 GETTABLEKS                       R4 R4 K3 ["X"]
+       15 MULK                             R3 R4 K4 [0.5]
+       16 ADD                              R1 R2 R3
+       17 GETUPVAL                         R3 1
+       18 GETTABLEKS                       R3 R3 K2 ["AbsolutePosition"]
+       20 GETTABLEKS                       R3 R3 K6 ["Y"]
+       22 GETUPVAL                         R5 1
+       23 GETTABLEKS                       R5 R5 K5 ["AbsoluteSize"]
+       25 GETTABLEKS                       R5 R5 K6 ["Y"]
+       27 MULK                             R4 R5 K4 [0.5]
+       28 ADD                              R2 R3 R4
+       29 CALL                             R0 2 0
+       30 GETUPVAL                         R0 0
+       31 GETTABLEKS                       R0 R0 K7 ["waitForInputEventsProcessed"]
+       33 CALL                             R0 0 0
+       34 RETURN                           R0 0
+
+PROTO_166:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["within"]
+        3 GETUPVAL                         R1 1
+        4 GETTABLEKS                       R1 R1 K1 ["ui"]
+        6 CALL                             R0 1 1
+        7 GETTABLEKS                       R0 R0 K2 ["getByTestId"]
+        9 LOADK                            R1 K3 ["avatar-chat-input-reference-image"]
+       10 CALL                             R0 1 1
+       11 LOADK                            R4 K4 ["GuiObject"]
+       12 NAMECALL                         R2 R0 K5 ["IsA"]
+       14 CALL                             R2 2 1
+       15 FASTCALL2K                       ASSERT R2 K6 ; [+4]
+       17 LOADK                            R3 K6 ["reference image should be a GuiObject"]
+       18 GETIMPORT                        R1 K8 [assert]
+       20 CALL                             R1 2 0
+       21 GETUPVAL                         R1 2
+       22 GETTABLEKS                       R1 R1 K9 ["act"]
+       24 NEWCLOSURE                       R2 P0
+       25 CAPTURE                          UPVAL U3
+       26 CAPTURE                          VAL R0
+       27 CALL                             R1 1 0
+       28 GETUPVAL                         R1 1
+       29 GETTABLEKS                       R1 R1 K10 ["clickByTestId"]
+       31 LOADK                            R2 K11 ["avatar-chat-remove-reference-image"]
+       32 CALL                             R1 1 0
+       33 RETURN                           R0 0
+
+PROTO_167:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["within"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["ui"]
+        6 CALL                             R1 1 1
+        7 GETTABLEKS                       R1 R1 K2 ["queryByTestId"]
+        9 LOADK                            R2 K3 ["avatar-chat-attach-reference-image"]
+       10 CALL                             R1 1 1
+       11 JUMPIFNOTEQKNIL                  R1 ; [+2]
+       13 LOADB                            R0 0 +1
+       14 LOADB                            R0 1
+       15 RETURN                           R0 1
+
+PROTO_168:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["within"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["ui"]
+        6 CALL                             R1 1 1
+        7 GETTABLEKS                       R1 R1 K2 ["queryByTestId"]
+        9 LOADK                            R2 K3 ["avatar-chat-input-reference-image"]
+       10 CALL                             R1 1 1
+       11 JUMPIFNOTEQKNIL                  R1 ; [+2]
+       13 LOADB                            R0 0 +1
+       14 LOADB                            R0 1
+       15 RETURN                           R0 1
+
+PROTO_169:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["within"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["ui"]
+        6 CALL                             R1 1 1
+        7 GETTABLEKS                       R1 R1 K2 ["queryByTestId"]
+        9 LOADK                            R2 K3 ["avatar-chat-turn-reference-image"]
+       10 CALL                             R1 1 1
+       11 JUMPIFNOTEQKNIL                  R1 ; [+2]
+       13 LOADB                            R0 0 +1
+       14 LOADB                            R0 1
+       15 RETURN                           R0 1
+
+PROTO_170:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["AvatarChatScreen"]
         3 GETTABLEKS                       R1 R1 K1 ["typePrompt"]
@@ -2925,35 +3137,35 @@ PROTO_159:
        12 CALL                             R1 0 0
        13 RETURN                           R0 0
 
-PROTO_160:
+PROTO_171:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-confirm"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_161:
+PROTO_172:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-regenerate"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_162:
+PROTO_173:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-cancel"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_163:
+PROTO_174:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickByTestId"]
         3 LOADK                            R1 K1 ["avatar-chat-back"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_164:
+PROTO_175:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["instanceByPath"]
         3 LOADK                            R2 K1 ["Children.StopButton"]
@@ -2963,14 +3175,14 @@ PROTO_164:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_165:
+PROTO_176:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Children.StopButton"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_166:
+PROTO_177:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Toolbar"]
@@ -2983,7 +3195,7 @@ PROTO_166:
        11 CALL                             R0 2 0
        12 RETURN                           R0 0
 
-PROTO_167:
+PROTO_178:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["AvatarPreviewerBodyPointsToolToolbar"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -2993,7 +3205,7 @@ PROTO_167:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_168:
+PROTO_179:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["clickPath"]
         3 LOADK                            R1 K1 ["Toolbar"]
@@ -3006,7 +3218,7 @@ PROTO_168:
        11 CALL                             R0 2 0
        12 RETURN                           R0 0
 
-PROTO_169:
+PROTO_180:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["AvatarPreviewerCageEditingToolToolbar"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -3016,7 +3228,7 @@ PROTO_169:
         8 LOADB                            R0 1
         9 RETURN                           R0 1
 
-PROTO_170:
+PROTO_181:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["AvatarPreviewerCageEditingToolToolbar"]
         2 NAMECALL                         R0 R0 K1 ["FindFirstChild"]
@@ -3046,7 +3258,7 @@ PROTO_170:
        40 LOADNIL                          R2
        41 RETURN                           R2 1
 
-PROTO_171:
+PROTO_182:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["AvatarPreviewerCageEditingToolToolbar"]
         2 NAMECALL                         R0 R0 K1 ["FindFirstChild"]
@@ -3076,7 +3288,7 @@ PROTO_171:
        40 LOADNIL                          R2
        41 RETURN                           R2 1
 
-PROTO_172:
+PROTO_183:
         0 GETUPVAL                         R0 0
         1 GETIMPORT                        R2 K3 [Enum.KeyCode.LeftShift]
         3 NAMECALL                         R0 R0 K4 ["IsKeyDown"]
@@ -3108,16 +3320,16 @@ PROTO_172:
        43 CALL                             R0 0 0
        44 RETURN                           R0 0
 
-PROTO_173:
+PROTO_184:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["act"]
-        3 DUPCLOSURE                       R1 K1 [PROTO_172]
+        3 DUPCLOSURE                       R1 K1 [PROTO_183]
         4 CAPTURE                          UPVAL U1
         5 CAPTURE                          UPVAL U2
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_174:
+PROTO_185:
         0 GETUPVAL                         R0 0
         1 GETIMPORT                        R2 K3 [Enum.KeyCode.B]
         3 NAMECALL                         R0 R0 K4 ["IsKeyDown"]
@@ -3139,16 +3351,16 @@ PROTO_174:
        27 CALL                             R0 0 0
        28 RETURN                           R0 0
 
-PROTO_175:
+PROTO_186:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["act"]
-        3 DUPCLOSURE                       R1 K1 [PROTO_174]
+        3 DUPCLOSURE                       R1 K1 [PROTO_185]
         4 CAPTURE                          UPVAL U1
         5 CAPTURE                          UPVAL U2
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_176:
+PROTO_187:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 LOADN                            R3 0
@@ -3160,7 +3372,7 @@ PROTO_176:
        10 CALL                             R0 0 0
        11 RETURN                           R0 0
 
-PROTO_177:
+PROTO_188:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 FASTCALL2K                       ASSERT R3 K0 ; [+4]
@@ -3192,7 +3404,7 @@ PROTO_177:
        37 CALL                             R3 0 0
        38 RETURN                           R0 0
 
-PROTO_178:
+PROTO_189:
         0 LOADN                            R2 1
         1 GETUPVAL                         R0 0
         2 LOADN                            R1 1
@@ -3210,7 +3422,7 @@ PROTO_178:
        17 CALL                             R0 0 0
        18 RETURN                           R0 0
 
-PROTO_179:
+PROTO_190:
         0 LOADNIL                          R2
         1 JUMPIFNOTEQKS                    R0 K0 ["radius"] ; [+7]
         3 GETUPVAL                         R3 0
@@ -3244,7 +3456,7 @@ PROTO_179:
        39 CALL                             R5 0 0
        40 RETURN                           R0 0
 
-PROTO_180:
+PROTO_191:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Folder"]
         3 CALL                             R1 1 1
@@ -3358,619 +3570,659 @@ PROTO_180:
       149 CAPTURE                          REF R10
       150 CAPTURE                          UPVAL U2
       151 CAPTURE                          VAL R4
-      152 CAPTURE                          VAL R3
-      153 CAPTURE                          VAL R7
-      154 SETTABLEKS                       R11 R9 K35 ["destroy"]
-      156 NEWCLOSURE                       R11 P4
-      157 CAPTURE                          UPVAL U2
-      158 CAPTURE                          VAL R5
-      159 SETTABLEKS                       R11 R9 K36 ["select"]
-      161 NEWCLOSURE                       R11 P5
-      162 CAPTURE                          VAL R5
-      163 SETTABLEKS                       R11 R9 K37 ["getSelection"]
-      165 NEWCLOSURE                       R11 P6
-      166 CAPTURE                          VAL R5
-      167 SETTABLEKS                       R11 R9 K38 ["getLastAnalyticsEvent"]
-      169 NEWCLOSURE                       R11 P7
-      170 CAPTURE                          VAL R5
-      171 SETTABLEKS                       R11 R9 K39 ["getLastAnalyticsEventNamed"]
-      173 NEWCLOSURE                       R11 P8
-      174 CAPTURE                          VAL R5
-      175 SETTABLEKS                       R11 R9 K40 ["subWindows"]
-      177 NEWCLOSURE                       R11 P9
-      178 CAPTURE                          VAL R5
-      179 SETTABLEKS                       R11 R9 K41 ["getSubWindow"]
-      181 DUPCLOSURE                       R11 K42 [PROTO_28]
-      182 CAPTURE                          UPVAL U21
-      183 SETTABLEKS                       R11 R9 K43 ["getStyledDialogButton"]
-      185 NEWCLOSURE                       R11 P11
-      186 CAPTURE                          UPVAL U2
-      187 CAPTURE                          UPVAL U22
-      188 CAPTURE                          VAL R9
-      189 SETTABLEKS                       R11 R9 K44 ["clickStyledDialogButton"]
-      191 DUPCLOSURE                       R11 K45 [PROTO_31]
-      192 CAPTURE                          UPVAL U21
-      193 SETTABLEKS                       R11 R9 K46 ["getStyledDialogContent"]
-      195 DUPCLOSURE                       R11 K47 [PROTO_32]
-      196 CAPTURE                          UPVAL U23
-      197 CAPTURE                          UPVAL U24
-      198 SETTABLEKS                       R11 R9 K48 ["clickButtonInDialog"]
-      200 DUPCLOSURE                       R11 K49 [PROTO_33]
-      201 CAPTURE                          UPVAL U23
-      202 CAPTURE                          UPVAL U24
-      203 SETTABLEKS                       R11 R9 K50 ["clickCheckboxInDialog"]
-      205 NEWCLOSURE                       R11 P15
-      206 CAPTURE                          VAL R1
-      207 SETTABLEKS                       R11 R9 K51 ["getMockUGCAvatarService"]
-      209 NEWCLOSURE                       R11 P16
-      210 CAPTURE                          VAL R9
-      211 CAPTURE                          UPVAL U25
-      212 CAPTURE                          VAL R2
-      213 SETTABLEKS                       R11 R9 K52 ["selectFreshLizard"]
-      215 NEWCLOSURE                       R11 P17
-      216 CAPTURE                          UPVAL U1
-      217 CAPTURE                          VAL R2
-      218 CAPTURE                          UPVAL U21
-      219 NEWCLOSURE                       R12 P18
-      220 CAPTURE                          UPVAL U1
-      221 CAPTURE                          VAL R2
-      222 CAPTURE                          UPVAL U21
-      223 SETTABLEKS                       R12 R9 K53 ["debugPath"]
-      225 NEWCLOSURE                       R12 P19
-      226 CAPTURE                          VAL R11
-      227 CAPTURE                          UPVAL U2
-      228 CAPTURE                          UPVAL U25
-      229 SETTABLEKS                       R12 R9 K54 ["expectInstanceByPath"]
-      231 NEWCLOSURE                       R12 P20
-      232 CAPTURE                          VAL R11
-      233 SETTABLEKS                       R12 R9 K55 ["instanceByPath"]
-      235 NEWCLOSURE                       R12 P21
-      236 CAPTURE                          VAL R9
-      237 CAPTURE                          UPVAL U2
-      238 CAPTURE                          UPVAL U22
-      239 SETTABLEKS                       R12 R9 K56 ["clickPath"]
-      241 NEWCLOSURE                       R12 P22
-      242 CAPTURE                          UPVAL U23
-      243 CAPTURE                          VAL R9
-      244 CAPTURE                          UPVAL U2
-      245 SETTABLEKS                       R12 R9 K57 ["clickByTestId"]
-      247 NEWCLOSURE                       R12 P23
-      248 CAPTURE                          VAL R9
-      249 SETTABLEKS                       R12 R9 K58 ["getByImage"]
-      251 NEWCLOSURE                       R12 P24
-      252 CAPTURE                          UPVAL U2
-      253 CAPTURE                          UPVAL U21
-      254 CAPTURE                          VAL R3
-      255 SETTABLEKS                       R12 R9 K59 ["resize"]
-      257 NEWCLOSURE                       R12 P25
-      258 CAPTURE                          VAL R9
-      259 SETTABLEKS                       R12 R9 K60 ["resizeToDefault"]
-      261 NEWCLOSURE                       R12 P26
-      262 CAPTURE                          VAL R7
-      263 NEWCLOSURE                       R13 P27
-      264 CAPTURE                          UPVAL U2
-      265 CAPTURE                          UPVAL U23
-      266 CAPTURE                          VAL R7
-      267 CAPTURE                          VAL R12
-      268 SETTABLEKS                       R13 R9 K61 ["selectDropdownOption"]
-      270 NEWTABLE                         R13 0 0
-      272 SETTABLEKS                       R13 R9 K62 ["AvatarScreen"]
-      274 GETTABLEKS                       R13 R9 K62 ["AvatarScreen"]
-      276 LOADK                            R14 K63 ["AvatarScreen.Contents.Tabs.AssetPalettes.ScrollingFrame.Scroller.Tabs"]
-      277 SETTABLEKS                       R14 R13 K64 ["XPATH_ASSET_PALETTES"]
-      279 NEWCLOSURE                       R13 P28
-      280 CAPTURE                          VAL R9
-      281 CAPTURE                          UPVAL U25
-      282 NEWCLOSURE                       R14 P29
-      283 CAPTURE                          VAL R9
-      284 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      286 SETTABLEKS                       R14 R15 K65 ["isActive"]
-      288 NEWCLOSURE                       R14 P30
-      289 CAPTURE                          VAL R9
-      290 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      292 SETTABLEKS                       R14 R15 K66 ["isPalettesPickTabMenuActive"]
-      294 NEWCLOSURE                       R14 P31
-      295 CAPTURE                          VAL R9
-      296 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      298 SETTABLEKS                       R14 R15 K67 ["isCategoryPickTabMenuActive"]
-      300 NEWCLOSURE                       R14 P32
-      301 CAPTURE                          VAL R7
-      302 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      304 SETTABLEKS                       R14 R15 K68 ["isAvatarSettingsActive"]
-      306 NEWCLOSURE                       R14 P33
-      307 CAPTURE                          VAL R9
-      308 CAPTURE                          UPVAL U2
-      309 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      311 SETTABLEKS                       R14 R15 K69 ["waitUntilActive"]
+      152 CAPTURE                          VAL R5
+      153 CAPTURE                          VAL R3
+      154 CAPTURE                          VAL R7
+      155 SETTABLEKS                       R11 R9 K35 ["destroy"]
+      157 NEWCLOSURE                       R11 P4
+      158 CAPTURE                          UPVAL U2
+      159 CAPTURE                          VAL R5
+      160 SETTABLEKS                       R11 R9 K36 ["select"]
+      162 NEWCLOSURE                       R11 P5
+      163 CAPTURE                          VAL R5
+      164 SETTABLEKS                       R11 R9 K37 ["getSelection"]
+      166 NEWCLOSURE                       R11 P6
+      167 CAPTURE                          VAL R5
+      168 SETTABLEKS                       R11 R9 K38 ["getLastAnalyticsEvent"]
+      170 NEWCLOSURE                       R11 P7
+      171 CAPTURE                          VAL R5
+      172 SETTABLEKS                       R11 R9 K39 ["getLastAnalyticsEventNamed"]
+      174 NEWCLOSURE                       R11 P8
+      175 CAPTURE                          VAL R5
+      176 SETTABLEKS                       R11 R9 K40 ["subWindows"]
+      178 NEWCLOSURE                       R11 P9
+      179 CAPTURE                          VAL R5
+      180 SETTABLEKS                       R11 R9 K41 ["getSubWindow"]
+      182 DUPCLOSURE                       R11 K42 [PROTO_29]
+      183 CAPTURE                          UPVAL U21
+      184 CAPTURE                          UPVAL U22
+      185 SETTABLEKS                       R11 R9 K43 ["getStyledDialogButton"]
+      187 NEWCLOSURE                       R11 P11
+      188 CAPTURE                          UPVAL U21
+      189 CAPTURE                          UPVAL U2
+      190 CAPTURE                          UPVAL U23
+      191 CAPTURE                          VAL R9
+      192 CAPTURE                          UPVAL U24
+      193 SETTABLEKS                       R11 R9 K44 ["clickStyledDialogButton"]
+      195 DUPCLOSURE                       R11 K45 [PROTO_34]
+      196 CAPTURE                          UPVAL U2
+      197 SETTABLEKS                       R11 R9 K46 ["waitForDialogToClose"]
+      199 DUPCLOSURE                       R11 K47 [PROTO_35]
+      200 CAPTURE                          UPVAL U25
+      201 SETTABLEKS                       R11 R9 K48 ["isDialogOpen"]
+      203 DUPCLOSURE                       R11 K49 [PROTO_36]
+      204 CAPTURE                          UPVAL U21
+      205 CAPTURE                          UPVAL U22
+      206 SETTABLEKS                       R11 R9 K50 ["getStyledDialogContent"]
+      208 DUPCLOSURE                       R11 K51 [PROTO_37]
+      209 CAPTURE                          UPVAL U25
+      210 CAPTURE                          UPVAL U23
+      211 SETTABLEKS                       R11 R9 K52 ["clickButtonInDialog"]
+      213 DUPCLOSURE                       R11 K53 [PROTO_38]
+      214 CAPTURE                          UPVAL U25
+      215 CAPTURE                          UPVAL U23
+      216 SETTABLEKS                       R11 R9 K54 ["clickCheckboxInDialog"]
+      218 NEWCLOSURE                       R11 P17
+      219 CAPTURE                          VAL R1
+      220 SETTABLEKS                       R11 R9 K55 ["getMockUGCAvatarService"]
+      222 NEWCLOSURE                       R11 P18
+      223 CAPTURE                          VAL R9
+      224 CAPTURE                          UPVAL U26
+      225 CAPTURE                          VAL R2
+      226 SETTABLEKS                       R11 R9 K56 ["selectFreshLizard"]
+      228 NEWCLOSURE                       R11 P19
+      229 CAPTURE                          UPVAL U1
+      230 CAPTURE                          VAL R2
+      231 CAPTURE                          UPVAL U22
+      232 NEWCLOSURE                       R12 P20
+      233 CAPTURE                          UPVAL U1
+      234 CAPTURE                          VAL R2
+      235 CAPTURE                          UPVAL U22
+      236 SETTABLEKS                       R12 R9 K57 ["debugPath"]
+      238 NEWCLOSURE                       R12 P21
+      239 CAPTURE                          VAL R11
+      240 CAPTURE                          UPVAL U2
+      241 CAPTURE                          UPVAL U26
+      242 SETTABLEKS                       R12 R9 K58 ["expectInstanceByPath"]
+      244 NEWCLOSURE                       R12 P22
+      245 CAPTURE                          VAL R11
+      246 SETTABLEKS                       R12 R9 K59 ["instanceByPath"]
+      248 NEWCLOSURE                       R12 P23
+      249 CAPTURE                          VAL R9
+      250 CAPTURE                          UPVAL U2
+      251 CAPTURE                          UPVAL U24
+      252 SETTABLEKS                       R12 R9 K60 ["clickPath"]
+      254 NEWCLOSURE                       R12 P24
+      255 CAPTURE                          UPVAL U25
+      256 CAPTURE                          VAL R9
+      257 CAPTURE                          UPVAL U2
+      258 SETTABLEKS                       R12 R9 K61 ["clickByTestId"]
+      260 NEWCLOSURE                       R12 P25
+      261 CAPTURE                          VAL R9
+      262 SETTABLEKS                       R12 R9 K62 ["getByImage"]
+      264 NEWCLOSURE                       R12 P26
+      265 CAPTURE                          UPVAL U2
+      266 CAPTURE                          UPVAL U22
+      267 CAPTURE                          VAL R3
+      268 SETTABLEKS                       R12 R9 K63 ["resize"]
+      270 NEWCLOSURE                       R12 P27
+      271 CAPTURE                          VAL R9
+      272 SETTABLEKS                       R12 R9 K64 ["resizeToDefault"]
+      274 NEWCLOSURE                       R12 P28
+      275 CAPTURE                          VAL R7
+      276 NEWCLOSURE                       R13 P29
+      277 CAPTURE                          UPVAL U2
+      278 CAPTURE                          UPVAL U25
+      279 CAPTURE                          VAL R7
+      280 CAPTURE                          VAL R12
+      281 SETTABLEKS                       R13 R9 K65 ["selectDropdownOption"]
+      283 NEWTABLE                         R13 0 0
+      285 SETTABLEKS                       R13 R9 K66 ["AvatarScreen"]
+      287 GETTABLEKS                       R13 R9 K66 ["AvatarScreen"]
+      289 LOADK                            R14 K67 ["AvatarScreen.Contents.Tabs.AssetPalettes.ScrollingFrame.Scroller.Tabs"]
+      290 SETTABLEKS                       R14 R13 K68 ["XPATH_ASSET_PALETTES"]
+      292 NEWCLOSURE                       R13 P30
+      293 CAPTURE                          VAL R9
+      294 CAPTURE                          UPVAL U26
+      295 NEWCLOSURE                       R14 P31
+      296 CAPTURE                          VAL R9
+      297 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      299 SETTABLEKS                       R14 R15 K69 ["isActive"]
+      301 NEWCLOSURE                       R14 P32
+      302 CAPTURE                          VAL R9
+      303 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      305 SETTABLEKS                       R14 R15 K70 ["isPalettesPickTabMenuActive"]
+      307 NEWCLOSURE                       R14 P33
+      308 CAPTURE                          VAL R9
+      309 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      311 SETTABLEKS                       R14 R15 K71 ["isCategoryPickTabMenuActive"]
       313 NEWCLOSURE                       R14 P34
-      314 CAPTURE                          VAL R13
-      315 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      317 SETTABLEKS                       R14 R15 K70 ["clickCategory"]
+      314 CAPTURE                          VAL R7
+      315 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      317 SETTABLEKS                       R14 R15 K72 ["isAvatarSettingsActive"]
       319 NEWCLOSURE                       R14 P35
-      320 CAPTURE                          VAL R13
-      321 CAPTURE                          VAL R9
-      322 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      324 SETTABLEKS                       R14 R15 K71 ["clickPalette"]
+      320 CAPTURE                          VAL R9
+      321 CAPTURE                          UPVAL U2
+      322 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      324 SETTABLEKS                       R14 R15 K73 ["waitUntilActive"]
       326 NEWCLOSURE                       R14 P36
-      327 CAPTURE                          VAL R9
-      328 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      330 SETTABLEKS                       R14 R15 K72 ["clickBuiltin"]
+      327 CAPTURE                          VAL R13
+      328 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      330 SETTABLEKS                       R14 R15 K74 ["clickCategory"]
       332 NEWCLOSURE                       R14 P37
-      333 CAPTURE                          VAL R9
-      334 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      336 SETTABLEKS                       R14 R15 K73 ["clickInstance"]
-      338 NEWCLOSURE                       R14 P38
-      339 CAPTURE                          VAL R9
-      340 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      342 SETTABLEKS                       R14 R15 K74 ["catalogItemCounts"]
-      344 NEWCLOSURE                       R14 P39
-      345 CAPTURE                          VAL R9
-      346 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      348 SETTABLEKS                       R14 R15 K75 ["selectedPaletteText"]
-      350 NEWCLOSURE                       R14 P40
-      351 CAPTURE                          VAL R9
-      352 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      354 SETTABLEKS                       R14 R15 K76 ["selectedPaletteKey"]
-      356 NEWCLOSURE                       R14 P41
-      357 CAPTURE                          VAL R9
-      358 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      360 SETTABLEKS                       R14 R15 K77 ["getDummy"]
-      362 NEWCLOSURE                       R14 P42
-      363 CAPTURE                          VAL R9
-      364 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      366 SETTABLEKS                       R14 R15 K78 ["getCameraCFrame"]
-      368 NEWCLOSURE                       R14 P43
-      369 CAPTURE                          UPVAL U26
+      333 CAPTURE                          VAL R13
+      334 CAPTURE                          VAL R9
+      335 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      337 SETTABLEKS                       R14 R15 K75 ["clickPalette"]
+      339 NEWCLOSURE                       R14 P38
+      340 CAPTURE                          VAL R9
+      341 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      343 SETTABLEKS                       R14 R15 K76 ["clickBuiltin"]
+      345 NEWCLOSURE                       R14 P39
+      346 CAPTURE                          VAL R9
+      347 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      349 SETTABLEKS                       R14 R15 K77 ["clickInstance"]
+      351 NEWCLOSURE                       R14 P40
+      352 CAPTURE                          VAL R9
+      353 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      355 SETTABLEKS                       R14 R15 K78 ["catalogItemCounts"]
+      357 NEWCLOSURE                       R14 P41
+      358 CAPTURE                          VAL R9
+      359 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      361 SETTABLEKS                       R14 R15 K79 ["selectedPaletteText"]
+      363 NEWCLOSURE                       R14 P42
+      364 CAPTURE                          VAL R9
+      365 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      367 SETTABLEKS                       R14 R15 K80 ["selectedPaletteKey"]
+      369 NEWCLOSURE                       R14 P43
       370 CAPTURE                          VAL R9
-      371 CAPTURE                          UPVAL U24
-      372 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      374 SETTABLEKS                       R14 R15 K79 ["clickAddItem"]
-      376 NEWCLOSURE                       R14 P44
-      377 CAPTURE                          VAL R9
-      378 CAPTURE                          UPVAL U23
-      379 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      381 SETTABLEKS                       R14 R15 K80 ["getSidebarItems"]
-      383 NEWCLOSURE                       R14 P45
-      384 CAPTURE                          VAL R9
-      385 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      387 SETTABLEKS                       R14 R15 K81 ["clickSubmitButton"]
-      389 NEWCLOSURE                       R14 P46
-      390 CAPTURE                          VAL R9
-      391 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      393 SETTABLEKS                       R14 R15 K82 ["clickCheckBodyMode"]
+      371 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      373 SETTABLEKS                       R14 R15 K81 ["getDummy"]
+      375 NEWCLOSURE                       R14 P44
+      376 CAPTURE                          VAL R9
+      377 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      379 SETTABLEKS                       R14 R15 K82 ["getCameraCFrame"]
+      381 NEWCLOSURE                       R14 P45
+      382 CAPTURE                          VAL R9
+      383 CAPTURE                          UPVAL U23
+      384 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      386 SETTABLEKS                       R14 R15 K83 ["clickAddItem"]
+      388 NEWCLOSURE                       R14 P46
+      389 CAPTURE                          VAL R9
+      390 CAPTURE                          UPVAL U25
+      391 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      393 SETTABLEKS                       R14 R15 K84 ["getSidebarItems"]
       395 NEWCLOSURE                       R14 P47
       396 CAPTURE                          VAL R9
-      397 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      399 SETTABLEKS                       R14 R15 K83 ["clickCheckFaceMode"]
+      397 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      399 SETTABLEKS                       R14 R15 K85 ["clickSubmitButton"]
       401 NEWCLOSURE                       R14 P48
       402 CAPTURE                          VAL R9
-      403 GETTABLEKS                       R15 R9 K62 ["AvatarScreen"]
-      405 SETTABLEKS                       R14 R15 K84 ["clickAvatarSettings"]
+      403 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      405 SETTABLEKS                       R14 R15 K86 ["clickCheckBodyMode"]
       407 NEWCLOSURE                       R14 P49
-      408 CAPTURE                          UPVAL U23
-      409 CAPTURE                          VAL R7
-      410 NEWCLOSURE                       R15 P50
-      411 CAPTURE                          UPVAL U23
-      412 CAPTURE                          VAL R7
-      413 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      415 SETTABLEKS                       R15 R16 K85 ["isRunValidationShown"]
-      417 NEWCLOSURE                       R15 P51
-      418 CAPTURE                          UPVAL U23
-      419 CAPTURE                          VAL R7
-      420 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      422 SETTABLEKS                       R15 R16 K86 ["isRerunValidationShown"]
-      424 NEWCLOSURE                       R15 P52
-      425 CAPTURE                          UPVAL U23
-      426 CAPTURE                          VAL R7
-      427 CAPTURE                          VAL R12
-      428 CAPTURE                          UPVAL U2
-      429 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      431 SETTABLEKS                       R15 R16 K87 ["clickRunValidation"]
-      433 NEWCLOSURE                       R15 P53
-      434 CAPTURE                          VAL R9
-      435 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      437 SETTABLEKS                       R15 R16 K88 ["clickBack"]
-      439 NEWCLOSURE                       R15 P54
-      440 CAPTURE                          VAL R9
-      441 CAPTURE                          UPVAL U2
-      442 CAPTURE                          UPVAL U22
-      443 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      445 SETTABLEKS                       R15 R16 K89 ["submitSurvey"]
-      447 NEWCLOSURE                       R15 P55
-      448 CAPTURE                          VAL R9
-      449 CAPTURE                          UPVAL U2
-      450 CAPTURE                          UPVAL U22
-      451 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      453 SETTABLEKS                       R15 R16 K90 ["clickHideShowButton"]
-      455 NEWCLOSURE                       R15 P56
-      456 CAPTURE                          VAL R9
-      457 CAPTURE                          UPVAL U23
-      458 CAPTURE                          UPVAL U2
-      459 CAPTURE                          UPVAL U22
-      460 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      462 SETTABLEKS                       R15 R16 K91 ["getSkinToneButtons"]
-      464 NEWCLOSURE                       R15 P57
-      465 CAPTURE                          VAL R9
-      466 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      468 SETTABLEKS                       R15 R16 K92 ["createAndEquipMakeupItem"]
-      470 NEWCLOSURE                       R15 P58
-      471 CAPTURE                          VAL R9
+      408 CAPTURE                          VAL R9
+      409 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      411 SETTABLEKS                       R14 R15 K87 ["clickCheckFaceMode"]
+      413 NEWCLOSURE                       R14 P50
+      414 CAPTURE                          VAL R9
+      415 GETTABLEKS                       R15 R9 K66 ["AvatarScreen"]
+      417 SETTABLEKS                       R14 R15 K88 ["clickAvatarSettings"]
+      419 NEWCLOSURE                       R14 P51
+      420 CAPTURE                          UPVAL U25
+      421 CAPTURE                          VAL R7
+      422 NEWCLOSURE                       R15 P52
+      423 CAPTURE                          UPVAL U25
+      424 CAPTURE                          VAL R7
+      425 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      427 SETTABLEKS                       R15 R16 K89 ["isRunValidationShown"]
+      429 NEWCLOSURE                       R15 P53
+      430 CAPTURE                          UPVAL U25
+      431 CAPTURE                          VAL R7
+      432 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      434 SETTABLEKS                       R15 R16 K90 ["isRerunValidationShown"]
+      436 NEWCLOSURE                       R15 P54
+      437 CAPTURE                          UPVAL U25
+      438 CAPTURE                          VAL R7
+      439 CAPTURE                          VAL R12
+      440 CAPTURE                          UPVAL U2
+      441 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      443 SETTABLEKS                       R15 R16 K91 ["clickRunValidation"]
+      445 NEWCLOSURE                       R15 P55
+      446 CAPTURE                          VAL R9
+      447 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      449 SETTABLEKS                       R15 R16 K92 ["clickBack"]
+      451 NEWCLOSURE                       R15 P56
+      452 CAPTURE                          VAL R9
+      453 CAPTURE                          UPVAL U2
+      454 CAPTURE                          UPVAL U21
+      455 CAPTURE                          UPVAL U23
+      456 CAPTURE                          UPVAL U24
+      457 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      459 SETTABLEKS                       R15 R16 K93 ["submitSurvey"]
+      461 NEWCLOSURE                       R15 P57
+      462 CAPTURE                          VAL R9
+      463 CAPTURE                          UPVAL U2
+      464 CAPTURE                          UPVAL U24
+      465 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      467 SETTABLEKS                       R15 R16 K94 ["clickHideShowButton"]
+      469 NEWCLOSURE                       R15 P58
+      470 CAPTURE                          VAL R9
+      471 CAPTURE                          UPVAL U25
       472 CAPTURE                          UPVAL U2
-      473 CAPTURE                          UPVAL U22
-      474 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      476 SETTABLEKS                       R15 R16 K93 ["hoverFirstCatalogItemOfSourceType"]
-      478 DUPCLOSURE                       R15 K94 [PROTO_94]
-      479 CAPTURE                          UPVAL U2
-      480 CAPTURE                          UPVAL U22
-      481 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      483 SETTABLEKS                       R15 R16 K95 ["moveMouseAway"]
-      485 NEWCLOSURE                       R15 P60
-      486 CAPTURE                          VAL R9
-      487 CAPTURE                          UPVAL U27
-      488 GETTABLEKS                       R16 R9 K62 ["AvatarScreen"]
-      490 SETTABLEKS                       R15 R16 K96 ["countEquippedMakeup"]
-      492 NEWTABLE                         R15 0 0
-      494 SETTABLEKS                       R15 R9 K97 ["AutoSetupScreen"]
-      496 NEWCLOSURE                       R15 P61
-      497 CAPTURE                          VAL R9
-      498 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      500 SETTABLEKS                       R15 R16 K98 ["getAlertDescription"]
-      502 NEWCLOSURE                       R15 P62
-      503 CAPTURE                          VAL R9
-      504 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      506 SETTABLEKS                       R15 R16 K99 ["getAlertTitle"]
-      508 NEWCLOSURE                       R15 P63
-      509 CAPTURE                          VAL R9
-      510 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      512 SETTABLEKS                       R15 R16 K77 ["getDummy"]
-      514 NEWCLOSURE                       R15 P64
-      515 CAPTURE                          VAL R9
-      516 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      518 SETTABLEKS                       R15 R16 K100 ["startAutoSetup"]
-      520 NEWCLOSURE                       R15 P65
-      521 CAPTURE                          VAL R9
-      522 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      524 SETTABLEKS                       R15 R16 K101 ["cancelAutoSetup"]
-      526 NEWCLOSURE                       R15 P66
-      527 CAPTURE                          VAL R9
-      528 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      530 SETTABLEKS                       R15 R16 K102 ["controlsActive"]
-      532 NEWCLOSURE                       R15 P67
-      533 CAPTURE                          VAL R9
-      534 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      536 SETTABLEKS                       R15 R16 K65 ["isActive"]
-      538 NEWCLOSURE                       R15 P68
-      539 CAPTURE                          VAL R9
-      540 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      542 SETTABLEKS                       R15 R16 K103 ["toggleClothingTable"]
-      544 NEWCLOSURE                       R15 P69
-      545 CAPTURE                          UPVAL U2
-      546 CAPTURE                          VAL R9
-      547 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      549 SETTABLEKS                       R15 R16 K104 ["selectClothingType"]
-      551 NEWCLOSURE                       R15 P70
-      552 CAPTURE                          VAL R9
-      553 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      555 SETTABLEKS                       R15 R16 K105 ["clickSettings"]
-      557 NEWCLOSURE                       R15 P71
-      558 CAPTURE                          VAL R9
-      559 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      561 SETTABLEKS                       R15 R16 K88 ["clickBack"]
-      563 NEWCLOSURE                       R15 P72
-      564 CAPTURE                          VAL R7
-      565 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      567 SETTABLEKS                       R15 R16 K106 ["isSettingsActive"]
-      569 NEWCLOSURE                       R15 P73
-      570 CAPTURE                          VAL R7
-      571 CAPTURE                          UPVAL U2
-      572 CAPTURE                          UPVAL U22
-      573 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      575 SETTABLEKS                       R15 R16 K107 ["dismissSettings"]
+      473 CAPTURE                          UPVAL U24
+      474 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      476 SETTABLEKS                       R15 R16 K95 ["getSkinToneButtons"]
+      478 NEWCLOSURE                       R15 P59
+      479 CAPTURE                          VAL R9
+      480 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      482 SETTABLEKS                       R15 R16 K96 ["createAndEquipMakeupItem"]
+      484 NEWCLOSURE                       R15 P60
+      485 CAPTURE                          VAL R9
+      486 CAPTURE                          UPVAL U2
+      487 CAPTURE                          UPVAL U24
+      488 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      490 SETTABLEKS                       R15 R16 K97 ["hoverFirstCatalogItemOfSourceType"]
+      492 DUPCLOSURE                       R15 K98 [PROTO_99]
+      493 CAPTURE                          UPVAL U2
+      494 CAPTURE                          UPVAL U24
+      495 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      497 SETTABLEKS                       R15 R16 K99 ["moveMouseAway"]
+      499 NEWCLOSURE                       R15 P62
+      500 CAPTURE                          VAL R9
+      501 CAPTURE                          UPVAL U27
+      502 GETTABLEKS                       R16 R9 K66 ["AvatarScreen"]
+      504 SETTABLEKS                       R15 R16 K100 ["countEquippedMakeup"]
+      506 NEWTABLE                         R15 0 0
+      508 SETTABLEKS                       R15 R9 K101 ["AutoSetupScreen"]
+      510 NEWCLOSURE                       R15 P63
+      511 CAPTURE                          VAL R9
+      512 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      514 SETTABLEKS                       R15 R16 K102 ["getAlertDescription"]
+      516 NEWCLOSURE                       R15 P64
+      517 CAPTURE                          VAL R9
+      518 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      520 SETTABLEKS                       R15 R16 K103 ["getAlertTitle"]
+      522 NEWCLOSURE                       R15 P65
+      523 CAPTURE                          VAL R9
+      524 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      526 SETTABLEKS                       R15 R16 K81 ["getDummy"]
+      528 NEWCLOSURE                       R15 P66
+      529 CAPTURE                          VAL R9
+      530 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      532 SETTABLEKS                       R15 R16 K104 ["startAutoSetup"]
+      534 NEWCLOSURE                       R15 P67
+      535 CAPTURE                          VAL R9
+      536 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      538 SETTABLEKS                       R15 R16 K105 ["cancelAutoSetup"]
+      540 NEWCLOSURE                       R15 P68
+      541 CAPTURE                          VAL R9
+      542 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      544 SETTABLEKS                       R15 R16 K106 ["controlsActive"]
+      546 NEWCLOSURE                       R15 P69
+      547 CAPTURE                          VAL R9
+      548 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      550 SETTABLEKS                       R15 R16 K69 ["isActive"]
+      552 NEWCLOSURE                       R15 P70
+      553 CAPTURE                          VAL R9
+      554 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      556 SETTABLEKS                       R15 R16 K107 ["toggleClothingTable"]
+      558 NEWCLOSURE                       R15 P71
+      559 CAPTURE                          UPVAL U2
+      560 CAPTURE                          VAL R9
+      561 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      563 SETTABLEKS                       R15 R16 K108 ["selectClothingType"]
+      565 NEWCLOSURE                       R15 P72
+      566 CAPTURE                          VAL R9
+      567 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      569 SETTABLEKS                       R15 R16 K109 ["clickSettings"]
+      571 NEWCLOSURE                       R15 P73
+      572 CAPTURE                          VAL R9
+      573 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      575 SETTABLEKS                       R15 R16 K92 ["clickBack"]
       577 NEWCLOSURE                       R15 P74
       578 CAPTURE                          VAL R7
-      579 CAPTURE                          UPVAL U2
-      580 CAPTURE                          UPVAL U28
-      581 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      583 SETTABLEKS                       R15 R16 K108 ["clickSettingsSetupType"]
-      585 NEWCLOSURE                       R15 P75
-      586 CAPTURE                          VAL R9
-      587 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      589 SETTABLEKS                       R15 R16 K109 ["toggleAlignFrontAngle"]
+      579 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      581 SETTABLEKS                       R15 R16 K110 ["isSettingsActive"]
+      583 NEWCLOSURE                       R15 P75
+      584 CAPTURE                          VAL R7
+      585 CAPTURE                          UPVAL U2
+      586 CAPTURE                          UPVAL U24
+      587 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      589 SETTABLEKS                       R15 R16 K111 ["dismissSettings"]
       591 NEWCLOSURE                       R15 P76
-      592 CAPTURE                          VAL R9
-      593 GETTABLEKS                       R16 R9 K97 ["AutoSetupScreen"]
-      595 SETTABLEKS                       R15 R16 K110 ["getModelPreviewCameraCFrame"]
-      597 NEWTABLE                         R15 0 0
-      599 SETTABLEKS                       R15 R9 K111 ["SelectScreen"]
+      592 CAPTURE                          VAL R7
+      593 CAPTURE                          UPVAL U25
+      594 CAPTURE                          UPVAL U23
+      595 CAPTURE                          UPVAL U2
+      596 CAPTURE                          UPVAL U24
+      597 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      599 SETTABLEKS                       R15 R16 K112 ["clickSettingsSetupType"]
       601 NEWCLOSURE                       R15 P77
       602 CAPTURE                          VAL R9
-      603 GETTABLEKS                       R16 R9 K111 ["SelectScreen"]
-      605 SETTABLEKS                       R15 R16 K65 ["isActive"]
+      603 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      605 SETTABLEKS                       R15 R16 K113 ["toggleAlignFrontAngle"]
       607 NEWCLOSURE                       R15 P78
       608 CAPTURE                          VAL R9
-      609 GETTABLEKS                       R16 R9 K111 ["SelectScreen"]
-      611 SETTABLEKS                       R15 R16 K112 ["clickAddSelected"]
-      613 NEWCLOSURE                       R15 P79
-      614 CAPTURE                          UPVAL U23
-      615 CAPTURE                          VAL R9
-      616 GETTABLEKS                       R16 R9 K111 ["SelectScreen"]
-      618 SETTABLEKS                       R15 R16 K113 ["isAvatarCreationEntryActive"]
-      620 NEWCLOSURE                       R15 P80
-      621 CAPTURE                          VAL R9
-      622 GETTABLEKS                       R16 R9 K111 ["SelectScreen"]
-      624 SETTABLEKS                       R15 R16 K114 ["clickGenerateAvatar"]
-      626 NEWTABLE                         R15 0 0
-      628 SETTABLEKS                       R15 R9 K115 ["AvatarChatScreen"]
-      630 NEWCLOSURE                       R15 P81
-      631 CAPTURE                          UPVAL U23
-      632 CAPTURE                          VAL R9
-      633 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      635 SETTABLEKS                       R15 R16 K65 ["isActive"]
-      637 NEWCLOSURE                       R15 P82
-      638 CAPTURE                          UPVAL U23
-      639 CAPTURE                          VAL R9
-      640 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      642 SETTABLEKS                       R15 R16 K116 ["isEmpty"]
-      644 NEWCLOSURE                       R15 P83
-      645 CAPTURE                          UPVAL U23
-      646 CAPTURE                          VAL R9
-      647 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      649 SETTABLEKS                       R15 R16 K117 ["hasGenerationOptions"]
-      651 NEWCLOSURE                       R15 P84
-      652 CAPTURE                          UPVAL U23
-      653 CAPTURE                          VAL R9
-      654 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      656 SETTABLEKS                       R15 R16 K118 ["hasKey"]
-      658 NEWCLOSURE                       R15 P85
-      659 CAPTURE                          UPVAL U23
-      660 CAPTURE                          VAL R9
-      661 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      663 SETTABLEKS                       R15 R16 K119 ["isPipelineSelected"]
-      665 NEWCLOSURE                       R15 P86
-      666 CAPTURE                          UPVAL U23
-      667 CAPTURE                          VAL R9
-      668 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      670 SETTABLEKS                       R15 R16 K120 ["hasEffortSlider"]
-      672 NEWCLOSURE                       R15 P87
-      673 CAPTURE                          VAL R9
-      674 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      676 SETTABLEKS                       R15 R16 K121 ["selectPipeline"]
-      678 NEWCLOSURE                       R15 P88
-      679 CAPTURE                          VAL R9
-      680 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      682 SETTABLEKS                       R15 R16 K122 ["clickSelectedPipeline"]
-      684 NEWCLOSURE                       R15 P89
-      685 CAPTURE                          UPVAL U23
-      686 CAPTURE                          VAL R9
-      687 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      689 SETTABLEKS                       R15 R16 K123 ["isDynamicHeadSelected"]
-      691 NEWCLOSURE                       R15 P90
-      692 CAPTURE                          VAL R9
-      693 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      695 SETTABLEKS                       R15 R16 K124 ["toggleDynamicHead"]
-      697 NEWCLOSURE                       R15 P91
-      698 CAPTURE                          UPVAL U23
-      699 CAPTURE                          VAL R9
-      700 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      702 SETTABLEKS                       R15 R16 K125 ["isR15PlusSelected"]
-      704 NEWCLOSURE                       R15 P92
-      705 CAPTURE                          VAL R9
-      706 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      708 SETTABLEKS                       R15 R16 K126 ["toggleR15Plus"]
-      710 NEWCLOSURE                       R15 P93
-      711 CAPTURE                          VAL R9
-      712 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      714 SETTABLEKS                       R15 R16 K127 ["clickUnavailablePipeline"]
-      716 NEWCLOSURE                       R15 P94
-      717 CAPTURE                          VAL R9
-      718 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      720 SETTABLEKS                       R15 R16 K128 ["dismissGenerationOptions"]
-      722 NEWCLOSURE                       R15 P95
-      723 CAPTURE                          UPVAL U23
-      724 CAPTURE                          VAL R9
-      725 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      727 SETTABLEKS                       R15 R16 K129 ["hasConfirmAction"]
-      729 NEWCLOSURE                       R15 P96
-      730 CAPTURE                          UPVAL U23
-      731 CAPTURE                          VAL R9
-      732 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      734 SETTABLEKS                       R15 R16 K130 ["hasFailedState"]
-      736 NEWCLOSURE                       R15 P97
-      737 CAPTURE                          UPVAL U23
-      738 CAPTURE                          VAL R9
-      739 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      741 SETTABLEKS                       R15 R16 K131 ["isGenerating3D"]
-      743 NEWCLOSURE                       R15 P98
-      744 CAPTURE                          UPVAL U23
-      745 CAPTURE                          VAL R9
-      746 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      748 SETTABLEKS                       R15 R16 K132 ["has3DProgressText"]
-      750 NEWCLOSURE                       R15 P99
-      751 CAPTURE                          UPVAL U23
-      752 CAPTURE                          VAL R9
-      753 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      755 SETTABLEKS                       R15 R16 K133 ["has3DProgressKey"]
-      757 NEWCLOSURE                       R15 P100
-      758 CAPTURE                          VAL R9
-      759 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      761 SETTABLEKS                       R15 R16 K134 ["toggleProgressStages"]
-      763 NEWCLOSURE                       R15 P101
-      764 CAPTURE                          VAL R9
-      765 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      767 SETTABLEKS                       R15 R16 K135 ["clickGenerating3DCancel"]
-      769 DUPCLOSURE                       R15 K136 [PROTO_140]
-      770 CAPTURE                          UPVAL U23
-      771 CAPTURE                          UPVAL U1
-      772 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      774 SETTABLEKS                       R15 R16 K137 ["isCancelGenerationDialogOpen"]
-      776 DUPCLOSURE                       R15 K138 [PROTO_141]
-      777 CAPTURE                          UPVAL U23
-      778 CAPTURE                          UPVAL U1
-      779 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      781 SETTABLEKS                       R15 R16 K139 ["isCancelGenerationQuestionAboveActions"]
-      783 NEWCLOSURE                       R15 P104
-      784 CAPTURE                          UPVAL U23
-      785 CAPTURE                          UPVAL U1
-      786 CAPTURE                          UPVAL U24
-      787 CAPTURE                          VAL R9
-      788 CAPTURE                          UPVAL U2
-      789 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      791 SETTABLEKS                       R15 R16 K140 ["confirmCancelGeneration"]
-      793 NEWCLOSURE                       R15 P105
-      794 CAPTURE                          UPVAL U23
-      795 CAPTURE                          UPVAL U1
-      796 CAPTURE                          UPVAL U24
-      797 CAPTURE                          VAL R9
-      798 CAPTURE                          UPVAL U2
-      799 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      801 SETTABLEKS                       R15 R16 K141 ["closeCancelGenerationDialog"]
-      803 NEWCLOSURE                       R15 P106
-      804 CAPTURE                          VAL R9
-      805 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      807 SETTABLEKS                       R15 R16 K142 ["clickPreviewImage"]
-      809 DUPCLOSURE                       R15 K143 [PROTO_145]
-      810 CAPTURE                          UPVAL U23
+      609 GETTABLEKS                       R16 R9 K101 ["AutoSetupScreen"]
+      611 SETTABLEKS                       R15 R16 K114 ["getModelPreviewCameraCFrame"]
+      613 NEWTABLE                         R15 0 0
+      615 SETTABLEKS                       R15 R9 K115 ["SelectScreen"]
+      617 NEWCLOSURE                       R15 P79
+      618 CAPTURE                          VAL R9
+      619 GETTABLEKS                       R16 R9 K115 ["SelectScreen"]
+      621 SETTABLEKS                       R15 R16 K69 ["isActive"]
+      623 NEWCLOSURE                       R15 P80
+      624 CAPTURE                          VAL R9
+      625 GETTABLEKS                       R16 R9 K115 ["SelectScreen"]
+      627 SETTABLEKS                       R15 R16 K116 ["clickAddSelected"]
+      629 NEWCLOSURE                       R15 P81
+      630 CAPTURE                          UPVAL U25
+      631 CAPTURE                          VAL R9
+      632 GETTABLEKS                       R16 R9 K115 ["SelectScreen"]
+      634 SETTABLEKS                       R15 R16 K117 ["isAvatarCreationEntryActive"]
+      636 NEWCLOSURE                       R15 P82
+      637 CAPTURE                          VAL R9
+      638 GETTABLEKS                       R16 R9 K115 ["SelectScreen"]
+      640 SETTABLEKS                       R15 R16 K118 ["clickGenerateAvatar"]
+      642 NEWTABLE                         R15 0 0
+      644 SETTABLEKS                       R15 R9 K119 ["AvatarChatScreen"]
+      646 NEWCLOSURE                       R15 P83
+      647 CAPTURE                          UPVAL U25
+      648 CAPTURE                          VAL R9
+      649 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      651 SETTABLEKS                       R15 R16 K69 ["isActive"]
+      653 NEWCLOSURE                       R15 P84
+      654 CAPTURE                          UPVAL U25
+      655 CAPTURE                          VAL R9
+      656 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      658 SETTABLEKS                       R15 R16 K120 ["isEmpty"]
+      660 NEWCLOSURE                       R15 P85
+      661 CAPTURE                          UPVAL U25
+      662 CAPTURE                          VAL R9
+      663 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      665 SETTABLEKS                       R15 R16 K121 ["hasGenerationOptions"]
+      667 NEWCLOSURE                       R15 P86
+      668 CAPTURE                          UPVAL U25
+      669 CAPTURE                          VAL R9
+      670 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      672 SETTABLEKS                       R15 R16 K122 ["hasKey"]
+      674 NEWCLOSURE                       R15 P87
+      675 CAPTURE                          UPVAL U25
+      676 CAPTURE                          VAL R9
+      677 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      679 SETTABLEKS                       R15 R16 K123 ["isPipelineSelected"]
+      681 NEWCLOSURE                       R15 P88
+      682 CAPTURE                          UPVAL U25
+      683 CAPTURE                          VAL R9
+      684 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      686 SETTABLEKS                       R15 R16 K124 ["hasEffortSlider"]
+      688 NEWCLOSURE                       R15 P89
+      689 CAPTURE                          VAL R9
+      690 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      692 SETTABLEKS                       R15 R16 K125 ["selectPipeline"]
+      694 NEWCLOSURE                       R15 P90
+      695 CAPTURE                          VAL R9
+      696 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      698 SETTABLEKS                       R15 R16 K126 ["clickSelectedPipeline"]
+      700 NEWCLOSURE                       R15 P91
+      701 CAPTURE                          UPVAL U25
+      702 CAPTURE                          VAL R9
+      703 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      705 SETTABLEKS                       R15 R16 K127 ["isDynamicHeadSelected"]
+      707 NEWCLOSURE                       R15 P92
+      708 CAPTURE                          VAL R9
+      709 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      711 SETTABLEKS                       R15 R16 K128 ["toggleDynamicHead"]
+      713 NEWCLOSURE                       R15 P93
+      714 CAPTURE                          UPVAL U25
+      715 CAPTURE                          VAL R9
+      716 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      718 SETTABLEKS                       R15 R16 K129 ["isR15PlusSelected"]
+      720 NEWCLOSURE                       R15 P94
+      721 CAPTURE                          VAL R9
+      722 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      724 SETTABLEKS                       R15 R16 K130 ["toggleR15Plus"]
+      726 NEWCLOSURE                       R15 P95
+      727 CAPTURE                          VAL R9
+      728 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      730 SETTABLEKS                       R15 R16 K131 ["clickUnavailablePipeline"]
+      732 NEWCLOSURE                       R15 P96
+      733 CAPTURE                          VAL R9
+      734 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      736 SETTABLEKS                       R15 R16 K132 ["dismissGenerationOptions"]
+      738 NEWCLOSURE                       R15 P97
+      739 CAPTURE                          UPVAL U25
+      740 CAPTURE                          VAL R9
+      741 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      743 SETTABLEKS                       R15 R16 K133 ["hasConfirmAction"]
+      745 NEWCLOSURE                       R15 P98
+      746 CAPTURE                          UPVAL U25
+      747 CAPTURE                          VAL R9
+      748 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      750 SETTABLEKS                       R15 R16 K134 ["hasFailedState"]
+      752 NEWCLOSURE                       R15 P99
+      753 CAPTURE                          UPVAL U25
+      754 CAPTURE                          VAL R9
+      755 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      757 SETTABLEKS                       R15 R16 K135 ["isGenerating3D"]
+      759 NEWCLOSURE                       R15 P100
+      760 CAPTURE                          UPVAL U25
+      761 CAPTURE                          VAL R9
+      762 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      764 SETTABLEKS                       R15 R16 K136 ["has3DProgressText"]
+      766 NEWCLOSURE                       R15 P101
+      767 CAPTURE                          UPVAL U25
+      768 CAPTURE                          VAL R9
+      769 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      771 SETTABLEKS                       R15 R16 K137 ["has3DProgressKey"]
+      773 NEWCLOSURE                       R15 P102
+      774 CAPTURE                          VAL R9
+      775 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      777 SETTABLEKS                       R15 R16 K138 ["toggleProgressStages"]
+      779 NEWCLOSURE                       R15 P103
+      780 CAPTURE                          VAL R9
+      781 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      783 SETTABLEKS                       R15 R16 K139 ["clickGenerating3DCancel"]
+      785 DUPCLOSURE                       R15 K140 [PROTO_145]
+      786 CAPTURE                          UPVAL U25
+      787 CAPTURE                          UPVAL U1
+      788 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      790 SETTABLEKS                       R15 R16 K141 ["isCancelGenerationDialogOpen"]
+      792 DUPCLOSURE                       R15 K142 [PROTO_146]
+      793 CAPTURE                          UPVAL U25
+      794 CAPTURE                          UPVAL U1
+      795 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      797 SETTABLEKS                       R15 R16 K143 ["isCancelGenerationQuestionAboveActions"]
+      799 NEWCLOSURE                       R15 P106
+      800 CAPTURE                          UPVAL U25
+      801 CAPTURE                          UPVAL U1
+      802 CAPTURE                          UPVAL U23
+      803 CAPTURE                          VAL R9
+      804 CAPTURE                          UPVAL U2
+      805 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      807 SETTABLEKS                       R15 R16 K144 ["confirmCancelGeneration"]
+      809 NEWCLOSURE                       R15 P107
+      810 CAPTURE                          UPVAL U25
       811 CAPTURE                          UPVAL U1
-      812 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      814 SETTABLEKS                       R15 R16 K144 ["isImageDialogOpen"]
-      816 NEWCLOSURE                       R15 P108
-      817 CAPTURE                          UPVAL U23
-      818 CAPTURE                          UPVAL U1
-      819 CAPTURE                          UPVAL U24
+      812 CAPTURE                          UPVAL U23
+      813 CAPTURE                          VAL R9
+      814 CAPTURE                          UPVAL U2
+      815 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      817 SETTABLEKS                       R15 R16 K145 ["closeCancelGenerationDialog"]
+      819 NEWCLOSURE                       R15 P108
       820 CAPTURE                          VAL R9
-      821 CAPTURE                          UPVAL U2
-      822 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      824 SETTABLEKS                       R15 R16 K145 ["closeImageDialog"]
-      826 NEWCLOSURE                       R15 P109
-      827 CAPTURE                          UPVAL U23
-      828 CAPTURE                          VAL R9
-      829 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      831 SETTABLEKS                       R15 R16 K146 ["hasFailedTurn"]
-      833 NEWCLOSURE                       R15 P110
-      834 CAPTURE                          UPVAL U23
-      835 CAPTURE                          VAL R9
-      836 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      838 SETTABLEKS                       R15 R16 K147 ["hasRegenerateAction"]
-      840 NEWCLOSURE                       R15 P111
-      841 CAPTURE                          UPVAL U23
-      842 CAPTURE                          VAL R9
-      843 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      845 SETTABLEKS                       R15 R16 K148 ["isTurnCancelled"]
-      847 NEWCLOSURE                       R15 P112
-      848 CAPTURE                          UPVAL U23
-      849 CAPTURE                          VAL R9
-      850 GETTABLEKS                       R16 R9 K115 ["AvatarChatScreen"]
-      852 SETTABLEKS                       R15 R16 K149 ["turnCount"]
-      854 NEWCLOSURE                       R15 P113
-      855 CAPTURE                          UPVAL U23
-      856 CAPTURE                          VAL R9
-      857 CAPTURE                          UPVAL U2
-      858 NEWCLOSURE                       R16 P114
-      859 CAPTURE                          VAL R15
-      860 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      862 SETTABLEKS                       R16 R17 K150 ["clickTurnRegenerate"]
-      864 NEWCLOSURE                       R16 P115
-      865 CAPTURE                          UPVAL U23
-      866 CAPTURE                          VAL R9
-      867 CAPTURE                          UPVAL U2
-      868 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      870 SETTABLEKS                       R16 R17 K151 ["typePrompt"]
-      872 NEWCLOSURE                       R16 P116
-      873 CAPTURE                          VAL R9
-      874 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      876 SETTABLEKS                       R16 R17 K152 ["clickSend"]
-      878 NEWCLOSURE                       R16 P117
-      879 CAPTURE                          VAL R9
-      880 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      882 SETTABLEKS                       R16 R17 K153 ["submitPrompt"]
-      884 NEWCLOSURE                       R16 P118
-      885 CAPTURE                          VAL R9
-      886 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      888 SETTABLEKS                       R16 R17 K154 ["clickConfirm"]
-      890 NEWCLOSURE                       R16 P119
-      891 CAPTURE                          VAL R9
-      892 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      894 SETTABLEKS                       R16 R17 K155 ["clickRegenerate"]
-      896 NEWCLOSURE                       R16 P120
-      897 CAPTURE                          VAL R9
-      898 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      900 SETTABLEKS                       R16 R17 K156 ["clickCancel"]
-      902 NEWCLOSURE                       R16 P121
-      903 CAPTURE                          VAL R9
-      904 GETTABLEKS                       R17 R9 K115 ["AvatarChatScreen"]
-      906 SETTABLEKS                       R16 R17 K88 ["clickBack"]
-      908 GETUPVAL                         R16 29
-      909 MOVE                             R17 R9
-      910 CALL                             R16 1 1
-      911 SETTABLEKS                       R16 R9 K157 ["DisambiguationMenu"]
-      913 NEWTABLE                         R16 0 0
-      915 SETTABLEKS                       R16 R9 K158 ["TestingScreen"]
-      917 NEWCLOSURE                       R16 P122
+      821 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      823 SETTABLEKS                       R15 R16 K146 ["clickPreviewImage"]
+      825 DUPCLOSURE                       R15 K147 [PROTO_150]
+      826 CAPTURE                          UPVAL U25
+      827 CAPTURE                          UPVAL U1
+      828 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      830 SETTABLEKS                       R15 R16 K148 ["isImageDialogOpen"]
+      832 NEWCLOSURE                       R15 P110
+      833 CAPTURE                          UPVAL U25
+      834 CAPTURE                          UPVAL U1
+      835 CAPTURE                          UPVAL U23
+      836 CAPTURE                          VAL R9
+      837 CAPTURE                          UPVAL U2
+      838 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      840 SETTABLEKS                       R15 R16 K149 ["closeImageDialog"]
+      842 NEWCLOSURE                       R15 P111
+      843 CAPTURE                          UPVAL U25
+      844 CAPTURE                          VAL R9
+      845 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      847 SETTABLEKS                       R15 R16 K150 ["hasFailedTurn"]
+      849 NEWCLOSURE                       R15 P112
+      850 CAPTURE                          UPVAL U25
+      851 CAPTURE                          VAL R9
+      852 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      854 SETTABLEKS                       R15 R16 K151 ["hasRegenerateAction"]
+      856 NEWCLOSURE                       R15 P113
+      857 CAPTURE                          UPVAL U25
+      858 CAPTURE                          VAL R9
+      859 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      861 SETTABLEKS                       R15 R16 K152 ["isTurnCancelled"]
+      863 NEWCLOSURE                       R15 P114
+      864 CAPTURE                          UPVAL U25
+      865 CAPTURE                          VAL R9
+      866 GETTABLEKS                       R16 R9 K119 ["AvatarChatScreen"]
+      868 SETTABLEKS                       R15 R16 K153 ["turnCount"]
+      870 NEWCLOSURE                       R15 P115
+      871 CAPTURE                          UPVAL U25
+      872 CAPTURE                          VAL R9
+      873 CAPTURE                          UPVAL U2
+      874 NEWCLOSURE                       R16 P116
+      875 CAPTURE                          VAL R15
+      876 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      878 SETTABLEKS                       R16 R17 K154 ["clickTurnRegenerate"]
+      880 NEWCLOSURE                       R16 P117
+      881 CAPTURE                          UPVAL U25
+      882 CAPTURE                          VAL R9
+      883 CAPTURE                          UPVAL U2
+      884 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      886 SETTABLEKS                       R16 R17 K155 ["typePrompt"]
+      888 NEWCLOSURE                       R16 P118
+      889 CAPTURE                          VAL R9
+      890 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      892 SETTABLEKS                       R16 R17 K156 ["clickSend"]
+      894 NEWCLOSURE                       R16 P119
+      895 CAPTURE                          VAL R9
+      896 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      898 SETTABLEKS                       R16 R17 K157 ["attachReferenceImage"]
+      900 NEWCLOSURE                       R16 P120
+      901 CAPTURE                          UPVAL U25
+      902 CAPTURE                          VAL R9
+      903 CAPTURE                          UPVAL U2
+      904 CAPTURE                          UPVAL U24
+      905 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      907 SETTABLEKS                       R16 R17 K158 ["removeReferenceImage"]
+      909 NEWCLOSURE                       R16 P121
+      910 CAPTURE                          UPVAL U25
+      911 CAPTURE                          VAL R9
+      912 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      914 SETTABLEKS                       R16 R17 K159 ["canAttachReferenceImage"]
+      916 NEWCLOSURE                       R16 P122
+      917 CAPTURE                          UPVAL U25
       918 CAPTURE                          VAL R9
-      919 GETTABLEKS                       R17 R9 K158 ["TestingScreen"]
-      921 SETTABLEKS                       R16 R17 K65 ["isActive"]
+      919 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      921 SETTABLEKS                       R16 R17 K160 ["hasInputReferenceImage"]
       923 NEWCLOSURE                       R16 P123
-      924 CAPTURE                          VAL R9
-      925 GETTABLEKS                       R17 R9 K158 ["TestingScreen"]
-      927 SETTABLEKS                       R16 R17 K159 ["clickStop"]
-      929 NEWTABLE                         R16 0 0
-      931 SETTABLEKS                       R16 R9 K160 ["EditingTools"]
-      933 NEWCLOSURE                       R16 P124
-      934 CAPTURE                          VAL R9
-      935 GETTABLEKS                       R17 R9 K160 ["EditingTools"]
-      937 SETTABLEKS                       R16 R17 K161 ["clickBodyPointsToolButton"]
-      939 DUPCLOSURE                       R16 K162 [PROTO_167]
-      940 CAPTURE                          UPVAL U1
-      941 GETTABLEKS                       R17 R9 K160 ["EditingTools"]
-      943 SETTABLEKS                       R16 R17 K163 ["bodyPointsToolIsActive"]
-      945 NEWCLOSURE                       R16 P126
-      946 CAPTURE                          VAL R9
-      947 GETTABLEKS                       R17 R9 K160 ["EditingTools"]
-      949 SETTABLEKS                       R16 R17 K164 ["clickCageEditingToolButton"]
-      951 DUPCLOSURE                       R16 K165 [PROTO_169]
-      952 CAPTURE                          UPVAL U1
-      953 GETTABLEKS                       R17 R9 K160 ["EditingTools"]
-      955 SETTABLEKS                       R16 R17 K166 ["cageEditingToolIsActive"]
-      957 NEWTABLE                         R16 0 0
-      959 SETTABLEKS                       R16 R9 K167 ["CageEditingTool"]
-      961 DUPCLOSURE                       R16 K168 [PROTO_170]
-      962 CAPTURE                          UPVAL U1
-      963 GETTABLEKS                       R17 R9 K167 ["CageEditingTool"]
-      965 SETTABLEKS                       R16 R17 K169 ["getBrushRadiusSliderValue"]
-      967 DUPCLOSURE                       R16 K170 [PROTO_171]
-      968 CAPTURE                          UPVAL U1
-      969 GETTABLEKS                       R17 R9 K167 ["CageEditingTool"]
-      971 SETTABLEKS                       R16 R17 K171 ["getBrushFalloffSliderValue"]
-      973 DUPCLOSURE                       R16 K172 [PROTO_173]
-      974 CAPTURE                          UPVAL U2
-      975 CAPTURE                          UPVAL U30
-      976 CAPTURE                          UPVAL U22
-      977 GETTABLEKS                       R17 R9 K167 ["CageEditingTool"]
-      979 SETTABLEKS                       R16 R17 K173 ["ToggleShiftB"]
-      981 DUPCLOSURE                       R16 K174 [PROTO_175]
-      982 CAPTURE                          UPVAL U2
-      983 CAPTURE                          UPVAL U30
-      984 CAPTURE                          UPVAL U22
-      985 GETTABLEKS                       R17 R9 K167 ["CageEditingTool"]
-      987 SETTABLEKS                       R16 R17 K175 ["ToggleB"]
-      989 NEWCLOSURE                       R16 P132
-      990 CAPTURE                          UPVAL U31
-      991 CAPTURE                          VAL R9
-      992 CAPTURE                          UPVAL U2
-      993 CAPTURE                          UPVAL U28
-      994 CAPTURE                          UPVAL U22
-      995 GETTABLEKS                       R17 R9 K167 ["CageEditingTool"]
-      997 SETTABLEKS                       R16 R17 K176 ["activateShortcutAndMoveMouse"]
-      999 NEWCLOSURE                       R16 P133
-     1000 CAPTURE                          VAL R9
-     1001 CAPTURE                          UPVAL U2
-     1002 CAPTURE                          UPVAL U22
-     1003 GETTABLEKS                       R17 R9 K167 ["CageEditingTool"]
-     1005 SETTABLEKS                       R16 R17 K177 ["activateShortcutAndMoveMouseWheel"]
-     1007 CLOSEUPVALS                      R10
-     1008 RETURN                           R9 1
+      924 CAPTURE                          UPVAL U25
+      925 CAPTURE                          VAL R9
+      926 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      928 SETTABLEKS                       R16 R17 K161 ["hasTurnReferenceImage"]
+      930 NEWCLOSURE                       R16 P124
+      931 CAPTURE                          VAL R9
+      932 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      934 SETTABLEKS                       R16 R17 K162 ["submitPrompt"]
+      936 NEWCLOSURE                       R16 P125
+      937 CAPTURE                          VAL R9
+      938 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      940 SETTABLEKS                       R16 R17 K163 ["clickConfirm"]
+      942 NEWCLOSURE                       R16 P126
+      943 CAPTURE                          VAL R9
+      944 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      946 SETTABLEKS                       R16 R17 K164 ["clickRegenerate"]
+      948 NEWCLOSURE                       R16 P127
+      949 CAPTURE                          VAL R9
+      950 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      952 SETTABLEKS                       R16 R17 K165 ["clickCancel"]
+      954 NEWCLOSURE                       R16 P128
+      955 CAPTURE                          VAL R9
+      956 GETTABLEKS                       R17 R9 K119 ["AvatarChatScreen"]
+      958 SETTABLEKS                       R16 R17 K92 ["clickBack"]
+      960 GETUPVAL                         R16 28
+      961 MOVE                             R17 R9
+      962 CALL                             R16 1 1
+      963 SETTABLEKS                       R16 R9 K166 ["DisambiguationMenu"]
+      965 NEWTABLE                         R16 0 0
+      967 SETTABLEKS                       R16 R9 K167 ["TestingScreen"]
+      969 NEWCLOSURE                       R16 P129
+      970 CAPTURE                          VAL R9
+      971 GETTABLEKS                       R17 R9 K167 ["TestingScreen"]
+      973 SETTABLEKS                       R16 R17 K69 ["isActive"]
+      975 NEWCLOSURE                       R16 P130
+      976 CAPTURE                          VAL R9
+      977 GETTABLEKS                       R17 R9 K167 ["TestingScreen"]
+      979 SETTABLEKS                       R16 R17 K168 ["clickStop"]
+      981 NEWTABLE                         R16 0 0
+      983 SETTABLEKS                       R16 R9 K169 ["EditingTools"]
+      985 NEWCLOSURE                       R16 P131
+      986 CAPTURE                          VAL R9
+      987 GETTABLEKS                       R17 R9 K169 ["EditingTools"]
+      989 SETTABLEKS                       R16 R17 K170 ["clickBodyPointsToolButton"]
+      991 DUPCLOSURE                       R16 K171 [PROTO_178]
+      992 CAPTURE                          UPVAL U1
+      993 GETTABLEKS                       R17 R9 K169 ["EditingTools"]
+      995 SETTABLEKS                       R16 R17 K172 ["bodyPointsToolIsActive"]
+      997 NEWCLOSURE                       R16 P133
+      998 CAPTURE                          VAL R9
+      999 GETTABLEKS                       R17 R9 K169 ["EditingTools"]
+     1001 SETTABLEKS                       R16 R17 K173 ["clickCageEditingToolButton"]
+     1003 DUPCLOSURE                       R16 K174 [PROTO_180]
+     1004 CAPTURE                          UPVAL U1
+     1005 GETTABLEKS                       R17 R9 K169 ["EditingTools"]
+     1007 SETTABLEKS                       R16 R17 K175 ["cageEditingToolIsActive"]
+     1009 NEWTABLE                         R16 0 0
+     1011 SETTABLEKS                       R16 R9 K176 ["CageEditingTool"]
+     1013 DUPCLOSURE                       R16 K177 [PROTO_181]
+     1014 CAPTURE                          UPVAL U1
+     1015 GETTABLEKS                       R17 R9 K176 ["CageEditingTool"]
+     1017 SETTABLEKS                       R16 R17 K178 ["getBrushRadiusSliderValue"]
+     1019 DUPCLOSURE                       R16 K179 [PROTO_182]
+     1020 CAPTURE                          UPVAL U1
+     1021 GETTABLEKS                       R17 R9 K176 ["CageEditingTool"]
+     1023 SETTABLEKS                       R16 R17 K180 ["getBrushFalloffSliderValue"]
+     1025 DUPCLOSURE                       R16 K181 [PROTO_184]
+     1026 CAPTURE                          UPVAL U2
+     1027 CAPTURE                          UPVAL U29
+     1028 CAPTURE                          UPVAL U24
+     1029 GETTABLEKS                       R17 R9 K176 ["CageEditingTool"]
+     1031 SETTABLEKS                       R16 R17 K182 ["ToggleShiftB"]
+     1033 DUPCLOSURE                       R16 K183 [PROTO_186]
+     1034 CAPTURE                          UPVAL U2
+     1035 CAPTURE                          UPVAL U29
+     1036 CAPTURE                          UPVAL U24
+     1037 GETTABLEKS                       R17 R9 K176 ["CageEditingTool"]
+     1039 SETTABLEKS                       R16 R17 K184 ["ToggleB"]
+     1041 NEWCLOSURE                       R16 P139
+     1042 CAPTURE                          UPVAL U30
+     1043 CAPTURE                          VAL R9
+     1044 CAPTURE                          UPVAL U2
+     1045 CAPTURE                          UPVAL U31
+     1046 CAPTURE                          UPVAL U24
+     1047 GETTABLEKS                       R17 R9 K176 ["CageEditingTool"]
+     1049 SETTABLEKS                       R16 R17 K185 ["activateShortcutAndMoveMouse"]
+     1051 NEWCLOSURE                       R16 P140
+     1052 CAPTURE                          VAL R9
+     1053 CAPTURE                          UPVAL U2
+     1054 CAPTURE                          UPVAL U24
+     1055 GETTABLEKS                       R17 R9 K176 ["CageEditingTool"]
+     1057 SETTABLEKS                       R16 R17 K186 ["activateShortcutAndMoveMouseWheel"]
+     1059 CLOSEUPVALS                      R10
+     1060 RETURN                           R9 1
 
-PROTO_181:
+PROTO_192:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 GETUPVAL                         R0 1
@@ -3978,7 +4230,7 @@ PROTO_181:
         5 CALL                             R0 0 0
         6 RETURN                           R0 0
 
-PROTO_182:
+PROTO_193:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 CALL                             R0 1 1
@@ -3995,7 +4247,7 @@ PROTO_182:
        13 CALL                             R2 1 0
        14 RETURN                           R0 0
 
-PROTO_183:
+PROTO_194:
         0 NEWCLOSURE                       R2 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R1
@@ -4004,7 +4256,7 @@ PROTO_183:
         5 CAPTURE                          VAL R0
         6 RETURN                           R2 1
 
-PROTO_184:
+PROTO_195:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["cloneLizard"]
         3 LOADK                            R1 K1 ["ClonedLizard"]
@@ -4014,13 +4266,13 @@ PROTO_184:
         7 CALL                             R1 1 0
         8 RETURN                           R0 0
 
-PROTO_185:
+PROTO_196:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
         3 RETURN                           R1 1
 
-PROTO_186:
+PROTO_197:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["select"]
         3 NEWTABLE                         R2 0 1
@@ -4033,7 +4285,7 @@ PROTO_186:
        12 CALL                             R1 2 0
        13 RETURN                           R0 0
 
-PROTO_187:
+PROTO_198:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["withClonedLizard"]
         3 NEWCLOSURE                       R2 P0
@@ -4043,7 +4295,7 @@ PROTO_187:
         7 CALL                             R1 0 -1
         8 RETURN                           R1 -1
 
-PROTO_188:
+PROTO_199:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["withTestPreviewer"]
         3 NEWCLOSURE                       R3 P0
@@ -4053,7 +4305,7 @@ PROTO_188:
         7 CALL                             R2 2 -1
         8 RETURN                           R2 -1
 
-PROTO_189:
+PROTO_200:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 CALL                             R0 1 1
@@ -4065,7 +4317,7 @@ PROTO_189:
         9 CALL                             R1 1 0
        10 RETURN                           R0 0
 
-PROTO_190:
+PROTO_201:
         0 NEWCLOSURE                       R2 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R1
@@ -4073,7 +4325,7 @@ PROTO_190:
         4 CAPTURE                          VAL R0
         5 RETURN                           R2 1
 
-PROTO_191:
+PROTO_202:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["select"]
         3 NEWTABLE                         R2 0 1
@@ -4086,7 +4338,7 @@ PROTO_191:
        12 CALL                             R1 2 0
        13 RETURN                           R0 0
 
-PROTO_192:
+PROTO_203:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["withClonedLizard"]
         3 NEWCLOSURE                       R2 P0
@@ -4096,7 +4348,7 @@ PROTO_192:
         7 CALL                             R1 0 -1
         8 RETURN                           R1 -1
 
-PROTO_193:
+PROTO_204:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["withTestPreviewerEditingTools"]
         3 NEWCLOSURE                       R3 P0
@@ -4106,13 +4358,13 @@ PROTO_193:
         7 CALL                             R2 2 -1
         8 RETURN                           R2 -1
 
-PROTO_194:
+PROTO_205:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["Destroy"]
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_195:
+PROTO_206:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["testAssets"]
         3 GETTABLEKS                       R0 R0 K1 ["AutoSetupTarget"]
@@ -4284,7 +4536,7 @@ MAIN:
       265 GETIMPORT                        R33 K15 [require]
       267 GETTABLEKS                       R34 R7 K16 ["Src"]
       269 GETTABLEKS                       R34 R34 K49 ["Flags"]
-      271 GETTABLEKS                       R34 R34 K50 ["getFFlagAvatarPreviewerLookComposer"]
+      271 GETTABLEKS                       R34 R34 K50 ["getFFlagAvatarCompatibilityPreviewerMigrateStyledDialog"]
       273 CALL                             R33 1 1
       274 GETIMPORT                        R34 K15 [require]
       276 GETTABLEKS                       R35 R7 K16 ["Src"]
@@ -4328,7 +4580,7 @@ MAIN:
       329 SETTABLEKS                       R38 R37 K70 ["cloneLayeredJacket"]
       331 DUPCLOSURE                       R38 K71 [PROTO_15]
       332 CAPTURE                          VAL R0
-      333 DUPCLOSURE                       R39 K72 [PROTO_180]
+      333 DUPCLOSURE                       R39 K72 [PROTO_191]
       334 CAPTURE                          VAL R2
       335 CAPTURE                          VAL R1
       336 CAPTURE                          VAL R13
@@ -4350,36 +4602,36 @@ MAIN:
       352 CAPTURE                          VAL R24
       353 CAPTURE                          VAL R22
       354 CAPTURE                          VAL R36
-      355 CAPTURE                          VAL R10
-      356 CAPTURE                          VAL R15
-      357 CAPTURE                          VAL R14
-      358 CAPTURE                          VAL R17
-      359 CAPTURE                          VAL R37
-      360 CAPTURE                          VAL R33
+      355 CAPTURE                          VAL R33
+      356 CAPTURE                          VAL R10
+      357 CAPTURE                          VAL R17
+      358 CAPTURE                          VAL R15
+      359 CAPTURE                          VAL R14
+      360 CAPTURE                          VAL R37
       361 CAPTURE                          VAL R9
-      362 CAPTURE                          VAL R5
-      363 CAPTURE                          VAL R18
-      364 CAPTURE                          VAL R4
-      365 CAPTURE                          VAL R34
-      366 DUPCLOSURE                       R40 K73 [PROTO_183]
+      362 CAPTURE                          VAL R18
+      363 CAPTURE                          VAL R4
+      364 CAPTURE                          VAL R34
+      365 CAPTURE                          VAL R5
+      366 DUPCLOSURE                       R40 K73 [PROTO_194]
       367 CAPTURE                          VAL R39
       368 CAPTURE                          VAL R38
       369 CAPTURE                          VAL R16
       370 SETTABLEKS                       R40 R37 K74 ["withTestPreviewer"]
-      372 DUPCLOSURE                       R40 K75 [PROTO_185]
+      372 DUPCLOSURE                       R40 K75 [PROTO_196]
       373 CAPTURE                          VAL R37
       374 SETTABLEKS                       R40 R37 K76 ["withClonedLizard"]
-      376 DUPCLOSURE                       R40 K77 [PROTO_188]
+      376 DUPCLOSURE                       R40 K77 [PROTO_199]
       377 CAPTURE                          VAL R37
       378 SETTABLEKS                       R40 R37 K78 ["withPreviewerAndLizard"]
-      380 DUPCLOSURE                       R40 K79 [PROTO_190]
+      380 DUPCLOSURE                       R40 K79 [PROTO_201]
       381 CAPTURE                          VAL R39
       382 CAPTURE                          VAL R16
       383 SETTABLEKS                       R40 R37 K80 ["withTestPreviewerEditingTools"]
-      385 DUPCLOSURE                       R40 K81 [PROTO_193]
+      385 DUPCLOSURE                       R40 K81 [PROTO_204]
       386 CAPTURE                          VAL R37
       387 SETTABLEKS                       R40 R37 K82 ["withPreviewerAndLizardEditingTools"]
-      389 DUPCLOSURE                       R40 K83 [PROTO_195]
+      389 DUPCLOSURE                       R40 K83 [PROTO_206]
       390 CAPTURE                          VAL R37
       391 CAPTURE                          VAL R6
       392 CAPTURE                          VAL R16

@@ -12,13 +12,6 @@ PROTO_1:
         5 CALL                             R0 2 -1
         6 RETURN                           R0 -1
 
-PROTO_2:
-        0 GETIMPORT                        R0 K1 [game]
-        2 LOADK                            R2 K2 ["CreatorConfigStudioPublishWorkflow2"]
-        3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
-        5 CALL                             R0 2 -1
-        6 RETURN                           R0 -1
-
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [game]
@@ -31,16 +24,9 @@ MAIN:
        11 LOADB                            R3 0
        12 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
        14 CALL                             R0 3 0
-       15 GETIMPORT                        R0 K1 [game]
-       17 LOADK                            R2 K5 ["CreatorConfigStudioPublishWorkflow2"]
-       18 LOADB                            R3 0
-       19 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
-       21 CALL                             R0 3 0
-       22 DUPTABLE                         R0 K9 [{"getFFlagOnCloseSkipActionTrigger", "getFFlagCreatorConfigDmChangedListener", "getFFlagCreatorConfigStudioPublishWorkflow"}]
-       23 DUPCLOSURE                       R1 K10 [PROTO_0]
-       24 SETTABLEKS                       R1 R0 K6 ["getFFlagOnCloseSkipActionTrigger"]
-       26 DUPCLOSURE                       R1 K11 [PROTO_1]
-       27 SETTABLEKS                       R1 R0 K7 ["getFFlagCreatorConfigDmChangedListener"]
-       29 DUPCLOSURE                       R1 K12 [PROTO_2]
-       30 SETTABLEKS                       R1 R0 K8 ["getFFlagCreatorConfigStudioPublishWorkflow"]
-       32 RETURN                           R0 1
+       15 DUPTABLE                         R0 K7 [{"getFFlagOnCloseSkipActionTrigger", "getFFlagCreatorConfigDmChangedListener"}]
+       16 DUPCLOSURE                       R1 K8 [PROTO_0]
+       17 SETTABLEKS                       R1 R0 K5 ["getFFlagOnCloseSkipActionTrigger"]
+       19 DUPCLOSURE                       R1 K9 [PROTO_1]
+       20 SETTABLEKS                       R1 R0 K6 ["getFFlagCreatorConfigDmChangedListener"]
+       22 RETURN                           R0 1

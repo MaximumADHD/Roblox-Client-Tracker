@@ -62,53 +62,53 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K9 ["React"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K10 ["Foundation"]
-       27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K6 ["Src"]
-       32 GETTABLEKS                       R5 R5 K11 ["Util"]
-       34 GETTABLEKS                       R5 R5 K12 ["Images"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Util"]
+       20 GETTABLEKS                       R3 R3 K10 ["Images"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K11 ["React"]
+       29 CALL                             R3 1 1
+       30 GETIMPORT                        R4 K5 [require]
+       32 GETTABLEKS                       R5 R0 K8 ["Src"]
+       34 GETTABLEKS                       R5 R5 K12 ["Types"]
        36 CALL                             R4 1 1
-       37 GETTABLEKS                       R5 R4 K13 ["AvailableImages"]
+       37 GETTABLEKS                       R5 R2 K13 ["AvailableImages"]
        39 NEWTABLE                         R6 8 0
-       41 GETTABLEKS                       R7 R1 K14 ["ScopeType"]
+       41 GETTABLEKS                       R7 R4 K14 ["ScopeType"]
        43 GETTABLEKS                       R7 R7 K15 ["Group"]
        45 GETTABLEKS                       R8 R5 K16 ["GroupFolder"]
        47 SETTABLE                         R8 R6 R7
-       48 GETTABLEKS                       R7 R1 K14 ["ScopeType"]
+       48 GETTABLEKS                       R7 R4 K14 ["ScopeType"]
        50 GETTABLEKS                       R7 R7 K17 ["User"]
        52 GETTABLEKS                       R8 R5 K18 ["UserFolder"]
        54 SETTABLE                         R8 R6 R7
-       55 GETTABLEKS                       R7 R1 K14 ["ScopeType"]
+       55 GETTABLEKS                       R7 R4 K14 ["ScopeType"]
        57 GETTABLEKS                       R7 R7 K19 ["Universe"]
        59 GETTABLEKS                       R8 R5 K20 ["GameFolder"]
        61 SETTABLE                         R8 R6 R7
-       62 GETTABLEKS                       R7 R1 K14 ["ScopeType"]
+       62 GETTABLEKS                       R7 R4 K14 ["ScopeType"]
        64 GETTABLEKS                       R7 R7 K21 ["ProjectPlaces"]
        66 GETTABLEKS                       R8 R5 K22 ["PlacesFolder"]
        68 SETTABLE                         R8 R6 R7
-       69 GETTABLEKS                       R7 R1 K14 ["ScopeType"]
+       69 GETTABLEKS                       R7 R4 K14 ["ScopeType"]
        71 GETTABLEKS                       R7 R7 K23 ["Folder"]
        73 GETTABLEKS                       R8 R5 K23 ["Folder"]
        75 SETTABLE                         R8 R6 R7
        76 DUPCLOSURE                       R7 K24 [PROTO_0]
-       77 CAPTURE                          VAL R4
+       77 CAPTURE                          VAL R2
        78 CAPTURE                          VAL R6
        79 CAPTURE                          VAL R5
        80 DUPCLOSURE                       R8 K25 [PROTO_1]
-       81 CAPTURE                          VAL R1
-       82 CAPTURE                          VAL R2
-       83 CAPTURE                          VAL R3
-       84 CAPTURE                          VAL R4
+       81 CAPTURE                          VAL R4
+       82 CAPTURE                          VAL R3
+       83 CAPTURE                          VAL R1
+       84 CAPTURE                          VAL R2
        85 CAPTURE                          VAL R6
        86 CAPTURE                          VAL R5
        87 RETURN                           R8 1

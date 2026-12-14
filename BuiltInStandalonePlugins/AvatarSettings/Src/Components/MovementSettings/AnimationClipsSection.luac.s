@@ -79,306 +79,275 @@ PROTO_1:
        88 SETTABLEKS                       R14 R13 K27 ["text"]
        90 GETTABLEKS                       R14 R0 K28 ["layoutOrder"]
        92 SETTABLEKS                       R14 R13 K28 ["layoutOrder"]
-       94 DUPTABLE                         R14 K44 [{"AnimationClipsModeSelector", "RunAssetSelector", "WalkAssetSelector", "FallAssetSelector", "JumpAssetSelector", "IdleAssetSelector", "IdleAlt1AssetSelector", "IdleAlt2AssetSelector", "SwimAssetSelector", "SwimIdleAssetSelector", "ClimbAssetSelector"}]
+       94 DUPTABLE                         R14 K43 [{"AnimationClipsModeSelector", "RunAssetSelector", "WalkAssetSelector", "FallAssetSelector", "JumpAssetSelector", "IdleAssetSelector", "IdleAlt1AssetSelector", "SwimAssetSelector", "SwimIdleAssetSelector", "ClimbAssetSelector"}]
        95 GETUPVAL                         R15 6
        96 GETUPVAL                         R16 8
-       97 DUPTABLE                         R17 K49 [{"layoutOrder", "items", "selected", "onItemActivated", "subText"}]
+       97 DUPTABLE                         R17 K48 [{"layoutOrder", "items", "selected", "onItemActivated", "subText"}]
        98 MOVE                             R18 R3
        99 CALL                             R18 0 1
       100 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      102 SETTABLEKS                       R5 R17 K45 ["items"]
-      104 SETTABLEKS                       R8 R17 K46 ["selected"]
+      102 SETTABLEKS                       R5 R17 K44 ["items"]
+      104 SETTABLEKS                       R8 R17 K45 ["selected"]
       106 NEWCLOSURE                       R18 P0
       107 CAPTURE                          VAL R8
       108 CAPTURE                          VAL R2
       109 CAPTURE                          VAL R6
-      110 SETTABLEKS                       R18 R17 K47 ["onItemActivated"]
+      110 SETTABLEKS                       R18 R17 K46 ["onItemActivated"]
       112 LOADK                            R20 K13 ["AnimationSettings"]
       113 GETIMPORT                        R22 K12 [Enum.AvatarSettingsAnimationClipsMode.PlayerChoice]
       115 JUMPIFNOTEQ                      R8 R22 ; [+3]
-      117 LOADK                            R21 K50 ["AnimationClipsSectionPlayerChoiceSubText"]
+      117 LOADK                            R21 K49 ["AnimationClipsSectionPlayerChoiceSubText"]
       118 JUMP                             ; [+13]
-      119 GETIMPORT                        R22 K52 [Enum.AvatarSettingsAnimationPacksMode.PlayerChoice]
+      119 GETIMPORT                        R22 K51 [Enum.AvatarSettingsAnimationPacksMode.PlayerChoice]
       121 JUMPIFNOTEQ                      R7 R22 ; [+3]
-      123 LOADK                            R21 K53 ["AnimationClipsSectionCustomClipsPlayerChoiceSubText"]
+      123 LOADK                            R21 K52 ["AnimationClipsSectionCustomClipsPlayerChoiceSubText"]
       124 JUMP                             ; [+7]
-      125 GETIMPORT                        R22 K55 [Enum.AvatarSettingsAnimationPacksMode.StandardR15]
+      125 GETIMPORT                        R22 K54 [Enum.AvatarSettingsAnimationPacksMode.StandardR15]
       127 JUMPIFNOTEQ                      R7 R22 ; [+3]
-      129 LOADK                            R21 K56 ["AnimationClipsSectionCustomClipsStandardR15SubText"]
+      129 LOADK                            R21 K55 ["AnimationClipsSectionCustomClipsStandardR15SubText"]
       130 JUMP                             ; [+1]
-      131 LOADK                            R21 K57 ["AnimationClipsSectionCustomClipsStandardR6SubText"]
+      131 LOADK                            R21 K56 ["AnimationClipsSectionCustomClipsStandardR6SubText"]
       132 NAMECALL                         R18 R1 K15 ["getText"]
       134 CALL                             R18 3 1
-      135 SETTABLEKS                       R18 R17 K48 ["subText"]
+      135 SETTABLEKS                       R18 R17 K47 ["subText"]
       137 CALL                             R15 2 1
       138 SETTABLEKS                       R15 R14 K33 ["AnimationClipsModeSelector"]
       140 MOVE                             R15 R10
       141 JUMPIFNOT                        R15 ; [+32]
       142 GETUPVAL                         R15 6
       143 GETUPVAL                         R16 9
-      144 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      145 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
+      144 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      145 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
       147 LOADK                            R20 K13 ["AnimationSettings"]
-      148 LOADK                            R21 K62 ["AnimationClipsSectionCustomClipsRun"]
+      148 LOADK                            R21 K61 ["AnimationClipsSectionCustomClipsRun"]
       149 NAMECALL                         R18 R1 K15 ["getText"]
       151 CALL                             R18 3 1
       152 SETTABLEKS                       R18 R17 K27 ["text"]
       154 MOVE                             R18 R3
       155 CALL                             R18 0 1
       156 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      158 DUPTABLE                         R18 K64 [{"Content"}]
+      158 DUPTABLE                         R18 K63 [{"Content"}]
       159 GETUPVAL                         R19 6
       160 GETUPVAL                         R20 10
-      161 DUPTABLE                         R21 K68 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      162 GETTABLEKS                       R22 R6 K69 ["animationClipsRunSetting"]
-      164 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      166 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      168 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
+      161 DUPTABLE                         R21 K67 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      162 GETTABLEKS                       R22 R6 K68 ["animationClipsRunSetting"]
+      164 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      166 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      168 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
       170 CALL                             R19 2 1
-      171 SETTABLEKS                       R19 R18 K63 ["Content"]
+      171 SETTABLEKS                       R19 R18 K62 ["Content"]
       173 CALL                             R15 3 1
       174 SETTABLEKS                       R15 R14 K34 ["RunAssetSelector"]
       176 MOVE                             R15 R10
       177 JUMPIFNOT                        R15 ; [+32]
       178 GETUPVAL                         R15 6
       179 GETUPVAL                         R16 9
-      180 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      181 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
+      180 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      181 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
       183 LOADK                            R20 K13 ["AnimationSettings"]
-      184 LOADK                            R21 K73 ["AnimationClipsSectionCustomClipsWalk"]
+      184 LOADK                            R21 K72 ["AnimationClipsSectionCustomClipsWalk"]
       185 NAMECALL                         R18 R1 K15 ["getText"]
       187 CALL                             R18 3 1
       188 SETTABLEKS                       R18 R17 K27 ["text"]
       190 MOVE                             R18 R3
       191 CALL                             R18 0 1
       192 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      194 DUPTABLE                         R18 K64 [{"Content"}]
+      194 DUPTABLE                         R18 K63 [{"Content"}]
       195 GETUPVAL                         R19 6
       196 GETUPVAL                         R20 10
-      197 DUPTABLE                         R21 K68 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      198 GETTABLEKS                       R22 R6 K74 ["animationClipsWalkSetting"]
-      200 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      202 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      204 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
+      197 DUPTABLE                         R21 K67 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      198 GETTABLEKS                       R22 R6 K73 ["animationClipsWalkSetting"]
+      200 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      202 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      204 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
       206 CALL                             R19 2 1
-      207 SETTABLEKS                       R19 R18 K63 ["Content"]
+      207 SETTABLEKS                       R19 R18 K62 ["Content"]
       209 CALL                             R15 3 1
       210 SETTABLEKS                       R15 R14 K35 ["WalkAssetSelector"]
       212 MOVE                             R15 R10
       213 JUMPIFNOT                        R15 ; [+32]
       214 GETUPVAL                         R15 6
       215 GETUPVAL                         R16 9
-      216 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      217 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
+      216 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      217 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
       219 LOADK                            R20 K13 ["AnimationSettings"]
-      220 LOADK                            R21 K75 ["AnimationClipsSectionCustomClipsFall"]
+      220 LOADK                            R21 K74 ["AnimationClipsSectionCustomClipsFall"]
       221 NAMECALL                         R18 R1 K15 ["getText"]
       223 CALL                             R18 3 1
       224 SETTABLEKS                       R18 R17 K27 ["text"]
       226 MOVE                             R18 R3
       227 CALL                             R18 0 1
       228 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      230 DUPTABLE                         R18 K64 [{"Content"}]
+      230 DUPTABLE                         R18 K63 [{"Content"}]
       231 GETUPVAL                         R19 6
       232 GETUPVAL                         R20 10
-      233 DUPTABLE                         R21 K68 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      234 GETTABLEKS                       R22 R6 K76 ["animationClipsFallSetting"]
-      236 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      238 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      240 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
+      233 DUPTABLE                         R21 K67 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      234 GETTABLEKS                       R22 R6 K75 ["animationClipsFallSetting"]
+      236 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      238 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      240 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
       242 CALL                             R19 2 1
-      243 SETTABLEKS                       R19 R18 K63 ["Content"]
+      243 SETTABLEKS                       R19 R18 K62 ["Content"]
       245 CALL                             R15 3 1
       246 SETTABLEKS                       R15 R14 K36 ["FallAssetSelector"]
       248 MOVE                             R15 R10
       249 JUMPIFNOT                        R15 ; [+32]
       250 GETUPVAL                         R15 6
       251 GETUPVAL                         R16 9
-      252 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      253 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
+      252 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      253 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
       255 LOADK                            R20 K13 ["AnimationSettings"]
-      256 LOADK                            R21 K77 ["AnimationClipsSectionCustomClipsJump"]
+      256 LOADK                            R21 K76 ["AnimationClipsSectionCustomClipsJump"]
       257 NAMECALL                         R18 R1 K15 ["getText"]
       259 CALL                             R18 3 1
       260 SETTABLEKS                       R18 R17 K27 ["text"]
       262 MOVE                             R18 R3
       263 CALL                             R18 0 1
       264 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      266 DUPTABLE                         R18 K64 [{"Content"}]
+      266 DUPTABLE                         R18 K63 [{"Content"}]
       267 GETUPVAL                         R19 6
       268 GETUPVAL                         R20 10
-      269 DUPTABLE                         R21 K68 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      270 GETTABLEKS                       R22 R6 K78 ["animationClipsJumpSetting"]
-      272 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      274 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      276 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
+      269 DUPTABLE                         R21 K67 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      270 GETTABLEKS                       R22 R6 K77 ["animationClipsJumpSetting"]
+      272 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      274 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      276 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
       278 CALL                             R19 2 1
-      279 SETTABLEKS                       R19 R18 K63 ["Content"]
+      279 SETTABLEKS                       R19 R18 K62 ["Content"]
       281 CALL                             R15 3 1
       282 SETTABLEKS                       R15 R14 K37 ["JumpAssetSelector"]
       284 MOVE                             R15 R10
       285 JUMPIFNOT                        R15 ; [+32]
       286 GETUPVAL                         R15 6
       287 GETUPVAL                         R16 9
-      288 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      289 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
+      288 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      289 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
       291 LOADK                            R20 K13 ["AnimationSettings"]
-      292 LOADK                            R21 K79 ["AnimationClipsSectionCustomClipsIdle"]
+      292 LOADK                            R21 K78 ["AnimationClipsSectionCustomClipsIdle"]
       293 NAMECALL                         R18 R1 K15 ["getText"]
       295 CALL                             R18 3 1
       296 SETTABLEKS                       R18 R17 K27 ["text"]
       298 MOVE                             R18 R3
       299 CALL                             R18 0 1
       300 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      302 DUPTABLE                         R18 K64 [{"Content"}]
+      302 DUPTABLE                         R18 K63 [{"Content"}]
       303 GETUPVAL                         R19 6
       304 GETUPVAL                         R20 10
-      305 DUPTABLE                         R21 K82 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Animation1"}]
-      306 GETTABLEKS                       R22 R6 K83 ["animationClipsIdleSetting"]
-      308 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      310 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      312 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
+      305 DUPTABLE                         R21 K81 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Animation1"}]
+      306 GETTABLEKS                       R22 R6 K82 ["animationClipsIdleSetting"]
+      308 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      310 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      312 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
       314 CALL                             R19 2 1
-      315 SETTABLEKS                       R19 R18 K63 ["Content"]
+      315 SETTABLEKS                       R19 R18 K62 ["Content"]
       317 CALL                             R15 3 1
       318 SETTABLEKS                       R15 R14 K38 ["IdleAssetSelector"]
       320 MOVE                             R15 R10
       321 JUMPIFNOT                        R15 ; [+32]
       322 GETUPVAL                         R15 6
       323 GETUPVAL                         R16 9
-      324 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      325 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
+      324 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      325 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
       327 LOADK                            R20 K13 ["AnimationSettings"]
-      328 LOADK                            R21 K84 ["AnimationClipsSectionCustomClipsIdleAlt1"]
+      328 LOADK                            R21 K83 ["AnimationClipsSectionCustomClipsIdleAlt1"]
       329 NAMECALL                         R18 R1 K15 ["getText"]
       331 CALL                             R18 3 1
       332 SETTABLEKS                       R18 R17 K27 ["text"]
       334 MOVE                             R18 R3
       335 CALL                             R18 0 1
       336 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      338 DUPTABLE                         R18 K64 [{"Content"}]
+      338 DUPTABLE                         R18 K63 [{"Content"}]
       339 GETUPVAL                         R19 6
       340 GETUPVAL                         R20 10
-      341 DUPTABLE                         R21 K86 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Animation2"}]
-      342 GETTABLEKS                       R22 R6 K87 ["animationClipsIdleAlt1Setting"]
-      344 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      346 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      348 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
+      341 DUPTABLE                         R21 K85 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Animation2"}]
+      342 GETTABLEKS                       R22 R6 K86 ["animationClipsIdleAlt1Setting"]
+      344 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      346 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      348 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
       350 CALL                             R19 2 1
-      351 SETTABLEKS                       R19 R18 K63 ["Content"]
+      351 SETTABLEKS                       R19 R18 K62 ["Content"]
       353 CALL                             R15 3 1
       354 SETTABLEKS                       R15 R14 K39 ["IdleAlt1AssetSelector"]
-      356 GETUPVAL                         R16 11
-      357 CALL                             R16 0 1
-      358 JUMPIFNOT                        R16 ; [+2]
-      359 LOADNIL                          R15
-      360 JUMP                             ; [+34]
-      361 MOVE                             R15 R10
-      362 JUMPIFNOT                        R15 ; [+32]
-      363 GETUPVAL                         R15 6
-      364 GETUPVAL                         R16 9
-      365 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      366 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
-      368 LOADK                            R20 K13 ["AnimationSettings"]
-      369 LOADK                            R21 K88 ["AnimationClipsSectionCustomClipsIdleAlt2"]
-      370 NAMECALL                         R18 R1 K15 ["getText"]
-      372 CALL                             R18 3 1
-      373 SETTABLEKS                       R18 R17 K27 ["text"]
-      375 MOVE                             R18 R3
-      376 CALL                             R18 0 1
-      377 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      379 DUPTABLE                         R18 K64 [{"Content"}]
-      380 GETUPVAL                         R19 6
-      381 GETUPVAL                         R20 10
-      382 DUPTABLE                         R21 K90 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Animation3"}]
-      383 GETTABLEKS                       R22 R6 K91 ["animationClipsIdleAlt2Setting"]
-      385 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      387 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      389 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
-      391 CALL                             R19 2 1
-      392 SETTABLEKS                       R19 R18 K63 ["Content"]
-      394 CALL                             R15 3 1
-      395 SETTABLEKS                       R15 R14 K40 ["IdleAlt2AssetSelector"]
-      397 MOVE                             R15 R10
-      398 JUMPIFNOT                        R15 ; [+32]
-      399 GETUPVAL                         R15 6
-      400 GETUPVAL                         R16 9
-      401 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      402 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
-      404 LOADK                            R20 K13 ["AnimationSettings"]
-      405 LOADK                            R21 K92 ["AnimationClipsSectionCustomClipsSwim"]
-      406 NAMECALL                         R18 R1 K15 ["getText"]
-      408 CALL                             R18 3 1
-      409 SETTABLEKS                       R18 R17 K27 ["text"]
-      411 MOVE                             R18 R3
-      412 CALL                             R18 0 1
-      413 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      415 DUPTABLE                         R18 K64 [{"Content"}]
-      416 GETUPVAL                         R19 6
-      417 GETUPVAL                         R20 10
-      418 DUPTABLE                         R21 K94 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Swim"}]
-      419 GETTABLEKS                       R22 R6 K95 ["animationClipsSwimSetting"]
-      421 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      423 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      425 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
-      427 CALL                             R19 2 1
-      428 SETTABLEKS                       R19 R18 K63 ["Content"]
-      430 CALL                             R15 3 1
-      431 SETTABLEKS                       R15 R14 K41 ["SwimAssetSelector"]
-      433 MOVE                             R15 R10
-      434 JUMPIFNOT                        R15 ; [+32]
-      435 GETUPVAL                         R15 6
-      436 GETUPVAL                         R16 9
-      437 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      438 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
-      440 LOADK                            R20 K13 ["AnimationSettings"]
-      441 LOADK                            R21 K96 ["AnimationClipsSectionCustomClipsSwimIdle"]
-      442 NAMECALL                         R18 R1 K15 ["getText"]
-      444 CALL                             R18 3 1
-      445 SETTABLEKS                       R18 R17 K27 ["text"]
-      447 MOVE                             R18 R3
-      448 CALL                             R18 0 1
-      449 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      451 DUPTABLE                         R18 K64 [{"Content"}]
-      452 GETUPVAL                         R19 6
-      453 GETUPVAL                         R20 10
-      454 DUPTABLE                         R21 K98 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "SwimIdle"}]
-      455 GETTABLEKS                       R22 R6 K99 ["animationClipsSwimIdleSetting"]
-      457 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      459 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      461 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
-      463 CALL                             R19 2 1
-      464 SETTABLEKS                       R19 R18 K63 ["Content"]
-      466 CALL                             R15 3 1
-      467 SETTABLEKS                       R15 R14 K42 ["SwimIdleAssetSelector"]
-      469 MOVE                             R15 R10
-      470 JUMPIFNOT                        R15 ; [+32]
-      471 GETUPVAL                         R15 6
-      472 GETUPVAL                         R16 9
-      473 DUPTABLE                         R17 K61 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      474 SETTABLEKS                       R9 R17 K58 ["minTextLabelWidth"]
-      476 LOADK                            R20 K13 ["AnimationSettings"]
-      477 LOADK                            R21 K100 ["AnimationClipsSectionCustomClipsClimb"]
-      478 NAMECALL                         R18 R1 K15 ["getText"]
-      480 CALL                             R18 3 1
-      481 SETTABLEKS                       R18 R17 K27 ["text"]
-      483 MOVE                             R18 R3
-      484 CALL                             R18 0 1
-      485 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
-      487 DUPTABLE                         R18 K64 [{"Content"}]
-      488 GETUPVAL                         R19 6
-      489 GETUPVAL                         R20 10
-      490 DUPTABLE                         R21 K68 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      491 GETTABLEKS                       R22 R6 K101 ["animationClipsClimbSetting"]
-      493 SETTABLEKS                       R22 R21 K65 ["assetIdSetting"]
-      495 GETIMPORT                        R22 K72 [Enum.AssetType.Animation]
-      497 SETTABLEKS                       R22 R21 K67 ["expectedAssetType"]
-      499 CALL                             R19 2 1
-      500 SETTABLEKS                       R19 R18 K63 ["Content"]
-      502 CALL                             R15 3 1
-      503 SETTABLEKS                       R15 R14 K43 ["ClimbAssetSelector"]
-      505 CALL                             R11 3 -1
-      506 RETURN                           R11 -1
+      356 MOVE                             R15 R10
+      357 JUMPIFNOT                        R15 ; [+32]
+      358 GETUPVAL                         R15 6
+      359 GETUPVAL                         R16 9
+      360 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      361 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
+      363 LOADK                            R20 K13 ["AnimationSettings"]
+      364 LOADK                            R21 K87 ["AnimationClipsSectionCustomClipsSwim"]
+      365 NAMECALL                         R18 R1 K15 ["getText"]
+      367 CALL                             R18 3 1
+      368 SETTABLEKS                       R18 R17 K27 ["text"]
+      370 MOVE                             R18 R3
+      371 CALL                             R18 0 1
+      372 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
+      374 DUPTABLE                         R18 K63 [{"Content"}]
+      375 GETUPVAL                         R19 6
+      376 GETUPVAL                         R20 10
+      377 DUPTABLE                         R21 K89 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "Swim"}]
+      378 GETTABLEKS                       R22 R6 K90 ["animationClipsSwimSetting"]
+      380 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      382 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      384 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
+      386 CALL                             R19 2 1
+      387 SETTABLEKS                       R19 R18 K62 ["Content"]
+      389 CALL                             R15 3 1
+      390 SETTABLEKS                       R15 R14 K40 ["SwimAssetSelector"]
+      392 MOVE                             R15 R10
+      393 JUMPIFNOT                        R15 ; [+32]
+      394 GETUPVAL                         R15 6
+      395 GETUPVAL                         R16 9
+      396 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      397 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
+      399 LOADK                            R20 K13 ["AnimationSettings"]
+      400 LOADK                            R21 K91 ["AnimationClipsSectionCustomClipsSwimIdle"]
+      401 NAMECALL                         R18 R1 K15 ["getText"]
+      403 CALL                             R18 3 1
+      404 SETTABLEKS                       R18 R17 K27 ["text"]
+      406 MOVE                             R18 R3
+      407 CALL                             R18 0 1
+      408 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
+      410 DUPTABLE                         R18 K63 [{"Content"}]
+      411 GETUPVAL                         R19 6
+      412 GETUPVAL                         R20 10
+      413 DUPTABLE                         R21 K93 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"], ["animationType"] = "SwimIdle"}]
+      414 GETTABLEKS                       R22 R6 K94 ["animationClipsSwimIdleSetting"]
+      416 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      418 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      420 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
+      422 CALL                             R19 2 1
+      423 SETTABLEKS                       R19 R18 K62 ["Content"]
+      425 CALL                             R15 3 1
+      426 SETTABLEKS                       R15 R14 K41 ["SwimIdleAssetSelector"]
+      428 MOVE                             R15 R10
+      429 JUMPIFNOT                        R15 ; [+32]
+      430 GETUPVAL                         R15 6
+      431 GETUPVAL                         R16 9
+      432 DUPTABLE                         R17 K60 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      433 SETTABLEKS                       R9 R17 K57 ["minTextLabelWidth"]
+      435 LOADK                            R20 K13 ["AnimationSettings"]
+      436 LOADK                            R21 K95 ["AnimationClipsSectionCustomClipsClimb"]
+      437 NAMECALL                         R18 R1 K15 ["getText"]
+      439 CALL                             R18 3 1
+      440 SETTABLEKS                       R18 R17 K27 ["text"]
+      442 MOVE                             R18 R3
+      443 CALL                             R18 0 1
+      444 SETTABLEKS                       R18 R17 K28 ["layoutOrder"]
+      446 DUPTABLE                         R18 K63 [{"Content"}]
+      447 GETUPVAL                         R19 6
+      448 GETUPVAL                         R20 10
+      449 DUPTABLE                         R21 K67 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      450 GETTABLEKS                       R22 R6 K96 ["animationClipsClimbSetting"]
+      452 SETTABLEKS                       R22 R21 K64 ["assetIdSetting"]
+      454 GETIMPORT                        R22 K71 [Enum.AssetType.Animation]
+      456 SETTABLEKS                       R22 R21 K66 ["expectedAssetType"]
+      458 CALL                             R19 2 1
+      459 SETTABLEKS                       R19 R18 K62 ["Content"]
+      461 CALL                             R15 3 1
+      462 SETTABLEKS                       R15 R14 K42 ["ClimbAssetSelector"]
+      464 CALL                             R11 3 -1
+      465 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -437,24 +406,18 @@ MAIN:
        94 GETTABLEKS                       R13 R13 K22 ["Telemetry"]
        96 GETTABLEKS                       R13 R13 K23 ["TelemetryContext"]
        98 CALL                             R12 1 1
-       99 GETIMPORT                        R13 K5 [require]
-      101 GETTABLEKS                       R14 R0 K6 ["Src"]
-      103 GETTABLEKS                       R14 R14 K24 ["Flags"]
-      105 GETTABLEKS                       R14 R14 K25 ["getFFlagAvatarSettingsWriteOverrides"]
-      107 CALL                             R13 1 1
-      108 GETTABLEKS                       R14 R8 K26 ["createNextOrder"]
-      110 GETTABLEKS                       R15 R7 K27 ["createElement"]
-      112 DUPCLOSURE                       R16 K28 [PROTO_1]
-      113 CAPTURE                          VAL R11
-      114 CAPTURE                          VAL R12
-      115 CAPTURE                          VAL R14
-      116 CAPTURE                          VAL R7
-      117 CAPTURE                          VAL R2
-      118 CAPTURE                          VAL R3
-      119 CAPTURE                          VAL R15
-      120 CAPTURE                          VAL R4
-      121 CAPTURE                          VAL R6
-      122 CAPTURE                          VAL R9
-      123 CAPTURE                          VAL R1
-      124 CAPTURE                          VAL R13
-      125 RETURN                           R16 1
+       99 GETTABLEKS                       R13 R8 K24 ["createNextOrder"]
+      101 GETTABLEKS                       R14 R7 K25 ["createElement"]
+      103 DUPCLOSURE                       R15 K26 [PROTO_1]
+      104 CAPTURE                          VAL R11
+      105 CAPTURE                          VAL R12
+      106 CAPTURE                          VAL R13
+      107 CAPTURE                          VAL R7
+      108 CAPTURE                          VAL R2
+      109 CAPTURE                          VAL R3
+      110 CAPTURE                          VAL R14
+      111 CAPTURE                          VAL R4
+      112 CAPTURE                          VAL R6
+      113 CAPTURE                          VAL R9
+      114 CAPTURE                          VAL R1
+      115 RETURN                           R15 1

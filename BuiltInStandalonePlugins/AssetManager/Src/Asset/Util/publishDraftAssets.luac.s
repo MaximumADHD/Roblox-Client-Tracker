@@ -324,27 +324,27 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Util"]
-       13 GETTABLEKS                       R2 R2 K8 ["logIfDebug"]
+       11 GETTABLEKS                       R2 R2 K7 ["Flags"]
+       13 GETTABLEKS                       R2 R2 K8 ["getFFlagAmrEnableDraftStatus"]
        15 CALL                             R1 1 1
        16 GETIMPORT                        R2 K5 [require]
        18 GETTABLEKS                       R3 R0 K6 ["Src"]
-       20 GETTABLEKS                       R3 R3 K9 ["Flags"]
-       22 GETTABLEKS                       R3 R3 K10 ["getFFlagAmrEnableDraftStatus"]
+       20 GETTABLEKS                       R3 R3 K7 ["Flags"]
+       22 GETTABLEKS                       R3 R3 K9 ["getFFlagAmrPublishDraftAssetsBatching"]
        24 CALL                             R2 1 1
        25 GETIMPORT                        R3 K5 [require]
        27 GETTABLEKS                       R4 R0 K6 ["Src"]
-       29 GETTABLEKS                       R4 R4 K9 ["Flags"]
-       31 GETTABLEKS                       R4 R4 K11 ["getFFlagAmrPublishDraftAssetsBatching"]
+       29 GETTABLEKS                       R4 R4 K10 ["Util"]
+       31 GETTABLEKS                       R4 R4 K11 ["logIfDebug"]
        33 CALL                             R3 1 1
        34 DUPCLOSURE                       R4 K12 [PROTO_0]
        35 DUPCLOSURE                       R5 K13 [PROTO_2]
-       36 CAPTURE                          VAL R2
-       37 CAPTURE                          VAL R1
+       36 CAPTURE                          VAL R1
+       37 CAPTURE                          VAL R3
        38 DUPCLOSURE                       R6 K14 [PROTO_4]
-       39 CAPTURE                          VAL R2
-       40 CAPTURE                          VAL R1
-       41 MOVE                             R8 R3
+       39 CAPTURE                          VAL R1
+       40 CAPTURE                          VAL R3
+       41 MOVE                             R8 R2
        42 CALL                             R8 0 1
        43 JUMPIFNOT                        R8 ; [+2]
        44 MOVE                             R7 R6

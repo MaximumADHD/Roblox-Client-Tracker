@@ -51,23 +51,26 @@ PROTO_0:
        84 GETTABLEKS                       R10 R10 K15 ["signals"]
        86 GETTABLEKS                       R11 R0 K0 ["props"]
        88 GETTABLEKS                       R11 R11 K16 ["calloutController"]
-       90 GETUPVAL                         R12 1
-       91 GETTABLEKS                       R12 R12 K17 ["provide"]
-       93 NEWTABLE                         R13 0 10
-       95 MOVE                             R14 R1
-       96 MOVE                             R15 R3
-       97 MOVE                             R16 R6
-       98 MOVE                             R17 R4
-       99 MOVE                             R18 R8
-      100 MOVE                             R19 R7
-      101 MOVE                             R20 R5
-      102 MOVE                             R21 R9
-      103 MOVE                             R22 R10
-      104 MOVE                             R23 R11
-      105 SETLIST                          R13 R14 10 [1]
-      107 MOVE                             R14 R2
-      108 CALL                             R12 2 -1
-      109 RETURN                           R12 -1
+       90 GETTABLEKS                       R12 R0 K0 ["props"]
+       92 GETTABLEKS                       R12 R12 K17 ["design"]
+       94 GETUPVAL                         R13 1
+       95 GETTABLEKS                       R13 R13 K18 ["provide"]
+       97 NEWTABLE                         R14 0 11
+       99 MOVE                             R15 R1
+      100 MOVE                             R16 R3
+      101 MOVE                             R17 R6
+      102 MOVE                             R18 R4
+      103 MOVE                             R19 R8
+      104 MOVE                             R20 R7
+      105 MOVE                             R21 R5
+      106 MOVE                             R22 R9
+      107 MOVE                             R23 R10
+      108 MOVE                             R24 R11
+      109 MOVE                             R25 R12
+      110 SETLIST                          R14 R15 11 [1]
+      112 MOVE                             R15 R2
+      113 CALL                             R13 2 -1
+      114 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0

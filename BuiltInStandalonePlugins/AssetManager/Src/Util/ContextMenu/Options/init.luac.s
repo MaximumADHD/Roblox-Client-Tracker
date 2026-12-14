@@ -1,12 +1,4 @@
 PROTO_0:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["None"]
-        3 JUMPIFNOTEQ                      R0 R1 ; [+3]
-        5 LOADNIL                          R1
-        6 RETURN                           R1 1
-        7 RETURN                           R0 1
-
-PROTO_1:
         0 GETTABLEKS                       R3 R1 K0 ["PluginController"]
         2 NAMECALL                         R3 R3 K1 ["getGameInfo"]
         4 CALL                             R3 1 1
@@ -15,176 +7,18 @@ PROTO_1:
         8 SETTABLEKS                       R5 R4 K2 ["gameName"]
        10 RETURN                           R4 1
 
-PROTO_2:
+PROTO_1:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
-        2 NAMECALL                         R4 R3 K1 ["getItemsCache"]
-        4 CALL                             R4 1 1
-        5 NAMECALL                         R5 R3 K2 ["getCurrentShownScope"]
-        7 CALL                             R5 1 1
-        8 GETUPVAL                         R6 0
-        9 GETTABLEKS                       R6 R6 K3 ["keys"]
-       11 NAMECALL                         R7 R3 K4 ["getSelection"]
-       13 CALL                             R7 1 -1
-       14 CALL                             R6 -1 1
-       15 GETTABLEKS                       R9 R5 K5 ["Uid"]
-       17 MOVE                             R10 R6
-       18 GETUPVAL                         R11 1
-       19 GETTABLEKS                       R11 R11 K6 ["AssetInfoField"]
-       21 GETTABLEKS                       R11 R11 K7 ["AssetId"]
-       23 NAMECALL                         R7 R4 K8 ["getData"]
-       25 CALL                             R7 4 1
-       26 GETTABLEKS                       R10 R5 K5 ["Uid"]
-       28 MOVE                             R11 R6
-       29 GETUPVAL                         R12 1
-       30 GETTABLEKS                       R12 R12 K6 ["AssetInfoField"]
-       32 GETTABLEKS                       R12 R12 K9 ["AssetType"]
-       34 NAMECALL                         R8 R4 K8 ["getData"]
-       36 CALL                             R8 4 1
-       37 GETUPVAL                         R9 2
-       38 CALL                             R9 0 1
-       39 JUMPIFNOT                        R9 ; [+12]
-       40 GETTABLEKS                       R12 R5 K5 ["Uid"]
-       42 MOVE                             R13 R6
-       43 GETUPVAL                         R14 1
-       44 GETTABLEKS                       R14 R14 K6 ["AssetInfoField"]
-       46 GETTABLEKS                       R14 R14 K10 ["Creator"]
-       48 NAMECALL                         R10 R4 K8 ["getData"]
-       50 CALL                             R10 4 1
-       51 JUMP                             ; [+1]
-       52 LOADNIL                          R10
-       53 MOVE                             R11 R9
-       54 JUMPIFNOT                        R11 ; [+2]
-       55 GETUPVAL                         R11 3
-       56 CALL                             R11 0 1
-       57 JUMPIFNOT                        R11 ; [+41]
-       58 DUPTABLE                         R12 K14 [{"DraftStatus", "VersionNumber", "ModerationStatus"}]
-       59 GETTABLEKS                       R15 R5 K5 ["Uid"]
-       61 MOVE                             R16 R6
-       62 GETUPVAL                         R17 1
-       63 GETTABLEKS                       R17 R17 K6 ["AssetInfoField"]
-       65 GETTABLEKS                       R17 R17 K11 ["DraftStatus"]
-       67 NAMECALL                         R13 R4 K8 ["getData"]
-       69 CALL                             R13 4 1
-       70 SETTABLEKS                       R13 R12 K11 ["DraftStatus"]
-       72 GETTABLEKS                       R15 R5 K5 ["Uid"]
-       74 MOVE                             R16 R6
-       75 GETUPVAL                         R17 1
-       76 GETTABLEKS                       R17 R17 K6 ["AssetInfoField"]
-       78 GETTABLEKS                       R17 R17 K12 ["VersionNumber"]
-       80 NAMECALL                         R13 R4 K8 ["getData"]
-       82 CALL                             R13 4 1
-       83 SETTABLEKS                       R13 R12 K12 ["VersionNumber"]
-       85 GETTABLEKS                       R15 R5 K5 ["Uid"]
-       87 MOVE                             R16 R6
-       88 GETUPVAL                         R17 1
-       89 GETTABLEKS                       R17 R17 K6 ["AssetInfoField"]
-       91 GETTABLEKS                       R17 R17 K13 ["ModerationStatus"]
-       93 NAMECALL                         R13 R4 K8 ["getData"]
-       95 CALL                             R13 4 1
-       96 SETTABLEKS                       R13 R12 K13 ["ModerationStatus"]
-       98 JUMP                             ; [+1]
-       99 LOADNIL                          R12
-      100 DUPTABLE                         R13 K19 [{"assetIds", "assetTypes", "creators", "publishStates"}]
-      101 NEWTABLE                         R14 0 0
-      103 SETTABLEKS                       R14 R13 K15 ["assetIds"]
-      105 NEWTABLE                         R14 0 0
-      107 SETTABLEKS                       R14 R13 K16 ["assetTypes"]
-      109 JUMPIFNOT                        R9 ; [+3]
-      110 NEWTABLE                         R14 0 0
-      112 JUMP                             ; [+1]
-      113 LOADNIL                          R14
-      114 SETTABLEKS                       R14 R13 K17 ["creators"]
-      116 JUMPIFNOT                        R11 ; [+3]
-      117 NEWTABLE                         R14 0 0
-      119 JUMP                             ; [+1]
-      120 LOADNIL                          R14
-      121 SETTABLEKS                       R14 R13 K18 ["publishStates"]
-      123 MOVE                             R14 R8
-      124 LOADNIL                          R15
-      125 LOADNIL                          R16
-      126 FORGPREP                         R14
-      127 GETUPVAL                         R19 4
-      128 MOVE                             R20 R18
-      129 CALL                             R19 1 1
-      130 JUMPIFNOT                        R19 ; [+95]
-      131 GETTABLEKS                       R20 R13 K15 ["assetIds"]
-      133 GETTABLE                         R21 R7 R17
-      134 FASTCALL2                        TABLE_INSERT R20 R21 ; [+3]
-      136 GETIMPORT                        R19 K22 [table.insert]
-      138 CALL                             R19 2 0
-      139 GETTABLEKS                       R20 R13 K16 ["assetTypes"]
-      141 FASTCALL2                        TABLE_INSERT R20 R18 ; [+4]
-      143 MOVE                             R21 R18
-      144 GETIMPORT                        R19 K22 [table.insert]
-      146 CALL                             R19 2 0
-      147 JUMPIFEQKNIL                     R10 ; [+13]
-      149 GETTABLEKS                       R19 R13 K17 ["creators"]
-      151 JUMPIFEQKNIL                     R19 ; [+9]
-      153 GETTABLEKS                       R20 R13 K17 ["creators"]
-      155 GETTABLE                         R21 R10 R17
-      156 FASTCALL2                        TABLE_INSERT R20 R21 ; [+3]
-      158 GETIMPORT                        R19 K22 [table.insert]
-      160 CALL                             R19 2 0
-      161 JUMPIFEQKNIL                     R10 ; [+64]
-      163 JUMPIFEQKNIL                     R12 ; [+62]
-      165 GETTABLEKS                       R19 R13 K18 ["publishStates"]
-      167 JUMPIFEQKNIL                     R19 ; [+58]
-      169 GETTABLEKS                       R19 R13 K18 ["publishStates"]
-      171 GETTABLEKS                       R21 R13 K15 ["assetIds"]
-      173 LENGTH                           R20 R21
-      174 DUPTABLE                         R21 K23 [{"Creator", "DraftStatus", "VersionNumber", "ModerationStatus"}]
-      175 GETTABLE                         R23 R10 R17
-      176 GETUPVAL                         R24 0
-      177 GETTABLEKS                       R24 R24 K24 ["None"]
-      179 JUMPIFNOTEQ                      R23 R24 ; [+3]
-      181 LOADNIL                          R22
-      182 JUMP                             ; [+1]
-      183 MOVE                             R22 R23
-      184 SETTABLEKS                       R22 R21 K10 ["Creator"]
-      186 GETTABLEKS                       R24 R12 K11 ["DraftStatus"]
-      188 GETTABLE                         R23 R24 R17
-      189 GETUPVAL                         R24 0
-      190 GETTABLEKS                       R24 R24 K24 ["None"]
-      192 JUMPIFNOTEQ                      R23 R24 ; [+3]
-      194 LOADNIL                          R22
-      195 JUMP                             ; [+1]
-      196 MOVE                             R22 R23
-      197 SETTABLEKS                       R22 R21 K11 ["DraftStatus"]
-      199 GETTABLEKS                       R24 R12 K12 ["VersionNumber"]
-      201 GETTABLE                         R23 R24 R17
-      202 GETUPVAL                         R24 0
-      203 GETTABLEKS                       R24 R24 K24 ["None"]
-      205 JUMPIFNOTEQ                      R23 R24 ; [+3]
-      207 LOADNIL                          R22
-      208 JUMP                             ; [+1]
-      209 MOVE                             R22 R23
-      210 SETTABLEKS                       R22 R21 K12 ["VersionNumber"]
-      212 GETTABLEKS                       R24 R12 K13 ["ModerationStatus"]
-      214 GETTABLE                         R23 R24 R17
-      215 GETUPVAL                         R24 0
-      216 GETTABLEKS                       R24 R24 K24 ["None"]
-      218 JUMPIFNOTEQ                      R23 R24 ; [+3]
-      220 LOADNIL                          R22
-      221 JUMP                             ; [+1]
-      222 MOVE                             R22 R23
-      223 SETTABLEKS                       R22 R21 K13 ["ModerationStatus"]
-      225 SETTABLE                         R21 R19 R20
-      226 FORGLOOP                         R14 2 ; [-100]
-      228 GETTABLEKS                       R15 R13 K15 ["assetIds"]
-      230 LENGTH                           R14 R15
-      231 JUMPIFNOTEQKN                    R14 K25 [0] ; [+2]
-      233 RETURN                           R0 0
-      234 GETTABLEKS                       R14 R1 K26 ["PluginController"]
-      236 NAMECALL                         R14 R14 K27 ["getPlugin"]
-      238 CALL                             R14 1 1
-      239 LOADK                            R16 K28 ["OnAddToExperience"]
-      240 MOVE                             R17 R13
-      241 MOVE                             R18 R5
-      242 NAMECALL                         R14 R14 K29 ["Invoke"]
-      244 CALL                             R14 4 0
-      245 RETURN                           R0 0
+        2 GETUPVAL                         R6 0
+        3 GETTABLEKS                       R6 R6 K1 ["keys"]
+        5 NAMECALL                         R7 R3 K2 ["getSelection"]
+        7 CALL                             R7 1 -1
+        8 CALL                             R6 -1 -1
+        9 NAMECALL                         R4 R3 K3 ["requestAddItemsToExperience"]
+       11 CALL                             R4 -1 0
+       12 RETURN                           R0 0
 
-PROTO_3:
+PROTO_2:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIF                           R3 ; [+2]
@@ -196,38 +30,18 @@ PROTO_3:
        10 JUMPIFEQ                         R0 R3 ; [+3]
        12 LOADB                            R3 0
        13 RETURN                           R3 1
-       14 GETTABLEKS                       R3 R1 K2 ["PluginController"]
-       16 NAMECALL                         R3 R3 K3 ["getGameInfo"]
-       18 CALL                             R3 1 1
-       19 GETTABLEKS                       R3 R3 K4 ["Id"]
-       21 JUMPIFNOTEQKN                    R3 K5 [0] ; [+3]
-       23 LOADB                            R3 0
-       24 RETURN                           R3 1
-       25 GETTABLEKS                       R3 R1 K6 ["ItemsController"]
-       27 NAMECALL                         R3 R3 K7 ["getCurrentShownScope"]
-       29 CALL                             R3 1 1
-       30 GETTABLEKS                       R4 R1 K8 ["ExplorerController"]
-       32 MOVE                             R6 R3
-       33 NAMECALL                         R4 R4 K9 ["getScopeRoot"]
-       35 CALL                             R4 2 1
-       36 JUMPIFNOT                        R4 ; [+18]
-       37 GETTABLEKS                       R5 R4 K10 ["Type"]
-       39 GETUPVAL                         R6 1
-       40 GETTABLEKS                       R6 R6 K11 ["ScopeType"]
-       42 GETTABLEKS                       R6 R6 K12 ["Universe"]
-       44 JUMPIFEQ                         R5 R6 ; [+8]
-       46 GETUPVAL                         R6 1
-       47 GETTABLEKS                       R6 R6 K11 ["ScopeType"]
-       49 GETTABLEKS                       R6 R6 K13 ["ProjectPlaces"]
-       51 JUMPIFNOTEQ                      R5 R6 ; [+3]
-       53 LOADB                            R6 0
-       54 RETURN                           R6 1
-       55 GETTABLEKS                       R5 R1 K6 ["ItemsController"]
-       57 NAMECALL                         R5 R5 K14 ["selectionHasInsertableAssets"]
-       59 CALL                             R5 1 -1
-       60 RETURN                           R5 -1
+       14 GETTABLEKS                       R3 R1 K2 ["ItemsController"]
+       16 GETUPVAL                         R5 2
+       17 GETTABLEKS                       R5 R5 K3 ["keys"]
+       19 GETTABLEKS                       R6 R1 K2 ["ItemsController"]
+       21 NAMECALL                         R6 R6 K4 ["getSelection"]
+       23 CALL                             R6 1 -1
+       24 CALL                             R5 -1 -1
+       25 NAMECALL                         R3 R3 K5 ["canAddItemsToExperience"]
+       27 CALL                             R3 -1 -1
+       28 RETURN                           R3 -1
 
-PROTO_4:
+PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["ItemsController"]
         2 NAMECALL                         R2 R1 K1 ["getCurrentShownScope"]
         4 CALL                             R2 1 1
@@ -265,7 +79,7 @@ PROTO_4:
        48 LOADB                            R4 0
        49 RETURN                           R4 1
 
-PROTO_5:
+PROTO_4:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R3 R3 K1 ["getInsertData"]
         4 CALL                             R3 1 1
@@ -284,7 +98,7 @@ PROTO_5:
        22 CALL                             R4 -1 0
        23 RETURN                           R0 0
 
-PROTO_6:
+PROTO_5:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIFNOT                        R3 ; [+3]
@@ -303,7 +117,7 @@ PROTO_6:
        18 CALL                             R3 1 1
        19 RETURN                           R3 1
 
-PROTO_7:
+PROTO_6:
         0 GETTABLEKS                       R1 R0 K0 ["ItemsController"]
         2 NAMECALL                         R1 R1 K1 ["getSingleItemSelected"]
         4 CALL                             R1 1 1
@@ -315,7 +129,7 @@ PROTO_7:
        13 CALL                             R2 2 1
        14 RETURN                           R2 1
 
-PROTO_8:
+PROTO_7:
         0 GETTABLEKS                       R4 R1 K0 ["ItemsController"]
         2 NAMECALL                         R4 R4 K1 ["getSingleItemSelected"]
         4 CALL                             R4 1 1
@@ -338,7 +152,7 @@ PROTO_8:
        29 CALL                             R4 2 0
        30 RETURN                           R0 0
 
-PROTO_9:
+PROTO_8:
         0 LOADB                            R3 0
         1 GETUPVAL                         R4 0
         2 GETTABLEKS                       R4 R4 K0 ["MenuContext"]
@@ -354,7 +168,7 @@ PROTO_9:
        19 LOADB                            R3 1
        20 RETURN                           R3 1
 
-PROTO_10:
+PROTO_9:
         0 GETTABLEKS                       R5 R1 K0 ["ItemsController"]
         2 NAMECALL                         R5 R5 K1 ["getSingleItemSelected"]
         4 CALL                             R5 1 1
@@ -368,13 +182,13 @@ PROTO_10:
        15 NOT                              R3 R4
        16 RETURN                           R3 1
 
-PROTO_11:
+PROTO_10:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["closeDialog"]
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_12:
+PROTO_11:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R4 R3 K1 ["getCurrentShownScope"]
         4 CALL                             R4 1 1
@@ -507,7 +321,7 @@ PROTO_12:
       189 CALL                             R14 4 0
       190 RETURN                           R0 0
 
-PROTO_13:
+PROTO_12:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIF                           R3 ; [+2]
@@ -541,7 +355,7 @@ PROTO_13:
        42 LOADB                            R6 1
        43 RETURN                           R6 1
 
-PROTO_14:
+PROTO_13:
         0 GETTABLEKS                       R3 R1 K0 ["PluginController"]
         2 GETTABLEKS                       R5 R1 K1 ["ItemsController"]
         4 NAMECALL                         R5 R5 K2 ["getSingleItemSelected"]
@@ -550,7 +364,7 @@ PROTO_14:
         9 CALL                             R3 -1 0
        10 RETURN                           R0 0
 
-PROTO_15:
+PROTO_14:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R3 R3 K1 ["getSingleItemSelected"]
         4 CALL                             R3 1 1
@@ -631,7 +445,7 @@ PROTO_15:
       111 MOVE                             R8 R7
       112 RETURN                           R8 1
 
-PROTO_16:
+PROTO_15:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NEWTABLE                         R4 0 0
         4 NAMECALL                         R5 R3 K1 ["getSelection"]
@@ -661,7 +475,7 @@ PROTO_16:
        41 CALL                             R5 2 0
        42 RETURN                           R0 0
 
-PROTO_17:
+PROTO_16:
         0 GETUPVAL                         R2 0
         1 GETUPVAL                         R4 1
         2 GETTABLEKS                       R4 R4 K0 ["Uid"]
@@ -679,7 +493,7 @@ PROTO_17:
        21 LOADB                            R3 1
        22 RETURN                           R3 1
 
-PROTO_18:
+PROTO_17:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIFNOT                        R3 ; [+3]
@@ -719,7 +533,7 @@ PROTO_18:
        48 CALL                             R6 2 -1
        49 RETURN                           R6 -1
 
-PROTO_19:
+PROTO_18:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIFNOT                        R3 ; [+20]
@@ -752,7 +566,7 @@ PROTO_19:
        41 CALL                             R4 -1 0
        42 RETURN                           R0 0
 
-PROTO_20:
+PROTO_19:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["MenuContext"]
         3 GETTABLEKS                       R3 R3 K1 ["Asset"]
@@ -764,7 +578,7 @@ PROTO_20:
        13 CALL                             R3 1 -1
        14 RETURN                           R3 -1
 
-PROTO_21:
+PROTO_20:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R3 R3 K1 ["getSingleItemSelected"]
         4 CALL                             R3 1 1
@@ -775,7 +589,7 @@ PROTO_21:
        13 CALL                             R4 2 0
        14 RETURN                           R0 0
 
-PROTO_22:
+PROTO_21:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIF                           R3 ; [+2]
@@ -824,13 +638,13 @@ PROTO_22:
        67 LOADB                            R6 1
        68 RETURN                           R6 1
 
-PROTO_23:
+PROTO_22:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R3 R3 K1 ["clearRecent"]
         4 CALL                             R3 1 0
         5 RETURN                           R0 0
 
-PROTO_24:
+PROTO_23:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R3 R3 K1 ["getCurrentShownScope"]
         4 CALL                             R3 1 1
@@ -848,7 +662,7 @@ PROTO_24:
        23 LOADB                            R4 1
        24 RETURN                           R4 1
 
-PROTO_25:
+PROTO_24:
         0 GETTABLEKS                       R3 R1 K0 ["ItemsController"]
         2 NAMECALL                         R3 R3 K1 ["getSingleItemSelected"]
         4 CALL                             R3 1 1
@@ -860,7 +674,7 @@ PROTO_25:
        14 CALL                             R4 1 0
        15 RETURN                           R0 0
 
-PROTO_26:
+PROTO_25:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIFNOT                        R3 ; [+7]
@@ -938,11 +752,11 @@ MAIN:
        77 CALL                             R10 1 1
        78 GETIMPORT                        R11 K9 [require]
        80 GETIMPORT                        R12 K5 [script]
-       82 GETTABLEKS                       R12 R12 K22 ["SidebarOptions"]
+       82 GETTABLEKS                       R12 R12 K22 ["ShareOptions"]
        84 CALL                             R11 1 1
        85 GETIMPORT                        R12 K9 [require]
        87 GETIMPORT                        R13 K5 [script]
-       89 GETTABLEKS                       R13 R13 K23 ["ShareOptions"]
+       89 GETTABLEKS                       R13 R13 K23 ["SidebarOptions"]
        91 CALL                             R12 1 1
        92 GETIMPORT                        R13 K9 [require]
        94 GETIMPORT                        R14 K5 [script]
@@ -986,17 +800,17 @@ MAIN:
       162 GETIMPORT                        R21 K9 [require]
       164 GETTABLEKS                       R22 R1 K13 ["Src"]
       166 GETTABLEKS                       R22 R22 K15 ["Flags"]
-      168 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrImageVersioning"]
+      168 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrAddToExperience"]
       170 CALL                             R21 1 1
       171 GETIMPORT                        R22 K9 [require]
       173 GETTABLEKS                       R23 R1 K13 ["Src"]
       175 GETTABLEKS                       R23 R23 K15 ["Flags"]
-      177 GETTABLEKS                       R23 R23 K35 ["getFFlagAmrTextDocumentVersioning"]
+      177 GETTABLEKS                       R23 R23 K35 ["getFFlagAmrCopyVersionedUri"]
       179 CALL                             R22 1 1
       180 GETIMPORT                        R23 K9 [require]
       182 GETTABLEKS                       R24 R1 K13 ["Src"]
       184 GETTABLEKS                       R24 R24 K15 ["Flags"]
-      186 GETTABLEKS                       R24 R24 K36 ["getFFlagAmrAddToExperience"]
+      186 GETTABLEKS                       R24 R24 K36 ["getFFlagAmrDragPayloadAssets"]
       188 CALL                             R23 1 1
       189 GETIMPORT                        R24 K9 [require]
       191 GETTABLEKS                       R25 R1 K13 ["Src"]
@@ -1006,227 +820,212 @@ MAIN:
       198 GETIMPORT                        R25 K9 [require]
       200 GETTABLEKS                       R26 R1 K13 ["Src"]
       202 GETTABLEKS                       R26 R26 K15 ["Flags"]
-      204 GETTABLEKS                       R26 R26 K38 ["getFFlagAnimatedImageImporter"]
+      204 GETTABLEKS                       R26 R26 K38 ["getFFlagAmrEnablePublishOption"]
       206 CALL                             R25 1 1
       207 GETIMPORT                        R26 K9 [require]
       209 GETTABLEKS                       R27 R1 K13 ["Src"]
       211 GETTABLEKS                       R27 R27 K15 ["Flags"]
-      213 GETTABLEKS                       R27 R27 K39 ["getFFlagAmrDragPayloadAssets"]
+      213 GETTABLEKS                       R27 R27 K39 ["getFFlagAmrImageVersioning"]
       215 CALL                             R26 1 1
       216 GETIMPORT                        R27 K9 [require]
       218 GETTABLEKS                       R28 R1 K13 ["Src"]
       220 GETTABLEKS                       R28 R28 K15 ["Flags"]
-      222 GETTABLEKS                       R28 R28 K40 ["getFFlagAmrPublishDraftAssetsOnInsert"]
+      222 GETTABLEKS                       R28 R28 K40 ["getFFlagAmrShowInFolder"]
       224 CALL                             R27 1 1
       225 GETIMPORT                        R28 K9 [require]
       227 GETTABLEKS                       R29 R1 K13 ["Src"]
       229 GETTABLEKS                       R29 R29 K15 ["Flags"]
-      231 GETTABLEKS                       R29 R29 K41 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
+      231 GETTABLEKS                       R29 R29 K41 ["getFFlagAmrTextDocumentVersioning"]
       233 CALL                             R28 1 1
       234 GETIMPORT                        R29 K9 [require]
       236 GETTABLEKS                       R30 R1 K13 ["Src"]
       238 GETTABLEKS                       R30 R30 K15 ["Flags"]
-      240 GETTABLEKS                       R30 R30 K42 ["getFFlagAmrShowInFolder"]
+      240 GETTABLEKS                       R30 R30 K42 ["getFFlagAnimatedImageImporter"]
       242 CALL                             R29 1 1
       243 GETIMPORT                        R30 K9 [require]
       245 GETTABLEKS                       R31 R1 K13 ["Src"]
       247 GETTABLEKS                       R31 R31 K15 ["Flags"]
-      249 GETTABLEKS                       R31 R31 K43 ["getFFlagAmrEnablePublishOption"]
+      249 GETTABLEKS                       R31 R31 K43 ["getFFlagProjectorEnabled"]
       251 CALL                             R30 1 1
       252 GETIMPORT                        R31 K9 [require]
       254 GETTABLEKS                       R32 R1 K13 ["Src"]
       256 GETTABLEKS                       R32 R32 K15 ["Flags"]
-      258 GETTABLEKS                       R32 R32 K44 ["getFFlagAmrCopyVersionedUri"]
+      258 GETTABLEKS                       R32 R32 K44 ["getFIntAmrPublishItemsMax"]
       260 CALL                             R31 1 1
-      261 GETIMPORT                        R32 K9 [require]
-      263 GETTABLEKS                       R33 R1 K13 ["Src"]
-      265 GETTABLEKS                       R33 R33 K15 ["Flags"]
-      267 GETTABLEKS                       R33 R33 K45 ["getFIntAmrPublishItemsMax"]
-      269 CALL                             R32 1 1
-      270 GETIMPORT                        R33 K9 [require]
-      272 GETTABLEKS                       R34 R1 K13 ["Src"]
-      274 GETTABLEKS                       R34 R34 K15 ["Flags"]
-      276 GETTABLEKS                       R34 R34 K46 ["getFFlagProjectorEnabled"]
-      278 CALL                             R33 1 1
-      279 DUPCLOSURE                       R34 K47 [PROTO_0]
-      280 CAPTURE                          VAL R3
-      281 DUPTABLE                         R35 K55 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "AddToExperience", ["GetSubkeyArgs"], ["OnItemClicked"], ["ShouldRender"]}]
-      282 DUPCLOSURE                       R36 K56 [PROTO_1]
-      283 SETTABLEKS                       R36 R35 K52 ["GetSubkeyArgs"]
-      285 DUPCLOSURE                       R36 K57 [PROTO_2]
-      286 CAPTURE                          VAL R3
+      261 DUPTABLE                         R32 K52 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "AddToExperience", ["GetSubkeyArgs"], ["OnItemClicked"], ["ShouldRender"]}]
+      262 DUPCLOSURE                       R33 K53 [PROTO_0]
+      263 SETTABLEKS                       R33 R32 K49 ["GetSubkeyArgs"]
+      265 DUPCLOSURE                       R33 K54 [PROTO_1]
+      266 CAPTURE                          VAL R3
+      267 SETTABLEKS                       R33 R32 K50 ["OnItemClicked"]
+      269 DUPCLOSURE                       R33 K55 [PROTO_2]
+      270 CAPTURE                          VAL R21
+      271 CAPTURE                          VAL R4
+      272 CAPTURE                          VAL R3
+      273 SETTABLEKS                       R33 R32 K51 ["ShouldRender"]
+      275 DUPCLOSURE                       R33 K56 [PROTO_3]
+      276 CAPTURE                          VAL R4
+      277 CAPTURE                          VAL R15
+      278 CAPTURE                          VAL R17
+      279 DUPTABLE                         R34 K58 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "AddToProject", ["OnItemClicked"], ["ShouldRender"]}]
+      280 DUPCLOSURE                       R35 K59 [PROTO_4]
+      281 CAPTURE                          VAL R16
+      282 SETTABLEKS                       R35 R34 K50 ["OnItemClicked"]
+      284 DUPCLOSURE                       R35 K60 [PROTO_5]
+      285 CAPTURE                          VAL R23
+      286 CAPTURE                          VAL R30
       287 CAPTURE                          VAL R4
-      288 CAPTURE                          VAL R27
-      289 CAPTURE                          VAL R28
-      290 CAPTURE                          VAL R17
-      291 SETTABLEKS                       R36 R35 K53 ["OnItemClicked"]
-      293 DUPCLOSURE                       R36 K58 [PROTO_3]
-      294 CAPTURE                          VAL R23
-      295 CAPTURE                          VAL R4
-      296 SETTABLEKS                       R36 R35 K54 ["ShouldRender"]
-      298 DUPCLOSURE                       R36 K59 [PROTO_4]
-      299 CAPTURE                          VAL R4
-      300 CAPTURE                          VAL R15
-      301 CAPTURE                          VAL R17
-      302 DUPTABLE                         R37 K61 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "AddToProject", ["OnItemClicked"], ["ShouldRender"]}]
-      303 DUPCLOSURE                       R38 K62 [PROTO_5]
-      304 CAPTURE                          VAL R16
-      305 SETTABLEKS                       R38 R37 K53 ["OnItemClicked"]
-      307 DUPCLOSURE                       R38 K63 [PROTO_6]
-      308 CAPTURE                          VAL R26
-      309 CAPTURE                          VAL R33
-      310 CAPTURE                          VAL R4
-      311 CAPTURE                          VAL R36
-      312 SETTABLEKS                       R38 R37 K54 ["ShouldRender"]
-      314 DUPCLOSURE                       R38 K64 [PROTO_7]
-      315 DUPTABLE                         R39 K67 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Edit", ["OnItemClicked"], ["ShouldRender"], ["ShouldDisable"]}]
-      316 DUPCLOSURE                       R40 K68 [PROTO_8]
-      317 CAPTURE                          VAL R18
-      318 SETTABLEKS                       R40 R39 K53 ["OnItemClicked"]
-      320 DUPCLOSURE                       R40 K69 [PROTO_9]
-      321 CAPTURE                          VAL R4
-      322 SETTABLEKS                       R40 R39 K54 ["ShouldRender"]
-      324 DUPCLOSURE                       R40 K70 [PROTO_10]
-      325 SETTABLEKS                       R40 R39 K66 ["ShouldDisable"]
-      327 DUPTABLE                         R40 K72 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Publish", ["OnItemClicked"], ["ShouldRender"]}]
-      328 DUPCLOSURE                       R41 K73 [PROTO_12]
-      329 CAPTURE                          VAL R3
-      330 CAPTURE                          VAL R4
-      331 CAPTURE                          VAL R14
-      332 SETTABLEKS                       R41 R40 K53 ["OnItemClicked"]
-      334 DUPCLOSURE                       R41 K74 [PROTO_13]
-      335 CAPTURE                          VAL R30
-      336 CAPTURE                          VAL R4
-      337 CAPTURE                          VAL R32
-      338 SETTABLEKS                       R41 R40 K54 ["ShouldRender"]
-      340 DUPTABLE                         R41 K76 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ImportAssetVersion", ["OnItemClicked"], ["ShouldRender"]}]
-      341 DUPCLOSURE                       R42 K77 [PROTO_14]
-      342 SETTABLEKS                       R42 R41 K53 ["OnItemClicked"]
-      344 DUPCLOSURE                       R42 K78 [PROTO_15]
-      345 CAPTURE                          VAL R19
-      346 CAPTURE                          VAL R4
-      347 CAPTURE                          VAL R21
-      348 CAPTURE                          VAL R20
-      349 CAPTURE                          VAL R22
-      350 SETTABLEKS                       R42 R41 K54 ["ShouldRender"]
-      352 DUPTABLE                         R42 K80 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Create2DAnimation", ["OnItemClicked"], ["ShouldRender"]}]
-      353 DUPCLOSURE                       R43 K81 [PROTO_16]
-      354 CAPTURE                          VAL R4
-      355 SETTABLEKS                       R43 R42 K53 ["OnItemClicked"]
-      357 DUPCLOSURE                       R43 K82 [PROTO_18]
-      358 CAPTURE                          VAL R24
-      359 CAPTURE                          VAL R25
-      360 CAPTURE                          VAL R4
-      361 CAPTURE                          VAL R3
-      362 SETTABLEKS                       R43 R42 K54 ["ShouldRender"]
-      364 DUPTABLE                         R43 K84 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "FindInExplorer", ["OnItemClicked"], ["ShouldRender"]}]
-      365 DUPCLOSURE                       R44 K85 [PROTO_19]
-      366 CAPTURE                          VAL R31
-      367 CAPTURE                          VAL R0
-      368 SETTABLEKS                       R44 R43 K53 ["OnItemClicked"]
-      370 DUPCLOSURE                       R44 K86 [PROTO_20]
-      371 CAPTURE                          VAL R4
-      372 SETTABLEKS                       R44 R43 K54 ["ShouldRender"]
-      374 DUPTABLE                         R44 K88 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ShowInFolder", ["OnItemClicked"], ["ShouldRender"]}]
-      375 DUPCLOSURE                       R45 K89 [PROTO_21]
-      376 SETTABLEKS                       R45 R44 K53 ["OnItemClicked"]
-      378 DUPCLOSURE                       R45 K90 [PROTO_22]
-      379 CAPTURE                          VAL R29
-      380 CAPTURE                          VAL R4
-      381 SETTABLEKS                       R45 R44 K54 ["ShouldRender"]
-      383 DUPTABLE                         R45 K92 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ClearRecent", ["OnItemClicked"], ["ShouldRender"]}]
-      384 DUPCLOSURE                       R46 K93 [PROTO_23]
-      385 SETTABLEKS                       R46 R45 K53 ["OnItemClicked"]
-      387 DUPCLOSURE                       R46 K94 [PROTO_24]
-      388 CAPTURE                          VAL R4
-      389 SETTABLEKS                       R46 R45 K54 ["ShouldRender"]
-      391 NEWTABLE                         R46 16 0
-      393 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      395 GETTABLEKS                       R47 R47 K96 ["Animation"]
-      397 LOADB                            R48 1
-      398 SETTABLE                         R48 R46 R47
-      399 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      401 GETTABLEKS                       R47 R47 K97 ["Audio"]
-      403 LOADB                            R48 1
-      404 SETTABLE                         R48 R46 R47
-      405 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      407 GETTABLEKS                       R47 R47 K98 ["Decal"]
-      409 LOADB                            R48 1
-      410 SETTABLE                         R48 R46 R47
-      411 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      413 GETTABLEKS                       R47 R47 K99 ["FontFamily"]
-      415 LOADB                            R48 1
-      416 SETTABLE                         R48 R46 R47
-      417 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      419 GETTABLEKS                       R47 R47 K100 ["Image"]
-      421 LOADB                            R48 1
-      422 SETTABLE                         R48 R46 R47
-      423 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      425 GETTABLEKS                       R47 R47 K101 ["Mesh"]
-      427 LOADB                            R48 1
-      428 SETTABLE                         R48 R46 R47
-      429 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      431 GETTABLEKS                       R47 R47 K102 ["MeshPart"]
-      433 LOADB                            R48 1
-      434 SETTABLE                         R48 R46 R47
-      435 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      437 GETTABLEKS                       R47 R47 K103 ["Model"]
-      439 LOADB                            R48 1
-      440 SETTABLE                         R48 R46 R47
-      441 GETTABLEKS                       R47 R4 K95 ["AssetType"]
-      443 GETTABLEKS                       R47 R47 K104 ["Video"]
-      445 LOADB                            R48 1
-      446 SETTABLE                         R48 R46 R47
-      447 DUPTABLE                         R47 K106 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "PluginReport", ["OnItemClicked"], ["ShouldRender"]}]
-      448 DUPCLOSURE                       R48 K107 [PROTO_25]
-      449 CAPTURE                          VAL R2
-      450 SETTABLEKS                       R48 R47 K53 ["OnItemClicked"]
-      452 DUPCLOSURE                       R48 K108 [PROTO_26]
-      453 CAPTURE                          VAL R5
-      454 CAPTURE                          VAL R4
-      455 CAPTURE                          VAL R46
-      456 SETTABLEKS                       R48 R47 K54 ["ShouldRender"]
-      458 NEWTABLE                         R48 0 5
-      460 MOVE                             R49 R6
-      461 GETTABLEKS                       R50 R3 K109 ["append"]
-      463 MOVE                             R51 R9
-      464 MOVE                             R52 R10
-      465 MOVE                             R53 R11
-      466 NEWTABLE                         R54 0 1
-      468 MOVE                             R55 R35
-      469 SETLIST                          R54 R55 1 [1]
-      471 NEWTABLE                         R55 0 1
-      473 MOVE                             R56 R37
-      474 SETLIST                          R55 R56 1 [1]
-      476 MOVE                             R56 R8
-      477 NEWTABLE                         R57 0 1
-      479 MOVE                             R58 R39
-      480 SETLIST                          R57 R58 1 [1]
-      482 NEWTABLE                         R58 0 1
-      484 MOVE                             R59 R40
-      485 SETLIST                          R58 R59 1 [1]
-      487 MOVE                             R59 R12
-      488 NEWTABLE                         R60 0 1
-      490 MOVE                             R61 R43
-      491 SETLIST                          R60 R61 1 [1]
-      493 NEWTABLE                         R61 0 1
-      495 MOVE                             R62 R44
-      496 SETLIST                          R61 R62 1 [1]
-      498 NEWTABLE                         R62 0 1
-      500 MOVE                             R63 R41
-      501 SETLIST                          R62 R63 1 [1]
-      503 NEWTABLE                         R63 0 1
-      505 MOVE                             R64 R42
-      506 SETLIST                          R63 R64 1 [1]
-      508 NEWTABLE                         R64 0 1
-      510 MOVE                             R65 R47
-      511 SETLIST                          R64 R65 1 [1]
-      513 CALL                             R50 14 1
-      514 MOVE                             R51 R7
-      515 NEWTABLE                         R52 0 1
-      517 MOVE                             R53 R45
-      518 SETLIST                          R52 R53 1 [1]
-      520 MOVE                             R53 R13
-      521 CALL                             R53 0 -1
-      522 SETLIST                          R48 R49 -1 [1]
-      524 RETURN                           R48 1
+      288 CAPTURE                          VAL R33
+      289 SETTABLEKS                       R35 R34 K51 ["ShouldRender"]
+      291 DUPCLOSURE                       R35 K61 [PROTO_6]
+      292 DUPTABLE                         R36 K64 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Edit", ["OnItemClicked"], ["ShouldRender"], ["ShouldDisable"]}]
+      293 DUPCLOSURE                       R37 K65 [PROTO_7]
+      294 CAPTURE                          VAL R18
+      295 SETTABLEKS                       R37 R36 K50 ["OnItemClicked"]
+      297 DUPCLOSURE                       R37 K66 [PROTO_8]
+      298 CAPTURE                          VAL R4
+      299 SETTABLEKS                       R37 R36 K51 ["ShouldRender"]
+      301 DUPCLOSURE                       R37 K67 [PROTO_9]
+      302 SETTABLEKS                       R37 R36 K63 ["ShouldDisable"]
+      304 DUPTABLE                         R37 K69 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Publish", ["OnItemClicked"], ["ShouldRender"]}]
+      305 DUPCLOSURE                       R38 K70 [PROTO_11]
+      306 CAPTURE                          VAL R3
+      307 CAPTURE                          VAL R4
+      308 CAPTURE                          VAL R14
+      309 SETTABLEKS                       R38 R37 K50 ["OnItemClicked"]
+      311 DUPCLOSURE                       R38 K71 [PROTO_12]
+      312 CAPTURE                          VAL R25
+      313 CAPTURE                          VAL R4
+      314 CAPTURE                          VAL R31
+      315 SETTABLEKS                       R38 R37 K51 ["ShouldRender"]
+      317 DUPTABLE                         R38 K73 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ImportAssetVersion", ["OnItemClicked"], ["ShouldRender"]}]
+      318 DUPCLOSURE                       R39 K74 [PROTO_13]
+      319 SETTABLEKS                       R39 R38 K50 ["OnItemClicked"]
+      321 DUPCLOSURE                       R39 K75 [PROTO_14]
+      322 CAPTURE                          VAL R19
+      323 CAPTURE                          VAL R4
+      324 CAPTURE                          VAL R26
+      325 CAPTURE                          VAL R20
+      326 CAPTURE                          VAL R28
+      327 SETTABLEKS                       R39 R38 K51 ["ShouldRender"]
+      329 DUPTABLE                         R39 K77 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "Create2DAnimation", ["OnItemClicked"], ["ShouldRender"]}]
+      330 DUPCLOSURE                       R40 K78 [PROTO_15]
+      331 CAPTURE                          VAL R4
+      332 SETTABLEKS                       R40 R39 K50 ["OnItemClicked"]
+      334 DUPCLOSURE                       R40 K79 [PROTO_17]
+      335 CAPTURE                          VAL R24
+      336 CAPTURE                          VAL R29
+      337 CAPTURE                          VAL R4
+      338 CAPTURE                          VAL R3
+      339 SETTABLEKS                       R40 R39 K51 ["ShouldRender"]
+      341 DUPTABLE                         R40 K81 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "FindInExplorer", ["OnItemClicked"], ["ShouldRender"]}]
+      342 DUPCLOSURE                       R41 K82 [PROTO_18]
+      343 CAPTURE                          VAL R22
+      344 CAPTURE                          VAL R0
+      345 SETTABLEKS                       R41 R40 K50 ["OnItemClicked"]
+      347 DUPCLOSURE                       R41 K83 [PROTO_19]
+      348 CAPTURE                          VAL R4
+      349 SETTABLEKS                       R41 R40 K51 ["ShouldRender"]
+      351 DUPTABLE                         R41 K85 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ShowInFolder", ["OnItemClicked"], ["ShouldRender"]}]
+      352 DUPCLOSURE                       R42 K86 [PROTO_20]
+      353 SETTABLEKS                       R42 R41 K50 ["OnItemClicked"]
+      355 DUPCLOSURE                       R42 K87 [PROTO_21]
+      356 CAPTURE                          VAL R27
+      357 CAPTURE                          VAL R4
+      358 SETTABLEKS                       R42 R41 K51 ["ShouldRender"]
+      360 DUPTABLE                         R42 K89 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ClearRecent", ["OnItemClicked"], ["ShouldRender"]}]
+      361 DUPCLOSURE                       R43 K90 [PROTO_22]
+      362 SETTABLEKS                       R43 R42 K50 ["OnItemClicked"]
+      364 DUPCLOSURE                       R43 K91 [PROTO_23]
+      365 CAPTURE                          VAL R4
+      366 SETTABLEKS                       R43 R42 K51 ["ShouldRender"]
+      368 NEWTABLE                         R43 16 0
+      370 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      372 GETTABLEKS                       R44 R44 K93 ["Animation"]
+      374 LOADB                            R45 1
+      375 SETTABLE                         R45 R43 R44
+      376 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      378 GETTABLEKS                       R44 R44 K94 ["Audio"]
+      380 LOADB                            R45 1
+      381 SETTABLE                         R45 R43 R44
+      382 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      384 GETTABLEKS                       R44 R44 K95 ["Decal"]
+      386 LOADB                            R45 1
+      387 SETTABLE                         R45 R43 R44
+      388 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      390 GETTABLEKS                       R44 R44 K96 ["FontFamily"]
+      392 LOADB                            R45 1
+      393 SETTABLE                         R45 R43 R44
+      394 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      396 GETTABLEKS                       R44 R44 K97 ["Image"]
+      398 LOADB                            R45 1
+      399 SETTABLE                         R45 R43 R44
+      400 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      402 GETTABLEKS                       R44 R44 K98 ["Mesh"]
+      404 LOADB                            R45 1
+      405 SETTABLE                         R45 R43 R44
+      406 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      408 GETTABLEKS                       R44 R44 K99 ["MeshPart"]
+      410 LOADB                            R45 1
+      411 SETTABLE                         R45 R43 R44
+      412 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      414 GETTABLEKS                       R44 R44 K100 ["Model"]
+      416 LOADB                            R45 1
+      417 SETTABLE                         R45 R43 R44
+      418 GETTABLEKS                       R44 R4 K92 ["AssetType"]
+      420 GETTABLEKS                       R44 R44 K101 ["Video"]
+      422 LOADB                            R45 1
+      423 SETTABLE                         R45 R43 R44
+      424 DUPTABLE                         R44 K103 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "PluginReport", ["OnItemClicked"], ["ShouldRender"]}]
+      425 DUPCLOSURE                       R45 K104 [PROTO_24]
+      426 CAPTURE                          VAL R2
+      427 SETTABLEKS                       R45 R44 K50 ["OnItemClicked"]
+      429 DUPCLOSURE                       R45 K105 [PROTO_25]
+      430 CAPTURE                          VAL R5
+      431 CAPTURE                          VAL R4
+      432 CAPTURE                          VAL R43
+      433 SETTABLEKS                       R45 R44 K51 ["ShouldRender"]
+      435 NEWTABLE                         R45 0 5
+      437 MOVE                             R46 R6
+      438 GETTABLEKS                       R47 R3 K106 ["append"]
+      440 MOVE                             R48 R9
+      441 MOVE                             R49 R10
+      442 MOVE                             R50 R12
+      443 NEWTABLE                         R51 0 1
+      445 MOVE                             R52 R32
+      446 SETLIST                          R51 R52 1 [1]
+      448 NEWTABLE                         R52 0 1
+      450 MOVE                             R53 R34
+      451 SETLIST                          R52 R53 1 [1]
+      453 MOVE                             R53 R8
+      454 NEWTABLE                         R54 0 1
+      456 MOVE                             R55 R36
+      457 SETLIST                          R54 R55 1 [1]
+      459 NEWTABLE                         R55 0 1
+      461 MOVE                             R56 R37
+      462 SETLIST                          R55 R56 1 [1]
+      464 MOVE                             R56 R11
+      465 NEWTABLE                         R57 0 1
+      467 MOVE                             R58 R40
+      468 SETLIST                          R57 R58 1 [1]
+      470 NEWTABLE                         R58 0 1
+      472 MOVE                             R59 R41
+      473 SETLIST                          R58 R59 1 [1]
+      475 NEWTABLE                         R59 0 1
+      477 MOVE                             R60 R38
+      478 SETLIST                          R59 R60 1 [1]
+      480 NEWTABLE                         R60 0 1
+      482 MOVE                             R61 R39
+      483 SETLIST                          R60 R61 1 [1]
+      485 NEWTABLE                         R61 0 1
+      487 MOVE                             R62 R44
+      488 SETLIST                          R61 R62 1 [1]
+      490 CALL                             R47 14 1
+      491 MOVE                             R48 R7
+      492 NEWTABLE                         R49 0 1
+      494 MOVE                             R50 R42
+      495 SETLIST                          R49 R50 1 [1]
+      497 MOVE                             R50 R13
+      498 CALL                             R50 0 -1
+      499 SETLIST                          R45 R46 -1 [1]
+      501 RETURN                           R45 1

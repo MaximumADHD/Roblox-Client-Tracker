@@ -22,22 +22,22 @@ MAIN:
        11 NAMECALL                         R0 R0 K7 ["FindFirstAncestor"]
        13 CALL                             R0 2 1
        14 GETIMPORT                        R1 K9 [require]
-       16 GETTABLEKS                       R2 R0 K10 ["Bin"]
-       18 GETTABLEKS                       R2 R2 K11 ["Common"]
-       20 GETTABLEKS                       R2 R2 K12 ["safeGetFastFlag"]
+       16 GETTABLEKS                       R2 R0 K10 ["Src"]
+       18 GETTABLEKS                       R2 R2 K11 ["Flags"]
+       20 GETTABLEKS                       R2 R2 K12 ["getFFlagAmrAddCopyUriOption"]
        22 CALL                             R1 1 1
        23 GETIMPORT                        R2 K9 [require]
-       25 GETTABLEKS                       R3 R0 K13 ["Src"]
-       27 GETTABLEKS                       R3 R3 K14 ["Flags"]
-       29 GETTABLEKS                       R3 R3 K15 ["getFFlagAmrEnableVersioning"]
+       25 GETTABLEKS                       R3 R0 K10 ["Src"]
+       27 GETTABLEKS                       R3 R3 K11 ["Flags"]
+       29 GETTABLEKS                       R3 R3 K13 ["getFFlagAmrEnableVersioning"]
        31 CALL                             R2 1 1
        32 GETIMPORT                        R3 K9 [require]
-       34 GETTABLEKS                       R4 R0 K13 ["Src"]
-       36 GETTABLEKS                       R4 R4 K14 ["Flags"]
-       38 GETTABLEKS                       R4 R4 K16 ["getFFlagAmrAddCopyUriOption"]
+       34 GETTABLEKS                       R4 R0 K14 ["Bin"]
+       36 GETTABLEKS                       R4 R4 K15 ["Common"]
+       38 GETTABLEKS                       R4 R4 K16 ["safeGetFastFlag"]
        40 CALL                             R3 1 1
        41 DUPCLOSURE                       R4 K17 [PROTO_0]
-       42 CAPTURE                          VAL R1
+       42 CAPTURE                          VAL R3
        43 CAPTURE                          VAL R2
-       44 CAPTURE                          VAL R3
+       44 CAPTURE                          VAL R1
        45 RETURN                           R4 1

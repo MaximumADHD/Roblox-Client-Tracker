@@ -109,17 +109,17 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
+       18 GETTABLEKS                       R3 R3 K8 ["Framework"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
+       25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R3 K10 ["ContextServices"]
+       28 GETTABLEKS                       R4 R2 K10 ["ContextServices"]
        30 GETTABLEKS                       R5 R4 K11 ["Localization"]
        32 GETIMPORT                        R6 K5 [require]
        34 GETTABLEKS                       R7 R0 K12 ["Src"]
@@ -128,13 +128,13 @@ MAIN:
        40 CALL                             R6 1 1
        41 GETIMPORT                        R7 K5 [require]
        43 GETTABLEKS                       R8 R0 K12 ["Src"]
-       45 GETTABLEKS                       R8 R8 K15 ["Types"]
-       47 CALL                             R7 1 1
-       48 GETIMPORT                        R8 K5 [require]
-       50 GETTABLEKS                       R9 R0 K12 ["Src"]
-       52 GETTABLEKS                       R9 R9 K16 ["Components"]
-       54 GETTABLEKS                       R9 R9 K17 ["Shared"]
-       56 GETTABLEKS                       R9 R9 K18 ["TutorialTooltip"]
+       45 GETTABLEKS                       R8 R8 K15 ["Components"]
+       47 GETTABLEKS                       R8 R8 K16 ["Shared"]
+       49 GETTABLEKS                       R8 R8 K17 ["TutorialTooltip"]
+       51 CALL                             R7 1 1
+       52 GETIMPORT                        R8 K5 [require]
+       54 GETTABLEKS                       R9 R0 K12 ["Src"]
+       56 GETTABLEKS                       R9 R9 K18 ["Types"]
        58 CALL                             R8 1 1
        59 GETIMPORT                        R9 K5 [require]
        61 GETTABLEKS                       R10 R0 K12 ["Src"]
@@ -148,9 +148,9 @@ MAIN:
        75 CAPTURE                          VAL R5
        76 CAPTURE                          VAL R6
        77 CAPTURE                          VAL R9
-       78 CAPTURE                          VAL R1
-       79 CAPTURE                          VAL R2
+       78 CAPTURE                          VAL R3
+       79 CAPTURE                          VAL R1
        80 CAPTURE                          VAL R10
-       81 CAPTURE                          VAL R8
-       82 CAPTURE                          VAL R7
+       81 CAPTURE                          VAL R7
+       82 CAPTURE                          VAL R8
        83 RETURN                           R11 1

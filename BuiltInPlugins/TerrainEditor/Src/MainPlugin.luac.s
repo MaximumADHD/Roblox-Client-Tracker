@@ -274,190 +274,206 @@ PROTO_12:
        41 JUMP                             ; [+2]
        42 GETTABLEKS                       R5 R4 K14 ["GridBackendReloadRequired"]
        44 SETTABLEKS                       R5 R0 K15 ["gridBackendReloadRequiredSignal"]
-       46 NEWCLOSURE                       R5 P0
-       47 CAPTURE                          VAL R0
-       48 SETTABLEKS                       R5 R0 K16 ["toggleEnabled"]
-       50 NEWCLOSURE                       R5 P1
-       51 CAPTURE                          VAL R0
-       52 CAPTURE                          UPVAL U0
-       53 SETTABLEKS                       R5 R0 K17 ["onClose"]
-       55 NEWCLOSURE                       R5 P2
-       56 CAPTURE                          VAL R0
-       57 SETTABLEKS                       R5 R0 K18 ["onCreated"]
-       59 NEWCLOSURE                       R5 P3
-       60 CAPTURE                          VAL R0
-       61 SETTABLEKS                       R5 R0 K19 ["onRestore"]
-       63 NEWCLOSURE                       R5 P4
-       64 CAPTURE                          VAL R0
-       65 SETTABLEKS                       R5 R0 K20 ["onWidgetEnabledChanged"]
-       67 GETUPVAL                         R5 1
-       68 GETTABLEKS                       R5 R5 K21 ["Localization"]
-       70 GETTABLEKS                       R5 R5 K22 ["new"]
-       72 DUPTABLE                         R6 K28 [{["libraries"], ["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "TerrainEditor"}]
-       73 NEWTABLE                         R7 2 0
-       75 GETUPVAL                         R8 2
-       76 GETTABLEKS                       R8 R8 K29 ["Resources"]
-       78 GETTABLEKS                       R8 R8 K30 ["LOCALIZATION_PROJECT_NAME"]
-       80 DUPTABLE                         R9 K31 [{"stringResourceTable", "translationResourceTable"}]
-       81 GETUPVAL                         R10 2
-       82 GETTABLEKS                       R10 R10 K29 ["Resources"]
-       84 GETTABLEKS                       R10 R10 K32 ["SourceStrings"]
-       86 SETTABLEKS                       R10 R9 K24 ["stringResourceTable"]
-       88 GETUPVAL                         R10 2
-       89 GETTABLEKS                       R10 R10 K29 ["Resources"]
-       91 GETTABLEKS                       R10 R10 K33 ["LocalizedStrings"]
-       93 SETTABLEKS                       R10 R9 K25 ["translationResourceTable"]
-       95 SETTABLE                         R9 R7 R8
-       96 GETUPVAL                         R8 3
-       97 GETTABLEKS                       R8 R8 K29 ["Resources"]
-       99 GETTABLEKS                       R8 R8 K30 ["LOCALIZATION_PROJECT_NAME"]
-      101 DUPTABLE                         R9 K31 [{"stringResourceTable", "translationResourceTable"}]
-      102 GETUPVAL                         R10 3
-      103 GETTABLEKS                       R10 R10 K29 ["Resources"]
-      105 GETTABLEKS                       R10 R10 K32 ["SourceStrings"]
-      107 SETTABLEKS                       R10 R9 K24 ["stringResourceTable"]
-      109 GETUPVAL                         R10 3
-      110 GETTABLEKS                       R10 R10 K29 ["Resources"]
-      112 GETTABLEKS                       R10 R10 K33 ["LocalizedStrings"]
-      114 SETTABLEKS                       R10 R9 K25 ["translationResourceTable"]
-      116 SETTABLE                         R9 R7 R8
-      117 SETTABLEKS                       R7 R6 K23 ["libraries"]
-      119 GETUPVAL                         R7 4
-      120 SETTABLEKS                       R7 R6 K24 ["stringResourceTable"]
-      122 GETUPVAL                         R7 5
-      123 SETTABLEKS                       R7 R6 K25 ["translationResourceTable"]
-      125 CALL                             R5 1 1
-      126 SETTABLEKS                       R5 R0 K34 ["localization"]
-      128 GETUPVAL                         R5 6
-      129 GETTABLEKS                       R5 R5 K22 ["new"]
-      131 GETTABLEKS                       R6 R1 K35 ["Telemetry"]
-      133 JUMPIF                           R6 ; [+3]
-      134 GETUPVAL                         R6 7
-      135 GETTABLEKS                       R6 R6 K36 ["TelemetryServiceInterface"]
-      137 CALL                             R5 1 1
-      138 SETTABLEKS                       R5 R0 K37 ["terrainMaterialTelemetry"]
-      140 GETUPVAL                         R5 1
-      141 GETTABLEKS                       R5 R5 K38 ["Analytics"]
-      143 GETTABLEKS                       R5 R5 K22 ["new"]
-      145 NEWCLOSURE                       R6 P5
-      146 CAPTURE                          UPVAL U8
-      147 CAPTURE                          VAL R0
-      148 CALL                             R5 1 1
-      149 SETTABLEKS                       R5 R0 K39 ["analytics"]
-      151 GETUPVAL                         R5 9
-      152 GETTABLEKS                       R5 R5 K22 ["new"]
-      154 MOVE                             R6 R2
-      155 GETTABLEKS                       R7 R0 K34 ["localization"]
-      157 CALL                             R5 2 1
-      158 SETTABLEKS                       R5 R0 K40 ["shortcutController"]
-      160 GETUPVAL                         R5 10
-      161 GETTABLEKS                       R5 R5 K22 ["new"]
-      163 MOVE                             R6 R2
-      164 CALL                             R5 1 1
-      165 SETTABLEKS                       R5 R0 K41 ["pluginController"]
-      167 GETUPVAL                         R5 11
-      168 GETTABLEKS                       R5 R5 K22 ["new"]
-      170 CALL                             R5 0 1
-      171 SETTABLEKS                       R5 R0 K42 ["studioServices"]
-      173 GETUPVAL                         R5 12
-      174 CALL                             R5 0 1
-      175 SETTABLEKS                       R5 R0 K43 ["stylizer"]
-      177 GETUPVAL                         R5 13
-      178 GETTABLEKS                       R5 R5 K22 ["new"]
-      180 GETTABLEKS                       R6 R0 K41 ["pluginController"]
-      182 GETTABLEKS                       R7 R0 K40 ["shortcutController"]
-      184 GETTABLEKS                       R8 R0 K39 ["analytics"]
-      186 GETTABLEKS                       R9 R0 K34 ["localization"]
-      188 GETTABLEKS                       R10 R0 K43 ["stylizer"]
-      190 CALL                             R5 5 1
-      191 SETTABLEKS                       R5 R0 K44 ["toolController"]
-      193 GETUPVAL                         R5 14
-      194 CALL                             R5 0 1
-      195 JUMPIFNOT                        R5 ; [+78]
-      196 GETUPVAL                         R5 15
-      197 GETTABLEKS                       R5 R5 K22 ["new"]
-      199 GETUPVAL                         R6 16
-      200 GETTABLEKS                       R6 R6 K45 ["EDITOR_CPC_ID"]
-      202 CALL                             R5 1 1
-      203 SETTABLEKS                       R5 R0 K46 ["terrainPaletteCommunication"]
-      205 NEWCLOSURE                       R5 P6
-      206 CAPTURE                          VAL R0
-      207 CAPTURE                          UPVAL U17
-      208 CAPTURE                          UPVAL U18
-      209 CAPTURE                          UPVAL U19
-      210 CAPTURE                          UPVAL U20
-      211 CAPTURE                          UPVAL U16
-      212 SETTABLEKS                       R5 R0 K47 ["publishSourceMaterial"]
-      214 GETTABLEKS                       R5 R0 K46 ["terrainPaletteCommunication"]
-      216 GETUPVAL                         R7 16
-      217 GETTABLEKS                       R7 R7 K48 ["CPC_EVENTS"]
-      219 GETTABLEKS                       R7 R7 K49 ["TERRAIN_PALETTE_SELECTION_CHANGED"]
-      221 NEWCLOSURE                       R8 P7
-      222 CAPTURE                          UPVAL U20
-      223 CAPTURE                          VAL R0
-      224 CAPTURE                          UPVAL U17
-      225 CAPTURE                          UPVAL U18
-      226 CAPTURE                          UPVAL U19
-      227 NAMECALL                         R5 R5 K50 ["Connect"]
-      229 CALL                             R5 3 1
-      230 SETTABLEKS                       R5 R0 K51 ["terrainPaletteSelectionChangedConnection"]
-      232 GETTABLEKS                       R5 R0 K41 ["pluginController"]
-      234 GETTABLEKS                       R5 R5 K52 ["GlobalChanged"]
-      236 NEWCLOSURE                       R7 P8
-      237 CAPTURE                          UPVAL U17
-      238 CAPTURE                          UPVAL U18
-      239 CAPTURE                          UPVAL U19
-      240 CAPTURE                          UPVAL U20
-      241 CAPTURE                          VAL R0
-      242 NAMECALL                         R5 R5 K50 ["Connect"]
-      244 CALL                             R5 2 1
-      245 SETTABLEKS                       R5 R0 K53 ["sourceMaterialChangedConnection"]
-      247 GETTABLEKS                       R5 R0 K46 ["terrainPaletteCommunication"]
-      249 GETUPVAL                         R7 16
-      250 GETTABLEKS                       R7 R7 K48 ["CPC_EVENTS"]
-      252 GETTABLEKS                       R7 R7 K54 ["TERRAIN_PALETTE_EDITOR_READY"]
-      254 GETTABLEKS                       R8 R0 K47 ["publishSourceMaterial"]
-      256 NAMECALL                         R5 R5 K50 ["Connect"]
-      258 CALL                             R5 3 1
-      259 SETTABLEKS                       R5 R0 K55 ["terrainPaletteEditorReadyConnection"]
-      261 GETTABLEKS                       R5 R0 K47 ["publishSourceMaterial"]
-      263 CALL                             R5 0 0
-      264 GETTABLEKS                       R5 R0 K46 ["terrainPaletteCommunication"]
-      266 GETUPVAL                         R7 16
-      267 GETTABLEKS                       R7 R7 K48 ["CPC_EVENTS"]
-      269 GETTABLEKS                       R7 R7 K56 ["TERRAIN_EDITOR_READY"]
-      271 NAMECALL                         R5 R5 K57 ["Fire"]
-      273 CALL                             R5 2 0
-      274 NEWCLOSURE                       R5 P9
-      275 CAPTURE                          VAL R0
-      276 SETTABLEKS                       R5 R0 K58 ["onFocused"]
-      278 NEWCLOSURE                       R5 P10
-      279 CAPTURE                          VAL R0
-      280 SETTABLEKS                       R5 R0 K59 ["onUnfocused"]
-      282 GETTABLEKS                       R6 R0 K60 ["props"]
-      284 GETTABLEKS                       R6 R6 K1 ["PluginLoaderContext"]
-      286 JUMPIFNOT                        R6 ; [+7]
-      287 GETTABLEKS                       R5 R0 K60 ["props"]
-      289 GETTABLEKS                       R5 R5 K1 ["PluginLoaderContext"]
-      291 GETTABLEKS                       R5 R5 K61 ["mainButton"]
-      293 JUMP                             ; [+1]
-      294 LOADNIL                          R5
-      295 SETTABLEKS                       R5 R0 K62 ["button"]
-      297 GETUPVAL                         R5 21
-      298 GETTABLEKS                       R5 R5 K63 ["Util"]
-      300 GETTABLEKS                       R5 R5 K64 ["createFoundationDesignBinding"]
-      302 CALL                             R5 0 2
-      303 SETTABLEKS                       R6 R0 K65 ["onFoundationStyleSheetChange"]
-      305 GETUPVAL                         R7 22
-      306 GETTABLEKS                       R8 R1 K0 ["Plugin"]
-      308 LOADNIL                          R9
-      309 LOADNIL                          R10
-      310 NEWTABLE                         R11 0 1
-      312 MOVE                             R12 R5
-      313 SETLIST                          R11 R12 1 [1]
-      315 CALL                             R7 4 1
-      316 SETTABLEKS                       R7 R0 K66 ["design"]
-      318 RETURN                           R0 0
+       46 GETUPVAL                         R5 0
+       47 CALL                             R5 0 1
+       48 JUMPIFNOT                        R5 ; [+18]
+       49 GETTABLEKS                       R6 R1 K1 ["PluginLoaderContext"]
+       51 JUMPIFNOT                        R6 ; [+7]
+       52 GETTABLEKS                       R5 R1 K1 ["PluginLoaderContext"]
+       54 GETTABLEKS                       R5 R5 K13 ["signals"]
+       56 GETTABLEKS                       R5 R5 K16 ["ExpandedTerrainRestartAnnounced"]
+       58 JUMP                             ; [+2]
+       59 GETTABLEKS                       R5 R4 K16 ["ExpandedTerrainRestartAnnounced"]
+       61 SETTABLEKS                       R5 R0 K17 ["sessionRestartAnnouncedSignal"]
+       63 GETTABLEKS                       R5 R4 K18 ["ExpandedTerrainRestartCancelled"]
+       65 SETTABLEKS                       R5 R0 K19 ["sessionRestartCancelledSignal"]
+       67 NEWCLOSURE                       R5 P0
+       68 CAPTURE                          VAL R0
+       69 SETTABLEKS                       R5 R0 K20 ["toggleEnabled"]
+       71 NEWCLOSURE                       R5 P1
+       72 CAPTURE                          VAL R0
+       73 CAPTURE                          UPVAL U1
+       74 SETTABLEKS                       R5 R0 K21 ["onClose"]
+       76 NEWCLOSURE                       R5 P2
+       77 CAPTURE                          VAL R0
+       78 SETTABLEKS                       R5 R0 K22 ["onCreated"]
+       80 NEWCLOSURE                       R5 P3
+       81 CAPTURE                          VAL R0
+       82 SETTABLEKS                       R5 R0 K23 ["onRestore"]
+       84 NEWCLOSURE                       R5 P4
+       85 CAPTURE                          VAL R0
+       86 SETTABLEKS                       R5 R0 K24 ["onWidgetEnabledChanged"]
+       88 GETUPVAL                         R5 2
+       89 GETTABLEKS                       R5 R5 K25 ["Localization"]
+       91 GETTABLEKS                       R5 R5 K26 ["new"]
+       93 DUPTABLE                         R6 K33 [{["overrideLocaleId"], ["libraries"], ["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "TerrainEditor"}]
+       94 GETTABLEKS                       R7 R1 K34 ["LocaleId"]
+       96 SETTABLEKS                       R7 R6 K27 ["overrideLocaleId"]
+       98 NEWTABLE                         R7 2 0
+      100 GETUPVAL                         R8 3
+      101 GETTABLEKS                       R8 R8 K35 ["Resources"]
+      103 GETTABLEKS                       R8 R8 K36 ["LOCALIZATION_PROJECT_NAME"]
+      105 DUPTABLE                         R9 K37 [{"stringResourceTable", "translationResourceTable"}]
+      106 GETUPVAL                         R10 3
+      107 GETTABLEKS                       R10 R10 K35 ["Resources"]
+      109 GETTABLEKS                       R10 R10 K38 ["SourceStrings"]
+      111 SETTABLEKS                       R10 R9 K29 ["stringResourceTable"]
+      113 GETUPVAL                         R10 3
+      114 GETTABLEKS                       R10 R10 K35 ["Resources"]
+      116 GETTABLEKS                       R10 R10 K39 ["LocalizedStrings"]
+      118 SETTABLEKS                       R10 R9 K30 ["translationResourceTable"]
+      120 SETTABLE                         R9 R7 R8
+      121 GETUPVAL                         R8 4
+      122 GETTABLEKS                       R8 R8 K35 ["Resources"]
+      124 GETTABLEKS                       R8 R8 K36 ["LOCALIZATION_PROJECT_NAME"]
+      126 DUPTABLE                         R9 K37 [{"stringResourceTable", "translationResourceTable"}]
+      127 GETUPVAL                         R10 4
+      128 GETTABLEKS                       R10 R10 K35 ["Resources"]
+      130 GETTABLEKS                       R10 R10 K38 ["SourceStrings"]
+      132 SETTABLEKS                       R10 R9 K29 ["stringResourceTable"]
+      134 GETUPVAL                         R10 4
+      135 GETTABLEKS                       R10 R10 K35 ["Resources"]
+      137 GETTABLEKS                       R10 R10 K39 ["LocalizedStrings"]
+      139 SETTABLEKS                       R10 R9 K30 ["translationResourceTable"]
+      141 SETTABLE                         R9 R7 R8
+      142 SETTABLEKS                       R7 R6 K28 ["libraries"]
+      144 GETUPVAL                         R7 5
+      145 SETTABLEKS                       R7 R6 K29 ["stringResourceTable"]
+      147 GETUPVAL                         R7 6
+      148 SETTABLEKS                       R7 R6 K30 ["translationResourceTable"]
+      150 CALL                             R5 1 1
+      151 SETTABLEKS                       R5 R0 K40 ["localization"]
+      153 GETUPVAL                         R5 7
+      154 GETTABLEKS                       R5 R5 K26 ["new"]
+      156 GETTABLEKS                       R6 R1 K41 ["Telemetry"]
+      158 JUMPIF                           R6 ; [+3]
+      159 GETUPVAL                         R6 8
+      160 GETTABLEKS                       R6 R6 K42 ["TelemetryServiceInterface"]
+      162 CALL                             R5 1 1
+      163 SETTABLEKS                       R5 R0 K43 ["terrainMaterialTelemetry"]
+      165 GETUPVAL                         R5 2
+      166 GETTABLEKS                       R5 R5 K44 ["Analytics"]
+      168 GETTABLEKS                       R5 R5 K26 ["new"]
+      170 NEWCLOSURE                       R6 P5
+      171 CAPTURE                          UPVAL U9
+      172 CAPTURE                          VAL R0
+      173 GETTABLEKS                       R7 R1 K45 ["AnalyticsService"]
+      175 CALL                             R5 2 1
+      176 SETTABLEKS                       R5 R0 K46 ["analytics"]
+      178 GETUPVAL                         R5 10
+      179 GETTABLEKS                       R5 R5 K26 ["new"]
+      181 MOVE                             R6 R2
+      182 GETTABLEKS                       R7 R0 K40 ["localization"]
+      184 CALL                             R5 2 1
+      185 SETTABLEKS                       R5 R0 K47 ["shortcutController"]
+      187 GETUPVAL                         R5 11
+      188 GETTABLEKS                       R5 R5 K26 ["new"]
+      190 MOVE                             R6 R2
+      191 CALL                             R5 1 1
+      192 SETTABLEKS                       R5 R0 K48 ["pluginController"]
+      194 GETUPVAL                         R5 12
+      195 GETTABLEKS                       R5 R5 K26 ["new"]
+      197 CALL                             R5 0 1
+      198 SETTABLEKS                       R5 R0 K49 ["studioServices"]
+      200 GETUPVAL                         R5 13
+      201 CALL                             R5 0 1
+      202 SETTABLEKS                       R5 R0 K50 ["stylizer"]
+      204 GETUPVAL                         R5 14
+      205 GETTABLEKS                       R5 R5 K26 ["new"]
+      207 GETTABLEKS                       R6 R0 K48 ["pluginController"]
+      209 GETTABLEKS                       R7 R0 K47 ["shortcutController"]
+      211 GETTABLEKS                       R8 R0 K46 ["analytics"]
+      213 GETTABLEKS                       R9 R0 K40 ["localization"]
+      215 GETTABLEKS                       R10 R0 K50 ["stylizer"]
+      217 CALL                             R5 5 1
+      218 SETTABLEKS                       R5 R0 K51 ["toolController"]
+      220 GETUPVAL                         R5 15
+      221 CALL                             R5 0 1
+      222 JUMPIFNOT                        R5 ; [+78]
+      223 GETUPVAL                         R5 16
+      224 GETTABLEKS                       R5 R5 K26 ["new"]
+      226 GETUPVAL                         R6 17
+      227 GETTABLEKS                       R6 R6 K52 ["EDITOR_CPC_ID"]
+      229 CALL                             R5 1 1
+      230 SETTABLEKS                       R5 R0 K53 ["terrainPaletteCommunication"]
+      232 NEWCLOSURE                       R5 P6
+      233 CAPTURE                          VAL R0
+      234 CAPTURE                          UPVAL U18
+      235 CAPTURE                          UPVAL U19
+      236 CAPTURE                          UPVAL U20
+      237 CAPTURE                          UPVAL U21
+      238 CAPTURE                          UPVAL U17
+      239 SETTABLEKS                       R5 R0 K54 ["publishSourceMaterial"]
+      241 GETTABLEKS                       R5 R0 K53 ["terrainPaletteCommunication"]
+      243 GETUPVAL                         R7 17
+      244 GETTABLEKS                       R7 R7 K55 ["CPC_EVENTS"]
+      246 GETTABLEKS                       R7 R7 K56 ["TERRAIN_PALETTE_SELECTION_CHANGED"]
+      248 NEWCLOSURE                       R8 P7
+      249 CAPTURE                          UPVAL U21
+      250 CAPTURE                          VAL R0
+      251 CAPTURE                          UPVAL U18
+      252 CAPTURE                          UPVAL U19
+      253 CAPTURE                          UPVAL U20
+      254 NAMECALL                         R5 R5 K57 ["Connect"]
+      256 CALL                             R5 3 1
+      257 SETTABLEKS                       R5 R0 K58 ["terrainPaletteSelectionChangedConnection"]
+      259 GETTABLEKS                       R5 R0 K48 ["pluginController"]
+      261 GETTABLEKS                       R5 R5 K59 ["GlobalChanged"]
+      263 NEWCLOSURE                       R7 P8
+      264 CAPTURE                          UPVAL U18
+      265 CAPTURE                          UPVAL U19
+      266 CAPTURE                          UPVAL U20
+      267 CAPTURE                          UPVAL U21
+      268 CAPTURE                          VAL R0
+      269 NAMECALL                         R5 R5 K57 ["Connect"]
+      271 CALL                             R5 2 1
+      272 SETTABLEKS                       R5 R0 K60 ["sourceMaterialChangedConnection"]
+      274 GETTABLEKS                       R5 R0 K53 ["terrainPaletteCommunication"]
+      276 GETUPVAL                         R7 17
+      277 GETTABLEKS                       R7 R7 K55 ["CPC_EVENTS"]
+      279 GETTABLEKS                       R7 R7 K61 ["TERRAIN_PALETTE_EDITOR_READY"]
+      281 GETTABLEKS                       R8 R0 K54 ["publishSourceMaterial"]
+      283 NAMECALL                         R5 R5 K57 ["Connect"]
+      285 CALL                             R5 3 1
+      286 SETTABLEKS                       R5 R0 K62 ["terrainPaletteEditorReadyConnection"]
+      288 GETTABLEKS                       R5 R0 K54 ["publishSourceMaterial"]
+      290 CALL                             R5 0 0
+      291 GETTABLEKS                       R5 R0 K53 ["terrainPaletteCommunication"]
+      293 GETUPVAL                         R7 17
+      294 GETTABLEKS                       R7 R7 K55 ["CPC_EVENTS"]
+      296 GETTABLEKS                       R7 R7 K63 ["TERRAIN_EDITOR_READY"]
+      298 NAMECALL                         R5 R5 K64 ["Fire"]
+      300 CALL                             R5 2 0
+      301 NEWCLOSURE                       R5 P9
+      302 CAPTURE                          VAL R0
+      303 SETTABLEKS                       R5 R0 K65 ["onFocused"]
+      305 NEWCLOSURE                       R5 P10
+      306 CAPTURE                          VAL R0
+      307 SETTABLEKS                       R5 R0 K66 ["onUnfocused"]
+      309 GETTABLEKS                       R6 R0 K67 ["props"]
+      311 GETTABLEKS                       R6 R6 K1 ["PluginLoaderContext"]
+      313 JUMPIFNOT                        R6 ; [+7]
+      314 GETTABLEKS                       R5 R0 K67 ["props"]
+      316 GETTABLEKS                       R5 R5 K1 ["PluginLoaderContext"]
+      318 GETTABLEKS                       R5 R5 K68 ["mainButton"]
+      320 JUMP                             ; [+1]
+      321 LOADNIL                          R5
+      322 SETTABLEKS                       R5 R0 K69 ["button"]
+      324 GETUPVAL                         R5 22
+      325 GETTABLEKS                       R5 R5 K70 ["Util"]
+      327 GETTABLEKS                       R5 R5 K71 ["createFoundationDesignBinding"]
+      329 CALL                             R5 0 2
+      330 SETTABLEKS                       R6 R0 K72 ["onFoundationStyleSheetChange"]
+      332 GETUPVAL                         R7 23
+      333 GETTABLEKS                       R8 R1 K0 ["Plugin"]
+      335 LOADNIL                          R9
+      336 LOADNIL                          R10
+      337 NEWTABLE                         R11 0 1
+      339 MOVE                             R12 R5
+      340 SETLIST                          R11 R12 1 [1]
+      342 CALL                             R7 4 1
+      343 SETTABLEKS                       R7 R0 K73 ["design"]
+      345 RETURN                           R0 0
 
 PROTO_13:
         0 GETUPVAL                         R1 0
@@ -552,104 +568,108 @@ PROTO_16:
        54 GETUPVAL                         R9 4
        55 GETTABLEKS                       R9 R9 K21 ["createElement"]
        57 GETUPVAL                         R10 5
-       58 DUPTABLE                         R11 K24 [{"reloadRequiredSignal", "overlayGui"}]
-       59 GETTABLEKS                       R12 R0 K25 ["gridBackendReloadRequiredSignal"]
+       58 DUPTABLE                         R11 K26 [{"reloadRequiredSignal", "sessionRestartAnnouncedSignal", "sessionRestartCancelledSignal", "overlayGui"}]
+       59 GETTABLEKS                       R12 R0 K27 ["gridBackendReloadRequiredSignal"]
        61 SETTABLEKS                       R12 R11 K22 ["reloadRequiredSignal"]
-       63 GETTABLEKS                       R13 R1 K26 ["PluginLoaderContext"]
-       65 JUMPIFNOT                        R13 ; [+5]
-       66 GETTABLEKS                       R12 R1 K26 ["PluginLoaderContext"]
-       68 GETTABLEKS                       R12 R12 K27 ["mainDockWidget"]
-       70 JUMP                             ; [+1]
-       71 LOADNIL                          R12
-       72 SETTABLEKS                       R12 R11 K23 ["overlayGui"]
-       74 CALL                             R9 2 1
-       75 SETTABLEKS                       R9 R8 K18 ["ExpandedTerrainRestartDialog"]
-       77 GETUPVAL                         R9 4
-       78 GETTABLEKS                       R9 R9 K21 ["createElement"]
-       80 GETUPVAL                         R10 6
-       81 NEWTABLE                         R11 16 0
-       83 LOADK                            R12 K28 ["TerrainEditor"]
-       84 SETTABLEKS                       R12 R11 K29 ["Id"]
-       86 SETTABLEKS                       R4 R11 K30 ["Enabled"]
-       88 GETTABLEKS                       R12 R0 K7 ["localization"]
-       90 LOADK                            R14 K2 ["Plugin"]
-       91 LOADK                            R15 K31 ["Name"]
-       92 NAMECALL                         R12 R12 K32 ["getText"]
-       94 CALL                             R12 3 1
-       95 SETTABLEKS                       R12 R11 K33 ["Title"]
-       97 GETIMPORT                        R12 K37 [Enum.ZIndexBehavior.Sibling]
-       99 SETTABLEKS                       R12 R11 K35 ["ZIndexBehavior"]
-      101 GETIMPORT                        R12 K40 [Enum.InitialDockState.Left]
-      103 SETTABLEKS                       R12 R11 K38 ["InitialDockState"]
-      105 GETIMPORT                        R12 K42 [Vector2.new]
-      107 LOADN                            R13 640
-      108 LOADN                            R14 480
-      109 CALL                             R12 2 1
-      110 SETTABLEKS                       R12 R11 K43 ["Size"]
-      112 GETIMPORT                        R12 K42 [Vector2.new]
-      114 LOADN                            R13 350
-      115 LOADN                            R14 200
-      116 CALL                             R12 2 1
-      117 SETTABLEKS                       R12 R11 K44 ["MinSize"]
-      119 GETTABLEKS                       R12 R0 K45 ["onClose"]
-      121 SETTABLEKS                       R12 R11 K46 ["OnClose"]
-      123 LOADB                            R12 1
-      124 SETTABLEKS                       R12 R11 K47 ["ShouldRestore"]
-      126 GETTABLEKS                       R12 R0 K48 ["onCreated"]
-      128 SETTABLEKS                       R12 R11 K49 ["OnWidgetCreated"]
-      130 GETTABLEKS                       R12 R0 K50 ["onFocused"]
-      132 SETTABLEKS                       R12 R11 K51 ["OnWidgetFocused"]
-      134 GETTABLEKS                       R12 R0 K52 ["onUnfocused"]
-      136 SETTABLEKS                       R12 R11 K53 ["OnWidgetFocusReleased"]
-      138 GETTABLEKS                       R12 R0 K54 ["onRestore"]
-      140 SETTABLEKS                       R12 R11 K55 ["OnWidgetRestored"]
-      142 GETTABLEKS                       R13 R0 K0 ["props"]
-      144 GETTABLEKS                       R13 R13 K26 ["PluginLoaderContext"]
-      146 JUMPIFNOT                        R13 ; [+7]
-      147 GETTABLEKS                       R12 R0 K0 ["props"]
-      149 GETTABLEKS                       R12 R12 K26 ["PluginLoaderContext"]
-      151 GETTABLEKS                       R12 R12 K27 ["mainDockWidget"]
-      153 JUMP                             ; [+1]
-      154 LOADNIL                          R12
-      155 SETTABLEKS                       R12 R11 K56 ["Widget"]
-      157 GETUPVAL                         R12 7
-      158 GETTABLEKS                       R12 R12 K57 ["Change"]
-      160 GETTABLEKS                       R12 R12 K30 ["Enabled"]
-      162 GETTABLEKS                       R13 R0 K58 ["onWidgetEnabledChanged"]
-      164 SETTABLE                         R13 R11 R12
-      165 GETUPVAL                         R13 8
-      166 CALL                             R13 0 1
-      167 JUMPIF                           R13 ; [+3]
-      168 GETUPVAL                         R13 9
-      169 CALL                             R13 0 1
-      170 JUMPIFNOT                        R13 ; [+22]
-      171 DUPTABLE                         R12 K60 [{"Provider"}]
-      172 GETUPVAL                         R13 4
-      173 GETTABLEKS                       R13 R13 K21 ["createElement"]
-      175 GETUPVAL                         R14 10
-      176 DUPTABLE                         R15 K62 [{"onStyleSheetChange"}]
-      177 GETTABLEKS                       R16 R0 K63 ["onFoundationStyleSheetChange"]
-      179 SETTABLEKS                       R16 R15 K61 ["onStyleSheetChange"]
-      181 DUPTABLE                         R16 K65 [{"App"}]
-      182 GETUPVAL                         R17 4
-      183 GETTABLEKS                       R17 R17 K21 ["createElement"]
-      185 GETUPVAL                         R18 11
-      186 CALL                             R17 1 1
-      187 SETTABLEKS                       R17 R16 K64 ["App"]
-      189 CALL                             R13 3 1
-      190 SETTABLEKS                       R13 R12 K59 ["Provider"]
-      192 JUMP                             ; [+8]
-      193 DUPTABLE                         R12 K65 [{"App"}]
-      194 GETUPVAL                         R13 4
-      195 GETTABLEKS                       R13 R13 K21 ["createElement"]
-      197 GETUPVAL                         R14 11
-      198 CALL                             R13 1 1
-      199 SETTABLEKS                       R13 R12 K64 ["App"]
-      201 CALL                             R9 3 1
-      202 SETTABLEKS                       R9 R8 K19 ["MainWidget"]
-      204 LOADB                            R9 1
-      205 CALL                             R6 3 -1
-      206 RETURN                           R6 -1
+       63 GETTABLEKS                       R12 R0 K23 ["sessionRestartAnnouncedSignal"]
+       65 SETTABLEKS                       R12 R11 K23 ["sessionRestartAnnouncedSignal"]
+       67 GETTABLEKS                       R12 R0 K24 ["sessionRestartCancelledSignal"]
+       69 SETTABLEKS                       R12 R11 K24 ["sessionRestartCancelledSignal"]
+       71 GETTABLEKS                       R13 R1 K28 ["PluginLoaderContext"]
+       73 JUMPIFNOT                        R13 ; [+5]
+       74 GETTABLEKS                       R12 R1 K28 ["PluginLoaderContext"]
+       76 GETTABLEKS                       R12 R12 K29 ["mainDockWidget"]
+       78 JUMP                             ; [+1]
+       79 LOADNIL                          R12
+       80 SETTABLEKS                       R12 R11 K25 ["overlayGui"]
+       82 CALL                             R9 2 1
+       83 SETTABLEKS                       R9 R8 K18 ["ExpandedTerrainRestartDialog"]
+       85 GETUPVAL                         R9 4
+       86 GETTABLEKS                       R9 R9 K21 ["createElement"]
+       88 GETUPVAL                         R10 6
+       89 NEWTABLE                         R11 16 0
+       91 LOADK                            R12 K30 ["TerrainEditor"]
+       92 SETTABLEKS                       R12 R11 K31 ["Id"]
+       94 SETTABLEKS                       R4 R11 K32 ["Enabled"]
+       96 GETTABLEKS                       R12 R0 K7 ["localization"]
+       98 LOADK                            R14 K2 ["Plugin"]
+       99 LOADK                            R15 K33 ["Name"]
+      100 NAMECALL                         R12 R12 K34 ["getText"]
+      102 CALL                             R12 3 1
+      103 SETTABLEKS                       R12 R11 K35 ["Title"]
+      105 GETIMPORT                        R12 K39 [Enum.ZIndexBehavior.Sibling]
+      107 SETTABLEKS                       R12 R11 K37 ["ZIndexBehavior"]
+      109 GETIMPORT                        R12 K42 [Enum.InitialDockState.Left]
+      111 SETTABLEKS                       R12 R11 K40 ["InitialDockState"]
+      113 GETIMPORT                        R12 K44 [Vector2.new]
+      115 LOADN                            R13 640
+      116 LOADN                            R14 480
+      117 CALL                             R12 2 1
+      118 SETTABLEKS                       R12 R11 K45 ["Size"]
+      120 GETIMPORT                        R12 K44 [Vector2.new]
+      122 LOADN                            R13 350
+      123 LOADN                            R14 200
+      124 CALL                             R12 2 1
+      125 SETTABLEKS                       R12 R11 K46 ["MinSize"]
+      127 GETTABLEKS                       R12 R0 K47 ["onClose"]
+      129 SETTABLEKS                       R12 R11 K48 ["OnClose"]
+      131 LOADB                            R12 1
+      132 SETTABLEKS                       R12 R11 K49 ["ShouldRestore"]
+      134 GETTABLEKS                       R12 R0 K50 ["onCreated"]
+      136 SETTABLEKS                       R12 R11 K51 ["OnWidgetCreated"]
+      138 GETTABLEKS                       R12 R0 K52 ["onFocused"]
+      140 SETTABLEKS                       R12 R11 K53 ["OnWidgetFocused"]
+      142 GETTABLEKS                       R12 R0 K54 ["onUnfocused"]
+      144 SETTABLEKS                       R12 R11 K55 ["OnWidgetFocusReleased"]
+      146 GETTABLEKS                       R12 R0 K56 ["onRestore"]
+      148 SETTABLEKS                       R12 R11 K57 ["OnWidgetRestored"]
+      150 GETTABLEKS                       R13 R0 K0 ["props"]
+      152 GETTABLEKS                       R13 R13 K28 ["PluginLoaderContext"]
+      154 JUMPIFNOT                        R13 ; [+7]
+      155 GETTABLEKS                       R12 R0 K0 ["props"]
+      157 GETTABLEKS                       R12 R12 K28 ["PluginLoaderContext"]
+      159 GETTABLEKS                       R12 R12 K29 ["mainDockWidget"]
+      161 JUMP                             ; [+1]
+      162 LOADNIL                          R12
+      163 SETTABLEKS                       R12 R11 K58 ["Widget"]
+      165 GETUPVAL                         R12 7
+      166 GETTABLEKS                       R12 R12 K59 ["Change"]
+      168 GETTABLEKS                       R12 R12 K32 ["Enabled"]
+      170 GETTABLEKS                       R13 R0 K60 ["onWidgetEnabledChanged"]
+      172 SETTABLE                         R13 R11 R12
+      173 GETUPVAL                         R13 8
+      174 CALL                             R13 0 1
+      175 JUMPIF                           R13 ; [+3]
+      176 GETUPVAL                         R13 9
+      177 CALL                             R13 0 1
+      178 JUMPIFNOT                        R13 ; [+22]
+      179 DUPTABLE                         R12 K62 [{"Provider"}]
+      180 GETUPVAL                         R13 4
+      181 GETTABLEKS                       R13 R13 K21 ["createElement"]
+      183 GETUPVAL                         R14 10
+      184 DUPTABLE                         R15 K64 [{"onStyleSheetChange"}]
+      185 GETTABLEKS                       R16 R0 K65 ["onFoundationStyleSheetChange"]
+      187 SETTABLEKS                       R16 R15 K63 ["onStyleSheetChange"]
+      189 DUPTABLE                         R16 K67 [{"App"}]
+      190 GETUPVAL                         R17 4
+      191 GETTABLEKS                       R17 R17 K21 ["createElement"]
+      193 GETUPVAL                         R18 11
+      194 CALL                             R17 1 1
+      195 SETTABLEKS                       R17 R16 K66 ["App"]
+      197 CALL                             R13 3 1
+      198 SETTABLEKS                       R13 R12 K61 ["Provider"]
+      200 JUMP                             ; [+8]
+      201 DUPTABLE                         R12 K67 [{"App"}]
+      202 GETUPVAL                         R13 4
+      203 GETTABLEKS                       R13 R13 K21 ["createElement"]
+      205 GETUPVAL                         R14 11
+      206 CALL                             R13 1 1
+      207 SETTABLEKS                       R13 R12 K66 ["App"]
+      209 CALL                             R9 3 1
+      210 SETTABLEKS                       R9 R8 K19 ["MainWidget"]
+      212 LOADB                            R9 1
+      213 CALL                             R6 3 -1
+      214 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -758,67 +778,73 @@ MAIN:
       188 GETIMPORT                        R38 K4 [require]
       190 GETTABLEKS                       R39 R0 K28 ["Src"]
       192 GETTABLEKS                       R39 R39 K50 ["Flags"]
-      194 GETTABLEKS                       R39 R39 K51 ["getFFlagEnableTerrainPalette"]
+      194 GETTABLEKS                       R39 R39 K51 ["getEngineFeatureTerrainTeamCreateNewRestartFlow"]
       196 CALL                             R38 1 1
       197 GETIMPORT                        R39 K4 [require]
       199 GETTABLEKS                       R40 R0 K28 ["Src"]
       201 GETTABLEKS                       R40 R40 K50 ["Flags"]
-      203 GETTABLEKS                       R40 R40 K52 ["getFFlagMigrateTerrainEditorTelemetryToV2"]
+      203 GETTABLEKS                       R40 R40 K52 ["getFFlagEnableTerrainPalette"]
       205 CALL                             R39 1 1
       206 GETIMPORT                        R40 K4 [require]
       208 GETTABLEKS                       R41 R0 K28 ["Src"]
       210 GETTABLEKS                       R41 R41 K50 ["Flags"]
-      212 GETTABLEKS                       R41 R41 K53 ["getFFlagTerrainEditorMigrateFoundationFonts"]
+      212 GETTABLEKS                       R41 R41 K53 ["getFFlagMigrateTerrainEditorTelemetryToV2"]
       214 CALL                             R40 1 1
-      215 GETTABLEKS                       R41 R2 K54 ["PureComponent"]
-      217 LOADK                            R43 K55 ["MainPlugin"]
-      218 NAMECALL                         R41 R41 K56 ["extend"]
-      220 CALL                             R41 2 1
-      221 DUPCLOSURE                       R42 K57 [PROTO_12]
-      222 CAPTURE                          VAL R35
-      223 CAPTURE                          VAL R12
-      224 CAPTURE                          VAL R9
-      225 CAPTURE                          VAL R8
-      226 CAPTURE                          VAL R20
-      227 CAPTURE                          VAL R21
-      228 CAPTURE                          VAL R30
-      229 CAPTURE                          VAL R1
-      230 CAPTURE                          VAL R29
-      231 CAPTURE                          VAL R26
-      232 CAPTURE                          VAL R27
-      233 CAPTURE                          VAL R18
-      234 CAPTURE                          VAL R19
-      235 CAPTURE                          VAL R28
-      236 CAPTURE                          VAL R38
-      237 CAPTURE                          VAL R17
-      238 CAPTURE                          VAL R36
-      239 CAPTURE                          VAL R32
-      240 CAPTURE                          VAL R33
-      241 CAPTURE                          VAL R34
-      242 CAPTURE                          VAL R37
-      243 CAPTURE                          VAL R5
-      244 CAPTURE                          VAL R16
-      245 SETTABLEKS                       R42 R41 K58 ["init"]
-      247 DUPCLOSURE                       R42 K59 [PROTO_13]
-      248 CAPTURE                          VAL R39
-      249 SETTABLEKS                       R42 R41 K60 ["didMount"]
-      251 DUPCLOSURE                       R42 K61 [PROTO_14]
-      252 CAPTURE                          VAL R39
-      253 SETTABLEKS                       R42 R41 K62 ["didUpdate"]
-      255 DUPCLOSURE                       R42 K63 [PROTO_15]
-      256 SETTABLEKS                       R42 R41 K64 ["willUnmount"]
-      258 DUPCLOSURE                       R42 K65 [PROTO_16]
-      259 CAPTURE                          VAL R13
-      260 CAPTURE                          VAL R14
-      261 CAPTURE                          VAL R15
-      262 CAPTURE                          VAL R12
-      263 CAPTURE                          VAL R2
-      264 CAPTURE                          VAL R24
-      265 CAPTURE                          VAL R11
-      266 CAPTURE                          VAL R3
-      267 CAPTURE                          VAL R38
-      268 CAPTURE                          VAL R40
-      269 CAPTURE                          VAL R7
-      270 CAPTURE                          VAL R23
-      271 SETTABLEKS                       R42 R41 K66 ["render"]
-      273 RETURN                           R41 1
+      215 GETIMPORT                        R41 K4 [require]
+      217 GETTABLEKS                       R42 R0 K28 ["Src"]
+      219 GETTABLEKS                       R42 R42 K50 ["Flags"]
+      221 GETTABLEKS                       R42 R42 K54 ["getFFlagTerrainEditorMigrateFoundationFonts"]
+      223 CALL                             R41 1 1
+      224 GETTABLEKS                       R42 R2 K55 ["PureComponent"]
+      226 LOADK                            R44 K56 ["MainPlugin"]
+      227 NAMECALL                         R42 R42 K57 ["extend"]
+      229 CALL                             R42 2 1
+      230 DUPCLOSURE                       R43 K58 [PROTO_12]
+      231 CAPTURE                          VAL R38
+      232 CAPTURE                          VAL R35
+      233 CAPTURE                          VAL R12
+      234 CAPTURE                          VAL R9
+      235 CAPTURE                          VAL R8
+      236 CAPTURE                          VAL R20
+      237 CAPTURE                          VAL R21
+      238 CAPTURE                          VAL R30
+      239 CAPTURE                          VAL R1
+      240 CAPTURE                          VAL R29
+      241 CAPTURE                          VAL R26
+      242 CAPTURE                          VAL R27
+      243 CAPTURE                          VAL R18
+      244 CAPTURE                          VAL R19
+      245 CAPTURE                          VAL R28
+      246 CAPTURE                          VAL R39
+      247 CAPTURE                          VAL R17
+      248 CAPTURE                          VAL R36
+      249 CAPTURE                          VAL R32
+      250 CAPTURE                          VAL R33
+      251 CAPTURE                          VAL R34
+      252 CAPTURE                          VAL R37
+      253 CAPTURE                          VAL R5
+      254 CAPTURE                          VAL R16
+      255 SETTABLEKS                       R43 R42 K59 ["init"]
+      257 DUPCLOSURE                       R43 K60 [PROTO_13]
+      258 CAPTURE                          VAL R40
+      259 SETTABLEKS                       R43 R42 K61 ["didMount"]
+      261 DUPCLOSURE                       R43 K62 [PROTO_14]
+      262 CAPTURE                          VAL R40
+      263 SETTABLEKS                       R43 R42 K63 ["didUpdate"]
+      265 DUPCLOSURE                       R43 K64 [PROTO_15]
+      266 SETTABLEKS                       R43 R42 K65 ["willUnmount"]
+      268 DUPCLOSURE                       R43 K66 [PROTO_16]
+      269 CAPTURE                          VAL R13
+      270 CAPTURE                          VAL R14
+      271 CAPTURE                          VAL R15
+      272 CAPTURE                          VAL R12
+      273 CAPTURE                          VAL R2
+      274 CAPTURE                          VAL R24
+      275 CAPTURE                          VAL R11
+      276 CAPTURE                          VAL R3
+      277 CAPTURE                          VAL R39
+      278 CAPTURE                          VAL R41
+      279 CAPTURE                          VAL R7
+      280 CAPTURE                          VAL R23
+      281 SETTABLEKS                       R43 R42 K67 ["render"]
+      283 RETURN                           R42 1

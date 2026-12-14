@@ -1,12 +1,98 @@
 PROTO_0:
         0 GETUPVAL                         R1 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["searchGeneration"]
+        4 JUMPIFEQ                         R1 R2 ; [+2]
+        6 LOADB                            R0 0 +1
+        7 LOADB                            R0 1
+        8 RETURN                           R0 1
+
+PROTO_1:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["searchGeneration"]
+        3 NEWCLOSURE                       R1 P0
+        4 CAPTURE                          VAL R0
+        5 CAPTURE                          UPVAL U0
+        6 RETURN                           R1 1
+
+PROTO_2:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["isUnmounted"]
+        3 JUMPIFNOT                        R1 ; [+1]
+        4 RETURN                           R0 0
+        5 GETUPVAL                         R1 0
+        6 SETTABLEKS                       R0 R1 K1 ["searchQuery"]
+        8 GETUPVAL                         R1 0
+        9 GETTABLEKS                       R2 R1 K2 ["searchGeneration"]
+       11 ADDK                             R2 R2 K3 [1]
+       12 SETTABLEKS                       R2 R1 K2 ["searchGeneration"]
+       14 GETUPVAL                         R1 0
+       15 GETTABLEKS                       R1 R1 K4 ["props"]
+       17 GETTABLEKS                       R1 R1 K5 ["updateStore"]
+       19 DUPTABLE                         R2 K12 [{["fetchedAll"] = False, ["loadingPage"] = 0, ["overrideCursor"] = ""}]
+       20 CALL                             R1 1 0
+       21 GETUPVAL                         R1 0
+       22 GETTABLEKS                       R1 R1 K13 ["state"]
+       24 GETTABLEKS                       R1 R1 K14 ["selectItem"]
+       26 GETUPVAL                         R2 0
+       27 GETTABLEKS                       R2 R2 K4 ["props"]
+       29 GETTABLEKS                       R2 R2 K15 ["getOverrideAssets"]
+       31 GETUPVAL                         R3 0
+       32 GETTABLEKS                       R3 R3 K4 ["props"]
+       34 GETTABLEKS                       R3 R3 K16 ["Network"]
+       36 GETTABLEKS                       R3 R3 K17 ["networkInterface"]
+       38 GETUPVAL                         R4 0
+       39 GETTABLEKS                       R4 R4 K4 ["props"]
+       41 GETTABLEKS                       R4 R4 K18 ["assetTypeEnum"]
+       43 GETUPVAL                         R5 0
+       44 GETTABLEKS                       R5 R5 K4 ["props"]
+       46 GETTABLEKS                       R5 R5 K19 ["assetSubType"]
+       48 GETTABLEKS                       R6 R1 K20 ["creatorType"]
+       50 GETTABLEKS                       R7 R1 K21 ["creatorId"]
+       52 LOADN                            R8 1
+       53 MOVE                             R9 R0
+       54 GETUPVAL                         R10 0
+       55 GETTABLEKS                       R10 R10 K22 ["createIsCurrentRequest"]
+       57 CALL                             R10 0 -1
+       58 CALL                             R2 -1 0
+       59 RETURN                           R0 0
+
+PROTO_3:
+        0 GETUPVAL                         R1 0
         1 DUPTABLE                         R3 K1 [{"filterID"}]
         2 SETTABLEKS                       R0 R3 K0 ["filterID"]
         4 NAMECALL                         R1 R1 K2 ["setState"]
         6 CALL                             R1 2 0
-        7 RETURN                           R0 0
+        7 GETUPVAL                         R1 1
+        8 CALL                             R1 0 1
+        9 JUMPIFNOT                        R1 ; [+31]
+       10 GETUPVAL                         R1 2
+       11 MOVE                             R2 R0
+       12 CALL                             R1 1 1
+       13 JUMPIFNOTEQKNIL                  R1 ; [+8]
+       15 GETIMPORT                        R2 K5 [string.gsub]
+       17 MOVE                             R3 R0
+       18 LOADK                            R4 K6 ["%D"]
+       19 LOADK                            R5 K7 [""]
+       20 CALL                             R2 3 1
+       21 JUMP                             ; [+1]
+       22 MOVE                             R2 R1
+       23 GETUPVAL                         R3 0
+       24 GETTABLEKS                       R3 R3 K8 ["props"]
+       26 GETTABLEKS                       R3 R3 K9 ["onOverrideAssetSelected"]
+       28 LOADNIL                          R4
+       29 CALL                             R3 1 0
+       30 GETUPVAL                         R3 0
+       31 GETTABLEKS                       R3 R3 K8 ["props"]
+       33 GETTABLEKS                       R3 R3 K10 ["clearOverrideAssetChange"]
+       35 CALL                             R3 0 0
+       36 GETUPVAL                         R3 0
+       37 GETTABLEKS                       R3 R3 K11 ["debouncedSearch"]
+       39 MOVE                             R4 R2
+       40 CALL                             R3 1 0
+       41 RETURN                           R0 0
 
-PROTO_1:
+PROTO_4:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["dropdownContent"]
         3 GETTABLE                         R1 R2 R0
@@ -15,32 +101,54 @@ PROTO_1:
         7 GETTABLEKS                       R2 R2 K2 ["updateStore"]
         9 DUPTABLE                         R3 K9 [{["fetchedAll"] = False, ["loadingPage"] = 0, ["overrideCursor"] = ""}]
        10 CALL                             R2 1 0
-       11 GETUPVAL                         R2 0
-       12 GETTABLEKS                       R2 R2 K1 ["props"]
-       14 GETTABLEKS                       R2 R2 K10 ["getOverrideAssets"]
-       16 GETUPVAL                         R3 0
-       17 GETTABLEKS                       R3 R3 K1 ["props"]
-       19 GETTABLEKS                       R3 R3 K11 ["Network"]
-       21 GETTABLEKS                       R3 R3 K12 ["networkInterface"]
-       23 GETUPVAL                         R4 0
-       24 GETTABLEKS                       R4 R4 K1 ["props"]
-       26 GETTABLEKS                       R4 R4 K13 ["assetTypeEnum"]
-       28 GETUPVAL                         R5 0
-       29 GETTABLEKS                       R5 R5 K1 ["props"]
-       31 GETTABLEKS                       R5 R5 K14 ["assetSubType"]
-       33 GETTABLEKS                       R6 R1 K15 ["creatorType"]
-       35 GETTABLEKS                       R7 R1 K16 ["creatorId"]
-       37 LOADN                            R8 1
-       38 CALL                             R2 6 0
-       39 GETUPVAL                         R2 0
-       40 DUPTABLE                         R4 K19 [{"selectIndex", "selectItem"}]
-       41 SETTABLEKS                       R0 R4 K17 ["selectIndex"]
-       43 SETTABLEKS                       R1 R4 K18 ["selectItem"]
-       45 NAMECALL                         R2 R2 K20 ["setState"]
-       47 CALL                             R2 2 0
-       48 RETURN                           R0 0
+       11 GETUPVAL                         R2 1
+       12 CALL                             R2 0 1
+       13 JUMPIFNOT                        R2 ; [+6]
+       14 GETUPVAL                         R2 0
+       15 GETTABLEKS                       R3 R2 K10 ["searchGeneration"]
+       17 ADDK                             R3 R3 K11 [1]
+       18 SETTABLEKS                       R3 R2 K10 ["searchGeneration"]
+       20 GETUPVAL                         R2 0
+       21 GETTABLEKS                       R2 R2 K1 ["props"]
+       23 GETTABLEKS                       R2 R2 K12 ["getOverrideAssets"]
+       25 GETUPVAL                         R3 0
+       26 GETTABLEKS                       R3 R3 K1 ["props"]
+       28 GETTABLEKS                       R3 R3 K13 ["Network"]
+       30 GETTABLEKS                       R3 R3 K14 ["networkInterface"]
+       32 GETUPVAL                         R4 0
+       33 GETTABLEKS                       R4 R4 K1 ["props"]
+       35 GETTABLEKS                       R4 R4 K15 ["assetTypeEnum"]
+       37 GETUPVAL                         R5 0
+       38 GETTABLEKS                       R5 R5 K1 ["props"]
+       40 GETTABLEKS                       R5 R5 K16 ["assetSubType"]
+       42 GETTABLEKS                       R6 R1 K17 ["creatorType"]
+       44 GETTABLEKS                       R7 R1 K18 ["creatorId"]
+       46 LOADN                            R8 1
+       47 GETUPVAL                         R10 1
+       48 CALL                             R10 0 1
+       49 JUMPIFNOT                        R10 ; [+4]
+       50 GETUPVAL                         R9 0
+       51 GETTABLEKS                       R9 R9 K19 ["searchQuery"]
+       53 JUMP                             ; [+1]
+       54 LOADNIL                          R9
+       55 GETUPVAL                         R11 1
+       56 CALL                             R11 0 1
+       57 JUMPIFNOT                        R11 ; [+5]
+       58 GETUPVAL                         R10 0
+       59 GETTABLEKS                       R10 R10 K20 ["createIsCurrentRequest"]
+       61 CALL                             R10 0 1
+       62 JUMP                             ; [+1]
+       63 LOADNIL                          R10
+       64 CALL                             R2 8 0
+       65 GETUPVAL                         R2 0
+       66 DUPTABLE                         R4 K23 [{"selectIndex", "selectItem"}]
+       67 SETTABLEKS                       R0 R4 K21 ["selectIndex"]
+       69 SETTABLEKS                       R1 R4 K22 ["selectItem"]
+       71 NAMECALL                         R2 R2 K24 ["setState"]
+       73 CALL                             R2 2 0
+       74 RETURN                           R0 0
 
-PROTO_2:
+PROTO_5:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["state"]
         3 GETTABLEKS                       R1 R1 K1 ["selectItem"]
@@ -60,10 +168,25 @@ PROTO_2:
        27 GETTABLEKS                       R6 R1 K8 ["creatorType"]
        29 GETTABLEKS                       R7 R1 K9 ["creatorId"]
        31 MOVE                             R8 R0
-       32 CALL                             R2 6 0
-       33 RETURN                           R0 0
+       32 GETUPVAL                         R10 1
+       33 CALL                             R10 0 1
+       34 JUMPIFNOT                        R10 ; [+4]
+       35 GETUPVAL                         R9 0
+       36 GETTABLEKS                       R9 R9 K10 ["searchQuery"]
+       38 JUMP                             ; [+1]
+       39 LOADNIL                          R9
+       40 GETUPVAL                         R11 1
+       41 CALL                             R11 0 1
+       42 JUMPIFNOT                        R11 ; [+5]
+       43 GETUPVAL                         R10 0
+       44 GETTABLEKS                       R10 R10 K11 ["createIsCurrentRequest"]
+       46 CALL                             R10 0 1
+       47 JUMP                             ; [+1]
+       48 LOADNIL                          R10
+       49 CALL                             R2 8 0
+       50 RETURN                           R0 0
 
-PROTO_3:
+PROTO_6:
         0 NEWTABLE                         R2 0 1
         2 DUPTABLE                         R3 K5 [{[1] = "Me", ["creatorType"] = "User", ["creatorId"]}]
         3 GETUPVAL                         R4 0
@@ -78,42 +201,95 @@ PROTO_3:
        17 GETTABLEN                        R3 R4 1
        18 SETTABLEKS                       R3 R2 K10 ["selectItem"]
        20 SETTABLEKS                       R2 R0 K14 ["state"]
-       22 NEWCLOSURE                       R2 P0
-       23 CAPTURE                          VAL R0
-       24 SETTABLEKS                       R2 R0 K15 ["onFilterIDChanged"]
-       26 NEWCLOSURE                       R2 P1
-       27 CAPTURE                          VAL R0
-       28 SETTABLEKS                       R2 R0 K16 ["onDropDownSelect"]
-       30 NEWCLOSURE                       R2 P2
-       31 CAPTURE                          VAL R0
-       32 SETTABLEKS                       R2 R0 K17 ["getOverrideAssetsFunc"]
-       34 RETURN                           R0 0
+       22 GETUPVAL                         R2 1
+       23 CALL                             R2 0 1
+       24 JUMPIFNOT                        R2 ; [+20]
+       25 LOADK                            R2 K12 [""]
+       26 SETTABLEKS                       R2 R0 K15 ["searchQuery"]
+       28 LOADN                            R2 0
+       29 SETTABLEKS                       R2 R0 K16 ["searchGeneration"]
+       31 LOADB                            R2 0
+       32 SETTABLEKS                       R2 R0 K17 ["isUnmounted"]
+       34 NEWCLOSURE                       R2 P0
+       35 CAPTURE                          VAL R0
+       36 SETTABLEKS                       R2 R0 K18 ["createIsCurrentRequest"]
+       38 GETUPVAL                         R2 2
+       39 NEWCLOSURE                       R3 P1
+       40 CAPTURE                          VAL R0
+       41 GETUPVAL                         R4 3
+       42 CALL                             R2 2 1
+       43 SETTABLEKS                       R2 R0 K19 ["debouncedSearch"]
+       45 NEWCLOSURE                       R2 P2
+       46 CAPTURE                          VAL R0
+       47 CAPTURE                          UPVAL U1
+       48 CAPTURE                          UPVAL U4
+       49 SETTABLEKS                       R2 R0 K20 ["onFilterIDChanged"]
+       51 NEWCLOSURE                       R2 P3
+       52 CAPTURE                          VAL R0
+       53 CAPTURE                          UPVAL U1
+       54 SETTABLEKS                       R2 R0 K21 ["onDropDownSelect"]
+       56 NEWCLOSURE                       R2 P4
+       57 CAPTURE                          VAL R0
+       58 CAPTURE                          UPVAL U1
+       59 SETTABLEKS                       R2 R0 K22 ["getOverrideAssetsFunc"]
+       61 RETURN                           R0 0
 
-PROTO_4:
+PROTO_7:
         0 GETTABLEKS                       R2 R0 K0 ["dropdownContent"]
         2 GETTABLEN                        R1 R2 1
-        3 GETTABLEKS                       R2 R0 K1 ["props"]
-        5 GETTABLEKS                       R2 R2 K2 ["getOverrideAssets"]
-        7 GETTABLEKS                       R3 R0 K1 ["props"]
-        9 GETTABLEKS                       R3 R3 K3 ["Network"]
-       11 GETTABLEKS                       R3 R3 K4 ["networkInterface"]
-       13 GETTABLEKS                       R4 R0 K1 ["props"]
-       15 GETTABLEKS                       R4 R4 K5 ["assetTypeEnum"]
-       17 GETTABLEKS                       R5 R0 K1 ["props"]
-       19 GETTABLEKS                       R5 R5 K6 ["assetSubType"]
-       21 GETTABLEKS                       R6 R1 K7 ["creatorType"]
-       23 GETTABLEKS                       R7 R1 K8 ["creatorId"]
-       25 LOADN                            R8 1
-       26 CALL                             R2 6 0
-       27 GETTABLEKS                       R2 R0 K1 ["props"]
-       29 GETTABLEKS                       R2 R2 K9 ["getManageableGroups"]
-       31 GETTABLEKS                       R3 R0 K1 ["props"]
-       33 GETTABLEKS                       R3 R3 K3 ["Network"]
-       35 GETTABLEKS                       R3 R3 K4 ["networkInterface"]
-       37 CALL                             R2 1 0
-       38 RETURN                           R0 0
+        3 GETUPVAL                         R2 0
+        4 CALL                             R2 0 1
+        5 JUMPIFNOT                        R2 ; [+6]
+        6 GETTABLEKS                       R2 R0 K1 ["props"]
+        8 GETTABLEKS                       R2 R2 K2 ["updateStore"]
+       10 DUPTABLE                         R3 K9 [{["fetchedAll"] = False, ["loadingPage"] = 0, ["overrideCursor"] = ""}]
+       11 CALL                             R2 1 0
+       12 GETTABLEKS                       R2 R0 K1 ["props"]
+       14 GETTABLEKS                       R2 R2 K10 ["getOverrideAssets"]
+       16 GETTABLEKS                       R3 R0 K1 ["props"]
+       18 GETTABLEKS                       R3 R3 K11 ["Network"]
+       20 GETTABLEKS                       R3 R3 K12 ["networkInterface"]
+       22 GETTABLEKS                       R4 R0 K1 ["props"]
+       24 GETTABLEKS                       R4 R4 K13 ["assetTypeEnum"]
+       26 GETTABLEKS                       R5 R0 K1 ["props"]
+       28 GETTABLEKS                       R5 R5 K14 ["assetSubType"]
+       30 GETTABLEKS                       R6 R1 K15 ["creatorType"]
+       32 GETTABLEKS                       R7 R1 K16 ["creatorId"]
+       34 LOADN                            R8 1
+       35 GETUPVAL                         R10 0
+       36 CALL                             R10 0 1
+       37 JUMPIFNOT                        R10 ; [+3]
+       38 GETTABLEKS                       R9 R0 K17 ["searchQuery"]
+       40 JUMP                             ; [+1]
+       41 LOADNIL                          R9
+       42 GETUPVAL                         R11 0
+       43 CALL                             R11 0 1
+       44 JUMPIFNOT                        R11 ; [+4]
+       45 GETTABLEKS                       R10 R0 K18 ["createIsCurrentRequest"]
+       47 CALL                             R10 0 1
+       48 JUMP                             ; [+1]
+       49 LOADNIL                          R10
+       50 CALL                             R2 8 0
+       51 GETTABLEKS                       R2 R0 K1 ["props"]
+       53 GETTABLEKS                       R2 R2 K19 ["getManageableGroups"]
+       55 GETTABLEKS                       R3 R0 K1 ["props"]
+       57 GETTABLEKS                       R3 R3 K11 ["Network"]
+       59 GETTABLEKS                       R3 R3 K12 ["networkInterface"]
+       61 CALL                             R2 1 0
+       62 RETURN                           R0 0
 
-PROTO_5:
+PROTO_8:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+8]
+        3 LOADB                            R1 1
+        4 SETTABLEKS                       R1 R0 K0 ["isUnmounted"]
+        6 GETTABLEKS                       R1 R0 K1 ["searchGeneration"]
+        8 ADDK                             R1 R1 K2 [1]
+        9 SETTABLEKS                       R1 R0 K1 ["searchGeneration"]
+       11 RETURN                           R0 0
+
+PROTO_9:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R0 K1 ["state"]
         4 GETTABLEKS                       R3 R1 K2 ["Stylizer"]
@@ -390,7 +566,7 @@ PROTO_5:
       402 CALL                             R24 2 1
       403 SETTABLEKS                       R24 R23 K113 ["LoadingIndicator"]
       405 CALL                             R20 3 1
-      406 JUMP                             ; [+31]
+      406 JUMP                             ; [+36]
       407 GETUPVAL                         R20 2
       408 GETTABLEKS                       R20 R20 K26 ["createElement"]
       410 GETUPVAL                         R21 8
@@ -408,14 +584,19 @@ PROTO_5:
       427 SETTABLEKS                       R9 R22 K8 ["onOverrideAssetSelected"]
       429 GETTABLEKS                       R23 R0 K126 ["getOverrideAssetsFunc"]
       431 SETTABLEKS                       R23 R22 K124 ["getOverrideAssets"]
-      433 GETTABLEKS                       R23 R2 K22 ["filterID"]
-      435 SETTABLEKS                       R23 R22 K22 ["filterID"]
-      437 CALL                             R20 2 1
-      438 SETTABLEKS                       R20 R19 K38 ["ScrollingItems"]
-      440 CALL                             R16 3 -1
-      441 RETURN                           R16 -1
+      433 GETUPVAL                         R24 9
+      434 CALL                             R24 0 1
+      435 JUMPIFNOT                        R24 ; [+2]
+      436 LOADK                            R23 K127 [""]
+      437 JUMP                             ; [+2]
+      438 GETTABLEKS                       R23 R2 K22 ["filterID"]
+      440 SETTABLEKS                       R23 R22 K22 ["filterID"]
+      442 CALL                             R20 2 1
+      443 SETTABLEKS                       R20 R19 K38 ["ScrollingItems"]
+      445 CALL                             R16 3 -1
+      446 RETURN                           R16 -1
 
-PROTO_6:
+PROTO_10:
         0 MOVE                             R2 R0
         1 JUMPIF                           R2 ; [+2]
         2 NEWTABLE                         R2 0 0
@@ -440,20 +621,31 @@ PROTO_6:
        36 SETTABLEKS                       R3 R2 K8 ["screenFlowType"]
        38 RETURN                           R2 1
 
-PROTO_7:
-        0 GETUPVAL                         R6 0
-        1 GETUPVAL                         R7 1
-        2 MOVE                             R8 R0
-        3 MOVE                             R9 R1
-        4 MOVE                             R10 R2
-        5 MOVE                             R11 R3
-        6 MOVE                             R12 R4
-        7 MOVE                             R13 R5
-        8 CALL                             R7 6 -1
-        9 CALL                             R6 -1 0
-       10 RETURN                           R0 0
+PROTO_11:
+        0 GETUPVAL                         R8 0
+        1 GETUPVAL                         R9 1
+        2 MOVE                             R10 R0
+        3 MOVE                             R11 R1
+        4 MOVE                             R12 R2
+        5 MOVE                             R13 R3
+        6 MOVE                             R14 R4
+        7 MOVE                             R15 R5
+        8 MOVE                             R16 R6
+        9 MOVE                             R17 R7
+       10 CALL                             R9 8 -1
+       11 CALL                             R8 -1 0
+       12 RETURN                           R0 0
 
-PROTO_8:
+PROTO_12:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R1 1
+        2 GETUPVAL                         R2 2
+        3 GETTABLEKS                       R2 R2 K0 ["OVERRIDE_ASSET_ID"]
+        5 CALL                             R1 1 -1
+        6 CALL                             R0 -1 0
+        7 RETURN                           R0 0
+
+PROTO_13:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 MOVE                             R3 R0
@@ -461,7 +653,7 @@ PROTO_8:
         4 CALL                             R1 -1 0
         5 RETURN                           R0 0
 
-PROTO_9:
+PROTO_14:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 MOVE                             R3 R0
@@ -469,8 +661,8 @@ PROTO_9:
         4 CALL                             R1 -1 0
         5 RETURN                           R0 0
 
-PROTO_10:
-        0 DUPTABLE                         R1 K3 [{"getOverrideAssets", "getManageableGroups", "updateStore"}]
+PROTO_15:
+        0 DUPTABLE                         R1 K4 [{"getOverrideAssets", "clearOverrideAssetChange", "getManageableGroups", "updateStore"}]
         1 NEWCLOSURE                       R2 P0
         2 CAPTURE                          VAL R0
         3 CAPTURE                          UPVAL U0
@@ -478,12 +670,17 @@ PROTO_10:
         6 NEWCLOSURE                       R2 P1
         7 CAPTURE                          VAL R0
         8 CAPTURE                          UPVAL U1
-        9 SETTABLEKS                       R2 R1 K1 ["getManageableGroups"]
-       11 NEWCLOSURE                       R2 P2
-       12 CAPTURE                          VAL R0
-       13 CAPTURE                          UPVAL U2
-       14 SETTABLEKS                       R2 R1 K2 ["updateStore"]
-       16 RETURN                           R1 1
+        9 CAPTURE                          UPVAL U2
+       10 SETTABLEKS                       R2 R1 K1 ["clearOverrideAssetChange"]
+       12 NEWCLOSURE                       R2 P2
+       13 CAPTURE                          VAL R0
+       14 CAPTURE                          UPVAL U3
+       15 SETTABLEKS                       R2 R1 K2 ["getManageableGroups"]
+       17 NEWCLOSURE                       R2 P3
+       18 CAPTURE                          VAL R0
+       19 CAPTURE                          UPVAL U4
+       20 SETTABLEKS                       R2 R1 K3 ["updateStore"]
+       22 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -531,71 +728,102 @@ MAIN:
        74 GETTABLEKS                       R14 R9 K19 ["AssetConfigConstants"]
        76 CALL                             R13 1 1
        77 GETIMPORT                        R14 K5 [require]
-       79 GETTABLEKS                       R15 R1 K20 ["Framework"]
+       79 GETTABLEKS                       R15 R9 K20 ["debounce"]
        81 CALL                             R14 1 1
-       82 GETTABLEKS                       R15 R14 K21 ["UI"]
-       84 GETTABLEKS                       R16 R15 K22 ["DEPRECATED_TextInput"]
-       86 GETTABLEKS                       R17 R14 K23 ["ContextServices"]
-       88 GETTABLEKS                       R18 R17 K24 ["withContext"]
-       90 GETIMPORT                        R19 K5 [require]
-       92 GETTABLEKS                       R20 R0 K10 ["Src"]
-       94 GETTABLEKS                       R20 R20 K23 ["ContextServices"]
-       96 GETTABLEKS                       R20 R20 K25 ["NetworkContext"]
-       98 CALL                             R19 1 1
-       99 GETTABLEKS                       R20 R0 K10 ["Src"]
-      101 GETTABLEKS                       R20 R20 K26 ["Networking"]
-      103 GETTABLEKS                       R20 R20 K27 ["Requests"]
-      105 GETIMPORT                        R21 K5 [require]
-      107 GETTABLEKS                       R22 R20 K28 ["GetOverrideAssetRequest"]
-      109 CALL                             R21 1 1
-      110 GETIMPORT                        R22 K5 [require]
-      112 GETTABLEKS                       R23 R20 K29 ["GetAssetConfigManageableGroupsRequest"]
-      114 CALL                             R22 1 1
-      115 GETIMPORT                        R23 K5 [require]
-      117 GETTABLEKS                       R24 R0 K10 ["Src"]
-      119 GETTABLEKS                       R24 R24 K30 ["Actions"]
-      121 GETTABLEKS                       R24 R24 K31 ["UpdateAssetConfigStore"]
-      123 CALL                             R23 1 1
-      124 GETTABLEKS                       R24 R3 K32 ["PureComponent"]
-      126 LOADK                            R26 K33 ["OverrideAsset"]
-      127 NAMECALL                         R24 R24 K34 ["extend"]
-      129 CALL                             R24 2 1
-      130 DUPCLOSURE                       R25 K35 [PROTO_3]
-      131 CAPTURE                          VAL R12
-      132 SETTABLEKS                       R25 R24 K36 ["init"]
-      134 DUPCLOSURE                       R25 K37 [PROTO_4]
-      135 SETTABLEKS                       R25 R24 K38 ["didMount"]
-      137 DUPCLOSURE                       R25 K39 [PROTO_5]
-      138 CAPTURE                          VAL R11
-      139 CAPTURE                          VAL R13
-      140 CAPTURE                          VAL R3
-      141 CAPTURE                          VAL R10
-      142 CAPTURE                          VAL R8
-      143 CAPTURE                          VAL R16
-      144 CAPTURE                          VAL R2
-      145 CAPTURE                          VAL R5
-      146 CAPTURE                          VAL R7
-      147 SETTABLEKS                       R25 R24 K40 ["render"]
-      149 DUPCLOSURE                       R25 K41 [PROTO_6]
-      150 DUPCLOSURE                       R26 K42 [PROTO_10]
-      151 CAPTURE                          VAL R21
-      152 CAPTURE                          VAL R22
-      153 CAPTURE                          VAL R23
-      154 MOVE                             R27 R18
-      155 DUPTABLE                         R28 K46 [{"Stylizer", "Localization", "Network"}]
-      156 GETTABLEKS                       R29 R17 K43 ["Stylizer"]
-      158 SETTABLEKS                       R29 R28 K43 ["Stylizer"]
-      160 GETTABLEKS                       R29 R17 K44 ["Localization"]
-      162 SETTABLEKS                       R29 R28 K44 ["Localization"]
-      164 SETTABLEKS                       R19 R28 K45 ["Network"]
-      166 CALL                             R27 1 1
-      167 MOVE                             R28 R24
-      168 CALL                             R27 1 1
-      169 MOVE                             R24 R27
-      170 GETTABLEKS                       R27 R4 K47 ["connect"]
-      172 MOVE                             R28 R25
-      173 MOVE                             R29 R26
-      174 CALL                             R27 2 1
-      175 MOVE                             R28 R24
-      176 CALL                             R27 1 -1
-      177 RETURN                           R27 -1
+       82 GETIMPORT                        R15 K5 [require]
+       84 GETTABLEKS                       R16 R9 K21 ["parseAssetIdStringFromUrl"]
+       86 CALL                             R15 1 1
+       87 GETIMPORT                        R16 K5 [require]
+       89 GETTABLEKS                       R17 R0 K10 ["Src"]
+       91 GETTABLEKS                       R17 R17 K22 ["Flags"]
+       93 GETTABLEKS                       R17 R17 K23 ["getFFlagToolboxOverrideAssetServerSearch"]
+       95 CALL                             R16 1 1
+       96 GETIMPORT                        R17 K5 [require]
+       98 GETTABLEKS                       R18 R1 K24 ["Framework"]
+      100 CALL                             R17 1 1
+      101 GETTABLEKS                       R18 R17 K25 ["UI"]
+      103 GETTABLEKS                       R19 R18 K26 ["DEPRECATED_TextInput"]
+      105 GETTABLEKS                       R20 R17 K27 ["ContextServices"]
+      107 GETTABLEKS                       R21 R20 K28 ["withContext"]
+      109 GETIMPORT                        R22 K5 [require]
+      111 GETTABLEKS                       R23 R0 K10 ["Src"]
+      113 GETTABLEKS                       R23 R23 K27 ["ContextServices"]
+      115 GETTABLEKS                       R23 R23 K29 ["NetworkContext"]
+      117 CALL                             R22 1 1
+      118 GETTABLEKS                       R23 R0 K10 ["Src"]
+      120 GETTABLEKS                       R23 R23 K30 ["Networking"]
+      122 GETTABLEKS                       R23 R23 K31 ["Requests"]
+      124 GETIMPORT                        R24 K5 [require]
+      126 GETTABLEKS                       R25 R23 K32 ["GetOverrideAssetRequest"]
+      128 CALL                             R24 1 1
+      129 GETIMPORT                        R25 K5 [require]
+      131 GETTABLEKS                       R26 R23 K33 ["GetAssetConfigManageableGroupsRequest"]
+      133 CALL                             R25 1 1
+      134 GETIMPORT                        R26 K5 [require]
+      136 GETTABLEKS                       R27 R0 K10 ["Src"]
+      138 GETTABLEKS                       R27 R27 K34 ["Actions"]
+      140 GETTABLEKS                       R27 R27 K35 ["UpdateAssetConfigStore"]
+      142 CALL                             R26 1 1
+      143 GETIMPORT                        R27 K5 [require]
+      145 GETTABLEKS                       R28 R0 K10 ["Src"]
+      147 GETTABLEKS                       R28 R28 K34 ["Actions"]
+      149 GETTABLEKS                       R28 R28 K36 ["ClearChange"]
+      151 CALL                             R27 1 1
+      152 GETIMPORT                        R28 K38 [game]
+      154 LOADK                            R30 K39 ["ToolboxLiveSearchDebounceWait"]
+      155 NAMECALL                         R28 R28 K40 ["GetFastInt"]
+      157 CALL                             R28 2 1
+      158 GETTABLEKS                       R29 R3 K41 ["PureComponent"]
+      160 LOADK                            R31 K42 ["OverrideAsset"]
+      161 NAMECALL                         R29 R29 K43 ["extend"]
+      163 CALL                             R29 2 1
+      164 DUPCLOSURE                       R30 K44 [PROTO_6]
+      165 CAPTURE                          VAL R12
+      166 CAPTURE                          VAL R16
+      167 CAPTURE                          VAL R14
+      168 CAPTURE                          VAL R28
+      169 CAPTURE                          VAL R15
+      170 SETTABLEKS                       R30 R29 K45 ["init"]
+      172 DUPCLOSURE                       R30 K46 [PROTO_7]
+      173 CAPTURE                          VAL R16
+      174 SETTABLEKS                       R30 R29 K47 ["didMount"]
+      176 DUPCLOSURE                       R30 K48 [PROTO_8]
+      177 CAPTURE                          VAL R16
+      178 SETTABLEKS                       R30 R29 K49 ["willUnmount"]
+      180 DUPCLOSURE                       R30 K50 [PROTO_9]
+      181 CAPTURE                          VAL R11
+      182 CAPTURE                          VAL R13
+      183 CAPTURE                          VAL R3
+      184 CAPTURE                          VAL R10
+      185 CAPTURE                          VAL R8
+      186 CAPTURE                          VAL R19
+      187 CAPTURE                          VAL R2
+      188 CAPTURE                          VAL R5
+      189 CAPTURE                          VAL R7
+      190 CAPTURE                          VAL R16
+      191 SETTABLEKS                       R30 R29 K51 ["render"]
+      193 DUPCLOSURE                       R30 K52 [PROTO_10]
+      194 DUPCLOSURE                       R31 K53 [PROTO_15]
+      195 CAPTURE                          VAL R24
+      196 CAPTURE                          VAL R27
+      197 CAPTURE                          VAL R13
+      198 CAPTURE                          VAL R25
+      199 CAPTURE                          VAL R26
+      200 MOVE                             R32 R21
+      201 DUPTABLE                         R33 K57 [{"Stylizer", "Localization", "Network"}]
+      202 GETTABLEKS                       R34 R20 K54 ["Stylizer"]
+      204 SETTABLEKS                       R34 R33 K54 ["Stylizer"]
+      206 GETTABLEKS                       R34 R20 K55 ["Localization"]
+      208 SETTABLEKS                       R34 R33 K55 ["Localization"]
+      210 SETTABLEKS                       R22 R33 K56 ["Network"]
+      212 CALL                             R32 1 1
+      213 MOVE                             R33 R29
+      214 CALL                             R32 1 1
+      215 MOVE                             R29 R32
+      216 GETTABLEKS                       R32 R4 K58 ["connect"]
+      218 MOVE                             R33 R30
+      219 MOVE                             R34 R31
+      220 CALL                             R32 2 1
+      221 MOVE                             R33 R29
+      222 CALL                             R32 1 -1
+      223 RETURN                           R32 -1

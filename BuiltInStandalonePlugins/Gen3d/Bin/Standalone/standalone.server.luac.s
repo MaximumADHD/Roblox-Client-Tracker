@@ -15,87 +15,78 @@ MAIN:
        10 NAMECALL                         R1 R1 K7 ["FindFirstAncestor"]
        12 CALL                             R1 2 1
        13 GETIMPORT                        R2 K9 [require]
-       15 GETTABLEKS                       R3 R1 K10 ["Bin"]
-       17 GETTABLEKS                       R3 R3 K11 ["Common"]
-       19 GETTABLEKS                       R3 R3 K12 ["defineLuaFlags"]
-       21 CALL                             R2 1 1
-       22 GETTABLEKS                       R3 R2 K13 ["getFFlagEnableTextureGenStudio"]
-       24 CALL                             R3 0 1
-       25 JUMPIF                           R3 ; [+1]
-       26 RETURN                           R0 0
-       27 GETIMPORT                        R3 K9 [require]
-       29 GETTABLEKS                       R4 R1 K14 ["Packages"]
-       31 GETTABLEKS                       R4 R4 K15 ["TestLoader"]
-       33 CALL                             R3 1 1
-       34 GETTABLEKS                       R4 R3 K16 ["isCli"]
-       36 CALL                             R4 0 1
-       37 JUMPIFNOT                        R4 ; [+5]
-       38 GETIMPORT                        R4 K18 [error]
-       40 LOADK                            R5 K19 ["roblox-cli should not be loading standalone plugins"]
-       41 CALL                             R4 1 0
-       42 RETURN                           R0 0
-       43 GETIMPORT                        R4 K9 [require]
-       45 GETTABLEKS                       R5 R1 K10 ["Bin"]
-       47 GETTABLEKS                       R5 R5 K11 ["Common"]
-       49 GETTABLEKS                       R5 R5 K20 ["pluginType"]
-       51 CALL                             R4 1 1
-       52 GETTABLEKS                       R5 R4 K21 ["get"]
-       54 CALL                             R5 0 1
-       55 GETTABLEKS                       R6 R4 K22 ["Standalone"]
-       57 JUMPIFEQ                         R5 R6 ; [+2]
-       59 RETURN                           R0 0
-       60 LOADK                            R7 K23 ["Gen3dLoaded"]
-       61 LOADK                            R8 K24 ["true"]
-       62 NAMECALL                         R5 R0 K25 ["SetItem"]
-       64 CALL                             R5 3 0
-       65 GETIMPORT                        R5 K27 [plugin]
-       67 LOADK                            R7 K28 ["Opened"]
-       68 NAMECALL                         R5 R5 K29 ["Invoke"]
-       70 CALL                             R5 2 0
-       71 GETIMPORT                        R5 K9 [require]
-       73 GETTABLEKS                       R6 R1 K10 ["Bin"]
-       75 GETTABLEKS                       R6 R6 K11 ["Common"]
-       77 GETTABLEKS                       R6 R6 K30 ["StudioNetworking"]
-       79 CALL                             R5 1 1
-       80 GETTABLEKS                       R6 R5 K31 ["create"]
-       82 DUPTABLE                         R7 K37 [{["plugin"], ["isGuest"] = True, ["isHost"] = False, ["useSuspendOverride"] = True}]
-       83 GETIMPORT                        R8 K27 [plugin]
-       85 SETTABLEKS                       R8 R7 K26 ["plugin"]
-       87 CALL                             R6 1 0
-       88 GETIMPORT                        R6 K27 [plugin]
-       90 GETTABLEKS                       R6 R6 K38 ["Unloading"]
-       92 DUPCLOSURE                       R8 K39 [PROTO_0]
-       93 CAPTURE                          VAL R5
-       94 NAMECALL                         R6 R6 K40 ["Connect"]
-       96 CALL                             R6 2 0
-       97 GETIMPORT                        R6 K9 [require]
-       99 GETTABLEKS                       R7 R1 K41 ["Src"]
-      101 GETTABLEKS                       R7 R7 K42 ["Guest"]
-      103 GETTABLEKS                       R7 R7 K43 ["GuestEnvironmentStore"]
-      105 CALL                             R6 1 1
-      106 GETIMPORT                        R7 K9 [require]
-      108 GETTABLEKS                       R8 R1 K41 ["Src"]
-      110 GETTABLEKS                       R8 R8 K42 ["Guest"]
-      112 GETTABLEKS                       R8 R8 K44 ["createStudioEnvironment"]
-      114 CALL                             R7 1 1
-      115 MOVE                             R8 R7
-      116 GETIMPORT                        R9 K27 [plugin]
-      118 CALL                             R8 1 1
-      119 GETTABLEKS                       R9 R6 K45 ["set"]
-      121 MOVE                             R10 R8
-      122 CALL                             R9 1 0
-      123 GETIMPORT                        R9 K9 [require]
-      125 GETTABLEKS                       R10 R1 K10 ["Bin"]
-      127 GETTABLEKS                       R10 R10 K11 ["Common"]
-      129 GETTABLEKS                       R10 R10 K46 ["setup"]
-      131 CALL                             R9 1 1
-      132 GETIMPORT                        R10 K9 [require]
-      134 GETTABLEKS                       R11 R1 K10 ["Bin"]
-      136 GETTABLEKS                       R11 R11 K11 ["Common"]
-      138 GETTABLEKS                       R11 R11 K47 ["setupMain"]
-      140 CALL                             R10 1 1
-      141 MOVE                             R11 R9
-      142 GETIMPORT                        R12 K27 [plugin]
-      144 MOVE                             R13 R10
-      145 CALL                             R11 2 0
-      146 RETURN                           R0 0
+       15 GETTABLEKS                       R3 R1 K10 ["Packages"]
+       17 GETTABLEKS                       R3 R3 K11 ["TestLoader"]
+       19 CALL                             R2 1 1
+       20 GETTABLEKS                       R3 R2 K12 ["isCli"]
+       22 CALL                             R3 0 1
+       23 JUMPIFNOT                        R3 ; [+5]
+       24 GETIMPORT                        R3 K14 [error]
+       26 LOADK                            R4 K15 ["roblox-cli should not be loading standalone plugins"]
+       27 CALL                             R3 1 0
+       28 RETURN                           R0 0
+       29 GETIMPORT                        R3 K9 [require]
+       31 GETTABLEKS                       R4 R1 K16 ["Bin"]
+       33 GETTABLEKS                       R4 R4 K17 ["Common"]
+       35 GETTABLEKS                       R4 R4 K18 ["pluginType"]
+       37 CALL                             R3 1 1
+       38 GETTABLEKS                       R4 R3 K19 ["get"]
+       40 CALL                             R4 0 1
+       41 GETTABLEKS                       R5 R3 K20 ["Standalone"]
+       43 JUMPIFEQ                         R4 R5 ; [+2]
+       45 RETURN                           R0 0
+       46 LOADK                            R6 K21 ["Gen3dLoaded"]
+       47 LOADK                            R7 K22 ["true"]
+       48 NAMECALL                         R4 R0 K23 ["SetItem"]
+       50 CALL                             R4 3 0
+       51 GETIMPORT                        R4 K25 [plugin]
+       53 LOADK                            R6 K26 ["Opened"]
+       54 NAMECALL                         R4 R4 K27 ["Invoke"]
+       56 CALL                             R4 2 0
+       57 GETIMPORT                        R4 K9 [require]
+       59 GETTABLEKS                       R5 R1 K16 ["Bin"]
+       61 GETTABLEKS                       R5 R5 K17 ["Common"]
+       63 GETTABLEKS                       R5 R5 K28 ["StudioNetworking"]
+       65 CALL                             R4 1 1
+       66 GETTABLEKS                       R5 R4 K29 ["create"]
+       68 DUPTABLE                         R6 K35 [{["plugin"], ["isGuest"] = True, ["isHost"] = False, ["useSuspendOverride"] = True}]
+       69 GETIMPORT                        R7 K25 [plugin]
+       71 SETTABLEKS                       R7 R6 K24 ["plugin"]
+       73 CALL                             R5 1 0
+       74 GETIMPORT                        R5 K25 [plugin]
+       76 GETTABLEKS                       R5 R5 K36 ["Unloading"]
+       78 DUPCLOSURE                       R7 K37 [PROTO_0]
+       79 CAPTURE                          VAL R4
+       80 NAMECALL                         R5 R5 K38 ["Connect"]
+       82 CALL                             R5 2 0
+       83 GETIMPORT                        R5 K9 [require]
+       85 GETTABLEKS                       R6 R1 K39 ["Src"]
+       87 GETTABLEKS                       R6 R6 K40 ["Guest"]
+       89 GETTABLEKS                       R6 R6 K41 ["GuestEnvironmentStore"]
+       91 CALL                             R5 1 1
+       92 GETIMPORT                        R6 K9 [require]
+       94 GETTABLEKS                       R7 R1 K39 ["Src"]
+       96 GETTABLEKS                       R7 R7 K40 ["Guest"]
+       98 GETTABLEKS                       R7 R7 K42 ["createStudioEnvironment"]
+      100 CALL                             R6 1 1
+      101 MOVE                             R7 R6
+      102 GETIMPORT                        R8 K25 [plugin]
+      104 CALL                             R7 1 1
+      105 GETTABLEKS                       R8 R5 K43 ["set"]
+      107 MOVE                             R9 R7
+      108 CALL                             R8 1 0
+      109 GETIMPORT                        R8 K9 [require]
+      111 GETTABLEKS                       R9 R1 K16 ["Bin"]
+      113 GETTABLEKS                       R9 R9 K17 ["Common"]
+      115 GETTABLEKS                       R9 R9 K44 ["setup"]
+      117 CALL                             R8 1 1
+      118 GETIMPORT                        R9 K9 [require]
+      120 GETTABLEKS                       R10 R1 K16 ["Bin"]
+      122 GETTABLEKS                       R10 R10 K17 ["Common"]
+      124 GETTABLEKS                       R10 R10 K45 ["setupMain"]
+      126 CALL                             R9 1 1
+      127 MOVE                             R10 R8
+      128 GETIMPORT                        R11 K25 [plugin]
+      130 MOVE                             R12 R9
+      131 CALL                             R10 2 0
+      132 RETURN                           R0 0

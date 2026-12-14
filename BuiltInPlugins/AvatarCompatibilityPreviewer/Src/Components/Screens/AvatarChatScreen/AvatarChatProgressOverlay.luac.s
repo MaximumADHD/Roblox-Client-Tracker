@@ -33,10 +33,10 @@ PROTO_1:
        35 RETURN                           R0 1
 
 PROTO_2:
-        0 DUPTABLE                         R3 K7 [{[1] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
-        1 SETTABLEKS                       R0 R3 K4 ["text"]
-        3 SETTABLEKS                       R1 R3 K5 ["variant"]
-        5 SETTABLEKS                       R2 R3 K6 ["onActivated"]
+        0 DUPTABLE                         R3 K8 [{[1] = , ["inputDelay"] = , ["isDisabled"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
+        1 SETTABLEKS                       R0 R3 K5 ["text"]
+        3 SETTABLEKS                       R1 R3 K6 ["variant"]
+        5 SETTABLEKS                       R2 R3 K7 ["onActivated"]
         7 RETURN                           R3 1
 
 PROTO_3:
@@ -507,21 +507,21 @@ PROTO_11:
       408 GETUPVAL                         R29 17
       409 GETTABLEKS                       R29 R29 K105 ["Alert"]
       411 GETTABLEKS                       R30 R0 K76 ["onCancel"]
-      413 DUPTABLE                         R27 K112 [{["icon"] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
+      413 DUPTABLE                         R27 K113 [{["icon"] = , ["inputDelay"] = , ["isDisabled"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
       414 SETTABLEKS                       R28 R27 K93 ["text"]
-      416 SETTABLEKS                       R29 R27 K110 ["variant"]
-      418 SETTABLEKS                       R30 R27 K111 ["onActivated"]
+      416 SETTABLEKS                       R29 R27 K111 ["variant"]
+      418 SETTABLEKS                       R30 R27 K112 ["onActivated"]
       420 LOADK                            R31 K103 ["AvatarScreen"]
-      421 LOADK                            R32 K113 ["CancelPromptNo"]
+      421 LOADK                            R32 K114 ["CancelPromptNo"]
       422 NAMECALL                         R29 R1 K61 ["getText"]
       424 CALL                             R29 3 1
       425 GETUPVAL                         R30 17
-      426 GETTABLEKS                       R30 R30 K114 ["Standard"]
+      426 GETTABLEKS                       R30 R30 K115 ["Standard"]
       428 GETTABLEKS                       R31 R4 K90 ["disable"]
-      430 DUPTABLE                         R28 K112 [{["icon"] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
+      430 DUPTABLE                         R28 K113 [{["icon"] = , ["inputDelay"] = , ["isDisabled"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
       431 SETTABLEKS                       R29 R28 K93 ["text"]
-      433 SETTABLEKS                       R30 R28 K110 ["variant"]
-      435 SETTABLEKS                       R31 R28 K111 ["onActivated"]
+      433 SETTABLEKS                       R30 R28 K111 ["variant"]
+      435 SETTABLEKS                       R31 R28 K112 ["onActivated"]
       437 SETLIST                          R26 R27 2 [1]
       439 SETTABLEKS                       R26 R25 K101 ["actions"]
       441 CALL                             R23 2 1
@@ -535,17 +535,17 @@ PROTO_11:
       453 GETUPVAL                         R19 6
       454 GETTABLEKS                       R19 R19 K10 ["createElement"]
       456 GETUPVAL                         R20 18
-      457 DUPTABLE                         R21 K115 [{"LayoutOrder", "text", "onActivated"}]
+      457 DUPTABLE                         R21 K116 [{"LayoutOrder", "text", "onActivated"}]
       458 MOVE                             R22 R2
       459 CALL                             R22 0 1
       460 SETTABLEKS                       R22 R21 K56 ["LayoutOrder"]
       462 LOADK                            R24 K59 ["AvatarChatScreen"]
-      463 LOADK                            R25 K116 ["ButtonBackToChat"]
+      463 LOADK                            R25 K117 ["ButtonBackToChat"]
       464 NAMECALL                         R22 R1 K61 ["getText"]
       466 CALL                             R22 3 1
       467 SETTABLEKS                       R22 R21 K93 ["text"]
       469 GETTABLEKS                       R22 R0 K76 ["onCancel"]
-      471 SETTABLEKS                       R22 R21 K111 ["onActivated"]
+      471 SETTABLEKS                       R22 R21 K112 ["onActivated"]
       473 CALL                             R19 2 1
       474 JUMP                             ; [+1]
       475 LOADNIL                          R19

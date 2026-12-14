@@ -279,20 +279,20 @@ MAIN:
        41 GETTABLEKS                       R6 R6 K12 ["Item"]
        43 CALL                             R5 1 1
        44 GETIMPORT                        R6 K5 [require]
-       46 GETTABLEKS                       R7 R0 K13 ["Src"]
-       48 GETTABLEKS                       R7 R7 K14 ["Types"]
+       46 GETTABLEKS                       R7 R0 K6 ["Packages"]
+       48 GETTABLEKS                       R7 R7 K13 ["TerrainPalette"]
        50 CALL                             R6 1 1
-       51 GETTABLEKS                       R7 R4 K15 ["Contexts"]
-       53 GETTABLEKS                       R7 R7 K16 ["Localization"]
-       55 GETTABLEKS                       R8 R1 K17 ["Text"]
-       57 GETTABLEKS                       R9 R1 K18 ["View"]
-       59 GETTABLEKS                       R10 R3 K19 ["createNextOrder"]
-       61 GETTABLEKS                       R11 R3 K20 ["useEventCallback"]
-       63 DUPCLOSURE                       R12 K21 [PROTO_0]
+       51 GETTABLEKS                       R7 R4 K14 ["Contexts"]
+       53 GETTABLEKS                       R7 R7 K15 ["Localization"]
+       55 GETTABLEKS                       R8 R1 K16 ["Text"]
+       57 GETTABLEKS                       R9 R1 K17 ["View"]
+       59 GETTABLEKS                       R10 R3 K18 ["createNextOrder"]
+       61 GETTABLEKS                       R11 R3 K19 ["useEventCallback"]
+       63 DUPCLOSURE                       R12 K20 [PROTO_0]
        64 CAPTURE                          VAL R1
        65 CAPTURE                          VAL R2
        66 CAPTURE                          VAL R8
-       67 DUPCLOSURE                       R13 K22 [PROTO_6]
+       67 DUPCLOSURE                       R13 K21 [PROTO_6]
        68 CAPTURE                          VAL R2
        69 CAPTURE                          VAL R7
        70 CAPTURE                          VAL R1

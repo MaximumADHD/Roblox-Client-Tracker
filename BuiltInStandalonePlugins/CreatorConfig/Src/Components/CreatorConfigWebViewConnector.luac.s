@@ -795,18 +795,15 @@ PROTO_22:
        15 NAMECALL                         R1 R1 K7 ["OnInvoke"]
        17 CALL                             R1 3 1
        18 SETTABLEKS                       R1 R0 K8 ["idsUpdatedConnection"]
-       20 GETUPVAL                         R1 0
-       21 CALL                             R1 0 1
-       22 JUMPIFNOT                        R1 ; [+14]
-       23 NAMECALL                         R1 R0 K9 ["getStaticTranslationStrings"]
-       25 CALL                             R1 1 1
-       26 SETTABLEKS                       R1 R0 K10 ["translationStrings"]
-       28 NAMECALL                         R1 R0 K11 ["getEventHandlers"]
-       30 CALL                             R1 1 1
-       31 SETTABLEKS                       R1 R0 K12 ["eventHandlers"]
-       33 NEWTABLE                         R1 0 0
-       35 SETTABLEKS                       R1 R0 K13 ["pendingPublishes"]
-       37 RETURN                           R0 0
+       20 NAMECALL                         R1 R0 K9 ["getStaticTranslationStrings"]
+       22 CALL                             R1 1 1
+       23 SETTABLEKS                       R1 R0 K10 ["translationStrings"]
+       25 NAMECALL                         R1 R0 K11 ["getEventHandlers"]
+       27 CALL                             R1 1 1
+       28 SETTABLEKS                       R1 R0 K12 ["eventHandlers"]
+       30 NEWTABLE                         R1 0 0
+       32 SETTABLEKS                       R1 R0 K13 ["pendingPublishes"]
+       34 RETURN                           R0 0
 
 PROTO_23:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -908,55 +905,48 @@ MAIN:
        85 LOADK                            R16 K28 ["ContentProvider"]
        86 NAMECALL                         R14 R14 K11 ["GetService"]
        88 CALL                             R14 2 1
-       89 GETIMPORT                        R15 K5 [require]
-       91 GETTABLEKS                       R16 R0 K29 ["Bin"]
-       93 GETTABLEKS                       R16 R16 K30 ["Common"]
-       95 GETTABLEKS                       R16 R16 K31 ["defineLuaFlags"]
-       97 CALL                             R15 1 1
-       98 GETTABLEKS                       R16 R15 K32 ["getFFlagCreatorConfigStudioPublishWorkflow"]
-      100 GETTABLEKS                       R17 R5 K16 ["Util"]
-      102 GETTABLEKS                       R17 R17 K33 ["StudioUri"]
-      104 GETTABLEKS                       R18 R17 K34 ["fromWidget"]
-      106 LOADK                            R19 K2 ["CreatorConfig"]
-      107 LOADK                            R20 K35 ["PublishDialog"]
-      108 CALL                             R18 2 1
-      109 GETTABLEKS                       R19 R17 K34 ["fromWidget"]
-      111 LOADK                            R20 K2 ["CreatorConfig"]
-      112 LOADK                            R21 K36 ["PublishAsDialog"]
-      113 CALL                             R19 2 1
-      114 GETTABLEKS                       R20 R17 K34 ["fromWidget"]
-      116 LOADK                            R21 K2 ["CreatorConfig"]
-      117 LOADK                            R22 K37 ["CancelPublishDialog"]
-      118 CALL                             R20 2 1
-      119 DUPTABLE                         R21 K46 [{["unknown"] = "Unknown", ["timeout"] = "Timeout", ["ongoingPublish"] = "OngoingPublish", ["emptyDraft"] = "EmptyDraft"}]
-      120 DUPCLOSURE                       R22 K47 [PROTO_0]
-      121 CAPTURE                          VAL R14
-      122 DUPCLOSURE                       R23 K48 [PROTO_1]
-      123 CAPTURE                          VAL R14
-      124 SETTABLEKS                       R23 R13 K49 ["getConfigUrl"]
-      126 DUPCLOSURE                       R23 K50 [PROTO_2]
-      127 SETTABLEKS                       R23 R13 K51 ["getStaticTranslationStrings"]
-      129 DUPCLOSURE                       R23 K52 [PROTO_17]
-      130 CAPTURE                          VAL R1
-      131 CAPTURE                          VAL R18
-      132 CAPTURE                          VAL R20
-      133 CAPTURE                          VAL R11
-      134 CAPTURE                          VAL R12
-      135 CAPTURE                          VAL R21
-      136 CAPTURE                          VAL R19
-      137 SETTABLEKS                       R23 R13 K53 ["getEventHandlers"]
-      139 DUPCLOSURE                       R23 K54 [PROTO_20]
-      140 CAPTURE                          VAL R2
-      141 CAPTURE                          VAL R7
-      142 SETTABLEKS                       R23 R13 K55 ["requestPublish"]
-      144 DUPCLOSURE                       R23 K56 [PROTO_22]
-      145 CAPTURE                          VAL R16
-      146 SETTABLEKS                       R23 R13 K57 ["init"]
-      148 DUPCLOSURE                       R23 K58 [PROTO_23]
-      149 CAPTURE                          VAL R4
-      150 CAPTURE                          VAL R9
-      151 CAPTURE                          VAL R10
-      152 SETTABLEKS                       R23 R13 K59 ["render"]
-      154 DUPCLOSURE                       R23 K60 [PROTO_24]
-      155 SETTABLEKS                       R23 R13 K61 ["willUnmount"]
-      157 RETURN                           R13 1
+       89 GETTABLEKS                       R15 R5 K16 ["Util"]
+       91 GETTABLEKS                       R15 R15 K29 ["StudioUri"]
+       93 GETTABLEKS                       R16 R15 K30 ["fromWidget"]
+       95 LOADK                            R17 K2 ["CreatorConfig"]
+       96 LOADK                            R18 K31 ["PublishDialog"]
+       97 CALL                             R16 2 1
+       98 GETTABLEKS                       R17 R15 K30 ["fromWidget"]
+      100 LOADK                            R18 K2 ["CreatorConfig"]
+      101 LOADK                            R19 K32 ["PublishAsDialog"]
+      102 CALL                             R17 2 1
+      103 GETTABLEKS                       R18 R15 K30 ["fromWidget"]
+      105 LOADK                            R19 K2 ["CreatorConfig"]
+      106 LOADK                            R20 K33 ["CancelPublishDialog"]
+      107 CALL                             R18 2 1
+      108 DUPTABLE                         R19 K42 [{["unknown"] = "Unknown", ["timeout"] = "Timeout", ["ongoingPublish"] = "OngoingPublish", ["emptyDraft"] = "EmptyDraft"}]
+      109 DUPCLOSURE                       R20 K43 [PROTO_0]
+      110 CAPTURE                          VAL R14
+      111 DUPCLOSURE                       R21 K44 [PROTO_1]
+      112 CAPTURE                          VAL R14
+      113 SETTABLEKS                       R21 R13 K45 ["getConfigUrl"]
+      115 DUPCLOSURE                       R21 K46 [PROTO_2]
+      116 SETTABLEKS                       R21 R13 K47 ["getStaticTranslationStrings"]
+      118 DUPCLOSURE                       R21 K48 [PROTO_17]
+      119 CAPTURE                          VAL R1
+      120 CAPTURE                          VAL R16
+      121 CAPTURE                          VAL R18
+      122 CAPTURE                          VAL R11
+      123 CAPTURE                          VAL R12
+      124 CAPTURE                          VAL R19
+      125 CAPTURE                          VAL R17
+      126 SETTABLEKS                       R21 R13 K49 ["getEventHandlers"]
+      128 DUPCLOSURE                       R21 K50 [PROTO_20]
+      129 CAPTURE                          VAL R2
+      130 CAPTURE                          VAL R7
+      131 SETTABLEKS                       R21 R13 K51 ["requestPublish"]
+      133 DUPCLOSURE                       R21 K52 [PROTO_22]
+      134 SETTABLEKS                       R21 R13 K53 ["init"]
+      136 DUPCLOSURE                       R21 K54 [PROTO_23]
+      137 CAPTURE                          VAL R4
+      138 CAPTURE                          VAL R9
+      139 CAPTURE                          VAL R10
+      140 SETTABLEKS                       R21 R13 K55 ["render"]
+      142 DUPCLOSURE                       R21 K56 [PROTO_24]
+      143 SETTABLEKS                       R21 R13 K57 ["willUnmount"]
+      145 RETURN                           R13 1

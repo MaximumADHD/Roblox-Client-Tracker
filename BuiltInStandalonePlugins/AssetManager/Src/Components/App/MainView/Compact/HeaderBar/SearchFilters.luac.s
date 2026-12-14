@@ -153,46 +153,46 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K9 ["React"]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K10 ["Framework"]
+       23 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K8 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K11 ["Foundation"]
+       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K5 [require]
-       37 GETTABLEKS                       R6 R0 K8 ["Packages"]
-       39 GETTABLEKS                       R6 R6 K12 ["Dash"]
+       37 GETTABLEKS                       R6 R0 K11 ["Src"]
+       39 GETTABLEKS                       R6 R6 K12 ["Types"]
        41 CALL                             R5 1 1
        42 GETTABLEKS                       R6 R3 K13 ["ContextServices"]
        44 GETTABLEKS                       R7 R6 K14 ["Localization"]
        46 GETIMPORT                        R8 K5 [require]
-       48 GETTABLEKS                       R9 R0 K6 ["Src"]
+       48 GETTABLEKS                       R9 R0 K11 ["Src"]
        50 GETTABLEKS                       R9 R9 K15 ["Controllers"]
        52 GETTABLEKS                       R9 R9 K16 ["SearchController"]
        54 CALL                             R8 1 1
        55 GETIMPORT                        R9 K5 [require]
-       57 GETTABLEKS                       R10 R0 K6 ["Src"]
+       57 GETTABLEKS                       R10 R0 K11 ["Src"]
        59 GETTABLEKS                       R10 R10 K17 ["Hooks"]
        61 GETTABLEKS                       R10 R10 K18 ["useSearchFilters"]
        63 CALL                             R9 1 1
        64 DUPCLOSURE                       R10 K19 [PROTO_1]
        65 CAPTURE                          VAL R7
        66 CAPTURE                          VAL R8
-       67 CAPTURE                          VAL R2
-       68 CAPTURE                          VAL R4
+       67 CAPTURE                          VAL R4
+       68 CAPTURE                          VAL R2
        69 DUPCLOSURE                       R11 K20 [PROTO_6]
        70 CAPTURE                          VAL R9
-       71 CAPTURE                          VAL R2
-       72 CAPTURE                          VAL R5
-       73 CAPTURE                          VAL R4
+       71 CAPTURE                          VAL R4
+       72 CAPTURE                          VAL R1
+       73 CAPTURE                          VAL R2
        74 CAPTURE                          VAL R10
        75 RETURN                           R11 1

@@ -76,390 +76,437 @@ MAIN:
         8 LOADK                            R5 K2 ["user.advanced:read"]
         9 LOADK                            R6 K3 ["user.social:read"]
        10 SETLIST                          R4 R5 2 [1]
-       12 CALL                             R2 2 1
-       13 MOVE                             R3 R0
-       14 LOADK                            R4 K4 ["inventory"]
-       15 NEWTABLE                         R5 0 1
-       17 LOADK                            R6 K5 ["user.inventory-item:read"]
-       18 SETLIST                          R5 R6 1 [1]
-       20 CALL                             R3 2 1
-       21 MOVE                             R4 R0
-       22 LOADK                            R5 K6 ["saves"]
-       23 NEWTABLE                         R6 0 1
-       25 LOADK                            R7 K7 ["creator-store-save:read"]
-       26 SETLIST                          R6 R7 1 [1]
-       28 NEWTABLE                         R7 0 1
-       30 LOADK                            R8 K8 ["creator-store-save:write"]
-       31 SETLIST                          R7 R8 1 [1]
-       33 CALL                             R4 3 1
-       34 MOVE                             R5 R0
-       35 LOADK                            R6 K9 ["billing"]
-       36 NEWTABLE                         R7 0 1
-       38 LOADK                            R8 K10 ["ad.billing:read"]
-       39 SETLIST                          R7 R8 1 [1]
-       41 CALL                             R5 2 1
-       42 SETLIST                          R1 R2 4 [1]
-       44 NEWTABLE                         R2 0 1
-       46 MOVE                             R3 R0
-       47 LOADK                            R4 K11 ["ucreate"]
-       48 LOADNIL                          R5
-       49 NEWTABLE                         R6 0 1
-       51 LOADK                            R7 K12 ["universe:create"]
-       52 SETLIST                          R6 R7 1 [1]
-       54 DUPTABLE                         R7 K15 [{["isNew"] = True}]
-       55 CALL                             R3 4 1
-       56 SETLIST                          R2 R3 1 [1]
-       58 NEWTABLE                         R3 0 2
-       60 MOVE                             R4 R0
-       61 LOADK                            R5 K16 ["gmembers"]
-       62 NEWTABLE                         R6 0 1
-       64 LOADK                            R7 K17 ["group:read"]
-       65 SETLIST                          R6 R7 1 [1]
-       67 NEWTABLE                         R7 0 1
-       69 LOADK                            R8 K18 ["group:write"]
-       70 SETLIST                          R7 R8 1 [1]
-       72 CALL                             R4 3 1
-       73 MOVE                             R5 R0
-       74 LOADK                            R6 K19 ["gforums"]
-       75 NEWTABLE                         R7 0 1
-       77 LOADK                            R8 K20 ["group-forum:read"]
-       78 SETLIST                          R7 R8 1 [1]
-       80 CALL                             R5 2 1
-       81 SETLIST                          R3 R4 2 [1]
-       83 NEWTABLE                         R4 0 2
-       85 MOVE                             R5 R0
-       86 LOADK                            R6 K21 ["assets"]
-       87 NEWTABLE                         R7 0 1
-       89 LOADK                            R8 K22 ["asset:read"]
-       90 SETLIST                          R7 R8 1 [1]
-       92 NEWTABLE                         R8 0 1
-       94 LOADK                            R9 K23 ["asset:write"]
-       95 SETLIST                          R8 R9 1 [1]
-       97 CALL                             R5 3 1
-       98 MOVE                             R6 R0
-       99 LOADK                            R7 K24 ["assetperms"]
-      100 LOADNIL                          R8
-      101 NEWTABLE                         R9 0 1
-      103 LOADK                            R10 K25 ["asset-permissions:write"]
-      104 SETLIST                          R9 R10 1 [1]
-      106 CALL                             R6 3 1
-      107 SETLIST                          R4 R5 2 [1]
-      109 NEWTABLE                         R5 0 2
-      111 MOVE                             R6 R0
-      112 LOADK                            R7 K26 ["listings"]
-      113 NEWTABLE                         R8 0 1
-      115 LOADK                            R9 K27 ["creator-store-product:read"]
-      116 SETLIST                          R8 R9 1 [1]
-      118 NEWTABLE                         R9 0 1
-      120 LOADK                            R10 K28 ["creator-store-product:write"]
-      121 SETLIST                          R9 R10 1 [1]
-      123 CALL                             R6 3 1
-      124 MOVE                             R7 R0
-      125 LOADK                            R8 K29 ["ads"]
-      126 NEWTABLE                         R9 0 1
-      128 LOADK                            R10 K30 ["ad.campaign:read"]
-      129 SETLIST                          R9 R10 1 [1]
-      131 NEWTABLE                         R10 0 1
-      133 LOADK                            R11 K31 ["ad.campaign:write"]
-      134 SETLIST                          R10 R11 1 [1]
-      136 CALL                             R7 3 1
-      137 SETLIST                          R5 R6 2 [1]
-      139 NEWTABLE                         R6 0 4
-      141 LOADK                            R7 K32 ["Experience"]
-      142 LOADK                            R8 K33 ["Data"]
-      143 LOADK                            R9 K34 ["Monetization"]
-      144 LOADK                            R10 K35 ["Players"]
-      145 SETLIST                          R6 R7 4 [1]
-      147 DUPCLOSURE                       R7 K36 [PROTO_1]
-      148 CAPTURE                          VAL R0
-      149 NEWTABLE                         R8 0 21
-      151 NEWTABLE                         R10 0 1
-      153 LOADK                            R11 K37 ["universe:read"]
-      154 SETLIST                          R10 R11 1 [1]
-      156 NEWTABLE                         R11 0 1
-      158 LOADK                            R12 K38 ["universe:write"]
-      159 SETLIST                          R11 R12 1 [1]
-      161 MOVE                             R12 R0
-      162 LOADK                            R13 K39 ["config"]
-      163 MOVE                             R14 R10
-      164 MOVE                             R15 R11
-      165 DUPTABLE                         R16 K41 [{["section"] = "Experience"}]
-      166 CALL                             R12 4 1
-      167 MOVE                             R9 R12
-      168 NEWTABLE                         R11 0 1
-      170 LOADK                            R12 K42 ["universe.place:read"]
-      171 SETLIST                          R11 R12 1 [1]
-      173 NEWTABLE                         R12 0 1
-      175 LOADK                            R13 K43 ["universe.place:write"]
-      176 SETLIST                          R12 R13 1 [1]
-      178 MOVE                             R13 R0
-      179 LOADK                            R14 K44 ["places"]
-      180 MOVE                             R15 R11
-      181 MOVE                             R16 R12
-      182 DUPTABLE                         R17 K41 [{["section"] = "Experience"}]
-      183 CALL                             R13 4 1
-      184 MOVE                             R10 R13
-      185 NEWTABLE                         R12 0 1
-      187 LOADK                            R13 K45 ["universe.place.instance:read"]
-      188 SETLIST                          R12 R13 1 [1]
-      190 NEWTABLE                         R13 0 1
-      192 LOADK                            R14 K46 ["universe.place.instance:write"]
-      193 SETLIST                          R13 R14 1 [1]
-      195 MOVE                             R14 R0
-      196 LOADK                            R15 K47 ["instances"]
-      197 MOVE                             R16 R12
-      198 MOVE                             R17 R13
-      199 DUPTABLE                         R18 K41 [{["section"] = "Experience"}]
-      200 CALL                             R14 4 1
-      201 MOVE                             R11 R14
-      202 NEWTABLE                         R13 0 1
-      204 LOADK                            R14 K48 ["universe-places:write"]
-      205 SETLIST                          R13 R14 1 [1]
-      207 MOVE                             R14 R0
-      208 LOADK                            R15 K49 ["publish"]
-      209 LOADNIL                          R16
-      210 MOVE                             R17 R13
-      211 DUPTABLE                         R18 K41 [{["section"] = "Experience"}]
-      212 CALL                             R14 4 1
-      213 MOVE                             R12 R14
-      214 NEWTABLE                         R14 0 1
-      216 LOADK                            R15 K50 ["universe.thumbnail:read"]
-      217 SETLIST                          R14 R15 1 [1]
-      219 NEWTABLE                         R15 0 1
-      221 LOADK                            R16 K51 ["universe.thumbnail:write"]
-      222 SETLIST                          R15 R16 1 [1]
-      224 MOVE                             R16 R0
-      225 LOADK                            R17 K52 ["thumbs"]
-      226 MOVE                             R18 R14
-      227 MOVE                             R19 R15
-      228 DUPTABLE                         R20 K41 [{["section"] = "Experience"}]
-      229 CALL                             R16 4 1
-      230 MOVE                             R13 R16
-      231 NEWTABLE                         R15 0 1
-      233 LOADK                            R16 K53 ["universe.analytics:read"]
-      234 SETLIST                          R15 R16 1 [1]
-      236 MOVE                             R16 R0
-      237 LOADK                            R17 K54 ["analytics"]
-      238 MOVE                             R18 R15
-      239 LOADNIL                          R19
-      240 DUPTABLE                         R20 K41 [{["section"] = "Experience"}]
-      241 CALL                             R16 4 1
-      242 MOVE                             R14 R16
-      243 NEWTABLE                         R16 0 1
-      245 LOADK                            R17 K55 ["universe.event:read"]
-      246 SETLIST                          R16 R17 1 [1]
-      248 NEWTABLE                         R17 0 1
-      250 LOADK                            R18 K56 ["universe.event:write"]
-      251 SETLIST                          R17 R18 1 [1]
-      253 MOVE                             R18 R0
-      254 LOADK                            R19 K57 ["events"]
-      255 MOVE                             R20 R16
-      256 MOVE                             R21 R17
-      257 DUPTABLE                         R22 K41 [{["section"] = "Experience"}]
-      258 CALL                             R18 4 1
-      259 MOVE                             R15 R18
-      260 NEWTABLE                         R17 0 3
-      262 LOADK                            R18 K58 ["universe-datastores.objects:read"]
-      263 LOADK                            R19 K59 ["universe-datastores.objects:list"]
-      264 LOADK                            R20 K60 ["universe-datastores.versions:list"]
-      265 SETLIST                          R17 R18 3 [1]
-      267 NEWTABLE                         R18 0 2
-      269 LOADK                            R19 K61 ["universe-datastores.objects:update"]
-      270 LOADK                            R20 K62 ["universe-datastores.objects:delete"]
-      271 SETLIST                          R18 R19 2 [1]
-      273 MOVE                             R19 R0
-      274 LOADK                            R20 K63 ["data"]
-      275 MOVE                             R21 R17
-      276 MOVE                             R22 R18
-      277 DUPTABLE                         R23 K64 [{["section"] = "Data"}]
-      278 CALL                             R19 4 1
-      279 MOVE                             R16 R19
-      280 NEWTABLE                         R18 0 1
-      282 LOADK                            R19 K65 ["universe.ordered-data-store.scope.entry:read"]
-      283 SETLIST                          R18 R19 1 [1]
-      285 NEWTABLE                         R19 0 1
-      287 LOADK                            R20 K66 ["universe.ordered-data-store.scope.entry:write"]
-      288 SETLIST                          R19 R20 1 [1]
-      290 MOVE                             R20 R0
-      291 LOADK                            R21 K67 ["ordered"]
-      292 MOVE                             R22 R18
-      293 MOVE                             R23 R19
-      294 DUPTABLE                         R24 K64 [{["section"] = "Data"}]
-      295 CALL                             R20 4 1
-      296 MOVE                             R17 R20
-      297 NEWTABLE                         R19 0 1
-      299 LOADK                            R20 K68 ["memory-store.sorted-map:read"]
-      300 SETLIST                          R19 R20 1 [1]
-      302 NEWTABLE                         R20 0 1
-      304 LOADK                            R21 K69 ["memory-store.sorted-map:write"]
-      305 SETLIST                          R20 R21 1 [1]
-      307 MOVE                             R21 R0
-      308 LOADK                            R22 K70 ["sortedmap"]
-      309 MOVE                             R23 R19
-      310 MOVE                             R24 R20
-      311 DUPTABLE                         R25 K64 [{["section"] = "Data"}]
-      312 CALL                             R21 4 1
-      313 MOVE                             R18 R21
-      314 NEWTABLE                         R20 0 1
-      316 LOADK                            R21 K71 ["memory-store.queue:dequeue"]
-      317 SETLIST                          R20 R21 1 [1]
-      319 NEWTABLE                         R21 0 2
-      321 LOADK                            R22 K72 ["memory-store.queue:add"]
-      322 LOADK                            R23 K73 ["memory-store.queue:discard"]
-      323 SETLIST                          R21 R22 2 [1]
-      325 MOVE                             R22 R0
-      326 LOADK                            R23 K74 ["queues"]
-      327 MOVE                             R24 R20
-      328 MOVE                             R25 R21
-      329 DUPTABLE                         R26 K64 [{["section"] = "Data"}]
-      330 CALL                             R22 4 1
-      331 MOVE                             R19 R22
-      332 NEWTABLE                         R21 0 1
-      334 LOADK                            R22 K75 ["memory-store:get"]
-      335 SETLIST                          R21 R22 1 [1]
-      337 NEWTABLE                         R22 0 1
-      339 LOADK                            R23 K76 ["memory-store:flush"]
-      340 SETLIST                          R22 R23 1 [1]
-      342 MOVE                             R23 R0
-      343 LOADK                            R24 K77 ["memstore"]
-      344 MOVE                             R25 R21
-      345 MOVE                             R26 R22
-      346 DUPTABLE                         R27 K64 [{["section"] = "Data"}]
-      347 CALL                             R23 4 1
-      348 MOVE                             R20 R23
-      349 NEWTABLE                         R22 0 1
-      351 LOADK                            R23 K78 ["developer-product:read"]
-      352 SETLIST                          R22 R23 1 [1]
-      354 NEWTABLE                         R23 0 1
-      356 LOADK                            R24 K79 ["developer-product:write"]
-      357 SETLIST                          R23 R24 1 [1]
-      359 MOVE                             R24 R0
-      360 LOADK                            R25 K80 ["devprod"]
-      361 MOVE                             R26 R22
-      362 MOVE                             R27 R23
-      363 DUPTABLE                         R28 K81 [{["section"] = "Monetization"}]
-      364 CALL                             R24 4 1
-      365 MOVE                             R21 R24
-      366 NEWTABLE                         R23 0 1
-      368 LOADK                            R24 K82 ["game-pass:read"]
-      369 SETLIST                          R23 R24 1 [1]
-      371 NEWTABLE                         R24 0 1
-      373 LOADK                            R25 K83 ["game-pass:write"]
-      374 SETLIST                          R24 R25 1 [1]
-      376 MOVE                             R25 R0
-      377 LOADK                            R26 K84 ["passes"]
-      378 MOVE                             R27 R23
-      379 MOVE                             R28 R24
-      380 DUPTABLE                         R29 K81 [{["section"] = "Monetization"}]
-      381 CALL                             R25 4 1
-      382 MOVE                             R22 R25
-      383 NEWTABLE                         R24 0 1
-      385 LOADK                            R25 K85 ["universe.subscription-product.subscription:read"]
-      386 SETLIST                          R24 R25 1 [1]
-      388 MOVE                             R25 R0
-      389 LOADK                            R26 K86 ["subs"]
-      390 MOVE                             R27 R24
-      391 LOADNIL                          R28
-      392 DUPTABLE                         R29 K81 [{["section"] = "Monetization"}]
-      393 CALL                             R25 4 1
-      394 MOVE                             R23 R25
-      395 NEWTABLE                         R25 0 1
-      397 LOADK                            R26 K87 ["universe.user-restriction:read"]
-      398 SETLIST                          R25 R26 1 [1]
-      400 NEWTABLE                         R26 0 1
-      402 LOADK                            R27 K88 ["universe.user-restriction:write"]
-      403 SETLIST                          R26 R27 1 [1]
-      405 MOVE                             R27 R0
-      406 LOADK                            R28 K89 ["bans"]
-      407 MOVE                             R29 R25
-      408 MOVE                             R30 R26
-      409 DUPTABLE                         R31 K90 [{["section"] = "Players"}]
-      410 CALL                             R27 4 1
-      411 MOVE                             R24 R27
-      412 SETLIST                          R8 R9 16 [1]
-      414 NEWTABLE                         R10 0 1
-      416 LOADK                            R11 K91 ["user.user-notification:write"]
-      417 SETLIST                          R10 R11 1 [1]
-      419 MOVE                             R11 R0
-      420 LOADK                            R12 K92 ["notify"]
-      421 LOADNIL                          R13
-      422 MOVE                             R14 R10
-      423 DUPTABLE                         R15 K90 [{["section"] = "Players"}]
-      424 CALL                             R11 4 1
-      425 MOVE                             R9 R11
-      426 NEWTABLE                         R11 0 1
-      428 LOADK                            R12 K93 ["universe-messaging-service:publish"]
-      429 SETLIST                          R11 R12 1 [1]
-      431 MOVE                             R12 R0
-      432 LOADK                            R13 K94 ["messaging"]
-      433 LOADNIL                          R14
-      434 MOVE                             R15 R11
-      435 DUPTABLE                         R16 K90 [{["section"] = "Players"}]
-      436 CALL                             R12 4 1
-      437 MOVE                             R10 R12
-      438 NEWTABLE                         R12 0 1
-      440 LOADK                            R13 K95 ["universe.secret:read"]
-      441 SETLIST                          R12 R13 1 [1]
-      443 NEWTABLE                         R13 0 1
-      445 LOADK                            R14 K96 ["universe.secret:write"]
-      446 SETLIST                          R13 R14 1 [1]
-      448 MOVE                             R14 R0
-      449 LOADK                            R15 K97 ["secrets"]
-      450 MOVE                             R16 R12
-      451 MOVE                             R17 R13
-      452 DUPTABLE                         R18 K90 [{["section"] = "Players"}]
-      453 CALL                             R14 4 1
-      454 MOVE                             R11 R14
-      455 NEWTABLE                         R13 0 1
-      457 LOADK                            R14 K98 ["universe.place.luau-execution-session:read"]
-      458 SETLIST                          R13 R14 1 [1]
-      460 NEWTABLE                         R14 0 1
-      462 LOADK                            R15 K99 ["universe.place.luau-execution-session:write"]
-      463 SETLIST                          R14 R15 1 [1]
-      465 MOVE                             R15 R0
-      466 LOADK                            R16 K100 ["luau"]
-      467 MOVE                             R17 R13
-      468 MOVE                             R18 R14
-      469 DUPTABLE                         R19 K90 [{["section"] = "Players"}]
-      470 CALL                             R15 4 1
-      471 MOVE                             R12 R15
-      472 NEWTABLE                         R25 0 1
-      474 LOADK                            R26 K101 ["Network"]
-      475 SETLIST                          R25 R26 1 [1]
-      477 MOVE                             R26 R0
-      478 LOADK                            R27 K102 ["network"]
-      479 LOADNIL                          R28
-      480 MOVE                             R29 R25
-      481 DUPTABLE                         R30 K90 [{["section"] = "Players"}]
-      482 CALL                             R26 4 1
-      483 MOVE                             R13 R26
-      484 SETLIST                          R8 R9 5 [17]
-      486 DUPCLOSURE                       R9 K103 [PROTO_2]
-      487 MOVE                             R10 R9
-      488 MOVE                             R11 R1
-      489 MOVE                             R12 R2
-      490 MOVE                             R13 R3
-      491 CALL                             R10 3 1
-      492 MOVE                             R11 R9
-      493 MOVE                             R12 R4
-      494 MOVE                             R13 R5
-      495 CALL                             R11 2 1
-      496 NEWTABLE                         R12 0 3
-      498 LOADK                            R13 K104 ["readonly"]
-      499 LOADK                            R14 K105 ["balanced"]
-      500 LOADK                            R15 K106 ["permissive"]
-      501 SETLIST                          R12 R13 3 [1]
-      503 DUPCLOSURE                       R13 K107 [PROTO_3]
-      504 DUPTABLE                         R14 K120 [{["NETWORK_CAPABILITY"] = "Network", ["ACCOUNT_YOU"], ["ACCOUNT_EXPERIENCES"], ["ACCOUNT_GROUPS"], ["ACCOUNT"], ["ASSETS_UPLOADS"], ["ASSETS_STORE"], ["ASSETS"], ["UNIVERSE"], ["UNIVERSE_SECTIONS"], ["LEVELS"], ["allScopes"]}]
-      505 SETTABLEKS                       R1 R14 K109 ["ACCOUNT_YOU"]
-      507 SETTABLEKS                       R2 R14 K110 ["ACCOUNT_EXPERIENCES"]
-      509 SETTABLEKS                       R3 R14 K111 ["ACCOUNT_GROUPS"]
-      511 SETTABLEKS                       R10 R14 K112 ["ACCOUNT"]
-      513 SETTABLEKS                       R4 R14 K113 ["ASSETS_UPLOADS"]
-      515 SETTABLEKS                       R5 R14 K114 ["ASSETS_STORE"]
-      517 SETTABLEKS                       R11 R14 K115 ["ASSETS"]
-      519 SETTABLEKS                       R8 R14 K116 ["UNIVERSE"]
-      521 SETTABLEKS                       R6 R14 K117 ["UNIVERSE_SECTIONS"]
-      523 SETTABLEKS                       R12 R14 K118 ["LEVELS"]
-      525 SETTABLEKS                       R13 R14 K119 ["allScopes"]
-      527 RETURN                           R14 1
+       12 LOADNIL                          R5
+       13 DUPTABLE                         R6 K6 [{["section"] = "You"}]
+       14 CALL                             R2 4 1
+       15 MOVE                             R3 R0
+       16 LOADK                            R4 K7 ["inventory"]
+       17 NEWTABLE                         R5 0 1
+       19 LOADK                            R6 K8 ["user.inventory-item:read"]
+       20 SETLIST                          R5 R6 1 [1]
+       22 LOADNIL                          R6
+       23 DUPTABLE                         R7 K6 [{["section"] = "You"}]
+       24 CALL                             R3 4 1
+       25 MOVE                             R4 R0
+       26 LOADK                            R5 K9 ["saves"]
+       27 NEWTABLE                         R6 0 1
+       29 LOADK                            R7 K10 ["creator-store-save:read"]
+       30 SETLIST                          R6 R7 1 [1]
+       32 NEWTABLE                         R7 0 1
+       34 LOADK                            R8 K11 ["creator-store-save:write"]
+       35 SETLIST                          R7 R8 1 [1]
+       37 DUPTABLE                         R8 K6 [{["section"] = "You"}]
+       38 CALL                             R4 4 1
+       39 MOVE                             R5 R0
+       40 LOADK                            R6 K12 ["billing"]
+       41 NEWTABLE                         R7 0 1
+       43 LOADK                            R8 K13 ["ad.billing:read"]
+       44 SETLIST                          R7 R8 1 [1]
+       46 LOADNIL                          R8
+       47 DUPTABLE                         R9 K6 [{["section"] = "You"}]
+       48 CALL                             R5 4 1
+       49 SETLIST                          R1 R2 4 [1]
+       51 NEWTABLE                         R2 0 1
+       53 MOVE                             R3 R0
+       54 LOADK                            R4 K14 ["ucreate"]
+       55 LOADNIL                          R5
+       56 NEWTABLE                         R6 0 1
+       58 LOADK                            R7 K15 ["universe:create"]
+       59 SETLIST                          R6 R7 1 [1]
+       61 DUPTABLE                         R7 K19 [{["isNew"] = True, ["section"] = "Experiences"}]
+       62 CALL                             R3 4 1
+       63 SETLIST                          R2 R3 1 [1]
+       65 NEWTABLE                         R3 0 2
+       67 MOVE                             R4 R0
+       68 LOADK                            R5 K20 ["gmembers"]
+       69 NEWTABLE                         R6 0 1
+       71 LOADK                            R7 K21 ["group:read"]
+       72 SETLIST                          R6 R7 1 [1]
+       74 NEWTABLE                         R7 0 1
+       76 LOADK                            R8 K22 ["group:write"]
+       77 SETLIST                          R7 R8 1 [1]
+       79 DUPTABLE                         R8 K24 [{["section"] = "Groups"}]
+       80 CALL                             R4 4 1
+       81 MOVE                             R5 R0
+       82 LOADK                            R6 K25 ["gforums"]
+       83 NEWTABLE                         R7 0 1
+       85 LOADK                            R8 K26 ["group-forum:read"]
+       86 SETLIST                          R7 R8 1 [1]
+       88 LOADNIL                          R8
+       89 DUPTABLE                         R9 K24 [{["section"] = "Groups"}]
+       90 CALL                             R5 4 1
+       91 SETLIST                          R3 R4 2 [1]
+       93 NEWTABLE                         R4 0 2
+       95 MOVE                             R5 R0
+       96 LOADK                            R6 K27 ["assets"]
+       97 NEWTABLE                         R7 0 1
+       99 LOADK                            R8 K28 ["asset:read"]
+      100 SETLIST                          R7 R8 1 [1]
+      102 NEWTABLE                         R8 0 1
+      104 LOADK                            R9 K29 ["asset:write"]
+      105 SETLIST                          R8 R9 1 [1]
+      107 DUPTABLE                         R9 K31 [{["section"] = "Uploads"}]
+      108 CALL                             R5 4 1
+      109 MOVE                             R6 R0
+      110 LOADK                            R7 K32 ["assetperms"]
+      111 LOADNIL                          R8
+      112 NEWTABLE                         R9 0 1
+      114 LOADK                            R10 K33 ["asset-permissions:write"]
+      115 SETLIST                          R9 R10 1 [1]
+      117 DUPTABLE                         R10 K31 [{["section"] = "Uploads"}]
+      118 CALL                             R6 4 1
+      119 SETLIST                          R4 R5 2 [1]
+      121 NEWTABLE                         R5 0 2
+      123 MOVE                             R6 R0
+      124 LOADK                            R7 K34 ["listings"]
+      125 NEWTABLE                         R8 0 1
+      127 LOADK                            R9 K35 ["creator-store-product:read"]
+      128 SETLIST                          R8 R9 1 [1]
+      130 NEWTABLE                         R9 0 1
+      132 LOADK                            R10 K36 ["creator-store-product:write"]
+      133 SETLIST                          R9 R10 1 [1]
+      135 DUPTABLE                         R10 K38 [{["section"] = "Store"}]
+      136 CALL                             R6 4 1
+      137 MOVE                             R7 R0
+      138 LOADK                            R8 K39 ["ads"]
+      139 NEWTABLE                         R9 0 1
+      141 LOADK                            R10 K40 ["ad.campaign:read"]
+      142 SETLIST                          R9 R10 1 [1]
+      144 NEWTABLE                         R10 0 1
+      146 LOADK                            R11 K41 ["ad.campaign:write"]
+      147 SETLIST                          R10 R11 1 [1]
+      149 DUPTABLE                         R11 K38 [{["section"] = "Store"}]
+      150 CALL                             R7 4 1
+      151 SETLIST                          R5 R6 2 [1]
+      153 NEWTABLE                         R6 0 5
+      155 LOADK                            R7 K42 ["Experience"]
+      156 LOADK                            R8 K43 ["Data"]
+      157 LOADK                            R9 K44 ["Monetization"]
+      158 LOADK                            R10 K45 ["Players"]
+      159 LOADK                            R11 K46 ["Other"]
+      160 SETLIST                          R6 R7 5 [1]
+      162 NEWTABLE                         R7 16 0
+      164 LOADK                            R8 K42 ["Experience"]
+      165 SETTABLEKS                       R8 R7 K47 ["look-at-your-game"]
+      167 LOADK                            R8 K42 ["Experience"]
+      168 SETTABLEKS                       R8 R7 K48 ["edit-your-game"]
+      170 LOADK                            R8 K42 ["Experience"]
+      171 SETTABLEKS                       R8 R7 K49 ["publish-and-manage-assets"]
+      173 LOADK                            R8 K42 ["Experience"]
+      174 SETTABLEKS                       R8 R7 K50 ["analytics"]
+      176 LOADK                            R8 K43 ["Data"]
+      177 SETTABLEKS                       R8 R7 K51 ["save-and-load-data"]
+      179 LOADK                            R8 K44 ["Monetization"]
+      180 SETTABLEKS                       R8 R7 K52 ["money-and-monetization"]
+      182 LOADK                            R8 K45 ["Players"]
+      183 SETTABLEKS                       R8 R7 K53 ["players-and-social"]
+      185 LOADK                            R8 K45 ["Players"]
+      186 SETTABLEKS                       R8 R7 K54 ["player-consequences"]
+      188 LOADK                            R8 K45 ["Players"]
+      189 SETTABLEKS                       R8 R7 K55 ["connect-to-the-internet"]
+      191 LOADK                            R8 K45 ["Players"]
+      192 SETTABLEKS                       R8 R7 K56 ["security-and-credentials"]
+      194 DUPCLOSURE                       R8 K57 [PROTO_1]
+      195 CAPTURE                          VAL R0
+      196 NEWTABLE                         R9 0 21
+      198 NEWTABLE                         R11 0 1
+      200 LOADK                            R12 K58 ["universe:read"]
+      201 SETLIST                          R11 R12 1 [1]
+      203 NEWTABLE                         R12 0 1
+      205 LOADK                            R13 K59 ["universe:write"]
+      206 SETLIST                          R12 R13 1 [1]
+      208 MOVE                             R13 R0
+      209 LOADK                            R14 K60 ["config"]
+      210 MOVE                             R15 R11
+      211 MOVE                             R16 R12
+      212 DUPTABLE                         R17 K61 [{["section"] = "Experience"}]
+      213 CALL                             R13 4 1
+      214 MOVE                             R10 R13
+      215 NEWTABLE                         R12 0 1
+      217 LOADK                            R13 K62 ["universe.place:read"]
+      218 SETLIST                          R12 R13 1 [1]
+      220 NEWTABLE                         R13 0 1
+      222 LOADK                            R14 K63 ["universe.place:write"]
+      223 SETLIST                          R13 R14 1 [1]
+      225 MOVE                             R14 R0
+      226 LOADK                            R15 K64 ["places"]
+      227 MOVE                             R16 R12
+      228 MOVE                             R17 R13
+      229 DUPTABLE                         R18 K61 [{["section"] = "Experience"}]
+      230 CALL                             R14 4 1
+      231 MOVE                             R11 R14
+      232 NEWTABLE                         R13 0 1
+      234 LOADK                            R14 K65 ["universe.place.instance:read"]
+      235 SETLIST                          R13 R14 1 [1]
+      237 NEWTABLE                         R14 0 1
+      239 LOADK                            R15 K66 ["universe.place.instance:write"]
+      240 SETLIST                          R14 R15 1 [1]
+      242 MOVE                             R15 R0
+      243 LOADK                            R16 K67 ["instances"]
+      244 MOVE                             R17 R13
+      245 MOVE                             R18 R14
+      246 DUPTABLE                         R19 K61 [{["section"] = "Experience"}]
+      247 CALL                             R15 4 1
+      248 MOVE                             R12 R15
+      249 NEWTABLE                         R14 0 1
+      251 LOADK                            R15 K68 ["universe-places:write"]
+      252 SETLIST                          R14 R15 1 [1]
+      254 MOVE                             R15 R0
+      255 LOADK                            R16 K69 ["publish"]
+      256 LOADNIL                          R17
+      257 MOVE                             R18 R14
+      258 DUPTABLE                         R19 K61 [{["section"] = "Experience"}]
+      259 CALL                             R15 4 1
+      260 MOVE                             R13 R15
+      261 NEWTABLE                         R15 0 1
+      263 LOADK                            R16 K70 ["universe.thumbnail:read"]
+      264 SETLIST                          R15 R16 1 [1]
+      266 NEWTABLE                         R16 0 1
+      268 LOADK                            R17 K71 ["universe.thumbnail:write"]
+      269 SETLIST                          R16 R17 1 [1]
+      271 MOVE                             R17 R0
+      272 LOADK                            R18 K72 ["thumbs"]
+      273 MOVE                             R19 R15
+      274 MOVE                             R20 R16
+      275 DUPTABLE                         R21 K61 [{["section"] = "Experience"}]
+      276 CALL                             R17 4 1
+      277 MOVE                             R14 R17
+      278 NEWTABLE                         R16 0 1
+      280 LOADK                            R17 K73 ["universe.analytics:read"]
+      281 SETLIST                          R16 R17 1 [1]
+      283 MOVE                             R17 R0
+      284 LOADK                            R18 K50 ["analytics"]
+      285 MOVE                             R19 R16
+      286 LOADNIL                          R20
+      287 DUPTABLE                         R21 K61 [{["section"] = "Experience"}]
+      288 CALL                             R17 4 1
+      289 MOVE                             R15 R17
+      290 NEWTABLE                         R17 0 1
+      292 LOADK                            R18 K74 ["universe.event:read"]
+      293 SETLIST                          R17 R18 1 [1]
+      295 NEWTABLE                         R18 0 1
+      297 LOADK                            R19 K75 ["universe.event:write"]
+      298 SETLIST                          R18 R19 1 [1]
+      300 MOVE                             R19 R0
+      301 LOADK                            R20 K76 ["events"]
+      302 MOVE                             R21 R17
+      303 MOVE                             R22 R18
+      304 DUPTABLE                         R23 K61 [{["section"] = "Experience"}]
+      305 CALL                             R19 4 1
+      306 MOVE                             R16 R19
+      307 NEWTABLE                         R18 0 3
+      309 LOADK                            R19 K77 ["universe-datastores.objects:read"]
+      310 LOADK                            R20 K78 ["universe-datastores.objects:list"]
+      311 LOADK                            R21 K79 ["universe-datastores.versions:list"]
+      312 SETLIST                          R18 R19 3 [1]
+      314 NEWTABLE                         R19 0 2
+      316 LOADK                            R20 K80 ["universe-datastores.objects:update"]
+      317 LOADK                            R21 K81 ["universe-datastores.objects:delete"]
+      318 SETLIST                          R19 R20 2 [1]
+      320 MOVE                             R20 R0
+      321 LOADK                            R21 K82 ["data"]
+      322 MOVE                             R22 R18
+      323 MOVE                             R23 R19
+      324 DUPTABLE                         R24 K83 [{["section"] = "Data"}]
+      325 CALL                             R20 4 1
+      326 MOVE                             R17 R20
+      327 NEWTABLE                         R19 0 1
+      329 LOADK                            R20 K84 ["universe.ordered-data-store.scope.entry:read"]
+      330 SETLIST                          R19 R20 1 [1]
+      332 NEWTABLE                         R20 0 1
+      334 LOADK                            R21 K85 ["universe.ordered-data-store.scope.entry:write"]
+      335 SETLIST                          R20 R21 1 [1]
+      337 MOVE                             R21 R0
+      338 LOADK                            R22 K86 ["ordered"]
+      339 MOVE                             R23 R19
+      340 MOVE                             R24 R20
+      341 DUPTABLE                         R25 K83 [{["section"] = "Data"}]
+      342 CALL                             R21 4 1
+      343 MOVE                             R18 R21
+      344 NEWTABLE                         R20 0 1
+      346 LOADK                            R21 K87 ["memory-store.sorted-map:read"]
+      347 SETLIST                          R20 R21 1 [1]
+      349 NEWTABLE                         R21 0 1
+      351 LOADK                            R22 K88 ["memory-store.sorted-map:write"]
+      352 SETLIST                          R21 R22 1 [1]
+      354 MOVE                             R22 R0
+      355 LOADK                            R23 K89 ["sortedmap"]
+      356 MOVE                             R24 R20
+      357 MOVE                             R25 R21
+      358 DUPTABLE                         R26 K83 [{["section"] = "Data"}]
+      359 CALL                             R22 4 1
+      360 MOVE                             R19 R22
+      361 NEWTABLE                         R21 0 1
+      363 LOADK                            R22 K90 ["memory-store.queue:dequeue"]
+      364 SETLIST                          R21 R22 1 [1]
+      366 NEWTABLE                         R22 0 2
+      368 LOADK                            R23 K91 ["memory-store.queue:add"]
+      369 LOADK                            R24 K92 ["memory-store.queue:discard"]
+      370 SETLIST                          R22 R23 2 [1]
+      372 MOVE                             R23 R0
+      373 LOADK                            R24 K93 ["queues"]
+      374 MOVE                             R25 R21
+      375 MOVE                             R26 R22
+      376 DUPTABLE                         R27 K83 [{["section"] = "Data"}]
+      377 CALL                             R23 4 1
+      378 MOVE                             R20 R23
+      379 NEWTABLE                         R22 0 1
+      381 LOADK                            R23 K94 ["memory-store:get"]
+      382 SETLIST                          R22 R23 1 [1]
+      384 NEWTABLE                         R23 0 1
+      386 LOADK                            R24 K95 ["memory-store:flush"]
+      387 SETLIST                          R23 R24 1 [1]
+      389 MOVE                             R24 R0
+      390 LOADK                            R25 K96 ["memstore"]
+      391 MOVE                             R26 R22
+      392 MOVE                             R27 R23
+      393 DUPTABLE                         R28 K83 [{["section"] = "Data"}]
+      394 CALL                             R24 4 1
+      395 MOVE                             R21 R24
+      396 NEWTABLE                         R23 0 1
+      398 LOADK                            R24 K97 ["developer-product:read"]
+      399 SETLIST                          R23 R24 1 [1]
+      401 NEWTABLE                         R24 0 1
+      403 LOADK                            R25 K98 ["developer-product:write"]
+      404 SETLIST                          R24 R25 1 [1]
+      406 MOVE                             R25 R0
+      407 LOADK                            R26 K99 ["devprod"]
+      408 MOVE                             R27 R23
+      409 MOVE                             R28 R24
+      410 DUPTABLE                         R29 K100 [{["section"] = "Monetization"}]
+      411 CALL                             R25 4 1
+      412 MOVE                             R22 R25
+      413 NEWTABLE                         R24 0 1
+      415 LOADK                            R25 K101 ["game-pass:read"]
+      416 SETLIST                          R24 R25 1 [1]
+      418 NEWTABLE                         R25 0 1
+      420 LOADK                            R26 K102 ["game-pass:write"]
+      421 SETLIST                          R25 R26 1 [1]
+      423 MOVE                             R26 R0
+      424 LOADK                            R27 K103 ["passes"]
+      425 MOVE                             R28 R24
+      426 MOVE                             R29 R25
+      427 DUPTABLE                         R30 K100 [{["section"] = "Monetization"}]
+      428 CALL                             R26 4 1
+      429 MOVE                             R23 R26
+      430 NEWTABLE                         R25 0 1
+      432 LOADK                            R26 K104 ["universe.subscription-product.subscription:read"]
+      433 SETLIST                          R25 R26 1 [1]
+      435 MOVE                             R26 R0
+      436 LOADK                            R27 K105 ["subs"]
+      437 MOVE                             R28 R25
+      438 LOADNIL                          R29
+      439 DUPTABLE                         R30 K100 [{["section"] = "Monetization"}]
+      440 CALL                             R26 4 1
+      441 MOVE                             R24 R26
+      442 NEWTABLE                         R26 0 1
+      444 LOADK                            R27 K106 ["universe.user-restriction:read"]
+      445 SETLIST                          R26 R27 1 [1]
+      447 NEWTABLE                         R27 0 1
+      449 LOADK                            R28 K107 ["universe.user-restriction:write"]
+      450 SETLIST                          R27 R28 1 [1]
+      452 MOVE                             R28 R0
+      453 LOADK                            R29 K108 ["bans"]
+      454 MOVE                             R30 R26
+      455 MOVE                             R31 R27
+      456 DUPTABLE                         R32 K109 [{["section"] = "Players"}]
+      457 CALL                             R28 4 1
+      458 MOVE                             R25 R28
+      459 SETLIST                          R9 R10 16 [1]
+      461 NEWTABLE                         R11 0 1
+      463 LOADK                            R12 K110 ["user.user-notification:write"]
+      464 SETLIST                          R11 R12 1 [1]
+      466 MOVE                             R12 R0
+      467 LOADK                            R13 K111 ["notify"]
+      468 LOADNIL                          R14
+      469 MOVE                             R15 R11
+      470 DUPTABLE                         R16 K109 [{["section"] = "Players"}]
+      471 CALL                             R12 4 1
+      472 MOVE                             R10 R12
+      473 NEWTABLE                         R12 0 1
+      475 LOADK                            R13 K112 ["universe-messaging-service:publish"]
+      476 SETLIST                          R12 R13 1 [1]
+      478 MOVE                             R13 R0
+      479 LOADK                            R14 K113 ["messaging"]
+      480 LOADNIL                          R15
+      481 MOVE                             R16 R12
+      482 DUPTABLE                         R17 K109 [{["section"] = "Players"}]
+      483 CALL                             R13 4 1
+      484 MOVE                             R11 R13
+      485 NEWTABLE                         R13 0 1
+      487 LOADK                            R14 K114 ["universe.secret:read"]
+      488 SETLIST                          R13 R14 1 [1]
+      490 NEWTABLE                         R14 0 1
+      492 LOADK                            R15 K115 ["universe.secret:write"]
+      493 SETLIST                          R14 R15 1 [1]
+      495 MOVE                             R15 R0
+      496 LOADK                            R16 K116 ["secrets"]
+      497 MOVE                             R17 R13
+      498 MOVE                             R18 R14
+      499 DUPTABLE                         R19 K109 [{["section"] = "Players"}]
+      500 CALL                             R15 4 1
+      501 MOVE                             R12 R15
+      502 NEWTABLE                         R14 0 1
+      504 LOADK                            R15 K117 ["universe.place.luau-execution-session:read"]
+      505 SETLIST                          R14 R15 1 [1]
+      507 NEWTABLE                         R15 0 1
+      509 LOADK                            R16 K118 ["universe.place.luau-execution-session:write"]
+      510 SETLIST                          R15 R16 1 [1]
+      512 MOVE                             R16 R0
+      513 LOADK                            R17 K119 ["luau"]
+      514 MOVE                             R18 R14
+      515 MOVE                             R19 R15
+      516 DUPTABLE                         R20 K109 [{["section"] = "Players"}]
+      517 CALL                             R16 4 1
+      518 MOVE                             R13 R16
+      519 NEWTABLE                         R26 0 1
+      521 LOADK                            R27 K120 ["Network"]
+      522 SETLIST                          R26 R27 1 [1]
+      524 MOVE                             R27 R0
+      525 LOADK                            R28 K121 ["network"]
+      526 LOADNIL                          R29
+      527 MOVE                             R30 R26
+      528 DUPTABLE                         R31 K109 [{["section"] = "Players"}]
+      529 CALL                             R27 4 1
+      530 MOVE                             R14 R27
+      531 SETLIST                          R9 R10 5 [17]
+      533 NEWTABLE                         R10 0 1
+      535 MOVE                             R11 R0
+      536 LOADK                            R12 K122 ["plugins"]
+      537 LOADNIL                          R13
+      538 NEWTABLE                         R14 0 1
+      540 LOADK                            R15 K123 ["studio.plugin:apis"]
+      541 SETLIST                          R14 R15 1 [1]
+      543 CALL                             R11 3 1
+      544 SETLIST                          R10 R11 1 [1]
+      546 DUPCLOSURE                       R11 K124 [PROTO_2]
+      547 MOVE                             R12 R11
+      548 MOVE                             R13 R1
+      549 MOVE                             R14 R2
+      550 MOVE                             R15 R3
+      551 CALL                             R12 3 1
+      552 MOVE                             R13 R11
+      553 MOVE                             R14 R4
+      554 MOVE                             R15 R5
+      555 CALL                             R13 2 1
+      556 NEWTABLE                         R14 0 3
+      558 LOADK                            R15 K125 ["readonly"]
+      559 LOADK                            R16 K126 ["balanced"]
+      560 LOADK                            R17 K127 ["permissive"]
+      561 SETLIST                          R14 R15 3 [1]
+      563 DUPCLOSURE                       R15 K128 [PROTO_3]
+      564 DUPTABLE                         R16 K145 [{["NETWORK_CAPABILITY"] = "Network", ["PLUGIN_AUTHORING_FEATURE_PERMISSION"] = "studio.plugin:apis", ["ACCOUNT_YOU"], ["ACCOUNT_EXPERIENCES"], ["ACCOUNT_GROUPS"], ["ACCOUNT"], ["ASSETS_UPLOADS"], ["ASSETS_STORE"], ["ASSETS"], ["UNIVERSE"], ["FEATURE_PERMISSIONS"], ["OTHER_SECTION"] = "Other", ["UNIVERSE_SECTIONS"], ["SECTION_BY_CATEGORY"], ["LEVELS"], ["allScopes"]}]
+      565 SETTABLEKS                       R1 R16 K131 ["ACCOUNT_YOU"]
+      567 SETTABLEKS                       R2 R16 K132 ["ACCOUNT_EXPERIENCES"]
+      569 SETTABLEKS                       R3 R16 K133 ["ACCOUNT_GROUPS"]
+      571 SETTABLEKS                       R12 R16 K134 ["ACCOUNT"]
+      573 SETTABLEKS                       R4 R16 K135 ["ASSETS_UPLOADS"]
+      575 SETTABLEKS                       R5 R16 K136 ["ASSETS_STORE"]
+      577 SETTABLEKS                       R13 R16 K137 ["ASSETS"]
+      579 SETTABLEKS                       R9 R16 K138 ["UNIVERSE"]
+      581 SETTABLEKS                       R10 R16 K139 ["FEATURE_PERMISSIONS"]
+      583 SETTABLEKS                       R6 R16 K141 ["UNIVERSE_SECTIONS"]
+      585 SETTABLEKS                       R7 R16 K142 ["SECTION_BY_CATEGORY"]
+      587 SETTABLEKS                       R14 R16 K143 ["LEVELS"]
+      589 SETTABLEKS                       R15 R16 K144 ["allScopes"]
+      591 RETURN                           R16 1

@@ -19,7 +19,7 @@ PROTO_0:
        30 SETTABLEKS                       R8 R7 K6 ["failureReason"]
        32 SETTABLE                         R7 R1 R5
        33 FORGLOOP                         R2 2 ; [-27]
-       35 DUPTABLE                         R2 K15 [{"stage", "requestId", "prompt", "model", "autoSelectView", "keepExistingUv", "slots", "pickedSlotIndex", "errorMessage", "failureReason"}]
+       35 DUPTABLE                         R2 K16 [{"stage", "requestId", "prompt", "model", "autoSelectView", "keepExistingUv", "slots", "pickedSlotIndex", "texturingStartTime", "errorMessage", "failureReason"}]
        36 GETTABLEKS                       R3 R0 K8 ["stage"]
        38 SETTABLEKS                       R3 R2 K8 ["stage"]
        40 GETTABLEKS                       R3 R0 K9 ["requestId"]
@@ -35,11 +35,13 @@ PROTO_0:
        60 SETTABLEKS                       R1 R2 K0 ["slots"]
        62 GETTABLEKS                       R3 R0 K14 ["pickedSlotIndex"]
        64 SETTABLEKS                       R3 R2 K14 ["pickedSlotIndex"]
-       66 GETTABLEKS                       R3 R0 K5 ["errorMessage"]
-       68 SETTABLEKS                       R3 R2 K5 ["errorMessage"]
-       70 GETTABLEKS                       R3 R0 K6 ["failureReason"]
-       72 SETTABLEKS                       R3 R2 K6 ["failureReason"]
-       74 RETURN                           R2 1
+       66 GETTABLEKS                       R3 R0 K15 ["texturingStartTime"]
+       68 SETTABLEKS                       R3 R2 K15 ["texturingStartTime"]
+       70 GETTABLEKS                       R3 R0 K5 ["errorMessage"]
+       72 SETTABLEKS                       R3 R2 K5 ["errorMessage"]
+       74 GETTABLEKS                       R3 R0 K6 ["failureReason"]
+       76 SETTABLEKS                       R3 R2 K6 ["failureReason"]
+       78 RETURN                           R2 1
 
 PROTO_1:
         0 LOADK                            R4 K0 ["Gen3dViewModel"]
@@ -123,26 +125,35 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
-       13 CALL                             R1 1 1
-       14 DUPTABLE                         R2 K32 [{["StartGeneration"] = "startGeneration", ["PickSlot"] = "pickSlot", ["Cancel"] = "cancel", ["StartBatch"] = "startBatch", ["SetPrompt"] = "setPrompt", ["SetModel"] = "setModel", ["SetAutoSelectView"] = "setAutoSelectView", ["SetKeepExistingUv"] = "setKeepExistingUv", ["Open"] = "open", ["Close"] = "close", ["PickReferenceImage"] = "pickReferenceImage", ["ClearReferenceImage"] = "clearReferenceImage"}]
-       15 DUPTABLE                         R3 K35 [{["status"] = "None"}]
-       16 DUPCLOSURE                       R4 K36 [PROTO_0]
-       17 NEWTABLE                         R5 2 0
-       19 DUPCLOSURE                       R6 K37 [PROTO_1]
-       20 CAPTURE                          VAL R4
-       21 CAPTURE                          VAL R3
-       22 SETTABLEKS                       R6 R5 K38 ["publish"]
-       24 DUPCLOSURE                       R6 K39 [PROTO_3]
-       25 SETTABLEKS                       R6 R5 K40 ["onIntent"]
-       27 NEWTABLE                         R6 2 0
-       29 DUPCLOSURE                       R7 K41 [PROTO_5]
-       30 SETTABLEKS                       R7 R6 K42 ["subscribe"]
-       32 DUPCLOSURE                       R7 K43 [PROTO_6]
-       33 SETTABLEKS                       R7 R6 K44 ["sendIntent"]
-       35 DUPTABLE                         R7 K49 [{"Model", "View", "Intents", "sanitizeGeneration"}]
-       36 SETTABLEKS                       R5 R7 K45 ["Model"]
-       38 SETTABLEKS                       R6 R7 K46 ["View"]
-       40 SETTABLEKS                       R2 R7 K47 ["Intents"]
-       42 SETTABLEKS                       R4 R7 K48 ["sanitizeGeneration"]
-       44 RETURN                           R7 1
+       11 GETTABLEKS                       R2 R2 K7 ["Util"]
+       13 GETTABLEKS                       R2 R2 K8 ["BoxSessionsViewModel"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K6 ["Src"]
+       20 GETTABLEKS                       R3 R3 K9 ["Types"]
+       22 CALL                             R2 1 1
+       23 DUPTABLE                         R3 K36 [{["StartGeneration"] = "startGeneration", ["PickSlot"] = "pickSlot", ["Cancel"] = "cancel", ["StartBatch"] = "startBatch", ["SetPrompt"] = "setPrompt", ["SetModel"] = "setModel", ["SetAutoSelectView"] = "setAutoSelectView", ["SetKeepExistingUv"] = "setKeepExistingUv", ["Open"] = "open", ["Close"] = "close", ["Hide"] = "hide", ["PickReferenceImage"] = "pickReferenceImage", ["ClearReferenceImage"] = "clearReferenceImage"}]
+       24 DUPTABLE                         R4 K39 [{["status"] = "None"}]
+       25 DUPCLOSURE                       R5 K40 [PROTO_0]
+       26 NEWTABLE                         R6 2 0
+       28 DUPCLOSURE                       R7 K41 [PROTO_1]
+       29 CAPTURE                          VAL R5
+       30 CAPTURE                          VAL R4
+       31 SETTABLEKS                       R7 R6 K42 ["publish"]
+       33 DUPCLOSURE                       R7 K43 [PROTO_3]
+       34 SETTABLEKS                       R7 R6 K44 ["onIntent"]
+       36 NEWTABLE                         R7 2 0
+       38 DUPCLOSURE                       R8 K45 [PROTO_5]
+       39 SETTABLEKS                       R8 R7 K46 ["subscribe"]
+       41 DUPCLOSURE                       R8 K47 [PROTO_6]
+       42 SETTABLEKS                       R8 R7 K48 ["sendIntent"]
+       44 DUPTABLE                         R8 K54 [{"Model", "View", "BoxSessions", "Intents", "sanitizeGeneration"}]
+       45 SETTABLEKS                       R6 R8 K49 ["Model"]
+       47 SETTABLEKS                       R7 R8 K50 ["View"]
+       49 GETTABLEKS                       R9 R1 K55 ["create"]
+       51 LOADK                            R10 K56 ["TextureGen"]
+       52 CALL                             R9 1 1
+       53 SETTABLEKS                       R9 R8 K51 ["BoxSessions"]
+       55 SETTABLEKS                       R3 R8 K52 ["Intents"]
+       57 SETTABLEKS                       R5 R8 K53 ["sanitizeGeneration"]
+       59 RETURN                           R8 1

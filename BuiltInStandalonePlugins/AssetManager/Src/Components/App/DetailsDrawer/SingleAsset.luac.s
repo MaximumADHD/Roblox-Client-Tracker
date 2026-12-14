@@ -552,65 +552,65 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Framework"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
-       35 GETTABLEKS                       R5 R4 K11 ["ContextServices"]
+       35 GETTABLEKS                       R5 R3 K11 ["ContextServices"]
        37 GETTABLEKS                       R6 R5 K12 ["Localization"]
        39 GETIMPORT                        R7 K5 [require]
        41 GETTABLEKS                       R8 R0 K13 ["Src"]
-       43 GETTABLEKS                       R8 R8 K14 ["Components"]
-       45 GETTABLEKS                       R8 R8 K15 ["Shared"]
-       47 GETTABLEKS                       R8 R8 K16 ["ItemThumbnail"]
-       49 CALL                             R7 1 1
-       50 GETIMPORT                        R8 K5 [require]
-       52 GETTABLEKS                       R9 R0 K13 ["Src"]
-       54 GETTABLEKS                       R9 R9 K17 ["Networking"]
-       56 CALL                             R8 1 1
-       57 GETIMPORT                        R9 K5 [require]
-       59 GETTABLEKS                       R10 R0 K13 ["Src"]
-       61 GETTABLEKS                       R10 R10 K18 ["Analytics"]
-       63 GETTABLEKS                       R10 R10 K19 ["Types"]
+       43 GETTABLEKS                       R8 R8 K14 ["Analytics"]
+       45 GETTABLEKS                       R8 R8 K15 ["Types"]
+       47 CALL                             R7 1 1
+       48 GETIMPORT                        R8 K5 [require]
+       50 GETTABLEKS                       R9 R0 K13 ["Src"]
+       52 GETTABLEKS                       R9 R9 K16 ["Components"]
+       54 GETTABLEKS                       R9 R9 K17 ["Shared"]
+       56 GETTABLEKS                       R9 R9 K18 ["ItemThumbnail"]
+       58 CALL                             R8 1 1
+       59 GETIMPORT                        R9 K5 [require]
+       61 GETTABLEKS                       R10 R0 K13 ["Src"]
+       63 GETTABLEKS                       R10 R10 K19 ["Networking"]
        65 CALL                             R9 1 1
        66 GETIMPORT                        R10 K5 [require]
        68 GETTABLEKS                       R11 R0 K13 ["Src"]
-       70 GETTABLEKS                       R11 R11 K19 ["Types"]
+       70 GETTABLEKS                       R11 R11 K15 ["Types"]
        72 CALL                             R10 1 1
        73 GETTABLEKS                       R11 R1 K20 ["Utils"]
        75 GETTABLEKS                       R11 R11 K21 ["formatDateTime"]
        77 GETIMPORT                        R12 K5 [require]
-       79 GETTABLEKS                       R13 R0 K13 ["Src"]
-       81 GETTABLEKS                       R13 R13 K22 ["Util"]
-       83 GETTABLEKS                       R13 R13 K23 ["copyAssetId"]
+       79 GETIMPORT                        R13 K1 [script]
+       81 GETTABLEKS                       R13 R13 K22 ["Parent"]
+       83 GETTABLEKS                       R13 R13 K23 ["AssetHeader"]
        85 CALL                             R12 1 1
        86 GETIMPORT                        R13 K5 [require]
-       88 GETTABLEKS                       R14 R0 K13 ["Src"]
-       90 GETTABLEKS                       R14 R14 K22 ["Util"]
-       92 GETTABLEKS                       R14 R14 K24 ["isAudioPreviewable"]
+       88 GETIMPORT                        R14 K1 [script]
+       90 GETTABLEKS                       R14 R14 K22 ["Parent"]
+       92 GETTABLEKS                       R14 R14 K24 ["AudioPlayer"]
        94 CALL                             R13 1 1
        95 GETIMPORT                        R14 K5 [require]
        97 GETIMPORT                        R15 K1 [script]
-       99 GETTABLEKS                       R15 R15 K25 ["Parent"]
-      101 GETTABLEKS                       R15 R15 K26 ["AssetHeader"]
+       99 GETTABLEKS                       R15 R15 K22 ["Parent"]
+      101 GETTABLEKS                       R15 R15 K25 ["Rows"]
       103 CALL                             R14 1 1
       104 GETIMPORT                        R15 K5 [require]
-      106 GETIMPORT                        R16 K1 [script]
-      108 GETTABLEKS                       R16 R16 K25 ["Parent"]
-      110 GETTABLEKS                       R16 R16 K27 ["AudioPlayer"]
+      106 GETTABLEKS                       R16 R0 K13 ["Src"]
+      108 GETTABLEKS                       R16 R16 K26 ["Util"]
+      110 GETTABLEKS                       R16 R16 K27 ["copyAssetId"]
       112 CALL                             R15 1 1
       113 GETIMPORT                        R16 K5 [require]
-      115 GETIMPORT                        R17 K1 [script]
-      117 GETTABLEKS                       R17 R17 K25 ["Parent"]
-      119 GETTABLEKS                       R17 R17 K28 ["Rows"]
+      115 GETTABLEKS                       R17 R0 K13 ["Src"]
+      117 GETTABLEKS                       R17 R17 K26 ["Util"]
+      119 GETTABLEKS                       R17 R17 K28 ["isAudioPreviewable"]
       121 CALL                             R16 1 1
-      122 GETTABLEKS                       R17 R4 K22 ["Util"]
+      122 GETTABLEKS                       R17 R3 K26 ["Util"]
       124 GETTABLEKS                       R17 R17 K29 ["LayoutOrderIterator"]
       126 GETTABLEKS                       R18 R10 K30 ["AssetInfoField"]
       128 GETTABLEKS                       R19 R10 K31 ["DetailsDrawerRow"]
@@ -637,37 +637,37 @@ MAIN:
       168 GETTABLEKS                       R31 R20 K44 ["ToolCount"]
       170 SETLIST                          R23 R24 8 [1]
       172 DUPCLOSURE                       R24 K45 [PROTO_0]
-      173 CAPTURE                          VAL R8
-      174 CAPTURE                          VAL R2
-      175 CAPTURE                          VAL R16
+      173 CAPTURE                          VAL R9
+      174 CAPTURE                          VAL R4
+      175 CAPTURE                          VAL R14
       176 CAPTURE                          VAL R22
       177 CAPTURE                          VAL R1
       178 DUPCLOSURE                       R25 K46 [PROTO_1]
       179 CAPTURE                          VAL R19
       180 CAPTURE                          VAL R23
-      181 CAPTURE                          VAL R16
+      181 CAPTURE                          VAL R14
       182 DUPCLOSURE                       R26 K47 [PROTO_2]
-      183 CAPTURE                          VAL R16
+      183 CAPTURE                          VAL R14
       184 CAPTURE                          VAL R19
-      185 CAPTURE                          VAL R2
+      185 CAPTURE                          VAL R4
       186 CAPTURE                          VAL R1
-      187 CAPTURE                          VAL R3
+      187 CAPTURE                          VAL R2
       188 DUPCLOSURE                       R27 K48 [PROTO_4]
       189 CAPTURE                          VAL R6
       190 CAPTURE                          VAL R10
-      191 CAPTURE                          VAL R2
+      191 CAPTURE                          VAL R4
       192 CAPTURE                          VAL R24
-      193 CAPTURE                          VAL R16
-      194 CAPTURE                          VAL R7
-      195 CAPTURE                          VAL R13
-      196 CAPTURE                          VAL R15
-      197 CAPTURE                          VAL R14
+      193 CAPTURE                          VAL R14
+      194 CAPTURE                          VAL R8
+      195 CAPTURE                          VAL R16
+      196 CAPTURE                          VAL R13
+      197 CAPTURE                          VAL R12
       198 CAPTURE                          VAL R18
       199 CAPTURE                          VAL R1
       200 CAPTURE                          VAL R21
-      201 CAPTURE                          VAL R3
-      202 CAPTURE                          VAL R9
-      203 CAPTURE                          VAL R12
+      201 CAPTURE                          VAL R2
+      202 CAPTURE                          VAL R7
+      203 CAPTURE                          VAL R15
       204 CAPTURE                          VAL R11
       205 CAPTURE                          VAL R25
       206 CAPTURE                          VAL R17

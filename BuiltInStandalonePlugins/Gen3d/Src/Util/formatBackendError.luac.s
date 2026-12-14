@@ -132,40 +132,32 @@ PROTO_6:
        35 LOADN                            R17 1
        36 LOADB                            R18 1
        37 CALL                             R14 4 1
-       38 JUMPIFNOT                        R14 ; [+30]
+       38 JUMPIFNOT                        R14 ; [+22]
        39 GETTABLEKS                       R14 R8 K13 ["kind"]
-       41 JUMPIFNOTEQKS                    R14 K14 ["http"] ; [+13]
+       41 JUMPIFNOTEQKS                    R14 K14 ["http"] ; [+8]
        43 GETUPVAL                         R14 1
-       44 GETTABLEKS                       R14 R14 K15 ["getFFlagGen3dSurfaceBackendErrorMessage"]
-       46 CALL                             R14 0 1
-       47 JUMPIFNOT                        R14 ; [+7]
-       48 GETUPVAL                         R14 2
-       49 MOVE                             R15 R2
-       50 CALL                             R14 1 1
-       51 JUMPIFNOT                        R14 ; [+3]
-       52 MOVE                             R15 R14
-       53 LOADK                            R16 K14 ["http"]
-       54 RETURN                           R15 2
-       55 GETUPVAL                         R14 3
-       56 GETUPVAL                         R15 4
-       57 GETTABLEKS                       R17 R8 K16 ["message"]
-       59 GETTABLEN                        R16 R17 1
-       60 GETTABLEKS                       R18 R8 K16 ["message"]
-       62 GETTABLEN                        R17 R18 2
-       63 GETTABLEKS                       R18 R8 K17 ["default"]
-       65 CALL                             R14 4 1
-       66 GETTABLEKS                       R15 R8 K13 ["kind"]
-       68 RETURN                           R14 2
-       69 FORGLOOP                         R9 2 ; [-39]
-       71 FORGLOOP                         R4 2 ; [-46]
-       73 GETUPVAL                         R4 3
-       74 GETUPVAL                         R5 4
-       75 LOADK                            R6 K18 ["Common"]
-       76 LOADK                            R7 K19 ["UnknownError"]
-       77 LOADK                            R8 K20 ["Something went wrong."]
-       78 CALL                             R4 4 1
-       79 LOADK                            R5 K21 ["unknown"]
-       80 RETURN                           R4 2
+       44 MOVE                             R15 R2
+       45 CALL                             R14 1 1
+       46 JUMPIFNOT                        R14 ; [+3]
+       47 MOVE                             R15 R14
+       48 LOADK                            R16 K14 ["http"]
+       49 RETURN                           R15 2
+       50 GETUPVAL                         R14 2
+       51 GETTABLEKS                       R16 R8 K15 ["message"]
+       53 GETTABLEN                        R15 R16 1
+       54 GETTABLEKS                       R17 R8 K15 ["message"]
+       56 GETTABLEN                        R16 R17 2
+       57 CALL                             R14 2 1
+       58 GETTABLEKS                       R15 R8 K13 ["kind"]
+       60 RETURN                           R14 2
+       61 FORGLOOP                         R9 2 ; [-31]
+       63 FORGLOOP                         R4 2 ; [-38]
+       65 GETUPVAL                         R4 2
+       66 LOADK                            R5 K16 ["Common"]
+       67 LOADK                            R6 K17 ["UnknownError"]
+       68 CALL                             R4 2 1
+       69 LOADK                            R5 K18 ["unknown"]
+       70 RETURN                           R4 2
 
 MAIN:
         0 PREPVARARGS                      0
@@ -189,52 +181,40 @@ MAIN:
        30 GETTABLEKS                       R4 R4 K13 ["Resources"]
        32 GETTABLEKS                       R4 R4 K14 ["Localization"]
        34 GETTABLEKS                       R4 R4 K16 ["SourceStrings"]
-       36 GETIMPORT                        R5 K9 [require]
-       38 GETTABLEKS                       R6 R1 K12 ["Src"]
-       40 GETTABLEKS                       R6 R6 K17 ["Util"]
-       42 GETTABLEKS                       R6 R6 K18 ["getLocalizedTextOrDefault"]
-       44 CALL                             R5 1 1
-       45 GETIMPORT                        R6 K9 [require]
-       47 GETTABLEKS                       R7 R1 K19 ["Bin"]
-       49 GETTABLEKS                       R7 R7 K20 ["Common"]
-       51 GETTABLEKS                       R7 R7 K21 ["defineLuaFlags"]
-       53 CALL                             R6 1 1
-       54 LOADNIL                          R7
-       55 NEWCLOSURE                       R8 P0
-       56 CAPTURE                          REF R7
-       57 CAPTURE                          VAL R2
-       58 CAPTURE                          VAL R4
-       59 CAPTURE                          VAL R3
-       60 DUPCLOSURE                       R9 K22 [PROTO_5]
-       61 CAPTURE                          VAL R0
-       62 NEWTABLE                         R10 0 2
-       64 DUPTABLE                         R11 K29 [{["kind"] = "moderation", ["needles"], ["message"], ["default"] = "Generation was moderated."}]
-       65 NEWTABLE                         R12 0 2
-       67 LOADK                            R13 K30 ["moderat"]
-       68 LOADK                            R14 K31 ["content blocked"]
-       69 SETLIST                          R12 R13 2 [1]
-       71 SETTABLEKS                       R12 R11 K25 ["needles"]
-       73 NEWTABLE                         R12 0 2
-       75 LOADK                            R13 K20 ["Common"]
-       76 LOADK                            R14 K32 ["GenerationModerated"]
-       77 SETLIST                          R12 R13 2 [1]
-       79 SETTABLEKS                       R12 R11 K26 ["message"]
-       81 DUPTABLE                         R12 K35 [{["kind"] = "http", ["needles"], ["message"], ["default"] = "Something went wrong."}]
-       82 NEWTABLE                         R13 0 1
-       84 LOADK                            R14 K36 ["http error"]
-       85 SETLIST                          R13 R14 1 [1]
-       87 SETTABLEKS                       R13 R12 K25 ["needles"]
-       89 NEWTABLE                         R13 0 2
-       91 LOADK                            R14 K20 ["Common"]
-       92 LOADK                            R15 K37 ["UnknownError"]
-       93 SETLIST                          R13 R14 2 [1]
-       95 SETTABLEKS                       R13 R12 K26 ["message"]
-       97 SETLIST                          R10 R11 2 [1]
-       99 DUPCLOSURE                       R11 K38 [PROTO_6]
-      100 CAPTURE                          VAL R10
-      101 CAPTURE                          VAL R6
-      102 CAPTURE                          VAL R9
-      103 CAPTURE                          VAL R5
-      104 CAPTURE                          VAL R8
-      105 CLOSEUPVALS                      R7
-      106 RETURN                           R11 1
+       36 LOADNIL                          R5
+       37 NEWCLOSURE                       R6 P0
+       38 CAPTURE                          REF R5
+       39 CAPTURE                          VAL R2
+       40 CAPTURE                          VAL R4
+       41 CAPTURE                          VAL R3
+       42 DUPCLOSURE                       R7 K17 [PROTO_5]
+       43 CAPTURE                          VAL R0
+       44 NEWTABLE                         R8 0 2
+       46 DUPTABLE                         R9 K22 [{["kind"] = "moderation", ["needles"], ["message"]}]
+       47 NEWTABLE                         R10 0 2
+       49 LOADK                            R11 K23 ["moderat"]
+       50 LOADK                            R12 K24 ["content blocked"]
+       51 SETLIST                          R10 R11 2 [1]
+       53 SETTABLEKS                       R10 R9 K20 ["needles"]
+       55 NEWTABLE                         R10 0 2
+       57 LOADK                            R11 K25 ["Common"]
+       58 LOADK                            R12 K26 ["GenerationModerated"]
+       59 SETLIST                          R10 R11 2 [1]
+       61 SETTABLEKS                       R10 R9 K21 ["message"]
+       63 DUPTABLE                         R10 K28 [{["kind"] = "http", ["needles"], ["message"]}]
+       64 NEWTABLE                         R11 0 1
+       66 LOADK                            R12 K29 ["http error"]
+       67 SETLIST                          R11 R12 1 [1]
+       69 SETTABLEKS                       R11 R10 K20 ["needles"]
+       71 NEWTABLE                         R11 0 2
+       73 LOADK                            R12 K25 ["Common"]
+       74 LOADK                            R13 K30 ["UnknownError"]
+       75 SETLIST                          R11 R12 2 [1]
+       77 SETTABLEKS                       R11 R10 K21 ["message"]
+       79 SETLIST                          R8 R9 2 [1]
+       81 DUPCLOSURE                       R9 K31 [PROTO_6]
+       82 CAPTURE                          VAL R8
+       83 CAPTURE                          VAL R7
+       84 CAPTURE                          VAL R6
+       85 CLOSEUPVALS                      R5
+       86 RETURN                           R9 1

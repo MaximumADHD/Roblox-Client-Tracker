@@ -92,23 +92,23 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["Services"]
+       18 GETTABLEKS                       R3 R3 K9 ["Util"]
+       20 GETTABLEKS                       R3 R3 K10 ["Services"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K8 ["Src"]
+       27 GETTABLEKS                       R4 R4 K11 ["Types"]
        29 CALL                             R3 1 1
-       30 GETTABLEKS                       R4 R3 K12 ["GetService"]
+       30 GETTABLEKS                       R4 R2 K12 ["GetService"]
        32 LOADK                            R5 K13 ["GuiService"]
        33 CALL                             R4 1 1
-       34 GETTABLEKS                       R5 R3 K12 ["GetService"]
+       34 GETTABLEKS                       R5 R2 K12 ["GetService"]
        36 LOADK                            R6 K14 ["StartPageService"]
        37 CALL                             R5 1 1
        38 DUPCLOSURE                       R6 K15 [PROTO_0]
        39 DUPCLOSURE                       R7 K16 [PROTO_1]
        40 DUPCLOSURE                       R8 K17 [PROTO_2]
-       41 CAPTURE                          VAL R2
+       41 CAPTURE                          VAL R3
        42 CAPTURE                          VAL R5
        43 CAPTURE                          VAL R4
        44 CAPTURE                          VAL R1

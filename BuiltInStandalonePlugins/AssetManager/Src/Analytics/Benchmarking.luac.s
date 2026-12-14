@@ -150,18 +150,18 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETIMPORT                        R3 K1 [script]
-       18 GETTABLEKS                       R3 R3 K8 ["Parent"]
-       20 GETTABLEKS                       R3 R3 K9 ["Types"]
-       22 CALL                             R2 1 1
-       23 GETIMPORT                        R3 K5 [require]
-       25 GETIMPORT                        R4 K1 [script]
-       27 GETTABLEKS                       R4 R4 K8 ["Parent"]
-       29 GETTABLEKS                       R4 R4 K10 ["Constants"]
+        9 GETIMPORT                        R2 K1 [script]
+       11 GETTABLEKS                       R2 R2 K6 ["Parent"]
+       13 GETTABLEKS                       R2 R2 K7 ["Types"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETIMPORT                        R3 K1 [script]
+       20 GETTABLEKS                       R3 R3 K6 ["Parent"]
+       22 GETTABLEKS                       R3 R3 K8 ["Constants"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K9 ["Packages"]
+       29 GETTABLEKS                       R4 R4 K10 ["Dash"]
        31 CALL                             R3 1 1
        32 GETIMPORT                        R4 K5 [require]
        34 GETTABLEKS                       R5 R0 K11 ["Src"]
@@ -184,55 +184,55 @@ MAIN:
        63 NEWTABLE                         R8 4 0
        65 DUPCLOSURE                       R9 K19 [PROTO_0]
        66 NEWTABLE                         R10 8 0
-       68 GETTABLEKS                       R11 R2 K20 ["BenchmarkingEvent"]
+       68 GETTABLEKS                       R11 R1 K20 ["BenchmarkingEvent"]
        70 GETTABLEKS                       R11 R11 K21 ["FirstLoad"]
-       72 GETTABLEKS                       R12 R1 K22 ["join"]
+       72 GETTABLEKS                       R12 R3 K22 ["join"]
        74 DUPTABLE                         R13 K30 [{["startTs"] = , ["eventContext"], ["eventUuid"] = , ["onlyTrackFirstEvent"] = False, ["firstEventCompleted"] = False}]
        75 NEWTABLE                         R14 0 0
        77 SETTABLEKS                       R14 R13 K25 ["eventContext"]
        79 DUPTABLE                         R14 K32 [{["onlyTrackFirstEvent"] = True}]
        80 CALL                             R12 2 1
        81 SETTABLE                         R12 R10 R11
-       82 GETTABLEKS                       R11 R2 K20 ["BenchmarkingEvent"]
+       82 GETTABLEKS                       R11 R1 K20 ["BenchmarkingEvent"]
        84 GETTABLEKS                       R11 R11 K33 ["Insert"]
        86 DUPTABLE                         R12 K30 [{["startTs"] = , ["eventContext"], ["eventUuid"] = , ["onlyTrackFirstEvent"] = False, ["firstEventCompleted"] = False}]
        87 NEWTABLE                         R13 0 0
        89 SETTABLEKS                       R13 R12 K25 ["eventContext"]
        91 SETTABLE                         R12 R10 R11
-       92 GETTABLEKS                       R11 R2 K20 ["BenchmarkingEvent"]
+       92 GETTABLEKS                       R11 R1 K20 ["BenchmarkingEvent"]
        94 GETTABLEKS                       R11 R11 K34 ["Share"]
        96 DUPTABLE                         R12 K30 [{["startTs"] = , ["eventContext"], ["eventUuid"] = , ["onlyTrackFirstEvent"] = False, ["firstEventCompleted"] = False}]
        97 NEWTABLE                         R13 0 0
        99 SETTABLEKS                       R13 R12 K25 ["eventContext"]
       101 SETTABLE                         R12 R10 R11
-      102 GETTABLEKS                       R11 R2 K20 ["BenchmarkingEvent"]
+      102 GETTABLEKS                       R11 R1 K20 ["BenchmarkingEvent"]
       104 GETTABLEKS                       R11 R11 K35 ["LoadNewScope"]
       106 DUPTABLE                         R12 K30 [{["startTs"] = , ["eventContext"], ["eventUuid"] = , ["onlyTrackFirstEvent"] = False, ["firstEventCompleted"] = False}]
       107 NEWTABLE                         R13 0 0
       109 SETTABLEKS                       R13 R12 K25 ["eventContext"]
       111 SETTABLE                         R12 R10 R11
-      112 GETTABLEKS                       R11 R2 K20 ["BenchmarkingEvent"]
+      112 GETTABLEKS                       R11 R1 K20 ["BenchmarkingEvent"]
       114 GETTABLEKS                       R11 R11 K36 ["Sort"]
       116 DUPTABLE                         R12 K30 [{["startTs"] = , ["eventContext"], ["eventUuid"] = , ["onlyTrackFirstEvent"] = False, ["firstEventCompleted"] = False}]
       117 NEWTABLE                         R13 0 0
       119 SETTABLEKS                       R13 R12 K25 ["eventContext"]
       121 SETTABLE                         R12 R10 R11
-      122 GETTABLEKS                       R11 R2 K20 ["BenchmarkingEvent"]
+      122 GETTABLEKS                       R11 R1 K20 ["BenchmarkingEvent"]
       124 GETTABLEKS                       R11 R11 K37 ["Filter"]
       126 DUPTABLE                         R12 K30 [{["startTs"] = , ["eventContext"], ["eventUuid"] = , ["onlyTrackFirstEvent"] = False, ["firstEventCompleted"] = False}]
       127 NEWTABLE                         R13 0 0
       129 SETTABLEKS                       R13 R12 K25 ["eventContext"]
       131 SETTABLE                         R12 R10 R11
       132 DUPCLOSURE                       R11 K38 [PROTO_1]
-      133 CAPTURE                          VAL R2
+      133 CAPTURE                          VAL R1
       134 DUPCLOSURE                       R12 K39 [PROTO_2]
       135 CAPTURE                          VAL R10
       136 SETTABLEKS                       R12 R8 K40 ["resetTrackerForUnitTests"]
       138 DUPCLOSURE                       R12 K41 [PROTO_3]
       139 CAPTURE                          VAL R7
       140 CAPTURE                          VAL R5
-      141 CAPTURE                          VAL R1
-      142 CAPTURE                          VAL R3
+      141 CAPTURE                          VAL R3
+      142 CAPTURE                          VAL R2
       143 CAPTURE                          VAL R6
       144 SETTABLEKS                       R12 R8 K42 ["sendBenchmarkingStat"]
       146 DUPCLOSURE                       R12 K43 [PROTO_4]
@@ -241,7 +241,7 @@ MAIN:
       150 DUPCLOSURE                       R12 K45 [PROTO_5]
       151 CAPTURE                          VAL R10
       152 CAPTURE                          VAL R8
-      153 CAPTURE                          VAL R1
-      154 CAPTURE                          VAL R2
+      153 CAPTURE                          VAL R3
+      154 CAPTURE                          VAL R1
       155 SETTABLEKS                       R12 R8 K46 ["eventEnd"]
       157 RETURN                           R8 1

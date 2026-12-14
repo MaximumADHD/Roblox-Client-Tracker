@@ -1,4 +1,21 @@
 PROTO_0:
+        0 GETUPVAL                         R0 0
+        1 JUMPIF                           R0 ; [+15]
+        2 GETIMPORT                        R0 K2 [Instance.new]
+        4 LOADK                            R1 K3 ["StyleSheet"]
+        5 CALL                             R0 1 1
+        6 LOADK                            R1 K4 ["AnimationClipEditorMockDesign"]
+        7 SETTABLEKS                       R1 R0 K5 ["Name"]
+        9 GETUPVAL                         R1 1
+       10 GETTABLEKS                       R1 R1 K6 ["Design"]
+       12 GETTABLEKS                       R1 R1 K7 ["mock"]
+       14 MOVE                             R2 R0
+       15 CALL                             R1 1 1
+       16 SETUPVAL                         R1 0
+       17 GETUPVAL                         R0 0
+       18 RETURN                           R0 1
+
+PROTO_1:
         0 JUMPIF                           R0 ; [+2]
         1 NEWTABLE                         R0 0 0
         3 GETTABLEKS                       R1 R0 K0 ["localization"]
@@ -74,7 +91,7 @@ PROTO_0:
       102 NAMECALL                         R12 R12 K27 ["asService"]
       104 CALL                             R12 1 -1
       105 CALL                             R11 -1 1
-      106 DUPTABLE                         R12 K33 [{"focusGui", "plugin", "localization", "theme", "mouse", "store", "analytics", "pluginActions", "signals", "calloutController"}]
+      106 DUPTABLE                         R12 K34 [{"focusGui", "plugin", "localization", "theme", "mouse", "store", "analytics", "pluginActions", "signals", "calloutController", "design"}]
       107 SETTABLEKS                       R2 R12 K2 ["focusGui"]
       109 SETTABLEKS                       R3 R12 K11 ["plugin"]
       111 SETTABLEKS                       R1 R12 K0 ["localization"]
@@ -85,9 +102,26 @@ PROTO_0:
       121 SETTABLEKS                       R8 R12 K30 ["pluginActions"]
       123 SETTABLEKS                       R9 R12 K31 ["signals"]
       125 SETTABLEKS                       R11 R12 K32 ["calloutController"]
-      127 RETURN                           R12 1
+      127 GETTABLEKS                       R13 R0 K33 ["design"]
+      129 JUMPIF                           R13 ; [+18]
+      130 GETUPVAL                         R14 10
+      131 JUMPIF                           R14 ; [+15]
+      132 GETIMPORT                        R14 K5 [Instance.new]
+      134 LOADK                            R15 K35 ["StyleSheet"]
+      135 CALL                             R14 1 1
+      136 LOADK                            R15 K36 ["AnimationClipEditorMockDesign"]
+      137 SETTABLEKS                       R15 R14 K8 ["Name"]
+      139 GETUPVAL                         R15 5
+      140 GETTABLEKS                       R15 R15 K37 ["Design"]
+      142 GETTABLEKS                       R15 R15 K1 ["mock"]
+      144 MOVE                             R16 R14
+      145 CALL                             R15 1 1
+      146 SETUPVAL                         R15 10
+      147 GETUPVAL                         R13 10
+      148 SETTABLEKS                       R13 R12 K33 ["design"]
+      150 RETURN                           R12 1
 
-PROTO_1:
+PROTO_2:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getMockGlobals"]
         3 GETTABLEKS                       R2 R0 K1 ["props"]
@@ -162,21 +196,27 @@ MAIN:
        98 LOADK                            R16 K27 ["MockWrapper"]
        99 NAMECALL                         R14 R14 K28 ["extend"]
       101 CALL                             R14 2 1
-      102 DUPCLOSURE                       R15 K29 [PROTO_0]
-      103 CAPTURE                          VAL R10
-      104 CAPTURE                          VAL R6
-      105 CAPTURE                          VAL R2
-      106 CAPTURE                          VAL R9
-      107 CAPTURE                          VAL R8
-      108 CAPTURE                          VAL R4
-      109 CAPTURE                          VAL R11
-      110 CAPTURE                          VAL R12
-      111 CAPTURE                          VAL R13
-      112 CAPTURE                          VAL R5
-      113 SETTABLEKS                       R15 R14 K30 ["getMockGlobals"]
-      115 DUPCLOSURE                       R15 K31 [PROTO_1]
-      116 CAPTURE                          VAL R14
-      117 CAPTURE                          VAL R1
-      118 CAPTURE                          VAL R7
-      119 SETTABLEKS                       R15 R14 K32 ["render"]
-      121 RETURN                           R14 1
+      102 LOADNIL                          R15
+      103 NEWCLOSURE                       R16 P0
+      104 CAPTURE                          REF R15
+      105 CAPTURE                          VAL R4
+      106 NEWCLOSURE                       R17 P1
+      107 CAPTURE                          VAL R10
+      108 CAPTURE                          VAL R6
+      109 CAPTURE                          VAL R2
+      110 CAPTURE                          VAL R9
+      111 CAPTURE                          VAL R8
+      112 CAPTURE                          VAL R4
+      113 CAPTURE                          VAL R11
+      114 CAPTURE                          VAL R12
+      115 CAPTURE                          VAL R13
+      116 CAPTURE                          VAL R5
+      117 CAPTURE                          REF R15
+      118 SETTABLEKS                       R17 R14 K29 ["getMockGlobals"]
+      120 DUPCLOSURE                       R17 K30 [PROTO_2]
+      121 CAPTURE                          VAL R14
+      122 CAPTURE                          VAL R1
+      123 CAPTURE                          VAL R7
+      124 SETTABLEKS                       R17 R14 K31 ["render"]
+      126 CLOSEUPVALS                      R15
+      127 RETURN                           R14 1

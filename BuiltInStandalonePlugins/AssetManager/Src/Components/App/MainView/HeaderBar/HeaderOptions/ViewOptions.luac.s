@@ -338,17 +338,17 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
+       18 GETTABLEKS                       R3 R3 K8 ["Framework"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
+       25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R3 K10 ["ContextServices"]
+       28 GETTABLEKS                       R4 R2 K10 ["ContextServices"]
        30 GETTABLEKS                       R5 R4 K11 ["Localization"]
        32 GETIMPORT                        R6 K5 [require]
        34 GETTABLEKS                       R7 R0 K12 ["Src"]
@@ -357,31 +357,31 @@ MAIN:
        40 CALL                             R6 1 1
        41 GETIMPORT                        R7 K5 [require]
        43 GETTABLEKS                       R8 R0 K12 ["Src"]
-       45 GETTABLEKS                       R8 R8 K15 ["Hooks"]
-       47 GETTABLEKS                       R8 R8 K16 ["useLayoutInfo"]
+       45 GETTABLEKS                       R8 R8 K15 ["Resources"]
+       47 GETTABLEKS                       R8 R8 K16 ["StyleConstants"]
        49 CALL                             R7 1 1
        50 GETIMPORT                        R8 K5 [require]
        52 GETTABLEKS                       R9 R0 K12 ["Src"]
-       54 GETTABLEKS                       R9 R9 K17 ["Resources"]
-       56 GETTABLEKS                       R9 R9 K18 ["StyleConstants"]
-       58 CALL                             R8 1 1
-       59 GETIMPORT                        R9 K5 [require]
-       61 GETTABLEKS                       R10 R0 K12 ["Src"]
-       63 GETTABLEKS                       R10 R10 K19 ["Types"]
+       54 GETTABLEKS                       R9 R9 K17 ["Types"]
+       56 CALL                             R8 1 1
+       57 GETIMPORT                        R9 K5 [require]
+       59 GETTABLEKS                       R10 R0 K12 ["Src"]
+       61 GETTABLEKS                       R10 R10 K18 ["Hooks"]
+       63 GETTABLEKS                       R10 R10 K19 ["useLayoutInfo"]
        65 CALL                             R9 1 1
        66 DUPCLOSURE                       R10 K20 [PROTO_1]
        67 CAPTURE                          VAL R5
        68 CAPTURE                          VAL R6
-       69 CAPTURE                          VAL R2
-       70 CAPTURE                          VAL R9
-       71 CAPTURE                          VAL R1
+       69 CAPTURE                          VAL R1
+       70 CAPTURE                          VAL R8
+       71 CAPTURE                          VAL R3
        72 DUPCLOSURE                       R11 K21 [PROTO_7]
        73 CAPTURE                          VAL R5
        74 CAPTURE                          VAL R6
-       75 CAPTURE                          VAL R1
-       76 CAPTURE                          VAL R7
-       77 CAPTURE                          VAL R2
-       78 CAPTURE                          VAL R9
+       75 CAPTURE                          VAL R3
+       76 CAPTURE                          VAL R9
+       77 CAPTURE                          VAL R1
+       78 CAPTURE                          VAL R8
        79 CAPTURE                          VAL R10
-       80 CAPTURE                          VAL R8
+       80 CAPTURE                          VAL R7
        81 RETURN                           R11 1

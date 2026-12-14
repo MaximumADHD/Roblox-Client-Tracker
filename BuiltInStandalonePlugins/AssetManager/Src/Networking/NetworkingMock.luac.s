@@ -1180,29 +1180,29 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["AssetManagement"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Util"]
-       20 GETTABLEKS                       R3 R3 K10 ["Images"]
-       22 CALL                             R2 1 1
-       23 GETIMPORT                        R3 K5 [require]
-       25 GETTABLEKS                       R4 R0 K8 ["Src"]
-       27 GETTABLEKS                       R4 R4 K11 ["Types"]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Dash"]
+       20 CALL                             R2 1 1
+       21 GETIMPORT                        R3 K5 [require]
+       23 GETTABLEKS                       R4 R0 K9 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Util"]
+       27 GETTABLEKS                       R4 R4 K11 ["Images"]
        29 CALL                             R3 1 1
        30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       34 GETTABLEKS                       R5 R5 K12 ["Promise"]
-       36 CALL                             R4 1 1
-       37 GETIMPORT                        R5 K5 [require]
-       39 GETTABLEKS                       R6 R0 K6 ["Packages"]
-       41 GETTABLEKS                       R6 R6 K13 ["Dash"]
-       43 CALL                             R5 1 1
-       44 GETIMPORT                        R6 K5 [require]
-       46 GETIMPORT                        R7 K1 [script]
-       48 GETTABLEKS                       R7 R7 K14 ["Parent"]
-       50 GETTABLEKS                       R7 R7 K15 ["MockData"]
+       32 GETIMPORT                        R5 K1 [script]
+       34 GETTABLEKS                       R5 R5 K12 ["Parent"]
+       36 GETTABLEKS                       R5 R5 K13 ["MockData"]
+       38 CALL                             R4 1 1
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K6 ["Packages"]
+       43 GETTABLEKS                       R6 R6 K14 ["Promise"]
+       45 CALL                             R5 1 1
+       46 GETIMPORT                        R6 K5 [require]
+       48 GETTABLEKS                       R7 R0 K9 ["Src"]
+       50 GETTABLEKS                       R7 R7 K15 ["Types"]
        52 CALL                             R6 1 1
        53 GETIMPORT                        R7 K5 [require]
-       55 GETTABLEKS                       R8 R0 K8 ["Src"]
+       55 GETTABLEKS                       R8 R0 K9 ["Src"]
        57 GETTABLEKS                       R8 R8 K16 ["Flags"]
        59 GETTABLEKS                       R8 R8 K17 ["getFIntDebugAmrMockCount"]
        61 CALL                             R7 1 1
@@ -1216,120 +1216,120 @@ MAIN:
        73 SETTABLEKS                       R9 R8 K21 ["setupNewFetchSession"]
        75 DUPCLOSURE                       R9 K22 [PROTO_2]
        76 CAPTURE                          VAL R8
-       77 CAPTURE                          VAL R6
+       77 CAPTURE                          VAL R4
        78 SETTABLEKS                       R9 R8 K23 ["fetchUsername"]
        80 DUPCLOSURE                       R9 K24 [PROTO_4]
        81 CAPTURE                          VAL R8
        82 SETTABLEKS                       R9 R8 K25 ["fetchUniverseInfoAsync"]
        84 DUPCLOSURE                       R9 K26 [PROTO_6]
        85 CAPTURE                          VAL R8
-       86 CAPTURE                          VAL R6
+       86 CAPTURE                          VAL R4
        87 SETTABLEKS                       R9 R8 K27 ["fetchGroupsAsync"]
        89 DUPCLOSURE                       R9 K28 [PROTO_10]
-       90 CAPTURE                          VAL R4
+       90 CAPTURE                          VAL R5
        91 CAPTURE                          VAL R8
        92 SETTABLEKS                       R9 R8 K29 ["fetchInventoryFolderReadyAsync"]
        94 DUPCLOSURE                       R9 K30 [PROTO_11]
-       95 CAPTURE                          VAL R6
+       95 CAPTURE                          VAL R4
        96 CAPTURE                          VAL R7
-       97 CAPTURE                          VAL R3
+       97 CAPTURE                          VAL R6
        98 SETTABLEKS                       R9 R8 K31 ["_fetchAssetsAsyncImpl"]
       100 DUPCLOSURE                       R9 K32 [PROTO_14]
       101 CAPTURE                          VAL R8
-      102 CAPTURE                          VAL R6
+      102 CAPTURE                          VAL R4
       103 SETTABLEKS                       R9 R8 K33 ["fetchAssetsAsync"]
       105 DUPCLOSURE                       R9 K34 [PROTO_17]
       106 CAPTURE                          VAL R8
-      107 CAPTURE                          VAL R6
+      107 CAPTURE                          VAL R4
       108 SETTABLEKS                       R9 R8 K35 ["searchAssetsAsync"]
       110 DUPCLOSURE                       R9 K36 [PROTO_18]
-      111 CAPTURE                          VAL R6
+      111 CAPTURE                          VAL R4
       112 SETTABLEKS                       R9 R8 K37 ["_fetchPlacesImplAsync"]
       114 DUPCLOSURE                       R9 K38 [PROTO_20]
-      115 CAPTURE                          VAL R3
+      115 CAPTURE                          VAL R6
       116 CAPTURE                          VAL R8
       117 SETTABLEKS                       R9 R8 K39 ["fetchPlacesAsync"]
       119 DUPCLOSURE                       R9 K40 [PROTO_23]
       120 CAPTURE                          VAL R8
-      121 CAPTURE                          VAL R5
+      121 CAPTURE                          VAL R2
       122 SETTABLEKS                       R9 R8 K41 ["grantAssetsPermissionsAsync"]
       124 DUPCLOSURE                       R9 K42 [PROTO_26]
       125 CAPTURE                          VAL R8
-      126 CAPTURE                          VAL R5
+      126 CAPTURE                          VAL R2
       127 CAPTURE                          VAL R1
       128 SETTABLEKS                       R9 R8 K43 ["checkAssetsPermissionsAsync"]
       130 DUPCLOSURE                       R9 K44 [PROTO_27]
-      131 CAPTURE                          VAL R2
+      131 CAPTURE                          VAL R3
       132 SETTABLEKS                       R9 R8 K45 ["getThumbnailUriForScope"]
       134 DUPCLOSURE                       R9 K46 [PROTO_28]
-      135 CAPTURE                          VAL R2
+      135 CAPTURE                          VAL R3
       136 SETTABLEKS                       R9 R8 K47 ["getThumbnailForScopeAsync"]
       138 DUPCLOSURE                       R9 K48 [PROTO_29]
-      139 CAPTURE                          VAL R2
+      139 CAPTURE                          VAL R3
       140 SETTABLEKS                       R9 R8 K49 ["getThumbnailForItem"]
       142 DUPCLOSURE                       R9 K50 [PROTO_30]
-      143 CAPTURE                          VAL R2
+      143 CAPTURE                          VAL R3
       144 SETTABLEKS                       R9 R8 K51 ["getFontFamilyThumbnail"]
       146 DUPCLOSURE                       R9 K52 [PROTO_32]
       147 CAPTURE                          VAL R8
       148 SETTABLEKS                       R9 R8 K53 ["getThumbnailForItemAsync"]
       150 DUPCLOSURE                       R9 K54 [PROTO_34]
       151 CAPTURE                          VAL R8
-      152 CAPTURE                          VAL R3
+      152 CAPTURE                          VAL R6
       153 SETTABLEKS                       R9 R8 K55 ["fetchAssetInfoAsync"]
       155 DUPCLOSURE                       R9 K56 [PROTO_36]
       156 CAPTURE                          VAL R8
       157 SETTABLEKS                       R9 R8 K57 ["fetchPluginInfoAsync"]
       159 DUPCLOSURE                       R9 K58 [PROTO_38]
       160 CAPTURE                          VAL R8
-      161 CAPTURE                          VAL R6
+      161 CAPTURE                          VAL R4
       162 SETTABLEKS                       R9 R8 K59 ["fetchFoldersAsync"]
       164 DUPCLOSURE                       R9 K60 [PROTO_42]
-      165 CAPTURE                          VAL R3
-      166 CAPTURE                          VAL R4
+      165 CAPTURE                          VAL R6
+      166 CAPTURE                          VAL R5
       167 CAPTURE                          VAL R8
       168 SETTABLEKS                       R9 R8 K61 ["createFolderAsync"]
       170 DUPCLOSURE                       R9 K62 [PROTO_46]
-      171 CAPTURE                          VAL R4
+      171 CAPTURE                          VAL R5
       172 CAPTURE                          VAL R8
       173 SETTABLEKS                       R9 R8 K63 ["deleteFolderAsync"]
       175 DUPCLOSURE                       R9 K64 [PROTO_50]
-      176 CAPTURE                          VAL R6
-      177 CAPTURE                          VAL R4
+      176 CAPTURE                          VAL R4
+      177 CAPTURE                          VAL R5
       178 CAPTURE                          VAL R8
       179 SETTABLEKS                       R9 R8 K65 ["updateFolderMetadataAsync"]
       181 DUPCLOSURE                       R9 K66 [PROTO_54]
-      182 CAPTURE                          VAL R6
-      183 CAPTURE                          VAL R4
+      182 CAPTURE                          VAL R4
+      183 CAPTURE                          VAL R5
       184 CAPTURE                          VAL R8
       185 SETTABLEKS                       R9 R8 K67 ["getFolderMetadataAsync"]
       187 DUPCLOSURE                       R9 K68 [PROTO_58]
-      188 CAPTURE                          VAL R4
+      188 CAPTURE                          VAL R5
       189 CAPTURE                          VAL R8
       190 SETTABLEKS                       R9 R8 K69 ["getItemParentsAsync"]
       192 DUPCLOSURE                       R9 K70 [PROTO_62]
-      193 CAPTURE                          VAL R4
+      193 CAPTURE                          VAL R5
       194 CAPTURE                          VAL R8
       195 SETTABLEKS                       R9 R8 K71 ["moveItemsAsync"]
       197 DUPCLOSURE                       R9 K72 [PROTO_66]
-      198 CAPTURE                          VAL R4
+      198 CAPTURE                          VAL R5
       199 CAPTURE                          VAL R8
       200 SETTABLEKS                       R9 R8 K73 ["createPlaceAsync"]
       202 DUPCLOSURE                       R9 K74 [PROTO_70]
-      203 CAPTURE                          VAL R4
+      203 CAPTURE                          VAL R5
       204 CAPTURE                          VAL R8
       205 SETTABLEKS                       R9 R8 K75 ["removePlaceAsync"]
       207 DUPCLOSURE                       R9 K76 [PROTO_74]
-      208 CAPTURE                          VAL R4
+      208 CAPTURE                          VAL R5
       209 CAPTURE                          VAL R8
       210 SETTABLEKS                       R9 R8 K77 ["renamePlaceAsync"]
       212 DUPCLOSURE                       R9 K78 [PROTO_78]
-      213 CAPTURE                          VAL R4
+      213 CAPTURE                          VAL R5
       214 CAPTURE                          VAL R8
       215 SETTABLEKS                       R9 R8 K79 ["fetchToolboxTechnicalDetailsAsync"]
       217 DUPCLOSURE                       R9 K80 [PROTO_82]
       218 CAPTURE                          VAL R1
-      219 CAPTURE                          VAL R4
+      219 CAPTURE                          VAL R5
       220 CAPTURE                          VAL R8
       221 SETTABLEKS                       R9 R8 K81 ["fetchAssetPermissionsAsync"]
       223 DUPCLOSURE                       R9 K82 [PROTO_83]

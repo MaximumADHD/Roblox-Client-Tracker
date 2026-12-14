@@ -194,29 +194,29 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["Framework"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K9 ["React"]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["React"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K10 ["Framework"]
+       23 GETTABLEKS                       R4 R0 K9 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Types"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K12 [game]
        30 LOADK                            R6 K13 ["BrowserService"]
        31 NAMECALL                         R4 R4 K14 ["GetService"]
        33 CALL                             R4 2 1
        34 GETIMPORT                        R5 K5 [require]
-       36 GETTABLEKS                       R6 R0 K8 ["Packages"]
+       36 GETTABLEKS                       R6 R0 K6 ["Packages"]
        38 GETTABLEKS                       R6 R6 K15 ["Foundation"]
        40 CALL                             R5 1 1
-       41 GETTABLEKS                       R6 R3 K16 ["ContextServices"]
+       41 GETTABLEKS                       R6 R1 K16 ["ContextServices"]
        43 GETTABLEKS                       R7 R6 K17 ["Localization"]
        45 GETIMPORT                        R8 K5 [require]
-       47 GETTABLEKS                       R9 R0 K6 ["Src"]
+       47 GETTABLEKS                       R9 R0 K9 ["Src"]
        49 GETTABLEKS                       R9 R9 K18 ["Controllers"]
        51 GETTABLEKS                       R9 R9 K19 ["PluginController"]
        53 CALL                             R8 1 1

@@ -187,77 +187,89 @@ PROTO_3:
 
 PROTO_4:
         0 JUMPIFNOT                        R3 ; [+4]
-        1 LENGTH                           R4 R3
-        2 LOADN                            R5 0
-        3 JUMPIFNOTLT                      R5 R4 ; [+15]
-        5 GETUPVAL                         R4 0
-        6 MOVE                             R5 R3
-        7 CALL                             R4 1 1
-        8 GETUPVAL                         R5 1
-        9 MOVE                             R6 R0
-       10 MOVE                             R7 R1
-       11 GETUPVAL                         R8 2
-       12 DUPTABLE                         R9 K3 [{[1], ["Resizable"] = True}]
-       13 MOVE                             R11 R2
-       14 MOVE                             R12 R4
-       15 CONCAT                           R10 R11 R12
-       16 SETTABLEKS                       R10 R9 K0 ["Text"]
-       18 CALL                             R5 4 0
-       19 RETURN                           R0 0
+        1 LENGTH                           R5 R3
+        2 LOADN                            R6 0
+        3 JUMPIFNOTLT                      R6 R5 ; [+16]
+        5 GETUPVAL                         R5 0
+        6 MOVE                             R6 R3
+        7 CALL                             R5 1 1
+        8 GETUPVAL                         R6 1
+        9 MOVE                             R7 R0
+       10 MOVE                             R8 R1
+       11 GETUPVAL                         R9 2
+       12 DUPTABLE                         R10 K3 [{[1], ["Resizable"] = True}]
+       13 MOVE                             R12 R2
+       14 MOVE                             R13 R5
+       15 CONCAT                           R11 R12 R13
+       16 SETTABLEKS                       R11 R10 K0 ["Text"]
+       18 MOVE                             R11 R4
+       19 CALL                             R6 5 0
+       20 RETURN                           R0 0
 
 PROTO_5:
         0 GETUPVAL                         R3 0
         1 NAMECALL                         R3 R3 K0 ["Get"]
         3 CALL                             R3 1 1
         4 LENGTH                           R4 R3
-        5 JUMPIFNOTEQKN                    R4 K1 [0] ; [+11]
-        7 GETUPVAL                         R4 1
-        8 MOVE                             R5 R0
-        9 MOVE                             R6 R1
-       10 LOADK                            R9 K2 ["ClothesHelper"]
-       11 LOADK                            R10 K3 ["NoSelectionError"]
-       12 NAMECALL                         R7 R1 K4 ["getText"]
-       14 CALL                             R7 3 -1
-       15 CALL                             R4 -1 0
-       16 RETURN                           R0 0
-       17 DUPTABLE                         R4 K8 [{"NoAttachmentsError", "NoWrapLayerError", "IncorrectTypeError"}]
-       18 NEWTABLE                         R5 0 0
-       20 SETTABLEKS                       R5 R4 K5 ["NoAttachmentsError"]
-       22 NEWTABLE                         R5 0 0
-       24 SETTABLEKS                       R5 R4 K6 ["NoWrapLayerError"]
-       26 NEWTABLE                         R5 0 0
-       28 SETTABLEKS                       R5 R4 K7 ["IncorrectTypeError"]
-       30 LOADN                            R5 0
-       31 GETIMPORT                        R6 K10 [ipairs]
-       33 MOVE                             R7 R3
-       34 CALL                             R6 1 3
-       35 FORGPREP_INEXT                   R6
-       36 GETUPVAL                         R11 2
-       37 MOVE                             R12 R10
-       38 MOVE                             R13 R4
-       39 CALL                             R11 2 1
-       40 ADD                              R5 R5 R11
-       41 FORGLOOP                         R6 2 [inext] ; [-6]
-       43 LOADK                            R8 K11 ["CreateAccessory"]
-       44 NAMECALL                         R6 R2 K12 ["getHandler"]
-       46 CALL                             R6 2 1
-       47 MOVE                             R7 R5
-       48 CALL                             R6 1 0
-       49 GETIMPORT                        R6 K14 [pairs]
-       51 MOVE                             R7 R4
-       52 CALL                             R6 1 3
-       53 FORGPREP_NEXT                    R6
-       54 GETUPVAL                         R11 1
-       55 MOVE                             R12 R0
-       56 MOVE                             R13 R1
-       57 LOADK                            R16 K2 ["ClothesHelper"]
-       58 MOVE                             R17 R9
-       59 NAMECALL                         R14 R1 K4 ["getText"]
-       61 CALL                             R14 3 1
-       62 MOVE                             R15 R10
-       63 CALL                             R11 4 0
-       64 FORGLOOP                         R6 2 ; [-11]
-       66 RETURN                           R0 0
+        5 JUMPIFNOTEQKN                    R4 K1 [0] ; [+20]
+        7 LOADK                            R6 K2 ["ClothesHelper"]
+        8 LOADK                            R7 K3 ["NoSelectionError"]
+        9 NAMECALL                         R4 R1 K4 ["getText"]
+       11 CALL                             R4 3 1
+       12 LOADK                            R5 K5 [""]
+       13 GETUPVAL                         R6 1
+       14 MOVE                             R7 R0
+       15 MOVE                             R8 R1
+       16 GETUPVAL                         R9 2
+       17 DUPTABLE                         R10 K9 [{["Text"], ["Resizable"] = True}]
+       18 MOVE                             R12 R4
+       19 MOVE                             R13 R5
+       20 CONCAT                           R11 R12 R13
+       21 SETTABLEKS                       R11 R10 K6 ["Text"]
+       23 LOADK                            R11 K10 ["ClothesHelperConfirm/NoSelectionError"]
+       24 CALL                             R6 5 0
+       25 RETURN                           R0 0
+       26 DUPTABLE                         R4 K14 [{"NoAttachmentsError", "NoWrapLayerError", "IncorrectTypeError"}]
+       27 NEWTABLE                         R5 0 0
+       29 SETTABLEKS                       R5 R4 K11 ["NoAttachmentsError"]
+       31 NEWTABLE                         R5 0 0
+       33 SETTABLEKS                       R5 R4 K12 ["NoWrapLayerError"]
+       35 NEWTABLE                         R5 0 0
+       37 SETTABLEKS                       R5 R4 K13 ["IncorrectTypeError"]
+       39 LOADN                            R5 0
+       40 GETIMPORT                        R6 K16 [ipairs]
+       42 MOVE                             R7 R3
+       43 CALL                             R6 1 3
+       44 FORGPREP_INEXT                   R6
+       45 GETUPVAL                         R11 3
+       46 MOVE                             R12 R10
+       47 MOVE                             R13 R4
+       48 CALL                             R11 2 1
+       49 ADD                              R5 R5 R11
+       50 FORGLOOP                         R6 2 [inext] ; [-6]
+       52 LOADK                            R8 K17 ["CreateAccessory"]
+       53 NAMECALL                         R6 R2 K18 ["getHandler"]
+       55 CALL                             R6 2 1
+       56 MOVE                             R7 R5
+       57 CALL                             R6 1 0
+       58 GETIMPORT                        R6 K20 [pairs]
+       60 MOVE                             R7 R4
+       61 CALL                             R6 1 3
+       62 FORGPREP_NEXT                    R6
+       63 GETUPVAL                         R11 4
+       64 MOVE                             R12 R0
+       65 MOVE                             R13 R1
+       66 LOADK                            R16 K2 ["ClothesHelper"]
+       67 MOVE                             R17 R9
+       68 NAMECALL                         R14 R1 K4 ["getText"]
+       70 CALL                             R14 3 1
+       71 MOVE                             R15 R10
+       72 LOADK                            R17 K21 ["ClothesHelperConfirm/"]
+       73 MOVE                             R18 R9
+       74 CONCAT                           R16 R17 R18
+       75 CALL                             R11 5 0
+       76 FORGLOOP                         R6 2 ; [-14]
+       78 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R0 0
@@ -318,10 +330,12 @@ MAIN:
        40 CAPTURE                          VAL R4
        41 DUPCLOSURE                       R11 K21 [PROTO_5]
        42 CAPTURE                          VAL R0
-       43 CAPTURE                          VAL R10
-       44 CAPTURE                          VAL R8
-       45 NEWTABLE                         R12 1 0
-       47 DUPCLOSURE                       R13 K22 [PROTO_7]
-       48 CAPTURE                          VAL R11
-       49 SETTABLEKS                       R13 R12 K23 ["init"]
-       51 RETURN                           R12 1
+       43 CAPTURE                          VAL R5
+       44 CAPTURE                          VAL R4
+       45 CAPTURE                          VAL R8
+       46 CAPTURE                          VAL R10
+       47 NEWTABLE                         R12 1 0
+       49 DUPCLOSURE                       R13 K22 [PROTO_7]
+       50 CAPTURE                          VAL R11
+       51 SETTABLEKS                       R13 R12 K23 ["init"]
+       53 RETURN                           R12 1

@@ -138,103 +138,98 @@ PROTO_4:
 
 PROTO_5:
         0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+2]
-        3 LOADNIL                          R1
-        4 RETURN                           R1 1
-        5 GETUPVAL                         R1 1
-        6 NAMECALL                         R1 R1 K0 ["use"]
-        8 CALL                             R1 1 1
-        9 GETUPVAL                         R2 2
-       10 GETTABLEKS                       R2 R2 K1 ["useMemo"]
-       12 NEWCLOSURE                       R3 P0
-       13 CAPTURE                          VAL R0
-       14 CAPTURE                          UPVAL U2
-       15 CAPTURE                          UPVAL U3
-       16 CAPTURE                          UPVAL U4
-       17 CAPTURE                          UPVAL U5
-       18 NEWTABLE                         R4 0 2
-       20 GETTABLEKS                       R5 R0 K2 ["dialogItems"]
-       22 GETTABLEKS                       R6 R0 K3 ["setDialogItemRowState"]
-       24 SETLIST                          R4 R5 2 [1]
-       26 CALL                             R2 2 1
-       27 GETUPVAL                         R3 2
-       28 GETTABLEKS                       R3 R3 K1 ["useMemo"]
-       30 NEWCLOSURE                       R4 P1
-       31 CAPTURE                          VAL R0
-       32 NEWTABLE                         R5 0 1
-       34 GETTABLEKS                       R6 R0 K2 ["dialogItems"]
-       36 SETLIST                          R5 R6 1 [1]
-       38 CALL                             R3 2 1
-       39 GETUPVAL                         R4 2
-       40 GETTABLEKS                       R4 R4 K4 ["createElement"]
-       42 GETUPVAL                         R5 6
-       43 DUPTABLE                         R6 K8 [{["tag"] = "col gap-medium size-full-0 auto-y", ["LayoutOrder"]}]
-       44 GETTABLEKS                       R7 R0 K7 ["LayoutOrder"]
-       46 SETTABLEKS                       R7 R6 K7 ["LayoutOrder"]
-       48 DUPTABLE                         R7 K12 [{"DividerContainer", "Header", "ItemsList"}]
-       49 GETUPVAL                         R8 2
-       50 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       52 GETUPVAL                         R9 6
-       53 DUPTABLE                         R10 K15 [{["tag"] = "size-full-0 auto-y padding-bottom-medium", ["LayoutOrder"] = 1}]
-       54 DUPTABLE                         R11 K17 [{"Divider"}]
-       55 GETUPVAL                         R12 2
-       56 GETTABLEKS                       R12 R12 K4 ["createElement"]
-       58 GETUPVAL                         R13 7
-       59 CALL                             R12 1 1
-       60 SETTABLEKS                       R12 R11 K16 ["Divider"]
-       62 CALL                             R8 3 1
-       63 SETTABLEKS                       R8 R7 K9 ["DividerContainer"]
-       65 GETUPVAL                         R8 2
-       66 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       68 GETUPVAL                         R9 6
-       69 DUPTABLE                         R10 K20 [{["tag"] = "row align-y-center size-full-0 auto-y", ["LayoutOrder"] = 2}]
-       70 DUPTABLE                         R11 K24 [{"Title", "Spacer", "ItemCount"}]
-       71 GETUPVAL                         R12 2
-       72 GETTABLEKS                       R12 R12 K4 ["createElement"]
-       74 GETUPVAL                         R13 8
-       75 DUPTABLE                         R14 K27 [{["Text"], ["tag"] = "auto-xy text-label-medium content-emphasis", ["LayoutOrder"] = 1}]
-       76 LOADK                            R17 K28 ["LookComposerDialog"]
-       77 LOADK                            R18 K29 ["LookDetails"]
-       78 NAMECALL                         R15 R1 K30 ["getText"]
-       80 CALL                             R15 3 1
-       81 SETTABLEKS                       R15 R14 K25 ["Text"]
-       83 CALL                             R12 2 1
-       84 SETTABLEKS                       R12 R11 K21 ["Title"]
-       86 GETUPVAL                         R12 2
-       87 GETTABLEKS                       R12 R12 K4 ["createElement"]
-       89 GETUPVAL                         R13 6
-       90 DUPTABLE                         R14 K32 [{["tag"] = "grow", ["LayoutOrder"] = 2}]
-       91 CALL                             R12 2 1
-       92 SETTABLEKS                       R12 R11 K22 ["Spacer"]
-       94 GETUPVAL                         R12 2
-       95 GETTABLEKS                       R12 R12 K4 ["createElement"]
-       97 GETUPVAL                         R13 8
-       98 DUPTABLE                         R14 K35 [{["Text"], ["tag"] = "auto-xy text-label-medium content-default", ["LayoutOrder"] = 3}]
-       99 FASTCALL1                        TOSTRING R3 ; [+3]
-      100 MOVE                             R17 R3
-      101 GETIMPORT                        R16 K37 [tostring]
-      103 CALL                             R16 1 1
-      104 LOADK                            R17 K38 [" "]
-      105 LOADK                            R20 K28 ["LookComposerDialog"]
-      106 LOADK                            R21 K39 ["Items"]
-      107 NAMECALL                         R18 R1 K30 ["getText"]
-      109 CALL                             R18 3 1
-      110 CONCAT                           R15 R16 R18
-      111 SETTABLEKS                       R15 R14 K25 ["Text"]
-      113 CALL                             R12 2 1
-      114 SETTABLEKS                       R12 R11 K23 ["ItemCount"]
-      116 CALL                             R8 3 1
-      117 SETTABLEKS                       R8 R7 K10 ["Header"]
-      119 GETUPVAL                         R8 2
-      120 GETTABLEKS                       R8 R8 K4 ["createElement"]
-      122 GETUPVAL                         R9 6
-      123 DUPTABLE                         R10 K41 [{["tag"] = "col gap-small size-full-0 auto-y padding-top-medium", ["LayoutOrder"] = 3}]
-      124 MOVE                             R11 R2
-      125 CALL                             R8 3 1
-      126 SETTABLEKS                       R8 R7 K11 ["ItemsList"]
-      128 CALL                             R4 3 -1
-      129 RETURN                           R4 -1
+        1 NAMECALL                         R1 R1 K0 ["use"]
+        3 CALL                             R1 1 1
+        4 GETUPVAL                         R2 1
+        5 GETTABLEKS                       R2 R2 K1 ["useMemo"]
+        7 NEWCLOSURE                       R3 P0
+        8 CAPTURE                          VAL R0
+        9 CAPTURE                          UPVAL U1
+       10 CAPTURE                          UPVAL U2
+       11 CAPTURE                          UPVAL U3
+       12 CAPTURE                          UPVAL U4
+       13 NEWTABLE                         R4 0 2
+       15 GETTABLEKS                       R5 R0 K2 ["dialogItems"]
+       17 GETTABLEKS                       R6 R0 K3 ["setDialogItemRowState"]
+       19 SETLIST                          R4 R5 2 [1]
+       21 CALL                             R2 2 1
+       22 GETUPVAL                         R3 1
+       23 GETTABLEKS                       R3 R3 K1 ["useMemo"]
+       25 NEWCLOSURE                       R4 P1
+       26 CAPTURE                          VAL R0
+       27 NEWTABLE                         R5 0 1
+       29 GETTABLEKS                       R6 R0 K2 ["dialogItems"]
+       31 SETLIST                          R5 R6 1 [1]
+       33 CALL                             R3 2 1
+       34 GETUPVAL                         R4 1
+       35 GETTABLEKS                       R4 R4 K4 ["createElement"]
+       37 GETUPVAL                         R5 5
+       38 DUPTABLE                         R6 K8 [{["tag"] = "col gap-medium size-full-0 auto-y", ["LayoutOrder"]}]
+       39 GETTABLEKS                       R7 R0 K7 ["LayoutOrder"]
+       41 SETTABLEKS                       R7 R6 K7 ["LayoutOrder"]
+       43 DUPTABLE                         R7 K12 [{"DividerContainer", "Header", "ItemsList"}]
+       44 GETUPVAL                         R8 1
+       45 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       47 GETUPVAL                         R9 5
+       48 DUPTABLE                         R10 K15 [{["tag"] = "size-full-0 auto-y padding-bottom-medium", ["LayoutOrder"] = 1}]
+       49 DUPTABLE                         R11 K17 [{"Divider"}]
+       50 GETUPVAL                         R12 1
+       51 GETTABLEKS                       R12 R12 K4 ["createElement"]
+       53 GETUPVAL                         R13 6
+       54 CALL                             R12 1 1
+       55 SETTABLEKS                       R12 R11 K16 ["Divider"]
+       57 CALL                             R8 3 1
+       58 SETTABLEKS                       R8 R7 K9 ["DividerContainer"]
+       60 GETUPVAL                         R8 1
+       61 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       63 GETUPVAL                         R9 5
+       64 DUPTABLE                         R10 K20 [{["tag"] = "row align-y-center size-full-0 auto-y", ["LayoutOrder"] = 2}]
+       65 DUPTABLE                         R11 K24 [{"Title", "Spacer", "ItemCount"}]
+       66 GETUPVAL                         R12 1
+       67 GETTABLEKS                       R12 R12 K4 ["createElement"]
+       69 GETUPVAL                         R13 7
+       70 DUPTABLE                         R14 K27 [{["Text"], ["tag"] = "auto-xy text-label-medium content-emphasis", ["LayoutOrder"] = 1}]
+       71 LOADK                            R17 K28 ["LookComposerDialog"]
+       72 LOADK                            R18 K29 ["LookDetails"]
+       73 NAMECALL                         R15 R1 K30 ["getText"]
+       75 CALL                             R15 3 1
+       76 SETTABLEKS                       R15 R14 K25 ["Text"]
+       78 CALL                             R12 2 1
+       79 SETTABLEKS                       R12 R11 K21 ["Title"]
+       81 GETUPVAL                         R12 1
+       82 GETTABLEKS                       R12 R12 K4 ["createElement"]
+       84 GETUPVAL                         R13 5
+       85 DUPTABLE                         R14 K32 [{["tag"] = "grow", ["LayoutOrder"] = 2}]
+       86 CALL                             R12 2 1
+       87 SETTABLEKS                       R12 R11 K22 ["Spacer"]
+       89 GETUPVAL                         R12 1
+       90 GETTABLEKS                       R12 R12 K4 ["createElement"]
+       92 GETUPVAL                         R13 7
+       93 DUPTABLE                         R14 K35 [{["Text"], ["tag"] = "auto-xy text-label-medium content-default", ["LayoutOrder"] = 3}]
+       94 FASTCALL1                        TOSTRING R3 ; [+3]
+       95 MOVE                             R17 R3
+       96 GETIMPORT                        R16 K37 [tostring]
+       98 CALL                             R16 1 1
+       99 LOADK                            R17 K38 [" "]
+      100 LOADK                            R20 K28 ["LookComposerDialog"]
+      101 LOADK                            R21 K39 ["Items"]
+      102 NAMECALL                         R18 R1 K30 ["getText"]
+      104 CALL                             R18 3 1
+      105 CONCAT                           R15 R16 R18
+      106 SETTABLEKS                       R15 R14 K25 ["Text"]
+      108 CALL                             R12 2 1
+      109 SETTABLEKS                       R12 R11 K23 ["ItemCount"]
+      111 CALL                             R8 3 1
+      112 SETTABLEKS                       R8 R7 K10 ["Header"]
+      114 GETUPVAL                         R8 1
+      115 GETTABLEKS                       R8 R8 K4 ["createElement"]
+      117 GETUPVAL                         R9 5
+      118 DUPTABLE                         R10 K41 [{["tag"] = "col gap-small size-full-0 auto-y padding-top-medium", ["LayoutOrder"] = 3}]
+      119 MOVE                             R11 R2
+      120 CALL                             R8 3 1
+      121 SETTABLEKS                       R8 R7 K11 ["ItemsList"]
+      123 CALL                             R4 3 -1
+      124 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -261,36 +256,30 @@ MAIN:
        36 GETTABLEKS                       R7 R7 K14 ["Localization"]
        38 GETIMPORT                        R8 K5 [require]
        40 GETTABLEKS                       R9 R0 K15 ["Src"]
-       42 GETTABLEKS                       R9 R9 K16 ["Flags"]
-       44 GETTABLEKS                       R9 R9 K17 ["getFFlagAvatarPreviewerLookComposer"]
-       46 CALL                             R8 1 1
-       47 GETIMPORT                        R9 K5 [require]
-       49 GETTABLEKS                       R10 R0 K15 ["Src"]
-       51 GETTABLEKS                       R10 R10 K18 ["Types"]
+       42 GETTABLEKS                       R9 R9 K16 ["Types"]
+       44 CALL                             R8 1 1
+       45 GETIMPORT                        R9 K5 [require]
+       47 GETIMPORT                        R10 K1 [script]
+       49 GETTABLEKS                       R10 R10 K17 ["Parent"]
+       51 GETTABLEKS                       R10 R10 K18 ["AssetRow"]
        53 CALL                             R9 1 1
        54 GETIMPORT                        R10 K5 [require]
        56 GETIMPORT                        R11 K1 [script]
-       58 GETTABLEKS                       R11 R11 K19 ["Parent"]
-       60 GETTABLEKS                       R11 R11 K20 ["AssetRow"]
+       58 GETTABLEKS                       R11 R11 K17 ["Parent"]
+       60 GETTABLEKS                       R11 R11 K19 ["BundleRow"]
        62 CALL                             R10 1 1
        63 GETIMPORT                        R11 K5 [require]
        65 GETIMPORT                        R12 K1 [script]
-       67 GETTABLEKS                       R12 R12 K19 ["Parent"]
-       69 GETTABLEKS                       R12 R12 K21 ["BundleRow"]
+       67 GETTABLEKS                       R12 R12 K17 ["Parent"]
+       69 GETTABLEKS                       R12 R12 K20 ["BodyColorRow"]
        71 CALL                             R11 1 1
-       72 GETIMPORT                        R12 K5 [require]
-       74 GETIMPORT                        R13 K1 [script]
-       76 GETTABLEKS                       R13 R13 K19 ["Parent"]
-       78 GETTABLEKS                       R13 R13 K22 ["BodyColorRow"]
-       80 CALL                             R12 1 1
-       81 DUPCLOSURE                       R13 K23 [PROTO_5]
-       82 CAPTURE                          VAL R8
-       83 CAPTURE                          VAL R7
-       84 CAPTURE                          VAL R1
-       85 CAPTURE                          VAL R12
-       86 CAPTURE                          VAL R10
-       87 CAPTURE                          VAL R11
-       88 CAPTURE                          VAL R3
-       89 CAPTURE                          VAL R5
-       90 CAPTURE                          VAL R4
-       91 RETURN                           R13 1
+       72 DUPCLOSURE                       R12 K21 [PROTO_5]
+       73 CAPTURE                          VAL R7
+       74 CAPTURE                          VAL R1
+       75 CAPTURE                          VAL R11
+       76 CAPTURE                          VAL R9
+       77 CAPTURE                          VAL R10
+       78 CAPTURE                          VAL R3
+       79 CAPTURE                          VAL R5
+       80 CAPTURE                          VAL R4
+       81 RETURN                           R12 1

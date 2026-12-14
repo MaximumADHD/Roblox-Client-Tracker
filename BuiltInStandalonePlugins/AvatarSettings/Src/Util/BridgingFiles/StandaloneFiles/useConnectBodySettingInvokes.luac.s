@@ -37,101 +37,95 @@ PROTO_1:
        38 CALL                             R4 3 0
        39 GETUPVAL                         R4 3
        40 MOVE                             R5 R1
-       41 GETTABLEKS                       R6 R3 K9 ["bodyAppearanceCustomPartsFace"]
+       41 GETTABLEKS                       R6 R3 K9 ["bodyAppearanceCustomPartsHead"]
        43 GETUPVAL                         R7 2
-       44 GETTABLEKS                       R7 R7 K9 ["bodyAppearanceCustomPartsFace"]
+       44 GETTABLEKS                       R7 R7 K9 ["bodyAppearanceCustomPartsHead"]
        46 CALL                             R4 3 0
        47 GETUPVAL                         R4 3
        48 MOVE                             R5 R1
-       49 GETTABLEKS                       R6 R3 K10 ["bodyAppearanceCustomPartsHead"]
+       49 GETTABLEKS                       R6 R3 K10 ["bodyAppearanceCustomPartsMood"]
        51 GETUPVAL                         R7 2
-       52 GETTABLEKS                       R7 R7 K10 ["bodyAppearanceCustomPartsHead"]
+       52 GETTABLEKS                       R7 R7 K10 ["bodyAppearanceCustomPartsMood"]
        54 CALL                             R4 3 0
        55 GETUPVAL                         R4 3
        56 MOVE                             R5 R1
-       57 GETTABLEKS                       R6 R3 K11 ["bodyAppearanceCustomPartsMood"]
+       57 GETTABLEKS                       R6 R3 K11 ["bodyAppearanceCustomPartsEyebrow"]
        59 GETUPVAL                         R7 2
-       60 GETTABLEKS                       R7 R7 K11 ["bodyAppearanceCustomPartsMood"]
+       60 GETTABLEKS                       R7 R7 K11 ["bodyAppearanceCustomPartsEyebrow"]
        62 CALL                             R4 3 0
        63 GETUPVAL                         R4 3
        64 MOVE                             R5 R1
-       65 GETTABLEKS                       R6 R3 K12 ["bodyAppearanceCustomPartsEyebrow"]
+       65 GETTABLEKS                       R6 R3 K12 ["bodyAppearanceCustomPartsEyelash"]
        67 GETUPVAL                         R7 2
-       68 GETTABLEKS                       R7 R7 K12 ["bodyAppearanceCustomPartsEyebrow"]
+       68 GETTABLEKS                       R7 R7 K12 ["bodyAppearanceCustomPartsEyelash"]
        70 CALL                             R4 3 0
        71 GETUPVAL                         R4 3
        72 MOVE                             R5 R1
-       73 GETTABLEKS                       R6 R3 K13 ["bodyAppearanceCustomPartsEyelash"]
+       73 GETTABLEKS                       R6 R3 K13 ["bodyAppearanceCustomPartsTorso"]
        75 GETUPVAL                         R7 2
-       76 GETTABLEKS                       R7 R7 K13 ["bodyAppearanceCustomPartsEyelash"]
+       76 GETTABLEKS                       R7 R7 K13 ["bodyAppearanceCustomPartsTorso"]
        78 CALL                             R4 3 0
        79 GETUPVAL                         R4 3
        80 MOVE                             R5 R1
-       81 GETTABLEKS                       R6 R3 K14 ["bodyAppearanceCustomPartsTorso"]
+       81 GETTABLEKS                       R6 R3 K14 ["bodyAppearanceCustomPartsLeftArm"]
        83 GETUPVAL                         R7 2
-       84 GETTABLEKS                       R7 R7 K14 ["bodyAppearanceCustomPartsTorso"]
+       84 GETTABLEKS                       R7 R7 K14 ["bodyAppearanceCustomPartsLeftArm"]
        86 CALL                             R4 3 0
        87 GETUPVAL                         R4 3
        88 MOVE                             R5 R1
-       89 GETTABLEKS                       R6 R3 K15 ["bodyAppearanceCustomPartsLeftArm"]
+       89 GETTABLEKS                       R6 R3 K15 ["bodyAppearanceCustomPartsRightArm"]
        91 GETUPVAL                         R7 2
-       92 GETTABLEKS                       R7 R7 K15 ["bodyAppearanceCustomPartsLeftArm"]
+       92 GETTABLEKS                       R7 R7 K15 ["bodyAppearanceCustomPartsRightArm"]
        94 CALL                             R4 3 0
        95 GETUPVAL                         R4 3
        96 MOVE                             R5 R1
-       97 GETTABLEKS                       R6 R3 K16 ["bodyAppearanceCustomPartsRightArm"]
+       97 GETTABLEKS                       R6 R3 K16 ["bodyAppearanceCustomPartsLeftLeg"]
        99 GETUPVAL                         R7 2
-      100 GETTABLEKS                       R7 R7 K16 ["bodyAppearanceCustomPartsRightArm"]
+      100 GETTABLEKS                       R7 R7 K16 ["bodyAppearanceCustomPartsLeftLeg"]
       102 CALL                             R4 3 0
       103 GETUPVAL                         R4 3
       104 MOVE                             R5 R1
-      105 GETTABLEKS                       R6 R3 K17 ["bodyAppearanceCustomPartsLeftLeg"]
+      105 GETTABLEKS                       R6 R3 K17 ["bodyAppearanceCustomPartsRightLeg"]
       107 GETUPVAL                         R7 2
-      108 GETTABLEKS                       R7 R7 K17 ["bodyAppearanceCustomPartsLeftLeg"]
+      108 GETTABLEKS                       R7 R7 K17 ["bodyAppearanceCustomPartsRightLeg"]
       110 CALL                             R4 3 0
-      111 GETUPVAL                         R4 3
+      111 GETUPVAL                         R4 1
       112 MOVE                             R5 R1
-      113 GETTABLEKS                       R6 R3 K18 ["bodyAppearanceCustomPartsRightLeg"]
+      113 GETTABLEKS                       R6 R3 K18 ["bodyBuildSetting"]
       115 GETUPVAL                         R7 2
-      116 GETTABLEKS                       R7 R7 K18 ["bodyAppearanceCustomPartsRightLeg"]
+      116 GETTABLEKS                       R7 R7 K18 ["bodyBuildSetting"]
       118 CALL                             R4 3 0
       119 GETUPVAL                         R4 1
       120 MOVE                             R5 R1
-      121 GETTABLEKS                       R6 R3 K19 ["bodyBuildSetting"]
+      121 GETTABLEKS                       R6 R3 K19 ["bodyBuildCustomHeight"]
       123 GETUPVAL                         R7 2
-      124 GETTABLEKS                       R7 R7 K19 ["bodyBuildSetting"]
+      124 GETTABLEKS                       R7 R7 K19 ["bodyBuildCustomHeight"]
       126 CALL                             R4 3 0
       127 GETUPVAL                         R4 1
       128 MOVE                             R5 R1
-      129 GETTABLEKS                       R6 R3 K20 ["bodyBuildCustomHeight"]
+      129 GETTABLEKS                       R6 R3 K20 ["bodyBuildCustomWidth"]
       131 GETUPVAL                         R7 2
-      132 GETTABLEKS                       R7 R7 K20 ["bodyBuildCustomHeight"]
+      132 GETTABLEKS                       R7 R7 K20 ["bodyBuildCustomWidth"]
       134 CALL                             R4 3 0
       135 GETUPVAL                         R4 1
       136 MOVE                             R5 R1
-      137 GETTABLEKS                       R6 R3 K21 ["bodyBuildCustomWidth"]
+      137 GETTABLEKS                       R6 R3 K21 ["bodyBuildCustomHead"]
       139 GETUPVAL                         R7 2
-      140 GETTABLEKS                       R7 R7 K21 ["bodyBuildCustomWidth"]
+      140 GETTABLEKS                       R7 R7 K21 ["bodyBuildCustomHead"]
       142 CALL                             R4 3 0
       143 GETUPVAL                         R4 1
       144 MOVE                             R5 R1
-      145 GETTABLEKS                       R6 R3 K22 ["bodyBuildCustomHead"]
+      145 GETTABLEKS                       R6 R3 K22 ["bodyBuildCustomBodyType"]
       147 GETUPVAL                         R7 2
-      148 GETTABLEKS                       R7 R7 K22 ["bodyBuildCustomHead"]
+      148 GETTABLEKS                       R7 R7 K22 ["bodyBuildCustomBodyType"]
       150 CALL                             R4 3 0
       151 GETUPVAL                         R4 1
       152 MOVE                             R5 R1
-      153 GETTABLEKS                       R6 R3 K23 ["bodyBuildCustomBodyType"]
+      153 GETTABLEKS                       R6 R3 K23 ["bodyBuildCustomProportions"]
       155 GETUPVAL                         R7 2
-      156 GETTABLEKS                       R7 R7 K23 ["bodyBuildCustomBodyType"]
+      156 GETTABLEKS                       R7 R7 K23 ["bodyBuildCustomProportions"]
       158 CALL                             R4 3 0
-      159 GETUPVAL                         R4 1
-      160 MOVE                             R5 R1
-      161 GETTABLEKS                       R6 R3 K24 ["bodyBuildCustomProportions"]
-      163 GETUPVAL                         R7 2
-      164 GETTABLEKS                       R7 R7 K24 ["bodyBuildCustomProportions"]
-      166 CALL                             R4 3 0
-      167 RETURN                           R0 0
+      159 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

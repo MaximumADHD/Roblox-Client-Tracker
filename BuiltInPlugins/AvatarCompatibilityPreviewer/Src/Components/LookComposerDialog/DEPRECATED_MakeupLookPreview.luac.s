@@ -81,105 +81,100 @@ PROTO_3:
        17 RETURN                           R0 0
 
 PROTO_4:
-        0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+2]
-        3 LOADNIL                          R1
-        4 RETURN                           R1 1
-        5 GETTABLEKS                       R1 R0 K0 ["worldModel"]
-        7 GETTABLEKS                       R2 R0 K1 ["skinColor"]
-        9 JUMPIF                           R2 ; [+3]
-       10 GETUPVAL                         R2 1
-       11 GETTABLEKS                       R2 R2 K2 ["DEFAULT_SKIN_COLOR"]
-       13 GETUPVAL                         R3 2
-       14 GETTABLEKS                       R3 R3 K3 ["useMemo"]
-       16 NEWCLOSURE                       R4 P0
-       17 CAPTURE                          VAL R1
-       18 CAPTURE                          VAL R2
-       19 NEWTABLE                         R5 0 1
-       21 MOVE                             R6 R1
-       22 SETLIST                          R5 R6 1 [1]
-       24 CALL                             R3 2 1
-       25 GETUPVAL                         R4 2
-       26 GETTABLEKS                       R4 R4 K4 ["useState"]
-       28 DUPCLOSURE                       R5 K5 [PROTO_1]
-       29 CAPTURE                          UPVAL U3
-       30 CALL                             R4 1 2
-       31 GETUPVAL                         R6 2
-       32 GETTABLEKS                       R6 R6 K6 ["useCallback"]
-       34 NEWCLOSURE                       R7 P2
-       35 CAPTURE                          VAL R4
-       36 NEWTABLE                         R8 0 1
-       38 MOVE                             R9 R4
-       39 SETLIST                          R8 R9 1 [1]
-       41 CALL                             R6 2 1
-       42 GETUPVAL                         R7 2
-       43 GETTABLEKS                       R7 R7 K7 ["useEffect"]
-       45 NEWCLOSURE                       R8 P3
-       46 CAPTURE                          VAL R3
-       47 CAPTURE                          VAL R2
-       48 NEWTABLE                         R9 0 2
-       50 MOVE                             R10 R2
-       51 MOVE                             R11 R3
-       52 SETLIST                          R9 R10 2 [1]
-       54 CALL                             R7 2 0
-       55 GETUPVAL                         R7 2
-       56 GETTABLEKS                       R7 R7 K8 ["createElement"]
-       58 GETUPVAL                         R8 4
-       59 DUPTABLE                         R9 K13 [{["tag"] = "stroke-default radius-medium bg-surface-200", ["Size"], ["LayoutOrder"]}]
-       60 GETIMPORT                        R10 K16 [UDim2.fromOffset]
-       62 LOADN                            R11 150
-       63 LOADN                            R12 150
-       64 CALL                             R10 2 1
-       65 SETTABLEKS                       R10 R9 K11 ["Size"]
-       67 GETTABLEKS                       R10 R0 K12 ["LayoutOrder"]
-       69 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
-       71 DUPTABLE                         R10 K19 [{"Preview", "LoadingOverlay"}]
-       72 JUMPIFNOT                        R3 ; [+11]
-       73 GETUPVAL                         R11 2
-       74 GETTABLEKS                       R11 R11 K8 ["createElement"]
-       76 GETUPVAL                         R12 5
-       77 DUPTABLE                         R13 K24 [{["Model"], ["GetCameraModifications"], ["Static"] = True}]
-       78 SETTABLEKS                       R3 R13 K20 ["Model"]
-       80 SETTABLEKS                       R6 R13 K21 ["GetCameraModifications"]
-       82 CALL                             R11 2 1
-       83 JUMP                             ; [+1]
-       84 LOADNIL                          R11
-       85 SETTABLEKS                       R11 R10 K17 ["Preview"]
-       87 JUMPIF                           R3 ; [+39]
-       88 GETUPVAL                         R11 2
-       89 GETTABLEKS                       R11 R11 K8 ["createElement"]
-       91 GETUPVAL                         R12 4
-       92 DUPTABLE                         R13 K28 [{["tag"] = "size-full bg-surface-200", ["ZIndex"] = 10}]
-       93 DUPTABLE                         R14 K30 [{"LoadingIndicator"}]
-       94 GETUPVAL                         R15 2
-       95 GETTABLEKS                       R15 R15 K8 ["createElement"]
-       97 GETUPVAL                         R16 6
-       98 GETTABLEKS                       R16 R16 K29 ["LoadingIndicator"]
-      100 DUPTABLE                         R17 K33 [{"Size", "AnchorPoint", "Position"}]
-      101 GETIMPORT                        R18 K16 [UDim2.fromOffset]
-      103 LOADN                            R19 32
-      104 LOADN                            R20 32
-      105 CALL                             R18 2 1
-      106 SETTABLEKS                       R18 R17 K11 ["Size"]
-      108 GETIMPORT                        R18 K36 [Vector2.new]
-      110 LOADK                            R19 K37 [0.5]
-      111 LOADK                            R20 K37 [0.5]
-      112 CALL                             R18 2 1
-      113 SETTABLEKS                       R18 R17 K31 ["AnchorPoint"]
-      115 GETIMPORT                        R18 K39 [UDim2.fromScale]
-      117 LOADK                            R19 K37 [0.5]
-      118 LOADK                            R20 K37 [0.5]
-      119 CALL                             R18 2 1
-      120 SETTABLEKS                       R18 R17 K32 ["Position"]
-      122 CALL                             R15 2 1
-      123 SETTABLEKS                       R15 R14 K29 ["LoadingIndicator"]
-      125 CALL                             R11 3 1
-      126 JUMP                             ; [+1]
-      127 LOADNIL                          R11
-      128 SETTABLEKS                       R11 R10 K18 ["LoadingOverlay"]
-      130 CALL                             R7 3 -1
-      131 RETURN                           R7 -1
+        0 GETTABLEKS                       R1 R0 K0 ["worldModel"]
+        2 GETTABLEKS                       R2 R0 K1 ["skinColor"]
+        4 JUMPIF                           R2 ; [+3]
+        5 GETUPVAL                         R2 0
+        6 GETTABLEKS                       R2 R2 K2 ["DEFAULT_SKIN_COLOR"]
+        8 GETUPVAL                         R3 1
+        9 GETTABLEKS                       R3 R3 K3 ["useMemo"]
+       11 NEWCLOSURE                       R4 P0
+       12 CAPTURE                          VAL R1
+       13 CAPTURE                          VAL R2
+       14 NEWTABLE                         R5 0 1
+       16 MOVE                             R6 R1
+       17 SETLIST                          R5 R6 1 [1]
+       19 CALL                             R3 2 1
+       20 GETUPVAL                         R4 1
+       21 GETTABLEKS                       R4 R4 K4 ["useState"]
+       23 DUPCLOSURE                       R5 K5 [PROTO_1]
+       24 CAPTURE                          UPVAL U2
+       25 CALL                             R4 1 2
+       26 GETUPVAL                         R6 1
+       27 GETTABLEKS                       R6 R6 K6 ["useCallback"]
+       29 NEWCLOSURE                       R7 P2
+       30 CAPTURE                          VAL R4
+       31 NEWTABLE                         R8 0 1
+       33 MOVE                             R9 R4
+       34 SETLIST                          R8 R9 1 [1]
+       36 CALL                             R6 2 1
+       37 GETUPVAL                         R7 1
+       38 GETTABLEKS                       R7 R7 K7 ["useEffect"]
+       40 NEWCLOSURE                       R8 P3
+       41 CAPTURE                          VAL R3
+       42 CAPTURE                          VAL R2
+       43 NEWTABLE                         R9 0 2
+       45 MOVE                             R10 R2
+       46 MOVE                             R11 R3
+       47 SETLIST                          R9 R10 2 [1]
+       49 CALL                             R7 2 0
+       50 GETUPVAL                         R7 1
+       51 GETTABLEKS                       R7 R7 K8 ["createElement"]
+       53 GETUPVAL                         R8 3
+       54 DUPTABLE                         R9 K13 [{["tag"] = "stroke-default radius-medium bg-surface-200", ["Size"], ["LayoutOrder"]}]
+       55 GETIMPORT                        R10 K16 [UDim2.fromOffset]
+       57 LOADN                            R11 150
+       58 LOADN                            R12 150
+       59 CALL                             R10 2 1
+       60 SETTABLEKS                       R10 R9 K11 ["Size"]
+       62 GETTABLEKS                       R10 R0 K12 ["LayoutOrder"]
+       64 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
+       66 DUPTABLE                         R10 K19 [{"Preview", "LoadingOverlay"}]
+       67 JUMPIFNOT                        R3 ; [+11]
+       68 GETUPVAL                         R11 1
+       69 GETTABLEKS                       R11 R11 K8 ["createElement"]
+       71 GETUPVAL                         R12 4
+       72 DUPTABLE                         R13 K24 [{["Model"], ["GetCameraModifications"], ["Static"] = True}]
+       73 SETTABLEKS                       R3 R13 K20 ["Model"]
+       75 SETTABLEKS                       R6 R13 K21 ["GetCameraModifications"]
+       77 CALL                             R11 2 1
+       78 JUMP                             ; [+1]
+       79 LOADNIL                          R11
+       80 SETTABLEKS                       R11 R10 K17 ["Preview"]
+       82 JUMPIF                           R3 ; [+39]
+       83 GETUPVAL                         R11 1
+       84 GETTABLEKS                       R11 R11 K8 ["createElement"]
+       86 GETUPVAL                         R12 3
+       87 DUPTABLE                         R13 K28 [{["tag"] = "size-full bg-surface-200", ["ZIndex"] = 10}]
+       88 DUPTABLE                         R14 K30 [{"LoadingIndicator"}]
+       89 GETUPVAL                         R15 1
+       90 GETTABLEKS                       R15 R15 K8 ["createElement"]
+       92 GETUPVAL                         R16 5
+       93 GETTABLEKS                       R16 R16 K29 ["LoadingIndicator"]
+       95 DUPTABLE                         R17 K33 [{"Size", "AnchorPoint", "Position"}]
+       96 GETIMPORT                        R18 K16 [UDim2.fromOffset]
+       98 LOADN                            R19 32
+       99 LOADN                            R20 32
+      100 CALL                             R18 2 1
+      101 SETTABLEKS                       R18 R17 K11 ["Size"]
+      103 GETIMPORT                        R18 K36 [Vector2.new]
+      105 LOADK                            R19 K37 [0.5]
+      106 LOADK                            R20 K37 [0.5]
+      107 CALL                             R18 2 1
+      108 SETTABLEKS                       R18 R17 K31 ["AnchorPoint"]
+      110 GETIMPORT                        R18 K39 [UDim2.fromScale]
+      112 LOADK                            R19 K37 [0.5]
+      113 LOADK                            R20 K37 [0.5]
+      114 CALL                             R18 2 1
+      115 SETTABLEKS                       R18 R17 K32 ["Position"]
+      117 CALL                             R15 2 1
+      118 SETTABLEKS                       R15 R14 K29 ["LoadingIndicator"]
+      120 CALL                             R11 3 1
+      121 JUMP                             ; [+1]
+      122 LOADNIL                          R11
+      123 SETTABLEKS                       R11 R10 K18 ["LoadingOverlay"]
+      125 CALL                             R7 3 -1
+      126 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -217,20 +212,14 @@ MAIN:
        56 CALL                             R8 1 1
        57 GETIMPORT                        R9 K5 [require]
        59 GETTABLEKS                       R10 R0 K12 ["Src"]
-       61 GETTABLEKS                       R10 R10 K18 ["Flags"]
-       63 GETTABLEKS                       R10 R10 K19 ["getFFlagAvatarPreviewerLookComposer"]
+       61 GETTABLEKS                       R10 R10 K13 ["Util"]
+       63 GETTABLEKS                       R10 R10 K18 ["DEPRECATED_MakeupLookPreviewUtils"]
        65 CALL                             R9 1 1
-       66 GETIMPORT                        R10 K5 [require]
-       68 GETTABLEKS                       R11 R0 K12 ["Src"]
-       70 GETTABLEKS                       R11 R11 K13 ["Util"]
-       72 GETTABLEKS                       R11 R11 K20 ["DEPRECATED_MakeupLookPreviewUtils"]
-       74 CALL                             R10 1 1
-       75 DUPCLOSURE                       R11 K21 [PROTO_4]
-       76 CAPTURE                          VAL R9
-       77 CAPTURE                          VAL R6
-       78 CAPTURE                          VAL R1
-       79 CAPTURE                          VAL R10
-       80 CAPTURE                          VAL R3
-       81 CAPTURE                          VAL R8
-       82 CAPTURE                          VAL R5
-       83 RETURN                           R11 1
+       66 DUPCLOSURE                       R10 K19 [PROTO_4]
+       67 CAPTURE                          VAL R6
+       68 CAPTURE                          VAL R1
+       69 CAPTURE                          VAL R9
+       70 CAPTURE                          VAL R3
+       71 CAPTURE                          VAL R8
+       72 CAPTURE                          VAL R5
+       73 RETURN                           R10 1

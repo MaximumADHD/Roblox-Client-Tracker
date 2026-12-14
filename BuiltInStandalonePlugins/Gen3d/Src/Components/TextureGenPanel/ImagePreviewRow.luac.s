@@ -29,172 +29,185 @@ PROTO_2:
         3 GETTABLEKS                       R1 R1 K1 ["useTokens"]
         5 CALL                             R1 0 1
         6 GETUPVAL                         R2 1
-        7 GETTABLEKS                       R2 R2 K2 ["useState"]
-        9 LOADB                            R3 0
-       10 CALL                             R2 1 2
-       11 GETUPVAL                         R4 1
-       12 GETTABLEKS                       R4 R4 K3 ["useRef"]
-       14 LOADNIL                          R5
-       15 CALL                             R4 1 1
-       16 GETTABLEKS                       R5 R0 K4 ["slot"]
-       18 GETTABLEKS                       R6 R0 K5 ["index"]
-       20 LOADB                            R7 0
-       21 GETTABLEKS                       R8 R5 K6 ["status"]
-       23 JUMPIFNOTEQKS                    R8 K7 ["Ready"] ; [+7]
-       25 GETTABLEKS                       R8 R5 K8 ["thumbnailContent"]
-       27 JUMPIFNOTEQKNIL                  R8 ; [+2]
-       29 LOADB                            R7 0 +1
-       30 LOADB                            R7 1
-       31 LOADB                            R8 1
-       32 GETTABLEKS                       R9 R5 K6 ["status"]
-       34 JUMPIFEQKS                       R9 K9 ["Failed"] ; [+7]
-       36 GETTABLEKS                       R9 R5 K6 ["status"]
-       38 JUMPIFEQKS                       R9 K10 ["Cancelled"] ; [+2]
-       40 LOADB                            R8 0 +1
-       41 LOADB                            R8 1
-       42 GETUPVAL                         R9 1
-       43 GETTABLEKS                       R9 R9 K11 ["createElement"]
-       45 GETUPVAL                         R10 0
-       46 GETTABLEKS                       R10 R10 K12 ["View"]
-       48 DUPTABLE                         R11 K20 [{["ref"], ["LayoutOrder"], ["Size"], ["tag"] = "radius-medium bg-surface-200", ["stroke"], ["testId"]}]
-       49 SETTABLEKS                       R4 R11 K13 ["ref"]
-       51 SETTABLEKS                       R6 R11 K14 ["LayoutOrder"]
-       53 GETIMPORT                        R12 K23 [UDim2.new]
-       55 LOADK                            R13 K24 [0.3333333333333333]
-       56 LOADN                            R14 -6
-       57 LOADN                            R15 0
-       58 LOADN                            R16 90
-       59 CALL                             R12 4 1
-       60 SETTABLEKS                       R12 R11 K15 ["Size"]
-       62 GETTABLEKS                       R13 R0 K25 ["selected"]
-       64 JUMPIFNOT                        R13 ; [+12]
-       65 DUPTABLE                         R12 K29 [{["Color"], ["Thickness"] = 2}]
-       66 GETTABLEKS                       R13 R1 K26 ["Color"]
-       68 GETTABLEKS                       R13 R13 K30 ["Content"]
-       70 GETTABLEKS                       R13 R13 K31 ["Emphasis"]
-       72 GETTABLEKS                       R13 R13 K32 ["Color3"]
-       74 SETTABLEKS                       R13 R12 K26 ["Color"]
-       76 JUMP                             ; [+1]
-       77 LOADNIL                          R12
-       78 SETTABLEKS                       R12 R11 K18 ["stroke"]
-       80 LOADK                            R12 K33 ["ImagePreviewSlot%*"]
-       81 MOVE                             R14 R6
-       82 NAMECALL                         R12 R12 K34 ["format"]
-       84 CALL                             R12 2 1
-       85 SETTABLEKS                       R12 R11 K19 ["testId"]
-       87 DUPTABLE                         R12 K39 [{"Image", "HoverPreview", "Loading", "Error"}]
-       88 JUMPIFNOT                        R7 ; [+27]
-       89 GETUPVAL                         R13 1
-       90 GETTABLEKS                       R13 R13 K11 ["createElement"]
-       92 GETUPVAL                         R14 0
-       93 GETTABLEKS                       R14 R14 K35 ["Image"]
-       95 DUPTABLE                         R15 K44 [{["Image"], ["ScaleType"], ["tag"] = "size-full radius-medium", ["onActivated"], ["onStateChanged"]}]
-       96 GETTABLEKS                       R16 R5 K8 ["thumbnailContent"]
-       98 SETTABLEKS                       R16 R15 K35 ["Image"]
-      100 GETIMPORT                        R16 K47 [Enum.ScaleType.Fit]
-      102 SETTABLEKS                       R16 R15 K40 ["ScaleType"]
-      104 NEWCLOSURE                       R16 P0
-      105 CAPTURE                          VAL R0
-      106 CAPTURE                          VAL R6
-      107 SETTABLEKS                       R16 R15 K42 ["onActivated"]
-      109 NEWCLOSURE                       R16 P1
-      110 CAPTURE                          VAL R3
-      111 CAPTURE                          UPVAL U0
-      112 SETTABLEKS                       R16 R15 K43 ["onStateChanged"]
-      114 CALL                             R13 2 1
-      115 JUMP                             ; [+1]
-      116 LOADNIL                          R13
-      117 SETTABLEKS                       R13 R12 K35 ["Image"]
-      119 JUMPIFNOT                        R7 ; [+84]
-      120 JUMPIFNOT                        R2 ; [+83]
-      121 GETUPVAL                         R13 1
-      122 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      124 GETUPVAL                         R14 0
-      125 GETTABLEKS                       R14 R14 K48 ["Popover"]
-      127 GETTABLEKS                       R14 R14 K49 ["Root"]
-      129 DUPTABLE                         R15 K52 [{["isOpen"] = True}]
-      130 DUPTABLE                         R16 K54 [{"Anchor", "Content"}]
-      131 GETUPVAL                         R17 1
-      132 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      134 GETUPVAL                         R18 0
-      135 GETTABLEKS                       R18 R18 K48 ["Popover"]
-      137 GETTABLEKS                       R18 R18 K53 ["Anchor"]
-      139 DUPTABLE                         R19 K56 [{"anchorRef"}]
-      140 SETTABLEKS                       R4 R19 K55 ["anchorRef"]
-      142 CALL                             R17 2 1
-      143 SETTABLEKS                       R17 R16 K53 ["Anchor"]
-      145 GETUPVAL                         R17 1
-      146 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      148 GETUPVAL                         R18 0
-      149 GETTABLEKS                       R18 R18 K48 ["Popover"]
-      151 GETTABLEKS                       R18 R18 K30 ["Content"]
-      153 DUPTABLE                         R19 K61 [{["side"], ["hasArrow"] = False, ["selectionGroup"] = False}]
-      154 DUPTABLE                         R20 K65 [{["position"], ["offset"] = 16}]
-      155 GETUPVAL                         R21 0
-      156 GETTABLEKS                       R21 R21 K66 ["Enums"]
-      158 GETTABLEKS                       R21 R21 K67 ["PopoverSide"]
-      160 GETTABLEKS                       R21 R21 K68 ["Top"]
-      162 SETTABLEKS                       R21 R20 K62 ["position"]
-      164 SETTABLEKS                       R20 R19 K57 ["side"]
-      166 DUPTABLE                         R20 K69 [{"Image"}]
-      167 GETUPVAL                         R21 1
-      168 GETTABLEKS                       R21 R21 K11 ["createElement"]
-      170 GETUPVAL                         R22 0
-      171 GETTABLEKS                       R22 R22 K35 ["Image"]
-      173 DUPTABLE                         R23 K70 [{["Image"], ["ScaleType"], ["Size"], ["tag"] = "radius-medium bg-surface-200", ["testId"]}]
-      174 GETTABLEKS                       R24 R5 K8 ["thumbnailContent"]
-      176 SETTABLEKS                       R24 R23 K35 ["Image"]
-      178 GETIMPORT                        R24 K47 [Enum.ScaleType.Fit]
-      180 SETTABLEKS                       R24 R23 K40 ["ScaleType"]
-      182 GETIMPORT                        R24 K72 [UDim2.fromOffset]
-      184 LOADN                            R25 360
-      185 LOADN                            R26 225
-      186 CALL                             R24 2 1
-      187 SETTABLEKS                       R24 R23 K15 ["Size"]
-      189 LOADK                            R24 K73 ["ImagePreviewHover%*"]
-      190 MOVE                             R26 R6
-      191 NAMECALL                         R24 R24 K34 ["format"]
-      193 CALL                             R24 2 1
-      194 SETTABLEKS                       R24 R23 K19 ["testId"]
-      196 CALL                             R21 2 1
-      197 SETTABLEKS                       R21 R20 K35 ["Image"]
-      199 CALL                             R17 3 1
-      200 SETTABLEKS                       R17 R16 K30 ["Content"]
-      202 CALL                             R13 3 1
-      203 JUMP                             ; [+1]
-      204 LOADNIL                          R13
-      205 SETTABLEKS                       R13 R12 K36 ["HoverPreview"]
-      207 JUMPIF                           R7 ; [+19]
-      208 JUMPIF                           R8 ; [+18]
-      209 GETUPVAL                         R13 1
-      210 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      212 GETUPVAL                         R14 0
-      213 GETTABLEKS                       R14 R14 K74 ["Skeleton"]
-      215 DUPTABLE                         R15 K77 [{["tag"] = "size-full", ["radius"]}]
-      216 GETUPVAL                         R16 0
-      217 GETTABLEKS                       R16 R16 K66 ["Enums"]
-      219 GETTABLEKS                       R16 R16 K78 ["Radius"]
-      221 GETTABLEKS                       R16 R16 K79 ["Medium"]
-      223 SETTABLEKS                       R16 R15 K76 ["radius"]
-      225 CALL                             R13 2 1
-      226 JUMP                             ; [+1]
-      227 LOADNIL                          R13
-      228 SETTABLEKS                       R13 R12 K37 ["Loading"]
-      230 JUMPIFNOT                        R8 ; [+14]
-      231 GETUPVAL                         R13 1
-      232 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      234 GETUPVAL                         R14 0
-      235 GETTABLEKS                       R14 R14 K80 ["Text"]
-      237 DUPTABLE                         R15 K82 [{["Text"], ["tag"] = "size-full text-body-small text-wrap padding-small"}]
-      238 GETTABLEKS                       R17 R5 K84 ["errorMessage"]
-      240 ORK                              R16 R17 K83 ["Image unavailable"]
-      241 SETTABLEKS                       R16 R15 K80 ["Text"]
-      243 CALL                             R13 2 1
-      244 JUMP                             ; [+1]
-      245 LOADNIL                          R13
-      246 SETTABLEKS                       R13 R12 K38 ["Error"]
-      248 CALL                             R9 3 -1
-      249 RETURN                           R9 -1
+        7 GETTABLEKS                       R2 R2 K2 ["useContext"]
+        9 GETUPVAL                         R3 2
+       10 GETTABLEKS                       R3 R3 K3 ["Context"]
+       12 CALL                             R2 1 1
+       13 GETUPVAL                         R3 1
+       14 GETTABLEKS                       R3 R3 K4 ["useState"]
+       16 LOADB                            R4 0
+       17 CALL                             R3 1 2
+       18 GETUPVAL                         R5 1
+       19 GETTABLEKS                       R5 R5 K5 ["useRef"]
+       21 LOADNIL                          R6
+       22 CALL                             R5 1 1
+       23 GETTABLEKS                       R6 R0 K6 ["slot"]
+       25 GETTABLEKS                       R7 R0 K7 ["index"]
+       27 LOADB                            R8 0
+       28 GETTABLEKS                       R9 R6 K8 ["status"]
+       30 JUMPIFNOTEQKS                    R9 K9 ["Ready"] ; [+7]
+       32 GETTABLEKS                       R9 R6 K10 ["thumbnailContent"]
+       34 JUMPIFNOTEQKNIL                  R9 ; [+2]
+       36 LOADB                            R8 0 +1
+       37 LOADB                            R8 1
+       38 LOADB                            R9 1
+       39 GETTABLEKS                       R10 R6 K8 ["status"]
+       41 JUMPIFEQKS                       R10 K11 ["Failed"] ; [+7]
+       43 GETTABLEKS                       R10 R6 K8 ["status"]
+       45 JUMPIFEQKS                       R10 K12 ["Cancelled"] ; [+2]
+       47 LOADB                            R9 0 +1
+       48 LOADB                            R9 1
+       49 GETUPVAL                         R10 1
+       50 GETTABLEKS                       R10 R10 K13 ["createElement"]
+       52 GETUPVAL                         R11 0
+       53 GETTABLEKS                       R11 R11 K14 ["View"]
+       55 DUPTABLE                         R12 K22 [{["ref"], ["LayoutOrder"], ["Size"], ["tag"] = "radius-medium bg-surface-200", ["stroke"], ["testId"]}]
+       56 SETTABLEKS                       R5 R12 K15 ["ref"]
+       58 SETTABLEKS                       R7 R12 K16 ["LayoutOrder"]
+       60 GETIMPORT                        R13 K25 [UDim2.new]
+       62 LOADK                            R14 K26 [0.3333333333333333]
+       63 LOADN                            R15 -6
+       64 LOADN                            R16 0
+       65 LOADN                            R17 90
+       66 CALL                             R13 4 1
+       67 SETTABLEKS                       R13 R12 K17 ["Size"]
+       69 GETTABLEKS                       R14 R0 K27 ["selected"]
+       71 JUMPIFNOT                        R14 ; [+12]
+       72 DUPTABLE                         R13 K31 [{["Color"], ["Thickness"] = 2}]
+       73 GETTABLEKS                       R14 R1 K28 ["Color"]
+       75 GETTABLEKS                       R14 R14 K32 ["Content"]
+       77 GETTABLEKS                       R14 R14 K33 ["Emphasis"]
+       79 GETTABLEKS                       R14 R14 K34 ["Color3"]
+       81 SETTABLEKS                       R14 R13 K28 ["Color"]
+       83 JUMP                             ; [+1]
+       84 LOADNIL                          R13
+       85 SETTABLEKS                       R13 R12 K20 ["stroke"]
+       87 LOADK                            R13 K35 ["ImagePreviewSlot%*"]
+       88 MOVE                             R15 R7
+       89 NAMECALL                         R13 R13 K36 ["format"]
+       91 CALL                             R13 2 1
+       92 SETTABLEKS                       R13 R12 K21 ["testId"]
+       94 DUPTABLE                         R13 K41 [{"Image", "HoverPreview", "Loading", "Error"}]
+       95 JUMPIFNOT                        R8 ; [+27]
+       96 GETUPVAL                         R14 1
+       97 GETTABLEKS                       R14 R14 K13 ["createElement"]
+       99 GETUPVAL                         R15 0
+      100 GETTABLEKS                       R15 R15 K37 ["Image"]
+      102 DUPTABLE                         R16 K46 [{["Image"], ["ScaleType"], ["tag"] = "size-full radius-medium", ["onActivated"], ["onStateChanged"]}]
+      103 GETTABLEKS                       R17 R6 K10 ["thumbnailContent"]
+      105 SETTABLEKS                       R17 R16 K37 ["Image"]
+      107 GETIMPORT                        R17 K49 [Enum.ScaleType.Fit]
+      109 SETTABLEKS                       R17 R16 K42 ["ScaleType"]
+      111 NEWCLOSURE                       R17 P0
+      112 CAPTURE                          VAL R0
+      113 CAPTURE                          VAL R7
+      114 SETTABLEKS                       R17 R16 K44 ["onActivated"]
+      116 NEWCLOSURE                       R17 P1
+      117 CAPTURE                          VAL R4
+      118 CAPTURE                          UPVAL U0
+      119 SETTABLEKS                       R17 R16 K45 ["onStateChanged"]
+      121 CALL                             R14 2 1
+      122 JUMP                             ; [+1]
+      123 LOADNIL                          R14
+      124 SETTABLEKS                       R14 R13 K37 ["Image"]
+      126 JUMPIFNOT                        R8 ; [+84]
+      127 JUMPIFNOT                        R3 ; [+83]
+      128 GETUPVAL                         R14 1
+      129 GETTABLEKS                       R14 R14 K13 ["createElement"]
+      131 GETUPVAL                         R15 0
+      132 GETTABLEKS                       R15 R15 K50 ["Popover"]
+      134 GETTABLEKS                       R15 R15 K51 ["Root"]
+      136 DUPTABLE                         R16 K54 [{["isOpen"] = True}]
+      137 DUPTABLE                         R17 K56 [{"Anchor", "Content"}]
+      138 GETUPVAL                         R18 1
+      139 GETTABLEKS                       R18 R18 K13 ["createElement"]
+      141 GETUPVAL                         R19 0
+      142 GETTABLEKS                       R19 R19 K50 ["Popover"]
+      144 GETTABLEKS                       R19 R19 K55 ["Anchor"]
+      146 DUPTABLE                         R20 K58 [{"anchorRef"}]
+      147 SETTABLEKS                       R5 R20 K57 ["anchorRef"]
+      149 CALL                             R18 2 1
+      150 SETTABLEKS                       R18 R17 K55 ["Anchor"]
+      152 GETUPVAL                         R18 1
+      153 GETTABLEKS                       R18 R18 K13 ["createElement"]
+      155 GETUPVAL                         R19 0
+      156 GETTABLEKS                       R19 R19 K50 ["Popover"]
+      158 GETTABLEKS                       R19 R19 K32 ["Content"]
+      160 DUPTABLE                         R20 K63 [{["side"], ["hasArrow"] = False, ["selectionGroup"] = False}]
+      161 DUPTABLE                         R21 K67 [{["position"], ["offset"] = 16}]
+      162 GETUPVAL                         R22 0
+      163 GETTABLEKS                       R22 R22 K68 ["Enums"]
+      165 GETTABLEKS                       R22 R22 K69 ["PopoverSide"]
+      167 GETTABLEKS                       R22 R22 K70 ["Top"]
+      169 SETTABLEKS                       R22 R21 K64 ["position"]
+      171 SETTABLEKS                       R21 R20 K59 ["side"]
+      173 DUPTABLE                         R21 K71 [{"Image"}]
+      174 GETUPVAL                         R22 1
+      175 GETTABLEKS                       R22 R22 K13 ["createElement"]
+      177 GETUPVAL                         R23 0
+      178 GETTABLEKS                       R23 R23 K37 ["Image"]
+      180 DUPTABLE                         R24 K72 [{["Image"], ["ScaleType"], ["Size"], ["tag"] = "radius-medium bg-surface-200", ["testId"]}]
+      181 GETTABLEKS                       R25 R6 K10 ["thumbnailContent"]
+      183 SETTABLEKS                       R25 R24 K37 ["Image"]
+      185 GETIMPORT                        R25 K49 [Enum.ScaleType.Fit]
+      187 SETTABLEKS                       R25 R24 K42 ["ScaleType"]
+      189 GETIMPORT                        R25 K74 [UDim2.fromOffset]
+      191 LOADN                            R26 360
+      192 LOADN                            R27 225
+      193 CALL                             R25 2 1
+      194 SETTABLEKS                       R25 R24 K17 ["Size"]
+      196 LOADK                            R25 K75 ["ImagePreviewHover%*"]
+      197 MOVE                             R27 R7
+      198 NAMECALL                         R25 R25 K36 ["format"]
+      200 CALL                             R25 2 1
+      201 SETTABLEKS                       R25 R24 K21 ["testId"]
+      203 CALL                             R22 2 1
+      204 SETTABLEKS                       R22 R21 K37 ["Image"]
+      206 CALL                             R18 3 1
+      207 SETTABLEKS                       R18 R17 K32 ["Content"]
+      209 CALL                             R14 3 1
+      210 JUMP                             ; [+1]
+      211 LOADNIL                          R14
+      212 SETTABLEKS                       R14 R13 K38 ["HoverPreview"]
+      214 JUMPIF                           R8 ; [+19]
+      215 JUMPIF                           R9 ; [+18]
+      216 GETUPVAL                         R14 1
+      217 GETTABLEKS                       R14 R14 K13 ["createElement"]
+      219 GETUPVAL                         R15 0
+      220 GETTABLEKS                       R15 R15 K76 ["Skeleton"]
+      222 DUPTABLE                         R16 K79 [{["tag"] = "size-full", ["radius"]}]
+      223 GETUPVAL                         R17 0
+      224 GETTABLEKS                       R17 R17 K68 ["Enums"]
+      226 GETTABLEKS                       R17 R17 K80 ["Radius"]
+      228 GETTABLEKS                       R17 R17 K81 ["Medium"]
+      230 SETTABLEKS                       R17 R16 K78 ["radius"]
+      232 CALL                             R14 2 1
+      233 JUMP                             ; [+1]
+      234 LOADNIL                          R14
+      235 SETTABLEKS                       R14 R13 K39 ["Loading"]
+      237 JUMPIFNOT                        R9 ; [+23]
+      238 GETUPVAL                         R14 1
+      239 GETTABLEKS                       R14 R14 K13 ["createElement"]
+      241 GETUPVAL                         R15 0
+      242 GETTABLEKS                       R15 R15 K82 ["Text"]
+      244 DUPTABLE                         R16 K84 [{["Text"], ["tag"] = "size-full text-body-small text-wrap padding-small"}]
+      245 GETTABLEKS                       R17 R6 K85 ["errorMessage"]
+      247 JUMPIF                           R17 ; [+9]
+      248 GETUPVAL                         R18 3
+      249 JUMPIFNOT                        R18 ; [+6]
+      250 LOADK                            R19 K86 ["Gen3d"]
+      251 LOADK                            R20 K87 ["ImageUnavailable"]
+      252 NAMECALL                         R17 R2 K88 ["getText"]
+      254 CALL                             R17 3 1
+      255 JUMP                             ; [+1]
+      256 LOADK                            R17 K89 ["Image unavailable"]
+      257 SETTABLEKS                       R17 R16 K82 ["Text"]
+      259 CALL                             R14 2 1
+      260 JUMP                             ; [+1]
+      261 LOADNIL                          R14
+      262 SETTABLEKS                       R14 R13 K40 ["Error"]
+      264 CALL                             R10 3 -1
+      265 RETURN                           R10 -1
 
 PROTO_3:
         0 DUPTABLE                         R1 K1 [{"Layout"}]
@@ -270,10 +283,25 @@ MAIN:
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
        18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
-       21 DUPCLOSURE                       R3 K9 [PROTO_2]
-       22 CAPTURE                          VAL R2
-       23 CAPTURE                          VAL R1
-       24 DUPCLOSURE                       R4 K10 [PROTO_3]
-       25 CAPTURE                          VAL R1
-       26 CAPTURE                          VAL R3
-       27 RETURN                           R4 1
+       21 GETIMPORT                        R3 K5 [require]
+       23 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       25 GETTABLEKS                       R4 R4 K9 ["StudioFoundation"]
+       27 CALL                             R3 1 1
+       28 GETTABLEKS                       R3 R3 K10 ["Contexts"]
+       30 GETTABLEKS                       R3 R3 K11 ["Localization"]
+       32 GETIMPORT                        R4 K5 [require]
+       34 GETTABLEKS                       R5 R0 K12 ["Bin"]
+       36 GETTABLEKS                       R5 R5 K13 ["Common"]
+       38 GETTABLEKS                       R5 R5 K14 ["defineLuaFlags"]
+       40 CALL                             R4 1 1
+       41 GETTABLEKS                       R5 R4 K15 ["getFFlagGen3dMeshGen"]
+       43 CALL                             R5 0 1
+       44 DUPCLOSURE                       R6 K16 [PROTO_2]
+       45 CAPTURE                          VAL R2
+       46 CAPTURE                          VAL R1
+       47 CAPTURE                          VAL R3
+       48 CAPTURE                          VAL R5
+       49 DUPCLOSURE                       R7 K17 [PROTO_3]
+       50 CAPTURE                          VAL R1
+       51 CAPTURE                          VAL R6
+       52 RETURN                           R7 1

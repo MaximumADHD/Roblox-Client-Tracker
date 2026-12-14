@@ -31,69 +31,65 @@ PROTO_2:
         7 LOADK                            R3 K1 ["AvatarBodyRules not found"]
         8 GETIMPORT                        R1 K3 [assert]
        10 CALL                             R1 2 0
-       11 DUPTABLE                         R1 K14 [{"ScaleMode", "CustomHeight", "AppearanceMode", "KeepPlayerHead", "BuildMode", "CustomHeightScale", "CustomWidthScale", "CustomHeadScale", "CustomBodyTypeScale", "CustomProportionsScale"}]
+       11 DUPTABLE                         R1 K13 [{"ScaleMode", "CustomHeight", "AppearanceMode", "BuildMode", "CustomHeightScale", "CustomWidthScale", "CustomHeadScale", "CustomBodyTypeScale", "CustomProportionsScale"}]
        12 GETTABLEKS                       R2 R0 K4 ["ScaleMode"]
        14 SETTABLEKS                       R2 R1 K4 ["ScaleMode"]
        16 GETTABLEKS                       R2 R0 K5 ["CustomHeight"]
        18 SETTABLEKS                       R2 R1 K5 ["CustomHeight"]
        20 GETTABLEKS                       R2 R0 K6 ["AppearanceMode"]
        22 SETTABLEKS                       R2 R1 K6 ["AppearanceMode"]
-       24 GETTABLEKS                       R2 R0 K7 ["KeepPlayerHead"]
-       26 SETTABLEKS                       R2 R1 K7 ["KeepPlayerHead"]
-       28 GETTABLEKS                       R2 R0 K8 ["BuildMode"]
-       30 SETTABLEKS                       R2 R1 K8 ["BuildMode"]
-       32 GETTABLEKS                       R2 R0 K9 ["CustomHeightScale"]
-       34 SETTABLEKS                       R2 R1 K9 ["CustomHeightScale"]
-       36 GETTABLEKS                       R2 R0 K10 ["CustomWidthScale"]
-       38 SETTABLEKS                       R2 R1 K10 ["CustomWidthScale"]
-       40 GETTABLEKS                       R2 R0 K11 ["CustomHeadScale"]
-       42 SETTABLEKS                       R2 R1 K11 ["CustomHeadScale"]
-       44 GETTABLEKS                       R2 R0 K12 ["CustomBodyTypeScale"]
-       46 SETTABLEKS                       R2 R1 K12 ["CustomBodyTypeScale"]
-       48 GETTABLEKS                       R2 R0 K13 ["CustomProportionsScale"]
-       50 SETTABLEKS                       R2 R1 K13 ["CustomProportionsScale"]
-       52 NEWTABLE                         R2 0 10
-       54 DUPTABLE                         R3 K18 [{["ruleInstance"], ["property"] = "CustomFace"}]
-       55 SETTABLEKS                       R0 R3 K15 ["ruleInstance"]
-       57 DUPTABLE                         R4 K20 [{["ruleInstance"], ["property"] = "CustomHead"}]
-       58 SETTABLEKS                       R0 R4 K15 ["ruleInstance"]
-       60 DUPTABLE                         R5 K22 [{["ruleInstance"], ["property"] = "CustomMood"}]
-       61 SETTABLEKS                       R0 R5 K15 ["ruleInstance"]
-       63 DUPTABLE                         R6 K24 [{["ruleInstance"], ["property"] = "CustomEyelash"}]
-       64 SETTABLEKS                       R0 R6 K15 ["ruleInstance"]
-       66 DUPTABLE                         R7 K26 [{["ruleInstance"], ["property"] = "CustomEyebrow"}]
-       67 SETTABLEKS                       R0 R7 K15 ["ruleInstance"]
-       69 DUPTABLE                         R8 K28 [{["ruleInstance"], ["property"] = "CustomTorso"}]
-       70 SETTABLEKS                       R0 R8 K15 ["ruleInstance"]
-       72 DUPTABLE                         R9 K30 [{["ruleInstance"], ["property"] = "CustomLeftArm"}]
-       73 SETTABLEKS                       R0 R9 K15 ["ruleInstance"]
-       75 DUPTABLE                         R10 K32 [{["ruleInstance"], ["property"] = "CustomRightArm"}]
-       76 SETTABLEKS                       R0 R10 K15 ["ruleInstance"]
-       78 DUPTABLE                         R11 K34 [{["ruleInstance"], ["property"] = "CustomLeftLeg"}]
-       79 SETTABLEKS                       R0 R11 K15 ["ruleInstance"]
-       81 DUPTABLE                         R12 K36 [{["ruleInstance"], ["property"] = "CustomRightLeg"}]
-       82 SETTABLEKS                       R0 R12 K15 ["ruleInstance"]
-       84 SETLIST                          R2 R3 10 [1]
-       86 MOVE                             R3 R2
-       87 LOADNIL                          R4
-       88 LOADNIL                          R5
-       89 FORGPREP                         R3
-       90 GETTABLEKS                       R8 R7 K16 ["property"]
-       92 GETTABLEKS                       R10 R7 K15 ["ruleInstance"]
-       94 GETTABLEKS                       R12 R7 K16 ["property"]
-       96 LOADK                            R13 K37 ["Id"]
-       97 CONCAT                           R11 R12 R13
-       98 GETTABLEKS                       R13 R7 K16 ["property"]
-      100 LOADK                            R14 K38 ["Enabled"]
-      101 CONCAT                           R12 R13 R14
-      102 DUPTABLE                         R9 K40 [{"AssetId", "Enabled"}]
-      103 GETTABLE                         R13 R10 R11
-      104 SETTABLEKS                       R13 R9 K39 ["AssetId"]
-      106 GETTABLE                         R13 R10 R12
-      107 SETTABLEKS                       R13 R9 K38 ["Enabled"]
-      109 SETTABLE                         R9 R1 R8
-      110 FORGLOOP                         R3 2 ; [-21]
-      112 RETURN                           R1 1
+       24 GETTABLEKS                       R2 R0 K7 ["BuildMode"]
+       26 SETTABLEKS                       R2 R1 K7 ["BuildMode"]
+       28 GETTABLEKS                       R2 R0 K8 ["CustomHeightScale"]
+       30 SETTABLEKS                       R2 R1 K8 ["CustomHeightScale"]
+       32 GETTABLEKS                       R2 R0 K9 ["CustomWidthScale"]
+       34 SETTABLEKS                       R2 R1 K9 ["CustomWidthScale"]
+       36 GETTABLEKS                       R2 R0 K10 ["CustomHeadScale"]
+       38 SETTABLEKS                       R2 R1 K10 ["CustomHeadScale"]
+       40 GETTABLEKS                       R2 R0 K11 ["CustomBodyTypeScale"]
+       42 SETTABLEKS                       R2 R1 K11 ["CustomBodyTypeScale"]
+       44 GETTABLEKS                       R2 R0 K12 ["CustomProportionsScale"]
+       46 SETTABLEKS                       R2 R1 K12 ["CustomProportionsScale"]
+       48 NEWTABLE                         R2 0 9
+       50 DUPTABLE                         R3 K17 [{["ruleInstance"], ["property"] = "CustomHead"}]
+       51 SETTABLEKS                       R0 R3 K14 ["ruleInstance"]
+       53 DUPTABLE                         R4 K19 [{["ruleInstance"], ["property"] = "CustomMood"}]
+       54 SETTABLEKS                       R0 R4 K14 ["ruleInstance"]
+       56 DUPTABLE                         R5 K21 [{["ruleInstance"], ["property"] = "CustomEyelash"}]
+       57 SETTABLEKS                       R0 R5 K14 ["ruleInstance"]
+       59 DUPTABLE                         R6 K23 [{["ruleInstance"], ["property"] = "CustomEyebrow"}]
+       60 SETTABLEKS                       R0 R6 K14 ["ruleInstance"]
+       62 DUPTABLE                         R7 K25 [{["ruleInstance"], ["property"] = "CustomTorso"}]
+       63 SETTABLEKS                       R0 R7 K14 ["ruleInstance"]
+       65 DUPTABLE                         R8 K27 [{["ruleInstance"], ["property"] = "CustomLeftArm"}]
+       66 SETTABLEKS                       R0 R8 K14 ["ruleInstance"]
+       68 DUPTABLE                         R9 K29 [{["ruleInstance"], ["property"] = "CustomRightArm"}]
+       69 SETTABLEKS                       R0 R9 K14 ["ruleInstance"]
+       71 DUPTABLE                         R10 K31 [{["ruleInstance"], ["property"] = "CustomLeftLeg"}]
+       72 SETTABLEKS                       R0 R10 K14 ["ruleInstance"]
+       74 DUPTABLE                         R11 K33 [{["ruleInstance"], ["property"] = "CustomRightLeg"}]
+       75 SETTABLEKS                       R0 R11 K14 ["ruleInstance"]
+       77 SETLIST                          R2 R3 9 [1]
+       79 MOVE                             R3 R2
+       80 LOADNIL                          R4
+       81 LOADNIL                          R5
+       82 FORGPREP                         R3
+       83 GETTABLEKS                       R8 R7 K15 ["property"]
+       85 GETTABLEKS                       R10 R7 K14 ["ruleInstance"]
+       87 GETTABLEKS                       R12 R7 K15 ["property"]
+       89 LOADK                            R13 K34 ["Id"]
+       90 CONCAT                           R11 R12 R13
+       91 GETTABLEKS                       R13 R7 K15 ["property"]
+       93 LOADK                            R14 K35 ["Enabled"]
+       94 CONCAT                           R12 R13 R14
+       95 DUPTABLE                         R9 K37 [{"AssetId", "Enabled"}]
+       96 GETTABLE                         R13 R10 R11
+       97 SETTABLEKS                       R13 R9 K36 ["AssetId"]
+       99 GETTABLE                         R13 R10 R12
+      100 SETTABLEKS                       R13 R9 K35 ["Enabled"]
+      102 SETTABLE                         R9 R1 R8
+      103 FORGLOOP                         R3 2 ; [-21]
+      105 RETURN                           R1 1
 
 PROTO_3:
         0 GETUPVAL                         R0 0
@@ -104,26 +100,24 @@ PROTO_3:
         7 LOADK                            R3 K1 ["AvatarCollisionRules not found"]
         8 GETIMPORT                        R1 K3 [assert]
        10 CALL                             R1 2 0
-       11 DUPTABLE                         R1 K8 [{"CollisionMode", "HitAndTouchDetectionMode", "AvatarSettingsLegacyCollisionMode", "SingleColliderSize"}]
+       11 DUPTABLE                         R1 K7 [{"CollisionMode", "HitAndTouchDetectionMode", "SingleColliderSize"}]
        12 GETTABLEKS                       R2 R0 K4 ["CollisionMode"]
        14 SETTABLEKS                       R2 R1 K4 ["CollisionMode"]
        16 GETTABLEKS                       R2 R0 K5 ["HitAndTouchDetectionMode"]
        18 SETTABLEKS                       R2 R1 K5 ["HitAndTouchDetectionMode"]
-       20 GETTABLEKS                       R2 R0 K9 ["LegacyCollisionMode"]
-       22 SETTABLEKS                       R2 R1 K6 ["AvatarSettingsLegacyCollisionMode"]
-       24 GETTABLEKS                       R2 R0 K7 ["SingleColliderSize"]
-       26 SETTABLEKS                       R2 R1 K7 ["SingleColliderSize"]
-       28 GETUPVAL                         R2 1
-       29 CALL                             R2 0 1
-       30 JUMPIFNOT                        R2 ; [+4]
-       31 GETTABLEKS                       R2 R0 K10 ["BodyPartsCollidableOnDeath"]
-       33 SETTABLEKS                       R2 R1 K10 ["BodyPartsCollidableOnDeath"]
-       35 GETUPVAL                         R2 2
-       36 CALL                             R2 0 1
-       37 JUMPIFNOT                        R2 ; [+4]
-       38 GETTABLEKS                       R2 R0 K11 ["HitboxSize"]
-       40 SETTABLEKS                       R2 R1 K11 ["HitboxSize"]
-       42 RETURN                           R1 1
+       20 GETTABLEKS                       R2 R0 K6 ["SingleColliderSize"]
+       22 SETTABLEKS                       R2 R1 K6 ["SingleColliderSize"]
+       24 GETUPVAL                         R2 1
+       25 CALL                             R2 0 1
+       26 JUMPIFNOT                        R2 ; [+4]
+       27 GETTABLEKS                       R2 R0 K8 ["BodyPartsCollidableOnDeath"]
+       29 SETTABLEKS                       R2 R1 K8 ["BodyPartsCollidableOnDeath"]
+       31 GETUPVAL                         R2 2
+       32 CALL                             R2 0 1
+       33 JUMPIFNOT                        R2 ; [+4]
+       34 GETTABLEKS                       R2 R0 K9 ["HitboxSize"]
+       36 SETTABLEKS                       R2 R1 K9 ["HitboxSize"]
+       38 RETURN                           R1 1
 
 PROTO_4:
         0 GETUPVAL                         R0 0
@@ -221,7 +215,7 @@ PROTO_5:
        14 SETTABLEKS                       R2 R1 K4 ["AnimationPacksMode"]
        16 GETTABLEKS                       R2 R0 K5 ["AnimationClipsMode"]
        18 SETTABLEKS                       R2 R1 K5 ["AnimationClipsMode"]
-       20 NEWTABLE                         R2 0 10
+       20 NEWTABLE                         R2 0 9
        22 DUPTABLE                         R3 K10 [{["ruleInstance"], ["property"] = "CustomRunAnimation"}]
        23 SETTABLEKS                       R0 R3 K7 ["ruleInstance"]
        25 DUPTABLE                         R4 K12 [{["ruleInstance"], ["property"] = "CustomWalkAnimation"}]
@@ -234,35 +228,33 @@ PROTO_5:
        35 SETTABLEKS                       R0 R7 K7 ["ruleInstance"]
        37 DUPTABLE                         R8 K20 [{["ruleInstance"], ["property"] = "CustomIdleAlt1Animation"}]
        38 SETTABLEKS                       R0 R8 K7 ["ruleInstance"]
-       40 DUPTABLE                         R9 K22 [{["ruleInstance"], ["property"] = "CustomIdleAlt2Animation"}]
+       40 DUPTABLE                         R9 K22 [{["ruleInstance"], ["property"] = "CustomSwimAnimation"}]
        41 SETTABLEKS                       R0 R9 K7 ["ruleInstance"]
-       43 DUPTABLE                         R10 K24 [{["ruleInstance"], ["property"] = "CustomSwimAnimation"}]
+       43 DUPTABLE                         R10 K24 [{["ruleInstance"], ["property"] = "CustomSwimIdleAnimation"}]
        44 SETTABLEKS                       R0 R10 K7 ["ruleInstance"]
-       46 DUPTABLE                         R11 K26 [{["ruleInstance"], ["property"] = "CustomSwimIdleAnimation"}]
+       46 DUPTABLE                         R11 K26 [{["ruleInstance"], ["property"] = "CustomClimbAnimation"}]
        47 SETTABLEKS                       R0 R11 K7 ["ruleInstance"]
-       49 DUPTABLE                         R12 K28 [{["ruleInstance"], ["property"] = "CustomClimbAnimation"}]
-       50 SETTABLEKS                       R0 R12 K7 ["ruleInstance"]
-       52 SETLIST                          R2 R3 10 [1]
-       54 MOVE                             R3 R2
-       55 LOADNIL                          R4
-       56 LOADNIL                          R5
-       57 FORGPREP                         R3
-       58 GETTABLEKS                       R8 R7 K8 ["property"]
-       60 GETTABLEKS                       R10 R7 K7 ["ruleInstance"]
-       62 GETTABLEKS                       R12 R7 K8 ["property"]
-       64 LOADK                            R13 K29 ["Id"]
-       65 CONCAT                           R11 R12 R13
-       66 GETTABLEKS                       R13 R7 K8 ["property"]
-       68 LOADK                            R14 K30 ["Enabled"]
-       69 CONCAT                           R12 R13 R14
-       70 DUPTABLE                         R9 K32 [{"AssetId", "Enabled"}]
-       71 GETTABLE                         R13 R10 R11
-       72 SETTABLEKS                       R13 R9 K31 ["AssetId"]
-       74 GETTABLE                         R13 R10 R12
-       75 SETTABLEKS                       R13 R9 K30 ["Enabled"]
-       77 SETTABLE                         R9 R1 R8
-       78 FORGLOOP                         R3 2 ; [-21]
-       80 RETURN                           R1 1
+       49 SETLIST                          R2 R3 9 [1]
+       51 MOVE                             R3 R2
+       52 LOADNIL                          R4
+       53 LOADNIL                          R5
+       54 FORGPREP                         R3
+       55 GETTABLEKS                       R8 R7 K8 ["property"]
+       57 GETTABLEKS                       R10 R7 K7 ["ruleInstance"]
+       59 GETTABLEKS                       R12 R7 K8 ["property"]
+       61 LOADK                            R13 K27 ["Id"]
+       62 CONCAT                           R11 R12 R13
+       63 GETTABLEKS                       R13 R7 K8 ["property"]
+       65 LOADK                            R14 K28 ["Enabled"]
+       66 CONCAT                           R12 R13 R14
+       67 DUPTABLE                         R9 K30 [{"AssetId", "Enabled"}]
+       68 GETTABLE                         R13 R10 R11
+       69 SETTABLEKS                       R13 R9 K29 ["AssetId"]
+       71 GETTABLE                         R13 R10 R12
+       72 SETTABLEKS                       R13 R9 K28 ["Enabled"]
+       74 SETTABLE                         R9 R1 R8
+       75 FORGLOOP                         R3 2 ; [-21]
+       77 RETURN                           R1 1
 
 PROTO_6:
         0 GETUPVAL                         R0 0

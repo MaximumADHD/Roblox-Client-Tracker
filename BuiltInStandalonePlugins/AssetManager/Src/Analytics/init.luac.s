@@ -290,75 +290,75 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
+        9 GETIMPORT                        R2 K1 [script]
+       11 GETTABLEKS                       R2 R2 K6 ["Types"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
+       16 GETIMPORT                        R3 K1 [script]
+       18 GETTABLEKS                       R3 R3 K7 ["Constants"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["Services"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K8 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Version"]
+       23 GETTABLEKS                       R4 R0 K8 ["Packages"]
+       25 GETTABLEKS                       R4 R4 K9 ["Dash"]
+       27 CALL                             R3 1 1
+       28 GETIMPORT                        R4 K5 [require]
+       30 GETTABLEKS                       R5 R0 K10 ["Src"]
+       32 GETTABLEKS                       R5 R5 K11 ["Util"]
+       34 GETTABLEKS                       R5 R5 K12 ["Services"]
        36 CALL                             R4 1 1
        37 GETIMPORT                        R5 K5 [require]
-       39 GETTABLEKS                       R6 R0 K8 ["Src"]
-       41 GETTABLEKS                       R6 R6 K10 ["Util"]
-       43 GETTABLEKS                       R6 R6 K13 ["isLocalBuild"]
-       45 CALL                             R5 1 1
-       46 GETIMPORT                        R6 K5 [require]
-       48 GETTABLEKS                       R7 R0 K8 ["Src"]
-       50 GETTABLEKS                       R7 R7 K10 ["Util"]
-       52 GETTABLEKS                       R7 R7 K14 ["getViewTypeTelemetryString"]
-       54 CALL                             R6 1 1
-       55 GETIMPORT                        R7 K5 [require]
-       57 GETIMPORT                        R8 K1 [script]
-       59 GETTABLEKS                       R8 R8 K9 ["Types"]
-       61 CALL                             R7 1 1
-       62 GETIMPORT                        R8 K5 [require]
-       64 GETIMPORT                        R9 K1 [script]
-       66 GETTABLEKS                       R9 R9 K15 ["Constants"]
+       39 GETTABLEKS                       R6 R0 K10 ["Src"]
+       41 GETTABLEKS                       R6 R6 K6 ["Types"]
+       43 CALL                             R5 1 1
+       44 GETIMPORT                        R6 K5 [require]
+       46 GETTABLEKS                       R7 R0 K10 ["Src"]
+       48 GETTABLEKS                       R7 R7 K13 ["Version"]
+       50 CALL                             R6 1 1
+       51 GETIMPORT                        R7 K5 [require]
+       53 GETTABLEKS                       R8 R0 K10 ["Src"]
+       55 GETTABLEKS                       R8 R8 K11 ["Util"]
+       57 GETTABLEKS                       R8 R8 K14 ["getViewTypeTelemetryString"]
+       59 CALL                             R7 1 1
+       60 GETIMPORT                        R8 K5 [require]
+       62 GETTABLEKS                       R9 R0 K10 ["Src"]
+       64 GETTABLEKS                       R9 R9 K11 ["Util"]
+       66 GETTABLEKS                       R9 R9 K15 ["isLocalBuild"]
        68 CALL                             R8 1 1
-       69 GETTABLEKS                       R9 R3 K16 ["GetService"]
+       69 GETTABLEKS                       R9 R4 K16 ["GetService"]
        71 LOADK                            R10 K17 ["TelemetryService"]
        72 CALL                             R9 1 1
-       73 GETTABLEKS                       R10 R3 K16 ["GetService"]
+       73 GETTABLEKS                       R10 R4 K16 ["GetService"]
        75 LOADK                            R11 K18 ["RbxAnalyticsService"]
        76 CALL                             R10 1 1
        77 GETIMPORT                        R11 K20 [game]
        79 LOADK                            R13 K21 ["HttpService"]
        80 NAMECALL                         R11 R11 K16 ["GetService"]
        82 CALL                             R11 2 1
-       83 GETTABLEKS                       R12 R3 K16 ["GetService"]
+       83 GETTABLEKS                       R12 R4 K16 ["GetService"]
        85 LOADK                            R13 K22 ["PluginManagementService"]
        86 CALL                             R12 1 1
        87 GETIMPORT                        R13 K5 [require]
-       89 GETTABLEKS                       R14 R0 K8 ["Src"]
+       89 GETTABLEKS                       R14 R0 K10 ["Src"]
        91 GETTABLEKS                       R14 R14 K23 ["Flags"]
        93 GETTABLEKS                       R14 R14 K24 ["getFFlagDebugAmrPrintAnalytics"]
        95 CALL                             R13 1 1
        96 NEWTABLE                         R14 32 0
-       98 SETTABLEKS                       R7 R14 K9 ["Types"]
+       98 SETTABLEKS                       R1 R14 K6 ["Types"]
       100 LOADK                            R17 K2 ["AssetManager"]
       101 NAMECALL                         R15 R12 K25 ["GetOTAPluginVersion"]
       103 CALL                             R15 2 1
       104 DUPCLOSURE                       R16 K26 [PROTO_0]
-      105 CAPTURE                          VAL R6
-      106 CAPTURE                          VAL R2
-      107 CAPTURE                          VAL R4
+      105 CAPTURE                          VAL R7
+      106 CAPTURE                          VAL R5
+      107 CAPTURE                          VAL R6
       108 CAPTURE                          VAL R15
       109 CAPTURE                          VAL R10
-      110 CAPTURE                          VAL R1
+      110 CAPTURE                          VAL R3
       111 CAPTURE                          VAL R11
       112 CAPTURE                          VAL R13
-      113 CAPTURE                          VAL R5
+      113 CAPTURE                          VAL R8
       114 CAPTURE                          VAL R9
-      115 CAPTURE                          VAL R8
+      115 CAPTURE                          VAL R2
       116 DUPCLOSURE                       R17 K27 [PROTO_1]
       117 CAPTURE                          VAL R16
       118 SETTABLEKS                       R17 R14 K28 ["sendInsertEvent"]

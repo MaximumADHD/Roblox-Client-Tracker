@@ -393,91 +393,94 @@ PROTO_9:
       294 LOADNIL                          R10
       295 GETUPVAL                         R11 6
       296 GETTABLEKS                       R11 R11 K66 ["FFlagAssistantStartMcpServerWithoutUI"]
-      298 JUMPIFNOT                        R11 ; [+67]
-      299 JUMPIFNOT                        R2 ; [+66]
+      298 JUMPIFNOT                        R11 ; [+71]
+      299 JUMPIFNOT                        R2 ; [+70]
       300 GETUPVAL                         R11 6
       301 GETTABLEKS                       R11 R11 K67 ["FFlagMCPClientCountAsASetting"]
-      303 JUMPIFNOT                        R11 ; [+7]
-      304 GETUPVAL                         R11 30
-      305 GETTABLEKS                       R11 R11 K34 ["new"]
-      307 MOVE                             R12 R0
-      308 CALL                             R11 1 1
-      309 MOVE                             R10 R11
-      310 JUMP                             ; [+5]
-      311 GETUPVAL                         R11 30
-      312 GETTABLEKS                       R11 R11 K34 ["new"]
-      314 CALL                             R11 0 1
-      315 MOVE                             R10 R11
-      316 FASTCALL2K                       ASSERT R10 K68 ; [+5]
-      318 MOVE                             R12 R10
-      319 LOADK                            R13 K68 ["Failed to create external server controller"]
-      320 GETIMPORT                        R11 K70 [assert]
-      322 CALL                             R11 2 0
-      323 GETTABLEKS                       R11 R10 K71 ["init"]
-      325 CALL                             R11 0 0
-      326 GETTABLEKS                       R11 R0 K72 ["Unloading"]
-      328 NEWCLOSURE                       R13 P2
-      329 CAPTURE                          REF R10
-      330 NAMECALL                         R11 R11 K73 ["Connect"]
-      332 CALL                             R11 2 0
-      333 GETUPVAL                         R11 6
-      334 GETTABLEKS                       R11 R11 K74 ["FFlagAssistantMcpCapturePerTurn"]
-      336 JUMPIFNOT                        R11 ; [+29]
-      337 GETUPVAL                         R11 31
-      338 GETTABLEKS                       R11 R11 K34 ["new"]
-      340 DUPTABLE                         R12 K79 [{"setupInstructionsObservable", "serverStateObservable", "isServerEnabledAsync", "plugin"}]
-      341 GETTABLEKS                       R13 R10 K75 ["setupInstructionsObservable"]
-      343 SETTABLEKS                       R13 R12 K75 ["setupInstructionsObservable"]
-      345 GETTABLEKS                       R13 R10 K80 ["stateObservable"]
-      347 SETTABLEKS                       R13 R12 K76 ["serverStateObservable"]
-      349 GETTABLEKS                       R13 R10 K81 ["readIsEnabledAsync"]
-      351 SETTABLEKS                       R13 R12 K77 ["isServerEnabledAsync"]
-      353 SETTABLEKS                       R0 R12 K78 ["plugin"]
-      355 CALL                             R11 1 1
-      356 GETTABLEKS                       R12 R11 K71 ["init"]
-      358 CALL                             R12 0 0
-      359 GETTABLEKS                       R12 R0 K72 ["Unloading"]
-      361 NEWCLOSURE                       R14 P3
-      362 CAPTURE                          VAL R11
-      363 NAMECALL                         R12 R12 K73 ["Connect"]
-      365 CALL                             R12 2 0
-      366 JUMPIFNOT                        R2 ; [+15]
-      367 GETUPVAL                         R11 6
-      368 GETTABLEKS                       R11 R11 K74 ["FFlagAssistantMcpCapturePerTurn"]
-      370 JUMPIF                           R11 ; [+11]
-      371 GETIMPORT                        R11 K84 [task.spawn]
-      373 GETUPVAL                         R12 11
-      374 GETTABLEKS                       R12 R12 K85 ["IntegrationManagement"]
-      376 GETTABLEKS                       R12 R12 K86 ["McpCaptureHooks"]
-      378 GETTABLEKS                       R12 R12 K87 ["cleanUpIfInstalledAsync"]
-      380 MOVE                             R13 R3
-      381 CALL                             R11 2 0
-      382 GETTABLEKS                       R11 R0 K72 ["Unloading"]
-      384 NEWCLOSURE                       R13 P4
-      385 CAPTURE                          VAL R6
-      386 CAPTURE                          VAL R5
-      387 CAPTURE                          UPVAL U16
-      388 CAPTURE                          VAL R7
-      389 CAPTURE                          UPVAL U19
-      390 CAPTURE                          VAL R1
-      391 CAPTURE                          UPVAL U11
-      392 CAPTURE                          VAL R3
-      393 CAPTURE                          UPVAL U4
-      394 NAMECALL                         R11 R11 K73 ["Connect"]
-      396 CALL                             R11 2 0
-      397 NEWCLOSURE                       R12 P5
-      398 CAPTURE                          VAL R3
-      399 CAPTURE                          UPVAL U1
-      400 FASTPCALL                        pcall 1 ; [+2]
-      401 GETIMPORT                        R11 K7 [pcall]
-      403 CALL                             R11 1 0
-      404 MOVE                             R11 R4
-      405 CALL                             R11 0 0
-      406 DUPTABLE                         R11 K89 [{"net", "externalServerController"}]
-      407 SETTABLEKS                       R1 R11 K28 ["net"]
-      409 SETTABLEKS                       R10 R11 K88 ["externalServerController"]
-      411 CLOSEUPVALS                      R10
-      412 RETURN                           R11 1
+      303 JUMPIF                           R11 ; [+4]
+      304 GETUPVAL                         R11 6
+      305 GETTABLEKS                       R11 R11 K68 ["FFlagAssistantMcpEnabledSetting"]
+      307 JUMPIFNOT                        R11 ; [+7]
+      308 GETUPVAL                         R11 30
+      309 GETTABLEKS                       R11 R11 K34 ["new"]
+      311 MOVE                             R12 R0
+      312 CALL                             R11 1 1
+      313 MOVE                             R10 R11
+      314 JUMP                             ; [+5]
+      315 GETUPVAL                         R11 30
+      316 GETTABLEKS                       R11 R11 K34 ["new"]
+      318 CALL                             R11 0 1
+      319 MOVE                             R10 R11
+      320 FASTCALL2K                       ASSERT R10 K69 ; [+5]
+      322 MOVE                             R12 R10
+      323 LOADK                            R13 K69 ["Failed to create external server controller"]
+      324 GETIMPORT                        R11 K71 [assert]
+      326 CALL                             R11 2 0
+      327 GETTABLEKS                       R11 R10 K72 ["init"]
+      329 CALL                             R11 0 0
+      330 GETTABLEKS                       R11 R0 K73 ["Unloading"]
+      332 NEWCLOSURE                       R13 P2
+      333 CAPTURE                          REF R10
+      334 NAMECALL                         R11 R11 K74 ["Connect"]
+      336 CALL                             R11 2 0
+      337 GETUPVAL                         R11 6
+      338 GETTABLEKS                       R11 R11 K75 ["FFlagAssistantMcpCapturePerTurn"]
+      340 JUMPIFNOT                        R11 ; [+29]
+      341 GETUPVAL                         R11 31
+      342 GETTABLEKS                       R11 R11 K34 ["new"]
+      344 DUPTABLE                         R12 K80 [{"setupInstructionsObservable", "serverStateObservable", "isServerEnabledAsync", "plugin"}]
+      345 GETTABLEKS                       R13 R10 K76 ["setupInstructionsObservable"]
+      347 SETTABLEKS                       R13 R12 K76 ["setupInstructionsObservable"]
+      349 GETTABLEKS                       R13 R10 K81 ["stateObservable"]
+      351 SETTABLEKS                       R13 R12 K77 ["serverStateObservable"]
+      353 GETTABLEKS                       R13 R10 K82 ["readIsEnabledAsync"]
+      355 SETTABLEKS                       R13 R12 K78 ["isServerEnabledAsync"]
+      357 SETTABLEKS                       R0 R12 K79 ["plugin"]
+      359 CALL                             R11 1 1
+      360 GETTABLEKS                       R12 R11 K72 ["init"]
+      362 CALL                             R12 0 0
+      363 GETTABLEKS                       R12 R0 K73 ["Unloading"]
+      365 NEWCLOSURE                       R14 P3
+      366 CAPTURE                          VAL R11
+      367 NAMECALL                         R12 R12 K74 ["Connect"]
+      369 CALL                             R12 2 0
+      370 JUMPIFNOT                        R2 ; [+15]
+      371 GETUPVAL                         R11 6
+      372 GETTABLEKS                       R11 R11 K75 ["FFlagAssistantMcpCapturePerTurn"]
+      374 JUMPIF                           R11 ; [+11]
+      375 GETIMPORT                        R11 K85 [task.spawn]
+      377 GETUPVAL                         R12 11
+      378 GETTABLEKS                       R12 R12 K86 ["IntegrationManagement"]
+      380 GETTABLEKS                       R12 R12 K87 ["McpCaptureHooks"]
+      382 GETTABLEKS                       R12 R12 K88 ["cleanUpIfInstalledAsync"]
+      384 MOVE                             R13 R3
+      385 CALL                             R11 2 0
+      386 GETTABLEKS                       R11 R0 K73 ["Unloading"]
+      388 NEWCLOSURE                       R13 P4
+      389 CAPTURE                          VAL R6
+      390 CAPTURE                          VAL R5
+      391 CAPTURE                          UPVAL U16
+      392 CAPTURE                          VAL R7
+      393 CAPTURE                          UPVAL U19
+      394 CAPTURE                          VAL R1
+      395 CAPTURE                          UPVAL U11
+      396 CAPTURE                          VAL R3
+      397 CAPTURE                          UPVAL U4
+      398 NAMECALL                         R11 R11 K74 ["Connect"]
+      400 CALL                             R11 2 0
+      401 NEWCLOSURE                       R12 P5
+      402 CAPTURE                          VAL R3
+      403 CAPTURE                          UPVAL U1
+      404 FASTPCALL                        pcall 1 ; [+2]
+      405 GETIMPORT                        R11 K7 [pcall]
+      407 CALL                             R11 1 0
+      408 MOVE                             R11 R4
+      409 CALL                             R11 0 0
+      410 DUPTABLE                         R11 K90 [{"net", "externalServerController"}]
+      411 SETTABLEKS                       R1 R11 K28 ["net"]
+      413 SETTABLEKS                       R10 R11 K89 ["externalServerController"]
+      415 CLOSEUPVALS                      R10
+      416 RETURN                           R11 1
 
 MAIN:
         0 PREPVARARGS                      0

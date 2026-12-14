@@ -240,76 +240,76 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K9 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Types"]
-       27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K9 ["Src"]
-       32 GETTABLEKS                       R5 R5 K11 ["Resources"]
-       34 GETTABLEKS                       R5 R5 K12 ["Constants"]
-       36 CALL                             R4 1 1
-       37 GETIMPORT                        R5 K5 [require]
-       39 GETTABLEKS                       R6 R0 K9 ["Src"]
-       41 GETTABLEKS                       R6 R6 K13 ["Controllers"]
-       43 GETTABLEKS                       R6 R6 K14 ["LayoutController"]
-       45 CALL                             R5 1 1
-       46 GETIMPORT                        R6 K5 [require]
-       48 GETTABLEKS                       R7 R0 K9 ["Src"]
-       50 GETTABLEKS                       R7 R7 K13 ["Controllers"]
-       52 GETTABLEKS                       R7 R7 K15 ["ExplorerController"]
-       54 CALL                             R6 1 1
-       55 GETIMPORT                        R7 K5 [require]
-       57 GETTABLEKS                       R8 R0 K9 ["Src"]
-       59 GETTABLEKS                       R8 R8 K13 ["Controllers"]
-       61 GETTABLEKS                       R8 R8 K16 ["Input"]
-       63 CALL                             R7 1 1
-       64 GETIMPORT                        R8 K5 [require]
-       66 GETTABLEKS                       R9 R0 K9 ["Src"]
-       68 GETTABLEKS                       R9 R9 K17 ["Hooks"]
-       70 GETTABLEKS                       R9 R9 K18 ["useCurrentScope"]
+        9 GETTABLEKS                       R2 R0 K6 ["Src"]
+       11 GETTABLEKS                       R2 R2 K7 ["Resources"]
+       13 GETTABLEKS                       R2 R2 K8 ["Constants"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K6 ["Src"]
+       20 GETTABLEKS                       R3 R3 K9 ["Controllers"]
+       22 GETTABLEKS                       R3 R3 K10 ["ExplorerController"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K11 ["Packages"]
+       29 GETTABLEKS                       R4 R4 K12 ["Foundation"]
+       31 CALL                             R3 1 1
+       32 GETIMPORT                        R4 K5 [require]
+       34 GETTABLEKS                       R5 R0 K6 ["Src"]
+       36 GETTABLEKS                       R5 R5 K9 ["Controllers"]
+       38 GETTABLEKS                       R5 R5 K13 ["Input"]
+       40 CALL                             R4 1 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K6 ["Src"]
+       45 GETTABLEKS                       R6 R6 K9 ["Controllers"]
+       47 GETTABLEKS                       R6 R6 K14 ["LayoutController"]
+       49 CALL                             R5 1 1
+       50 GETIMPORT                        R6 K5 [require]
+       52 GETTABLEKS                       R7 R0 K11 ["Packages"]
+       54 GETTABLEKS                       R7 R7 K15 ["React"]
+       56 CALL                             R6 1 1
+       57 GETIMPORT                        R7 K5 [require]
+       59 GETIMPORT                        R8 K1 [script]
+       61 GETTABLEKS                       R8 R8 K16 ["Parent"]
+       63 GETTABLEKS                       R8 R8 K17 ["Row"]
+       65 CALL                             R7 1 1
+       66 GETIMPORT                        R8 K5 [require]
+       68 GETTABLEKS                       R9 R0 K6 ["Src"]
+       70 GETTABLEKS                       R9 R9 K18 ["Types"]
        72 CALL                             R8 1 1
        73 GETIMPORT                        R9 K5 [require]
-       75 GETTABLEKS                       R10 R0 K9 ["Src"]
-       77 GETTABLEKS                       R10 R10 K17 ["Hooks"]
-       79 GETTABLEKS                       R10 R10 K19 ["useContextMenu"]
+       75 GETTABLEKS                       R10 R0 K6 ["Src"]
+       77 GETTABLEKS                       R10 R10 K19 ["Hooks"]
+       79 GETTABLEKS                       R10 R10 K20 ["useContextMenu"]
        81 CALL                             R9 1 1
        82 GETIMPORT                        R10 K5 [require]
-       84 GETTABLEKS                       R11 R0 K9 ["Src"]
-       86 GETTABLEKS                       R11 R11 K17 ["Hooks"]
-       88 GETTABLEKS                       R11 R11 K20 ["useSidebarScopeHovered"]
+       84 GETTABLEKS                       R11 R0 K6 ["Src"]
+       86 GETTABLEKS                       R11 R11 K19 ["Hooks"]
+       88 GETTABLEKS                       R11 R11 K21 ["useCurrentScope"]
        90 CALL                             R10 1 1
        91 GETIMPORT                        R11 K5 [require]
-       93 GETTABLEKS                       R12 R0 K9 ["Src"]
-       95 GETTABLEKS                       R12 R12 K17 ["Hooks"]
-       97 GETTABLEKS                       R12 R12 K21 ["useSidebarScopeDragHovered"]
+       93 GETTABLEKS                       R12 R0 K6 ["Src"]
+       95 GETTABLEKS                       R12 R12 K19 ["Hooks"]
+       97 GETTABLEKS                       R12 R12 K22 ["useSidebarScopeDragHovered"]
        99 CALL                             R11 1 1
       100 GETIMPORT                        R12 K5 [require]
-      102 GETIMPORT                        R13 K1 [script]
-      104 GETTABLEKS                       R13 R13 K22 ["Parent"]
-      106 GETTABLEKS                       R13 R13 K23 ["Row"]
+      102 GETTABLEKS                       R13 R0 K6 ["Src"]
+      104 GETTABLEKS                       R13 R13 K19 ["Hooks"]
+      106 GETTABLEKS                       R13 R13 K23 ["useSidebarScopeHovered"]
       108 CALL                             R12 1 1
       109 DUPCLOSURE                       R13 K24 [PROTO_6]
       110 CAPTURE                          VAL R5
-      111 CAPTURE                          VAL R6
-      112 CAPTURE                          VAL R7
-      113 CAPTURE                          VAL R2
-      114 CAPTURE                          VAL R8
+      111 CAPTURE                          VAL R2
+      112 CAPTURE                          VAL R4
+      113 CAPTURE                          VAL R6
+      114 CAPTURE                          VAL R10
       115 CAPTURE                          VAL R9
-      116 CAPTURE                          VAL R3
-      117 CAPTURE                          VAL R10
+      116 CAPTURE                          VAL R8
+      117 CAPTURE                          VAL R12
       118 CAPTURE                          VAL R11
-      119 CAPTURE                          VAL R4
-      120 CAPTURE                          VAL R1
+      119 CAPTURE                          VAL R1
+      120 CAPTURE                          VAL R3
       121 DUPCLOSURE                       R14 K25 [PROTO_7]
-      122 CAPTURE                          VAL R3
-      123 CAPTURE                          VAL R2
+      122 CAPTURE                          VAL R8
+      123 CAPTURE                          VAL R6
       124 CAPTURE                          VAL R13
       125 RETURN                           R14 1

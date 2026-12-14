@@ -162,13 +162,13 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R2 K10 ["useState"]
+       28 GETTABLEKS                       R4 R3 K10 ["useState"]
        30 GETIMPORT                        R5 K5 [require]
        32 GETTABLEKS                       R6 R0 K11 ["Src"]
        34 GETTABLEKS                       R6 R6 K12 ["Networking"]
@@ -187,6 +187,6 @@ MAIN:
        55 CAPTURE                          VAL R4
        56 CAPTURE                          VAL R7
        57 CAPTURE                          VAL R1
-       58 CAPTURE                          VAL R2
-       59 CAPTURE                          VAL R3
+       58 CAPTURE                          VAL R3
+       59 CAPTURE                          VAL R2
        60 RETURN                           R8 1

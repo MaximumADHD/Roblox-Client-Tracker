@@ -1,8 +1,8 @@
 PROTO_0:
-        0 DUPTABLE                         R0 K12 [{"animationPacksSetting", "animationClipsSetting", "animationClipsRunSetting", "animationClipsWalkSetting", "animationClipsFallSetting", "animationClipsJumpSetting", "animationClipsIdleSetting", "animationClipsIdleAlt1Setting", "animationClipsIdleAlt2Setting", "animationClipsSwimSetting", "animationClipsSwimIdleSetting", "animationClipsClimbSetting"}]
-        1 GETIMPORT                        R1 K16 [Enum.AvatarSettingsAnimationPacksMode.PlayerChoice]
+        0 DUPTABLE                         R0 K11 [{"animationPacksSetting", "animationClipsSetting", "animationClipsRunSetting", "animationClipsWalkSetting", "animationClipsFallSetting", "animationClipsJumpSetting", "animationClipsIdleSetting", "animationClipsIdleAlt1Setting", "animationClipsSwimSetting", "animationClipsSwimIdleSetting", "animationClipsClimbSetting"}]
+        1 GETIMPORT                        R1 K15 [Enum.AvatarSettingsAnimationPacksMode.PlayerChoice]
         3 SETTABLEKS                       R1 R0 K0 ["animationPacksSetting"]
-        5 GETIMPORT                        R1 K18 [Enum.AvatarSettingsAnimationClipsMode.PlayerChoice]
+        5 GETIMPORT                        R1 K17 [Enum.AvatarSettingsAnimationClipsMode.PlayerChoice]
         7 SETTABLEKS                       R1 R0 K1 ["animationClipsSetting"]
         9 GETUPVAL                         R1 0
        10 LOADB                            R2 0
@@ -38,23 +38,18 @@ PROTO_0:
        46 LOADB                            R2 0
        47 LOADN                            R3 0
        48 CALL                             R1 2 1
-       49 SETTABLEKS                       R1 R0 K8 ["animationClipsIdleAlt2Setting"]
+       49 SETTABLEKS                       R1 R0 K8 ["animationClipsSwimSetting"]
        51 GETUPVAL                         R1 0
        52 LOADB                            R2 0
        53 LOADN                            R3 0
        54 CALL                             R1 2 1
-       55 SETTABLEKS                       R1 R0 K9 ["animationClipsSwimSetting"]
+       55 SETTABLEKS                       R1 R0 K9 ["animationClipsSwimIdleSetting"]
        57 GETUPVAL                         R1 0
        58 LOADB                            R2 0
        59 LOADN                            R3 0
        60 CALL                             R1 2 1
-       61 SETTABLEKS                       R1 R0 K10 ["animationClipsSwimIdleSetting"]
-       63 GETUPVAL                         R1 0
-       64 LOADB                            R2 0
-       65 LOADN                            R3 0
-       66 CALL                             R1 2 1
-       67 SETTABLEKS                       R1 R0 K11 ["animationClipsClimbSetting"]
-       69 RETURN                           R0 1
+       61 SETTABLEKS                       R1 R0 K10 ["animationClipsClimbSetting"]
+       63 RETURN                           R0 1
 
 MAIN:
         0 PREPVARARGS                      0

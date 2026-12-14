@@ -80,21 +80,21 @@ MAIN:
        16 GETTABLEKS                       R3 R1 K9 ["useEffect"]
        18 GETIMPORT                        R4 K5 [require]
        20 GETTABLEKS                       R5 R0 K10 ["Src"]
-       22 GETTABLEKS                       R5 R5 K11 ["Controllers"]
-       24 GETTABLEKS                       R5 R5 K12 ["ExplorerController"]
+       22 GETTABLEKS                       R5 R5 K11 ["Resources"]
+       24 GETTABLEKS                       R5 R5 K12 ["Constants"]
        26 CALL                             R4 1 1
        27 GETIMPORT                        R5 K5 [require]
        29 GETTABLEKS                       R6 R0 K10 ["Src"]
-       31 GETTABLEKS                       R6 R6 K13 ["Types"]
-       33 CALL                             R5 1 1
-       34 GETIMPORT                        R6 K5 [require]
-       36 GETTABLEKS                       R7 R0 K10 ["Src"]
-       38 GETTABLEKS                       R7 R7 K14 ["Resources"]
-       40 GETTABLEKS                       R7 R7 K15 ["Constants"]
+       31 GETTABLEKS                       R6 R6 K13 ["Controllers"]
+       33 GETTABLEKS                       R6 R6 K14 ["ExplorerController"]
+       35 CALL                             R5 1 1
+       36 GETIMPORT                        R6 K5 [require]
+       38 GETTABLEKS                       R7 R0 K10 ["Src"]
+       40 GETTABLEKS                       R7 R7 K15 ["Types"]
        42 CALL                             R6 1 1
        43 DUPCLOSURE                       R7 K16 [PROTO_3]
-       44 CAPTURE                          VAL R4
+       44 CAPTURE                          VAL R5
        45 CAPTURE                          VAL R2
        46 CAPTURE                          VAL R3
-       47 CAPTURE                          VAL R6
+       47 CAPTURE                          VAL R4
        48 RETURN                           R7 1

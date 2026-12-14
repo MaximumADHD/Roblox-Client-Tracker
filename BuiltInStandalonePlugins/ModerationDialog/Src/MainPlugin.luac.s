@@ -282,145 +282,157 @@ PROTO_11:
         8 LOADNIL                          R2
         9 LOADNIL                          R3
        10 GETUPVAL                         R4 0
-       11 JUMPIFNOT                        R4 ; [+7]
-       12 GETTABLEKS                       R4 R0 K3 ["moderationController"]
-       14 NAMECALL                         R4 R4 K4 ["GetRestrictionInfoAsync"]
-       16 CALL                             R4 1 1
-       17 MOVE                             R3 R4
-       18 JUMP                             ; [+6]
-       19 GETTABLEKS                       R4 R0 K3 ["moderationController"]
-       21 NAMECALL                         R4 R4 K5 ["GetModerationInfoAsync"]
-       23 CALL                             R4 1 1
-       24 MOVE                             R2 R4
-       25 GETUPVAL                         R4 1
-       26 GETTABLEKS                       R4 R4 K6 ["new"]
-       28 CALL                             R4 0 1
-       29 SETTABLEKS                       R4 R0 K7 ["telemetry"]
-       31 NEWCLOSURE                       R4 P0
-       32 CAPTURE                          UPVAL U2
-       33 CAPTURE                          UPVAL U3
-       34 CAPTURE                          VAL R0
-       35 SETTABLEKS                       R4 R0 K8 ["log"]
-       37 NEWCLOSURE                       R4 P1
-       38 CAPTURE                          VAL R0
-       39 CAPTURE                          UPVAL U4
-       40 SETTABLEKS                       R4 R0 K9 ["onReactivate"]
-       42 NEWCLOSURE                       R4 P2
-       43 CAPTURE                          VAL R0
-       44 CAPTURE                          UPVAL U4
-       45 SETTABLEKS                       R4 R0 K10 ["onLogout"]
-       47 NEWCLOSURE                       R4 P3
-       48 CAPTURE                          VAL R0
-       49 CAPTURE                          UPVAL U4
-       50 SETTABLEKS                       R4 R0 K11 ["closeStudioInstance"]
-       52 GETUPVAL                         R4 0
-       53 JUMPIFNOT                        R4 ; [+25]
-       54 NEWCLOSURE                       R4 P4
-       55 CAPTURE                          VAL R0
-       56 CAPTURE                          UPVAL U4
-       57 CAPTURE                          UPVAL U5
-       58 SETTABLEKS                       R4 R0 K12 ["onShowModerationDialog"]
-       60 DUPTABLE                         R4 K16 [{["showDialog"] = False, ["showQuitDialog"] = False}]
-       61 SETTABLEKS                       R4 R0 K17 ["state"]
-       63 GETTABLEKS                       R4 R0 K12 ["onShowModerationDialog"]
-       65 MOVE                             R5 R3
-       66 CALL                             R4 1 0
-       67 GETTABLEKS                       R4 R0 K3 ["moderationController"]
-       69 GETTABLEKS                       R4 R4 K18 ["ShowModerationDialogV2"]
-       71 GETTABLEKS                       R6 R0 K12 ["onShowModerationDialog"]
-       73 NAMECALL                         R4 R4 K19 ["Connect"]
-       75 CALL                             R4 2 1
-       76 SETTABLEKS                       R4 R0 K20 ["showModerationDialogConnection"]
-       78 JUMP                             ; [+88]
-       79 GETGLOBAL                        R4 K21 ["getEvidenceUrlFromViolation"]
-       81 MOVE                             R5 R2
-       82 CALL                             R4 1 1
-       83 DUPTABLE                         R5 K27 [{["showDialog"], ["messageToUser"], ["reason"], ["moderationStartDateTime"], ["type"], ["moderationEndDateTime"], ["showQuitDialog"] = False}]
-       84 GETTABLEKS                       R7 R2 K28 ["InterventionId"]
-       86 JUMPIFEQKNIL                     R7 ; [+3]
-       88 LOADB                            R6 1
-       89 JUMP                             ; [+1]
-       90 LOADB                            R6 0
-       91 SETTABLEKS                       R6 R5 K13 ["showDialog"]
-       93 GETTABLEKS                       R6 R2 K29 ["MessageToUser"]
-       95 SETTABLEKS                       R6 R5 K22 ["messageToUser"]
-       97 GETTABLEKS                       R7 R2 K30 ["BadUtterances"]
-       99 JUMPIFEQKNIL                     R7 ; [+24]
-      101 GETTABLEKS                       R8 R2 K30 ["BadUtterances"]
-      103 GETTABLEN                        R7 R8 1
-      104 JUMPIFEQKNIL                     R7 ; [+19]
-      106 DUPTABLE                         R6 K34 [{"abuseType", "utteranceText", "url"}]
-      107 GETTABLEKS                       R8 R2 K30 ["BadUtterances"]
-      109 GETTABLEN                        R7 R8 1
-      110 GETTABLEKS                       R7 R7 K35 ["AbuseType"]
-      112 SETTABLEKS                       R7 R6 K31 ["abuseType"]
-      114 GETTABLEKS                       R8 R2 K30 ["BadUtterances"]
-      116 GETTABLEN                        R7 R8 1
-      117 GETTABLEKS                       R7 R7 K36 ["UtteranceText"]
-      119 SETTABLEKS                       R7 R6 K32 ["utteranceText"]
-      121 SETTABLEKS                       R4 R6 K33 ["url"]
-      123 JUMP                             ; [+1]
-      124 LOADNIL                          R6
-      125 SETTABLEKS                       R6 R5 K23 ["reason"]
-      127 GETTABLEKS                       R6 R2 K37 ["BeginDate"]
-      129 SETTABLEKS                       R6 R5 K24 ["moderationStartDateTime"]
-      131 GETTABLEKS                       R6 R2 K38 ["PunishmentType"]
-      133 SETTABLEKS                       R6 R5 K25 ["type"]
-      135 GETTABLEKS                       R6 R2 K39 ["EndDate"]
-      137 SETTABLEKS                       R6 R5 K26 ["moderationEndDateTime"]
-      139 SETTABLEKS                       R5 R0 K17 ["state"]
-      141 GETTABLEKS                       R5 R0 K17 ["state"]
-      143 GETTABLEKS                       R5 R5 K13 ["showDialog"]
-      145 JUMPIFNOT                        R5 ; [+9]
-      146 GETTABLEKS                       R5 R0 K8 ["log"]
-      148 GETUPVAL                         R6 4
-      149 GETTABLEKS                       R7 R0 K17 ["state"]
-      151 GETTABLEKS                       R7 R7 K25 ["type"]
-      153 LOADK                            R8 K40 ["ShowDialog"]
-      154 CALL                             R5 3 0
-      155 GETTABLEKS                       R5 R0 K3 ["moderationController"]
-      157 GETTABLEKS                       R5 R5 K41 ["ShowModerationDialog"]
-      159 NEWCLOSURE                       R7 P5
-      160 CAPTURE                          VAL R0
-      161 CAPTURE                          UPVAL U4
-      162 NAMECALL                         R5 R5 K19 ["Connect"]
-      164 CALL                             R5 2 1
-      165 SETTABLEKS                       R5 R0 K20 ["showModerationDialogConnection"]
-      167 NEWCLOSURE                       R4 P6
-      168 CAPTURE                          VAL R0
-      169 SETTABLEKS                       R4 R0 K42 ["OpenQuitDialog"]
-      171 NEWCLOSURE                       R4 P7
-      172 CAPTURE                          VAL R0
-      173 SETTABLEKS                       R4 R0 K43 ["OpenModerationDialog"]
-      175 NEWCLOSURE                       R4 P8
+       11 JUMPIFNOT                        R4 ; [+23]
+       12 GETUPVAL                         R4 1
+       13 JUMPIFNOT                        R4 ; [+14]
+       14 GETUPVAL                         R4 2
+       15 GETTABLEKS                       R5 R1 K0 ["Plugin"]
+       17 CALL                             R4 1 1
+       18 MOVE                             R3 R4
+       19 JUMPIFNOTEQKNIL                  R3 ; [+21]
+       21 GETTABLEKS                       R4 R0 K3 ["moderationController"]
+       23 NAMECALL                         R4 R4 K4 ["GetRestrictionInfoAsync"]
+       25 CALL                             R4 1 1
+       26 MOVE                             R3 R4
+       27 JUMP                             ; [+13]
+       28 GETTABLEKS                       R4 R0 K3 ["moderationController"]
+       30 NAMECALL                         R4 R4 K4 ["GetRestrictionInfoAsync"]
+       32 CALL                             R4 1 1
+       33 MOVE                             R3 R4
+       34 JUMP                             ; [+6]
+       35 GETTABLEKS                       R4 R0 K3 ["moderationController"]
+       37 NAMECALL                         R4 R4 K5 ["GetModerationInfoAsync"]
+       39 CALL                             R4 1 1
+       40 MOVE                             R2 R4
+       41 GETUPVAL                         R4 3
+       42 GETTABLEKS                       R4 R4 K6 ["new"]
+       44 CALL                             R4 0 1
+       45 SETTABLEKS                       R4 R0 K7 ["telemetry"]
+       47 NEWCLOSURE                       R4 P0
+       48 CAPTURE                          UPVAL U4
+       49 CAPTURE                          UPVAL U5
+       50 CAPTURE                          VAL R0
+       51 SETTABLEKS                       R4 R0 K8 ["log"]
+       53 NEWCLOSURE                       R4 P1
+       54 CAPTURE                          VAL R0
+       55 CAPTURE                          UPVAL U6
+       56 SETTABLEKS                       R4 R0 K9 ["onReactivate"]
+       58 NEWCLOSURE                       R4 P2
+       59 CAPTURE                          VAL R0
+       60 CAPTURE                          UPVAL U6
+       61 SETTABLEKS                       R4 R0 K10 ["onLogout"]
+       63 NEWCLOSURE                       R4 P3
+       64 CAPTURE                          VAL R0
+       65 CAPTURE                          UPVAL U6
+       66 SETTABLEKS                       R4 R0 K11 ["closeStudioInstance"]
+       68 GETUPVAL                         R4 0
+       69 JUMPIFNOT                        R4 ; [+25]
+       70 NEWCLOSURE                       R4 P4
+       71 CAPTURE                          VAL R0
+       72 CAPTURE                          UPVAL U6
+       73 CAPTURE                          UPVAL U7
+       74 SETTABLEKS                       R4 R0 K12 ["onShowModerationDialog"]
+       76 DUPTABLE                         R4 K16 [{["showDialog"] = False, ["showQuitDialog"] = False}]
+       77 SETTABLEKS                       R4 R0 K17 ["state"]
+       79 GETTABLEKS                       R4 R0 K12 ["onShowModerationDialog"]
+       81 MOVE                             R5 R3
+       82 CALL                             R4 1 0
+       83 GETTABLEKS                       R4 R0 K3 ["moderationController"]
+       85 GETTABLEKS                       R4 R4 K18 ["ShowModerationDialogV2"]
+       87 GETTABLEKS                       R6 R0 K12 ["onShowModerationDialog"]
+       89 NAMECALL                         R4 R4 K19 ["Connect"]
+       91 CALL                             R4 2 1
+       92 SETTABLEKS                       R4 R0 K20 ["showModerationDialogConnection"]
+       94 JUMP                             ; [+88]
+       95 GETGLOBAL                        R4 K21 ["getEvidenceUrlFromViolation"]
+       97 MOVE                             R5 R2
+       98 CALL                             R4 1 1
+       99 DUPTABLE                         R5 K27 [{["showDialog"], ["messageToUser"], ["reason"], ["moderationStartDateTime"], ["type"], ["moderationEndDateTime"], ["showQuitDialog"] = False}]
+      100 GETTABLEKS                       R7 R2 K28 ["InterventionId"]
+      102 JUMPIFEQKNIL                     R7 ; [+3]
+      104 LOADB                            R6 1
+      105 JUMP                             ; [+1]
+      106 LOADB                            R6 0
+      107 SETTABLEKS                       R6 R5 K13 ["showDialog"]
+      109 GETTABLEKS                       R6 R2 K29 ["MessageToUser"]
+      111 SETTABLEKS                       R6 R5 K22 ["messageToUser"]
+      113 GETTABLEKS                       R7 R2 K30 ["BadUtterances"]
+      115 JUMPIFEQKNIL                     R7 ; [+24]
+      117 GETTABLEKS                       R8 R2 K30 ["BadUtterances"]
+      119 GETTABLEN                        R7 R8 1
+      120 JUMPIFEQKNIL                     R7 ; [+19]
+      122 DUPTABLE                         R6 K34 [{"abuseType", "utteranceText", "url"}]
+      123 GETTABLEKS                       R8 R2 K30 ["BadUtterances"]
+      125 GETTABLEN                        R7 R8 1
+      126 GETTABLEKS                       R7 R7 K35 ["AbuseType"]
+      128 SETTABLEKS                       R7 R6 K31 ["abuseType"]
+      130 GETTABLEKS                       R8 R2 K30 ["BadUtterances"]
+      132 GETTABLEN                        R7 R8 1
+      133 GETTABLEKS                       R7 R7 K36 ["UtteranceText"]
+      135 SETTABLEKS                       R7 R6 K32 ["utteranceText"]
+      137 SETTABLEKS                       R4 R6 K33 ["url"]
+      139 JUMP                             ; [+1]
+      140 LOADNIL                          R6
+      141 SETTABLEKS                       R6 R5 K23 ["reason"]
+      143 GETTABLEKS                       R6 R2 K37 ["BeginDate"]
+      145 SETTABLEKS                       R6 R5 K24 ["moderationStartDateTime"]
+      147 GETTABLEKS                       R6 R2 K38 ["PunishmentType"]
+      149 SETTABLEKS                       R6 R5 K25 ["type"]
+      151 GETTABLEKS                       R6 R2 K39 ["EndDate"]
+      153 SETTABLEKS                       R6 R5 K26 ["moderationEndDateTime"]
+      155 SETTABLEKS                       R5 R0 K17 ["state"]
+      157 GETTABLEKS                       R5 R0 K17 ["state"]
+      159 GETTABLEKS                       R5 R5 K13 ["showDialog"]
+      161 JUMPIFNOT                        R5 ; [+9]
+      162 GETTABLEKS                       R5 R0 K8 ["log"]
+      164 GETUPVAL                         R6 6
+      165 GETTABLEKS                       R7 R0 K17 ["state"]
+      167 GETTABLEKS                       R7 R7 K25 ["type"]
+      169 LOADK                            R8 K40 ["ShowDialog"]
+      170 CALL                             R5 3 0
+      171 GETTABLEKS                       R5 R0 K3 ["moderationController"]
+      173 GETTABLEKS                       R5 R5 K41 ["ShowModerationDialog"]
+      175 NEWCLOSURE                       R7 P5
       176 CAPTURE                          VAL R0
-      177 SETTABLEKS                       R4 R0 K44 ["onRestore"]
-      179 GETUPVAL                         R4 6
-      180 GETTABLEKS                       R4 R4 K45 ["Localization"]
-      182 GETTABLEKS                       R4 R4 K6 ["new"]
-      184 DUPTABLE                         R5 K50 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "ModerationDialog"}]
-      185 GETUPVAL                         R6 7
-      186 SETTABLEKS                       R6 R5 K46 ["stringResourceTable"]
-      188 GETUPVAL                         R6 8
-      189 SETTABLEKS                       R6 R5 K47 ["translationResourceTable"]
-      191 CALL                             R4 1 1
-      192 SETTABLEKS                       R4 R0 K51 ["localization"]
-      194 GETUPVAL                         R4 6
-      195 GETTABLEKS                       R4 R4 K52 ["Analytics"]
-      197 GETTABLEKS                       R4 R4 K6 ["new"]
-      199 DUPCLOSURE                       R5 K53 [PROTO_10]
-      200 NEWTABLE                         R6 0 0
-      202 CALL                             R4 2 1
-      203 SETTABLEKS                       R4 R0 K54 ["analytics"]
-      205 GETUPVAL                         R4 9
-      206 GETTABLEKS                       R4 R4 K6 ["new"]
-      208 CALL                             R4 0 1
-      209 SETTABLEKS                       R4 R0 K55 ["DEPRECATED_stylizer"]
-      211 GETUPVAL                         R4 10
-      212 GETTABLEKS                       R5 R1 K0 ["Plugin"]
-      214 CALL                             R4 1 1
-      215 SETTABLEKS                       R4 R0 K56 ["design"]
-      217 RETURN                           R0 0
+      177 CAPTURE                          UPVAL U6
+      178 NAMECALL                         R5 R5 K19 ["Connect"]
+      180 CALL                             R5 2 1
+      181 SETTABLEKS                       R5 R0 K20 ["showModerationDialogConnection"]
+      183 NEWCLOSURE                       R4 P6
+      184 CAPTURE                          VAL R0
+      185 SETTABLEKS                       R4 R0 K42 ["OpenQuitDialog"]
+      187 NEWCLOSURE                       R4 P7
+      188 CAPTURE                          VAL R0
+      189 SETTABLEKS                       R4 R0 K43 ["OpenModerationDialog"]
+      191 NEWCLOSURE                       R4 P8
+      192 CAPTURE                          VAL R0
+      193 SETTABLEKS                       R4 R0 K44 ["onRestore"]
+      195 GETUPVAL                         R4 8
+      196 GETTABLEKS                       R4 R4 K45 ["Localization"]
+      198 GETTABLEKS                       R4 R4 K6 ["new"]
+      200 DUPTABLE                         R5 K50 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "ModerationDialog"}]
+      201 GETUPVAL                         R6 9
+      202 SETTABLEKS                       R6 R5 K46 ["stringResourceTable"]
+      204 GETUPVAL                         R6 10
+      205 SETTABLEKS                       R6 R5 K47 ["translationResourceTable"]
+      207 CALL                             R4 1 1
+      208 SETTABLEKS                       R4 R0 K51 ["localization"]
+      210 GETUPVAL                         R4 8
+      211 GETTABLEKS                       R4 R4 K52 ["Analytics"]
+      213 GETTABLEKS                       R4 R4 K6 ["new"]
+      215 DUPCLOSURE                       R5 K53 [PROTO_10]
+      216 NEWTABLE                         R6 0 0
+      218 CALL                             R4 2 1
+      219 SETTABLEKS                       R4 R0 K54 ["analytics"]
+      221 GETUPVAL                         R4 11
+      222 GETTABLEKS                       R4 R4 K6 ["new"]
+      224 CALL                             R4 0 1
+      225 SETTABLEKS                       R4 R0 K55 ["DEPRECATED_stylizer"]
+      227 GETUPVAL                         R4 12
+      228 GETTABLEKS                       R5 R1 K0 ["Plugin"]
+      230 CALL                             R4 1 1
+      231 SETTABLEKS                       R4 R0 K56 ["design"]
+      233 RETURN                           R0 0
 
 PROTO_12:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -582,29 +594,42 @@ MAIN:
       146 GETTABLEKS                       R23 R23 K42 ["getFFlagStudioModerationUXNewDeactivatedBackend"]
       148 CALL                             R22 1 1
       149 CALL                             R22 0 1
-      150 DUPCLOSURE                       R23 K43 [PROTO_0]
-      151 CAPTURE                          VAL R20
-      152 SETGLOBAL                        R23 K44 ["getEvidenceUrlFromViolation"]
-      154 DUPCLOSURE                       R23 K45 [PROTO_11]
-      155 CAPTURE                          VAL R21
-      156 CAPTURE                          VAL R11
-      157 CAPTURE                          VAL R19
-      158 CAPTURE                          VAL R18
-      159 CAPTURE                          VAL R13
-      160 CAPTURE                          VAL R22
-      161 CAPTURE                          VAL R3
-      162 CAPTURE                          VAL R9
-      163 CAPTURE                          VAL R10
-      164 CAPTURE                          VAL R7
-      165 CAPTURE                          VAL R8
-      166 SETTABLEKS                       R23 R17 K46 ["init"]
-      168 DUPCLOSURE                       R23 K47 [PROTO_12]
-      169 CAPTURE                          VAL R3
-      170 CAPTURE                          VAL R4
-      171 CAPTURE                          VAL R5
-      172 CAPTURE                          VAL R6
-      173 CAPTURE                          VAL R1
-      174 CAPTURE                          VAL R15
-      175 CAPTURE                          VAL R16
-      176 SETTABLEKS                       R23 R17 K48 ["render"]
-      178 RETURN                           R17 1
+      150 GETIMPORT                        R23 K5 [require]
+      152 GETTABLEKS                       R24 R0 K18 ["Src"]
+      154 GETTABLEKS                       R24 R24 K39 ["SharedFlags"]
+      156 GETTABLEKS                       R24 R24 K43 ["getFFlagModerationDialogStandaloneLazyLoad"]
+      158 CALL                             R23 1 1
+      159 CALL                             R23 0 1
+      160 GETIMPORT                        R24 K5 [require]
+      162 GETTABLEKS                       R25 R0 K18 ["Src"]
+      164 GETTABLEKS                       R25 R25 K23 ["Util"]
+      166 GETTABLEKS                       R25 R25 K44 ["getPreinitRestriction"]
+      168 CALL                             R24 1 1
+      169 DUPCLOSURE                       R25 K45 [PROTO_0]
+      170 CAPTURE                          VAL R20
+      171 SETGLOBAL                        R25 K46 ["getEvidenceUrlFromViolation"]
+      173 DUPCLOSURE                       R25 K47 [PROTO_11]
+      174 CAPTURE                          VAL R21
+      175 CAPTURE                          VAL R23
+      176 CAPTURE                          VAL R24
+      177 CAPTURE                          VAL R11
+      178 CAPTURE                          VAL R19
+      179 CAPTURE                          VAL R18
+      180 CAPTURE                          VAL R13
+      181 CAPTURE                          VAL R22
+      182 CAPTURE                          VAL R3
+      183 CAPTURE                          VAL R9
+      184 CAPTURE                          VAL R10
+      185 CAPTURE                          VAL R7
+      186 CAPTURE                          VAL R8
+      187 SETTABLEKS                       R25 R17 K48 ["init"]
+      189 DUPCLOSURE                       R25 K49 [PROTO_12]
+      190 CAPTURE                          VAL R3
+      191 CAPTURE                          VAL R4
+      192 CAPTURE                          VAL R5
+      193 CAPTURE                          VAL R6
+      194 CAPTURE                          VAL R1
+      195 CAPTURE                          VAL R15
+      196 CAPTURE                          VAL R16
+      197 SETTABLEKS                       R25 R17 K50 ["render"]
+      199 RETURN                           R17 1

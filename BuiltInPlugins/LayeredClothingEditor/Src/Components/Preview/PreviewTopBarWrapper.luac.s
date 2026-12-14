@@ -199,8 +199,9 @@ PROTO_6:
        57 CAPTURE                          UPVAL U0
        58 CAPTURE                          VAL R1
        59 SETTABLEKS                       R11 R10 K15 ["OnConfirm"]
-       61 CALL                             R6 4 0
-       62 RETURN                           R0 0
+       61 LOADK                            R11 K17 ["PreviewTopBarWrapperConfirmCancel"]
+       62 CALL                             R6 5 0
+       63 RETURN                           R0 0
 
 PROTO_7:
         0 GETUPVAL                         R1 0
@@ -218,8 +219,9 @@ PROTO_7:
        18 CALL                             R9 3 1
        19 SETTABLEKS                       R9 R8 K4 ["Text"]
        21 SETTABLEKS                       R2 R8 K5 ["OnClose"]
-       23 CALL                             R4 4 0
-       24 RETURN                           R0 0
+       23 LOADK                            R9 K10 ["PreviewTopBarWrapperConfirm"]
+       24 CALL                             R4 5 0
+       25 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R1 0

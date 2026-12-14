@@ -226,137 +226,145 @@ PROTO_17:
        14 GETTABLEKS                       R6 R3 K11 ["Enabled"]
        16 SETTABLEKS                       R6 R5 K7 ["enabled"]
        18 SETTABLEKS                       R5 R0 K12 ["state"]
-       20 LOADN                            R5 1
-       21 SETTABLEKS                       R5 R0 K13 ["nextSelectionRequestId"]
-       23 GETUPVAL                         R5 0
-       24 GETTABLEKS                       R5 R5 K14 ["new"]
-       26 GETTABLEKS                       R6 R1 K15 ["Telemetry"]
-       28 JUMPIF                           R6 ; [+3]
-       29 GETUPVAL                         R6 1
-       30 GETTABLEKS                       R6 R6 K16 ["TelemetryServiceInterface"]
-       32 GETTABLEKS                       R7 R0 K12 ["state"]
-       34 GETTABLEKS                       R7 R7 K7 ["enabled"]
-       36 CALL                             R5 2 1
-       37 SETTABLEKS                       R5 R0 K17 ["telemetry"]
-       39 NEWCLOSURE                       R5 P0
-       40 CAPTURE                          VAL R0
-       41 SETTABLEKS                       R5 R0 K18 ["onTerrainPaletteEvent"]
-       43 GETUPVAL                         R5 2
-       44 GETTABLEKS                       R5 R5 K14 ["new"]
-       46 GETUPVAL                         R6 3
-       47 GETTABLEKS                       R6 R6 K19 ["EDITOR_CPC_ID"]
-       49 CALL                             R5 1 1
-       50 SETTABLEKS                       R5 R0 K20 ["communication"]
-       52 NEWCLOSURE                       R5 P1
-       53 CAPTURE                          UPVAL U4
-       54 CAPTURE                          VAL R0
-       55 NEWCLOSURE                       R6 P2
-       56 CAPTURE                          VAL R5
-       57 SETTABLEKS                       R6 R0 K21 ["selectSlot"]
-       59 GETTABLEKS                       R6 R0 K20 ["communication"]
-       61 GETUPVAL                         R8 3
-       62 GETTABLEKS                       R8 R8 K22 ["CPC_CALLBACKS"]
-       64 GETTABLEKS                       R8 R8 K23 ["SELECT_SLOT"]
-       66 GETTABLEKS                       R9 R0 K21 ["selectSlot"]
-       68 NAMECALL                         R6 R6 K24 ["OnInvoke"]
-       70 CALL                             R6 3 0
-       71 GETTABLEKS                       R6 R0 K20 ["communication"]
-       73 GETUPVAL                         R8 3
-       74 GETTABLEKS                       R8 R8 K22 ["CPC_CALLBACKS"]
-       76 GETTABLEKS                       R8 R8 K23 ["SELECT_SLOT"]
-       78 NAMECALL                         R6 R6 K25 ["getFunction"]
-       80 CALL                             R6 2 1
-       81 SETTABLEKS                       R6 R0 K26 ["selectSlotFunction"]
-       83 GETTABLEKS                       R6 R0 K20 ["communication"]
-       85 GETUPVAL                         R8 3
-       86 GETTABLEKS                       R8 R8 K27 ["CPC_EVENTS"]
-       88 GETTABLEKS                       R8 R8 K28 ["TERRAIN_EDITOR_SOURCE_MATERIAL_CHANGED"]
-       90 NEWCLOSURE                       R9 P3
-       91 CAPTURE                          VAL R5
-       92 NAMECALL                         R6 R6 K29 ["Connect"]
-       94 CALL                             R6 3 1
-       95 SETTABLEKS                       R6 R0 K30 ["sourceMaterialChangedConnection"]
-       97 NEWCLOSURE                       R6 P4
-       98 CAPTURE                          VAL R0
-       99 CAPTURE                          UPVAL U3
-      100 SETTABLEKS                       R6 R0 K31 ["onSelectionChanged"]
-      102 GETTABLEKS                       R6 R0 K20 ["communication"]
-      104 GETUPVAL                         R8 3
-      105 GETTABLEKS                       R8 R8 K27 ["CPC_EVENTS"]
-      107 GETTABLEKS                       R8 R8 K32 ["TERRAIN_EDITOR_READY"]
-      109 NEWCLOSURE                       R9 P5
-      110 CAPTURE                          VAL R0
-      111 NAMECALL                         R6 R6 K29 ["Connect"]
-      113 CALL                             R6 3 1
-      114 SETTABLEKS                       R6 R0 K33 ["terrainEditorReadyConnection"]
-      116 GETTABLEKS                       R6 R0 K20 ["communication"]
-      118 GETUPVAL                         R8 3
-      119 GETTABLEKS                       R8 R8 K27 ["CPC_EVENTS"]
-      121 GETTABLEKS                       R8 R8 K34 ["TERRAIN_PALETTE_EDITOR_READY"]
-      123 NAMECALL                         R6 R6 K35 ["Fire"]
-      125 CALL                             R6 2 0
-      126 GETIMPORT                        R6 K38 [task.spawn]
-      128 NEWCLOSURE                       R7 P6
-      129 CAPTURE                          VAL R4
-      130 CAPTURE                          UPVAL U5
-      131 CAPTURE                          VAL R0
-      132 CALL                             R6 1 0
-      133 NEWCLOSURE                       R6 P7
-      134 CAPTURE                          VAL R0
-      135 CAPTURE                          VAL R4
-      136 CAPTURE                          UPVAL U5
-      137 SETTABLEKS                       R6 R0 K39 ["onClose"]
-      139 NEWCLOSURE                       R6 P8
-      140 CAPTURE                          VAL R0
-      141 CAPTURE                          VAL R4
-      142 CAPTURE                          UPVAL U5
-      143 SETTABLEKS                       R6 R0 K40 ["onRestore"]
-      145 NEWCLOSURE                       R6 P9
-      146 CAPTURE                          VAL R0
-      147 CAPTURE                          VAL R4
-      148 CAPTURE                          UPVAL U5
-      149 SETTABLEKS                       R6 R0 K41 ["onWidgetEnabledChanged"]
-      151 GETUPVAL                         R6 6
-      152 GETTABLEKS                       R6 R6 K42 ["Localization"]
-      154 GETTABLEKS                       R6 R6 K14 ["new"]
-      156 DUPTABLE                         R7 K47 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "TerrainPaletteEditor"}]
-      157 GETUPVAL                         R8 7
-      158 SETTABLEKS                       R8 R7 K43 ["stringResourceTable"]
-      160 GETUPVAL                         R8 8
-      161 SETTABLEKS                       R8 R7 K44 ["translationResourceTable"]
-      163 CALL                             R6 1 1
-      164 SETTABLEKS                       R6 R0 K48 ["localizationLEGACY"]
-      166 GETUPVAL                         R6 4
-      167 GETTABLEKS                       R6 R6 K42 ["Localization"]
-      169 GETTABLEKS                       R6 R6 K49 ["createLocalization"]
-      171 CALL                             R6 0 1
-      172 SETTABLEKS                       R6 R0 K50 ["localization"]
-      174 GETUPVAL                         R6 9
-      175 GETTABLEKS                       R6 R6 K51 ["Util"]
-      177 GETTABLEKS                       R6 R6 K52 ["createFoundationDesignBinding"]
-      179 CALL                             R6 0 2
-      180 SETTABLEKS                       R7 R0 K53 ["onFoundationStyleSheetChange"]
-      182 GETUPVAL                         R8 10
-      183 MOVE                             R9 R2
-      184 LOADNIL                          R10
-      185 LOADNIL                          R11
-      186 NEWTABLE                         R12 0 1
-      188 MOVE                             R13 R6
-      189 SETLIST                          R12 R13 1 [1]
-      191 CALL                             R8 4 1
-      192 SETTABLEKS                       R8 R0 K54 ["design"]
-      194 GETUPVAL                         R8 11
-      195 GETTABLEKS                       R8 R8 K14 ["new"]
-      197 CALL                             R8 0 1
-      198 SETTABLEKS                       R8 R0 K55 ["catalogChangePublisher"]
-      200 GETUPVAL                         R8 12
-      201 GETTABLEKS                       R8 R8 K14 ["new"]
-      203 NEWCLOSURE                       R9 P10
-      204 CAPTURE                          VAL R0
-      205 CAPTURE                          UPVAL U13
-      206 CALL                             R8 1 1
-      207 SETTABLEKS                       R8 R0 K56 ["catalogChangeSubscriber"]
-      209 RETURN                           R0 0
+       20 GETUPVAL                         R5 0
+       21 CALL                             R5 0 1
+       22 JUMPIFNOT                        R5 ; [+8]
+       23 GETUPVAL                         R5 1
+       24 GETTABLEKS                       R5 R5 K13 ["TerrainPalettePreferences"]
+       26 GETTABLEKS                       R5 R5 K14 ["new"]
+       28 CALL                             R5 0 1
+       29 SETTABLEKS                       R5 R0 K15 ["preferences"]
+       31 LOADN                            R5 1
+       32 SETTABLEKS                       R5 R0 K16 ["nextSelectionRequestId"]
+       34 GETUPVAL                         R5 2
+       35 GETTABLEKS                       R5 R5 K14 ["new"]
+       37 GETTABLEKS                       R6 R1 K17 ["Telemetry"]
+       39 JUMPIF                           R6 ; [+3]
+       40 GETUPVAL                         R6 3
+       41 GETTABLEKS                       R6 R6 K18 ["TelemetryServiceInterface"]
+       43 GETTABLEKS                       R7 R0 K12 ["state"]
+       45 GETTABLEKS                       R7 R7 K7 ["enabled"]
+       47 CALL                             R5 2 1
+       48 SETTABLEKS                       R5 R0 K19 ["telemetry"]
+       50 NEWCLOSURE                       R5 P0
+       51 CAPTURE                          VAL R0
+       52 SETTABLEKS                       R5 R0 K20 ["onTerrainPaletteEvent"]
+       54 GETUPVAL                         R5 4
+       55 GETTABLEKS                       R5 R5 K14 ["new"]
+       57 GETUPVAL                         R6 5
+       58 GETTABLEKS                       R6 R6 K21 ["EDITOR_CPC_ID"]
+       60 CALL                             R5 1 1
+       61 SETTABLEKS                       R5 R0 K22 ["communication"]
+       63 NEWCLOSURE                       R5 P1
+       64 CAPTURE                          UPVAL U1
+       65 CAPTURE                          VAL R0
+       66 NEWCLOSURE                       R6 P2
+       67 CAPTURE                          VAL R5
+       68 SETTABLEKS                       R6 R0 K23 ["selectSlot"]
+       70 GETTABLEKS                       R6 R0 K22 ["communication"]
+       72 GETUPVAL                         R8 5
+       73 GETTABLEKS                       R8 R8 K24 ["CPC_CALLBACKS"]
+       75 GETTABLEKS                       R8 R8 K25 ["SELECT_SLOT"]
+       77 GETTABLEKS                       R9 R0 K23 ["selectSlot"]
+       79 NAMECALL                         R6 R6 K26 ["OnInvoke"]
+       81 CALL                             R6 3 0
+       82 GETTABLEKS                       R6 R0 K22 ["communication"]
+       84 GETUPVAL                         R8 5
+       85 GETTABLEKS                       R8 R8 K24 ["CPC_CALLBACKS"]
+       87 GETTABLEKS                       R8 R8 K25 ["SELECT_SLOT"]
+       89 NAMECALL                         R6 R6 K27 ["getFunction"]
+       91 CALL                             R6 2 1
+       92 SETTABLEKS                       R6 R0 K28 ["selectSlotFunction"]
+       94 GETTABLEKS                       R6 R0 K22 ["communication"]
+       96 GETUPVAL                         R8 5
+       97 GETTABLEKS                       R8 R8 K29 ["CPC_EVENTS"]
+       99 GETTABLEKS                       R8 R8 K30 ["TERRAIN_EDITOR_SOURCE_MATERIAL_CHANGED"]
+      101 NEWCLOSURE                       R9 P3
+      102 CAPTURE                          VAL R5
+      103 NAMECALL                         R6 R6 K31 ["Connect"]
+      105 CALL                             R6 3 1
+      106 SETTABLEKS                       R6 R0 K32 ["sourceMaterialChangedConnection"]
+      108 NEWCLOSURE                       R6 P4
+      109 CAPTURE                          VAL R0
+      110 CAPTURE                          UPVAL U5
+      111 SETTABLEKS                       R6 R0 K33 ["onSelectionChanged"]
+      113 GETTABLEKS                       R6 R0 K22 ["communication"]
+      115 GETUPVAL                         R8 5
+      116 GETTABLEKS                       R8 R8 K29 ["CPC_EVENTS"]
+      118 GETTABLEKS                       R8 R8 K34 ["TERRAIN_EDITOR_READY"]
+      120 NEWCLOSURE                       R9 P5
+      121 CAPTURE                          VAL R0
+      122 NAMECALL                         R6 R6 K31 ["Connect"]
+      124 CALL                             R6 3 1
+      125 SETTABLEKS                       R6 R0 K35 ["terrainEditorReadyConnection"]
+      127 GETTABLEKS                       R6 R0 K22 ["communication"]
+      129 GETUPVAL                         R8 5
+      130 GETTABLEKS                       R8 R8 K29 ["CPC_EVENTS"]
+      132 GETTABLEKS                       R8 R8 K36 ["TERRAIN_PALETTE_EDITOR_READY"]
+      134 NAMECALL                         R6 R6 K37 ["Fire"]
+      136 CALL                             R6 2 0
+      137 GETIMPORT                        R6 K40 [task.spawn]
+      139 NEWCLOSURE                       R7 P6
+      140 CAPTURE                          VAL R4
+      141 CAPTURE                          UPVAL U6
+      142 CAPTURE                          VAL R0
+      143 CALL                             R6 1 0
+      144 NEWCLOSURE                       R6 P7
+      145 CAPTURE                          VAL R0
+      146 CAPTURE                          VAL R4
+      147 CAPTURE                          UPVAL U6
+      148 SETTABLEKS                       R6 R0 K41 ["onClose"]
+      150 NEWCLOSURE                       R6 P8
+      151 CAPTURE                          VAL R0
+      152 CAPTURE                          VAL R4
+      153 CAPTURE                          UPVAL U6
+      154 SETTABLEKS                       R6 R0 K42 ["onRestore"]
+      156 NEWCLOSURE                       R6 P9
+      157 CAPTURE                          VAL R0
+      158 CAPTURE                          VAL R4
+      159 CAPTURE                          UPVAL U6
+      160 SETTABLEKS                       R6 R0 K43 ["onWidgetEnabledChanged"]
+      162 GETUPVAL                         R6 7
+      163 GETTABLEKS                       R6 R6 K44 ["Localization"]
+      165 GETTABLEKS                       R6 R6 K14 ["new"]
+      167 DUPTABLE                         R7 K49 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "TerrainPaletteEditor"}]
+      168 GETUPVAL                         R8 8
+      169 SETTABLEKS                       R8 R7 K45 ["stringResourceTable"]
+      171 GETUPVAL                         R8 9
+      172 SETTABLEKS                       R8 R7 K46 ["translationResourceTable"]
+      174 CALL                             R6 1 1
+      175 SETTABLEKS                       R6 R0 K50 ["localizationLEGACY"]
+      177 GETUPVAL                         R6 1
+      178 GETTABLEKS                       R6 R6 K44 ["Localization"]
+      180 GETTABLEKS                       R6 R6 K51 ["createLocalization"]
+      182 CALL                             R6 0 1
+      183 SETTABLEKS                       R6 R0 K52 ["localization"]
+      185 GETUPVAL                         R6 10
+      186 GETTABLEKS                       R6 R6 K53 ["Util"]
+      188 GETTABLEKS                       R6 R6 K54 ["createFoundationDesignBinding"]
+      190 CALL                             R6 0 2
+      191 SETTABLEKS                       R7 R0 K55 ["onFoundationStyleSheetChange"]
+      193 GETUPVAL                         R8 11
+      194 MOVE                             R9 R2
+      195 LOADNIL                          R10
+      196 LOADNIL                          R11
+      197 NEWTABLE                         R12 0 1
+      199 MOVE                             R13 R6
+      200 SETLIST                          R12 R13 1 [1]
+      202 CALL                             R8 4 1
+      203 SETTABLEKS                       R8 R0 K56 ["design"]
+      205 GETUPVAL                         R8 12
+      206 GETTABLEKS                       R8 R8 K14 ["new"]
+      208 CALL                             R8 0 1
+      209 SETTABLEKS                       R8 R0 K57 ["catalogChangePublisher"]
+      211 GETUPVAL                         R8 13
+      212 GETTABLEKS                       R8 R8 K14 ["new"]
+      214 NEWCLOSURE                       R9 P10
+      215 CAPTURE                          VAL R0
+      216 CAPTURE                          UPVAL U14
+      217 CALL                             R8 1 1
+      218 SETTABLEKS                       R8 R0 K58 ["catalogChangeSubscriber"]
+      220 RETURN                           R0 0
 
 PROTO_18:
         0 GETTABLEKS                       R3 R2 K0 ["enabled"]
@@ -447,67 +455,76 @@ PROTO_20:
       111 GETUPVAL                         R11 4
       112 GETTABLEKS                       R11 R11 K11 ["createElement"]
       114 GETUPVAL                         R12 6
-      115 DUPTABLE                         R13 K52 [{"localization", "refreshKey", "selectionRequest", "onEvent", "onStyleSheetChange", "onCatalogChanged", "onSelectionChanged", "plugin"}]
-      116 GETTABLEKS                       R14 R0 K15 ["localization"]
-      118 SETTABLEKS                       R14 R13 K15 ["localization"]
-      120 GETTABLEKS                       R14 R0 K2 ["state"]
-      122 GETTABLEKS                       R14 R14 K53 ["catalogRefreshKey"]
-      124 SETTABLEKS                       R14 R13 K45 ["refreshKey"]
+      115 DUPTABLE                         R13 K54 [{"preferences", "isVisible", "localization", "refreshKey", "selectionRequest", "onEvent", "onStyleSheetChange", "onCatalogChanged", "onSelectionChanged", "plugin"}]
+      116 GETTABLEKS                       R14 R0 K45 ["preferences"]
+      118 SETTABLEKS                       R14 R13 K45 ["preferences"]
+      120 SETTABLEKS                       R3 R13 K46 ["isVisible"]
+      122 GETTABLEKS                       R14 R0 K15 ["localization"]
+      124 SETTABLEKS                       R14 R13 K15 ["localization"]
       126 GETTABLEKS                       R14 R0 K2 ["state"]
-      128 GETTABLEKS                       R14 R14 K46 ["selectionRequest"]
-      130 SETTABLEKS                       R14 R13 K46 ["selectionRequest"]
-      132 GETTABLEKS                       R14 R0 K54 ["onTerrainPaletteEvent"]
-      134 SETTABLEKS                       R14 R13 K47 ["onEvent"]
-      136 GETTABLEKS                       R14 R0 K55 ["onFoundationStyleSheetChange"]
-      138 SETTABLEKS                       R14 R13 K48 ["onStyleSheetChange"]
-      140 GETTABLEKS                       R14 R0 K56 ["catalogChangePublisher"]
-      142 GETTABLEKS                       R14 R14 K57 ["publish"]
-      144 SETTABLEKS                       R14 R13 K49 ["onCatalogChanged"]
-      146 GETTABLEKS                       R14 R0 K50 ["onSelectionChanged"]
-      148 SETTABLEKS                       R14 R13 K50 ["onSelectionChanged"]
-      150 SETTABLEKS                       R2 R13 K51 ["plugin"]
-      152 CALL                             R11 2 1
-      153 SETTABLEKS                       R11 R10 K43 ["Content"]
-      155 CALL                             R7 3 1
-      156 SETTABLEKS                       R7 R6 K9 ["MainWidget"]
-      158 CALL                             R4 2 -1
-      159 RETURN                           R4 -1
+      128 GETTABLEKS                       R14 R14 K55 ["catalogRefreshKey"]
+      130 SETTABLEKS                       R14 R13 K47 ["refreshKey"]
+      132 GETTABLEKS                       R14 R0 K2 ["state"]
+      134 GETTABLEKS                       R14 R14 K48 ["selectionRequest"]
+      136 SETTABLEKS                       R14 R13 K48 ["selectionRequest"]
+      138 GETTABLEKS                       R14 R0 K56 ["onTerrainPaletteEvent"]
+      140 SETTABLEKS                       R14 R13 K49 ["onEvent"]
+      142 GETTABLEKS                       R14 R0 K57 ["onFoundationStyleSheetChange"]
+      144 SETTABLEKS                       R14 R13 K50 ["onStyleSheetChange"]
+      146 GETTABLEKS                       R14 R0 K58 ["catalogChangePublisher"]
+      148 GETTABLEKS                       R14 R14 K59 ["publish"]
+      150 SETTABLEKS                       R14 R13 K51 ["onCatalogChanged"]
+      152 GETTABLEKS                       R14 R0 K52 ["onSelectionChanged"]
+      154 SETTABLEKS                       R14 R13 K52 ["onSelectionChanged"]
+      156 SETTABLEKS                       R2 R13 K53 ["plugin"]
+      158 CALL                             R11 2 1
+      159 SETTABLEKS                       R11 R10 K43 ["Content"]
+      161 CALL                             R7 3 1
+      162 SETTABLEKS                       R7 R6 K9 ["MainWidget"]
+      164 CALL                             R4 2 -1
+      165 RETURN                           R4 -1
 
 PROTO_21:
         0 LOADB                            R0 0
         1 RETURN                           R0 1
 
 PROTO_22:
-        0 GETTABLEKS                       R1 R0 K0 ["syncStateWithActionConnection"]
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
         2 JUMPIFNOT                        R1 ; [+5]
-        3 GETTABLEKS                       R1 R0 K0 ["syncStateWithActionConnection"]
-        5 NAMECALL                         R1 R1 K1 ["Disconnect"]
-        7 CALL                             R1 1 0
-        8 GETTABLEKS                       R1 R0 K2 ["selectSlotFunction"]
-       10 GETTABLEKS                       R1 R1 K3 ["Parent"]
-       12 JUMPIFEQKNIL                     R1 ; [+6]
-       14 GETTABLEKS                       R1 R0 K2 ["selectSlotFunction"]
-       16 DUPCLOSURE                       R2 K4 [PROTO_21]
-       17 SETTABLEKS                       R2 R1 K5 ["OnInvoke"]
-       19 LOADNIL                          R1
-       20 SETTABLEKS                       R1 R0 K2 ["selectSlotFunction"]
-       22 GETTABLEKS                       R1 R0 K6 ["sourceMaterialChangedConnection"]
-       24 JUMPIFNOT                        R1 ; [+5]
-       25 GETTABLEKS                       R1 R0 K6 ["sourceMaterialChangedConnection"]
-       27 NAMECALL                         R1 R1 K1 ["Disconnect"]
-       29 CALL                             R1 1 0
-       30 GETTABLEKS                       R1 R0 K7 ["terrainEditorReadyConnection"]
+        3 GETTABLEKS                       R1 R0 K0 ["preferences"]
+        5 GETTABLEKS                       R1 R1 K1 ["destroy"]
+        7 CALL                             R1 0 0
+        8 GETTABLEKS                       R1 R0 K2 ["syncStateWithActionConnection"]
+       10 JUMPIFNOT                        R1 ; [+5]
+       11 GETTABLEKS                       R1 R0 K2 ["syncStateWithActionConnection"]
+       13 NAMECALL                         R1 R1 K3 ["Disconnect"]
+       15 CALL                             R1 1 0
+       16 GETTABLEKS                       R1 R0 K4 ["selectSlotFunction"]
+       18 GETTABLEKS                       R1 R1 K5 ["Parent"]
+       20 JUMPIFEQKNIL                     R1 ; [+6]
+       22 GETTABLEKS                       R1 R0 K4 ["selectSlotFunction"]
+       24 DUPCLOSURE                       R2 K6 [PROTO_21]
+       25 SETTABLEKS                       R2 R1 K7 ["OnInvoke"]
+       27 LOADNIL                          R1
+       28 SETTABLEKS                       R1 R0 K4 ["selectSlotFunction"]
+       30 GETTABLEKS                       R1 R0 K8 ["sourceMaterialChangedConnection"]
        32 JUMPIFNOT                        R1 ; [+5]
-       33 GETTABLEKS                       R1 R0 K7 ["terrainEditorReadyConnection"]
-       35 NAMECALL                         R1 R1 K1 ["Disconnect"]
+       33 GETTABLEKS                       R1 R0 K8 ["sourceMaterialChangedConnection"]
+       35 NAMECALL                         R1 R1 K3 ["Disconnect"]
        37 CALL                             R1 1 0
-       38 GETTABLEKS                       R1 R0 K8 ["localization"]
-       40 NAMECALL                         R1 R1 K9 ["destroy"]
-       42 CALL                             R1 1 0
-       43 GETTABLEKS                       R1 R0 K10 ["catalogChangeSubscriber"]
-       45 GETTABLEKS                       R1 R1 K11 ["cleanup"]
-       47 CALL                             R1 0 0
-       48 RETURN                           R0 0
+       38 GETTABLEKS                       R1 R0 K9 ["terrainEditorReadyConnection"]
+       40 JUMPIFNOT                        R1 ; [+5]
+       41 GETTABLEKS                       R1 R0 K9 ["terrainEditorReadyConnection"]
+       43 NAMECALL                         R1 R1 K3 ["Disconnect"]
+       45 CALL                             R1 1 0
+       46 GETTABLEKS                       R1 R0 K10 ["localization"]
+       48 NAMECALL                         R1 R1 K1 ["destroy"]
+       50 CALL                             R1 1 0
+       51 GETTABLEKS                       R1 R0 K11 ["catalogChangeSubscriber"]
+       53 GETTABLEKS                       R1 R1 K12 ["cleanup"]
+       55 CALL                             R1 0 0
+       56 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -570,47 +587,54 @@ MAIN:
       102 GETTABLEKS                       R20 R0 K26 ["Src"]
       104 GETTABLEKS                       R20 R20 K30 ["Types"]
       106 CALL                             R19 1 1
-      107 GETTABLEKS                       R20 R14 K31 ["Localization"]
-      109 GETTABLEKS                       R20 R20 K32 ["SourceStrings"]
-      111 GETTABLEKS                       R21 R14 K31 ["Localization"]
-      113 GETTABLEKS                       R21 R21 K33 ["LocalizedStrings"]
-      115 GETTABLEKS                       R22 R11 K34 ["fromAction"]
-      117 LOADK                            R23 K2 ["TerrainPaletteEditor"]
-      118 LOADK                            R24 K35 ["Toggle"]
-      119 CALL                             R22 2 1
-      120 GETTABLEKS                       R23 R4 K36 ["TERRAIN"]
-      122 DUPCLOSURE                       R24 K37 [PROTO_0]
-      123 GETTABLEKS                       R25 R3 K38 ["PureComponent"]
-      125 LOADK                            R27 K39 ["MainPlugin"]
-      126 NAMECALL                         R25 R25 K40 ["extend"]
-      128 CALL                             R25 2 1
-      129 DUPCLOSURE                       R26 K41 [PROTO_17]
-      130 CAPTURE                          VAL R18
-      131 CAPTURE                          VAL R1
-      132 CAPTURE                          VAL R13
-      133 CAPTURE                          VAL R23
-      134 CAPTURE                          VAL R14
-      135 CAPTURE                          VAL R22
-      136 CAPTURE                          VAL R7
-      137 CAPTURE                          VAL R20
-      138 CAPTURE                          VAL R21
-      139 CAPTURE                          VAL R5
-      140 CAPTURE                          VAL R12
-      141 CAPTURE                          VAL R16
-      142 CAPTURE                          VAL R17
-      143 CAPTURE                          VAL R24
-      144 SETTABLEKS                       R26 R25 K42 ["init"]
-      146 DUPCLOSURE                       R26 K43 [PROTO_18]
-      147 SETTABLEKS                       R26 R25 K44 ["didUpdate"]
-      149 DUPCLOSURE                       R26 K45 [PROTO_20]
-      150 CAPTURE                          VAL R7
-      151 CAPTURE                          VAL R8
-      152 CAPTURE                          VAL R9
-      153 CAPTURE                          VAL R10
-      154 CAPTURE                          VAL R3
-      155 CAPTURE                          VAL R6
-      156 CAPTURE                          VAL R15
-      157 SETTABLEKS                       R26 R25 K46 ["render"]
-      159 DUPCLOSURE                       R26 K47 [PROTO_22]
-      160 SETTABLEKS                       R26 R25 K48 ["willUnmount"]
-      162 RETURN                           R25 1
+      107 GETIMPORT                        R20 K5 [require]
+      109 GETTABLEKS                       R21 R0 K26 ["Src"]
+      111 GETTABLEKS                       R21 R21 K31 ["Flags"]
+      113 GETTABLEKS                       R21 R21 K32 ["getFFlagTerrainPaletteViewSort"]
+      115 CALL                             R20 1 1
+      116 GETTABLEKS                       R21 R14 K33 ["Localization"]
+      118 GETTABLEKS                       R21 R21 K34 ["SourceStrings"]
+      120 GETTABLEKS                       R22 R14 K33 ["Localization"]
+      122 GETTABLEKS                       R22 R22 K35 ["LocalizedStrings"]
+      124 GETTABLEKS                       R23 R11 K36 ["fromAction"]
+      126 LOADK                            R24 K2 ["TerrainPaletteEditor"]
+      127 LOADK                            R25 K37 ["Toggle"]
+      128 CALL                             R23 2 1
+      129 GETTABLEKS                       R24 R4 K38 ["TERRAIN"]
+      131 DUPCLOSURE                       R25 K39 [PROTO_0]
+      132 GETTABLEKS                       R26 R3 K40 ["PureComponent"]
+      134 LOADK                            R28 K41 ["MainPlugin"]
+      135 NAMECALL                         R26 R26 K42 ["extend"]
+      137 CALL                             R26 2 1
+      138 DUPCLOSURE                       R27 K43 [PROTO_17]
+      139 CAPTURE                          VAL R20
+      140 CAPTURE                          VAL R14
+      141 CAPTURE                          VAL R18
+      142 CAPTURE                          VAL R1
+      143 CAPTURE                          VAL R13
+      144 CAPTURE                          VAL R24
+      145 CAPTURE                          VAL R23
+      146 CAPTURE                          VAL R7
+      147 CAPTURE                          VAL R21
+      148 CAPTURE                          VAL R22
+      149 CAPTURE                          VAL R5
+      150 CAPTURE                          VAL R12
+      151 CAPTURE                          VAL R16
+      152 CAPTURE                          VAL R17
+      153 CAPTURE                          VAL R25
+      154 SETTABLEKS                       R27 R26 K44 ["init"]
+      156 DUPCLOSURE                       R27 K45 [PROTO_18]
+      157 SETTABLEKS                       R27 R26 K46 ["didUpdate"]
+      159 DUPCLOSURE                       R27 K47 [PROTO_20]
+      160 CAPTURE                          VAL R7
+      161 CAPTURE                          VAL R8
+      162 CAPTURE                          VAL R9
+      163 CAPTURE                          VAL R10
+      164 CAPTURE                          VAL R3
+      165 CAPTURE                          VAL R6
+      166 CAPTURE                          VAL R15
+      167 SETTABLEKS                       R27 R26 K48 ["render"]
+      169 DUPCLOSURE                       R27 K49 [PROTO_22]
+      170 CAPTURE                          VAL R20
+      171 SETTABLEKS                       R27 R26 K50 ["willUnmount"]
+      173 RETURN                           R26 1

@@ -122,17 +122,17 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Framework"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
-       35 GETTABLEKS                       R5 R4 K11 ["ContextServices"]
+       35 GETTABLEKS                       R5 R3 K11 ["ContextServices"]
        37 GETTABLEKS                       R6 R5 K12 ["Localization"]
        39 GETIMPORT                        R7 K5 [require]
        41 GETTABLEKS                       R8 R0 K13 ["Src"]
@@ -150,8 +150,8 @@ MAIN:
        62 DUPCLOSURE                       R10 K18 [PROTO_0]
        63 CAPTURE                          VAL R6
        64 CAPTURE                          VAL R7
-       65 CAPTURE                          VAL R2
-       66 CAPTURE                          VAL R3
+       65 CAPTURE                          VAL R4
+       66 CAPTURE                          VAL R2
        67 CAPTURE                          VAL R8
        68 CAPTURE                          VAL R9
        69 CAPTURE                          VAL R1

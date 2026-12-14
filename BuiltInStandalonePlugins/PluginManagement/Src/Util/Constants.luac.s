@@ -83,14 +83,14 @@ MAIN:
       121 SETTABLEKS                       R1 R0 K26 ["DETAILS_THUMBNAIL_SIZE"]
       123 LOADN                            R1 170
       124 SETTABLEKS                       R1 R0 K27 ["LIST_ITEM_TITLE_WIDTH"]
-      126 DUPTABLE                         R1 K30 [{["HttpService"] = "HttpService", ["ScriptInjection"] = "ScriptInjection"}]
-      127 SETTABLEKS                       R1 R0 K31 ["PERMISSION_TYPES"]
+      126 DUPTABLE                         R1 K31 [{["HttpService"] = "HttpService", ["ScriptInjection"] = "ScriptInjection", ["AssetCreateUpdate"] = "AssetCreateUpdate"}]
+      127 SETTABLEKS                       R1 R0 K32 ["PERMISSION_TYPES"]
       129 LOADN                            R1 -2
-      130 SETTABLEKS                       R1 R0 K32 ["LOCAL_PLUGIN_ASSET_ID"]
+      130 SETTABLEKS                       R1 R0 K33 ["LOCAL_PLUGIN_ASSET_ID"]
       132 LOADN                            R1 12
-      133 SETTABLEKS                       R1 R0 K33 ["SCROLLBAR_WIDTH_ADJUSTMENT"]
-      135 DUPTABLE                         R1 K36 [{["Main"] = "Main", ["Detail"] = "Detail"}]
-      136 SETTABLEKS                       R1 R0 K37 ["APP_PAGE"]
+      133 SETTABLEKS                       R1 R0 K34 ["SCROLLBAR_WIDTH_ADJUSTMENT"]
+      135 DUPTABLE                         R1 K37 [{["Main"] = "Main", ["Detail"] = "Detail"}]
+      136 SETTABLEKS                       R1 R0 K38 ["APP_PAGE"]
       138 LOADN                            R1 30
-      139 SETTABLEKS                       R1 R0 K38 ["SUBTITLE_PADDING"]
+      139 SETTABLEKS                       R1 R0 K39 ["SUBTITLE_PADDING"]
       141 RETURN                           R0 1

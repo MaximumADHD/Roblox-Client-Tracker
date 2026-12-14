@@ -169,11 +169,11 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
+       18 GETTABLEKS                       R3 R3 K8 ["React"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K9 ["Src"]
@@ -200,23 +200,23 @@ MAIN:
        60 CALL                             R9 1 1
        61 GETIMPORT                        R10 K5 [require]
        63 GETTABLEKS                       R11 R0 K9 ["Src"]
-       65 GETTABLEKS                       R11 R11 K18 ["Controllers"]
-       67 GETTABLEKS                       R11 R11 K20 ["ItemsController"]
+       65 GETTABLEKS                       R11 R11 K10 ["Util"]
+       67 GETTABLEKS                       R11 R11 K20 ["Images"]
        69 CALL                             R10 1 1
        70 GETIMPORT                        R11 K5 [require]
        72 GETTABLEKS                       R12 R0 K9 ["Src"]
        74 GETTABLEKS                       R12 R12 K18 ["Controllers"]
-       76 GETTABLEKS                       R12 R12 K21 ["LayoutController"]
+       76 GETTABLEKS                       R12 R12 K21 ["ItemsController"]
        78 CALL                             R11 1 1
        79 GETIMPORT                        R12 K5 [require]
        81 GETTABLEKS                       R13 R0 K9 ["Src"]
        83 GETTABLEKS                       R13 R13 K18 ["Controllers"]
-       85 GETTABLEKS                       R13 R13 K22 ["SearchController"]
+       85 GETTABLEKS                       R13 R13 K22 ["LayoutController"]
        87 CALL                             R12 1 1
        88 GETIMPORT                        R13 K5 [require]
        90 GETTABLEKS                       R14 R0 K9 ["Src"]
-       92 GETTABLEKS                       R14 R14 K10 ["Util"]
-       94 GETTABLEKS                       R14 R14 K23 ["Images"]
+       92 GETTABLEKS                       R14 R14 K18 ["Controllers"]
+       94 GETTABLEKS                       R14 R14 K23 ["SearchController"]
        96 CALL                             R13 1 1
        97 GETIMPORT                        R14 K5 [require]
        99 GETTABLEKS                       R15 R0 K9 ["Src"]
@@ -226,31 +226,31 @@ MAIN:
       106 GETIMPORT                        R15 K5 [require]
       108 GETTABLEKS                       R16 R0 K9 ["Src"]
       110 GETTABLEKS                       R16 R16 K26 ["Flags"]
-      112 GETTABLEKS                       R16 R16 K27 ["getFStringAmrAssetAppealPage"]
+      112 GETTABLEKS                       R16 R16 K27 ["getFFlagAmrUseQWidgetPopovers"]
       114 CALL                             R15 1 1
       115 GETIMPORT                        R16 K5 [require]
       117 GETTABLEKS                       R17 R0 K9 ["Src"]
       119 GETTABLEKS                       R17 R17 K26 ["Flags"]
-      121 GETTABLEKS                       R17 R17 K28 ["getFFlagAmrUseQWidgetPopovers"]
+      121 GETTABLEKS                       R17 R17 K28 ["getFFlagAmrViolationAndFilterAnalytics"]
       123 CALL                             R16 1 1
       124 GETIMPORT                        R17 K5 [require]
       126 GETTABLEKS                       R18 R0 K9 ["Src"]
       128 GETTABLEKS                       R18 R18 K26 ["Flags"]
-      130 GETTABLEKS                       R18 R18 K29 ["getFFlagAmrViolationAndFilterAnalytics"]
+      130 GETTABLEKS                       R18 R18 K29 ["getFStringAmrAssetAppealPage"]
       132 CALL                             R17 1 1
       133 DUPCLOSURE                       R18 K30 [PROTO_1]
       134 CAPTURE                          VAL R7
       135 CAPTURE                          VAL R9
-      136 CAPTURE                          VAL R10
-      137 CAPTURE                          VAL R11
-      138 CAPTURE                          VAL R12
-      139 CAPTURE                          VAL R1
-      140 CAPTURE                          VAL R2
-      141 CAPTURE                          VAL R16
+      136 CAPTURE                          VAL R11
+      137 CAPTURE                          VAL R12
+      138 CAPTURE                          VAL R13
+      139 CAPTURE                          VAL R2
+      140 CAPTURE                          VAL R1
+      141 CAPTURE                          VAL R15
       142 CAPTURE                          VAL R14
-      143 CAPTURE                          VAL R13
-      144 CAPTURE                          VAL R17
+      143 CAPTURE                          VAL R10
+      144 CAPTURE                          VAL R16
       145 CAPTURE                          VAL R8
       146 CAPTURE                          VAL R4
-      147 CAPTURE                          VAL R15
+      147 CAPTURE                          VAL R17
       148 RETURN                           R18 1

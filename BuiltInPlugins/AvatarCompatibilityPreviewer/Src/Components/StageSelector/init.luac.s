@@ -104,532 +104,504 @@ PROTO_10:
 
 PROTO_11:
         0 GETTABLEKS                       R1 R0 K0 ["type"]
-        2 JUMPIFNOTEQKS                    R1 K1 ["autosetup"] ; [+12]
+        2 JUMPIFNOTEQKS                    R1 K1 ["autosetup"] ; [+16]
         4 GETUPVAL                         R1 0
         5 GETTABLEKS                       R1 R1 K2 ["createElement"]
         7 GETUPVAL                         R2 1
-        8 DUPTABLE                         R3 K4 [{"onBack"}]
+        8 DUPTABLE                         R3 K5 [{"onBack", "model"}]
         9 GETTABLEKS                       R4 R0 K3 ["onBack"]
        11 SETTABLEKS                       R4 R3 K3 ["onBack"]
-       13 CALL                             R1 2 -1
-       14 RETURN                           R1 -1
-       15 GETUPVAL                         R1 2
-       16 LOADK                            R3 K5 ["StageSelector"]
-       17 NAMECALL                         R1 R1 K6 ["use"]
-       19 CALL                             R1 2 1
-       20 GETUPVAL                         R2 3
-       21 NAMECALL                         R2 R2 K6 ["use"]
-       23 CALL                             R2 1 1
-       24 GETUPVAL                         R3 4
-       25 GETTABLEKS                       R3 R3 K7 ["new"]
-       27 CALL                             R3 0 1
-       28 GETUPVAL                         R4 5
-       29 NAMECALL                         R4 R4 K6 ["use"]
-       31 CALL                             R4 1 1
-       32 GETUPVAL                         R6 6
-       33 CALL                             R6 0 1
-       34 JUMPIFNOT                        R6 ; [+6]
-       35 GETUPVAL                         R5 0
-       36 GETTABLEKS                       R5 R5 K8 ["useContext"]
-       38 GETUPVAL                         R6 7
-       39 CALL                             R5 1 1
-       40 JUMP                             ; [+1]
-       41 LOADNIL                          R5
-       42 GETUPVAL                         R6 0
-       43 GETTABLEKS                       R6 R6 K8 ["useContext"]
-       45 GETUPVAL                         R7 8
-       46 CALL                             R6 1 1
-       47 GETUPVAL                         R7 0
-       48 GETTABLEKS                       R7 R7 K8 ["useContext"]
-       50 GETUPVAL                         R8 9
-       51 GETTABLEKS                       R8 R8 K9 ["Context"]
-       53 CALL                             R7 1 1
-       54 GETUPVAL                         R9 10
-       55 CALL                             R9 0 1
-       56 JUMPIFNOT                        R9 ; [+8]
-       57 GETUPVAL                         R8 0
-       58 GETTABLEKS                       R8 R8 K8 ["useContext"]
-       60 GETUPVAL                         R9 11
-       61 GETTABLEKS                       R9 R9 K9 ["Context"]
-       63 CALL                             R8 1 1
-       64 JUMP                             ; [+1]
-       65 LOADNIL                          R8
-       66 GETUPVAL                         R9 12
-       67 LOADB                            R10 0
-       68 CALL                             R9 1 1
-       69 GETUPVAL                         R11 6
-       70 CALL                             R11 0 1
-       71 JUMPIFNOT                        R11 ; [+4]
-       72 GETUPVAL                         R10 12
-       73 LOADB                            R11 0
-       74 CALL                             R10 1 1
-       75 JUMP                             ; [+1]
-       76 LOADNIL                          R10
-       77 GETUPVAL                         R11 10
-       78 CALL                             R11 0 1
-       79 JUMPIFNOT                        R11 ; [+13]
-       80 GETUPVAL                         R11 0
-       81 GETTABLEKS                       R11 R11 K10 ["useEffect"]
-       83 NEWCLOSURE                       R12 P0
-       84 CAPTURE                          VAL R8
-       85 CAPTURE                          VAL R10
-       86 NEWTABLE                         R13 0 1
-       88 GETTABLEKS                       R14 R10 K11 ["enabled"]
-       90 SETLIST                          R13 R14 1 [1]
-       92 CALL                             R11 2 0
-       93 GETUPVAL                         R11 12
-       94 LOADB                            R12 0
-       95 CALL                             R11 1 1
-       96 MOVE                             R12 R0
-       97 JUMPIFNOT                        R12 ; [+9]
-       98 GETTABLEKS                       R12 R0 K12 ["Avatar"]
-      100 JUMPIFNOT                        R12 ; [+6]
-      101 GETUPVAL                         R12 13
-      102 GETTABLEKS                       R13 R0 K12 ["Avatar"]
-      104 GETTABLEKS                       R13 R13 K13 ["WorldModel"]
-      106 CALL                             R12 1 1
+       13 GETTABLEKS                       R4 R0 K4 ["model"]
+       15 SETTABLEKS                       R4 R3 K4 ["model"]
+       17 CALL                             R1 2 -1
+       18 RETURN                           R1 -1
+       19 GETUPVAL                         R1 2
+       20 LOADK                            R3 K6 ["StageSelector"]
+       21 NAMECALL                         R1 R1 K7 ["use"]
+       23 CALL                             R1 2 1
+       24 GETUPVAL                         R2 3
+       25 NAMECALL                         R2 R2 K7 ["use"]
+       27 CALL                             R2 1 1
+       28 GETUPVAL                         R3 4
+       29 GETTABLEKS                       R3 R3 K8 ["new"]
+       31 CALL                             R3 0 1
+       32 GETUPVAL                         R4 5
+       33 NAMECALL                         R4 R4 K7 ["use"]
+       35 CALL                             R4 1 1
+       36 GETUPVAL                         R5 0
+       37 GETTABLEKS                       R5 R5 K9 ["useContext"]
+       39 GETUPVAL                         R6 6
+       40 CALL                             R5 1 1
+       41 GETUPVAL                         R6 0
+       42 GETTABLEKS                       R6 R6 K9 ["useContext"]
+       44 GETUPVAL                         R7 7
+       45 CALL                             R6 1 1
+       46 GETUPVAL                         R7 0
+       47 GETTABLEKS                       R7 R7 K9 ["useContext"]
+       49 GETUPVAL                         R8 8
+       50 GETTABLEKS                       R8 R8 K10 ["Context"]
+       52 CALL                             R7 1 1
+       53 GETUPVAL                         R9 9
+       54 CALL                             R9 0 1
+       55 JUMPIFNOT                        R9 ; [+8]
+       56 GETUPVAL                         R8 0
+       57 GETTABLEKS                       R8 R8 K9 ["useContext"]
+       59 GETUPVAL                         R9 10
+       60 GETTABLEKS                       R9 R9 K10 ["Context"]
+       62 CALL                             R8 1 1
+       63 JUMP                             ; [+1]
+       64 LOADNIL                          R8
+       65 GETUPVAL                         R9 11
+       66 LOADB                            R10 0
+       67 CALL                             R9 1 1
+       68 GETUPVAL                         R10 11
+       69 LOADB                            R11 0
+       70 CALL                             R10 1 1
+       71 GETUPVAL                         R11 9
+       72 CALL                             R11 0 1
+       73 JUMPIFNOT                        R11 ; [+13]
+       74 GETUPVAL                         R11 0
+       75 GETTABLEKS                       R11 R11 K11 ["useEffect"]
+       77 NEWCLOSURE                       R12 P0
+       78 CAPTURE                          VAL R8
+       79 CAPTURE                          VAL R10
+       80 NEWTABLE                         R13 0 1
+       82 GETTABLEKS                       R14 R10 K12 ["enabled"]
+       84 SETLIST                          R13 R14 1 [1]
+       86 CALL                             R11 2 0
+       87 GETUPVAL                         R11 11
+       88 LOADB                            R12 0
+       89 CALL                             R11 1 1
+       90 MOVE                             R12 R0
+       91 JUMPIFNOT                        R12 ; [+9]
+       92 GETTABLEKS                       R12 R0 K13 ["Avatar"]
+       94 JUMPIFNOT                        R12 ; [+6]
+       95 GETUPVAL                         R12 12
+       96 GETTABLEKS                       R13 R0 K13 ["Avatar"]
+       98 GETTABLEKS                       R13 R13 K14 ["WorldModel"]
+      100 CALL                             R12 1 1
+      101 GETUPVAL                         R14 13
+      102 CALL                             R14 0 1
+      103 JUMPIFNOT                        R14 ; [+8]
+      104 GETUPVAL                         R13 0
+      105 GETTABLEKS                       R13 R13 K9 ["useContext"]
       107 GETUPVAL                         R14 14
-      108 CALL                             R14 0 1
-      109 JUMPIFNOT                        R14 ; [+8]
-      110 GETUPVAL                         R13 0
-      111 GETTABLEKS                       R13 R13 K8 ["useContext"]
-      113 GETUPVAL                         R14 15
-      114 GETTABLEKS                       R14 R14 K9 ["Context"]
-      116 CALL                             R13 1 1
-      117 JUMP                             ; [+1]
-      118 LOADNIL                          R13
-      119 GETUPVAL                         R15 6
-      120 CALL                             R15 0 1
-      121 JUMPIFNOT                        R15 ; [+11]
-      122 GETUPVAL                         R15 14
-      123 CALL                             R15 0 1
-      124 JUMPIF                           R15 ; [+8]
-      125 GETUPVAL                         R14 0
-      126 GETTABLEKS                       R14 R14 K8 ["useContext"]
-      128 GETUPVAL                         R15 16
-      129 GETTABLEKS                       R15 R15 K9 ["Context"]
-      131 CALL                             R14 1 1
-      132 JUMP                             ; [+1]
-      133 LOADNIL                          R14
-      134 GETUPVAL                         R16 14
-      135 CALL                             R16 0 1
-      136 JUMPIFNOT                        R16 ; [+3]
-      137 GETTABLEKS                       R15 R13 K14 ["showLookSaveMenu"]
-      139 JUMP                             ; [+7]
-      140 GETUPVAL                         R16 6
-      141 CALL                             R16 0 1
-      142 JUMPIFNOT                        R16 ; [+3]
-      143 GETTABLEKS                       R15 R14 K15 ["canCreateLook"]
-      145 JUMP                             ; [+1]
-      146 LOADB                            R15 0
-      147 LOADB                            R16 1
-      148 GETTABLEKS                       R17 R7 K16 ["canUploadBundles"]
-      150 JUMPIFEQKNIL                     R17 ; [+9]
-      152 GETTABLEKS                       R17 R7 K16 ["canUploadBundles"]
-      154 GETTABLEKS                       R17 R17 K0 ["type"]
-      156 JUMPIFNOTEQKS                    R17 K17 ["notAllowed"] ; [+2]
-      158 LOADB                            R16 0 +1
-      159 LOADB                            R16 1
-      160 LOADNIL                          R17
-      161 LOADNIL                          R18
-      162 LOADNIL                          R19
-      163 GETUPVAL                         R20 6
-      164 CALL                             R20 0 1
-      165 JUMPIFNOT                        R20 ; [+15]
-      166 GETUPVAL                         R20 0
-      167 GETTABLEKS                       R20 R20 K18 ["useState"]
-      169 LOADK                            R21 K19 ["Closed"]
-      170 CALL                             R20 1 2
-      171 MOVE                             R17 R20
-      172 MOVE                             R18 R21
-      173 LOADB                            R20 1
-      174 JUMPIFEQKS                       R17 K20 ["AvatarLook"] ; [+5]
-      176 JUMPIFEQKS                       R17 K21 ["MakeupLook"] ; [+2]
-      178 LOADB                            R20 0 +1
-      179 LOADB                            R20 1
-      180 MOVE                             R19 R20
-      181 GETUPVAL                         R20 0
-      182 GETTABLEKS                       R20 R20 K2 ["createElement"]
-      184 GETUPVAL                         R21 17
-      185 DUPTABLE                         R22 K26 [{["BackgroundColor"], ["Size"], ["ZIndex"] = 2}]
-      186 GETTABLEKS                       R23 R1 K22 ["BackgroundColor"]
-      188 SETTABLEKS                       R23 R22 K22 ["BackgroundColor"]
-      190 GETIMPORT                        R23 K28 [UDim2.new]
-      192 LOADN                            R24 0
-      193 GETTABLEKS                       R25 R1 K29 ["Width"]
-      195 LOADN                            R26 1
-      196 LOADN                            R27 0
-      197 CALL                             R23 4 1
-      198 SETTABLEKS                       R23 R22 K23 ["Size"]
-      200 DUPTABLE                         R23 K35 [{"Contents", "SettingsButton", "SettingsMenu", "SubmitDialog", "LookComposerDialog"}]
-      201 GETUPVAL                         R24 0
-      202 GETTABLEKS                       R24 R24 K2 ["createElement"]
-      204 GETUPVAL                         R25 17
-      205 DUPTABLE                         R26 K38 [{"Layout", "VerticalAlignment"}]
-      206 GETIMPORT                        R27 K42 [Enum.FillDirection.Vertical]
-      208 SETTABLEKS                       R27 R26 K36 ["Layout"]
-      210 GETIMPORT                        R27 K44 [Enum.VerticalAlignment.Top]
-      212 SETTABLEKS                       R27 R26 K37 ["VerticalAlignment"]
-      214 DUPTABLE                         R27 K51 [{"Back", "CheckBody", "CheckFace", "Test", "LookSaveMenu", "Publish"}]
-      215 GETUPVAL                         R29 18
-      216 CALL                             R29 0 1
-      217 JUMPIFNOT                        R29 ; [+25]
-      218 GETUPVAL                         R28 0
-      219 GETTABLEKS                       R28 R28 K2 ["createElement"]
-      221 GETUPVAL                         R29 19
-      222 DUPTABLE                         R30 K58 [{["LayoutOrder"], ["Icon"], ["IsSelected"] = False, ["StageText"] = "Back", ["OnClick"]}]
-      223 NAMECALL                         R31 R3 K59 ["getNextOrder"]
-      225 CALL                             R31 1 1
-      226 SETTABLEKS                       R31 R30 K52 ["LayoutOrder"]
-      228 GETUPVAL                         R31 20
-      229 GETTABLEKS                       R31 R31 K60 ["Enums"]
-      231 GETTABLEKS                       R31 R31 K61 ["IconName"]
-      233 GETTABLEKS                       R31 R31 K62 ["ArrowCurlToLeft"]
-      235 SETTABLEKS                       R31 R30 K53 ["Icon"]
-      237 GETTABLEKS                       R31 R0 K3 ["onBack"]
-      239 SETTABLEKS                       R31 R30 K57 ["OnClick"]
-      241 CALL                             R28 2 1
-      242 JUMP                             ; [+1]
-      243 LOADNIL                          R28
-      244 SETTABLEKS                       R28 R27 K45 ["Back"]
-      246 GETUPVAL                         R28 0
-      247 GETTABLEKS                       R28 R28 K2 ["createElement"]
-      249 GETUPVAL                         R29 19
-      250 DUPTABLE                         R30 K64 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/check_body.png", ["IsSelected"], ["StageText"] = "CheckBody", ["OnClick"]}]
-      251 NAMECALL                         R31 R3 K59 ["getNextOrder"]
-      253 CALL                             R31 1 1
-      254 SETTABLEKS                       R31 R30 K52 ["LayoutOrder"]
-      256 GETTABLEKS                       R32 R0 K65 ["SelectedStage"]
-      258 JUMPIFEQKS                       R32 K46 ["CheckBody"] ; [+2]
-      260 LOADB                            R31 0 +1
-      261 LOADB                            R31 1
-      262 SETTABLEKS                       R31 R30 K54 ["IsSelected"]
-      264 NEWCLOSURE                       R31 P1
-      265 CAPTURE                          VAL R4
-      266 CAPTURE                          VAL R0
-      267 SETTABLEKS                       R31 R30 K57 ["OnClick"]
-      269 CALL                             R28 2 1
-      270 SETTABLEKS                       R28 R27 K46 ["CheckBody"]
-      272 GETUPVAL                         R28 0
-      273 GETTABLEKS                       R28 R28 K2 ["createElement"]
-      275 GETUPVAL                         R29 19
-      276 DUPTABLE                         R30 K67 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/check_face.png", ["IsSelected"], ["StageText"] = "CheckFace", ["OnClick"]}]
-      277 NAMECALL                         R31 R3 K59 ["getNextOrder"]
-      279 CALL                             R31 1 1
-      280 SETTABLEKS                       R31 R30 K52 ["LayoutOrder"]
-      282 GETTABLEKS                       R32 R0 K65 ["SelectedStage"]
-      284 JUMPIFEQKS                       R32 K47 ["CheckFace"] ; [+2]
-      286 LOADB                            R31 0 +1
-      287 LOADB                            R31 1
-      288 SETTABLEKS                       R31 R30 K54 ["IsSelected"]
-      290 NEWCLOSURE                       R31 P2
-      291 CAPTURE                          VAL R4
-      292 CAPTURE                          VAL R0
-      293 SETTABLEKS                       R31 R30 K57 ["OnClick"]
-      295 CALL                             R28 2 1
-      296 SETTABLEKS                       R28 R27 K47 ["CheckFace"]
-      298 GETUPVAL                         R28 0
-      299 GETTABLEKS                       R28 R28 K2 ["createElement"]
-      301 GETUPVAL                         R29 19
-      302 DUPTABLE                         R30 K69 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/test.png", ["IsSelected"] = False, ["StageText"] = "Test", ["OnClick"]}]
-      303 NAMECALL                         R31 R3 K59 ["getNextOrder"]
-      305 CALL                             R31 1 1
-      306 SETTABLEKS                       R31 R30 K52 ["LayoutOrder"]
-      308 NEWCLOSURE                       R31 P3
-      309 CAPTURE                          VAL R4
-      310 CAPTURE                          UPVAL U21
-      311 CAPTURE                          VAL R6
-      312 CAPTURE                          VAL R0
-      313 SETTABLEKS                       R31 R30 K57 ["OnClick"]
-      315 CALL                             R28 2 1
-      316 SETTABLEKS                       R28 R27 K48 ["Test"]
-      318 GETUPVAL                         R29 6
-      319 CALL                             R29 0 1
-      320 JUMPIFNOT                        R29 ; [+109]
-      321 JUMPIFNOT                        R15 ; [+108]
-      322 JUMPIFEQKNIL                     R10 ; [+107]
-      324 GETUPVAL                         R28 0
-      325 GETTABLEKS                       R28 R28 K2 ["createElement"]
-      327 GETUPVAL                         R29 22
-      328 DUPTABLE                         R30 K77 [{"LayoutOrder", "isOpen", "onClose", "onToggle", "onSaveToRoblox", "openAvatarLookComposer", "openMakeupLookComposer", "anchor"}]
-      329 NAMECALL                         R31 R3 K59 ["getNextOrder"]
-      331 CALL                             R31 1 1
-      332 SETTABLEKS                       R31 R30 K52 ["LayoutOrder"]
-      334 GETTABLEKS                       R31 R10 K11 ["enabled"]
-      336 SETTABLEKS                       R31 R30 K70 ["isOpen"]
-      338 GETTABLEKS                       R31 R10 K78 ["disable"]
-      340 SETTABLEKS                       R31 R30 K71 ["onClose"]
-      342 GETTABLEKS                       R31 R10 K79 ["toggle"]
-      344 SETTABLEKS                       R31 R30 K72 ["onToggle"]
-      346 NEWCLOSURE                       R31 P4
-      347 CAPTURE                          VAL R11
-      348 SETTABLEKS                       R31 R30 K73 ["onSaveToRoblox"]
-      350 GETUPVAL                         R32 14
-      351 CALL                             R32 0 1
-      352 JUMPIFNOT                        R32 ; [+3]
-      353 NEWCLOSURE                       R31 P5
-      354 CAPTURE                          REF R18
-      355 JUMP                             ; [+1]
-      356 LOADNIL                          R31
-      357 SETTABLEKS                       R31 R30 K74 ["openAvatarLookComposer"]
-      359 NEWCLOSURE                       R31 P6
-      360 CAPTURE                          REF R18
-      361 SETTABLEKS                       R31 R30 K75 ["openMakeupLookComposer"]
-      363 GETUPVAL                         R31 0
-      364 GETTABLEKS                       R31 R31 K2 ["createElement"]
-      366 GETUPVAL                         R32 19
-      367 DUPTABLE                         R33 K85 [{["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/publish.png", ["IsSelected"], ["ShowMenuIndicator"] = True, ["StageText"] = "Publish", ["Tooltip"], ["Enabled"], ["OnClick"]}]
-      368 GETTABLEKS                       R34 R10 K11 ["enabled"]
-      370 SETTABLEKS                       R34 R33 K54 ["IsSelected"]
-      372 GETTABLEKS                       R35 R7 K16 ["canUploadBundles"]
-      374 JUMPIFEQKNIL                     R35 ; [+32]
-      376 GETTABLEKS                       R35 R7 K16 ["canUploadBundles"]
-      378 GETTABLEKS                       R35 R35 K0 ["type"]
-      380 JUMPIFNOTEQKS                    R35 K17 ["notAllowed"] ; [+26]
-      382 GETTABLEKS                       R35 R7 K16 ["canUploadBundles"]
-      384 GETTABLEKS                       R35 R35 K86 ["denyReason"]
-      386 JUMPIFEQKS                       R35 K87 ["MissingPremiumSubscriptionTier"] ; [+7]
-      388 GETTABLEKS                       R35 R7 K16 ["canUploadBundles"]
-      390 GETTABLEKS                       R35 R35 K86 ["denyReason"]
-      392 JUMPIFNOTEQKS                    R35 K88 ["MissingIdVerification"] ; [+14]
-      394 LOADK                            R36 K5 ["StageSelector"]
-      395 LOADK                            R37 K89 ["Publish_Deny_%*"]
-      396 GETTABLEKS                       R39 R7 K16 ["canUploadBundles"]
-      398 GETTABLEKS                       R39 R39 K86 ["denyReason"]
-      400 NAMECALL                         R37 R37 K90 ["format"]
-      402 CALL                             R37 2 1
-      403 NAMECALL                         R34 R2 K91 ["getText"]
-      405 CALL                             R34 3 1
-      406 JUMP                             ; [+5]
-      407 LOADK                            R36 K49 ["LookSaveMenu"]
-      408 LOADK                            R37 K92 ["Save"]
-      409 NAMECALL                         R34 R2 K91 ["getText"]
-      411 CALL                             R34 3 1
-      412 SETTABLEKS                       R34 R33 K83 ["Tooltip"]
-      414 JUMPIF                           R16 ; [+2]
-      415 LOADB                            R34 0
-      416 JUMP                             ; [+1]
-      417 LOADNIL                          R34
-      418 SETTABLEKS                       R34 R33 K84 ["Enabled"]
-      420 NEWCLOSURE                       R34 P7
-      421 CAPTURE                          VAL R16
-      422 CAPTURE                          VAL R10
-      423 SETTABLEKS                       R34 R33 K57 ["OnClick"]
-      425 CALL                             R31 2 1
-      426 SETTABLEKS                       R31 R30 K76 ["anchor"]
-      428 CALL                             R28 2 1
-      429 JUMP                             ; [+1]
-      430 LOADNIL                          R28
-      431 SETTABLEKS                       R28 R27 K49 ["LookSaveMenu"]
-      433 GETUPVAL                         R29 6
-      434 CALL                             R29 0 1
-      435 JUMPIFNOT                        R29 ; [+1]
-      436 JUMPIF                           R15 ; [+62]
-      437 GETUPVAL                         R28 0
-      438 GETTABLEKS                       R28 R28 K2 ["createElement"]
-      440 GETUPVAL                         R29 19
-      441 DUPTABLE                         R30 K93 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/publish.png", ["IsSelected"] = False, ["StageText"] = "Publish", ["Tooltip"], ["Enabled"], ["OnClick"]}]
-      442 NAMECALL                         R31 R3 K59 ["getNextOrder"]
-      444 CALL                             R31 1 1
-      445 SETTABLEKS                       R31 R30 K52 ["LayoutOrder"]
-      447 GETTABLEKS                       R32 R7 K16 ["canUploadBundles"]
-      449 JUMPIFEQKNIL                     R32 ; [+32]
-      451 GETTABLEKS                       R32 R7 K16 ["canUploadBundles"]
-      453 GETTABLEKS                       R32 R32 K0 ["type"]
-      455 JUMPIFNOTEQKS                    R32 K17 ["notAllowed"] ; [+26]
-      457 GETTABLEKS                       R32 R7 K16 ["canUploadBundles"]
-      459 GETTABLEKS                       R32 R32 K86 ["denyReason"]
-      461 JUMPIFEQKS                       R32 K87 ["MissingPremiumSubscriptionTier"] ; [+7]
-      463 GETTABLEKS                       R32 R7 K16 ["canUploadBundles"]
-      465 GETTABLEKS                       R32 R32 K86 ["denyReason"]
-      467 JUMPIFNOTEQKS                    R32 K88 ["MissingIdVerification"] ; [+14]
-      469 LOADK                            R33 K5 ["StageSelector"]
-      470 LOADK                            R34 K89 ["Publish_Deny_%*"]
-      471 GETTABLEKS                       R36 R7 K16 ["canUploadBundles"]
-      473 GETTABLEKS                       R36 R36 K86 ["denyReason"]
-      475 NAMECALL                         R34 R34 K90 ["format"]
-      477 CALL                             R34 2 1
-      478 NAMECALL                         R31 R2 K91 ["getText"]
-      480 CALL                             R31 3 1
-      481 JUMP                             ; [+1]
-      482 LOADNIL                          R31
-      483 SETTABLEKS                       R31 R30 K83 ["Tooltip"]
-      485 JUMPIF                           R16 ; [+2]
-      486 LOADB                            R31 0
-      487 JUMP                             ; [+1]
-      488 LOADNIL                          R31
-      489 SETTABLEKS                       R31 R30 K84 ["Enabled"]
-      491 NEWCLOSURE                       R31 P8
-      492 CAPTURE                          VAL R4
-      493 CAPTURE                          VAL R12
-      494 CAPTURE                          VAL R11
-      495 SETTABLEKS                       R31 R30 K57 ["OnClick"]
-      497 CALL                             R28 2 1
-      498 JUMP                             ; [+1]
-      499 LOADNIL                          R28
-      500 SETTABLEKS                       R28 R27 K50 ["Publish"]
-      502 CALL                             R24 3 1
-      503 SETTABLEKS                       R24 R23 K30 ["Contents"]
-      505 GETUPVAL                         R24 0
-      506 GETTABLEKS                       R24 R24 K2 ["createElement"]
-      508 GETUPVAL                         R25 19
-      509 DUPTABLE                         R26 K98 [{["Icon"] = "rbxassetid://6663675885", ["IsSelected"] = False, ["StageText"] = "Settings", ["AnchorPoint"], ["Position"], ["OnClick"]}]
-      510 GETIMPORT                        R27 K100 [Vector2.new]
-      512 LOADN                            R28 0
-      513 LOADN                            R29 1
-      514 CALL                             R27 2 1
-      515 SETTABLEKS                       R27 R26 K96 ["AnchorPoint"]
-      517 GETIMPORT                        R27 K102 [UDim2.fromScale]
-      519 LOADN                            R28 0
-      520 LOADN                            R29 1
-      521 CALL                             R27 2 1
-      522 SETTABLEKS                       R27 R26 K97 ["Position"]
-      524 GETTABLEKS                       R27 R9 K103 ["enable"]
-      526 SETTABLEKS                       R27 R26 K57 ["OnClick"]
-      528 CALL                             R24 2 1
-      529 SETTABLEKS                       R24 R23 K31 ["SettingsButton"]
-      531 GETTABLEKS                       R24 R9 K11 ["enabled"]
-      533 JUMPIFNOT                        R24 ; [+14]
-      534 GETUPVAL                         R24 0
-      535 GETTABLEKS                       R24 R24 K2 ["createElement"]
-      537 GETUPVAL                         R25 23
-      538 DUPTABLE                         R26 K106 [{[1] = "avatar", ["avatar"], ["close"]}]
-      539 GETTABLEKS                       R27 R0 K12 ["Avatar"]
-      541 SETTABLEKS                       R27 R26 K104 ["avatar"]
-      543 GETTABLEKS                       R27 R9 K78 ["disable"]
-      545 SETTABLEKS                       R27 R26 K105 ["close"]
-      547 CALL                             R24 2 1
-      548 SETTABLEKS                       R24 R23 K32 ["SettingsMenu"]
-      550 GETTABLEKS                       R24 R11 K11 ["enabled"]
-      552 JUMPIFNOT                        R24 ; [+14]
-      553 GETUPVAL                         R24 0
-      554 GETTABLEKS                       R24 R24 K2 ["createElement"]
-      556 GETUPVAL                         R25 24
-      557 DUPTABLE                         R26 K107 [{"close", "avatar"}]
-      558 GETTABLEKS                       R27 R11 K78 ["disable"]
-      560 SETTABLEKS                       R27 R26 K105 ["close"]
-      562 GETTABLEKS                       R27 R0 K12 ["Avatar"]
-      564 SETTABLEKS                       R27 R26 K104 ["avatar"]
-      566 CALL                             R24 2 1
-      567 SETTABLEKS                       R24 R23 K33 ["SubmitDialog"]
-      569 GETUPVAL                         R24 6
-      570 CALL                             R24 0 1
-      571 JUMPIFNOT                        R24 ; [+160]
-      572 MOVE                             R24 R19
-      573 JUMPIFNOT                        R24 ; [+158]
-      574 GETUPVAL                         R24 0
-      575 GETTABLEKS                       R24 R24 K2 ["createElement"]
-      577 GETUPVAL                         R25 25
-      578 DUPTABLE                         R26 K111 [{"dialogLookType", "equippedItems", "bodyScale", "onClose"}]
-      579 SETTABLEKS                       R17 R26 K108 ["dialogLookType"]
-      581 GETTABLEKS                       R27 R5 K109 ["equippedItems"]
-      583 SETTABLEKS                       R27 R26 K109 ["equippedItems"]
-      585 GETUPVAL                         R28 14
-      586 CALL                             R28 0 1
-      587 JUMPIFNOT                        R28 ; [+136]
-      588 JUMPIFNOTEQKS                    R17 K20 ["AvatarLook"] ; [+135]
-      590 DUPTABLE                         R27 K118 [{"bodyType", "depth", "head", "height", "proportion", "width"}]
-      591 GETTABLEKS                       R29 R0 K12 ["Avatar"]
-      593 GETTABLEKS                       R29 R29 K13 ["WorldModel"]
-      595 GETTABLEKS                       R29 R29 K119 ["Humanoid"]
-      597 LOADK                            R32 K120 ["BodyTypeScale"]
-      598 NAMECALL                         R30 R29 K121 ["FindFirstChild"]
-      600 CALL                             R30 2 1
-      601 JUMPIFNOT                        R30 ; [+8]
-      602 LOADK                            R33 K122 ["NumberValue"]
-      603 NAMECALL                         R31 R30 K123 ["IsA"]
-      605 CALL                             R31 2 1
-      606 JUMPIFNOT                        R31 ; [+3]
-      607 GETTABLEKS                       R28 R30 K124 ["Value"]
-      609 JUMP                             ; [+1]
-      610 LOADN                            R28 1
-      611 SETTABLEKS                       R28 R27 K112 ["bodyType"]
-      613 GETTABLEKS                       R29 R0 K12 ["Avatar"]
-      615 GETTABLEKS                       R29 R29 K13 ["WorldModel"]
-      617 GETTABLEKS                       R29 R29 K119 ["Humanoid"]
-      619 LOADK                            R32 K125 ["BodyDepthScale"]
-      620 NAMECALL                         R30 R29 K121 ["FindFirstChild"]
-      622 CALL                             R30 2 1
-      623 JUMPIFNOT                        R30 ; [+8]
-      624 LOADK                            R33 K122 ["NumberValue"]
-      625 NAMECALL                         R31 R30 K123 ["IsA"]
-      627 CALL                             R31 2 1
-      628 JUMPIFNOT                        R31 ; [+3]
-      629 GETTABLEKS                       R28 R30 K124 ["Value"]
-      631 JUMP                             ; [+1]
-      632 LOADN                            R28 1
-      633 SETTABLEKS                       R28 R27 K113 ["depth"]
-      635 GETTABLEKS                       R29 R0 K12 ["Avatar"]
-      637 GETTABLEKS                       R29 R29 K13 ["WorldModel"]
-      639 GETTABLEKS                       R29 R29 K119 ["Humanoid"]
-      641 LOADK                            R32 K126 ["HeadScale"]
-      642 NAMECALL                         R30 R29 K121 ["FindFirstChild"]
-      644 CALL                             R30 2 1
-      645 JUMPIFNOT                        R30 ; [+8]
-      646 LOADK                            R33 K122 ["NumberValue"]
-      647 NAMECALL                         R31 R30 K123 ["IsA"]
-      649 CALL                             R31 2 1
-      650 JUMPIFNOT                        R31 ; [+3]
-      651 GETTABLEKS                       R28 R30 K124 ["Value"]
-      653 JUMP                             ; [+1]
-      654 LOADN                            R28 1
-      655 SETTABLEKS                       R28 R27 K114 ["head"]
-      657 GETTABLEKS                       R29 R0 K12 ["Avatar"]
-      659 GETTABLEKS                       R29 R29 K13 ["WorldModel"]
-      661 GETTABLEKS                       R29 R29 K119 ["Humanoid"]
-      663 LOADK                            R32 K127 ["BodyHeightScale"]
-      664 NAMECALL                         R30 R29 K121 ["FindFirstChild"]
-      666 CALL                             R30 2 1
-      667 JUMPIFNOT                        R30 ; [+8]
-      668 LOADK                            R33 K122 ["NumberValue"]
-      669 NAMECALL                         R31 R30 K123 ["IsA"]
-      671 CALL                             R31 2 1
-      672 JUMPIFNOT                        R31 ; [+3]
-      673 GETTABLEKS                       R28 R30 K124 ["Value"]
-      675 JUMP                             ; [+1]
-      676 LOADN                            R28 1
-      677 SETTABLEKS                       R28 R27 K115 ["height"]
-      679 GETTABLEKS                       R29 R0 K12 ["Avatar"]
-      681 GETTABLEKS                       R29 R29 K13 ["WorldModel"]
-      683 GETTABLEKS                       R29 R29 K119 ["Humanoid"]
-      685 LOADK                            R32 K128 ["BodyProportionScale"]
-      686 NAMECALL                         R30 R29 K121 ["FindFirstChild"]
-      688 CALL                             R30 2 1
-      689 JUMPIFNOT                        R30 ; [+8]
-      690 LOADK                            R33 K122 ["NumberValue"]
-      691 NAMECALL                         R31 R30 K123 ["IsA"]
-      693 CALL                             R31 2 1
-      694 JUMPIFNOT                        R31 ; [+3]
-      695 GETTABLEKS                       R28 R30 K124 ["Value"]
+      108 GETTABLEKS                       R14 R14 K10 ["Context"]
+      110 CALL                             R13 1 1
+      111 JUMP                             ; [+1]
+      112 LOADNIL                          R13
+      113 GETUPVAL                         R15 13
+      114 CALL                             R15 0 1
+      115 JUMPIF                           R15 ; [+8]
+      116 GETUPVAL                         R14 0
+      117 GETTABLEKS                       R14 R14 K9 ["useContext"]
+      119 GETUPVAL                         R15 15
+      120 GETTABLEKS                       R15 R15 K10 ["Context"]
+      122 CALL                             R14 1 1
+      123 JUMP                             ; [+1]
+      124 LOADNIL                          R14
+      125 GETUPVAL                         R16 13
+      126 CALL                             R16 0 1
+      127 JUMPIFNOT                        R16 ; [+3]
+      128 GETTABLEKS                       R15 R13 K15 ["showLookSaveMenu"]
+      130 JUMP                             ; [+2]
+      131 GETTABLEKS                       R15 R14 K16 ["canCreateLook"]
+      133 LOADB                            R16 1
+      134 GETTABLEKS                       R17 R7 K17 ["canUploadBundles"]
+      136 JUMPIFEQKNIL                     R17 ; [+9]
+      138 GETTABLEKS                       R17 R7 K17 ["canUploadBundles"]
+      140 GETTABLEKS                       R17 R17 K0 ["type"]
+      142 JUMPIFNOTEQKS                    R17 K18 ["notAllowed"] ; [+2]
+      144 LOADB                            R16 0 +1
+      145 LOADB                            R16 1
+      146 LOADNIL                          R17
+      147 LOADNIL                          R18
+      148 LOADNIL                          R19
+      149 GETUPVAL                         R20 0
+      150 GETTABLEKS                       R20 R20 K19 ["useState"]
+      152 LOADK                            R21 K20 ["Closed"]
+      153 CALL                             R20 1 2
+      154 MOVE                             R17 R20
+      155 MOVE                             R18 R21
+      156 LOADB                            R20 1
+      157 JUMPIFEQKS                       R17 K21 ["AvatarLook"] ; [+5]
+      159 JUMPIFEQKS                       R17 K22 ["MakeupLook"] ; [+2]
+      161 LOADB                            R20 0 +1
+      162 LOADB                            R20 1
+      163 MOVE                             R19 R20
+      164 GETUPVAL                         R20 0
+      165 GETTABLEKS                       R20 R20 K2 ["createElement"]
+      167 GETUPVAL                         R21 16
+      168 DUPTABLE                         R22 K27 [{["BackgroundColor"], ["Size"], ["ZIndex"] = 2}]
+      169 GETTABLEKS                       R23 R1 K23 ["BackgroundColor"]
+      171 SETTABLEKS                       R23 R22 K23 ["BackgroundColor"]
+      173 GETIMPORT                        R23 K29 [UDim2.new]
+      175 LOADN                            R24 0
+      176 GETTABLEKS                       R25 R1 K30 ["Width"]
+      178 LOADN                            R26 1
+      179 LOADN                            R27 0
+      180 CALL                             R23 4 1
+      181 SETTABLEKS                       R23 R22 K24 ["Size"]
+      183 DUPTABLE                         R23 K36 [{"Contents", "SettingsButton", "SettingsMenu", "SubmitDialog", "LookComposerDialog"}]
+      184 GETUPVAL                         R24 0
+      185 GETTABLEKS                       R24 R24 K2 ["createElement"]
+      187 GETUPVAL                         R25 16
+      188 DUPTABLE                         R26 K39 [{"Layout", "VerticalAlignment"}]
+      189 GETIMPORT                        R27 K43 [Enum.FillDirection.Vertical]
+      191 SETTABLEKS                       R27 R26 K37 ["Layout"]
+      193 GETIMPORT                        R27 K45 [Enum.VerticalAlignment.Top]
+      195 SETTABLEKS                       R27 R26 K38 ["VerticalAlignment"]
+      197 DUPTABLE                         R27 K52 [{"Back", "CheckBody", "CheckFace", "Test", "LookSaveMenu", "Publish"}]
+      198 GETUPVAL                         R29 17
+      199 CALL                             R29 0 1
+      200 JUMPIFNOT                        R29 ; [+25]
+      201 GETUPVAL                         R28 0
+      202 GETTABLEKS                       R28 R28 K2 ["createElement"]
+      204 GETUPVAL                         R29 18
+      205 DUPTABLE                         R30 K59 [{["LayoutOrder"], ["Icon"], ["IsSelected"] = False, ["StageText"] = "Back", ["OnClick"]}]
+      206 NAMECALL                         R31 R3 K60 ["getNextOrder"]
+      208 CALL                             R31 1 1
+      209 SETTABLEKS                       R31 R30 K53 ["LayoutOrder"]
+      211 GETUPVAL                         R31 19
+      212 GETTABLEKS                       R31 R31 K61 ["Enums"]
+      214 GETTABLEKS                       R31 R31 K62 ["IconName"]
+      216 GETTABLEKS                       R31 R31 K63 ["ArrowCurlToLeft"]
+      218 SETTABLEKS                       R31 R30 K54 ["Icon"]
+      220 GETTABLEKS                       R31 R0 K3 ["onBack"]
+      222 SETTABLEKS                       R31 R30 K58 ["OnClick"]
+      224 CALL                             R28 2 1
+      225 JUMP                             ; [+1]
+      226 LOADNIL                          R28
+      227 SETTABLEKS                       R28 R27 K46 ["Back"]
+      229 GETUPVAL                         R28 0
+      230 GETTABLEKS                       R28 R28 K2 ["createElement"]
+      232 GETUPVAL                         R29 18
+      233 DUPTABLE                         R30 K65 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/check_body.png", ["IsSelected"], ["StageText"] = "CheckBody", ["OnClick"]}]
+      234 NAMECALL                         R31 R3 K60 ["getNextOrder"]
+      236 CALL                             R31 1 1
+      237 SETTABLEKS                       R31 R30 K53 ["LayoutOrder"]
+      239 GETTABLEKS                       R32 R0 K66 ["SelectedStage"]
+      241 JUMPIFEQKS                       R32 K47 ["CheckBody"] ; [+2]
+      243 LOADB                            R31 0 +1
+      244 LOADB                            R31 1
+      245 SETTABLEKS                       R31 R30 K55 ["IsSelected"]
+      247 NEWCLOSURE                       R31 P1
+      248 CAPTURE                          VAL R4
+      249 CAPTURE                          VAL R0
+      250 SETTABLEKS                       R31 R30 K58 ["OnClick"]
+      252 CALL                             R28 2 1
+      253 SETTABLEKS                       R28 R27 K47 ["CheckBody"]
+      255 GETUPVAL                         R28 0
+      256 GETTABLEKS                       R28 R28 K2 ["createElement"]
+      258 GETUPVAL                         R29 18
+      259 DUPTABLE                         R30 K68 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/check_face.png", ["IsSelected"], ["StageText"] = "CheckFace", ["OnClick"]}]
+      260 NAMECALL                         R31 R3 K60 ["getNextOrder"]
+      262 CALL                             R31 1 1
+      263 SETTABLEKS                       R31 R30 K53 ["LayoutOrder"]
+      265 GETTABLEKS                       R32 R0 K66 ["SelectedStage"]
+      267 JUMPIFEQKS                       R32 K48 ["CheckFace"] ; [+2]
+      269 LOADB                            R31 0 +1
+      270 LOADB                            R31 1
+      271 SETTABLEKS                       R31 R30 K55 ["IsSelected"]
+      273 NEWCLOSURE                       R31 P2
+      274 CAPTURE                          VAL R4
+      275 CAPTURE                          VAL R0
+      276 SETTABLEKS                       R31 R30 K58 ["OnClick"]
+      278 CALL                             R28 2 1
+      279 SETTABLEKS                       R28 R27 K48 ["CheckFace"]
+      281 GETUPVAL                         R28 0
+      282 GETTABLEKS                       R28 R28 K2 ["createElement"]
+      284 GETUPVAL                         R29 18
+      285 DUPTABLE                         R30 K70 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/test.png", ["IsSelected"] = False, ["StageText"] = "Test", ["OnClick"]}]
+      286 NAMECALL                         R31 R3 K60 ["getNextOrder"]
+      288 CALL                             R31 1 1
+      289 SETTABLEKS                       R31 R30 K53 ["LayoutOrder"]
+      291 NEWCLOSURE                       R31 P3
+      292 CAPTURE                          VAL R4
+      293 CAPTURE                          UPVAL U20
+      294 CAPTURE                          VAL R6
+      295 CAPTURE                          VAL R0
+      296 SETTABLEKS                       R31 R30 K58 ["OnClick"]
+      298 CALL                             R28 2 1
+      299 SETTABLEKS                       R28 R27 K49 ["Test"]
+      301 JUMPIFNOT                        R15 ; [+108]
+      302 JUMPIFEQKNIL                     R10 ; [+107]
+      304 GETUPVAL                         R28 0
+      305 GETTABLEKS                       R28 R28 K2 ["createElement"]
+      307 GETUPVAL                         R29 21
+      308 DUPTABLE                         R30 K78 [{"LayoutOrder", "isOpen", "onClose", "onToggle", "onSaveToRoblox", "openAvatarLookComposer", "openMakeupLookComposer", "anchor"}]
+      309 NAMECALL                         R31 R3 K60 ["getNextOrder"]
+      311 CALL                             R31 1 1
+      312 SETTABLEKS                       R31 R30 K53 ["LayoutOrder"]
+      314 GETTABLEKS                       R31 R10 K12 ["enabled"]
+      316 SETTABLEKS                       R31 R30 K71 ["isOpen"]
+      318 GETTABLEKS                       R31 R10 K79 ["disable"]
+      320 SETTABLEKS                       R31 R30 K72 ["onClose"]
+      322 GETTABLEKS                       R31 R10 K80 ["toggle"]
+      324 SETTABLEKS                       R31 R30 K73 ["onToggle"]
+      326 NEWCLOSURE                       R31 P4
+      327 CAPTURE                          VAL R11
+      328 SETTABLEKS                       R31 R30 K74 ["onSaveToRoblox"]
+      330 GETUPVAL                         R32 13
+      331 CALL                             R32 0 1
+      332 JUMPIFNOT                        R32 ; [+3]
+      333 NEWCLOSURE                       R31 P5
+      334 CAPTURE                          REF R18
+      335 JUMP                             ; [+1]
+      336 LOADNIL                          R31
+      337 SETTABLEKS                       R31 R30 K75 ["openAvatarLookComposer"]
+      339 NEWCLOSURE                       R31 P6
+      340 CAPTURE                          REF R18
+      341 SETTABLEKS                       R31 R30 K76 ["openMakeupLookComposer"]
+      343 GETUPVAL                         R31 0
+      344 GETTABLEKS                       R31 R31 K2 ["createElement"]
+      346 GETUPVAL                         R32 18
+      347 DUPTABLE                         R33 K86 [{["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/publish.png", ["IsSelected"], ["ShowMenuIndicator"] = True, ["StageText"] = "Publish", ["Tooltip"], ["Enabled"], ["OnClick"]}]
+      348 GETTABLEKS                       R34 R10 K12 ["enabled"]
+      350 SETTABLEKS                       R34 R33 K55 ["IsSelected"]
+      352 GETTABLEKS                       R35 R7 K17 ["canUploadBundles"]
+      354 JUMPIFEQKNIL                     R35 ; [+32]
+      356 GETTABLEKS                       R35 R7 K17 ["canUploadBundles"]
+      358 GETTABLEKS                       R35 R35 K0 ["type"]
+      360 JUMPIFNOTEQKS                    R35 K18 ["notAllowed"] ; [+26]
+      362 GETTABLEKS                       R35 R7 K17 ["canUploadBundles"]
+      364 GETTABLEKS                       R35 R35 K87 ["denyReason"]
+      366 JUMPIFEQKS                       R35 K88 ["MissingPremiumSubscriptionTier"] ; [+7]
+      368 GETTABLEKS                       R35 R7 K17 ["canUploadBundles"]
+      370 GETTABLEKS                       R35 R35 K87 ["denyReason"]
+      372 JUMPIFNOTEQKS                    R35 K89 ["MissingIdVerification"] ; [+14]
+      374 LOADK                            R36 K6 ["StageSelector"]
+      375 LOADK                            R37 K90 ["Publish_Deny_%*"]
+      376 GETTABLEKS                       R39 R7 K17 ["canUploadBundles"]
+      378 GETTABLEKS                       R39 R39 K87 ["denyReason"]
+      380 NAMECALL                         R37 R37 K91 ["format"]
+      382 CALL                             R37 2 1
+      383 NAMECALL                         R34 R2 K92 ["getText"]
+      385 CALL                             R34 3 1
+      386 JUMP                             ; [+5]
+      387 LOADK                            R36 K50 ["LookSaveMenu"]
+      388 LOADK                            R37 K93 ["Save"]
+      389 NAMECALL                         R34 R2 K92 ["getText"]
+      391 CALL                             R34 3 1
+      392 SETTABLEKS                       R34 R33 K84 ["Tooltip"]
+      394 JUMPIF                           R16 ; [+2]
+      395 LOADB                            R34 0
+      396 JUMP                             ; [+1]
+      397 LOADNIL                          R34
+      398 SETTABLEKS                       R34 R33 K85 ["Enabled"]
+      400 NEWCLOSURE                       R34 P7
+      401 CAPTURE                          VAL R16
+      402 CAPTURE                          VAL R10
+      403 SETTABLEKS                       R34 R33 K58 ["OnClick"]
+      405 CALL                             R31 2 1
+      406 SETTABLEKS                       R31 R30 K77 ["anchor"]
+      408 CALL                             R28 2 1
+      409 JUMP                             ; [+1]
+      410 LOADNIL                          R28
+      411 SETTABLEKS                       R28 R27 K50 ["LookSaveMenu"]
+      413 JUMPIF                           R15 ; [+62]
+      414 GETUPVAL                         R28 0
+      415 GETTABLEKS                       R28 R28 K2 ["createElement"]
+      417 GETUPVAL                         R29 18
+      418 DUPTABLE                         R30 K94 [{["LayoutOrder"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/publish.png", ["IsSelected"] = False, ["StageText"] = "Publish", ["Tooltip"], ["Enabled"], ["OnClick"]}]
+      419 NAMECALL                         R31 R3 K60 ["getNextOrder"]
+      421 CALL                             R31 1 1
+      422 SETTABLEKS                       R31 R30 K53 ["LayoutOrder"]
+      424 GETTABLEKS                       R32 R7 K17 ["canUploadBundles"]
+      426 JUMPIFEQKNIL                     R32 ; [+32]
+      428 GETTABLEKS                       R32 R7 K17 ["canUploadBundles"]
+      430 GETTABLEKS                       R32 R32 K0 ["type"]
+      432 JUMPIFNOTEQKS                    R32 K18 ["notAllowed"] ; [+26]
+      434 GETTABLEKS                       R32 R7 K17 ["canUploadBundles"]
+      436 GETTABLEKS                       R32 R32 K87 ["denyReason"]
+      438 JUMPIFEQKS                       R32 K88 ["MissingPremiumSubscriptionTier"] ; [+7]
+      440 GETTABLEKS                       R32 R7 K17 ["canUploadBundles"]
+      442 GETTABLEKS                       R32 R32 K87 ["denyReason"]
+      444 JUMPIFNOTEQKS                    R32 K89 ["MissingIdVerification"] ; [+14]
+      446 LOADK                            R33 K6 ["StageSelector"]
+      447 LOADK                            R34 K90 ["Publish_Deny_%*"]
+      448 GETTABLEKS                       R36 R7 K17 ["canUploadBundles"]
+      450 GETTABLEKS                       R36 R36 K87 ["denyReason"]
+      452 NAMECALL                         R34 R34 K91 ["format"]
+      454 CALL                             R34 2 1
+      455 NAMECALL                         R31 R2 K92 ["getText"]
+      457 CALL                             R31 3 1
+      458 JUMP                             ; [+1]
+      459 LOADNIL                          R31
+      460 SETTABLEKS                       R31 R30 K84 ["Tooltip"]
+      462 JUMPIF                           R16 ; [+2]
+      463 LOADB                            R31 0
+      464 JUMP                             ; [+1]
+      465 LOADNIL                          R31
+      466 SETTABLEKS                       R31 R30 K85 ["Enabled"]
+      468 NEWCLOSURE                       R31 P8
+      469 CAPTURE                          VAL R4
+      470 CAPTURE                          VAL R12
+      471 CAPTURE                          VAL R11
+      472 SETTABLEKS                       R31 R30 K58 ["OnClick"]
+      474 CALL                             R28 2 1
+      475 JUMP                             ; [+1]
+      476 LOADNIL                          R28
+      477 SETTABLEKS                       R28 R27 K51 ["Publish"]
+      479 CALL                             R24 3 1
+      480 SETTABLEKS                       R24 R23 K31 ["Contents"]
+      482 GETUPVAL                         R24 0
+      483 GETTABLEKS                       R24 R24 K2 ["createElement"]
+      485 GETUPVAL                         R25 18
+      486 DUPTABLE                         R26 K99 [{["Icon"] = "rbxassetid://6663675885", ["IsSelected"] = False, ["StageText"] = "Settings", ["AnchorPoint"], ["Position"], ["OnClick"]}]
+      487 GETIMPORT                        R27 K101 [Vector2.new]
+      489 LOADN                            R28 0
+      490 LOADN                            R29 1
+      491 CALL                             R27 2 1
+      492 SETTABLEKS                       R27 R26 K97 ["AnchorPoint"]
+      494 GETIMPORT                        R27 K103 [UDim2.fromScale]
+      496 LOADN                            R28 0
+      497 LOADN                            R29 1
+      498 CALL                             R27 2 1
+      499 SETTABLEKS                       R27 R26 K98 ["Position"]
+      501 GETTABLEKS                       R27 R9 K104 ["enable"]
+      503 SETTABLEKS                       R27 R26 K58 ["OnClick"]
+      505 CALL                             R24 2 1
+      506 SETTABLEKS                       R24 R23 K32 ["SettingsButton"]
+      508 GETTABLEKS                       R24 R9 K12 ["enabled"]
+      510 JUMPIFNOT                        R24 ; [+14]
+      511 GETUPVAL                         R24 0
+      512 GETTABLEKS                       R24 R24 K2 ["createElement"]
+      514 GETUPVAL                         R25 22
+      515 DUPTABLE                         R26 K107 [{[1] = "avatar", ["avatar"], ["close"]}]
+      516 GETTABLEKS                       R27 R0 K13 ["Avatar"]
+      518 SETTABLEKS                       R27 R26 K105 ["avatar"]
+      520 GETTABLEKS                       R27 R9 K79 ["disable"]
+      522 SETTABLEKS                       R27 R26 K106 ["close"]
+      524 CALL                             R24 2 1
+      525 SETTABLEKS                       R24 R23 K33 ["SettingsMenu"]
+      527 GETTABLEKS                       R24 R11 K12 ["enabled"]
+      529 JUMPIFNOT                        R24 ; [+14]
+      530 GETUPVAL                         R24 0
+      531 GETTABLEKS                       R24 R24 K2 ["createElement"]
+      533 GETUPVAL                         R25 23
+      534 DUPTABLE                         R26 K108 [{"close", "avatar"}]
+      535 GETTABLEKS                       R27 R11 K79 ["disable"]
+      537 SETTABLEKS                       R27 R26 K106 ["close"]
+      539 GETTABLEKS                       R27 R0 K13 ["Avatar"]
+      541 SETTABLEKS                       R27 R26 K105 ["avatar"]
+      543 CALL                             R24 2 1
+      544 SETTABLEKS                       R24 R23 K34 ["SubmitDialog"]
+      546 MOVE                             R24 R19
+      547 JUMPIFNOT                        R24 ; [+158]
+      548 GETUPVAL                         R24 0
+      549 GETTABLEKS                       R24 R24 K2 ["createElement"]
+      551 GETUPVAL                         R25 24
+      552 DUPTABLE                         R26 K112 [{"dialogLookType", "equippedItems", "bodyScale", "onClose"}]
+      553 SETTABLEKS                       R17 R26 K109 ["dialogLookType"]
+      555 GETTABLEKS                       R27 R5 K110 ["equippedItems"]
+      557 SETTABLEKS                       R27 R26 K110 ["equippedItems"]
+      559 GETUPVAL                         R28 13
+      560 CALL                             R28 0 1
+      561 JUMPIFNOT                        R28 ; [+136]
+      562 JUMPIFNOTEQKS                    R17 K21 ["AvatarLook"] ; [+135]
+      564 DUPTABLE                         R27 K119 [{"bodyType", "depth", "head", "height", "proportion", "width"}]
+      565 GETTABLEKS                       R29 R0 K13 ["Avatar"]
+      567 GETTABLEKS                       R29 R29 K14 ["WorldModel"]
+      569 GETTABLEKS                       R29 R29 K120 ["Humanoid"]
+      571 LOADK                            R32 K121 ["BodyTypeScale"]
+      572 NAMECALL                         R30 R29 K122 ["FindFirstChild"]
+      574 CALL                             R30 2 1
+      575 JUMPIFNOT                        R30 ; [+8]
+      576 LOADK                            R33 K123 ["NumberValue"]
+      577 NAMECALL                         R31 R30 K124 ["IsA"]
+      579 CALL                             R31 2 1
+      580 JUMPIFNOT                        R31 ; [+3]
+      581 GETTABLEKS                       R28 R30 K125 ["Value"]
+      583 JUMP                             ; [+1]
+      584 LOADN                            R28 1
+      585 SETTABLEKS                       R28 R27 K113 ["bodyType"]
+      587 GETTABLEKS                       R29 R0 K13 ["Avatar"]
+      589 GETTABLEKS                       R29 R29 K14 ["WorldModel"]
+      591 GETTABLEKS                       R29 R29 K120 ["Humanoid"]
+      593 LOADK                            R32 K126 ["BodyDepthScale"]
+      594 NAMECALL                         R30 R29 K122 ["FindFirstChild"]
+      596 CALL                             R30 2 1
+      597 JUMPIFNOT                        R30 ; [+8]
+      598 LOADK                            R33 K123 ["NumberValue"]
+      599 NAMECALL                         R31 R30 K124 ["IsA"]
+      601 CALL                             R31 2 1
+      602 JUMPIFNOT                        R31 ; [+3]
+      603 GETTABLEKS                       R28 R30 K125 ["Value"]
+      605 JUMP                             ; [+1]
+      606 LOADN                            R28 1
+      607 SETTABLEKS                       R28 R27 K114 ["depth"]
+      609 GETTABLEKS                       R29 R0 K13 ["Avatar"]
+      611 GETTABLEKS                       R29 R29 K14 ["WorldModel"]
+      613 GETTABLEKS                       R29 R29 K120 ["Humanoid"]
+      615 LOADK                            R32 K127 ["HeadScale"]
+      616 NAMECALL                         R30 R29 K122 ["FindFirstChild"]
+      618 CALL                             R30 2 1
+      619 JUMPIFNOT                        R30 ; [+8]
+      620 LOADK                            R33 K123 ["NumberValue"]
+      621 NAMECALL                         R31 R30 K124 ["IsA"]
+      623 CALL                             R31 2 1
+      624 JUMPIFNOT                        R31 ; [+3]
+      625 GETTABLEKS                       R28 R30 K125 ["Value"]
+      627 JUMP                             ; [+1]
+      628 LOADN                            R28 1
+      629 SETTABLEKS                       R28 R27 K115 ["head"]
+      631 GETTABLEKS                       R29 R0 K13 ["Avatar"]
+      633 GETTABLEKS                       R29 R29 K14 ["WorldModel"]
+      635 GETTABLEKS                       R29 R29 K120 ["Humanoid"]
+      637 LOADK                            R32 K128 ["BodyHeightScale"]
+      638 NAMECALL                         R30 R29 K122 ["FindFirstChild"]
+      640 CALL                             R30 2 1
+      641 JUMPIFNOT                        R30 ; [+8]
+      642 LOADK                            R33 K123 ["NumberValue"]
+      643 NAMECALL                         R31 R30 K124 ["IsA"]
+      645 CALL                             R31 2 1
+      646 JUMPIFNOT                        R31 ; [+3]
+      647 GETTABLEKS                       R28 R30 K125 ["Value"]
+      649 JUMP                             ; [+1]
+      650 LOADN                            R28 1
+      651 SETTABLEKS                       R28 R27 K116 ["height"]
+      653 GETTABLEKS                       R29 R0 K13 ["Avatar"]
+      655 GETTABLEKS                       R29 R29 K14 ["WorldModel"]
+      657 GETTABLEKS                       R29 R29 K120 ["Humanoid"]
+      659 LOADK                            R32 K129 ["BodyProportionScale"]
+      660 NAMECALL                         R30 R29 K122 ["FindFirstChild"]
+      662 CALL                             R30 2 1
+      663 JUMPIFNOT                        R30 ; [+8]
+      664 LOADK                            R33 K123 ["NumberValue"]
+      665 NAMECALL                         R31 R30 K124 ["IsA"]
+      667 CALL                             R31 2 1
+      668 JUMPIFNOT                        R31 ; [+3]
+      669 GETTABLEKS                       R28 R30 K125 ["Value"]
+      671 JUMP                             ; [+1]
+      672 LOADN                            R28 1
+      673 SETTABLEKS                       R28 R27 K117 ["proportion"]
+      675 GETTABLEKS                       R29 R0 K13 ["Avatar"]
+      677 GETTABLEKS                       R29 R29 K14 ["WorldModel"]
+      679 GETTABLEKS                       R29 R29 K120 ["Humanoid"]
+      681 LOADK                            R32 K130 ["BodyWidthScale"]
+      682 NAMECALL                         R30 R29 K122 ["FindFirstChild"]
+      684 CALL                             R30 2 1
+      685 JUMPIFNOT                        R30 ; [+8]
+      686 LOADK                            R33 K123 ["NumberValue"]
+      687 NAMECALL                         R31 R30 K124 ["IsA"]
+      689 CALL                             R31 2 1
+      690 JUMPIFNOT                        R31 ; [+3]
+      691 GETTABLEKS                       R28 R30 K125 ["Value"]
+      693 JUMP                             ; [+1]
+      694 LOADN                            R28 1
+      695 SETTABLEKS                       R28 R27 K118 ["width"]
       697 JUMP                             ; [+1]
-      698 LOADN                            R28 1
-      699 SETTABLEKS                       R28 R27 K116 ["proportion"]
-      701 GETTABLEKS                       R29 R0 K12 ["Avatar"]
-      703 GETTABLEKS                       R29 R29 K13 ["WorldModel"]
-      705 GETTABLEKS                       R29 R29 K119 ["Humanoid"]
-      707 LOADK                            R32 K129 ["BodyWidthScale"]
-      708 NAMECALL                         R30 R29 K121 ["FindFirstChild"]
-      710 CALL                             R30 2 1
-      711 JUMPIFNOT                        R30 ; [+8]
-      712 LOADK                            R33 K122 ["NumberValue"]
-      713 NAMECALL                         R31 R30 K123 ["IsA"]
-      715 CALL                             R31 2 1
-      716 JUMPIFNOT                        R31 ; [+3]
-      717 GETTABLEKS                       R28 R30 K124 ["Value"]
-      719 JUMP                             ; [+1]
-      720 LOADN                            R28 1
-      721 SETTABLEKS                       R28 R27 K117 ["width"]
-      723 JUMP                             ; [+1]
-      724 LOADNIL                          R27
-      725 SETTABLEKS                       R27 R26 K110 ["bodyScale"]
-      727 NEWCLOSURE                       R27 P9
-      728 CAPTURE                          REF R18
-      729 SETTABLEKS                       R27 R26 K71 ["onClose"]
-      731 CALL                             R24 2 1
-      732 SETTABLEKS                       R24 R23 K34 ["LookComposerDialog"]
-      734 CALL                             R20 3 -1
-      735 CLOSEUPVALS                      R18
-      736 RETURN                           R20 -1
+      698 LOADNIL                          R27
+      699 SETTABLEKS                       R27 R26 K111 ["bodyScale"]
+      701 NEWCLOSURE                       R27 P9
+      702 CAPTURE                          REF R18
+      703 SETTABLEKS                       R27 R26 K72 ["onClose"]
+      705 CALL                             R24 2 1
+      706 SETTABLEKS                       R24 R23 K35 ["LookComposerDialog"]
+      708 CALL                             R20 3 -1
+      709 CLOSEUPVALS                      R18
+      710 RETURN                           R20 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -743,54 +715,48 @@ MAIN:
       192 GETIMPORT                        R22 K5 [require]
       194 GETTABLEKS                       R23 R0 K10 ["Src"]
       196 GETTABLEKS                       R23 R23 K33 ["Flags"]
-      198 GETTABLEKS                       R23 R23 K35 ["getFFlagAvatarPreviewerLookComposer"]
+      198 GETTABLEKS                       R23 R23 K35 ["getFFlagAvatarPreviewerAvatarLooksEnabled"]
       200 CALL                             R22 1 1
       201 GETIMPORT                        R23 K5 [require]
       203 GETTABLEKS                       R24 R0 K10 ["Src"]
       205 GETTABLEKS                       R24 R24 K33 ["Flags"]
-      207 GETTABLEKS                       R24 R24 K36 ["getFFlagAvatarPreviewerAvatarLooksEnabled"]
+      207 GETTABLEKS                       R24 R24 K36 ["getFFlagAvatarPreviewerCatalogButtonUpdatedUi"]
       209 CALL                             R23 1 1
-      210 GETIMPORT                        R24 K5 [require]
-      212 GETTABLEKS                       R25 R0 K10 ["Src"]
-      214 GETTABLEKS                       R25 R25 K33 ["Flags"]
-      216 GETTABLEKS                       R25 R25 K37 ["getFFlagAvatarPreviewerCatalogButtonUpdatedUi"]
-      218 CALL                             R24 1 1
-      219 GETTABLEKS                       R25 R1 K38 ["UI"]
-      221 GETTABLEKS                       R26 R25 K39 ["Pane"]
-      223 GETTABLEKS                       R27 R1 K14 ["Util"]
-      225 GETTABLEKS                       R27 R27 K40 ["LayoutOrderIterator"]
-      227 GETTABLEKS                       R28 R1 K41 ["ContextServices"]
-      229 GETTABLEKS                       R28 R28 K42 ["Analytics"]
-      231 GETTABLEKS                       R29 R1 K41 ["ContextServices"]
-      233 GETTABLEKS                       R29 R29 K43 ["Localization"]
-      235 GETTABLEKS                       R30 R1 K41 ["ContextServices"]
-      237 GETTABLEKS                       R30 R30 K44 ["Stylizer"]
-      239 DUPCLOSURE                       R31 K45 [PROTO_0]
-      240 DUPCLOSURE                       R32 K46 [PROTO_11]
-      241 CAPTURE                          VAL R3
-      242 CAPTURE                          VAL R11
-      243 CAPTURE                          VAL R30
-      244 CAPTURE                          VAL R29
-      245 CAPTURE                          VAL R27
-      246 CAPTURE                          VAL R28
-      247 CAPTURE                          VAL R22
-      248 CAPTURE                          VAL R13
-      249 CAPTURE                          VAL R15
-      250 CAPTURE                          VAL R19
-      251 CAPTURE                          VAL R24
-      252 CAPTURE                          VAL R9
-      253 CAPTURE                          VAL R8
-      254 CAPTURE                          VAL R7
-      255 CAPTURE                          VAL R23
-      256 CAPTURE                          VAL R14
-      257 CAPTURE                          VAL R12
-      258 CAPTURE                          VAL R26
-      259 CAPTURE                          VAL R21
-      260 CAPTURE                          VAL R17
-      261 CAPTURE                          VAL R2
-      262 CAPTURE                          VAL R6
-      263 CAPTURE                          VAL R16
-      264 CAPTURE                          VAL R10
-      265 CAPTURE                          VAL R18
-      266 CAPTURE                          VAL R20
-      267 RETURN                           R32 1
+      210 GETTABLEKS                       R24 R1 K37 ["UI"]
+      212 GETTABLEKS                       R25 R24 K38 ["Pane"]
+      214 GETTABLEKS                       R26 R1 K14 ["Util"]
+      216 GETTABLEKS                       R26 R26 K39 ["LayoutOrderIterator"]
+      218 GETTABLEKS                       R27 R1 K40 ["ContextServices"]
+      220 GETTABLEKS                       R27 R27 K41 ["Analytics"]
+      222 GETTABLEKS                       R28 R1 K40 ["ContextServices"]
+      224 GETTABLEKS                       R28 R28 K42 ["Localization"]
+      226 GETTABLEKS                       R29 R1 K40 ["ContextServices"]
+      228 GETTABLEKS                       R29 R29 K43 ["Stylizer"]
+      230 DUPCLOSURE                       R30 K44 [PROTO_0]
+      231 DUPCLOSURE                       R31 K45 [PROTO_11]
+      232 CAPTURE                          VAL R3
+      233 CAPTURE                          VAL R11
+      234 CAPTURE                          VAL R29
+      235 CAPTURE                          VAL R28
+      236 CAPTURE                          VAL R26
+      237 CAPTURE                          VAL R27
+      238 CAPTURE                          VAL R13
+      239 CAPTURE                          VAL R15
+      240 CAPTURE                          VAL R19
+      241 CAPTURE                          VAL R23
+      242 CAPTURE                          VAL R9
+      243 CAPTURE                          VAL R8
+      244 CAPTURE                          VAL R7
+      245 CAPTURE                          VAL R22
+      246 CAPTURE                          VAL R14
+      247 CAPTURE                          VAL R12
+      248 CAPTURE                          VAL R25
+      249 CAPTURE                          VAL R21
+      250 CAPTURE                          VAL R17
+      251 CAPTURE                          VAL R2
+      252 CAPTURE                          VAL R6
+      253 CAPTURE                          VAL R16
+      254 CAPTURE                          VAL R10
+      255 CAPTURE                          VAL R18
+      256 CAPTURE                          VAL R20
+      257 RETURN                           R31 1

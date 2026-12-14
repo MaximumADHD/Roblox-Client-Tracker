@@ -5,64 +5,64 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K9 ["Dash"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Types"]
        20 CALL                             R2 1 1
        21 NEWTABLE                         R3 4 0
-       23 GETTABLEKS                       R4 R1 K10 ["DialogType"]
+       23 GETTABLEKS                       R4 R2 K10 ["DialogType"]
        25 GETTABLEKS                       R4 R4 K11 ["AssetError"]
        27 GETIMPORT                        R5 K5 [require]
-       29 GETTABLEKS                       R6 R0 K6 ["Src"]
+       29 GETTABLEKS                       R6 R0 K8 ["Src"]
        31 GETTABLEKS                       R6 R6 K12 ["Components"]
        33 GETTABLEKS                       R6 R6 K13 ["App"]
        35 GETTABLEKS                       R6 R6 K14 ["Dialogs"]
        37 GETTABLEKS                       R6 R6 K15 ["AssetErrorDialog"]
        39 CALL                             R5 1 1
        40 SETTABLE                         R5 R3 R4
-       41 GETTABLEKS                       R4 R1 K10 ["DialogType"]
+       41 GETTABLEKS                       R4 R2 K10 ["DialogType"]
        43 GETTABLEKS                       R4 R4 K16 ["Confirm"]
        45 GETIMPORT                        R5 K5 [require]
-       47 GETTABLEKS                       R6 R0 K6 ["Src"]
+       47 GETTABLEKS                       R6 R0 K8 ["Src"]
        49 GETTABLEKS                       R6 R6 K12 ["Components"]
        51 GETTABLEKS                       R6 R6 K13 ["App"]
        53 GETTABLEKS                       R6 R6 K14 ["Dialogs"]
        55 GETTABLEKS                       R6 R6 K17 ["ConfirmDialog"]
        57 CALL                             R5 1 1
        58 SETTABLE                         R5 R3 R4
-       59 GETTABLEKS                       R4 R1 K10 ["DialogType"]
+       59 GETTABLEKS                       R4 R2 K10 ["DialogType"]
        61 GETTABLEKS                       R4 R4 K18 ["Move"]
        63 GETIMPORT                        R5 K5 [require]
-       65 GETTABLEKS                       R6 R0 K6 ["Src"]
+       65 GETTABLEKS                       R6 R0 K8 ["Src"]
        67 GETTABLEKS                       R6 R6 K12 ["Components"]
        69 GETTABLEKS                       R6 R6 K13 ["App"]
        71 GETTABLEKS                       R6 R6 K14 ["Dialogs"]
        73 GETTABLEKS                       R6 R6 K19 ["MoveDialog"]
        75 CALL                             R5 1 1
        76 SETTABLE                         R5 R3 R4
-       77 GETTABLEKS                       R4 R1 K10 ["DialogType"]
+       77 GETTABLEKS                       R4 R2 K10 ["DialogType"]
        79 GETTABLEKS                       R4 R4 K20 ["QuickShare"]
        81 GETIMPORT                        R5 K5 [require]
-       83 GETTABLEKS                       R6 R0 K6 ["Src"]
+       83 GETTABLEKS                       R6 R0 K8 ["Src"]
        85 GETTABLEKS                       R6 R6 K12 ["Components"]
        87 GETTABLEKS                       R6 R6 K13 ["App"]
        89 GETTABLEKS                       R6 R6 K14 ["Dialogs"]
        91 GETTABLEKS                       R6 R6 K21 ["QuickShareDialog"]
        93 CALL                             R5 1 1
        94 SETTABLE                         R5 R3 R4
-       95 GETTABLEKS                       R6 R2 K22 ["count"]
-       97 GETTABLEKS                       R7 R2 K23 ["omit"]
-       99 GETTABLEKS                       R8 R1 K10 ["DialogType"]
+       95 GETTABLEKS                       R6 R1 K22 ["count"]
+       97 GETTABLEKS                       R7 R1 K23 ["omit"]
+       99 GETTABLEKS                       R8 R2 K10 ["DialogType"]
       101 NEWTABLE                         R9 0 1
-      103 GETTABLEKS                       R10 R1 K10 ["DialogType"]
+      103 GETTABLEKS                       R10 R2 K10 ["DialogType"]
       105 GETTABLEKS                       R10 R10 K24 ["Test"]
       107 SETLIST                          R9 R10 1 [1]
       109 CALL                             R7 2 -1
       110 CALL                             R6 -1 1
-      111 GETTABLEKS                       R7 R2 K22 ["count"]
+      111 GETTABLEKS                       R7 R1 K22 ["count"]
       113 MOVE                             R8 R3
       114 CALL                             R7 1 1
       115 JUMPIFEQ                         R6 R7 ; [+2]

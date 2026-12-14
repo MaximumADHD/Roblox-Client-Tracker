@@ -402,32 +402,32 @@ MAIN:
        18 GETTABLEKS                       R4 R1 K10 ["Util"]
        20 GETTABLEKS                       R4 R4 K11 ["Signal"]
        22 GETIMPORT                        R5 K5 [require]
-       24 GETTABLEKS                       R6 R0 K12 ["Src"]
-       26 GETTABLEKS                       R6 R6 K13 ["Types"]
+       24 GETTABLEKS                       R6 R0 K6 ["Packages"]
+       26 GETTABLEKS                       R6 R6 K12 ["Dash"]
        28 CALL                             R5 1 1
        29 GETIMPORT                        R6 K5 [require]
-       31 GETTABLEKS                       R7 R0 K12 ["Src"]
-       33 GETTABLEKS                       R7 R7 K10 ["Util"]
-       35 GETTABLEKS                       R7 R7 K14 ["Services"]
+       31 GETTABLEKS                       R7 R0 K13 ["Src"]
+       33 GETTABLEKS                       R7 R7 K14 ["Configurations"]
+       35 GETTABLEKS                       R7 R7 K15 ["Ixp"]
        37 CALL                             R6 1 1
        38 GETIMPORT                        R7 K5 [require]
-       40 GETTABLEKS                       R8 R0 K12 ["Src"]
-       42 GETTABLEKS                       R8 R8 K15 ["Configurations"]
-       44 GETTABLEKS                       R8 R8 K16 ["Ixp"]
+       40 GETTABLEKS                       R8 R0 K13 ["Src"]
+       42 GETTABLEKS                       R8 R8 K10 ["Util"]
+       44 GETTABLEKS                       R8 R8 K16 ["Services"]
        46 CALL                             R7 1 1
        47 GETIMPORT                        R8 K5 [require]
-       49 GETTABLEKS                       R9 R0 K12 ["Src"]
-       51 GETTABLEKS                       R9 R9 K10 ["Util"]
-       53 GETTABLEKS                       R9 R9 K17 ["logIfDebug"]
-       55 CALL                             R8 1 1
-       56 GETIMPORT                        R9 K5 [require]
-       58 GETTABLEKS                       R10 R0 K6 ["Packages"]
-       60 GETTABLEKS                       R10 R10 K18 ["Dash"]
+       49 GETTABLEKS                       R9 R0 K13 ["Src"]
+       51 GETTABLEKS                       R9 R9 K17 ["Types"]
+       53 CALL                             R8 1 1
+       54 GETIMPORT                        R9 K5 [require]
+       56 GETTABLEKS                       R10 R0 K13 ["Src"]
+       58 GETTABLEKS                       R10 R10 K10 ["Util"]
+       60 GETTABLEKS                       R10 R10 K18 ["logIfDebug"]
        62 CALL                             R9 1 1
-       63 GETTABLEKS                       R10 R6 K19 ["GetService"]
+       63 GETTABLEKS                       R10 R7 K19 ["GetService"]
        65 LOADK                            R11 K20 ["IXPService"]
        66 CALL                             R10 1 1
-       67 GETTABLEKS                       R11 R6 K19 ["GetService"]
+       67 GETTABLEKS                       R11 R7 K19 ["GetService"]
        69 LOADK                            R12 K21 ["StudioService"]
        70 CALL                             R11 1 1
        71 DUPCLOSURE                       R12 K22 [PROTO_0]
@@ -436,7 +436,7 @@ MAIN:
        74 NAMECALL                         R14 R3 K25 ["extend"]
        76 CALL                             R14 2 1
        77 DUPCLOSURE                       R15 K26 [PROTO_2]
-       78 CAPTURE                          VAL R7
+       78 CAPTURE                          VAL R6
        79 CAPTURE                          VAL R4
        80 CAPTURE                          VAL R14
        81 SETTABLEKS                       R15 R14 K27 ["new"]
@@ -452,7 +452,7 @@ MAIN:
        96 DUPCLOSURE                       R15 K36 [PROTO_7]
        97 SETTABLEKS                       R15 R14 K37 ["areIxpVariablesSettled"]
        99 DUPCLOSURE                       R15 K38 [PROTO_9]
-      100 CAPTURE                          VAL R8
+      100 CAPTURE                          VAL R9
       101 CAPTURE                          VAL R10
       102 SETTABLEKS                       R15 R14 K39 ["refreshForSession"]
       104 DUPCLOSURE                       R15 K40 [PROTO_10]
@@ -467,20 +467,20 @@ MAIN:
       116 DUPCLOSURE                       R15 K46 [PROTO_16]
       117 SETTABLEKS                       R15 R14 K47 ["_disconnectWait"]
       119 DUPCLOSURE                       R15 K48 [PROTO_17]
-      120 CAPTURE                          VAL R5
+      120 CAPTURE                          VAL R8
       121 SETTABLEKS                       R15 R14 K49 ["_getDefaultValue"]
       123 DUPCLOSURE                       R15 K50 [PROTO_18]
       124 SETTABLEKS                       R15 R14 K51 ["_createDefaults"]
       126 DUPCLOSURE                       R15 K52 [PROTO_19]
-      127 CAPTURE                          VAL R8
-      128 CAPTURE                          VAL R9
+      127 CAPTURE                          VAL R9
+      128 CAPTURE                          VAL R5
       129 SETTABLEKS                       R15 R14 K53 ["_isAllowedValue"]
       131 DUPCLOSURE                       R15 K54 [PROTO_20]
-      132 CAPTURE                          VAL R8
+      132 CAPTURE                          VAL R9
       133 SETTABLEKS                       R15 R14 K55 ["_parseLayerVariables"]
       135 DUPCLOSURE                       R15 K56 [PROTO_21]
       136 CAPTURE                          VAL R10
-      137 CAPTURE                          VAL R8
-      138 CAPTURE                          VAL R9
+      137 CAPTURE                          VAL R9
+      138 CAPTURE                          VAL R5
       139 SETTABLEKS                       R15 R14 K57 ["_snapshot"]
       141 RETURN                           R14 1

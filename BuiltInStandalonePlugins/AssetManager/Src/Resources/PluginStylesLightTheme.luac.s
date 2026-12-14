@@ -109,5 +109,5 @@ MAIN:
       184 LOADK                            R7 K63 ["AssetManagerLightTheme"]
       185 NEWTABLE                         R8 0 0
       187 MOVE                             R9 R5
-      188 CALL                             R6 3 -1
-      189 RETURN                           R6 -1
+      188 CALL                             R6 3 1
+      189 RETURN                           R6 1

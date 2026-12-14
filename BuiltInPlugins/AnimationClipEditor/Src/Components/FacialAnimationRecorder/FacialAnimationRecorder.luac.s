@@ -255,8 +255,10 @@ PROTO_10:
        63 GETUPVAL                         R9 0
        64 GETTABLEKS                       R9 R9 K28 ["dismissSelf"]
        66 SETTABLEKS                       R9 R8 K14 ["OnClose"]
-       68 CALL                             R2 6 0
-       69 RETURN                           R0 0
+       68 LOADK                            R9 K29 ["FaceCaptureAgeRestricted"]
+       69 GETTABLEKS                       R10 R0 K30 ["Design"]
+       71 CALL                             R2 8 0
+       72 RETURN                           R0 0
 
 PROTO_11:
         0 JUMPIFNOTEQKS                    R0 K0 ["Agree"] ; [+10]
@@ -309,30 +311,38 @@ PROTO_12:
        48 NAMECALL                         R12 R1 K20 ["getText"]
        50 CALL                             R12 3 1
        51 SETTABLEKS                       R12 R11 K25 ["Text"]
-       53 DUPTABLE                         R12 K31 [{["Key"] = "Agree", ["Text"], ["Style"] = "Round"}]
+       53 DUPTABLE                         R12 K31 [{["Key"] = "Agree", ["Text"], ["Style"]}]
        54 LOADK                            R15 K18 ["FaceCapture"]
        55 LOADK                            R16 K32 ["BioDataCollectionAgree"]
        56 NAMECALL                         R13 R1 K20 ["getText"]
        58 CALL                             R13 3 1
        59 SETTABLEKS                       R13 R12 K25 ["Text"]
-       61 SETLIST                          R10 R11 2 [1]
-       63 SETTABLEKS                       R10 R9 K12 ["Buttons"]
-       65 NEWCLOSURE                       R10 P0
-       66 CAPTURE                          VAL R2
-       67 CAPTURE                          UPVAL U0
-       68 SETTABLEKS                       R10 R9 K13 ["OnButtonPressed"]
-       70 GETUPVAL                         R10 0
-       71 GETTABLEKS                       R10 R10 K33 ["dismissSelf"]
-       73 SETTABLEKS                       R10 R9 K14 ["OnClose"]
-       75 GETUPVAL                         R10 3
-       76 SETTABLEKS                       R10 R9 K15 ["learnMoreUrl"]
-       78 LOADK                            R12 K18 ["FaceCapture"]
-       79 LOADK                            R13 K34 ["LearnMoreLabel"]
-       80 NAMECALL                         R10 R1 K20 ["getText"]
-       82 CALL                             R10 3 1
-       83 SETTABLEKS                       R10 R9 K16 ["learnMoreLabel"]
-       85 CALL                             R3 6 0
-       86 RETURN                           R0 0
+       61 GETUPVAL                         R14 3
+       62 JUMPIFNOT                        R14 ; [+2]
+       63 LOADK                            R13 K33 ["RoundPrimary"]
+       64 JUMP                             ; [+1]
+       65 LOADK                            R13 K27 ["Round"]
+       66 SETTABLEKS                       R13 R12 K26 ["Style"]
+       68 SETLIST                          R10 R11 2 [1]
+       70 SETTABLEKS                       R10 R9 K12 ["Buttons"]
+       72 NEWCLOSURE                       R10 P0
+       73 CAPTURE                          VAL R2
+       74 CAPTURE                          UPVAL U0
+       75 SETTABLEKS                       R10 R9 K13 ["OnButtonPressed"]
+       77 GETUPVAL                         R10 0
+       78 GETTABLEKS                       R10 R10 K34 ["dismissSelf"]
+       80 SETTABLEKS                       R10 R9 K14 ["OnClose"]
+       82 GETUPVAL                         R10 4
+       83 SETTABLEKS                       R10 R9 K15 ["learnMoreUrl"]
+       85 LOADK                            R12 K18 ["FaceCapture"]
+       86 LOADK                            R13 K35 ["LearnMoreLabel"]
+       87 NAMECALL                         R10 R1 K20 ["getText"]
+       89 CALL                             R10 3 1
+       90 SETTABLEKS                       R10 R9 K16 ["learnMoreLabel"]
+       92 LOADK                            R10 K36 ["FaceCaptureBioDataCollection"]
+       93 GETTABLEKS                       R11 R0 K37 ["Design"]
+       95 CALL                             R3 8 0
+       96 RETURN                           R0 0
 
 PROTO_13:
         0 GETUPVAL                         R0 0
@@ -446,17 +456,18 @@ PROTO_17:
        68 CAPTURE                          UPVAL U7
        69 CAPTURE                          UPVAL U8
        70 CAPTURE                          UPVAL U9
-       71 SETTABLEKS                       R1 R0 K23 ["showBiometricDataCollectionDialog"]
-       73 DUPCLOSURE                       R1 K24 [PROTO_13]
-       74 CAPTURE                          UPVAL U10
-       75 SETTABLEKS                       R1 R0 K25 ["numberOfCameras"]
-       77 NEWCLOSURE                       R1 P12
-       78 CAPTURE                          VAL R0
-       79 SETTABLEKS                       R1 R0 K26 ["checkAndShowCameraWarning"]
-       81 NEWCLOSURE                       R1 P13
-       82 CAPTURE                          VAL R0
-       83 SETTABLEKS                       R1 R0 K27 ["checkOrRequestCameraPermission"]
-       85 RETURN                           R0 0
+       71 CAPTURE                          UPVAL U10
+       72 SETTABLEKS                       R1 R0 K23 ["showBiometricDataCollectionDialog"]
+       74 DUPCLOSURE                       R1 K24 [PROTO_13]
+       75 CAPTURE                          UPVAL U11
+       76 SETTABLEKS                       R1 R0 K25 ["numberOfCameras"]
+       78 NEWCLOSURE                       R1 P12
+       79 CAPTURE                          VAL R0
+       80 SETTABLEKS                       R1 R0 K26 ["checkAndShowCameraWarning"]
+       82 NEWCLOSURE                       R1 P13
+       83 CAPTURE                          VAL R0
+       84 SETTABLEKS                       R1 R0 K27 ["checkOrRequestCameraPermission"]
+       86 RETURN                           R0 0
 
 PROTO_18:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -1654,95 +1665,107 @@ MAIN:
       267 LOADK                            R41 K61 ["Selection"]
       268 NAMECALL                         R39 R39 K16 ["GetService"]
       270 CALL                             R39 2 1
-      271 GETIMPORT                        R40 K14 [game]
-      273 LOADK                            R42 K62 ["RealTimeAnimationEnableRefactor"]
-      274 NAMECALL                         R40 R40 K63 ["GetFastFlag"]
-      276 CALL                             R40 2 1
-      277 LOADB                            R41 0
-      278 LOADB                            R42 0
-      279 NEWCLOSURE                       R43 P0
-      280 CAPTURE                          VAL R7
-      281 CAPTURE                          VAL R6
-      282 CAPTURE                          VAL R19
-      283 CAPTURE                          REF R41
-      284 CAPTURE                          VAL R10
-      285 CAPTURE                          VAL R39
-      286 CAPTURE                          REF R42
-      287 CAPTURE                          VAL R16
-      288 CAPTURE                          VAL R17
-      289 CAPTURE                          VAL R26
-      290 CAPTURE                          VAL R22
-      291 SETTABLEKS                       R43 R24 K64 ["init"]
-      293 DUPCLOSURE                       R43 K65 [PROTO_18]
-      294 CAPTURE                          VAL R9
-      295 SETTABLEKS                       R43 R24 K66 ["updateAvatarData"]
-      297 DUPCLOSURE                       R43 K67 [PROTO_20]
-      298 CAPTURE                          VAL R40
-      299 CAPTURE                          VAL R20
-      300 CAPTURE                          VAL R7
-      301 CAPTURE                          VAL R23
-      302 CAPTURE                          VAL R8
-      303 CAPTURE                          VAL R21
-      304 CAPTURE                          VAL R25
-      305 CAPTURE                          VAL R10
-      306 SETTABLEKS                       R43 R24 K68 ["InitializeRecordingMode"]
-      308 NEWCLOSURE                       R43 P3
-      309 CAPTURE                          REF R42
-      310 CAPTURE                          REF R41
-      311 SETTABLEKS                       R43 R24 K69 ["StartupInitialize"]
-      313 DUPCLOSURE                       R43 K70 [PROTO_22]
-      314 SETTABLEKS                       R43 R24 K71 ["didMount"]
-      316 NEWCLOSURE                       R43 P5
-      317 CAPTURE                          REF R42
-      318 CAPTURE                          REF R41
-      319 CAPTURE                          VAL R4
-      320 CAPTURE                          VAL R1
-      321 CAPTURE                          VAL R31
-      322 CAPTURE                          VAL R29
-      323 CAPTURE                          VAL R30
-      324 CAPTURE                          VAL R27
-      325 CAPTURE                          VAL R32
-      326 CAPTURE                          VAL R33
-      327 CAPTURE                          VAL R35
-      328 CAPTURE                          VAL R34
-      329 CAPTURE                          VAL R18
-      330 CAPTURE                          VAL R15
-      331 SETTABLEKS                       R43 R24 K72 ["render"]
-      333 DUPCLOSURE                       R43 K73 [PROTO_25]
-      334 SETTABLEKS                       R43 R24 K74 ["disconnect"]
-      336 NEWCLOSURE                       R43 P7
-      337 CAPTURE                          REF R42
-      338 SETTABLEKS                       R43 R24 K75 ["willUnmount"]
-      340 MOVE                             R43 R5
-      341 DUPTABLE                         R44 K81 [{"Stylizer", "Analytics", "Localization", "Mouse", "Plugin"}]
-      342 GETTABLEKS                       R45 R4 K76 ["Stylizer"]
-      344 SETTABLEKS                       R45 R44 K76 ["Stylizer"]
-      346 GETTABLEKS                       R45 R4 K77 ["Analytics"]
-      348 SETTABLEKS                       R45 R44 K77 ["Analytics"]
-      350 GETTABLEKS                       R45 R4 K78 ["Localization"]
-      352 SETTABLEKS                       R45 R44 K78 ["Localization"]
-      354 GETTABLEKS                       R45 R4 K79 ["Mouse"]
-      356 SETTABLEKS                       R45 R44 K79 ["Mouse"]
-      358 GETTABLEKS                       R45 R4 K80 ["Plugin"]
-      360 SETTABLEKS                       R45 R44 K80 ["Plugin"]
-      362 CALL                             R43 1 1
-      363 MOVE                             R44 R24
-      364 CALL                             R43 1 1
-      365 MOVE                             R24 R43
-      366 DUPCLOSURE                       R43 K82 [PROTO_27]
-      367 DUPCLOSURE                       R44 K83 [PROTO_35]
-      368 CAPTURE                          VAL R11
-      369 CAPTURE                          VAL R12
-      370 CAPTURE                          VAL R37
-      371 CAPTURE                          VAL R36
-      372 CAPTURE                          VAL R38
-      373 CAPTURE                          VAL R13
-      374 CAPTURE                          VAL R14
-      375 GETTABLEKS                       R45 R2 K84 ["connect"]
-      377 MOVE                             R46 R43
-      378 MOVE                             R47 R44
-      379 CALL                             R45 2 1
-      380 MOVE                             R46 R24
-      381 CALL                             R45 1 -1
-      382 CLOSEUPVALS                      R41
-      383 RETURN                           R45 -1
+      271 GETIMPORT                        R40 K5 [require]
+      273 GETTABLEKS                       R41 R0 K17 ["Src"]
+      275 GETTABLEKS                       R41 R41 K62 ["Flags"]
+      277 GETTABLEKS                       R41 R41 K63 ["getFFlagAnimationClipEditorMigrateStyledDialog"]
+      279 CALL                             R40 1 1
+      280 CALL                             R40 0 1
+      281 GETIMPORT                        R41 K14 [game]
+      283 LOADK                            R43 K64 ["RealTimeAnimationEnableRefactor"]
+      284 NAMECALL                         R41 R41 K65 ["GetFastFlag"]
+      286 CALL                             R41 2 1
+      287 LOADB                            R42 0
+      288 LOADB                            R43 0
+      289 NEWCLOSURE                       R44 P0
+      290 CAPTURE                          VAL R7
+      291 CAPTURE                          VAL R6
+      292 CAPTURE                          VAL R19
+      293 CAPTURE                          REF R42
+      294 CAPTURE                          VAL R10
+      295 CAPTURE                          VAL R39
+      296 CAPTURE                          REF R43
+      297 CAPTURE                          VAL R16
+      298 CAPTURE                          VAL R17
+      299 CAPTURE                          VAL R40
+      300 CAPTURE                          VAL R26
+      301 CAPTURE                          VAL R22
+      302 SETTABLEKS                       R44 R24 K66 ["init"]
+      304 DUPCLOSURE                       R44 K67 [PROTO_18]
+      305 CAPTURE                          VAL R9
+      306 SETTABLEKS                       R44 R24 K68 ["updateAvatarData"]
+      308 DUPCLOSURE                       R44 K69 [PROTO_20]
+      309 CAPTURE                          VAL R41
+      310 CAPTURE                          VAL R20
+      311 CAPTURE                          VAL R7
+      312 CAPTURE                          VAL R23
+      313 CAPTURE                          VAL R8
+      314 CAPTURE                          VAL R21
+      315 CAPTURE                          VAL R25
+      316 CAPTURE                          VAL R10
+      317 SETTABLEKS                       R44 R24 K70 ["InitializeRecordingMode"]
+      319 NEWCLOSURE                       R44 P3
+      320 CAPTURE                          REF R43
+      321 CAPTURE                          REF R42
+      322 SETTABLEKS                       R44 R24 K71 ["StartupInitialize"]
+      324 DUPCLOSURE                       R44 K72 [PROTO_22]
+      325 SETTABLEKS                       R44 R24 K73 ["didMount"]
+      327 NEWCLOSURE                       R44 P5
+      328 CAPTURE                          REF R43
+      329 CAPTURE                          REF R42
+      330 CAPTURE                          VAL R4
+      331 CAPTURE                          VAL R1
+      332 CAPTURE                          VAL R31
+      333 CAPTURE                          VAL R29
+      334 CAPTURE                          VAL R30
+      335 CAPTURE                          VAL R27
+      336 CAPTURE                          VAL R32
+      337 CAPTURE                          VAL R33
+      338 CAPTURE                          VAL R35
+      339 CAPTURE                          VAL R34
+      340 CAPTURE                          VAL R18
+      341 CAPTURE                          VAL R15
+      342 SETTABLEKS                       R44 R24 K74 ["render"]
+      344 DUPCLOSURE                       R44 K75 [PROTO_25]
+      345 SETTABLEKS                       R44 R24 K76 ["disconnect"]
+      347 NEWCLOSURE                       R44 P7
+      348 CAPTURE                          REF R43
+      349 SETTABLEKS                       R44 R24 K77 ["willUnmount"]
+      351 MOVE                             R44 R5
+      352 DUPTABLE                         R45 K84 [{"Stylizer", "Analytics", "Localization", "Mouse", "Plugin", "Design"}]
+      353 GETTABLEKS                       R46 R4 K78 ["Stylizer"]
+      355 SETTABLEKS                       R46 R45 K78 ["Stylizer"]
+      357 GETTABLEKS                       R46 R4 K79 ["Analytics"]
+      359 SETTABLEKS                       R46 R45 K79 ["Analytics"]
+      361 GETTABLEKS                       R46 R4 K80 ["Localization"]
+      363 SETTABLEKS                       R46 R45 K80 ["Localization"]
+      365 GETTABLEKS                       R46 R4 K81 ["Mouse"]
+      367 SETTABLEKS                       R46 R45 K81 ["Mouse"]
+      369 GETTABLEKS                       R46 R4 K82 ["Plugin"]
+      371 SETTABLEKS                       R46 R45 K82 ["Plugin"]
+      373 JUMPIFNOT                        R40 ; [+3]
+      374 GETTABLEKS                       R46 R4 K83 ["Design"]
+      376 JUMP                             ; [+1]
+      377 LOADNIL                          R46
+      378 SETTABLEKS                       R46 R45 K83 ["Design"]
+      380 CALL                             R44 1 1
+      381 MOVE                             R45 R24
+      382 CALL                             R44 1 1
+      383 MOVE                             R24 R44
+      384 DUPCLOSURE                       R44 K85 [PROTO_27]
+      385 DUPCLOSURE                       R45 K86 [PROTO_35]
+      386 CAPTURE                          VAL R11
+      387 CAPTURE                          VAL R12
+      388 CAPTURE                          VAL R37
+      389 CAPTURE                          VAL R36
+      390 CAPTURE                          VAL R38
+      391 CAPTURE                          VAL R13
+      392 CAPTURE                          VAL R14
+      393 GETTABLEKS                       R46 R2 K87 ["connect"]
+      395 MOVE                             R47 R44
+      396 MOVE                             R48 R45
+      397 CALL                             R46 2 1
+      398 MOVE                             R47 R24
+      399 CALL                             R46 1 -1
+      400 CLOSEUPVALS                      R42
+      401 RETURN                           R46 -1

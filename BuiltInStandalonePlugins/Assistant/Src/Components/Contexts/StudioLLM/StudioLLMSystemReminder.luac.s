@@ -83,28 +83,35 @@ PROTO_2:
        78 NAMECALL                         R6 R6 K15 ["format"]
        80 CALL                             R6 2 1
        81 CONCAT                           R3 R4 R6
-       82 GETUPVAL                         R4 2
-       83 GETTABLEKS                       R4 R4 K21 ["FFlagMCPReportServerMemory"]
-       85 JUMPIFNOT                        R4 ; [+21]
-       86 GETUPVAL                         R5 4
-       87 GETTABLEKS                       R5 R5 K22 ["getServerMemoryMB"]
-       89 CALL                             R5 0 1
-       90 JUMPIF                           R5 ; [+2]
-       91 LOADNIL                          R4
-       92 JUMP                             ; [+6]
-       93 LOADK                            R6 K23 ["Server memory usage: %*MB."]
-       94 MOVE                             R8 R5
-       95 NAMECALL                         R6 R6 K15 ["format"]
-       97 CALL                             R6 2 1
-       98 MOVE                             R4 R6
-       99 JUMPIFNOT                        R4 ; [+7]
-      100 MOVE                             R5 R3
-      101 LOADK                            R6 K24 ["\n- %*"]
-      102 MOVE                             R8 R4
+       82 JUMPIFNOT                        R1 ; [+7]
+       83 GETUPVAL                         R4 2
+       84 GETTABLEKS                       R4 R4 K21 ["FFlagAssistantEditDataModelDuringPlay"]
+       86 JUMPIFNOT                        R4 ; [+3]
+       87 MOVE                             R4 R3
+       88 LOADK                            R5 K22 ["\n- Edit is also available during this playtest to tools whose datamodel_type description says so"]
+       89 CONCAT                           R3 R4 R5
+       90 GETUPVAL                         R4 2
+       91 GETTABLEKS                       R4 R4 K23 ["FFlagMCPReportServerMemory"]
+       93 JUMPIFNOT                        R4 ; [+21]
+       94 GETUPVAL                         R5 4
+       95 GETTABLEKS                       R5 R5 K24 ["getServerMemoryMB"]
+       97 CALL                             R5 0 1
+       98 JUMPIF                           R5 ; [+2]
+       99 LOADNIL                          R4
+      100 JUMP                             ; [+6]
+      101 LOADK                            R6 K25 ["Server memory usage: %*MB."]
+      102 MOVE                             R8 R5
       103 NAMECALL                         R6 R6 K15 ["format"]
       105 CALL                             R6 2 1
-      106 CONCAT                           R3 R5 R6
-      107 RETURN                           R3 1
+      106 MOVE                             R4 R6
+      107 JUMPIFNOT                        R4 ; [+7]
+      108 MOVE                             R5 R3
+      109 LOADK                            R6 K26 ["\n- %*"]
+      110 MOVE                             R8 R4
+      111 NAMECALL                         R6 R6 K15 ["format"]
+      113 CALL                             R6 2 1
+      114 CONCAT                           R3 R5 R6
+      115 RETURN                           R3 1
 
 PROTO_3:
         0 NEWTABLE                         R1 0 0

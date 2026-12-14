@@ -703,19 +703,20 @@ PROTO_23:
         8 MOVE                             R1 R2
         9 GETTABLEKS                       R2 R0 K3 ["_pluginHeight"]
        11 SETTABLEKS                       R1 R0 K3 ["_pluginHeight"]
-       13 JUMPIFEQ                         R2 R1 ; [+17]
+       13 JUMPIFEQ                         R2 R1 ; [+19]
        15 GETTABLEKS                       R5 R0 K4 ["OnPluginHeightChanged"]
        17 JUMPIFNOTEQKNIL                  R5 ; [+2]
        19 LOADB                            R4 0 +1
        20 LOADB                            R4 1
-       21 FASTCALL1                        ASSERT R4 ; [+2]
-       22 GETIMPORT                        R3 K6 [assert]
-       24 CALL                             R3 1 0
-       25 GETTABLEKS                       R3 R0 K4 ["OnPluginHeightChanged"]
-       27 MOVE                             R5 R1
-       28 NAMECALL                         R3 R3 K7 ["Fire"]
-       30 CALL                             R3 2 0
-       31 RETURN                           R0 0
+       21 FASTCALL2K                       ASSERT R4 K5 ; [+4]
+       23 LOADK                            R5 K5 ["OnPluginHeightChanged signal is not initialized"]
+       24 GETIMPORT                        R3 K7 [assert]
+       26 CALL                             R3 2 0
+       27 GETTABLEKS                       R3 R0 K4 ["OnPluginHeightChanged"]
+       29 MOVE                             R5 R1
+       30 NAMECALL                         R3 R3 K8 ["Fire"]
+       32 CALL                             R3 2 0
+       33 RETURN                           R0 0
 
 PROTO_24:
         0 LENGTH                           R2 R1
@@ -2012,22 +2013,22 @@ MAIN:
        72 GETIMPORT                        R11 K5 [require]
        74 GETTABLEKS                       R12 R0 K10 ["Src"]
        76 GETTABLEKS                       R12 R12 K19 ["Flags"]
-       78 GETTABLEKS                       R12 R12 K21 ["getFFlagAmrFlexPaneSizing"]
+       78 GETTABLEKS                       R12 R12 K21 ["getFFlagAmrEnableVersioning"]
        80 CALL                             R11 1 1
        81 GETIMPORT                        R12 K5 [require]
        83 GETTABLEKS                       R13 R0 K10 ["Src"]
-       85 GETTABLEKS                       R13 R13 K16 ["Util"]
-       87 GETTABLEKS                       R13 R13 K22 ["isPositionInFrame"]
+       85 GETTABLEKS                       R13 R13 K19 ["Flags"]
+       87 GETTABLEKS                       R13 R13 K22 ["getFFlagAmrFlexPaneSizing"]
        89 CALL                             R12 1 1
        90 GETIMPORT                        R13 K5 [require]
        92 GETTABLEKS                       R14 R0 K10 ["Src"]
        94 GETTABLEKS                       R14 R14 K19 ["Flags"]
-       96 GETTABLEKS                       R14 R14 K23 ["getFFlagAmrEnableVersioning"]
+       96 GETTABLEKS                       R14 R14 K23 ["getFFlagAmrForceVersionColumn"]
        98 CALL                             R13 1 1
        99 GETIMPORT                        R14 K5 [require]
       101 GETTABLEKS                       R15 R0 K10 ["Src"]
-      103 GETTABLEKS                       R15 R15 K19 ["Flags"]
-      105 GETTABLEKS                       R15 R15 K24 ["getFFlagAmrForceVersionColumn"]
+      103 GETTABLEKS                       R15 R15 K16 ["Util"]
+      105 GETTABLEKS                       R15 R15 K24 ["isPositionInFrame"]
       107 CALL                             R14 1 1
       108 LOADK                            R17 K25 ["LayoutController"]
       109 NAMECALL                         R15 R3 K26 ["extend"]
@@ -2046,7 +2047,7 @@ MAIN:
       124 CAPTURE                          VAL R16
       125 CAPTURE                          VAL R8
       126 CAPTURE                          VAL R15
-      127 CAPTURE                          VAL R13
+      127 CAPTURE                          VAL R11
       128 SETTABLEKS                       R19 R15 K28 ["new"]
       130 DUPCLOSURE                       R19 K33 [PROTO_5]
       131 CAPTURE                          VAL R8
@@ -2068,15 +2069,15 @@ MAIN:
       154 DUPCLOSURE                       R19 K47 [PROTO_13]
       155 CAPTURE                          VAL R7
       156 CAPTURE                          VAL R4
-      157 CAPTURE                          VAL R11
+      157 CAPTURE                          VAL R12
       158 SETTABLEKS                       R19 R15 K48 ["_updateFolderLimit"]
       160 DUPCLOSURE                       R19 K49 [PROTO_14]
       161 SETTABLEKS                       R19 R15 K50 ["_normalizeColumnWidths"]
       163 DUPCLOSURE                       R19 K51 [PROTO_15]
-      164 CAPTURE                          VAL R11
+      164 CAPTURE                          VAL R12
       165 CAPTURE                          VAL R7
-      166 CAPTURE                          VAL R13
-      167 CAPTURE                          VAL R14
+      166 CAPTURE                          VAL R11
+      167 CAPTURE                          VAL R13
       168 CAPTURE                          VAL R16
       169 SETTABLEKS                       R19 R15 K52 ["populateSavedSettings"]
       171 DUPCLOSURE                       R19 K53 [PROTO_16]
@@ -2084,7 +2085,7 @@ MAIN:
       174 DUPCLOSURE                       R19 K55 [PROTO_17]
       175 SETTABLEKS                       R19 R15 K56 ["toggleSidebar"]
       177 DUPCLOSURE                       R19 K57 [PROTO_18]
-      178 CAPTURE                          VAL R11
+      178 CAPTURE                          VAL R12
       179 SETTABLEKS                       R19 R15 K58 ["_setShowSidebar"]
       181 DUPCLOSURE                       R19 K59 [PROTO_19]
       182 SETTABLEKS                       R19 R15 K60 ["getIsCompact"]
@@ -2093,25 +2094,25 @@ MAIN:
       187 DUPCLOSURE                       R19 K63 [PROTO_21]
       188 SETTABLEKS                       R19 R15 K64 ["getPluginHeight"]
       190 DUPCLOSURE                       R19 K65 [PROTO_22]
-      191 CAPTURE                          VAL R11
+      191 CAPTURE                          VAL R12
       192 SETTABLEKS                       R19 R15 K66 ["_setPluginWidth"]
       194 DUPCLOSURE                       R19 K67 [PROTO_23]
-      195 CAPTURE                          VAL R11
+      195 CAPTURE                          VAL R12
       196 SETTABLEKS                       R19 R15 K68 ["_setPluginHeight"]
       198 DUPCLOSURE                       R19 K69 [PROTO_24]
       199 SETTABLEKS                       R19 R15 K70 ["setAppSizes"]
       201 DUPCLOSURE                       R19 K71 [PROTO_25]
       202 SETTABLEKS                       R19 R15 K72 ["getAppSizes"]
       204 DUPCLOSURE                       R19 K73 [PROTO_26]
-      205 CAPTURE                          VAL R11
+      205 CAPTURE                          VAL R12
       206 SETTABLEKS                       R19 R15 K74 ["getSidebarWidth"]
       208 DUPCLOSURE                       R19 K75 [PROTO_27]
       209 SETTABLEKS                       R19 R15 K76 ["getSidebarDesiredWidth"]
       211 DUPCLOSURE                       R19 K77 [PROTO_28]
-      212 CAPTURE                          VAL R11
+      212 CAPTURE                          VAL R12
       213 SETTABLEKS                       R19 R15 K78 ["adjustSidebarWidth"]
       215 DUPCLOSURE                       R19 K79 [PROTO_29]
-      216 CAPTURE                          VAL R11
+      216 CAPTURE                          VAL R12
       217 SETTABLEKS                       R19 R15 K80 ["setSidebarWidth"]
       219 DUPCLOSURE                       R19 K81 [PROTO_30]
       220 SETTABLEKS                       R19 R15 K82 ["getSidebarSizing"]
@@ -2164,7 +2165,7 @@ MAIN:
       286 CAPTURE                          VAL R5
       287 SETTABLEKS                       R19 R15 K120 ["getColumnIndex"]
       289 DUPCLOSURE                       R19 K121 [PROTO_51]
-      290 CAPTURE                          VAL R13
+      290 CAPTURE                          VAL R11
       291 CAPTURE                          VAL R7
       292 SETTABLEKS                       R19 R15 K122 ["toggleColumn"]
       294 DUPCLOSURE                       R19 K123 [PROTO_53]
@@ -2208,7 +2209,7 @@ MAIN:
       348 DUPCLOSURE                       R19 K155 [PROTO_76]
       349 SETTABLEKS                       R19 R15 K156 ["setSidebarScrollFrame"]
       351 DUPCLOSURE                       R19 K157 [PROTO_77]
-      352 CAPTURE                          VAL R12
+      352 CAPTURE                          VAL R14
       353 SETTABLEKS                       R19 R15 K158 ["getSidebarHoveredCanvasY"]
       355 DUPCLOSURE                       R19 K159 [PROTO_78]
       356 SETTABLEKS                       R19 R15 K160 ["getGridCellsPerRow"]

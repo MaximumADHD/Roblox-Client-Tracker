@@ -35,21 +35,21 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Src"]
-       18 GETTABLEKS                       R3 R3 K8 ["Resources"]
-       20 GETTABLEKS                       R3 R3 K9 ["StyleConstants"]
-       22 CALL                             R2 1 1
-       23 GETIMPORT                        R3 K5 [require]
-       25 GETTABLEKS                       R4 R0 K6 ["Src"]
-       27 GETTABLEKS                       R4 R4 K10 ["Controllers"]
-       29 GETTABLEKS                       R4 R4 K11 ["Dialogs"]
-       31 GETTABLEKS                       R4 R4 K12 ["QuickShareController"]
+       11 GETTABLEKS                       R2 R2 K7 ["Controllers"]
+       13 GETTABLEKS                       R2 R2 K8 ["Dialogs"]
+       15 GETTABLEKS                       R2 R2 K9 ["QuickShareController"]
+       17 CALL                             R1 1 1
+       18 GETIMPORT                        R2 K5 [require]
+       20 GETTABLEKS                       R3 R0 K6 ["Src"]
+       22 GETTABLEKS                       R3 R3 K10 ["Resources"]
+       24 GETTABLEKS                       R3 R3 K11 ["StyleConstants"]
+       26 CALL                             R2 1 1
+       27 GETIMPORT                        R3 K5 [require]
+       29 GETTABLEKS                       R4 R0 K6 ["Src"]
+       31 GETTABLEKS                       R4 R4 K12 ["Types"]
        33 CALL                             R3 1 1
        34 DUPCLOSURE                       R4 K13 [PROTO_0]
        35 CAPTURE                          VAL R2
-       36 CAPTURE                          VAL R1
-       37 CAPTURE                          VAL R3
+       36 CAPTURE                          VAL R3
+       37 CAPTURE                          VAL R1
        38 RETURN                           R4 1

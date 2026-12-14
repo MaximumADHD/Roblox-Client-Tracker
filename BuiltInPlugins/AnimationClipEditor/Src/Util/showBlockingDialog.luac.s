@@ -1,13 +1,19 @@
 PROTO_0:
         0 GETUPVAL                         R0 0
-        1 JUMPIFNOT                        R0 ; [+7]
+        1 JUMPIFNOT                        R0 ; [+13]
         2 GETUPVAL                         R0 1
         3 GETTABLEKS                       R0 R0 K0 ["unmount"]
         5 GETUPVAL                         R1 0
         6 CALL                             R0 1 0
         7 GETUPVAL                         R0 2
-        8 CALL                             R0 0 0
-        9 RETURN                           R0 0
+        8 JUMPIFNOT                        R0 ; [+4]
+        9 GETUPVAL                         R0 3
+       10 GETUPVAL                         R1 4
+       11 LOADNIL                          R2
+       12 SETTABLE                         R2 R0 R1
+       13 GETUPVAL                         R0 5
+       14 CALL                             R0 0 0
+       15 RETURN                           R0 0
 
 PROTO_1:
         0 LOADNIL                          R0
@@ -15,51 +21,96 @@ PROTO_1:
         2 CAPTURE                          REF R0
         3 CAPTURE                          UPVAL U0
         4 CAPTURE                          UPVAL U1
-        5 GETUPVAL                         R2 0
-        6 GETTABLEKS                       R2 R2 K0 ["createElement"]
-        8 GETUPVAL                         R3 2
-        9 DUPTABLE                         R4 K5 [{"plugin", "OnButtonClicked", "OnClose", "TitleKey"}]
-       10 GETUPVAL                         R5 3
-       11 SETTABLEKS                       R5 R4 K1 ["plugin"]
-       13 SETTABLEKS                       R1 R4 K2 ["OnButtonClicked"]
-       15 SETTABLEKS                       R1 R4 K3 ["OnClose"]
-       17 GETUPVAL                         R5 4
-       18 SETTABLEKS                       R5 R4 K4 ["TitleKey"]
-       20 GETUPVAL                         R5 5
-       21 CALL                             R2 3 1
-       22 GETUPVAL                         R3 0
-       23 GETTABLEKS                       R3 R3 K6 ["mount"]
-       25 MOVE                             R4 R2
-       26 CALL                             R3 1 1
-       27 MOVE                             R0 R3
-       28 CLOSEUPVALS                      R0
-       29 RETURN                           R0 0
+        5 CAPTURE                          UPVAL U2
+        6 CAPTURE                          UPVAL U3
+        7 CAPTURE                          UPVAL U4
+        8 GETUPVAL                         R2 0
+        9 GETTABLEKS                       R2 R2 K0 ["createElement"]
+       11 GETUPVAL                         R3 5
+       12 DUPTABLE                         R4 K7 [{"plugin", "OnButtonClicked", "OnClose", "TitleKey", "DialogUri", "design"}]
+       13 GETUPVAL                         R5 6
+       14 SETTABLEKS                       R5 R4 K1 ["plugin"]
+       16 SETTABLEKS                       R1 R4 K2 ["OnButtonClicked"]
+       18 SETTABLEKS                       R1 R4 K3 ["OnClose"]
+       20 GETUPVAL                         R5 7
+       21 SETTABLEKS                       R5 R4 K4 ["TitleKey"]
+       23 GETUPVAL                         R5 8
+       24 SETTABLEKS                       R5 R4 K5 ["DialogUri"]
+       26 GETUPVAL                         R5 9
+       27 SETTABLEKS                       R5 R4 K6 ["design"]
+       29 GETUPVAL                         R5 10
+       30 CALL                             R2 3 1
+       31 GETUPVAL                         R3 0
+       32 GETTABLEKS                       R3 R3 K8 ["mount"]
+       34 MOVE                             R4 R2
+       35 CALL                             R3 1 1
+       36 MOVE                             R0 R3
+       37 CLOSEUPVALS                      R0
+       38 RETURN                           R0 0
 
 PROTO_2:
         0 GETIMPORT                        R1 K1 [spawn]
         2 NEWCLOSURE                       R2 P0
         3 CAPTURE                          UPVAL U0
-        4 CAPTURE                          VAL R0
-        5 CAPTURE                          UPVAL U1
-        6 CAPTURE                          UPVAL U2
-        7 CAPTURE                          UPVAL U3
-        8 CAPTURE                          UPVAL U4
-        9 CALL                             R1 1 0
-       10 RETURN                           R0 0
-
-PROTO_3:
-        0 GETUPVAL                         R3 0
-        1 GETTABLEKS                       R3 R3 K0 ["new"]
-        3 NEWCLOSURE                       R4 P0
         4 CAPTURE                          UPVAL U1
         5 CAPTURE                          UPVAL U2
-        6 CAPTURE                          VAL R0
-        7 CAPTURE                          VAL R1
-        8 CAPTURE                          VAL R2
-        9 CALL                             R3 1 1
-       10 NAMECALL                         R4 R3 K1 ["await"]
-       12 CALL                             R4 1 -1
-       13 RETURN                           R4 -1
+        6 CAPTURE                          UPVAL U3
+        7 CAPTURE                          VAL R0
+        8 CAPTURE                          UPVAL U4
+        9 CAPTURE                          UPVAL U5
+       10 CAPTURE                          UPVAL U6
+       11 CAPTURE                          UPVAL U7
+       12 CAPTURE                          UPVAL U8
+       13 CAPTURE                          UPVAL U9
+       14 CALL                             R1 1 0
+       15 RETURN                           R0 0
+
+PROTO_3:
+        0 GETUPVAL                         R5 0
+        1 CALL                             R5 0 1
+        2 JUMPIFNOT                        R5 ; [+4]
+        3 JUMPIFNOTEQKNIL                  R3 ; [+2]
+        5 LOADB                            R5 0 +1
+        6 LOADB                            R5 1
+        7 JUMPIFNOT                        R5 ; [+4]
+        8 GETUPVAL                         R7 1
+        9 GETTABLE                         R6 R7 R3
+       10 JUMPIFNOT                        R6 ; [+1]
+       11 RETURN                           R0 0
+       12 JUMPIFNOT                        R5 ; [+14]
+       13 GETUPVAL                         R6 2
+       14 GETTABLEKS                       R6 R6 K0 ["join"]
+       16 NAMECALL                         R7 R0 K1 ["GetUri"]
+       18 CALL                             R7 1 1
+       19 DUPTABLE                         R8 K5 [{["Category"] = "Widget", ["ItemId"]}]
+       20 LOADK                            R10 K6 ["Dialog/"]
+       21 MOVE                             R11 R3
+       22 CONCAT                           R9 R10 R11
+       23 SETTABLEKS                       R9 R8 K4 ["ItemId"]
+       25 CALL                             R6 2 1
+       26 JUMP                             ; [+1]
+       27 LOADNIL                          R6
+       28 JUMPIFNOT                        R5 ; [+3]
+       29 GETUPVAL                         R7 1
+       30 LOADB                            R8 1
+       31 SETTABLE                         R8 R7 R3
+       32 GETUPVAL                         R7 3
+       33 GETTABLEKS                       R7 R7 K7 ["new"]
+       35 NEWCLOSURE                       R8 P0
+       36 CAPTURE                          UPVAL U4
+       37 CAPTURE                          VAL R5
+       38 CAPTURE                          UPVAL U1
+       39 CAPTURE                          VAL R3
+       40 CAPTURE                          UPVAL U5
+       41 CAPTURE                          VAL R0
+       42 CAPTURE                          VAL R1
+       43 CAPTURE                          VAL R6
+       44 CAPTURE                          VAL R4
+       45 CAPTURE                          VAL R2
+       46 CALL                             R7 1 1
+       47 NAMECALL                         R8 R7 K8 ["await"]
+       49 CALL                             R8 1 -1
+       50 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -75,13 +126,28 @@ MAIN:
        16 GETTABLEKS                       R3 R0 K8 ["Promise"]
        18 CALL                             R2 1 1
        19 GETIMPORT                        R3 K5 [require]
-       21 GETTABLEKS                       R4 R0 K9 ["Src"]
-       23 GETTABLEKS                       R4 R4 K10 ["Components"]
-       25 GETTABLEKS                       R4 R4 K11 ["BlockingDialog"]
-       27 GETTABLEKS                       R4 R4 K11 ["BlockingDialog"]
-       29 CALL                             R3 1 1
-       30 DUPCLOSURE                       R4 K12 [PROTO_3]
-       31 CAPTURE                          VAL R2
-       32 CAPTURE                          VAL R1
-       33 CAPTURE                          VAL R3
-       34 RETURN                           R4 1
+       21 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       23 GETTABLEKS                       R4 R4 K9 ["StudioFoundation"]
+       25 CALL                             R3 1 1
+       26 GETTABLEKS                       R4 R3 K10 ["Util"]
+       28 GETTABLEKS                       R4 R4 K11 ["StudioUri"]
+       30 GETIMPORT                        R5 K5 [require]
+       32 GETTABLEKS                       R6 R0 K12 ["Src"]
+       34 GETTABLEKS                       R6 R6 K13 ["Flags"]
+       36 GETTABLEKS                       R6 R6 K14 ["getFFlagAnimationClipEditorMigrateStyledDialog"]
+       38 CALL                             R5 1 1
+       39 GETIMPORT                        R6 K5 [require]
+       41 GETTABLEKS                       R7 R0 K12 ["Src"]
+       43 GETTABLEKS                       R7 R7 K15 ["Components"]
+       45 GETTABLEKS                       R7 R7 K16 ["BlockingDialog"]
+       47 GETTABLEKS                       R7 R7 K16 ["BlockingDialog"]
+       49 CALL                             R6 1 1
+       50 NEWTABLE                         R7 0 0
+       52 DUPCLOSURE                       R8 K17 [PROTO_3]
+       53 CAPTURE                          VAL R5
+       54 CAPTURE                          VAL R7
+       55 CAPTURE                          VAL R4
+       56 CAPTURE                          VAL R2
+       57 CAPTURE                          VAL R1
+       58 CAPTURE                          VAL R6
+       59 RETURN                           R8 1

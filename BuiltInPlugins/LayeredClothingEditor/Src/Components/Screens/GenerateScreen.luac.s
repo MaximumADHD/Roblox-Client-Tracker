@@ -30,10 +30,10 @@ PROTO_1:
        16 GETTABLEKS                       R5 R5 K6 ["isMeshPartWithSurfaceAppearance"]
        18 MOVE                             R6 R3
        19 CALL                             R5 1 1
-       20 JUMPIFNOT                        R5 ; [+52]
+       20 JUMPIFNOT                        R5 ; [+53]
        21 GETUPVAL                         R6 2
        22 GETTABLEKS                       R6 R6 K7 ["GENERATE_LEGACY_KEY"]
-       24 JUMPIFNOTEQ                      R4 R6 ; [+48]
+       24 JUMPIFNOTEQ                      R4 R6 ; [+49]
        26 GETUPVAL                         R6 3
        27 GETTABLEKS                       R7 R0 K8 ["Plugin"]
        29 MOVE                             R8 R2
@@ -66,12 +66,13 @@ PROTO_1:
        66 GETUPVAL                         R12 5
        67 SETTABLEKS                       R12 R11 K22 ["Url"]
        69 SETTABLEKS                       R11 R10 K13 ["Link"]
-       71 CALL                             R6 4 0
-       72 RETURN                           R0 0
-       73 GETUPVAL                         R6 0
-       74 GETTABLEKS                       R6 R6 K18 ["startGeneration"]
-       76 CALL                             R6 0 0
-       77 RETURN                           R0 0
+       71 LOADK                            R11 K25 ["GenerateScreenConfirmCancel"]
+       72 CALL                             R6 5 0
+       73 RETURN                           R0 0
+       74 GETUPVAL                         R6 0
+       75 GETTABLEKS                       R6 R6 K18 ["startGeneration"]
+       77 CALL                             R6 0 0
+       78 RETURN                           R0 0
 
 PROTO_2:
         0 GETUPVAL                         R2 0
@@ -363,8 +364,9 @@ PROTO_8:
       120 SETTABLEKS                       R8 R7 K20 ["Text"]
       122 DUPCLOSURE                       R8 K29 [PROTO_7]
       123 SETTABLEKS                       R8 R7 K21 ["OnClose"]
-      125 CALL                             R3 4 0
-      126 RETURN                           R0 0
+      125 LOADK                            R8 K30 ["GenerateScreenConfirm"]
+      126 CALL                             R3 5 0
+      127 RETURN                           R0 0
 
 PROTO_9:
         0 GETTABLEKS                       R2 R0 K0 ["props"]

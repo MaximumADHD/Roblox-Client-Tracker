@@ -53,46 +53,69 @@ MAIN:
        90 GETTABLEKS                       R13 R13 K22 ["getFFlagLuaStartPageStudioTestTemplates"]
        92 CALL                             R12 1 1
        93 CALL                             R12 0 1
-       94 JUMPIFNOT                        R12 ; [+13]
-       95 GETTABLEKS                       R14 R2 K23 ["IsLoggedIn"]
-       97 JUMPIFNOT                        R14 ; [+10]
-       98 NAMECALL                         R14 R1 K24 ["HasInternalPermission"]
-      100 CALL                             R14 1 1
-      101 JUMPIFNOT                        R14 ; [+6]
-      102 GETIMPORT                        R13 K5 [require]
-      104 GETTABLEKS                       R14 R5 K25 ["TestTemplatesPage"]
-      106 CALL                             R13 1 1
-      107 JUMP                             ; [+1]
-      108 LOADNIL                          R13
-      109 NEWTABLE                         R14 0 5
-      111 DUPTABLE                         R15 K34 [{["TextKey"] = "PageMenu.Recents", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Recent.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/RecentFilled.png", ["NavIcon"]}]
-      112 SETTABLEKS                       R11 R15 K28 ["PageComponent"]
-      114 GETTABLEKS                       R16 R4 K35 ["ClockSpinReverse"]
-      116 SETTABLEKS                       R16 R15 K33 ["NavIcon"]
-      118 DUPTABLE                         R16 K39 [{["TextKey"] = "PageMenu.Home", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Home.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/HomeFilled.png", ["NavIcon"]}]
-      119 SETTABLEKS                       R7 R16 K28 ["PageComponent"]
-      121 GETTABLEKS                       R17 R4 K40 ["House"]
-      123 SETTABLEKS                       R17 R16 K33 ["NavIcon"]
-      125 DUPTABLE                         R17 K44 [{["TextKey"] = "PageMenu.Experiences", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Experience.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/ExperienceFilled.png", ["NavIcon"]}]
-      126 SETTABLEKS                       R8 R17 K28 ["PageComponent"]
-      128 GETTABLEKS                       R18 R4 K45 ["Folder"]
-      130 SETTABLEKS                       R18 R17 K33 ["NavIcon"]
-      132 DUPTABLE                         R18 K49 [{["TextKey"] = "PageMenu.Templates", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Template.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/TemplateFill.png", ["NavIcon"]}]
-      133 SETTABLEKS                       R9 R18 K28 ["PageComponent"]
-      135 GETTABLEKS                       R19 R4 K50 ["FourRectanglesMasonGrid"]
-      137 SETTABLEKS                       R19 R18 K33 ["NavIcon"]
-      139 DUPTABLE                         R19 K54 [{["TextKey"] = "PageMenu.Archive", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Archive.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/ArchiveFilled.png", ["NavIcon"]}]
-      140 SETTABLEKS                       R10 R19 K28 ["PageComponent"]
-      142 GETTABLEKS                       R20 R4 K55 ["FileBox"]
-      144 SETTABLEKS                       R20 R19 K33 ["NavIcon"]
-      146 SETLIST                          R14 R15 5 [1]
-      148 JUMPIFNOT                        R13 ; [+13]
-      149 DUPTABLE                         R17 K58 [{["TextKey"] = "PageMenu.TestTemplates", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Shared/Ribbon/Dark/Medium/RibbonCodeSnippet.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Shared/Ribbon/Dark/Medium/RibbonCodeSnippet.png", ["NavIcon"]}]
-      150 SETTABLEKS                       R13 R17 K28 ["PageComponent"]
-      152 GETTABLEKS                       R18 R4 K59 ["SquareCode"]
-      154 SETTABLEKS                       R18 R17 K33 ["NavIcon"]
-      156 FASTCALL2                        TABLE_INSERT R14 R17 ; [+4]
-      158 MOVE                             R16 R14
-      159 GETIMPORT                        R15 K62 [table.insert]
-      161 CALL                             R15 2 0
-      162 RETURN                           R14 1
+       94 GETIMPORT                        R13 K5 [require]
+       96 GETTABLEKS                       R14 R0 K6 ["Src"]
+       98 GETTABLEKS                       R14 R14 K21 ["SharedFlags"]
+      100 GETTABLEKS                       R14 R14 K23 ["getFFlagStudioStartPageMcpPermissions"]
+      102 CALL                             R13 1 1
+      103 CALL                             R13 0 1
+      104 GETIMPORT                        R14 K5 [require]
+      106 GETTABLEKS                       R15 R0 K6 ["Src"]
+      108 GETTABLEKS                       R15 R15 K21 ["SharedFlags"]
+      110 GETTABLEKS                       R15 R15 K24 ["getEngineFeatureStudioAssistantPermissionsDefaultGrant"]
+      112 CALL                             R14 1 1
+      113 CALL                             R14 0 1
+      114 JUMPIFNOT                        R12 ; [+13]
+      115 GETTABLEKS                       R16 R2 K25 ["IsLoggedIn"]
+      117 JUMPIFNOT                        R16 ; [+10]
+      118 NAMECALL                         R16 R1 K26 ["HasInternalPermission"]
+      120 CALL                             R16 1 1
+      121 JUMPIFNOT                        R16 ; [+6]
+      122 GETIMPORT                        R15 K5 [require]
+      124 GETTABLEKS                       R16 R5 K27 ["TestTemplatesPage"]
+      126 CALL                             R15 1 1
+      127 JUMP                             ; [+1]
+      128 LOADNIL                          R15
+      129 NEWTABLE                         R16 0 5
+      131 DUPTABLE                         R17 K36 [{["TextKey"] = "PageMenu.Recents", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Recent.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/RecentFilled.png", ["NavIcon"]}]
+      132 SETTABLEKS                       R11 R17 K30 ["PageComponent"]
+      134 GETTABLEKS                       R18 R4 K37 ["ClockSpinReverse"]
+      136 SETTABLEKS                       R18 R17 K35 ["NavIcon"]
+      138 DUPTABLE                         R18 K41 [{["TextKey"] = "PageMenu.Home", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Home.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/HomeFilled.png", ["NavIcon"]}]
+      139 SETTABLEKS                       R7 R18 K30 ["PageComponent"]
+      141 GETTABLEKS                       R19 R4 K42 ["House"]
+      143 SETTABLEKS                       R19 R18 K35 ["NavIcon"]
+      145 DUPTABLE                         R19 K46 [{["TextKey"] = "PageMenu.Experiences", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Experience.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/ExperienceFilled.png", ["NavIcon"]}]
+      146 SETTABLEKS                       R8 R19 K30 ["PageComponent"]
+      148 GETTABLEKS                       R20 R4 K47 ["Folder"]
+      150 SETTABLEKS                       R20 R19 K35 ["NavIcon"]
+      152 DUPTABLE                         R20 K51 [{["TextKey"] = "PageMenu.Templates", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Template.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/TemplateFill.png", ["NavIcon"]}]
+      153 SETTABLEKS                       R9 R20 K30 ["PageComponent"]
+      155 GETTABLEKS                       R21 R4 K52 ["FourRectanglesMasonGrid"]
+      157 SETTABLEKS                       R21 R20 K35 ["NavIcon"]
+      159 DUPTABLE                         R21 K56 [{["TextKey"] = "PageMenu.Archive", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/Archive.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Lua/StartPage/Dark/Large/ArchiveFilled.png", ["NavIcon"]}]
+      160 SETTABLEKS                       R10 R21 K30 ["PageComponent"]
+      162 GETTABLEKS                       R22 R4 K57 ["FileBox"]
+      164 SETTABLEKS                       R22 R21 K35 ["NavIcon"]
+      166 SETLIST                          R16 R17 5 [1]
+      168 JUMPIFNOT                        R15 ; [+13]
+      169 DUPTABLE                         R19 K60 [{["TextKey"] = "PageMenu.TestTemplates", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Shared/Ribbon/Dark/Medium/RibbonCodeSnippet.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Shared/Ribbon/Dark/Medium/RibbonCodeSnippet.png", ["NavIcon"]}]
+      170 SETTABLEKS                       R15 R19 K30 ["PageComponent"]
+      172 GETTABLEKS                       R20 R4 K61 ["SquareCode"]
+      174 SETTABLEKS                       R20 R19 K35 ["NavIcon"]
+      176 FASTCALL2                        TABLE_INSERT R16 R19 ; [+4]
+      178 MOVE                             R18 R16
+      179 GETIMPORT                        R17 K64 [table.insert]
+      181 CALL                             R17 2 0
+      182 JUMPIFNOT                        R13 ; [+15]
+      183 JUMPIFNOT                        R14 ; [+14]
+      184 DUPTABLE                         R19 K67 [{["TextKey"] = "PageMenu.BackgroundAgents", ["PageComponent"], ["Icon"] = "rbxasset://studio_svg_textures/Shared/WidgetIcons/Dark/Large/CommandBar.png", ["ActiveIcon"] = "rbxasset://studio_svg_textures/Shared/WidgetIcons/Dark/Large/CommandBar.png"}]
+      185 GETIMPORT                        R20 K5 [require]
+      187 GETTABLEKS                       R21 R6 K68 ["McpPermissionsPage"]
+      189 CALL                             R20 1 1
+      190 SETTABLEKS                       R20 R19 K30 ["PageComponent"]
+      192 FASTCALL2                        TABLE_INSERT R16 R19 ; [+4]
+      194 MOVE                             R18 R16
+      195 GETIMPORT                        R17 K64 [table.insert]
+      197 CALL                             R17 2 0
+      198 RETURN                           R16 1

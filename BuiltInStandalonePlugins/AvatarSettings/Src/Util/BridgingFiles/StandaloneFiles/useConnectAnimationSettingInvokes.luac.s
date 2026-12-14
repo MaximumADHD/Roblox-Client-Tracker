@@ -56,29 +56,23 @@ PROTO_0:
        75 CALL                             R3 3 0
        76 GETUPVAL                         R3 2
        77 MOVE                             R4 R1
-       78 GETTABLEKS                       R5 R2 K13 ["animationClipsIdleAlt2Setting"]
+       78 GETTABLEKS                       R5 R2 K13 ["animationClipsSwimSetting"]
        80 GETUPVAL                         R6 1
-       81 GETTABLEKS                       R6 R6 K13 ["animationClipsIdleAlt2Setting"]
+       81 GETTABLEKS                       R6 R6 K13 ["animationClipsSwimSetting"]
        83 CALL                             R3 3 0
        84 GETUPVAL                         R3 2
        85 MOVE                             R4 R1
-       86 GETTABLEKS                       R5 R2 K14 ["animationClipsSwimSetting"]
+       86 GETTABLEKS                       R5 R2 K14 ["animationClipsSwimIdleSetting"]
        88 GETUPVAL                         R6 1
-       89 GETTABLEKS                       R6 R6 K14 ["animationClipsSwimSetting"]
+       89 GETTABLEKS                       R6 R6 K14 ["animationClipsSwimIdleSetting"]
        91 CALL                             R3 3 0
        92 GETUPVAL                         R3 2
        93 MOVE                             R4 R1
-       94 GETTABLEKS                       R5 R2 K15 ["animationClipsSwimIdleSetting"]
+       94 GETTABLEKS                       R5 R2 K15 ["animationClipsClimbSetting"]
        96 GETUPVAL                         R6 1
-       97 GETTABLEKS                       R6 R6 K15 ["animationClipsSwimIdleSetting"]
+       97 GETTABLEKS                       R6 R6 K15 ["animationClipsClimbSetting"]
        99 CALL                             R3 3 0
-      100 GETUPVAL                         R3 2
-      101 MOVE                             R4 R1
-      102 GETTABLEKS                       R5 R2 K16 ["animationClipsClimbSetting"]
-      104 GETUPVAL                         R6 1
-      105 GETTABLEKS                       R6 R6 K16 ["animationClipsClimbSetting"]
-      107 CALL                             R3 3 0
-      108 RETURN                           R0 0
+      100 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

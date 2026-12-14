@@ -327,7 +327,7 @@ PROTO_11:
       329 GETUPVAL                         R27 14
       330 GETTABLEKS                       R27 R27 K90 ["Enums"]
       332 GETTABLEKS                       R27 R27 K93 ["PopoverSide"]
-      334 GETTABLEKS                       R27 R27 K94 ["Bottom"]
+      334 GETTABLEKS                       R27 R27 K94 ["Left"]
       336 SETTABLEKS                       R27 R26 K82 ["side"]
       338 NAMECALL                         R27 R19 K30 ["getNextOrder"]
       340 CALL                             R27 1 1

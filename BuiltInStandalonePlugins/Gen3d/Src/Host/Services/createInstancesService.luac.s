@@ -28,44 +28,53 @@ PROTO_1:
        13 RETURN                           R0 0
 
 PROTO_2:
-        0 NAMECALL                         R1 R0 K0 ["GetDebugId"]
-        2 CALL                             R1 1 1
-        3 GETUPVAL                         R3 0
-        4 GETTABLE                         R2 R3 R1
-        5 JUMPIFNOT                        R2 ; [+1]
-        6 RETURN                           R1 1
-        7 GETUPVAL                         R2 0
-        8 SETTABLE                         R0 R2 R1
-        9 GETUPVAL                         R2 1
-       10 GETTABLEKS                       R3 R0 K1 ["Destroying"]
-       12 NEWCLOSURE                       R5 P0
-       13 CAPTURE                          VAL R1
-       14 CAPTURE                          UPVAL U0
-       15 CAPTURE                          UPVAL U1
-       16 NAMECALL                         R3 R3 K2 ["Connect"]
-       18 CALL                             R3 2 1
-       19 SETTABLE                         R3 R2 R1
-       20 RETURN                           R1 1
+        0 LOADK                            R3 K0 ["RBX_Gen3dTextureTargetId"]
+        1 NAMECALL                         R1 R0 K1 ["GetAttribute"]
+        3 CALL                             R1 2 1
+        4 FASTCALL1                        TYPEOF R1 ; [+3]
+        5 MOVE                             R4 R1
+        6 GETIMPORT                        R3 K3 [typeof]
+        8 CALL                             R3 1 1
+        9 JUMPIFNOTEQKS                    R3 K4 ["string"] ; [+5]
+       11 JUMPIFEQKS                       R1 K5 [""] ; [+3]
+       13 MOVE                             R2 R1
+       14 JUMP                             ; [+3]
+       15 NAMECALL                         R2 R0 K6 ["GetDebugId"]
+       17 CALL                             R2 1 1
+       18 GETUPVAL                         R4 0
+       19 GETTABLE                         R3 R4 R2
+       20 JUMPIFNOTEQ                      R3 R0 ; [+2]
+       22 RETURN                           R2 1
+       23 JUMPIFNOT                        R3 ; [+12]
+       24 GETUPVAL                         R4 0
+       25 LOADNIL                          R5
+       26 SETTABLE                         R5 R4 R2
+       27 GETUPVAL                         R5 1
+       28 GETTABLE                         R4 R5 R2
+       29 JUMPIFNOT                        R4 ; [+6]
+       30 NAMECALL                         R5 R4 K7 ["Disconnect"]
+       32 CALL                             R5 1 0
+       33 GETUPVAL                         R5 1
+       34 LOADNIL                          R6
+       35 SETTABLE                         R6 R5 R2
+       36 GETUPVAL                         R4 0
+       37 SETTABLE                         R0 R4 R2
+       38 GETUPVAL                         R4 1
+       39 GETTABLEKS                       R5 R0 K8 ["Destroying"]
+       41 NEWCLOSURE                       R7 P0
+       42 CAPTURE                          VAL R2
+       43 CAPTURE                          UPVAL U0
+       44 CAPTURE                          UPVAL U1
+       45 NAMECALL                         R5 R5 K9 ["Connect"]
+       47 CALL                             R5 2 1
+       48 SETTABLE                         R5 R4 R2
+       49 RETURN                           R2 1
 
 PROTO_3:
-        0 NAMECALL                         R1 R0 K0 ["GetDebugId"]
+        0 GETUPVAL                         R1 0
+        1 MOVE                             R2 R0
         2 CALL                             R1 1 1
-        3 GETUPVAL                         R3 0
-        4 GETTABLE                         R2 R3 R1
-        5 JUMPIFNOT                        R2 ; [+1]
-        6 RETURN                           R1 1
-        7 GETUPVAL                         R2 0
-        8 SETTABLE                         R0 R2 R1
-        9 GETUPVAL                         R2 1
-       10 GETTABLEKS                       R3 R0 K1 ["Destroying"]
-       12 NEWCLOSURE                       R5 P0
-       13 CAPTURE                          VAL R1
-       14 CAPTURE                          UPVAL U0
-       15 CAPTURE                          UPVAL U1
-       16 NAMECALL                         R3 R3 K2 ["Connect"]
-       18 CALL                             R3 2 1
-       19 SETTABLE                         R3 R2 R1
-       20 RETURN                           R1 1
+        3 RETURN                           R1 1
 
 PROTO_4:
         0 GETUPVAL                         R2 0
@@ -122,21 +131,20 @@ PROTO_6:
         9 CAPTURE                          VAL R1
        10 DUPTABLE                         R4 K2 [{"getUniqueId", "getInstanceFromUniqueId"}]
        11 NEWCLOSURE                       R5 P2
-       12 CAPTURE                          VAL R0
-       13 CAPTURE                          VAL R1
-       14 SETTABLEKS                       R5 R4 K0 ["getUniqueId"]
-       16 NEWCLOSURE                       R5 P3
-       17 CAPTURE                          VAL R0
-       18 CAPTURE                          VAL R1
-       19 SETTABLEKS                       R5 R4 K1 ["getInstanceFromUniqueId"]
-       21 NEWCLOSURE                       R5 P4
-       22 CAPTURE                          VAL R1
-       23 CAPTURE                          VAL R0
-       24 MOVE                             R6 R4
-       25 DUPTABLE                         R7 K5 [{"register", "destroy"}]
-       26 SETTABLEKS                       R3 R7 K3 ["register"]
-       28 SETTABLEKS                       R5 R7 K4 ["destroy"]
-       30 RETURN                           R6 2
+       12 CAPTURE                          VAL R3
+       13 SETTABLEKS                       R5 R4 K0 ["getUniqueId"]
+       15 NEWCLOSURE                       R5 P3
+       16 CAPTURE                          VAL R0
+       17 CAPTURE                          VAL R1
+       18 SETTABLEKS                       R5 R4 K1 ["getInstanceFromUniqueId"]
+       20 NEWCLOSURE                       R5 P4
+       21 CAPTURE                          VAL R1
+       22 CAPTURE                          VAL R0
+       23 MOVE                             R6 R4
+       24 DUPTABLE                         R7 K5 [{"register", "destroy"}]
+       25 SETTABLEKS                       R3 R7 K3 ["register"]
+       27 SETTABLEKS                       R5 R7 K4 ["destroy"]
+       29 RETURN                           R6 2
 
 MAIN:
         0 PREPVARARGS                      0

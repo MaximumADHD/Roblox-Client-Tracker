@@ -129,132 +129,156 @@ PROTO_7:
        49 CAPTURE                          VAL R0
        50 GETUPVAL                         R11 6
        51 CALL                             R11 0 1
-       52 JUMPIFNOT                        R11 ; [+107]
+       52 JUMPIFNOT                        R11 ; [+126]
        53 GETTABLEKS                       R11 R2 K9 ["UseTerrainSlots"]
-       55 JUMPIFNOT                        R11 ; [+104]
+       55 JUMPIFNOT                        R11 ; [+123]
        56 GETUPVAL                         R11 1
        57 GETTABLEKS                       R11 R11 K10 ["createElement"]
        59 GETUPVAL                         R12 7
-       60 DUPTABLE                         R13 K16 [{["AutomaticSize"], ["Layout"], ["Size"], ["Spacing"] = 4}]
-       61 GETIMPORT                        R14 K19 [Enum.AutomaticSize.Y]
-       63 SETTABLEKS                       R14 R13 K11 ["AutomaticSize"]
-       65 GETIMPORT                        R14 K22 [Enum.FillDirection.Vertical]
-       67 SETTABLEKS                       R14 R13 K12 ["Layout"]
-       69 GETIMPORT                        R14 K25 [UDim2.fromScale]
-       71 LOADN                            R15 1
-       72 LOADN                            R16 0
-       73 CALL                             R14 2 1
-       74 SETTABLEKS                       R14 R13 K13 ["Size"]
-       76 DUPTABLE                         R14 K28 [{"Search", "Grid"}]
-       77 GETUPVAL                         R15 1
-       78 GETTABLEKS                       R15 R15 K10 ["createElement"]
-       80 GETUPVAL                         R16 8
-       81 DUPTABLE                         R17 K31 [{"OnTextChanged", "Size", "Text"}]
-       82 SETTABLEKS                       R5 R17 K29 ["OnTextChanged"]
-       84 GETIMPORT                        R18 K33 [UDim2.new]
-       86 LOADN                            R19 1
-       87 LOADN                            R20 0
-       88 LOADN                            R21 0
-       89 LOADN                            R22 24
-       90 CALL                             R18 4 1
-       91 SETTABLEKS                       R18 R17 K13 ["Size"]
-       93 SETTABLEKS                       R4 R17 K30 ["Text"]
-       95 CALL                             R15 2 1
-       96 SETTABLEKS                       R15 R14 K26 ["Search"]
-       98 GETUPVAL                         R15 1
-       99 GETTABLEKS                       R15 R15 K10 ["createElement"]
-      101 GETUPVAL                         R16 9
-      102 DUPTABLE                         R17 K45 [{["AutomaticSize"], ["CustomPreviews"], ["GridItemSize"], ["InitialDistance"], ["Items"], ["OnClick"], ["OnRenderItemChildren"], ["ScrollingDirection"], ["SelectedItemId"], ["ShowGridLabels"] = True, ["Size"], ["ViewType"]}]
-      103 GETIMPORT                        R18 K19 [Enum.AutomaticSize.Y]
-      105 SETTABLEKS                       R18 R17 K11 ["AutomaticSize"]
-      107 NEWTABLE                         R18 2 0
-      109 GETIMPORT                        R19 K48 [Enum.Material.Air]
-      111 GETUPVAL                         R20 10
-      112 SETTABLE                         R20 R18 R19
-      113 GETIMPORT                        R19 K50 [Enum.Material.Water]
-      115 GETUPVAL                         R20 11
-      116 SETTABLE                         R20 R18 R19
-      117 SETTABLEKS                       R18 R17 K34 ["CustomPreviews"]
-      119 GETTABLEKS                       R18 R1 K35 ["GridItemSize"]
-      121 SETTABLEKS                       R18 R17 K35 ["GridItemSize"]
-      123 GETTABLEKS                       R18 R1 K36 ["InitialDistance"]
-      125 SETTABLEKS                       R18 R17 K36 ["InitialDistance"]
-      127 SETTABLEKS                       R8 R17 K37 ["Items"]
-      129 NEWCLOSURE                       R18 P3
-      130 CAPTURE                          VAL R7
-      131 SETTABLEKS                       R18 R17 K38 ["OnClick"]
-      133 DUPCLOSURE                       R18 K51 [PROTO_6]
-      134 CAPTURE                          UPVAL U1
-      135 SETTABLEKS                       R18 R17 K39 ["OnRenderItemChildren"]
-      137 GETIMPORT                        R18 K52 [Enum.ScrollingDirection.Y]
-      139 SETTABLEKS                       R18 R17 K40 ["ScrollingDirection"]
-      141 SETTABLEKS                       R6 R17 K41 ["SelectedItemId"]
-      143 GETIMPORT                        R18 K25 [UDim2.fromScale]
-      145 LOADN                            R19 1
-      146 LOADN                            R20 0
-      147 CALL                             R18 2 1
-      148 SETTABLEKS                       R18 R17 K13 ["Size"]
-      150 GETUPVAL                         R18 12
-      151 GETTABLEKS                       R18 R18 K27 ["Grid"]
-      153 SETTABLEKS                       R18 R17 K44 ["ViewType"]
-      155 CALL                             R15 2 1
-      156 SETTABLEKS                       R15 R14 K27 ["Grid"]
-      158 CALL                             R11 3 -1
-      159 RETURN                           R11 -1
-      160 GETUPVAL                         R11 1
-      161 GETTABLEKS                       R11 R11 K10 ["createElement"]
-      163 GETUPVAL                         R12 7
-      164 DUPTABLE                         R13 K54 [{"AutomaticSize", "Layout", "Size", "VerticalAlignment"}]
-      165 GETIMPORT                        R14 K19 [Enum.AutomaticSize.Y]
-      167 SETTABLEKS                       R14 R13 K11 ["AutomaticSize"]
-      169 GETIMPORT                        R14 K56 [Enum.FillDirection.Horizontal]
-      171 SETTABLEKS                       R14 R13 K12 ["Layout"]
-      173 GETIMPORT                        R14 K25 [UDim2.fromScale]
-      175 LOADN                            R15 1
-      176 LOADN                            R16 0
-      177 CALL                             R14 2 1
-      178 SETTABLEKS                       R14 R13 K13 ["Size"]
-      180 GETIMPORT                        R14 K58 [Enum.VerticalAlignment.Top]
-      182 SETTABLEKS                       R14 R13 K53 ["VerticalAlignment"]
-      184 DUPTABLE                         R14 K59 [{"Grid"}]
-      185 GETUPVAL                         R15 1
-      186 GETTABLEKS                       R15 R15 K10 ["createElement"]
-      188 GETUPVAL                         R16 9
-      189 DUPTABLE                         R17 K61 [{["AutomaticSize"], ["CustomPreviews"], ["GridItemSize"], ["InitialDistance"], ["OnClick"], ["Items"], ["ScrollingDirection"], ["SelectedItemId"], ["ShowGridLabels"] = False, ["Size"], ["ViewType"]}]
-      190 GETIMPORT                        R18 K19 [Enum.AutomaticSize.Y]
-      192 SETTABLEKS                       R18 R17 K11 ["AutomaticSize"]
-      194 NEWTABLE                         R18 2 0
-      196 GETIMPORT                        R19 K48 [Enum.Material.Air]
-      198 GETUPVAL                         R20 10
-      199 SETTABLE                         R20 R18 R19
-      200 GETIMPORT                        R19 K50 [Enum.Material.Water]
-      202 GETUPVAL                         R20 11
-      203 SETTABLE                         R20 R18 R19
-      204 SETTABLEKS                       R18 R17 K34 ["CustomPreviews"]
-      206 GETTABLEKS                       R18 R1 K35 ["GridItemSize"]
-      208 SETTABLEKS                       R18 R17 K35 ["GridItemSize"]
-      210 GETTABLEKS                       R18 R1 K36 ["InitialDistance"]
-      212 SETTABLEKS                       R18 R17 K36 ["InitialDistance"]
-      214 SETTABLEKS                       R10 R17 K38 ["OnClick"]
-      216 SETTABLEKS                       R9 R17 K37 ["Items"]
-      218 GETIMPORT                        R18 K52 [Enum.ScrollingDirection.Y]
-      220 SETTABLEKS                       R18 R17 K40 ["ScrollingDirection"]
-      222 GETUPVAL                         R18 13
-      223 GETTABLEKS                       R19 R0 K62 ["Value"]
-      225 CALL                             R18 1 1
-      226 SETTABLEKS                       R18 R17 K41 ["SelectedItemId"]
-      228 GETIMPORT                        R18 K25 [UDim2.fromScale]
-      230 LOADN                            R19 1
-      231 LOADN                            R20 0
-      232 CALL                             R18 2 1
-      233 SETTABLEKS                       R18 R17 K13 ["Size"]
-      235 GETUPVAL                         R18 12
-      236 GETTABLEKS                       R18 R18 K27 ["Grid"]
-      238 SETTABLEKS                       R18 R17 K44 ["ViewType"]
-      240 CALL                             R15 2 1
-      241 SETTABLEKS                       R15 R14 K27 ["Grid"]
-      243 CALL                             R11 3 -1
-      244 RETURN                           R11 -1
+       60 NEWTABLE                         R13 8 0
+       62 GETUPVAL                         R14 1
+       63 GETTABLEKS                       R14 R14 K11 ["Tag"]
+       65 GETTABLEKS                       R16 R2 K12 ["TestId"]
+       67 JUMPIFNOT                        R16 ; [+7]
+       68 LOADK                            R15 K13 ["data-testid=%*"]
+       69 GETTABLEKS                       R17 R2 K12 ["TestId"]
+       71 NAMECALL                         R15 R15 K14 ["format"]
+       73 CALL                             R15 2 1
+       74 JUMP                             ; [+1]
+       75 LOADNIL                          R15
+       76 SETTABLE                         R15 R13 R14
+       77 GETIMPORT                        R14 K18 [Enum.AutomaticSize.Y]
+       79 SETTABLEKS                       R14 R13 K16 ["AutomaticSize"]
+       81 GETIMPORT                        R14 K21 [Enum.FillDirection.Vertical]
+       83 SETTABLEKS                       R14 R13 K22 ["Layout"]
+       85 GETIMPORT                        R14 K25 [UDim2.fromScale]
+       87 LOADN                            R15 1
+       88 LOADN                            R16 0
+       89 CALL                             R14 2 1
+       90 SETTABLEKS                       R14 R13 K26 ["Size"]
+       92 LOADN                            R14 4
+       93 SETTABLEKS                       R14 R13 K27 ["Spacing"]
+       95 DUPTABLE                         R14 K30 [{"Search", "Grid"}]
+       96 GETUPVAL                         R15 1
+       97 GETTABLEKS                       R15 R15 K10 ["createElement"]
+       99 GETUPVAL                         R16 8
+      100 DUPTABLE                         R17 K33 [{"OnTextChanged", "Size", "Text"}]
+      101 SETTABLEKS                       R5 R17 K31 ["OnTextChanged"]
+      103 GETIMPORT                        R18 K35 [UDim2.new]
+      105 LOADN                            R19 1
+      106 LOADN                            R20 0
+      107 LOADN                            R21 0
+      108 LOADN                            R22 24
+      109 CALL                             R18 4 1
+      110 SETTABLEKS                       R18 R17 K26 ["Size"]
+      112 SETTABLEKS                       R4 R17 K32 ["Text"]
+      114 CALL                             R15 2 1
+      115 SETTABLEKS                       R15 R14 K28 ["Search"]
+      117 GETUPVAL                         R15 1
+      118 GETTABLEKS                       R15 R15 K10 ["createElement"]
+      120 GETUPVAL                         R16 9
+      121 DUPTABLE                         R17 K47 [{["AutomaticSize"], ["CustomPreviews"], ["GridItemSize"], ["InitialDistance"], ["Items"], ["OnClick"], ["OnRenderItemChildren"], ["ScrollingDirection"], ["SelectedItemId"], ["ShowGridLabels"] = True, ["Size"], ["ViewType"]}]
+      122 GETIMPORT                        R18 K18 [Enum.AutomaticSize.Y]
+      124 SETTABLEKS                       R18 R17 K16 ["AutomaticSize"]
+      126 NEWTABLE                         R18 2 0
+      128 GETIMPORT                        R19 K50 [Enum.Material.Air]
+      130 GETUPVAL                         R20 10
+      131 SETTABLE                         R20 R18 R19
+      132 GETIMPORT                        R19 K52 [Enum.Material.Water]
+      134 GETUPVAL                         R20 11
+      135 SETTABLE                         R20 R18 R19
+      136 SETTABLEKS                       R18 R17 K36 ["CustomPreviews"]
+      138 GETTABLEKS                       R18 R1 K37 ["GridItemSize"]
+      140 SETTABLEKS                       R18 R17 K37 ["GridItemSize"]
+      142 GETTABLEKS                       R18 R1 K38 ["InitialDistance"]
+      144 SETTABLEKS                       R18 R17 K38 ["InitialDistance"]
+      146 SETTABLEKS                       R8 R17 K39 ["Items"]
+      148 NEWCLOSURE                       R18 P3
+      149 CAPTURE                          VAL R7
+      150 SETTABLEKS                       R18 R17 K40 ["OnClick"]
+      152 DUPCLOSURE                       R18 K53 [PROTO_6]
+      153 CAPTURE                          UPVAL U1
+      154 SETTABLEKS                       R18 R17 K41 ["OnRenderItemChildren"]
+      156 GETIMPORT                        R18 K54 [Enum.ScrollingDirection.Y]
+      158 SETTABLEKS                       R18 R17 K42 ["ScrollingDirection"]
+      160 SETTABLEKS                       R6 R17 K43 ["SelectedItemId"]
+      162 GETIMPORT                        R18 K25 [UDim2.fromScale]
+      164 LOADN                            R19 1
+      165 LOADN                            R20 0
+      166 CALL                             R18 2 1
+      167 SETTABLEKS                       R18 R17 K26 ["Size"]
+      169 GETUPVAL                         R18 12
+      170 GETTABLEKS                       R18 R18 K29 ["Grid"]
+      172 SETTABLEKS                       R18 R17 K46 ["ViewType"]
+      174 CALL                             R15 2 1
+      175 SETTABLEKS                       R15 R14 K29 ["Grid"]
+      177 CALL                             R11 3 -1
+      178 RETURN                           R11 -1
+      179 GETUPVAL                         R11 1
+      180 GETTABLEKS                       R11 R11 K10 ["createElement"]
+      182 GETUPVAL                         R12 7
+      183 NEWTABLE                         R13 8 0
+      185 GETUPVAL                         R14 1
+      186 GETTABLEKS                       R14 R14 K11 ["Tag"]
+      188 GETTABLEKS                       R16 R2 K12 ["TestId"]
+      190 JUMPIFNOT                        R16 ; [+7]
+      191 LOADK                            R15 K13 ["data-testid=%*"]
+      192 GETTABLEKS                       R17 R2 K12 ["TestId"]
+      194 NAMECALL                         R15 R15 K14 ["format"]
+      196 CALL                             R15 2 1
+      197 JUMP                             ; [+1]
+      198 LOADNIL                          R15
+      199 SETTABLE                         R15 R13 R14
+      200 GETIMPORT                        R14 K18 [Enum.AutomaticSize.Y]
+      202 SETTABLEKS                       R14 R13 K16 ["AutomaticSize"]
+      204 GETIMPORT                        R14 K56 [Enum.FillDirection.Horizontal]
+      206 SETTABLEKS                       R14 R13 K22 ["Layout"]
+      208 GETIMPORT                        R14 K25 [UDim2.fromScale]
+      210 LOADN                            R15 1
+      211 LOADN                            R16 0
+      212 CALL                             R14 2 1
+      213 SETTABLEKS                       R14 R13 K26 ["Size"]
+      215 GETIMPORT                        R14 K59 [Enum.VerticalAlignment.Top]
+      217 SETTABLEKS                       R14 R13 K57 ["VerticalAlignment"]
+      219 DUPTABLE                         R14 K60 [{"Grid"}]
+      220 GETUPVAL                         R15 1
+      221 GETTABLEKS                       R15 R15 K10 ["createElement"]
+      223 GETUPVAL                         R16 9
+      224 DUPTABLE                         R17 K62 [{["AutomaticSize"], ["CustomPreviews"], ["GridItemSize"], ["InitialDistance"], ["OnClick"], ["Items"], ["ScrollingDirection"], ["SelectedItemId"], ["ShowGridLabels"] = False, ["Size"], ["ViewType"]}]
+      225 GETIMPORT                        R18 K18 [Enum.AutomaticSize.Y]
+      227 SETTABLEKS                       R18 R17 K16 ["AutomaticSize"]
+      229 NEWTABLE                         R18 2 0
+      231 GETIMPORT                        R19 K50 [Enum.Material.Air]
+      233 GETUPVAL                         R20 10
+      234 SETTABLE                         R20 R18 R19
+      235 GETIMPORT                        R19 K52 [Enum.Material.Water]
+      237 GETUPVAL                         R20 11
+      238 SETTABLE                         R20 R18 R19
+      239 SETTABLEKS                       R18 R17 K36 ["CustomPreviews"]
+      241 GETTABLEKS                       R18 R1 K37 ["GridItemSize"]
+      243 SETTABLEKS                       R18 R17 K37 ["GridItemSize"]
+      245 GETTABLEKS                       R18 R1 K38 ["InitialDistance"]
+      247 SETTABLEKS                       R18 R17 K38 ["InitialDistance"]
+      249 SETTABLEKS                       R10 R17 K40 ["OnClick"]
+      251 SETTABLEKS                       R9 R17 K39 ["Items"]
+      253 GETIMPORT                        R18 K54 [Enum.ScrollingDirection.Y]
+      255 SETTABLEKS                       R18 R17 K42 ["ScrollingDirection"]
+      257 GETUPVAL                         R18 13
+      258 GETTABLEKS                       R19 R0 K63 ["Value"]
+      260 CALL                             R18 1 1
+      261 SETTABLEKS                       R18 R17 K43 ["SelectedItemId"]
+      263 GETIMPORT                        R18 K25 [UDim2.fromScale]
+      265 LOADN                            R19 1
+      266 LOADN                            R20 0
+      267 CALL                             R18 2 1
+      268 SETTABLEKS                       R18 R17 K26 ["Size"]
+      270 GETUPVAL                         R18 12
+      271 GETTABLEKS                       R18 R18 K29 ["Grid"]
+      273 SETTABLEKS                       R18 R17 K46 ["ViewType"]
+      275 CALL                             R15 2 1
+      276 SETTABLEKS                       R15 R14 K29 ["Grid"]
+      278 CALL                             R11 3 -1
+      279 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

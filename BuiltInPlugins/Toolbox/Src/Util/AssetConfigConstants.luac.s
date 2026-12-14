@@ -207,630 +207,623 @@ MAIN:
        16 GETTABLEKS                       R2 R0 K7 ["Src"]
        18 GETTABLEKS                       R2 R2 K8 ["Util"]
        20 GETIMPORT                        R3 K4 [require]
-       22 GETTABLEKS                       R4 R2 K9 ["SharedFlags"]
-       24 GETTABLEKS                       R4 R4 K10 ["getFFlagEnableUGCBundleUploadBodyScale"]
-       26 CALL                             R3 1 1
-       27 GETIMPORT                        R4 K4 [require]
-       29 GETTABLEKS                       R5 R0 K7 ["Src"]
-       31 GETTABLEKS                       R5 R5 K11 ["Flags"]
-       33 GETTABLEKS                       R5 R5 K12 ["getFFlagEnableAvatarBackgroundCatalogAsset"]
-       35 CALL                             R4 1 1
-       36 GETIMPORT                        R5 K4 [require]
-       38 GETTABLEKS                       R6 R0 K7 ["Src"]
-       40 GETTABLEKS                       R6 R6 K11 ["Flags"]
-       42 GETTABLEKS                       R6 R6 K13 ["getFFlagUsePublishMarketplaceActionType"]
-       44 CALL                             R5 1 1
-       45 GETIMPORT                        R6 K4 [require]
-       47 GETTABLEKS                       R7 R0 K7 ["Src"]
-       49 GETTABLEKS                       R7 R7 K11 ["Flags"]
-       51 GETTABLEKS                       R7 R7 K14 ["getFFlagToolboxRemoveLegacyCatalogUpload"]
-       53 CALL                             R6 1 1
-       54 GETIMPORT                        R7 K4 [require]
-       56 GETTABLEKS                       R8 R0 K7 ["Src"]
-       58 GETTABLEKS                       R8 R8 K11 ["Flags"]
-       60 GETTABLEKS                       R8 R8 K15 ["getFFlagToolboxEnableExtendedVersioning"]
-       62 CALL                             R7 1 1
-       63 GETIMPORT                        R8 K4 [require]
-       65 GETTABLEKS                       R9 R2 K16 ["convertArrayToTable"]
-       67 CALL                             R8 1 1
-       68 NEWTABLE                         R9 64 0
-       70 LOADN                            R10 1100
-       71 SETTABLEKS                       R10 R9 K17 ["WIDTH"]
-       73 LOADN                            R10 860
-       74 SETTABLEKS                       R10 R9 K18 ["HEIGHT"]
-       76 LOADN                            R10 900
-       77 SETTABLEKS                       R10 R9 K19 ["MIN_WIDTH"]
-       79 LOADN                            R10 500
-       80 SETTABLEKS                       R10 R9 K20 ["MIN_HEIGHT"]
-       82 LOADK                            R10 K21 ["https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use"]
-       83 SETTABLEKS                       R10 R9 K22 ["TERM_OF_USE_URL"]
-       85 LOADK                            R10 K23 ["https://www.roblox.com/my/account#!/info"]
-       86 SETTABLEKS                       R10 R9 K24 ["ACCOUNT_SETTING_URL"]
-       88 LOADN                            R10 50
-       89 SETTABLEKS                       R10 R9 K25 ["NAME_CHARACTER_LIMIT"]
-       91 LOADN                            R10 1000
-       92 SETTABLEKS                       R10 R9 K26 ["DESCRIPTION_CHARACTER_LIMIT"]
-       94 LOADN                            R10 500
-       95 SETTABLEKS                       R10 R9 K27 ["PACKAGE_NOTE_CHARACTER_LIMIT"]
-       97 LOADK                            R10 K28 ["Rejected"]
-       98 SETTABLEKS                       R10 R9 K29 ["MODERATION_STATE_REJECTED"]
-      100 LOADN                            R10 180
-      101 SETTABLEKS                       R10 R9 K30 ["TITLE_GUTTER_WIDTH"]
-      103 GETIMPORT                        R10 K33 [UDim2.fromOffset]
-      105 LOADN                            R11 150
-      106 LOADN                            R12 200
-      107 CALL                             R10 2 1
-      108 SETTABLEKS                       R10 R9 K34 ["OverrideAssetItemSize"]
-      110 MOVE                             R10 R8
-      111 NEWTABLE                         R11 0 3
-      113 LOADK                            R12 K35 ["ImagePicker"]
-      114 LOADK                            R13 K36 ["Thumbnail"]
-      115 LOADK                            R14 K37 ["ModelPreview"]
-      116 SETLIST                          R11 R12 3 [1]
-      118 CALL                             R10 1 1
-      119 SETTABLEKS                       R10 R9 K38 ["PreviewTypes"]
-      121 MOVE                             R10 R8
-      122 NEWTABLE                         R11 0 5
-      124 LOADK                            R12 K39 ["Sales"]
-      125 LOADK                            R13 K40 ["General"]
-      126 LOADK                            R14 K41 ["Versions"]
-      127 LOADK                            R15 K42 ["Override"]
-      128 LOADK                            R16 K43 ["Permissions"]
-      129 SETLIST                          R11 R12 5 [1]
-      131 CALL                             R10 1 1
-      132 SETTABLEKS                       R10 R9 K44 ["SIDE_TABS"]
-      134 MOVE                             R10 R8
-      135 NEWTABLE                         R11 0 3
-      137 LOADK                            R12 K45 ["Title"]
-      138 LOADK                            R13 K46 ["Description"]
-      139 LOADK                            R14 K47 ["Price"]
-      140 SETLIST                          R11 R12 3 [1]
-      142 CALL                             R10 1 1
-      143 SETTABLEKS                       R10 R9 K48 ["FIELD_NAMES"]
-      145 NEWTABLE                         R10 0 14
-      147 DUPTABLE                         R11 K50 [{"name"}]
-      148 GETIMPORT                        R12 K54 [Enum.Genre.All]
-      150 GETTABLEKS                       R12 R12 K55 ["Name"]
-      152 SETTABLEKS                       R12 R11 K49 ["name"]
-      154 DUPTABLE                         R12 K50 [{"name"}]
-      155 GETIMPORT                        R13 K57 [Enum.Genre.TownAndCity]
-      157 GETTABLEKS                       R13 R13 K55 ["Name"]
-      159 SETTABLEKS                       R13 R12 K49 ["name"]
-      161 DUPTABLE                         R13 K50 [{"name"}]
-      162 GETIMPORT                        R14 K59 [Enum.Genre.Fantasy]
-      164 GETTABLEKS                       R14 R14 K55 ["Name"]
-      166 SETTABLEKS                       R14 R13 K49 ["name"]
-      168 DUPTABLE                         R14 K50 [{"name"}]
-      169 GETIMPORT                        R15 K61 [Enum.Genre.SciFi]
-      171 GETTABLEKS                       R15 R15 K55 ["Name"]
-      173 SETTABLEKS                       R15 R14 K49 ["name"]
-      175 DUPTABLE                         R15 K50 [{"name"}]
-      176 GETIMPORT                        R16 K63 [Enum.Genre.Ninja]
-      178 GETTABLEKS                       R16 R16 K55 ["Name"]
-      180 SETTABLEKS                       R16 R15 K49 ["name"]
-      182 DUPTABLE                         R16 K50 [{"name"}]
-      183 GETIMPORT                        R17 K65 [Enum.Genre.Scary]
-      185 GETTABLEKS                       R17 R17 K55 ["Name"]
-      187 SETTABLEKS                       R17 R16 K49 ["name"]
-      189 DUPTABLE                         R17 K50 [{"name"}]
-      190 GETIMPORT                        R18 K67 [Enum.Genre.Pirate]
-      192 GETTABLEKS                       R18 R18 K55 ["Name"]
-      194 SETTABLEKS                       R18 R17 K49 ["name"]
-      196 DUPTABLE                         R18 K50 [{"name"}]
-      197 GETIMPORT                        R19 K69 [Enum.Genre.Adventure]
-      199 GETTABLEKS                       R19 R19 K55 ["Name"]
-      201 SETTABLEKS                       R19 R18 K49 ["name"]
-      203 DUPTABLE                         R19 K50 [{"name"}]
-      204 GETIMPORT                        R20 K71 [Enum.Genre.Sports]
-      206 GETTABLEKS                       R20 R20 K55 ["Name"]
-      208 SETTABLEKS                       R20 R19 K49 ["name"]
-      210 DUPTABLE                         R20 K50 [{"name"}]
-      211 GETIMPORT                        R21 K73 [Enum.Genre.Funny]
-      213 GETTABLEKS                       R21 R21 K55 ["Name"]
-      215 SETTABLEKS                       R21 R20 K49 ["name"]
-      217 DUPTABLE                         R21 K50 [{"name"}]
-      218 GETIMPORT                        R22 K75 [Enum.Genre.WildWest]
-      220 GETTABLEKS                       R22 R22 K55 ["Name"]
-      222 SETTABLEKS                       R22 R21 K49 ["name"]
-      224 DUPTABLE                         R22 K50 [{"name"}]
-      225 GETIMPORT                        R23 K77 [Enum.Genre.War]
-      227 GETTABLEKS                       R23 R23 K55 ["Name"]
-      229 SETTABLEKS                       R23 R22 K49 ["name"]
-      231 DUPTABLE                         R23 K50 [{"name"}]
-      232 GETIMPORT                        R24 K79 [Enum.Genre.SkatePark]
-      234 GETTABLEKS                       R24 R24 K55 ["Name"]
-      236 SETTABLEKS                       R24 R23 K49 ["name"]
-      238 DUPTABLE                         R24 K50 [{"name"}]
-      239 GETIMPORT                        R25 K81 [Enum.Genre.Tutorial]
-      241 GETTABLEKS                       R25 R25 K55 ["Name"]
-      243 SETTABLEKS                       R25 R24 K49 ["name"]
-      245 SETLIST                          R10 R11 14 [1]
-      247 SETTABLEKS                       R10 R9 K82 ["GENRE_TYPE"]
-      249 MOVE                             R10 R8
-      250 NEWTABLE                         R11 0 3
-      252 LOADK                            R12 K83 ["EDIT_FLOW"]
-      253 LOADK                            R13 K84 ["UPLOAD_FLOW"]
-      254 LOADK                            R14 K85 ["DOWNLOAD_FLOW"]
-      255 SETLIST                          R11 R12 3 [1]
-      257 CALL                             R10 1 1
-      258 SETTABLEKS                       R10 R9 K86 ["FLOW_TYPE"]
-      260 MOVE                             R10 R8
-      261 NEWTABLE                         R11 0 4
-      263 LOADK                            R12 K87 ["ASSET_TYPE_SELECTION"]
-      264 LOADK                            R13 K88 ["CONFIGURE_ASSET"]
-      265 LOADK                            R14 K89 ["UPLOADING_ASSET"]
-      266 LOADK                            R15 K90 ["UPLOAD_ASSET_RESULT"]
-      267 SETLIST                          R11 R12 4 [1]
-      269 CALL                             R10 1 1
-      270 SETTABLEKS                       R10 R9 K91 ["SCREENS"]
-      272 MOVE                             R10 R8
-      273 NEWTABLE                         R11 0 8
-      275 LOADK                            R12 K92 ["Unknown"]
-      276 LOADK                            R13 K93 ["ReviewPending"]
-      277 LOADK                            R14 K94 ["Moderated"]
-      278 LOADK                            R15 K95 ["ReviewApproved"]
-      279 LOADK                            R16 K96 ["OnSale"]
-      280 LOADK                            R17 K97 ["OffSale"]
-      281 LOADK                            R18 K98 ["DelayedRelease"]
-      282 LOADK                            R19 K99 ["Free"]
-      283 SETLIST                          R11 R12 8 [1]
-      285 CALL                             R10 1 1
-      286 SETTABLEKS                       R10 R9 K100 ["ASSET_STATUS"]
-      288 MOVE                             R10 R8
-      289 NEWTABLE                         R11 0 10
-      291 LOADK                            R12 K101 ["AssetType"]
-      292 LOADK                            R13 K102 ["Authorization"]
-      293 LOADK                            R14 K103 ["Invalid"]
-      294 LOADK                            R15 K104 ["KillSwitch"]
-      295 LOADK                            R16 K105 ["Quota"]
-      296 LOADK                            R17 K106 ["SafetyStatus"]
-      297 LOADK                            R18 K107 ["SellerAccountNotOnboarded"]
-      298 LOADK                            R19 K108 ["SellerAccountRestricted"]
-      299 LOADK                            R20 K109 ["UnsupportedAssetOwner"]
-      300 LOADK                            R21 K110 ["Verification"]
-      301 SETLIST                          R11 R12 10 [1]
-      303 CALL                             R10 1 1
-      304 SETTABLEKS                       R10 R9 K111 ["RESTRICTION_TYPE"]
-      306 MOVE                             R10 R8
-      307 NEWTABLE                         R11 0 1
-      309 LOADK                            R12 K96 ["OnSale"]
-      310 SETLIST                          R11 R12 1 [1]
-      312 CALL                             R10 1 1
-      313 SETTABLEKS                       R10 R9 K112 ["SALES_STATUS_FOR_PRICE"]
-      315 DUPCLOSURE                       R10 K113 [PROTO_0]
-      316 DUPCLOSURE                       R11 K114 [PROTO_1]
-      317 NEWTABLE                         R12 0 0
-      319 SETTABLEKS                       R12 R9 K115 ["ASSET_TYPE_INFO"]
-      321 NEWTABLE                         R12 0 3
-      323 GETIMPORT                        R13 K117 [Enum.AssetType.TShirt]
-      325 GETIMPORT                        R14 K119 [Enum.AssetType.Shirt]
-      327 GETIMPORT                        R15 K121 [Enum.AssetType.Pants]
-      329 SETLIST                          R12 R13 3 [1]
-      331 SETTABLEKS                       R12 R9 K122 ["ASSET_TYPES_2D"]
-      333 DUPCLOSURE                       R12 K123 [PROTO_3]
-      334 CAPTURE                          VAL R9
-      335 CAPTURE                          VAL R7
-      336 CAPTURE                          VAL R5
-      337 SETTABLEKS                       R12 R9 K124 ["populateAssetTypeInfoFromNetwork"]
-      339 DUPCLOSURE                       R12 K125 [PROTO_4]
-      340 SETTABLEKS                       R12 R9 K126 ["getNormalizedAssetString"]
-      342 MOVE                             R12 R8
-      343 NEWTABLE                         R13 0 3
-      345 LOADK                            R14 K127 ["WhitelistedPlugins"]
-      346 LOADK                            R15 K128 ["MyPlugins"]
-      347 LOADK                            R16 K129 ["GroupPlugins"]
-      348 SETLIST                          R13 R14 3 [1]
-      350 CALL                             R12 1 1
-      351 SETTABLEKS                       R12 R9 K130 ["developCategoryType"]
-      353 MOVE                             R12 R8
-      354 NEWTABLE                         R13 0 2
-      356 LOADK                            R14 K131 ["MyPackages"]
-      357 LOADK                            R15 K132 ["GroupPackages"]
-      358 SETLIST                          R13 R14 2 [1]
-      360 CALL                             R12 1 1
-      361 SETTABLEKS                       R12 R9 K133 ["packagesCategoryType"]
-      363 MOVE                             R12 R8
-      364 NEWTABLE                         R13 0 9
-      366 LOADK                            R14 K134 ["Asset"]
-      367 LOADK                            R15 K135 ["Avatar"]
-      368 LOADK                            R16 K136 ["AvatarHeadShot"]
-      369 LOADK                            R17 K137 ["BadgeIcon"]
-      370 LOADK                            R18 K138 ["BundleThumbnail"]
-      371 LOADK                            R19 K139 ["GameIcon"]
-      372 LOADK                            R20 K140 ["GamePass"]
-      373 LOADK                            R21 K141 ["GroupIcon"]
-      374 LOADK                            R22 K142 ["Outfit"]
-      375 SETLIST                          R13 R14 9 [1]
-      377 CALL                             R12 1 1
-      378 SETTABLEKS                       R12 R9 K143 ["rbxThumbTypes"]
-      380 DUPTABLE                         R12 K150 [{["AvatarHeadshotImageSize"] = 60, ["GroupIconImageSize"] = 150, ["AssetThumbnailSize"] = 420}]
-      381 SETTABLEKS                       R12 R9 K151 ["rbxThumbSizes"]
-      383 DUPTABLE                         R12 K162 [{["MaxThumbnails"] = 5, ["AspectRatioHeight"] = 9, ["AspectRatioWidth"] = 16, ["RecommendedHeight"] = 432, ["RecommendedWidth"] = 768}]
-      384 SETTABLEKS                       R12 R9 K163 ["additionalImages"]
-      386 NEWTABLE                         R12 0 3
-      388 LOADK                            R13 K164 ["jpg"]
-      389 LOADK                            R14 K165 ["jpeg"]
-      390 LOADK                            R15 K166 ["png"]
-      391 SETLIST                          R12 R13 3 [1]
-      393 SETTABLEKS                       R12 R9 K167 ["IMAGE_TYPES"]
-      395 LOADK                            R12 K168 ["Success"]
-      396 SETTABLEKS                       R12 R9 K169 ["TAGS_SUGGESTION_SUCCESS"]
-      398 LOADN                            R12 5
-      399 SETTABLEKS                       R12 R9 K170 ["MAX_DISPLAY_SUGGESTIONS"]
-      401 LOADN                            R12 10
-      402 SETTABLEKS                       R12 R9 K171 ["MAX_FETCH_SUGGESTIONS"]
-      404 MOVE                             R12 R6
-      405 CALL                             R12 0 1
-      406 JUMPIF                           R12 ; [+6]
-      407 LOADK                            R12 K172 ["avatar_meshpart_accessory"]
-      408 SETTABLEKS                       R12 R9 K173 ["AVATAR_MESHPART_ACCESSORY_FORMAT"]
-      410 LOADK                            R12 K174 ["EA0A21C3-8388-4038-9BD5-92C8B1B7BF8E"]
-      411 SETTABLEKS                       R12 R9 K175 ["MULTIPART_FORM_BOUNDARY"]
-      413 LOADK                            R12 K176 ["OverrideAssetId"]
-      414 SETTABLEKS                       R12 R9 K177 ["OVERRIDE_ASSET_ID"]
-      416 DUPTABLE                         R12 K182 [{["Public"] = True, ["Private"] = False}]
-      417 SETTABLEKS                       R12 R9 K183 ["SHARING_KEYS"]
-      419 NEWTABLE                         R12 0 4
-      421 LOADK                            R13 K184 ["Body"]
-      422 LOADK                            R14 K185 ["DynamicHead"]
-      423 LOADK                            R15 K186 ["Shoes"]
-      424 LOADK                            R16 K187 ["AvatarAnimations"]
-      425 SETLIST                          R12 R13 4 [1]
-      427 NEWTABLE                         R13 0 0
-      429 SETTABLEKS                       R13 R9 K188 ["UGCBundleTypes"]
-      431 GETIMPORT                        R13 K190 [ipairs]
-      433 MOVE                             R14 R12
-      434 CALL                             R13 1 3
-      435 FORGPREP_INEXT                   R13
-      436 DUPTABLE                         R18 K192 [{"Name", "Value"}]
-      437 SETTABLEKS                       R17 R18 K55 ["Name"]
-      439 SETTABLEKS                       R16 R18 K191 ["Value"]
-      441 GETTABLEKS                       R19 R9 K188 ["UGCBundleTypes"]
-      443 SETTABLE                         R18 R19 R17
-      444 NEWCLOSURE                       R19 P4
-      445 CAPTURE                          VAL R18
-      446 SETTABLEKS                       R19 R18 K193 ["rawValue"]
-      448 FORGLOOP                         R13 2 [inext] ; [-13]
-      450 DUPTABLE                         R13 K194 [{"Body", "DynamicHead", "Shoes", "AvatarAnimations"}]
-      451 GETIMPORT                        R14 K197 [Enum.BundleType.BodyParts]
-      453 SETTABLEKS                       R14 R13 K184 ["Body"]
-      455 GETIMPORT                        R14 K198 [Enum.BundleType.DynamicHead]
-      457 SETTABLEKS                       R14 R13 K185 ["DynamicHead"]
-      459 GETIMPORT                        R14 K199 [Enum.BundleType.Shoes]
-      461 SETTABLEKS                       R14 R13 K186 ["Shoes"]
-      463 GETIMPORT                        R14 K201 [Enum.BundleType.Animations]
-      465 SETTABLEKS                       R14 R13 K187 ["AvatarAnimations"]
-      467 SETTABLEKS                       R13 R9 K202 ["UGC_BUNDLE_TYPE_TO_BUNDLE_TYPE"]
-      469 NEWTABLE                         R13 4 0
-      471 GETTABLEKS                       R14 R9 K188 ["UGCBundleTypes"]
-      473 GETTABLEKS                       R14 R14 K184 ["Body"]
-      475 GETTABLEKS                       R14 R14 K193 ["rawValue"]
-      477 CALL                             R14 0 1
-      478 GETTABLEKS                       R15 R9 K188 ["UGCBundleTypes"]
-      480 GETTABLEKS                       R15 R15 K184 ["Body"]
-      482 SETTABLE                         R15 R13 R14
-      483 GETTABLEKS                       R14 R9 K188 ["UGCBundleTypes"]
-      485 GETTABLEKS                       R14 R14 K185 ["DynamicHead"]
-      487 GETTABLEKS                       R14 R14 K193 ["rawValue"]
-      489 CALL                             R14 0 1
-      490 GETTABLEKS                       R15 R9 K188 ["UGCBundleTypes"]
-      492 GETTABLEKS                       R15 R15 K185 ["DynamicHead"]
-      494 SETTABLE                         R15 R13 R14
-      495 GETTABLEKS                       R14 R9 K188 ["UGCBundleTypes"]
-      497 GETTABLEKS                       R14 R14 K186 ["Shoes"]
-      499 GETTABLEKS                       R14 R14 K193 ["rawValue"]
-      501 CALL                             R14 0 1
-      502 GETTABLEKS                       R15 R9 K188 ["UGCBundleTypes"]
-      504 GETTABLEKS                       R15 R15 K186 ["Shoes"]
-      506 SETTABLE                         R15 R13 R14
-      507 GETTABLEKS                       R14 R9 K188 ["UGCBundleTypes"]
-      509 GETTABLEKS                       R14 R14 K187 ["AvatarAnimations"]
-      511 GETTABLEKS                       R14 R14 K193 ["rawValue"]
-      513 CALL                             R14 0 1
-      514 GETTABLEKS                       R15 R9 K188 ["UGCBundleTypes"]
-      516 GETTABLEKS                       R15 R15 K187 ["AvatarAnimations"]
-      518 SETTABLE                         R15 R13 R14
-      519 SETTABLEKS                       R13 R9 K203 ["UGCBundleTypeStringToEnumeration"]
-      521 NEWTABLE                         R13 32 0
-      523 GETIMPORT                        R14 K204 [Enum.AssetType.DynamicHead]
-      525 SETTABLEKS                       R14 R13 K185 ["DynamicHead"]
-      527 GETIMPORT                        R14 K206 [Enum.AssetType.LeftArm]
-      529 SETTABLEKS                       R14 R13 K205 ["LeftArm"]
-      531 GETIMPORT                        R14 K208 [Enum.AssetType.LeftLeg]
-      533 SETTABLEKS                       R14 R13 K207 ["LeftLeg"]
-      535 GETIMPORT                        R14 K210 [Enum.AssetType.RightArm]
-      537 SETTABLEKS                       R14 R13 K209 ["RightArm"]
-      539 GETIMPORT                        R14 K212 [Enum.AssetType.RightLeg]
-      541 SETTABLEKS                       R14 R13 K211 ["RightLeg"]
-      543 GETIMPORT                        R14 K214 [Enum.AssetType.Torso]
-      545 SETTABLEKS                       R14 R13 K213 ["Torso"]
-      547 GETIMPORT                        R14 K216 [Enum.AssetType.EyebrowAccessory]
-      549 SETTABLEKS                       R14 R13 K215 ["EyebrowAccessory"]
-      551 GETIMPORT                        R14 K218 [Enum.AssetType.EyelashAccessory]
-      553 SETTABLEKS                       R14 R13 K217 ["EyelashAccessory"]
-      555 GETIMPORT                        R14 K220 [Enum.AssetType.HairAccessory]
-      557 SETTABLEKS                       R14 R13 K219 ["HairAccessory"]
-      559 GETIMPORT                        R14 K222 [Enum.AssetType.LeftShoeAccessory]
-      561 SETTABLEKS                       R14 R13 K221 ["LeftShoeAccessory"]
-      563 GETIMPORT                        R14 K224 [Enum.AssetType.RightShoeAccessory]
-      565 SETTABLEKS                       R14 R13 K223 ["RightShoeAccessory"]
-      567 GETIMPORT                        R14 K226 [Enum.AssetType.ClimbAnimation]
-      569 SETTABLEKS                       R14 R13 K225 ["ClimbAnimation"]
-      571 GETIMPORT                        R14 K228 [Enum.AssetType.FallAnimation]
-      573 SETTABLEKS                       R14 R13 K227 ["FallAnimation"]
-      575 GETIMPORT                        R14 K230 [Enum.AssetType.IdleAnimation]
-      577 SETTABLEKS                       R14 R13 K229 ["IdleAnimation"]
-      579 GETIMPORT                        R14 K232 [Enum.AssetType.JumpAnimation]
-      581 SETTABLEKS                       R14 R13 K231 ["JumpAnimation"]
-      583 GETIMPORT                        R14 K234 [Enum.AssetType.RunAnimation]
-      585 SETTABLEKS                       R14 R13 K233 ["RunAnimation"]
-      587 GETIMPORT                        R14 K236 [Enum.AssetType.SwimAnimation]
-      589 SETTABLEKS                       R14 R13 K235 ["SwimAnimation"]
-      591 GETIMPORT                        R14 K238 [Enum.AssetType.WalkAnimation]
-      593 SETTABLEKS                       R14 R13 K237 ["WalkAnimation"]
-      595 SETTABLEKS                       R13 R9 K239 ["AllowedAssetStringsMetadataToAssetTypeMap"]
-      597 DUPTABLE                         R13 K255 [{["Head"] = "Head", ["UpperTorso"] = "UpperTorso", ["LowerTorso"] = "LowerTorso", ["LeftUpperLeg"] = "LeftUpperLeg", ["LeftLowerLeg"] = "LeftLowerLeg", ["LeftHand"] = "LeftHand", ["RightUpperArm"] = "RightUpperArm", ["RightLowerArm"] = "RightLowerArm", ["RightHand"] = "RightHand", ["LeftUpperArm"] = "LeftUpperArm", ["LeftLowerArm"] = "LeftLowerArm", ["LeftFoot"] = "LeftFoot", ["RightUpperLeg"] = "RightUpperLeg", ["RightLowerLeg"] = "RightLowerLeg", ["RightFoot"] = "RightFoot", ["EyebrowAccessory"] = "EyebrowAccessory", ["EyelashAccessory"] = "EyelashAccessory", ["HairAccessory"] = "HairAccessory"}]
-      598 SETTABLEKS                       R13 R9 K256 ["UGC_BODY_PARTS"]
-      600 DUPTABLE                         R13 K257 [{["LeftShoeAccessory"] = "LeftShoeAccessory", ["RightShoeAccessory"] = "RightShoeAccessory"}]
-      601 SETTABLEKS                       R13 R9 K258 ["UGC_BUNDLE_PARTS"]
-      603 NEWTABLE                         R13 32 0
-      605 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      607 GETTABLEKS                       R14 R14 K240 ["Head"]
-      609 GETIMPORT                        R15 K204 [Enum.AssetType.DynamicHead]
-      611 SETTABLE                         R15 R13 R14
-      612 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      614 GETTABLEKS                       R14 R14 K241 ["UpperTorso"]
-      616 GETIMPORT                        R15 K214 [Enum.AssetType.Torso]
-      618 SETTABLE                         R15 R13 R14
-      619 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      621 GETTABLEKS                       R14 R14 K242 ["LowerTorso"]
-      623 GETIMPORT                        R15 K214 [Enum.AssetType.Torso]
-      625 SETTABLE                         R15 R13 R14
-      626 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      628 GETTABLEKS                       R14 R14 K249 ["LeftUpperArm"]
-      630 GETIMPORT                        R15 K206 [Enum.AssetType.LeftArm]
-      632 SETTABLE                         R15 R13 R14
-      633 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      635 GETTABLEKS                       R14 R14 K250 ["LeftLowerArm"]
-      637 GETIMPORT                        R15 K206 [Enum.AssetType.LeftArm]
-      639 SETTABLE                         R15 R13 R14
-      640 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      642 GETTABLEKS                       R14 R14 K245 ["LeftHand"]
-      644 GETIMPORT                        R15 K206 [Enum.AssetType.LeftArm]
-      646 SETTABLE                         R15 R13 R14
-      647 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      649 GETTABLEKS                       R14 R14 K246 ["RightUpperArm"]
-      651 GETIMPORT                        R15 K210 [Enum.AssetType.RightArm]
-      653 SETTABLE                         R15 R13 R14
-      654 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      656 GETTABLEKS                       R14 R14 K247 ["RightLowerArm"]
-      658 GETIMPORT                        R15 K210 [Enum.AssetType.RightArm]
-      660 SETTABLE                         R15 R13 R14
-      661 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      663 GETTABLEKS                       R14 R14 K248 ["RightHand"]
-      665 GETIMPORT                        R15 K210 [Enum.AssetType.RightArm]
-      667 SETTABLE                         R15 R13 R14
-      668 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      670 GETTABLEKS                       R14 R14 K243 ["LeftUpperLeg"]
-      672 GETIMPORT                        R15 K208 [Enum.AssetType.LeftLeg]
-      674 SETTABLE                         R15 R13 R14
-      675 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      677 GETTABLEKS                       R14 R14 K244 ["LeftLowerLeg"]
-      679 GETIMPORT                        R15 K208 [Enum.AssetType.LeftLeg]
-      681 SETTABLE                         R15 R13 R14
-      682 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      684 GETTABLEKS                       R14 R14 K251 ["LeftFoot"]
-      686 GETIMPORT                        R15 K208 [Enum.AssetType.LeftLeg]
-      688 SETTABLE                         R15 R13 R14
-      689 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      691 GETTABLEKS                       R14 R14 K252 ["RightUpperLeg"]
-      693 GETIMPORT                        R15 K212 [Enum.AssetType.RightLeg]
-      695 SETTABLE                         R15 R13 R14
-      696 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      698 GETTABLEKS                       R14 R14 K253 ["RightLowerLeg"]
-      700 GETIMPORT                        R15 K212 [Enum.AssetType.RightLeg]
-      702 SETTABLE                         R15 R13 R14
-      703 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      705 GETTABLEKS                       R14 R14 K254 ["RightFoot"]
-      707 GETIMPORT                        R15 K212 [Enum.AssetType.RightLeg]
-      709 SETTABLE                         R15 R13 R14
-      710 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      712 GETTABLEKS                       R14 R14 K215 ["EyebrowAccessory"]
-      714 GETIMPORT                        R15 K216 [Enum.AssetType.EyebrowAccessory]
-      716 SETTABLE                         R15 R13 R14
-      717 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      719 GETTABLEKS                       R14 R14 K217 ["EyelashAccessory"]
-      721 GETIMPORT                        R15 K218 [Enum.AssetType.EyelashAccessory]
-      723 SETTABLE                         R15 R13 R14
-      724 GETTABLEKS                       R14 R9 K256 ["UGC_BODY_PARTS"]
-      726 GETTABLEKS                       R14 R14 K219 ["HairAccessory"]
-      728 GETIMPORT                        R15 K220 [Enum.AssetType.HairAccessory]
-      730 SETTABLE                         R15 R13 R14
-      731 SETTABLEKS                       R13 R9 K259 ["UGC_BODY_PART_NAMES_TO_ASSET_TYPE"]
-      733 NEWTABLE                         R13 2 0
-      735 GETTABLEKS                       R14 R9 K258 ["UGC_BUNDLE_PARTS"]
-      737 GETTABLEKS                       R14 R14 K221 ["LeftShoeAccessory"]
-      739 GETIMPORT                        R15 K222 [Enum.AssetType.LeftShoeAccessory]
-      741 SETTABLE                         R15 R13 R14
-      742 GETTABLEKS                       R14 R9 K258 ["UGC_BUNDLE_PARTS"]
-      744 GETTABLEKS                       R14 R14 K223 ["RightShoeAccessory"]
-      746 GETIMPORT                        R15 K224 [Enum.AssetType.RightShoeAccessory]
-      748 SETTABLE                         R15 R13 R14
-      749 SETTABLEKS                       R13 R9 K260 ["UGC_BUNDLE_PART_NAMES_TO_ASSET_TYPE"]
-      751 DUPTABLE                         R13 K261 [{["ClimbAnimation"] = "ClimbAnimation", ["FallAnimation"] = "FallAnimation", ["IdleAnimation"] = "IdleAnimation", ["JumpAnimation"] = "JumpAnimation", ["RunAnimation"] = "RunAnimation", ["SwimAnimation"] = "SwimAnimation", ["WalkAnimation"] = "WalkAnimation"}]
-      752 SETTABLEKS                       R13 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      754 NEWTABLE                         R13 8 0
-      756 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      758 GETTABLEKS                       R14 R14 K225 ["ClimbAnimation"]
-      760 GETIMPORT                        R15 K226 [Enum.AssetType.ClimbAnimation]
-      762 SETTABLE                         R15 R13 R14
-      763 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      765 GETTABLEKS                       R14 R14 K227 ["FallAnimation"]
-      767 GETIMPORT                        R15 K228 [Enum.AssetType.FallAnimation]
-      769 SETTABLE                         R15 R13 R14
-      770 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      772 GETTABLEKS                       R14 R14 K229 ["IdleAnimation"]
-      774 GETIMPORT                        R15 K230 [Enum.AssetType.IdleAnimation]
-      776 SETTABLE                         R15 R13 R14
-      777 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      779 GETTABLEKS                       R14 R14 K231 ["JumpAnimation"]
-      781 GETIMPORT                        R15 K232 [Enum.AssetType.JumpAnimation]
-      783 SETTABLE                         R15 R13 R14
-      784 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      786 GETTABLEKS                       R14 R14 K233 ["RunAnimation"]
-      788 GETIMPORT                        R15 K234 [Enum.AssetType.RunAnimation]
-      790 SETTABLE                         R15 R13 R14
-      791 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      793 GETTABLEKS                       R14 R14 K235 ["SwimAnimation"]
-      795 GETIMPORT                        R15 K236 [Enum.AssetType.SwimAnimation]
-      797 SETTABLE                         R15 R13 R14
-      798 GETTABLEKS                       R14 R9 K262 ["UGC_AVATAR_ANIMATIONS_PARTS"]
-      800 GETTABLEKS                       R14 R14 K237 ["WalkAnimation"]
-      802 GETIMPORT                        R15 K238 [Enum.AssetType.WalkAnimation]
-      804 SETTABLE                         R15 R13 R14
-      805 SETTABLEKS                       R13 R9 K263 ["UGC_AVATAR_ANIMATIONS_PART_NAMES_TO_ASSET_TYPE"]
-      807 DUPTABLE                         R13 K264 [{"ClimbAnimation", "FallAnimation", "IdleAnimation", "JumpAnimation", "RunAnimation", "SwimAnimation", "WalkAnimation"}]
-      808 NEWTABLE                         R14 0 1
-      810 LOADK                            R15 K265 ["climb"]
-      811 SETLIST                          R14 R15 1 [1]
-      813 SETTABLEKS                       R14 R13 K225 ["ClimbAnimation"]
-      815 NEWTABLE                         R14 0 1
-      817 LOADK                            R15 K266 ["fall"]
-      818 SETLIST                          R14 R15 1 [1]
-      820 SETTABLEKS                       R14 R13 K227 ["FallAnimation"]
-      822 NEWTABLE                         R14 0 1
-      824 LOADK                            R15 K267 ["idle"]
-      825 SETLIST                          R14 R15 1 [1]
-      827 SETTABLEKS                       R14 R13 K229 ["IdleAnimation"]
-      829 NEWTABLE                         R14 0 1
-      831 LOADK                            R15 K268 ["jump"]
-      832 SETLIST                          R14 R15 1 [1]
-      834 SETTABLEKS                       R14 R13 K231 ["JumpAnimation"]
-      836 NEWTABLE                         R14 0 1
-      838 LOADK                            R15 K269 ["run"]
-      839 SETLIST                          R14 R15 1 [1]
-      841 SETTABLEKS                       R14 R13 K233 ["RunAnimation"]
-      843 NEWTABLE                         R14 0 2
-      845 LOADK                            R15 K270 ["swim"]
-      846 LOADK                            R16 K271 ["swimidle"]
-      847 SETLIST                          R14 R15 2 [1]
-      849 SETTABLEKS                       R14 R13 K235 ["SwimAnimation"]
-      851 NEWTABLE                         R14 0 1
-      853 LOADK                            R15 K272 ["walk"]
-      854 SETLIST                          R14 R15 1 [1]
-      856 SETTABLEKS                       R14 R13 K237 ["WalkAnimation"]
-      858 SETTABLEKS                       R13 R9 K273 ["AVATAR_ANIMATION_SUB_NAMES"]
-      860 DUPTABLE                         R13 K264 [{"ClimbAnimation", "FallAnimation", "IdleAnimation", "JumpAnimation", "RunAnimation", "SwimAnimation", "WalkAnimation"}]
-      861 DUPTABLE                         R14 K275 [{["climb"] = "ClimbAnim"}]
-      862 SETTABLEKS                       R14 R13 K225 ["ClimbAnimation"]
-      864 DUPTABLE                         R14 K277 [{["fall"] = "FallAnim"}]
-      865 SETTABLEKS                       R14 R13 K227 ["FallAnimation"]
-      867 DUPTABLE                         R14 K279 [{["idle"] = }]
-      868 SETTABLEKS                       R14 R13 K229 ["IdleAnimation"]
-      870 DUPTABLE                         R14 K281 [{["jump"] = "JumpAnim"}]
-      871 SETTABLEKS                       R14 R13 K231 ["JumpAnimation"]
-      873 DUPTABLE                         R14 K283 [{["run"] = "RunAnim"}]
-      874 SETTABLEKS                       R14 R13 K233 ["RunAnimation"]
-      876 DUPTABLE                         R14 K286 [{["swim"] = "SwimAnim", ["swimidle"] = "SwimIdleAnim"}]
-      877 SETTABLEKS                       R14 R13 K235 ["SwimAnimation"]
-      879 DUPTABLE                         R14 K288 [{["walk"] = "WalkAnim"}]
-      880 SETTABLEKS                       R14 R13 K237 ["WalkAnimation"]
-      882 SETTABLEKS                       R13 R9 K289 ["AVATAR_ANIMATION_INSTANCE_NAMES"]
-      884 MOVE                             R13 R3
-      885 CALL                             R13 0 1
-      886 JUMPIFNOT                        R13 ; [+18]
-      887 DUPTABLE                         R13 K293 [{["Classic"] = "Classic", ["ProportionsNormal"] = "ProportionsNormal", ["ProportionsSlender"] = "ProportionsSlender", ["Unknown"] = "Unknown"}]
-      888 SETTABLEKS                       R13 R9 K294 ["BodyScaleTypes"]
-      890 DUPTABLE                         R13 K295 [{"Classic", "ProportionsNormal", "ProportionsSlender"}]
-      891 DUPTABLE                         R14 K303 [{["height"] = 1, ["width"] = 1, ["head"] = 1, ["proportion"] = 0, ["bodyType"] = 0}]
-      892 SETTABLEKS                       R14 R13 K290 ["Classic"]
-      894 DUPTABLE                         R14 K304 [{["height"] = 1, ["width"] = 1, ["head"] = 1, ["proportion"] = 0, ["bodyType"] = 1}]
-      895 SETTABLEKS                       R14 R13 K291 ["ProportionsNormal"]
-      897 DUPTABLE                         R14 K305 [{["height"] = 1, ["width"] = 1, ["head"] = 1, ["proportion"] = 1, ["bodyType"] = 1}]
-      898 SETTABLEKS                       R14 R13 K292 ["ProportionsSlender"]
-      900 SETTABLEKS                       R13 R9 K306 ["BodyScaleDefaults"]
-      902 DUPTABLE                         R13 K312 [{["height"] = "BodyHeightScale", ["width"] = "BodyWidthScale", ["head"] = "HeadScale", ["bodyType"] = "BodyTypeScale", ["proportion"] = "BodyProportionScale"}]
-      903 SETTABLEKS                       R13 R9 K313 ["bodyScaleNameToString"]
-      905 DUPTABLE                         R13 K323 [{["NONE"] = "None", ["BEGIN"] = "Begin", ["VALIDATING"] = "Validating", ["SUCCESS"] = "Success", ["FAILURE"] = "Failure"}]
-      906 SETTABLEKS                       R13 R9 K324 ["VALIDATION_STATE"]
-      908 NEWTABLE                         R13 0 2
-      910 LOADK                            R14 K325 ["rbxassetid://"]
-      911 LOADK                            R15 K326 ["https://assetdelivery"]
-      912 SETLIST                          R13 R14 2 [1]
-      914 SETTABLEKS                       R13 R9 K327 ["assetIdStringPatterns"]
-      916 NEWTABLE                         R13 0 10
-      918 GETIMPORT                        R14 K204 [Enum.AssetType.DynamicHead]
-      920 GETIMPORT                        R15 K216 [Enum.AssetType.EyebrowAccessory]
-      922 GETIMPORT                        R16 K218 [Enum.AssetType.EyelashAccessory]
-      924 GETIMPORT                        R17 K206 [Enum.AssetType.LeftArm]
-      926 GETIMPORT                        R18 K208 [Enum.AssetType.LeftLeg]
-      928 GETIMPORT                        R19 K222 [Enum.AssetType.LeftShoeAccessory]
-      930 GETIMPORT                        R20 K210 [Enum.AssetType.RightArm]
-      932 GETIMPORT                        R21 K212 [Enum.AssetType.RightLeg]
-      934 GETIMPORT                        R22 K224 [Enum.AssetType.RightShoeAccessory]
-      936 GETIMPORT                        R23 K214 [Enum.AssetType.Torso]
-      938 SETLIST                          R13 R14 10 [1]
-      940 SETTABLEKS                       R13 R9 K328 ["BODY_PARTS"]
-      942 NEWTABLE                         R13 0 9
-      944 GETIMPORT                        R14 K204 [Enum.AssetType.DynamicHead]
-      946 GETIMPORT                        R15 K214 [Enum.AssetType.Torso]
-      948 GETIMPORT                        R16 K206 [Enum.AssetType.LeftArm]
-      950 GETIMPORT                        R17 K210 [Enum.AssetType.RightArm]
-      952 GETIMPORT                        R18 K208 [Enum.AssetType.LeftLeg]
-      954 GETIMPORT                        R19 K212 [Enum.AssetType.RightLeg]
-      956 GETIMPORT                        R20 K220 [Enum.AssetType.HairAccessory]
-      958 GETIMPORT                        R21 K216 [Enum.AssetType.EyebrowAccessory]
-      960 GETIMPORT                        R22 K218 [Enum.AssetType.EyelashAccessory]
-      962 SETLIST                          R13 R14 9 [1]
-      964 SETTABLEKS                       R13 R9 K329 ["VAAS_SORTED_ASSET_TYPES"]
-      966 NEWTABLE                         R13 0 7
-      968 GETIMPORT                        R14 K226 [Enum.AssetType.ClimbAnimation]
-      970 GETIMPORT                        R15 K228 [Enum.AssetType.FallAnimation]
-      972 GETIMPORT                        R16 K230 [Enum.AssetType.IdleAnimation]
-      974 GETIMPORT                        R17 K232 [Enum.AssetType.JumpAnimation]
-      976 GETIMPORT                        R18 K234 [Enum.AssetType.RunAnimation]
-      978 GETIMPORT                        R19 K236 [Enum.AssetType.SwimAnimation]
-      980 GETIMPORT                        R20 K238 [Enum.AssetType.WalkAnimation]
-      982 SETLIST                          R13 R14 7 [1]
-      984 SETTABLEKS                       R13 R9 K330 ["ANIMATION_ASSET_TYPES_IN_DISPLAY_ORDER"]
-      986 NEWTABLE                         R13 0 5
-      988 GETIMPORT                        R14 K216 [Enum.AssetType.EyebrowAccessory]
-      990 GETIMPORT                        R15 K218 [Enum.AssetType.EyelashAccessory]
-      992 GETIMPORT                        R16 K332 [Enum.AssetType.FaceMakeup]
-      994 GETIMPORT                        R17 K334 [Enum.AssetType.LipMakeup]
-      996 GETIMPORT                        R18 K336 [Enum.AssetType.EyeMakeup]
-      998 SETLIST                          R13 R14 5 [1]
-     1000 SETTABLEKS                       R13 R9 K337 ["MAKEUP_ASSET_TYPES"]
-     1002 NEWTABLE                         R13 0 20
-     1004 GETIMPORT                        R14 K339 [Enum.AssetType.Hat]
-     1006 GETIMPORT                        R15 K220 [Enum.AssetType.HairAccessory]
-     1008 GETIMPORT                        R16 K341 [Enum.AssetType.FaceAccessory]
-     1010 GETIMPORT                        R17 K343 [Enum.AssetType.NeckAccessory]
-     1012 GETIMPORT                        R18 K345 [Enum.AssetType.ShoulderAccessory]
-     1014 GETIMPORT                        R19 K347 [Enum.AssetType.FrontAccessory]
-     1016 GETIMPORT                        R20 K349 [Enum.AssetType.BackAccessory]
-     1018 GETIMPORT                        R21 K351 [Enum.AssetType.WaistAccessory]
-     1020 GETIMPORT                        R22 K353 [Enum.AssetType.TShirtAccessory]
-     1022 GETIMPORT                        R23 K355 [Enum.AssetType.ShirtAccessory]
-     1024 GETIMPORT                        R24 K357 [Enum.AssetType.PantsAccessory]
-     1026 GETIMPORT                        R25 K359 [Enum.AssetType.JacketAccessory]
-     1028 GETIMPORT                        R26 K361 [Enum.AssetType.SweaterAccessory]
-     1030 GETIMPORT                        R27 K363 [Enum.AssetType.ShortsAccessory]
-     1032 GETIMPORT                        R28 K365 [Enum.AssetType.DressSkirtAccessory]
-     1034 GETIMPORT                        R29 K216 [Enum.AssetType.EyebrowAccessory]
-     1036 SETLIST                          R13 R14 16 [1]
-     1038 GETIMPORT                        R14 K218 [Enum.AssetType.EyelashAccessory]
-     1040 GETIMPORT                        R15 K332 [Enum.AssetType.FaceMakeup]
-     1042 GETIMPORT                        R16 K334 [Enum.AssetType.LipMakeup]
-     1044 GETIMPORT                        R17 K336 [Enum.AssetType.EyeMakeup]
-     1046 SETLIST                          R13 R14 4 [17]
-     1048 SETTABLEKS                       R13 R9 K366 ["AVATAR_ITEM_UPDATE_ASSET_TYPES"]
-     1050 MOVE                             R13 R4
-     1051 CALL                             R13 0 1
-     1052 JUMPIFNOT                        R13 ; [+9]
-     1053 GETTABLEKS                       R14 R9 K122 ["ASSET_TYPES_2D"]
-     1055 GETIMPORT                        R15 K368 [Enum.AssetType.AvatarBackground]
-     1057 FASTCALL2                        TABLE_INSERT R14 R15 ; [+3]
-     1059 GETIMPORT                        R13 K371 [table.insert]
-     1061 CALL                             R13 2 0
-     1062 RETURN                           R9 1
+       22 GETTABLEKS                       R4 R0 K7 ["Src"]
+       24 GETTABLEKS                       R4 R4 K9 ["Flags"]
+       26 GETTABLEKS                       R4 R4 K10 ["getFFlagEnableAvatarBackgroundCatalogAsset"]
+       28 CALL                             R3 1 1
+       29 GETIMPORT                        R4 K4 [require]
+       31 GETTABLEKS                       R5 R0 K7 ["Src"]
+       33 GETTABLEKS                       R5 R5 K9 ["Flags"]
+       35 GETTABLEKS                       R5 R5 K11 ["getFFlagUsePublishMarketplaceActionType"]
+       37 CALL                             R4 1 1
+       38 GETIMPORT                        R5 K4 [require]
+       40 GETTABLEKS                       R6 R0 K7 ["Src"]
+       42 GETTABLEKS                       R6 R6 K9 ["Flags"]
+       44 GETTABLEKS                       R6 R6 K12 ["getFFlagToolboxRemoveLegacyCatalogUpload"]
+       46 CALL                             R5 1 1
+       47 GETIMPORT                        R6 K4 [require]
+       49 GETTABLEKS                       R7 R0 K7 ["Src"]
+       51 GETTABLEKS                       R7 R7 K9 ["Flags"]
+       53 GETTABLEKS                       R7 R7 K13 ["getFFlagToolboxEnableExtendedVersioning"]
+       55 CALL                             R6 1 1
+       56 GETIMPORT                        R7 K4 [require]
+       58 GETTABLEKS                       R8 R2 K14 ["convertArrayToTable"]
+       60 CALL                             R7 1 1
+       61 NEWTABLE                         R8 64 0
+       63 LOADN                            R9 1100
+       64 SETTABLEKS                       R9 R8 K15 ["WIDTH"]
+       66 LOADN                            R9 860
+       67 SETTABLEKS                       R9 R8 K16 ["HEIGHT"]
+       69 LOADN                            R9 900
+       70 SETTABLEKS                       R9 R8 K17 ["MIN_WIDTH"]
+       72 LOADN                            R9 500
+       73 SETTABLEKS                       R9 R8 K18 ["MIN_HEIGHT"]
+       75 LOADK                            R9 K19 ["https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use"]
+       76 SETTABLEKS                       R9 R8 K20 ["TERM_OF_USE_URL"]
+       78 LOADK                            R9 K21 ["https://www.roblox.com/my/account#!/info"]
+       79 SETTABLEKS                       R9 R8 K22 ["ACCOUNT_SETTING_URL"]
+       81 LOADN                            R9 50
+       82 SETTABLEKS                       R9 R8 K23 ["NAME_CHARACTER_LIMIT"]
+       84 LOADN                            R9 1000
+       85 SETTABLEKS                       R9 R8 K24 ["DESCRIPTION_CHARACTER_LIMIT"]
+       87 LOADN                            R9 500
+       88 SETTABLEKS                       R9 R8 K25 ["PACKAGE_NOTE_CHARACTER_LIMIT"]
+       90 LOADK                            R9 K26 ["Rejected"]
+       91 SETTABLEKS                       R9 R8 K27 ["MODERATION_STATE_REJECTED"]
+       93 LOADN                            R9 180
+       94 SETTABLEKS                       R9 R8 K28 ["TITLE_GUTTER_WIDTH"]
+       96 GETIMPORT                        R9 K31 [UDim2.fromOffset]
+       98 LOADN                            R10 150
+       99 LOADN                            R11 200
+      100 CALL                             R9 2 1
+      101 SETTABLEKS                       R9 R8 K32 ["OverrideAssetItemSize"]
+      103 MOVE                             R9 R7
+      104 NEWTABLE                         R10 0 3
+      106 LOADK                            R11 K33 ["ImagePicker"]
+      107 LOADK                            R12 K34 ["Thumbnail"]
+      108 LOADK                            R13 K35 ["ModelPreview"]
+      109 SETLIST                          R10 R11 3 [1]
+      111 CALL                             R9 1 1
+      112 SETTABLEKS                       R9 R8 K36 ["PreviewTypes"]
+      114 MOVE                             R9 R7
+      115 NEWTABLE                         R10 0 5
+      117 LOADK                            R11 K37 ["Sales"]
+      118 LOADK                            R12 K38 ["General"]
+      119 LOADK                            R13 K39 ["Versions"]
+      120 LOADK                            R14 K40 ["Override"]
+      121 LOADK                            R15 K41 ["Permissions"]
+      122 SETLIST                          R10 R11 5 [1]
+      124 CALL                             R9 1 1
+      125 SETTABLEKS                       R9 R8 K42 ["SIDE_TABS"]
+      127 MOVE                             R9 R7
+      128 NEWTABLE                         R10 0 3
+      130 LOADK                            R11 K43 ["Title"]
+      131 LOADK                            R12 K44 ["Description"]
+      132 LOADK                            R13 K45 ["Price"]
+      133 SETLIST                          R10 R11 3 [1]
+      135 CALL                             R9 1 1
+      136 SETTABLEKS                       R9 R8 K46 ["FIELD_NAMES"]
+      138 NEWTABLE                         R9 0 14
+      140 DUPTABLE                         R10 K48 [{"name"}]
+      141 GETIMPORT                        R11 K52 [Enum.Genre.All]
+      143 GETTABLEKS                       R11 R11 K53 ["Name"]
+      145 SETTABLEKS                       R11 R10 K47 ["name"]
+      147 DUPTABLE                         R11 K48 [{"name"}]
+      148 GETIMPORT                        R12 K55 [Enum.Genre.TownAndCity]
+      150 GETTABLEKS                       R12 R12 K53 ["Name"]
+      152 SETTABLEKS                       R12 R11 K47 ["name"]
+      154 DUPTABLE                         R12 K48 [{"name"}]
+      155 GETIMPORT                        R13 K57 [Enum.Genre.Fantasy]
+      157 GETTABLEKS                       R13 R13 K53 ["Name"]
+      159 SETTABLEKS                       R13 R12 K47 ["name"]
+      161 DUPTABLE                         R13 K48 [{"name"}]
+      162 GETIMPORT                        R14 K59 [Enum.Genre.SciFi]
+      164 GETTABLEKS                       R14 R14 K53 ["Name"]
+      166 SETTABLEKS                       R14 R13 K47 ["name"]
+      168 DUPTABLE                         R14 K48 [{"name"}]
+      169 GETIMPORT                        R15 K61 [Enum.Genre.Ninja]
+      171 GETTABLEKS                       R15 R15 K53 ["Name"]
+      173 SETTABLEKS                       R15 R14 K47 ["name"]
+      175 DUPTABLE                         R15 K48 [{"name"}]
+      176 GETIMPORT                        R16 K63 [Enum.Genre.Scary]
+      178 GETTABLEKS                       R16 R16 K53 ["Name"]
+      180 SETTABLEKS                       R16 R15 K47 ["name"]
+      182 DUPTABLE                         R16 K48 [{"name"}]
+      183 GETIMPORT                        R17 K65 [Enum.Genre.Pirate]
+      185 GETTABLEKS                       R17 R17 K53 ["Name"]
+      187 SETTABLEKS                       R17 R16 K47 ["name"]
+      189 DUPTABLE                         R17 K48 [{"name"}]
+      190 GETIMPORT                        R18 K67 [Enum.Genre.Adventure]
+      192 GETTABLEKS                       R18 R18 K53 ["Name"]
+      194 SETTABLEKS                       R18 R17 K47 ["name"]
+      196 DUPTABLE                         R18 K48 [{"name"}]
+      197 GETIMPORT                        R19 K69 [Enum.Genre.Sports]
+      199 GETTABLEKS                       R19 R19 K53 ["Name"]
+      201 SETTABLEKS                       R19 R18 K47 ["name"]
+      203 DUPTABLE                         R19 K48 [{"name"}]
+      204 GETIMPORT                        R20 K71 [Enum.Genre.Funny]
+      206 GETTABLEKS                       R20 R20 K53 ["Name"]
+      208 SETTABLEKS                       R20 R19 K47 ["name"]
+      210 DUPTABLE                         R20 K48 [{"name"}]
+      211 GETIMPORT                        R21 K73 [Enum.Genre.WildWest]
+      213 GETTABLEKS                       R21 R21 K53 ["Name"]
+      215 SETTABLEKS                       R21 R20 K47 ["name"]
+      217 DUPTABLE                         R21 K48 [{"name"}]
+      218 GETIMPORT                        R22 K75 [Enum.Genre.War]
+      220 GETTABLEKS                       R22 R22 K53 ["Name"]
+      222 SETTABLEKS                       R22 R21 K47 ["name"]
+      224 DUPTABLE                         R22 K48 [{"name"}]
+      225 GETIMPORT                        R23 K77 [Enum.Genre.SkatePark]
+      227 GETTABLEKS                       R23 R23 K53 ["Name"]
+      229 SETTABLEKS                       R23 R22 K47 ["name"]
+      231 DUPTABLE                         R23 K48 [{"name"}]
+      232 GETIMPORT                        R24 K79 [Enum.Genre.Tutorial]
+      234 GETTABLEKS                       R24 R24 K53 ["Name"]
+      236 SETTABLEKS                       R24 R23 K47 ["name"]
+      238 SETLIST                          R9 R10 14 [1]
+      240 SETTABLEKS                       R9 R8 K80 ["GENRE_TYPE"]
+      242 MOVE                             R9 R7
+      243 NEWTABLE                         R10 0 3
+      245 LOADK                            R11 K81 ["EDIT_FLOW"]
+      246 LOADK                            R12 K82 ["UPLOAD_FLOW"]
+      247 LOADK                            R13 K83 ["DOWNLOAD_FLOW"]
+      248 SETLIST                          R10 R11 3 [1]
+      250 CALL                             R9 1 1
+      251 SETTABLEKS                       R9 R8 K84 ["FLOW_TYPE"]
+      253 MOVE                             R9 R7
+      254 NEWTABLE                         R10 0 4
+      256 LOADK                            R11 K85 ["ASSET_TYPE_SELECTION"]
+      257 LOADK                            R12 K86 ["CONFIGURE_ASSET"]
+      258 LOADK                            R13 K87 ["UPLOADING_ASSET"]
+      259 LOADK                            R14 K88 ["UPLOAD_ASSET_RESULT"]
+      260 SETLIST                          R10 R11 4 [1]
+      262 CALL                             R9 1 1
+      263 SETTABLEKS                       R9 R8 K89 ["SCREENS"]
+      265 MOVE                             R9 R7
+      266 NEWTABLE                         R10 0 8
+      268 LOADK                            R11 K90 ["Unknown"]
+      269 LOADK                            R12 K91 ["ReviewPending"]
+      270 LOADK                            R13 K92 ["Moderated"]
+      271 LOADK                            R14 K93 ["ReviewApproved"]
+      272 LOADK                            R15 K94 ["OnSale"]
+      273 LOADK                            R16 K95 ["OffSale"]
+      274 LOADK                            R17 K96 ["DelayedRelease"]
+      275 LOADK                            R18 K97 ["Free"]
+      276 SETLIST                          R10 R11 8 [1]
+      278 CALL                             R9 1 1
+      279 SETTABLEKS                       R9 R8 K98 ["ASSET_STATUS"]
+      281 MOVE                             R9 R7
+      282 NEWTABLE                         R10 0 10
+      284 LOADK                            R11 K99 ["AssetType"]
+      285 LOADK                            R12 K100 ["Authorization"]
+      286 LOADK                            R13 K101 ["Invalid"]
+      287 LOADK                            R14 K102 ["KillSwitch"]
+      288 LOADK                            R15 K103 ["Quota"]
+      289 LOADK                            R16 K104 ["SafetyStatus"]
+      290 LOADK                            R17 K105 ["SellerAccountNotOnboarded"]
+      291 LOADK                            R18 K106 ["SellerAccountRestricted"]
+      292 LOADK                            R19 K107 ["UnsupportedAssetOwner"]
+      293 LOADK                            R20 K108 ["Verification"]
+      294 SETLIST                          R10 R11 10 [1]
+      296 CALL                             R9 1 1
+      297 SETTABLEKS                       R9 R8 K109 ["RESTRICTION_TYPE"]
+      299 MOVE                             R9 R7
+      300 NEWTABLE                         R10 0 1
+      302 LOADK                            R11 K94 ["OnSale"]
+      303 SETLIST                          R10 R11 1 [1]
+      305 CALL                             R9 1 1
+      306 SETTABLEKS                       R9 R8 K110 ["SALES_STATUS_FOR_PRICE"]
+      308 DUPCLOSURE                       R9 K111 [PROTO_0]
+      309 DUPCLOSURE                       R10 K112 [PROTO_1]
+      310 NEWTABLE                         R11 0 0
+      312 SETTABLEKS                       R11 R8 K113 ["ASSET_TYPE_INFO"]
+      314 NEWTABLE                         R11 0 3
+      316 GETIMPORT                        R12 K115 [Enum.AssetType.TShirt]
+      318 GETIMPORT                        R13 K117 [Enum.AssetType.Shirt]
+      320 GETIMPORT                        R14 K119 [Enum.AssetType.Pants]
+      322 SETLIST                          R11 R12 3 [1]
+      324 SETTABLEKS                       R11 R8 K120 ["ASSET_TYPES_2D"]
+      326 DUPCLOSURE                       R11 K121 [PROTO_3]
+      327 CAPTURE                          VAL R8
+      328 CAPTURE                          VAL R6
+      329 CAPTURE                          VAL R4
+      330 SETTABLEKS                       R11 R8 K122 ["populateAssetTypeInfoFromNetwork"]
+      332 DUPCLOSURE                       R11 K123 [PROTO_4]
+      333 SETTABLEKS                       R11 R8 K124 ["getNormalizedAssetString"]
+      335 MOVE                             R11 R7
+      336 NEWTABLE                         R12 0 3
+      338 LOADK                            R13 K125 ["WhitelistedPlugins"]
+      339 LOADK                            R14 K126 ["MyPlugins"]
+      340 LOADK                            R15 K127 ["GroupPlugins"]
+      341 SETLIST                          R12 R13 3 [1]
+      343 CALL                             R11 1 1
+      344 SETTABLEKS                       R11 R8 K128 ["developCategoryType"]
+      346 MOVE                             R11 R7
+      347 NEWTABLE                         R12 0 2
+      349 LOADK                            R13 K129 ["MyPackages"]
+      350 LOADK                            R14 K130 ["GroupPackages"]
+      351 SETLIST                          R12 R13 2 [1]
+      353 CALL                             R11 1 1
+      354 SETTABLEKS                       R11 R8 K131 ["packagesCategoryType"]
+      356 MOVE                             R11 R7
+      357 NEWTABLE                         R12 0 9
+      359 LOADK                            R13 K132 ["Asset"]
+      360 LOADK                            R14 K133 ["Avatar"]
+      361 LOADK                            R15 K134 ["AvatarHeadShot"]
+      362 LOADK                            R16 K135 ["BadgeIcon"]
+      363 LOADK                            R17 K136 ["BundleThumbnail"]
+      364 LOADK                            R18 K137 ["GameIcon"]
+      365 LOADK                            R19 K138 ["GamePass"]
+      366 LOADK                            R20 K139 ["GroupIcon"]
+      367 LOADK                            R21 K140 ["Outfit"]
+      368 SETLIST                          R12 R13 9 [1]
+      370 CALL                             R11 1 1
+      371 SETTABLEKS                       R11 R8 K141 ["rbxThumbTypes"]
+      373 DUPTABLE                         R11 K148 [{["AvatarHeadshotImageSize"] = 60, ["GroupIconImageSize"] = 150, ["AssetThumbnailSize"] = 420}]
+      374 SETTABLEKS                       R11 R8 K149 ["rbxThumbSizes"]
+      376 DUPTABLE                         R11 K160 [{["MaxThumbnails"] = 5, ["AspectRatioHeight"] = 9, ["AspectRatioWidth"] = 16, ["RecommendedHeight"] = 432, ["RecommendedWidth"] = 768}]
+      377 SETTABLEKS                       R11 R8 K161 ["additionalImages"]
+      379 NEWTABLE                         R11 0 3
+      381 LOADK                            R12 K162 ["jpg"]
+      382 LOADK                            R13 K163 ["jpeg"]
+      383 LOADK                            R14 K164 ["png"]
+      384 SETLIST                          R11 R12 3 [1]
+      386 SETTABLEKS                       R11 R8 K165 ["IMAGE_TYPES"]
+      388 LOADK                            R11 K166 ["Success"]
+      389 SETTABLEKS                       R11 R8 K167 ["TAGS_SUGGESTION_SUCCESS"]
+      391 LOADN                            R11 5
+      392 SETTABLEKS                       R11 R8 K168 ["MAX_DISPLAY_SUGGESTIONS"]
+      394 LOADN                            R11 10
+      395 SETTABLEKS                       R11 R8 K169 ["MAX_FETCH_SUGGESTIONS"]
+      397 MOVE                             R11 R5
+      398 CALL                             R11 0 1
+      399 JUMPIF                           R11 ; [+6]
+      400 LOADK                            R11 K170 ["avatar_meshpart_accessory"]
+      401 SETTABLEKS                       R11 R8 K171 ["AVATAR_MESHPART_ACCESSORY_FORMAT"]
+      403 LOADK                            R11 K172 ["EA0A21C3-8388-4038-9BD5-92C8B1B7BF8E"]
+      404 SETTABLEKS                       R11 R8 K173 ["MULTIPART_FORM_BOUNDARY"]
+      406 LOADK                            R11 K174 ["OverrideAssetId"]
+      407 SETTABLEKS                       R11 R8 K175 ["OVERRIDE_ASSET_ID"]
+      409 DUPTABLE                         R11 K180 [{["Public"] = True, ["Private"] = False}]
+      410 SETTABLEKS                       R11 R8 K181 ["SHARING_KEYS"]
+      412 NEWTABLE                         R11 0 4
+      414 LOADK                            R12 K182 ["Body"]
+      415 LOADK                            R13 K183 ["DynamicHead"]
+      416 LOADK                            R14 K184 ["Shoes"]
+      417 LOADK                            R15 K185 ["AvatarAnimations"]
+      418 SETLIST                          R11 R12 4 [1]
+      420 NEWTABLE                         R12 0 0
+      422 SETTABLEKS                       R12 R8 K186 ["UGCBundleTypes"]
+      424 GETIMPORT                        R12 K188 [ipairs]
+      426 MOVE                             R13 R11
+      427 CALL                             R12 1 3
+      428 FORGPREP_INEXT                   R12
+      429 DUPTABLE                         R17 K190 [{"Name", "Value"}]
+      430 SETTABLEKS                       R16 R17 K53 ["Name"]
+      432 SETTABLEKS                       R15 R17 K189 ["Value"]
+      434 GETTABLEKS                       R18 R8 K186 ["UGCBundleTypes"]
+      436 SETTABLE                         R17 R18 R16
+      437 NEWCLOSURE                       R18 P4
+      438 CAPTURE                          VAL R17
+      439 SETTABLEKS                       R18 R17 K191 ["rawValue"]
+      441 FORGLOOP                         R12 2 [inext] ; [-13]
+      443 DUPTABLE                         R12 K192 [{"Body", "DynamicHead", "Shoes", "AvatarAnimations"}]
+      444 GETIMPORT                        R13 K195 [Enum.BundleType.BodyParts]
+      446 SETTABLEKS                       R13 R12 K182 ["Body"]
+      448 GETIMPORT                        R13 K196 [Enum.BundleType.DynamicHead]
+      450 SETTABLEKS                       R13 R12 K183 ["DynamicHead"]
+      452 GETIMPORT                        R13 K197 [Enum.BundleType.Shoes]
+      454 SETTABLEKS                       R13 R12 K184 ["Shoes"]
+      456 GETIMPORT                        R13 K199 [Enum.BundleType.Animations]
+      458 SETTABLEKS                       R13 R12 K185 ["AvatarAnimations"]
+      460 SETTABLEKS                       R12 R8 K200 ["UGC_BUNDLE_TYPE_TO_BUNDLE_TYPE"]
+      462 NEWTABLE                         R12 4 0
+      464 GETTABLEKS                       R13 R8 K186 ["UGCBundleTypes"]
+      466 GETTABLEKS                       R13 R13 K182 ["Body"]
+      468 GETTABLEKS                       R13 R13 K191 ["rawValue"]
+      470 CALL                             R13 0 1
+      471 GETTABLEKS                       R14 R8 K186 ["UGCBundleTypes"]
+      473 GETTABLEKS                       R14 R14 K182 ["Body"]
+      475 SETTABLE                         R14 R12 R13
+      476 GETTABLEKS                       R13 R8 K186 ["UGCBundleTypes"]
+      478 GETTABLEKS                       R13 R13 K183 ["DynamicHead"]
+      480 GETTABLEKS                       R13 R13 K191 ["rawValue"]
+      482 CALL                             R13 0 1
+      483 GETTABLEKS                       R14 R8 K186 ["UGCBundleTypes"]
+      485 GETTABLEKS                       R14 R14 K183 ["DynamicHead"]
+      487 SETTABLE                         R14 R12 R13
+      488 GETTABLEKS                       R13 R8 K186 ["UGCBundleTypes"]
+      490 GETTABLEKS                       R13 R13 K184 ["Shoes"]
+      492 GETTABLEKS                       R13 R13 K191 ["rawValue"]
+      494 CALL                             R13 0 1
+      495 GETTABLEKS                       R14 R8 K186 ["UGCBundleTypes"]
+      497 GETTABLEKS                       R14 R14 K184 ["Shoes"]
+      499 SETTABLE                         R14 R12 R13
+      500 GETTABLEKS                       R13 R8 K186 ["UGCBundleTypes"]
+      502 GETTABLEKS                       R13 R13 K185 ["AvatarAnimations"]
+      504 GETTABLEKS                       R13 R13 K191 ["rawValue"]
+      506 CALL                             R13 0 1
+      507 GETTABLEKS                       R14 R8 K186 ["UGCBundleTypes"]
+      509 GETTABLEKS                       R14 R14 K185 ["AvatarAnimations"]
+      511 SETTABLE                         R14 R12 R13
+      512 SETTABLEKS                       R12 R8 K201 ["UGCBundleTypeStringToEnumeration"]
+      514 NEWTABLE                         R12 32 0
+      516 GETIMPORT                        R13 K202 [Enum.AssetType.DynamicHead]
+      518 SETTABLEKS                       R13 R12 K183 ["DynamicHead"]
+      520 GETIMPORT                        R13 K204 [Enum.AssetType.LeftArm]
+      522 SETTABLEKS                       R13 R12 K203 ["LeftArm"]
+      524 GETIMPORT                        R13 K206 [Enum.AssetType.LeftLeg]
+      526 SETTABLEKS                       R13 R12 K205 ["LeftLeg"]
+      528 GETIMPORT                        R13 K208 [Enum.AssetType.RightArm]
+      530 SETTABLEKS                       R13 R12 K207 ["RightArm"]
+      532 GETIMPORT                        R13 K210 [Enum.AssetType.RightLeg]
+      534 SETTABLEKS                       R13 R12 K209 ["RightLeg"]
+      536 GETIMPORT                        R13 K212 [Enum.AssetType.Torso]
+      538 SETTABLEKS                       R13 R12 K211 ["Torso"]
+      540 GETIMPORT                        R13 K214 [Enum.AssetType.EyebrowAccessory]
+      542 SETTABLEKS                       R13 R12 K213 ["EyebrowAccessory"]
+      544 GETIMPORT                        R13 K216 [Enum.AssetType.EyelashAccessory]
+      546 SETTABLEKS                       R13 R12 K215 ["EyelashAccessory"]
+      548 GETIMPORT                        R13 K218 [Enum.AssetType.HairAccessory]
+      550 SETTABLEKS                       R13 R12 K217 ["HairAccessory"]
+      552 GETIMPORT                        R13 K220 [Enum.AssetType.LeftShoeAccessory]
+      554 SETTABLEKS                       R13 R12 K219 ["LeftShoeAccessory"]
+      556 GETIMPORT                        R13 K222 [Enum.AssetType.RightShoeAccessory]
+      558 SETTABLEKS                       R13 R12 K221 ["RightShoeAccessory"]
+      560 GETIMPORT                        R13 K224 [Enum.AssetType.ClimbAnimation]
+      562 SETTABLEKS                       R13 R12 K223 ["ClimbAnimation"]
+      564 GETIMPORT                        R13 K226 [Enum.AssetType.FallAnimation]
+      566 SETTABLEKS                       R13 R12 K225 ["FallAnimation"]
+      568 GETIMPORT                        R13 K228 [Enum.AssetType.IdleAnimation]
+      570 SETTABLEKS                       R13 R12 K227 ["IdleAnimation"]
+      572 GETIMPORT                        R13 K230 [Enum.AssetType.JumpAnimation]
+      574 SETTABLEKS                       R13 R12 K229 ["JumpAnimation"]
+      576 GETIMPORT                        R13 K232 [Enum.AssetType.RunAnimation]
+      578 SETTABLEKS                       R13 R12 K231 ["RunAnimation"]
+      580 GETIMPORT                        R13 K234 [Enum.AssetType.SwimAnimation]
+      582 SETTABLEKS                       R13 R12 K233 ["SwimAnimation"]
+      584 GETIMPORT                        R13 K236 [Enum.AssetType.WalkAnimation]
+      586 SETTABLEKS                       R13 R12 K235 ["WalkAnimation"]
+      588 SETTABLEKS                       R12 R8 K237 ["AllowedAssetStringsMetadataToAssetTypeMap"]
+      590 DUPTABLE                         R12 K253 [{["Head"] = "Head", ["UpperTorso"] = "UpperTorso", ["LowerTorso"] = "LowerTorso", ["LeftUpperLeg"] = "LeftUpperLeg", ["LeftLowerLeg"] = "LeftLowerLeg", ["LeftHand"] = "LeftHand", ["RightUpperArm"] = "RightUpperArm", ["RightLowerArm"] = "RightLowerArm", ["RightHand"] = "RightHand", ["LeftUpperArm"] = "LeftUpperArm", ["LeftLowerArm"] = "LeftLowerArm", ["LeftFoot"] = "LeftFoot", ["RightUpperLeg"] = "RightUpperLeg", ["RightLowerLeg"] = "RightLowerLeg", ["RightFoot"] = "RightFoot", ["EyebrowAccessory"] = "EyebrowAccessory", ["EyelashAccessory"] = "EyelashAccessory", ["HairAccessory"] = "HairAccessory"}]
+      591 SETTABLEKS                       R12 R8 K254 ["UGC_BODY_PARTS"]
+      593 DUPTABLE                         R12 K255 [{["LeftShoeAccessory"] = "LeftShoeAccessory", ["RightShoeAccessory"] = "RightShoeAccessory"}]
+      594 SETTABLEKS                       R12 R8 K256 ["UGC_BUNDLE_PARTS"]
+      596 NEWTABLE                         R12 32 0
+      598 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      600 GETTABLEKS                       R13 R13 K238 ["Head"]
+      602 GETIMPORT                        R14 K202 [Enum.AssetType.DynamicHead]
+      604 SETTABLE                         R14 R12 R13
+      605 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      607 GETTABLEKS                       R13 R13 K239 ["UpperTorso"]
+      609 GETIMPORT                        R14 K212 [Enum.AssetType.Torso]
+      611 SETTABLE                         R14 R12 R13
+      612 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      614 GETTABLEKS                       R13 R13 K240 ["LowerTorso"]
+      616 GETIMPORT                        R14 K212 [Enum.AssetType.Torso]
+      618 SETTABLE                         R14 R12 R13
+      619 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      621 GETTABLEKS                       R13 R13 K247 ["LeftUpperArm"]
+      623 GETIMPORT                        R14 K204 [Enum.AssetType.LeftArm]
+      625 SETTABLE                         R14 R12 R13
+      626 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      628 GETTABLEKS                       R13 R13 K248 ["LeftLowerArm"]
+      630 GETIMPORT                        R14 K204 [Enum.AssetType.LeftArm]
+      632 SETTABLE                         R14 R12 R13
+      633 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      635 GETTABLEKS                       R13 R13 K243 ["LeftHand"]
+      637 GETIMPORT                        R14 K204 [Enum.AssetType.LeftArm]
+      639 SETTABLE                         R14 R12 R13
+      640 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      642 GETTABLEKS                       R13 R13 K244 ["RightUpperArm"]
+      644 GETIMPORT                        R14 K208 [Enum.AssetType.RightArm]
+      646 SETTABLE                         R14 R12 R13
+      647 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      649 GETTABLEKS                       R13 R13 K245 ["RightLowerArm"]
+      651 GETIMPORT                        R14 K208 [Enum.AssetType.RightArm]
+      653 SETTABLE                         R14 R12 R13
+      654 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      656 GETTABLEKS                       R13 R13 K246 ["RightHand"]
+      658 GETIMPORT                        R14 K208 [Enum.AssetType.RightArm]
+      660 SETTABLE                         R14 R12 R13
+      661 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      663 GETTABLEKS                       R13 R13 K241 ["LeftUpperLeg"]
+      665 GETIMPORT                        R14 K206 [Enum.AssetType.LeftLeg]
+      667 SETTABLE                         R14 R12 R13
+      668 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      670 GETTABLEKS                       R13 R13 K242 ["LeftLowerLeg"]
+      672 GETIMPORT                        R14 K206 [Enum.AssetType.LeftLeg]
+      674 SETTABLE                         R14 R12 R13
+      675 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      677 GETTABLEKS                       R13 R13 K249 ["LeftFoot"]
+      679 GETIMPORT                        R14 K206 [Enum.AssetType.LeftLeg]
+      681 SETTABLE                         R14 R12 R13
+      682 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      684 GETTABLEKS                       R13 R13 K250 ["RightUpperLeg"]
+      686 GETIMPORT                        R14 K210 [Enum.AssetType.RightLeg]
+      688 SETTABLE                         R14 R12 R13
+      689 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      691 GETTABLEKS                       R13 R13 K251 ["RightLowerLeg"]
+      693 GETIMPORT                        R14 K210 [Enum.AssetType.RightLeg]
+      695 SETTABLE                         R14 R12 R13
+      696 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      698 GETTABLEKS                       R13 R13 K252 ["RightFoot"]
+      700 GETIMPORT                        R14 K210 [Enum.AssetType.RightLeg]
+      702 SETTABLE                         R14 R12 R13
+      703 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      705 GETTABLEKS                       R13 R13 K213 ["EyebrowAccessory"]
+      707 GETIMPORT                        R14 K214 [Enum.AssetType.EyebrowAccessory]
+      709 SETTABLE                         R14 R12 R13
+      710 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      712 GETTABLEKS                       R13 R13 K215 ["EyelashAccessory"]
+      714 GETIMPORT                        R14 K216 [Enum.AssetType.EyelashAccessory]
+      716 SETTABLE                         R14 R12 R13
+      717 GETTABLEKS                       R13 R8 K254 ["UGC_BODY_PARTS"]
+      719 GETTABLEKS                       R13 R13 K217 ["HairAccessory"]
+      721 GETIMPORT                        R14 K218 [Enum.AssetType.HairAccessory]
+      723 SETTABLE                         R14 R12 R13
+      724 SETTABLEKS                       R12 R8 K257 ["UGC_BODY_PART_NAMES_TO_ASSET_TYPE"]
+      726 NEWTABLE                         R12 2 0
+      728 GETTABLEKS                       R13 R8 K256 ["UGC_BUNDLE_PARTS"]
+      730 GETTABLEKS                       R13 R13 K219 ["LeftShoeAccessory"]
+      732 GETIMPORT                        R14 K220 [Enum.AssetType.LeftShoeAccessory]
+      734 SETTABLE                         R14 R12 R13
+      735 GETTABLEKS                       R13 R8 K256 ["UGC_BUNDLE_PARTS"]
+      737 GETTABLEKS                       R13 R13 K221 ["RightShoeAccessory"]
+      739 GETIMPORT                        R14 K222 [Enum.AssetType.RightShoeAccessory]
+      741 SETTABLE                         R14 R12 R13
+      742 SETTABLEKS                       R12 R8 K258 ["UGC_BUNDLE_PART_NAMES_TO_ASSET_TYPE"]
+      744 DUPTABLE                         R12 K259 [{["ClimbAnimation"] = "ClimbAnimation", ["FallAnimation"] = "FallAnimation", ["IdleAnimation"] = "IdleAnimation", ["JumpAnimation"] = "JumpAnimation", ["RunAnimation"] = "RunAnimation", ["SwimAnimation"] = "SwimAnimation", ["WalkAnimation"] = "WalkAnimation"}]
+      745 SETTABLEKS                       R12 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      747 NEWTABLE                         R12 8 0
+      749 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      751 GETTABLEKS                       R13 R13 K223 ["ClimbAnimation"]
+      753 GETIMPORT                        R14 K224 [Enum.AssetType.ClimbAnimation]
+      755 SETTABLE                         R14 R12 R13
+      756 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      758 GETTABLEKS                       R13 R13 K225 ["FallAnimation"]
+      760 GETIMPORT                        R14 K226 [Enum.AssetType.FallAnimation]
+      762 SETTABLE                         R14 R12 R13
+      763 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      765 GETTABLEKS                       R13 R13 K227 ["IdleAnimation"]
+      767 GETIMPORT                        R14 K228 [Enum.AssetType.IdleAnimation]
+      769 SETTABLE                         R14 R12 R13
+      770 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      772 GETTABLEKS                       R13 R13 K229 ["JumpAnimation"]
+      774 GETIMPORT                        R14 K230 [Enum.AssetType.JumpAnimation]
+      776 SETTABLE                         R14 R12 R13
+      777 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      779 GETTABLEKS                       R13 R13 K231 ["RunAnimation"]
+      781 GETIMPORT                        R14 K232 [Enum.AssetType.RunAnimation]
+      783 SETTABLE                         R14 R12 R13
+      784 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      786 GETTABLEKS                       R13 R13 K233 ["SwimAnimation"]
+      788 GETIMPORT                        R14 K234 [Enum.AssetType.SwimAnimation]
+      790 SETTABLE                         R14 R12 R13
+      791 GETTABLEKS                       R13 R8 K260 ["UGC_AVATAR_ANIMATIONS_PARTS"]
+      793 GETTABLEKS                       R13 R13 K235 ["WalkAnimation"]
+      795 GETIMPORT                        R14 K236 [Enum.AssetType.WalkAnimation]
+      797 SETTABLE                         R14 R12 R13
+      798 SETTABLEKS                       R12 R8 K261 ["UGC_AVATAR_ANIMATIONS_PART_NAMES_TO_ASSET_TYPE"]
+      800 DUPTABLE                         R12 K262 [{"ClimbAnimation", "FallAnimation", "IdleAnimation", "JumpAnimation", "RunAnimation", "SwimAnimation", "WalkAnimation"}]
+      801 NEWTABLE                         R13 0 1
+      803 LOADK                            R14 K263 ["climb"]
+      804 SETLIST                          R13 R14 1 [1]
+      806 SETTABLEKS                       R13 R12 K223 ["ClimbAnimation"]
+      808 NEWTABLE                         R13 0 1
+      810 LOADK                            R14 K264 ["fall"]
+      811 SETLIST                          R13 R14 1 [1]
+      813 SETTABLEKS                       R13 R12 K225 ["FallAnimation"]
+      815 NEWTABLE                         R13 0 1
+      817 LOADK                            R14 K265 ["idle"]
+      818 SETLIST                          R13 R14 1 [1]
+      820 SETTABLEKS                       R13 R12 K227 ["IdleAnimation"]
+      822 NEWTABLE                         R13 0 1
+      824 LOADK                            R14 K266 ["jump"]
+      825 SETLIST                          R13 R14 1 [1]
+      827 SETTABLEKS                       R13 R12 K229 ["JumpAnimation"]
+      829 NEWTABLE                         R13 0 1
+      831 LOADK                            R14 K267 ["run"]
+      832 SETLIST                          R13 R14 1 [1]
+      834 SETTABLEKS                       R13 R12 K231 ["RunAnimation"]
+      836 NEWTABLE                         R13 0 2
+      838 LOADK                            R14 K268 ["swim"]
+      839 LOADK                            R15 K269 ["swimidle"]
+      840 SETLIST                          R13 R14 2 [1]
+      842 SETTABLEKS                       R13 R12 K233 ["SwimAnimation"]
+      844 NEWTABLE                         R13 0 1
+      846 LOADK                            R14 K270 ["walk"]
+      847 SETLIST                          R13 R14 1 [1]
+      849 SETTABLEKS                       R13 R12 K235 ["WalkAnimation"]
+      851 SETTABLEKS                       R12 R8 K271 ["AVATAR_ANIMATION_SUB_NAMES"]
+      853 DUPTABLE                         R12 K262 [{"ClimbAnimation", "FallAnimation", "IdleAnimation", "JumpAnimation", "RunAnimation", "SwimAnimation", "WalkAnimation"}]
+      854 DUPTABLE                         R13 K273 [{["climb"] = "ClimbAnim"}]
+      855 SETTABLEKS                       R13 R12 K223 ["ClimbAnimation"]
+      857 DUPTABLE                         R13 K275 [{["fall"] = "FallAnim"}]
+      858 SETTABLEKS                       R13 R12 K225 ["FallAnimation"]
+      860 DUPTABLE                         R13 K277 [{["idle"] = }]
+      861 SETTABLEKS                       R13 R12 K227 ["IdleAnimation"]
+      863 DUPTABLE                         R13 K279 [{["jump"] = "JumpAnim"}]
+      864 SETTABLEKS                       R13 R12 K229 ["JumpAnimation"]
+      866 DUPTABLE                         R13 K281 [{["run"] = "RunAnim"}]
+      867 SETTABLEKS                       R13 R12 K231 ["RunAnimation"]
+      869 DUPTABLE                         R13 K284 [{["swim"] = "SwimAnim", ["swimidle"] = "SwimIdleAnim"}]
+      870 SETTABLEKS                       R13 R12 K233 ["SwimAnimation"]
+      872 DUPTABLE                         R13 K286 [{["walk"] = "WalkAnim"}]
+      873 SETTABLEKS                       R13 R12 K235 ["WalkAnimation"]
+      875 SETTABLEKS                       R12 R8 K287 ["AVATAR_ANIMATION_INSTANCE_NAMES"]
+      877 DUPTABLE                         R12 K291 [{["Classic"] = "Classic", ["ProportionsNormal"] = "ProportionsNormal", ["ProportionsSlender"] = "ProportionsSlender", ["Unknown"] = "Unknown"}]
+      878 SETTABLEKS                       R12 R8 K292 ["BodyScaleTypes"]
+      880 DUPTABLE                         R12 K293 [{"Classic", "ProportionsNormal", "ProportionsSlender"}]
+      881 DUPTABLE                         R13 K301 [{["height"] = 1, ["width"] = 1, ["head"] = 1, ["proportion"] = 0, ["bodyType"] = 0}]
+      882 SETTABLEKS                       R13 R12 K288 ["Classic"]
+      884 DUPTABLE                         R13 K302 [{["height"] = 1, ["width"] = 1, ["head"] = 1, ["proportion"] = 0, ["bodyType"] = 1}]
+      885 SETTABLEKS                       R13 R12 K289 ["ProportionsNormal"]
+      887 DUPTABLE                         R13 K303 [{["height"] = 1, ["width"] = 1, ["head"] = 1, ["proportion"] = 1, ["bodyType"] = 1}]
+      888 SETTABLEKS                       R13 R12 K290 ["ProportionsSlender"]
+      890 SETTABLEKS                       R12 R8 K304 ["BodyScaleDefaults"]
+      892 DUPTABLE                         R12 K310 [{["height"] = "BodyHeightScale", ["width"] = "BodyWidthScale", ["head"] = "HeadScale", ["bodyType"] = "BodyTypeScale", ["proportion"] = "BodyProportionScale"}]
+      893 SETTABLEKS                       R12 R8 K311 ["bodyScaleNameToString"]
+      895 DUPTABLE                         R12 K321 [{["NONE"] = "None", ["BEGIN"] = "Begin", ["VALIDATING"] = "Validating", ["SUCCESS"] = "Success", ["FAILURE"] = "Failure"}]
+      896 SETTABLEKS                       R12 R8 K322 ["VALIDATION_STATE"]
+      898 NEWTABLE                         R12 0 2
+      900 LOADK                            R13 K323 ["rbxassetid://"]
+      901 LOADK                            R14 K324 ["https://assetdelivery"]
+      902 SETLIST                          R12 R13 2 [1]
+      904 SETTABLEKS                       R12 R8 K325 ["assetIdStringPatterns"]
+      906 NEWTABLE                         R12 0 10
+      908 GETIMPORT                        R13 K202 [Enum.AssetType.DynamicHead]
+      910 GETIMPORT                        R14 K214 [Enum.AssetType.EyebrowAccessory]
+      912 GETIMPORT                        R15 K216 [Enum.AssetType.EyelashAccessory]
+      914 GETIMPORT                        R16 K204 [Enum.AssetType.LeftArm]
+      916 GETIMPORT                        R17 K206 [Enum.AssetType.LeftLeg]
+      918 GETIMPORT                        R18 K220 [Enum.AssetType.LeftShoeAccessory]
+      920 GETIMPORT                        R19 K208 [Enum.AssetType.RightArm]
+      922 GETIMPORT                        R20 K210 [Enum.AssetType.RightLeg]
+      924 GETIMPORT                        R21 K222 [Enum.AssetType.RightShoeAccessory]
+      926 GETIMPORT                        R22 K212 [Enum.AssetType.Torso]
+      928 SETLIST                          R12 R13 10 [1]
+      930 SETTABLEKS                       R12 R8 K326 ["BODY_PARTS"]
+      932 NEWTABLE                         R12 0 9
+      934 GETIMPORT                        R13 K202 [Enum.AssetType.DynamicHead]
+      936 GETIMPORT                        R14 K212 [Enum.AssetType.Torso]
+      938 GETIMPORT                        R15 K204 [Enum.AssetType.LeftArm]
+      940 GETIMPORT                        R16 K208 [Enum.AssetType.RightArm]
+      942 GETIMPORT                        R17 K206 [Enum.AssetType.LeftLeg]
+      944 GETIMPORT                        R18 K210 [Enum.AssetType.RightLeg]
+      946 GETIMPORT                        R19 K218 [Enum.AssetType.HairAccessory]
+      948 GETIMPORT                        R20 K214 [Enum.AssetType.EyebrowAccessory]
+      950 GETIMPORT                        R21 K216 [Enum.AssetType.EyelashAccessory]
+      952 SETLIST                          R12 R13 9 [1]
+      954 SETTABLEKS                       R12 R8 K327 ["VAAS_SORTED_ASSET_TYPES"]
+      956 NEWTABLE                         R12 0 7
+      958 GETIMPORT                        R13 K224 [Enum.AssetType.ClimbAnimation]
+      960 GETIMPORT                        R14 K226 [Enum.AssetType.FallAnimation]
+      962 GETIMPORT                        R15 K228 [Enum.AssetType.IdleAnimation]
+      964 GETIMPORT                        R16 K230 [Enum.AssetType.JumpAnimation]
+      966 GETIMPORT                        R17 K232 [Enum.AssetType.RunAnimation]
+      968 GETIMPORT                        R18 K234 [Enum.AssetType.SwimAnimation]
+      970 GETIMPORT                        R19 K236 [Enum.AssetType.WalkAnimation]
+      972 SETLIST                          R12 R13 7 [1]
+      974 SETTABLEKS                       R12 R8 K328 ["ANIMATION_ASSET_TYPES_IN_DISPLAY_ORDER"]
+      976 NEWTABLE                         R12 0 5
+      978 GETIMPORT                        R13 K214 [Enum.AssetType.EyebrowAccessory]
+      980 GETIMPORT                        R14 K216 [Enum.AssetType.EyelashAccessory]
+      982 GETIMPORT                        R15 K330 [Enum.AssetType.FaceMakeup]
+      984 GETIMPORT                        R16 K332 [Enum.AssetType.LipMakeup]
+      986 GETIMPORT                        R17 K334 [Enum.AssetType.EyeMakeup]
+      988 SETLIST                          R12 R13 5 [1]
+      990 SETTABLEKS                       R12 R8 K335 ["MAKEUP_ASSET_TYPES"]
+      992 NEWTABLE                         R12 0 20
+      994 GETIMPORT                        R13 K337 [Enum.AssetType.Hat]
+      996 GETIMPORT                        R14 K218 [Enum.AssetType.HairAccessory]
+      998 GETIMPORT                        R15 K339 [Enum.AssetType.FaceAccessory]
+     1000 GETIMPORT                        R16 K341 [Enum.AssetType.NeckAccessory]
+     1002 GETIMPORT                        R17 K343 [Enum.AssetType.ShoulderAccessory]
+     1004 GETIMPORT                        R18 K345 [Enum.AssetType.FrontAccessory]
+     1006 GETIMPORT                        R19 K347 [Enum.AssetType.BackAccessory]
+     1008 GETIMPORT                        R20 K349 [Enum.AssetType.WaistAccessory]
+     1010 GETIMPORT                        R21 K351 [Enum.AssetType.TShirtAccessory]
+     1012 GETIMPORT                        R22 K353 [Enum.AssetType.ShirtAccessory]
+     1014 GETIMPORT                        R23 K355 [Enum.AssetType.PantsAccessory]
+     1016 GETIMPORT                        R24 K357 [Enum.AssetType.JacketAccessory]
+     1018 GETIMPORT                        R25 K359 [Enum.AssetType.SweaterAccessory]
+     1020 GETIMPORT                        R26 K361 [Enum.AssetType.ShortsAccessory]
+     1022 GETIMPORT                        R27 K363 [Enum.AssetType.DressSkirtAccessory]
+     1024 GETIMPORT                        R28 K214 [Enum.AssetType.EyebrowAccessory]
+     1026 SETLIST                          R12 R13 16 [1]
+     1028 GETIMPORT                        R13 K216 [Enum.AssetType.EyelashAccessory]
+     1030 GETIMPORT                        R14 K330 [Enum.AssetType.FaceMakeup]
+     1032 GETIMPORT                        R15 K332 [Enum.AssetType.LipMakeup]
+     1034 GETIMPORT                        R16 K334 [Enum.AssetType.EyeMakeup]
+     1036 SETLIST                          R12 R13 4 [17]
+     1038 SETTABLEKS                       R12 R8 K364 ["AVATAR_ITEM_UPDATE_ASSET_TYPES"]
+     1040 MOVE                             R12 R3
+     1041 CALL                             R12 0 1
+     1042 JUMPIFNOT                        R12 ; [+9]
+     1043 GETTABLEKS                       R13 R8 K120 ["ASSET_TYPES_2D"]
+     1045 GETIMPORT                        R14 K366 [Enum.AssetType.AvatarBackground]
+     1047 FASTCALL2                        TABLE_INSERT R13 R14 ; [+3]
+     1049 GETIMPORT                        R12 K369 [table.insert]
+     1051 CALL                             R12 2 0
+     1052 RETURN                           R8 1

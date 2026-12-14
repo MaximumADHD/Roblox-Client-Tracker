@@ -31,20 +31,6 @@ PROTO_2:
        12 RETURN                           R0 0
 
 PROTO_3:
-        0 GETTABLEKS                       R1 R0 K0 ["Text"]
-        2 GETUPVAL                         R2 0
-        3 MOVE                             R3 R1
-        4 CALL                             R2 1 0
-        5 GETUPVAL                         R2 1
-        6 GETTABLEKS                       R2 R2 K1 ["onPromptChanged"]
-        8 JUMPIFNOT                        R2 ; [+5]
-        9 GETUPVAL                         R2 1
-       10 GETTABLEKS                       R2 R2 K1 ["onPromptChanged"]
-       12 MOVE                             R3 R1
-       13 CALL                             R2 1 0
-       14 RETURN                           R0 0
-
-PROTO_4:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 0
@@ -57,7 +43,7 @@ PROTO_4:
        11 CALL                             R1 1 0
        12 RETURN                           R0 0
 
-PROTO_5:
+PROTO_4:
         0 JUMPIFEQKS                       R0 K0 ["Manual"] ; [+3]
         2 JUMPIFNOTEQKS                    R0 K1 ["Automatic"] ; [+18]
         4 JUMPIFEQKS                       R0 K1 ["Automatic"] ; [+2]
@@ -68,7 +54,7 @@ PROTO_5:
        10 CALL                             R2 1 0
        11 GETUPVAL                         R2 1
        12 GETTABLEKS                       R2 R2 K2 ["onAutoSelectViewChanged"]
-       14 JUMPIFNOT                        R2 ; [+134]
+       14 JUMPIFNOT                        R2 ; [+130]
        15 GETUPVAL                         R2 1
        16 GETTABLEKS                       R2 R2 K2 ["onAutoSelectViewChanged"]
        18 MOVE                             R3 R1
@@ -84,7 +70,7 @@ PROTO_5:
        31 CALL                             R2 1 0
        32 GETUPVAL                         R2 1
        33 GETTABLEKS                       R2 R2 K5 ["onKeepExistingUvChanged"]
-       35 JUMPIFNOT                        R2 ; [+113]
+       35 JUMPIFNOT                        R2 ; [+109]
        36 GETUPVAL                         R2 1
        37 GETTABLEKS                       R2 R2 K5 ["onKeepExistingUvChanged"]
        39 MOVE                             R3 R1
@@ -100,7 +86,7 @@ PROTO_5:
        51 CALL                             R1 1 0
        52 GETUPVAL                         R1 1
        53 GETTABLEKS                       R1 R1 K9 ["onPromptChanged"]
-       55 JUMPIFNOT                        R1 ; [+93]
+       55 JUMPIFNOT                        R1 ; [+89]
        56 GETUPVAL                         R1 1
        57 GETTABLEKS                       R1 R1 K9 ["onPromptChanged"]
        59 LOADK                            R2 K8 [""]
@@ -113,16 +99,16 @@ PROTO_5:
        68 JUMPIFNOT                        R1 ; [+9]
        69 GETUPVAL                         R1 1
        70 GETTABLEKS                       R1 R1 K11 ["onClearReferenceImage"]
-       72 JUMPIFNOT                        R1 ; [+76]
+       72 JUMPIFNOT                        R1 ; [+72]
        73 GETUPVAL                         R1 1
        74 GETTABLEKS                       R1 R1 K11 ["onClearReferenceImage"]
        76 CALL                             R1 0 0
        77 RETURN                           R0 0
-       78 JUMPIFNOTEQKS                    R0 K12 ["reset"] ; [+70]
+       78 JUMPIFNOTEQKS                    R0 K12 ["reset"] ; [+66]
        80 GETUPVAL                         R1 3
        81 GETTABLEKS                       R1 R1 K7 ["getFFlagTexture2ModelSupportBetaFeature"]
        83 CALL                             R1 0 1
-       84 JUMPIFNOT                        R1 ; [+64]
+       84 JUMPIFNOT                        R1 ; [+60]
        85 GETUPVAL                         R1 4
        86 LOADK                            R2 K8 [""]
        87 CALL                             R1 1 0
@@ -148,599 +134,520 @@ PROTO_5:
       114 GETTABLEKS                       R2 R2 K14 ["DEFAULT_TEXTURE_GEN_MODEL"]
       116 CALL                             R1 1 0
       117 GETUPVAL                         R1 7
-      118 JUMPIFNOT                        R1 ; [+16]
-      119 GETUPVAL                         R1 3
-      120 GETTABLEKS                       R1 R1 K16 ["getFFlagTextureGenAutoSelectView"]
-      122 CALL                             R1 0 1
-      123 GETUPVAL                         R2 0
-      124 MOVE                             R3 R1
-      125 CALL                             R2 1 0
-      126 GETUPVAL                         R2 1
-      127 GETTABLEKS                       R2 R2 K2 ["onAutoSelectViewChanged"]
-      129 JUMPIFNOT                        R2 ; [+5]
-      130 GETUPVAL                         R2 1
-      131 GETTABLEKS                       R2 R2 K2 ["onAutoSelectViewChanged"]
-      133 MOVE                             R3 R1
-      134 CALL                             R2 1 0
-      135 GETUPVAL                         R1 8
-      136 JUMPIFNOT                        R1 ; [+12]
-      137 GETUPVAL                         R1 2
-      138 LOADB                            R2 0
-      139 CALL                             R1 1 0
+      118 JUMPIFNOT                        R1 ; [+12]
+      119 GETUPVAL                         R1 0
+      120 LOADB                            R2 1
+      121 CALL                             R1 1 0
+      122 GETUPVAL                         R1 1
+      123 GETTABLEKS                       R1 R1 K2 ["onAutoSelectViewChanged"]
+      125 JUMPIFNOT                        R1 ; [+5]
+      126 GETUPVAL                         R1 1
+      127 GETTABLEKS                       R1 R1 K2 ["onAutoSelectViewChanged"]
+      129 LOADB                            R2 1
+      130 CALL                             R1 1 0
+      131 GETUPVAL                         R1 8
+      132 JUMPIFNOT                        R1 ; [+12]
+      133 GETUPVAL                         R1 2
+      134 LOADB                            R2 0
+      135 CALL                             R1 1 0
+      136 GETUPVAL                         R1 1
+      137 GETTABLEKS                       R1 R1 K5 ["onKeepExistingUvChanged"]
+      139 JUMPIFNOT                        R1 ; [+5]
       140 GETUPVAL                         R1 1
       141 GETTABLEKS                       R1 R1 K5 ["onKeepExistingUvChanged"]
-      143 JUMPIFNOT                        R1 ; [+5]
-      144 GETUPVAL                         R1 1
-      145 GETTABLEKS                       R1 R1 K5 ["onKeepExistingUvChanged"]
-      147 LOADB                            R2 0
-      148 CALL                             R1 1 0
-      149 RETURN                           R0 0
+      143 LOADB                            R2 0
+      144 CALL                             R1 1 0
+      145 RETURN                           R0 0
 
-PROTO_6:
+PROTO_5:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["Hooks"]
-        3 GETTABLEKS                       R1 R1 K1 ["useTokens"]
-        5 CALL                             R1 0 1
-        6 GETUPVAL                         R2 1
-        7 GETTABLEKS                       R2 R2 K2 ["useContext"]
-        9 GETUPVAL                         R3 2
-       10 GETTABLEKS                       R3 R3 K3 ["Context"]
-       12 CALL                             R2 1 1
-       13 GETUPVAL                         R3 1
-       14 GETTABLEKS                       R3 R3 K4 ["useState"]
-       16 GETTABLEKS                       R5 R0 K6 ["initialPrompt"]
-       18 ORK                              R4 R5 K5 [""]
-       19 CALL                             R3 1 2
-       20 GETUPVAL                         R5 1
-       21 GETTABLEKS                       R5 R5 K4 ["useState"]
-       23 GETTABLEKS                       R6 R0 K7 ["initialModel"]
-       25 JUMPIF                           R6 ; [+5]
-       26 GETUPVAL                         R6 3
-       27 GETTABLEKS                       R6 R6 K8 ["Constants"]
-       29 GETTABLEKS                       R6 R6 K9 ["DEFAULT_TEXTURE_GEN_MODEL"]
-       31 CALL                             R5 1 2
-       32 GETUPVAL                         R7 1
-       33 GETTABLEKS                       R7 R7 K4 ["useState"]
-       35 GETTABLEKS                       R9 R0 K10 ["initialAutoSelectView"]
-       37 JUMPIFEQKB                       R9 TRUE ; [+2]
-       39 LOADB                            R8 0 +1
-       40 LOADB                            R8 1
-       41 CALL                             R7 1 2
-       42 GETUPVAL                         R9 1
-       43 GETTABLEKS                       R9 R9 K4 ["useState"]
-       45 GETTABLEKS                       R11 R0 K11 ["initialKeepExistingUv"]
-       47 JUMPIFEQKB                       R11 TRUE ; [+2]
-       49 LOADB                            R10 0 +1
-       50 LOADB                            R10 1
-       51 CALL                             R9 1 2
-       52 GETUPVAL                         R11 4
-       53 GETTABLEKS                       R11 R11 K12 ["createNextOrder"]
-       55 CALL                             R11 0 1
-       56 GETTABLEKS                       R12 R0 K13 ["referenceImage"]
-       58 JUMPIFNOT                        R12 ; [+3]
-       59 GETTABLEKS                       R13 R12 K14 ["status"]
-       61 JUMP                             ; [+1]
-       62 LOADK                            R13 K15 ["None"]
-       63 JUMPIFEQKNIL                     R12 ; [+6]
-       65 JUMPIFNOTEQKS                    R13 K16 ["Ready"] ; [+4]
-       67 GETTABLEKS                       R14 R12 K17 ["imageId"]
-       69 JUMP                             ; [+1]
-       70 LOADNIL                          R14
-       71 JUMPIFNOTEQKS                    R13 K18 ["Failed"] ; [+5]
-       73 JUMPIFNOT                        R12 ; [+3]
-       74 GETTABLEKS                       R15 R12 K19 ["errorMessage"]
-       76 JUMP                             ; [+1]
-       77 LOADNIL                          R15
-       78 GETUPVAL                         R16 5
-       79 GETTABLEKS                       R16 R16 K20 ["getFFlagTextureGenReferenceImage"]
-       81 CALL                             R16 0 1
-       82 MOVE                             R17 R16
-       83 JUMPIFNOT                        R17 ; [+4]
-       84 JUMPIFNOTEQKNIL                  R14 ; [+2]
-       86 LOADB                            R17 0 +1
-       87 LOADB                            R17 1
-       88 GETTABLEKS                       R19 R0 K21 ["disabled"]
-       90 JUMPIFNOTEQKB                    R19 TRUE ; [+2]
-       92 LOADB                            R18 0 +1
-       93 LOADB                            R18 1
-       94 MOVE                             R19 R16
-       95 JUMPIFNOT                        R19 ; [+4]
-       96 JUMPIFEQKS                       R13 K22 ["Loading"] ; [+2]
-       98 LOADB                            R19 0 +1
-       99 LOADB                            R19 1
-      100 LOADB                            R20 1
-      101 GETTABLEKS                       R21 R0 K21 ["disabled"]
-      103 JUMPIFEQKB                       R21 TRUE ; [+7]
-      105 MOVE                             R20 R19
-      106 JUMPIF                           R20 ; [+4]
-      107 LOADB                            R20 0
-      108 JUMPIFNOTEQKS                    R3 K5 [""] ; [+2]
-      110 NOT                              R20 R17
-      111 GETUPVAL                         R21 5
-      112 GETTABLEKS                       R21 R21 K23 ["getFFlagTextureGenAutoSelectView"]
-      114 CALL                             R21 0 1
-      115 JUMPIFNOT                        R21 ; [+11]
-      116 GETUPVAL                         R21 3
-      117 GETTABLEKS                       R21 R21 K24 ["getFFlagGen3dTextureGenBatchedPreview"]
-      119 CALL                             R21 0 1
-      120 JUMPIFNOT                        R21 ; [+6]
-      121 GETTABLEKS                       R22 R0 K25 ["onAutoSelectViewChanged"]
-      123 JUMPIFNOTEQKNIL                  R22 ; [+2]
-      125 LOADB                            R21 0 +1
-      126 LOADB                            R21 1
-      127 GETUPVAL                         R22 3
-      128 GETTABLEKS                       R22 R22 K26 ["getFFlagGen3dTextureGenKeepExistingUv"]
-      130 CALL                             R22 0 1
-      131 JUMPIFNOT                        R22 ; [+6]
-      132 GETTABLEKS                       R23 R0 K27 ["onKeepExistingUvChanged"]
-      134 JUMPIFNOTEQKNIL                  R23 ; [+2]
-      136 LOADB                            R22 0 +1
-      137 LOADB                            R22 1
-      138 GETUPVAL                         R23 1
-      139 GETTABLEKS                       R23 R23 K28 ["useCallback"]
-      141 NEWCLOSURE                       R24 P0
-      142 CAPTURE                          VAL R20
-      143 CAPTURE                          VAL R0
-      144 CAPTURE                          VAL R3
-      145 CAPTURE                          VAL R5
-      146 CAPTURE                          VAL R7
-      147 CAPTURE                          VAL R22
-      148 CAPTURE                          VAL R9
-      149 NEWTABLE                         R25 0 7
-      151 MOVE                             R26 R20
-      152 MOVE                             R27 R3
-      153 MOVE                             R28 R5
-      154 MOVE                             R29 R7
-      155 MOVE                             R30 R22
-      156 MOVE                             R31 R9
-      157 GETTABLEKS                       R32 R0 K29 ["onGenerate"]
-      159 SETLIST                          R25 R26 7 [1]
-      161 CALL                             R23 2 1
-      162 GETUPVAL                         R24 6
-      163 MOVE                             R25 R2
-      164 LOADK                            R26 K30 ["TextureGen"]
-      165 LOADK                            R27 K31 ["ViewManual"]
-      166 LOADK                            R28 K32 ["Manual"]
-      167 CALL                             R24 4 1
-      168 GETUPVAL                         R25 6
-      169 MOVE                             R26 R2
+        1 GETTABLEKS                       R1 R1 K0 ["useContext"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["Context"]
+        6 CALL                             R1 1 1
+        7 GETUPVAL                         R2 0
+        8 GETTABLEKS                       R2 R2 K2 ["useState"]
+       10 GETTABLEKS                       R4 R0 K4 ["initialPrompt"]
+       12 ORK                              R3 R4 K3 [""]
+       13 CALL                             R2 1 2
+       14 GETUPVAL                         R4 0
+       15 GETTABLEKS                       R4 R4 K2 ["useState"]
+       17 GETTABLEKS                       R5 R0 K5 ["initialModel"]
+       19 JUMPIF                           R5 ; [+5]
+       20 GETUPVAL                         R5 2
+       21 GETTABLEKS                       R5 R5 K6 ["Constants"]
+       23 GETTABLEKS                       R5 R5 K7 ["DEFAULT_TEXTURE_GEN_MODEL"]
+       25 CALL                             R4 1 2
+       26 GETUPVAL                         R6 0
+       27 GETTABLEKS                       R6 R6 K2 ["useState"]
+       29 GETTABLEKS                       R8 R0 K8 ["initialAutoSelectView"]
+       31 JUMPIFEQKB                       R8 TRUE ; [+2]
+       33 LOADB                            R7 0 +1
+       34 LOADB                            R7 1
+       35 CALL                             R6 1 2
+       36 GETUPVAL                         R8 0
+       37 GETTABLEKS                       R8 R8 K2 ["useState"]
+       39 GETTABLEKS                       R10 R0 K9 ["initialKeepExistingUv"]
+       41 JUMPIFEQKB                       R10 TRUE ; [+2]
+       43 LOADB                            R9 0 +1
+       44 LOADB                            R9 1
+       45 CALL                             R8 1 2
+       46 GETUPVAL                         R10 3
+       47 GETTABLEKS                       R10 R10 K10 ["createNextOrder"]
+       49 CALL                             R10 0 1
+       50 GETUPVAL                         R12 4
+       51 GETTABLEKS                       R12 R12 K11 ["getFFlagGen3dMeshGen"]
+       53 CALL                             R12 0 1
+       54 NOT                              R11 R12
+       55 JUMPIF                           R11 ; [+13]
+       56 GETUPVAL                         R12 2
+       57 GETTABLEKS                       R12 R12 K6 ["Constants"]
+       59 GETTABLEKS                       R12 R12 K12 ["Enums"]
+       61 GETTABLEKS                       R12 R12 K13 ["TextureGenModel"]
+       63 GETTABLEKS                       R12 R12 K14 ["RbxTexture2"]
+       65 JUMPIFNOTEQ                      R4 R12 ; [+2]
+       67 LOADB                            R11 0 +1
+       68 LOADB                            R11 1
+       69 MOVE                             R12 R6
+       70 JUMPIF                           R12 ; [+1]
+       71 NOT                              R12 R11
+       72 GETTABLEKS                       R13 R0 K15 ["referenceImage"]
+       74 JUMPIFNOT                        R13 ; [+3]
+       75 GETTABLEKS                       R14 R13 K16 ["status"]
+       77 JUMP                             ; [+1]
+       78 LOADK                            R14 K17 ["None"]
+       79 JUMPIFEQKNIL                     R13 ; [+6]
+       81 JUMPIFNOTEQKS                    R14 K18 ["Ready"] ; [+4]
+       83 GETTABLEKS                       R15 R13 K19 ["imageId"]
+       85 JUMP                             ; [+1]
+       86 LOADNIL                          R15
+       87 JUMPIFNOTEQKS                    R14 K20 ["Failed"] ; [+5]
+       89 JUMPIFNOT                        R13 ; [+3]
+       90 GETTABLEKS                       R16 R13 K21 ["errorMessage"]
+       92 JUMP                             ; [+1]
+       93 LOADNIL                          R16
+       94 JUMPIFNOTEQKNIL                  R15 ; [+2]
+       96 LOADB                            R17 0 +1
+       97 LOADB                            R17 1
+       98 GETTABLEKS                       R19 R0 K22 ["disabled"]
+      100 JUMPIFNOTEQKB                    R19 TRUE ; [+2]
+      102 LOADB                            R18 0 +1
+      103 LOADB                            R18 1
+      104 JUMPIFEQKS                       R14 K23 ["Loading"] ; [+2]
+      106 LOADB                            R19 0 +1
+      107 LOADB                            R19 1
+      108 LOADB                            R20 1
+      109 GETTABLEKS                       R21 R0 K22 ["disabled"]
+      111 JUMPIFEQKB                       R21 TRUE ; [+7]
+      113 MOVE                             R20 R19
+      114 JUMPIF                           R20 ; [+4]
+      115 LOADB                            R20 0
+      116 JUMPIFNOTEQKS                    R2 K3 [""] ; [+2]
+      118 NOT                              R20 R17
+      119 GETUPVAL                         R21 2
+      120 GETTABLEKS                       R21 R21 K24 ["getFFlagGen3dTextureGenBatchedPreview"]
+      122 CALL                             R21 0 1
+      123 JUMPIFNOT                        R21 ; [+6]
+      124 GETTABLEKS                       R22 R0 K25 ["onAutoSelectViewChanged"]
+      126 JUMPIFNOTEQKNIL                  R22 ; [+2]
+      128 LOADB                            R21 0 +1
+      129 LOADB                            R21 1
+      130 GETUPVAL                         R22 2
+      131 GETTABLEKS                       R22 R22 K26 ["getFFlagGen3dTextureGenKeepExistingUv"]
+      133 CALL                             R22 0 1
+      134 JUMPIFNOT                        R22 ; [+6]
+      135 GETTABLEKS                       R23 R0 K27 ["onKeepExistingUvChanged"]
+      137 JUMPIFNOTEQKNIL                  R23 ; [+2]
+      139 LOADB                            R22 0 +1
+      140 LOADB                            R22 1
+      141 GETUPVAL                         R23 0
+      142 GETTABLEKS                       R23 R23 K28 ["useCallback"]
+      144 NEWCLOSURE                       R24 P0
+      145 CAPTURE                          VAL R20
+      146 CAPTURE                          VAL R0
+      147 CAPTURE                          VAL R2
+      148 CAPTURE                          VAL R4
+      149 CAPTURE                          VAL R12
+      150 CAPTURE                          VAL R22
+      151 CAPTURE                          VAL R8
+      152 NEWTABLE                         R25 0 7
+      154 MOVE                             R26 R20
+      155 MOVE                             R27 R2
+      156 MOVE                             R28 R4
+      157 MOVE                             R29 R12
+      158 MOVE                             R30 R22
+      159 MOVE                             R31 R8
+      160 GETTABLEKS                       R32 R0 K29 ["onGenerate"]
+      162 SETLIST                          R25 R26 7 [1]
+      164 CALL                             R23 2 1
+      165 LOADK                            R26 K30 ["TextureGen"]
+      166 LOADK                            R27 K31 ["ViewManual"]
+      167 NAMECALL                         R24 R1 K32 ["getText"]
+      169 CALL                             R24 3 1
       170 LOADK                            R27 K30 ["TextureGen"]
       171 LOADK                            R28 K33 ["ViewAutomatic"]
-      172 LOADK                            R29 K34 ["Automatic"]
-      173 CALL                             R25 4 1
-      174 JUMPIFNOT                        R7 ; [+2]
-      175 MOVE                             R26 R25
-      176 JUMP                             ; [+1]
-      177 MOVE                             R26 R24
-      178 GETUPVAL                         R27 6
-      179 MOVE                             R28 R2
-      180 LOADK                            R29 K30 ["TextureGen"]
-      181 LOADK                            R30 K35 ["KeepExistingUvYes"]
-      182 LOADK                            R31 K36 ["Yes"]
-      183 CALL                             R27 4 1
-      184 GETUPVAL                         R28 6
-      185 MOVE                             R29 R2
-      186 LOADK                            R30 K30 ["TextureGen"]
-      187 LOADK                            R31 K37 ["KeepExistingUvNo"]
-      188 LOADK                            R32 K38 ["No"]
-      189 CALL                             R28 4 1
-      190 JUMPIFNOT                        R9 ; [+2]
-      191 MOVE                             R29 R27
-      192 JUMP                             ; [+1]
-      193 MOVE                             R29 R28
-      194 NEWTABLE                         R30 0 0
-      196 JUMPIFNOT                        R21 ; [+39]
-      197 DUPTABLE                         R33 K43 [{["id"] = "viewSelection", ["text"], ["items"]}]
-      198 GETUPVAL                         R34 6
-      199 MOVE                             R35 R2
-      200 LOADK                            R36 K30 ["TextureGen"]
-      201 LOADK                            R37 K44 ["MoreViewSelection"]
-      202 LOADK                            R38 K45 ["View: %*"]
-      203 MOVE                             R40 R26
-      204 NAMECALL                         R38 R38 K46 ["format"]
-      206 CALL                             R38 2 1
-      207 DUPTABLE                         R39 K48 [{"mode"}]
-      208 SETTABLEKS                       R26 R39 K47 ["mode"]
-      210 CALL                             R34 5 1
-      211 SETTABLEKS                       R34 R33 K41 ["text"]
-      213 NEWTABLE                         R34 0 2
-      215 DUPTABLE                         R35 K50 [{["id"] = "Manual", ["text"], ["isChecked"]}]
-      216 SETTABLEKS                       R24 R35 K41 ["text"]
-      218 NOT                              R36 R7
-      219 SETTABLEKS                       R36 R35 K49 ["isChecked"]
-      221 DUPTABLE                         R36 K51 [{["id"] = "Automatic", ["text"], ["isChecked"]}]
-      222 SETTABLEKS                       R25 R36 K41 ["text"]
-      224 SETTABLEKS                       R7 R36 K49 ["isChecked"]
-      226 SETLIST                          R34 R35 2 [1]
-      228 SETTABLEKS                       R34 R33 K42 ["items"]
-      230 FASTCALL2                        TABLE_INSERT R30 R33 ; [+4]
-      232 MOVE                             R32 R30
-      233 GETIMPORT                        R31 K54 [table.insert]
-      235 CALL                             R31 2 0
-      236 JUMPIFNOT                        R22 ; [+39]
-      237 DUPTABLE                         R33 K56 [{["id"] = "keepExistingUv", ["text"], ["items"]}]
-      238 GETUPVAL                         R34 6
-      239 MOVE                             R35 R2
-      240 LOADK                            R36 K30 ["TextureGen"]
-      241 LOADK                            R37 K57 ["MoreKeepExistingUv"]
-      242 LOADK                            R38 K58 ["Keep existing UVs: %*"]
-      243 MOVE                             R40 R29
-      244 NAMECALL                         R38 R38 K46 ["format"]
-      246 CALL                             R38 2 1
-      247 DUPTABLE                         R39 K60 [{"value"}]
-      248 SETTABLEKS                       R29 R39 K59 ["value"]
-      250 CALL                             R34 5 1
-      251 SETTABLEKS                       R34 R33 K41 ["text"]
-      253 NEWTABLE                         R34 0 2
-      255 DUPTABLE                         R35 K62 [{["id"] = "KeepUvYes", ["text"], ["isChecked"]}]
-      256 SETTABLEKS                       R27 R35 K41 ["text"]
-      258 SETTABLEKS                       R9 R35 K49 ["isChecked"]
-      260 DUPTABLE                         R36 K64 [{["id"] = "KeepUvNo", ["text"], ["isChecked"]}]
-      261 SETTABLEKS                       R28 R36 K41 ["text"]
-      263 NOT                              R37 R9
-      264 SETTABLEKS                       R37 R36 K49 ["isChecked"]
-      266 SETLIST                          R34 R35 2 [1]
-      268 SETTABLEKS                       R34 R33 K42 ["items"]
-      270 FASTCALL2                        TABLE_INSERT R30 R33 ; [+4]
-      272 MOVE                             R32 R30
-      273 GETIMPORT                        R31 K54 [table.insert]
-      275 CALL                             R31 2 0
-      276 GETUPVAL                         R31 5
-      277 GETTABLEKS                       R31 R31 K65 ["getFFlagTexture2ModelSupportBetaFeature"]
-      279 CALL                             R31 0 1
-      280 JUMPIFNOT                        R31 ; [+53]
-      281 NEWTABLE                         R31 0 3
-      283 DUPTABLE                         R32 K68 [{["id"] = "clearPrompt", ["text"], ["isDisabled"]}]
-      284 GETUPVAL                         R33 6
-      285 MOVE                             R34 R2
-      286 LOADK                            R35 K30 ["TextureGen"]
-      287 LOADK                            R36 K69 ["MoreClearPrompt"]
-      288 LOADK                            R37 K70 ["Clear prompt"]
-      289 CALL                             R33 4 1
-      290 SETTABLEKS                       R33 R32 K41 ["text"]
-      292 JUMPIFEQKS                       R3 K5 [""] ; [+2]
-      294 LOADB                            R33 0 +1
-      295 LOADB                            R33 1
-      296 SETTABLEKS                       R33 R32 K67 ["isDisabled"]
-      298 DUPTABLE                         R33 K72 [{["id"] = "clearImage", ["text"], ["isDisabled"]}]
-      299 GETUPVAL                         R34 6
-      300 MOVE                             R35 R2
-      301 LOADK                            R36 K30 ["TextureGen"]
-      302 LOADK                            R37 K73 ["MoreRemoveImage"]
-      303 LOADK                            R38 K74 ["Remove image"]
-      304 CALL                             R34 4 1
-      305 SETTABLEKS                       R34 R33 K41 ["text"]
-      307 NOT                              R34 R17
-      308 SETTABLEKS                       R34 R33 K67 ["isDisabled"]
-      310 DUPTABLE                         R34 K76 [{["id"] = "reset", ["text"]}]
-      311 GETUPVAL                         R35 6
-      312 MOVE                             R36 R2
+      172 NAMECALL                         R25 R1 K32 ["getText"]
+      174 CALL                             R25 3 1
+      175 JUMPIFNOT                        R12 ; [+2]
+      176 MOVE                             R26 R25
+      177 JUMP                             ; [+1]
+      178 MOVE                             R26 R24
+      179 LOADK                            R29 K30 ["TextureGen"]
+      180 LOADK                            R30 K34 ["KeepExistingUvYes"]
+      181 NAMECALL                         R27 R1 K32 ["getText"]
+      183 CALL                             R27 3 1
+      184 LOADK                            R30 K30 ["TextureGen"]
+      185 LOADK                            R31 K35 ["KeepExistingUvNo"]
+      186 NAMECALL                         R28 R1 K32 ["getText"]
+      188 CALL                             R28 3 1
+      189 JUMPIFNOT                        R8 ; [+2]
+      190 MOVE                             R29 R27
+      191 JUMP                             ; [+1]
+      192 MOVE                             R29 R28
+      193 NEWTABLE                         R30 0 0
+      195 JUMPIFNOT                        R21 ; [+49]
+      196 DUPTABLE                         R33 K40 [{["id"] = "viewSelection", ["text"], ["items"]}]
+      197 LOADK                            R36 K30 ["TextureGen"]
+      198 LOADK                            R37 K41 ["MoreViewSelection"]
+      199 DUPTABLE                         R38 K43 [{"mode"}]
+      200 SETTABLEKS                       R26 R38 K42 ["mode"]
+      202 NAMECALL                         R34 R1 K32 ["getText"]
+      204 CALL                             R34 4 1
+      205 SETTABLEKS                       R34 R33 K38 ["text"]
+      207 NEWTABLE                         R34 0 2
+      209 DUPTABLE                         R35 K47 [{["id"] = "Manual", ["text"], ["isChecked"], ["isDisabled"]}]
+      210 GETUPVAL                         R37 4
+      211 GETTABLEKS                       R37 R37 K11 ["getFFlagGen3dMeshGen"]
+      213 CALL                             R37 0 1
+      214 JUMPIFNOT                        R37 ; [+6]
+      215 LOADK                            R38 K30 ["TextureGen"]
+      216 LOADK                            R39 K48 ["ViewManualFastOnly"]
+      217 NAMECALL                         R36 R1 K32 ["getText"]
+      219 CALL                             R36 3 1
+      220 JUMP                             ; [+1]
+      221 MOVE                             R36 R24
+      222 SETTABLEKS                       R36 R35 K38 ["text"]
+      224 NOT                              R36 R12
+      225 SETTABLEKS                       R36 R35 K45 ["isChecked"]
+      227 NOT                              R36 R11
+      228 SETTABLEKS                       R36 R35 K46 ["isDisabled"]
+      230 DUPTABLE                         R36 K51 [{["id"] = "Automatic", ["text"], ["isChecked"], ["isDisabled"] = False}]
+      231 SETTABLEKS                       R25 R36 K38 ["text"]
+      233 SETTABLEKS                       R12 R36 K45 ["isChecked"]
+      235 SETLIST                          R34 R35 2 [1]
+      237 SETTABLEKS                       R34 R33 K39 ["items"]
+      239 FASTCALL2                        TABLE_INSERT R30 R33 ; [+4]
+      241 MOVE                             R32 R30
+      242 GETIMPORT                        R31 K54 [table.insert]
+      244 CALL                             R31 2 0
+      245 JUMPIFNOT                        R22 ; [+34]
+      246 DUPTABLE                         R33 K56 [{["id"] = "keepExistingUv", ["text"], ["items"]}]
+      247 LOADK                            R36 K30 ["TextureGen"]
+      248 LOADK                            R37 K57 ["MoreKeepExistingUv"]
+      249 DUPTABLE                         R38 K59 [{"value"}]
+      250 SETTABLEKS                       R29 R38 K58 ["value"]
+      252 NAMECALL                         R34 R1 K32 ["getText"]
+      254 CALL                             R34 4 1
+      255 SETTABLEKS                       R34 R33 K38 ["text"]
+      257 NEWTABLE                         R34 0 2
+      259 DUPTABLE                         R35 K61 [{["id"] = "KeepUvYes", ["text"], ["isChecked"]}]
+      260 SETTABLEKS                       R27 R35 K38 ["text"]
+      262 SETTABLEKS                       R8 R35 K45 ["isChecked"]
+      264 DUPTABLE                         R36 K63 [{["id"] = "KeepUvNo", ["text"], ["isChecked"]}]
+      265 SETTABLEKS                       R28 R36 K38 ["text"]
+      267 NOT                              R37 R8
+      268 SETTABLEKS                       R37 R36 K45 ["isChecked"]
+      270 SETLIST                          R34 R35 2 [1]
+      272 SETTABLEKS                       R34 R33 K39 ["items"]
+      274 FASTCALL2                        TABLE_INSERT R30 R33 ; [+4]
+      276 MOVE                             R32 R30
+      277 GETIMPORT                        R31 K54 [table.insert]
+      279 CALL                             R31 2 0
+      280 GETUPVAL                         R31 4
+      281 GETTABLEKS                       R31 R31 K64 ["getFFlagTexture2ModelSupportBetaFeature"]
+      283 CALL                             R31 0 1
+      284 JUMPIFNOT                        R31 ; [+50]
+      285 NEWTABLE                         R31 0 3
+      287 DUPTABLE                         R32 K66 [{["id"] = "clearPrompt", ["text"], ["isDisabled"]}]
+      288 LOADK                            R35 K30 ["TextureGen"]
+      289 LOADK                            R36 K67 ["MoreClearPrompt"]
+      290 NAMECALL                         R33 R1 K32 ["getText"]
+      292 CALL                             R33 3 1
+      293 SETTABLEKS                       R33 R32 K38 ["text"]
+      295 JUMPIFEQKS                       R2 K3 [""] ; [+2]
+      297 LOADB                            R33 0 +1
+      298 LOADB                            R33 1
+      299 SETTABLEKS                       R33 R32 K46 ["isDisabled"]
+      301 DUPTABLE                         R33 K69 [{["id"] = "clearImage", ["text"], ["isDisabled"]}]
+      302 LOADK                            R36 K30 ["TextureGen"]
+      303 LOADK                            R37 K70 ["MoreRemoveImage"]
+      304 NAMECALL                         R34 R1 K32 ["getText"]
+      306 CALL                             R34 3 1
+      307 SETTABLEKS                       R34 R33 K38 ["text"]
+      309 NOT                              R34 R17
+      310 SETTABLEKS                       R34 R33 K46 ["isDisabled"]
+      312 DUPTABLE                         R34 K72 [{["id"] = "reset", ["text"]}]
       313 LOADK                            R37 K30 ["TextureGen"]
-      314 LOADK                            R38 K77 ["MoreResetOptions"]
-      315 LOADK                            R39 K78 ["Reset options"]
-      316 CALL                             R35 4 1
-      317 SETTABLEKS                       R35 R34 K41 ["text"]
-      319 SETLIST                          R31 R32 3 [1]
-      321 MOVE                             R32 R31
-      322 LOADNIL                          R33
-      323 LOADNIL                          R34
-      324 FORGPREP                         R32
-      325 FASTCALL2                        TABLE_INSERT R30 R36 ; [+5]
-      327 MOVE                             R38 R30
-      328 MOVE                             R39 R36
-      329 GETIMPORT                        R37 K54 [table.insert]
-      331 CALL                             R37 2 0
-      332 FORGLOOP                         R32 2 ; [-8]
-      334 JUMPIFNOT                        R17 ; [+7]
-      335 GETUPVAL                         R31 6
-      336 MOVE                             R32 R2
-      337 LOADK                            R33 K30 ["TextureGen"]
-      338 LOADK                            R34 K79 ["InputPromptIgnoredWithImage"]
-      339 LOADK                            R35 K80 ["Prompt is ignored when an image is attached"]
-      340 CALL                             R31 4 1
+      314 LOADK                            R38 K73 ["MoreResetOptions"]
+      315 NAMECALL                         R35 R1 K32 ["getText"]
+      317 CALL                             R35 3 1
+      318 SETTABLEKS                       R35 R34 K38 ["text"]
+      320 SETLIST                          R31 R32 3 [1]
+      322 MOVE                             R32 R31
+      323 LOADNIL                          R33
+      324 LOADNIL                          R34
+      325 FORGPREP                         R32
+      326 FASTCALL2                        TABLE_INSERT R30 R36 ; [+5]
+      328 MOVE                             R38 R30
+      329 MOVE                             R39 R36
+      330 GETIMPORT                        R37 K54 [table.insert]
+      332 CALL                             R37 2 0
+      333 FORGLOOP                         R32 2 ; [-8]
+      335 JUMPIFNOT                        R17 ; [+6]
+      336 LOADK                            R33 K30 ["TextureGen"]
+      337 LOADK                            R34 K74 ["InputPromptIgnoredWithImage"]
+      338 NAMECALL                         R31 R1 K32 ["getText"]
+      340 CALL                             R31 3 1
       341 JUMP                             ; [+5]
       342 LOADK                            R33 K30 ["TextureGen"]
-      343 LOADK                            R34 K81 ["InputPromptTitle"]
-      344 NAMECALL                         R31 R2 K82 ["getText"]
+      343 LOADK                            R34 K75 ["InputPromptTitle"]
+      344 NAMECALL                         R31 R1 K32 ["getText"]
       346 CALL                             R31 3 1
       347 NEWCLOSURE                       R32 P1
-      348 CAPTURE                          VAL R4
+      348 CAPTURE                          VAL R3
       349 CAPTURE                          VAL R0
-      350 GETUPVAL                         R33 1
-      351 GETTABLEKS                       R33 R33 K83 ["createElement"]
-      353 GETUPVAL                         R34 0
-      354 GETTABLEKS                       R34 R34 K84 ["View"]
-      356 DUPTABLE                         R35 K88 [{["tag"] = "col size-full-0 auto-y gap-small", ["LayoutOrder"]}]
-      357 GETTABLEKS                       R36 R0 K87 ["LayoutOrder"]
-      359 SETTABLEKS                       R36 R35 K87 ["LayoutOrder"]
-      361 DUPTABLE                         R36 K93 [{"Prompt", "Attachment", "ReferenceImageError", "Actions"}]
-      362 GETUPVAL                         R38 5
-      363 GETTABLEKS                       R38 R38 K94 ["getFFlagTextureGenScrollablePrompt"]
-      365 CALL                             R38 0 1
-      366 JUMPIFNOT                        R38 ; [+52]
-      367 GETUPVAL                         R37 1
-      368 GETTABLEKS                       R37 R37 K83 ["createElement"]
-      370 GETUPVAL                         R38 0
-      371 GETTABLEKS                       R38 R38 K95 ["TextArea"]
-      373 DUPTABLE                         R39 K106 [{["LayoutOrder"], ["label"] = "", ["text"], ["placeholder"], ["onChanged"], ["isDisabled"], ["numLines"] = 2, ["size"], ["variant"], ["width"], ["testId"] = "TextureGenPrompt"}]
-      374 MOVE                             R40 R11
-      375 CALL                             R40 0 1
-      376 SETTABLEKS                       R40 R39 K87 ["LayoutOrder"]
-      378 SETTABLEKS                       R3 R39 K41 ["text"]
-      380 SETTABLEKS                       R31 R39 K97 ["placeholder"]
-      382 SETTABLEKS                       R32 R39 K98 ["onChanged"]
-      384 GETTABLEKS                       R41 R0 K21 ["disabled"]
-      386 JUMPIFEQKB                       R41 TRUE ; [+2]
-      388 LOADB                            R40 0 +1
-      389 LOADB                            R40 1
-      390 SETTABLEKS                       R40 R39 K67 ["isDisabled"]
-      392 GETUPVAL                         R40 0
-      393 GETTABLEKS                       R40 R40 K107 ["Enums"]
-      395 GETTABLEKS                       R40 R40 K108 ["InputSize"]
-      397 GETTABLEKS                       R40 R40 K109 ["XSmall"]
-      399 SETTABLEKS                       R40 R39 K101 ["size"]
-      401 GETUPVAL                         R40 0
-      402 GETTABLEKS                       R40 R40 K107 ["Enums"]
-      404 GETTABLEKS                       R40 R40 K110 ["InputVariant"]
-      406 GETTABLEKS                       R40 R40 K111 ["Utility"]
-      408 SETTABLEKS                       R40 R39 K102 ["variant"]
-      410 GETIMPORT                        R40 K114 [UDim.new]
-      412 LOADN                            R41 1
-      413 LOADN                            R42 -32
-      414 CALL                             R40 2 1
-      415 SETTABLEKS                       R40 R39 K103 ["width"]
-      417 CALL                             R37 2 1
-      418 JUMP                             ; [+137]
-      419 GETUPVAL                         R37 1
-      420 GETTABLEKS                       R37 R37 K83 ["createElement"]
-      422 LOADK                            R38 K115 ["TextBox"]
-      423 NEWTABLE                         R39 32 0
-      425 LOADN                            R40 1
-      426 SETTABLEKS                       R40 R39 K116 ["BackgroundTransparency"]
-      428 LOADB                            R40 0
-      429 SETTABLEKS                       R40 R39 K117 ["ClearTextOnFocus"]
-      431 GETUPVAL                         R40 7
-      432 GETTABLEKS                       R41 R1 K118 ["Typography"]
-      434 GETTABLEKS                       R41 R41 K119 ["BodySmall"]
-      436 GETTABLEKS                       R41 R41 K120 ["Font"]
-      438 CALL                             R40 1 1
-      439 SETTABLEKS                       R40 R39 K121 ["FontFace"]
-      441 MOVE                             R40 R11
-      442 CALL                             R40 0 1
-      443 SETTABLEKS                       R40 R39 K87 ["LayoutOrder"]
-      445 GETTABLEKS                       R40 R1 K118 ["Typography"]
-      447 GETTABLEKS                       R40 R40 K119 ["BodySmall"]
-      449 GETTABLEKS                       R40 R40 K122 ["LineHeight"]
-      451 SETTABLEKS                       R40 R39 K122 ["LineHeight"]
-      453 LOADB                            R40 1
-      454 SETTABLEKS                       R40 R39 K123 ["MultiLine"]
-      456 GETTABLEKS                       R40 R1 K124 ["Color"]
-      458 GETTABLEKS                       R40 R40 K125 ["Content"]
-      460 GETTABLEKS                       R40 R40 K126 ["Muted"]
-      462 GETTABLEKS                       R40 R40 K127 ["Color3"]
-      464 SETTABLEKS                       R40 R39 K128 ["PlaceholderColor3"]
-      466 SETTABLEKS                       R31 R39 K129 ["PlaceholderText"]
-      468 GETIMPORT                        R40 K131 [UDim2.new]
-      470 LOADN                            R41 1
-      471 LOADN                            R42 -32
-      472 LOADN                            R43 0
-      473 LOADN                            R44 44
-      474 CALL                             R40 4 1
-      475 SETTABLEKS                       R40 R39 K132 ["Size"]
-      477 SETTABLEKS                       R3 R39 K133 ["Text"]
-      479 GETTABLEKS                       R41 R0 K21 ["disabled"]
-      481 JUMPIFNOTEQKB                    R41 TRUE ; [+2]
-      483 LOADB                            R40 0 +1
-      484 LOADB                            R40 1
-      485 SETTABLEKS                       R40 R39 K134 ["TextEditable"]
-      487 GETTABLEKS                       R40 R1 K124 ["Color"]
-      489 GETTABLEKS                       R40 R40 K125 ["Content"]
-      491 GETTABLEKS                       R40 R40 K135 ["Emphasis"]
-      493 GETTABLEKS                       R40 R40 K127 ["Color3"]
-      495 SETTABLEKS                       R40 R39 K136 ["TextColor3"]
-      497 GETTABLEKS                       R40 R1 K118 ["Typography"]
-      499 GETTABLEKS                       R40 R40 K119 ["BodySmall"]
-      501 GETTABLEKS                       R40 R40 K137 ["FontSize"]
-      503 SETTABLEKS                       R40 R39 K138 ["TextSize"]
-      505 LOADB                            R40 1
-      506 SETTABLEKS                       R40 R39 K139 ["TextWrapped"]
-      508 GETIMPORT                        R40 K143 [Enum.TextXAlignment.Left]
-      510 SETTABLEKS                       R40 R39 K141 ["TextXAlignment"]
-      512 GETIMPORT                        R40 K146 [Enum.TextYAlignment.Top]
-      514 SETTABLEKS                       R40 R39 K144 ["TextYAlignment"]
-      516 GETUPVAL                         R40 1
-      517 GETTABLEKS                       R40 R40 K147 ["Change"]
-      519 GETTABLEKS                       R40 R40 K133 ["Text"]
-      521 NEWCLOSURE                       R41 P2
-      522 CAPTURE                          VAL R4
-      523 CAPTURE                          VAL R0
-      524 SETTABLE                         R41 R39 R40
-      525 DUPTABLE                         R40 K149 [{"Padding"}]
-      526 GETUPVAL                         R41 1
-      527 GETTABLEKS                       R41 R41 K83 ["createElement"]
-      529 LOADK                            R42 K150 ["UIPadding"]
-      530 DUPTABLE                         R43 K154 [{"PaddingLeft", "PaddingRight", "PaddingTop"}]
-      531 GETIMPORT                        R44 K114 [UDim.new]
-      533 LOADN                            R45 0
-      534 LOADN                            R46 8
-      535 CALL                             R44 2 1
-      536 SETTABLEKS                       R44 R43 K151 ["PaddingLeft"]
-      538 GETIMPORT                        R44 K114 [UDim.new]
-      540 LOADN                            R45 0
-      541 LOADN                            R46 8
-      542 CALL                             R44 2 1
-      543 SETTABLEKS                       R44 R43 K152 ["PaddingRight"]
-      545 GETIMPORT                        R44 K114 [UDim.new]
-      547 LOADN                            R45 0
-      548 LOADN                            R46 8
-      549 CALL                             R44 2 1
-      550 SETTABLEKS                       R44 R43 K153 ["PaddingTop"]
-      552 CALL                             R41 2 1
-      553 SETTABLEKS                       R41 R40 K148 ["Padding"]
-      555 CALL                             R37 3 1
-      556 SETTABLEKS                       R37 R36 K89 ["Prompt"]
-      558 JUMPIFNOT                        R16 ; [+27]
-      559 JUMPIF                           R17 ; [+1]
-      560 JUMPIFNOT                        R19 ; [+25]
-      561 GETUPVAL                         R37 1
-      562 GETTABLEKS                       R37 R37 K83 ["createElement"]
-      564 GETUPVAL                         R38 8
-      565 DUPTABLE                         R39 K157 [{"imageId", "isLoading", "onRemove", "disabled", "LayoutOrder"}]
-      566 SETTABLEKS                       R14 R39 K17 ["imageId"]
-      568 SETTABLEKS                       R19 R39 K155 ["isLoading"]
-      570 GETTABLEKS                       R40 R0 K158 ["onClearReferenceImage"]
-      572 JUMPIF                           R40 ; [+1]
-      573 GETUPVAL                         R40 9
-      574 SETTABLEKS                       R40 R39 K156 ["onRemove"]
-      576 GETTABLEKS                       R40 R0 K21 ["disabled"]
-      578 SETTABLEKS                       R40 R39 K21 ["disabled"]
-      580 MOVE                             R40 R11
-      581 CALL                             R40 0 1
-      582 SETTABLEKS                       R40 R39 K87 ["LayoutOrder"]
-      584 CALL                             R37 2 1
-      585 JUMP                             ; [+1]
-      586 LOADNIL                          R37
-      587 SETTABLEKS                       R37 R36 K90 ["Attachment"]
-      589 JUMPIFNOT                        R15 ; [+15]
-      590 GETUPVAL                         R37 1
-      591 GETTABLEKS                       R37 R37 K83 ["createElement"]
-      593 GETUPVAL                         R38 0
-      594 GETTABLEKS                       R38 R38 K133 ["Text"]
-      596 DUPTABLE                         R39 K160 [{["LayoutOrder"], ["Text"], ["tag"] = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-alert"}]
-      597 MOVE                             R40 R11
-      598 CALL                             R40 0 1
-      599 SETTABLEKS                       R40 R39 K87 ["LayoutOrder"]
-      601 SETTABLEKS                       R15 R39 K133 ["Text"]
-      603 CALL                             R37 2 1
-      604 JUMP                             ; [+1]
-      605 LOADNIL                          R37
-      606 SETTABLEKS                       R37 R36 K91 ["ReferenceImageError"]
-      608 GETUPVAL                         R37 1
-      609 GETTABLEKS                       R37 R37 K83 ["createElement"]
-      611 GETUPVAL                         R38 0
-      612 GETTABLEKS                       R38 R38 K84 ["View"]
-      614 DUPTABLE                         R39 K162 [{["LayoutOrder"], ["tag"] = "row size-full-0 auto-y gap-xsmall align-y-center"}]
-      615 MOVE                             R40 R11
-      616 CALL                             R40 0 1
-      617 SETTABLEKS                       R40 R39 K87 ["LayoutOrder"]
-      619 DUPTABLE                         R40 K168 [{"Add", "Quality", "Spacer", "More", "Generate"}]
-      620 JUMPIFNOT                        R16 ; [+51]
-      621 JUMPIF                           R17 ; [+50]
-      622 GETUPVAL                         R41 1
-      623 GETTABLEKS                       R41 R41 K83 ["createElement"]
-      625 GETUPVAL                         R42 0
-      626 GETTABLEKS                       R42 R42 K169 ["IconButton"]
-      628 DUPTABLE                         R43 K174 [{["LayoutOrder"] = 0, ["icon"], ["onActivated"], ["isLoading"], ["isDisabled"], ["size"], ["variant"], ["testId"] = "ReferenceImageUpload"}]
-      629 DUPTABLE                         R44 K176 [{"name"}]
-      630 GETUPVAL                         R45 0
-      631 GETTABLEKS                       R45 R45 K107 ["Enums"]
-      633 GETTABLEKS                       R45 R45 K177 ["IconName"]
-      635 GETTABLEKS                       R45 R45 K178 ["PlusLarge"]
-      637 SETTABLEKS                       R45 R44 K175 ["name"]
-      639 SETTABLEKS                       R44 R43 K171 ["icon"]
-      641 GETTABLEKS                       R44 R0 K179 ["onPickReferenceImage"]
-      643 JUMPIF                           R44 ; [+1]
-      644 GETUPVAL                         R44 9
-      645 SETTABLEKS                       R44 R43 K172 ["onActivated"]
-      647 SETTABLEKS                       R19 R43 K155 ["isLoading"]
-      649 NOT                              R44 R18
-      650 SETTABLEKS                       R44 R43 K67 ["isDisabled"]
-      652 GETUPVAL                         R44 0
-      653 GETTABLEKS                       R44 R44 K107 ["Enums"]
-      655 GETTABLEKS                       R44 R44 K108 ["InputSize"]
-      657 GETTABLEKS                       R44 R44 K180 ["Small"]
-      659 SETTABLEKS                       R44 R43 K101 ["size"]
-      661 GETUPVAL                         R44 0
-      662 GETTABLEKS                       R44 R44 K107 ["Enums"]
-      664 GETTABLEKS                       R44 R44 K181 ["ButtonVariant"]
-      666 GETTABLEKS                       R44 R44 K111 ["Utility"]
-      668 SETTABLEKS                       R44 R43 K102 ["variant"]
-      670 CALL                             R41 2 1
-      671 JUMP                             ; [+1]
-      672 LOADNIL                          R41
-      673 SETTABLEKS                       R41 R40 K163 ["Add"]
-      675 GETUPVAL                         R42 5
-      676 GETTABLEKS                       R42 R42 K182 ["getFFlagTextureGenModelSelector"]
-      678 CALL                             R42 0 1
-      679 JUMPIFNOT                        R42 ; [+17]
-      680 GETUPVAL                         R41 1
-      681 GETTABLEKS                       R41 R41 K83 ["createElement"]
-      683 GETUPVAL                         R42 10
-      684 DUPTABLE                         R43 K187 [{["LayoutOrder"] = 1, ["model"], ["onModelChanged"], ["disabled"], ["testId"] = "TextureGenQuality"}]
-      685 SETTABLEKS                       R5 R43 K184 ["model"]
-      687 NEWCLOSURE                       R44 P3
-      688 CAPTURE                          VAL R6
-      689 CAPTURE                          VAL R0
-      690 SETTABLEKS                       R44 R43 K185 ["onModelChanged"]
-      692 NOT                              R44 R18
-      693 SETTABLEKS                       R44 R43 K21 ["disabled"]
-      695 CALL                             R41 2 1
-      696 JUMP                             ; [+1]
-      697 LOADNIL                          R41
-      698 SETTABLEKS                       R41 R40 K164 ["Quality"]
-      700 GETUPVAL                         R41 1
-      701 GETTABLEKS                       R41 R41 K83 ["createElement"]
-      703 GETUPVAL                         R42 0
-      704 GETTABLEKS                       R42 R42 K84 ["View"]
-      706 DUPTABLE                         R43 K190 [{["LayoutOrder"] = 4, ["tag"] = "fill"}]
-      707 CALL                             R41 2 1
-      708 SETTABLEKS                       R41 R40 K165 ["Spacer"]
-      710 JUMPIF                           R21 ; [+1]
-      711 JUMPIFNOT                        R22 ; [+24]
-      712 GETUPVAL                         R41 1
-      713 GETTABLEKS                       R41 R41 K83 ["createElement"]
-      715 GETUPVAL                         R42 11
-      716 DUPTABLE                         R43 K193 [{["LayoutOrder"] = 5, ["items"], ["onActivated"], ["disabled"], ["testId"] = "TextureGenMore"}]
-      717 SETTABLEKS                       R30 R43 K42 ["items"]
-      719 NEWCLOSURE                       R44 P4
-      720 CAPTURE                          VAL R8
-      721 CAPTURE                          VAL R0
-      722 CAPTURE                          VAL R10
-      723 CAPTURE                          UPVAL U5
-      724 CAPTURE                          VAL R4
-      725 CAPTURE                          VAL R6
-      726 CAPTURE                          UPVAL U3
-      727 CAPTURE                          VAL R21
-      728 CAPTURE                          VAL R22
-      729 SETTABLEKS                       R44 R43 K172 ["onActivated"]
-      731 NOT                              R44 R18
-      732 SETTABLEKS                       R44 R43 K21 ["disabled"]
-      734 CALL                             R41 2 1
-      735 JUMP                             ; [+1]
-      736 LOADNIL                          R41
-      737 SETTABLEKS                       R41 R40 K166 ["More"]
-      739 GETUPVAL                         R41 1
-      740 GETTABLEKS                       R41 R41 K83 ["createElement"]
-      742 GETUPVAL                         R42 0
-      743 GETTABLEKS                       R42 R42 K194 ["Button"]
-      745 DUPTABLE                         R43 K197 [{["LayoutOrder"] = 8, ["text"], ["onActivated"], ["isDisabled"], ["variant"], ["size"], ["testId"] = "TextureGenGenerate"}]
-      746 GETTABLEKS                       R44 R0 K198 ["submitText"]
-      748 JUMPIF                           R44 ; [+6]
-      749 GETUPVAL                         R44 6
-      750 MOVE                             R45 R2
-      751 LOADK                            R46 K30 ["TextureGen"]
-      752 LOADK                            R47 K199 ["InputPreview"]
-      753 LOADK                            R48 K200 ["Preview"]
-      754 CALL                             R44 4 1
-      755 SETTABLEKS                       R44 R43 K41 ["text"]
-      757 SETTABLEKS                       R23 R43 K172 ["onActivated"]
-      759 SETTABLEKS                       R20 R43 K67 ["isDisabled"]
-      761 GETUPVAL                         R44 0
-      762 GETTABLEKS                       R44 R44 K107 ["Enums"]
-      764 GETTABLEKS                       R44 R44 K181 ["ButtonVariant"]
-      766 GETTABLEKS                       R44 R44 K135 ["Emphasis"]
-      768 SETTABLEKS                       R44 R43 K102 ["variant"]
-      770 GETUPVAL                         R44 0
-      771 GETTABLEKS                       R44 R44 K107 ["Enums"]
-      773 GETTABLEKS                       R44 R44 K108 ["InputSize"]
-      775 GETTABLEKS                       R44 R44 K109 ["XSmall"]
-      777 SETTABLEKS                       R44 R43 K101 ["size"]
-      779 CALL                             R41 2 1
-      780 SETTABLEKS                       R41 R40 K167 ["Generate"]
-      782 CALL                             R37 3 1
-      783 SETTABLEKS                       R37 R36 K92 ["Actions"]
-      785 CALL                             R33 3 -1
-      786 RETURN                           R33 -1
+      350 GETUPVAL                         R33 0
+      351 GETTABLEKS                       R33 R33 K76 ["createElement"]
+      353 GETUPVAL                         R34 5
+      354 GETTABLEKS                       R34 R34 K77 ["View"]
+      356 DUPTABLE                         R35 K81 [{["tag"] = "col gap-small size-full-0 auto-y", ["LayoutOrder"]}]
+      357 GETTABLEKS                       R36 R0 K80 ["LayoutOrder"]
+      359 SETTABLEKS                       R36 R35 K80 ["LayoutOrder"]
+      361 DUPTABLE                         R36 K86 [{"Prompt", "Attachment", "ReferenceImageError", "Actions"}]
+      362 GETUPVAL                         R37 0
+      363 GETTABLEKS                       R37 R37 K76 ["createElement"]
+      365 GETUPVAL                         R38 6
+      366 GETTABLEKS                       R38 R38 K87 ["Component"]
+      368 DUPTABLE                         R39 K99 [{["LayoutOrder"], ["label"] = "", ["text"], ["placeholder"], ["onChanged"], ["onSubmit"], ["isDisabled"], ["numLines"] = 2, ["size"], ["variant"], ["width"], ["testId"] = "TextureGenPrompt"}]
+      369 MOVE                             R40 R10
+      370 CALL                             R40 0 1
+      371 SETTABLEKS                       R40 R39 K80 ["LayoutOrder"]
+      373 SETTABLEKS                       R2 R39 K38 ["text"]
+      375 SETTABLEKS                       R31 R39 K89 ["placeholder"]
+      377 SETTABLEKS                       R32 R39 K90 ["onChanged"]
+      379 JUMPIFNOT                        R20 ; [+2]
+      380 LOADNIL                          R40
+      381 JUMP                             ; [+1]
+      382 MOVE                             R40 R23
+      383 SETTABLEKS                       R40 R39 K91 ["onSubmit"]
+      385 GETTABLEKS                       R41 R0 K22 ["disabled"]
+      387 JUMPIFEQKB                       R41 TRUE ; [+2]
+      389 LOADB                            R40 0 +1
+      390 LOADB                            R40 1
+      391 SETTABLEKS                       R40 R39 K46 ["isDisabled"]
+      393 GETUPVAL                         R40 5
+      394 GETTABLEKS                       R40 R40 K12 ["Enums"]
+      396 GETTABLEKS                       R40 R40 K100 ["InputSize"]
+      398 GETTABLEKS                       R40 R40 K101 ["XSmall"]
+      400 SETTABLEKS                       R40 R39 K94 ["size"]
+      402 GETUPVAL                         R40 5
+      403 GETTABLEKS                       R40 R40 K12 ["Enums"]
+      405 GETTABLEKS                       R40 R40 K102 ["InputVariant"]
+      407 GETTABLEKS                       R40 R40 K103 ["Utility"]
+      409 SETTABLEKS                       R40 R39 K95 ["variant"]
+      411 GETIMPORT                        R40 K106 [UDim.new]
+      413 LOADN                            R41 1
+      414 LOADN                            R42 -32
+      415 CALL                             R40 2 1
+      416 SETTABLEKS                       R40 R39 K96 ["width"]
+      418 CALL                             R37 2 1
+      419 SETTABLEKS                       R37 R36 K82 ["Prompt"]
+      421 JUMPIF                           R17 ; [+1]
+      422 JUMPIFNOT                        R19 ; [+32]
+      423 GETUPVAL                         R37 0
+      424 GETTABLEKS                       R37 R37 K76 ["createElement"]
+      426 GETUPVAL                         R38 7
+      427 DUPTABLE                         R39 K109 [{"imageId", "isLoading", "onRemove", "disabled", "LayoutOrder"}]
+      428 SETTABLEKS                       R15 R39 K19 ["imageId"]
+      430 SETTABLEKS                       R19 R39 K107 ["isLoading"]
+      432 GETTABLEKS                       R40 R0 K110 ["onClearReferenceImage"]
+      434 JUMPIF                           R40 ; [+1]
+      435 GETUPVAL                         R40 8
+      436 SETTABLEKS                       R40 R39 K108 ["onRemove"]
+      438 GETTABLEKS                       R40 R0 K22 ["disabled"]
+      440 SETTABLEKS                       R40 R39 K22 ["disabled"]
+      442 GETUPVAL                         R41 4
+      443 GETTABLEKS                       R41 R41 K11 ["getFFlagGen3dMeshGen"]
+      445 CALL                             R41 0 1
+      446 JUMPIFNOT                        R41 ; [+2]
+      447 LOADN                            R40 0
+      448 JUMP                             ; [+2]
+      449 MOVE                             R40 R10
+      450 CALL                             R40 0 1
+      451 SETTABLEKS                       R40 R39 K80 ["LayoutOrder"]
+      453 CALL                             R37 2 1
+      454 JUMP                             ; [+1]
+      455 LOADNIL                          R37
+      456 SETTABLEKS                       R37 R36 K83 ["Attachment"]
+      458 JUMPIFNOT                        R16 ; [+15]
+      459 GETUPVAL                         R37 0
+      460 GETTABLEKS                       R37 R37 K76 ["createElement"]
+      462 GETUPVAL                         R38 5
+      463 GETTABLEKS                       R38 R38 K111 ["Text"]
+      465 DUPTABLE                         R39 K113 [{["LayoutOrder"], ["Text"], ["tag"] = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-alert"}]
+      466 MOVE                             R40 R10
+      467 CALL                             R40 0 1
+      468 SETTABLEKS                       R40 R39 K80 ["LayoutOrder"]
+      470 SETTABLEKS                       R16 R39 K111 ["Text"]
+      472 CALL                             R37 2 1
+      473 JUMP                             ; [+1]
+      474 LOADNIL                          R37
+      475 SETTABLEKS                       R37 R36 K84 ["ReferenceImageError"]
+      477 GETUPVAL                         R37 0
+      478 GETTABLEKS                       R37 R37 K76 ["createElement"]
+      480 GETUPVAL                         R38 5
+      481 GETTABLEKS                       R38 R38 K77 ["View"]
+      483 DUPTABLE                         R39 K115 [{["LayoutOrder"], ["tag"] = "row align-y-center gap-xsmall size-full-0 auto-y"}]
+      484 MOVE                             R40 R10
+      485 CALL                             R40 0 1
+      486 SETTABLEKS                       R40 R39 K80 ["LayoutOrder"]
+      488 DUPTABLE                         R40 K122 [{"Add", "Quality", "Spacer", "More", "Cancel", "Generate"}]
+      489 JUMPIF                           R17 ; [+50]
+      490 GETUPVAL                         R41 0
+      491 GETTABLEKS                       R41 R41 K76 ["createElement"]
+      493 GETUPVAL                         R42 5
+      494 GETTABLEKS                       R42 R42 K123 ["IconButton"]
+      496 DUPTABLE                         R43 K128 [{["LayoutOrder"] = 0, ["icon"], ["onActivated"], ["isLoading"], ["isDisabled"], ["size"], ["variant"], ["testId"] = "ReferenceImageUpload"}]
+      497 DUPTABLE                         R44 K130 [{"name"}]
+      498 GETUPVAL                         R45 5
+      499 GETTABLEKS                       R45 R45 K12 ["Enums"]
+      501 GETTABLEKS                       R45 R45 K131 ["IconName"]
+      503 GETTABLEKS                       R45 R45 K132 ["PlusLarge"]
+      505 SETTABLEKS                       R45 R44 K129 ["name"]
+      507 SETTABLEKS                       R44 R43 K125 ["icon"]
+      509 GETTABLEKS                       R44 R0 K133 ["onPickReferenceImage"]
+      511 JUMPIF                           R44 ; [+1]
+      512 GETUPVAL                         R44 8
+      513 SETTABLEKS                       R44 R43 K126 ["onActivated"]
+      515 SETTABLEKS                       R19 R43 K107 ["isLoading"]
+      517 NOT                              R44 R18
+      518 SETTABLEKS                       R44 R43 K46 ["isDisabled"]
+      520 GETUPVAL                         R44 5
+      521 GETTABLEKS                       R44 R44 K12 ["Enums"]
+      523 GETTABLEKS                       R44 R44 K100 ["InputSize"]
+      525 GETTABLEKS                       R44 R44 K134 ["Small"]
+      527 SETTABLEKS                       R44 R43 K94 ["size"]
+      529 GETUPVAL                         R44 5
+      530 GETTABLEKS                       R44 R44 K12 ["Enums"]
+      532 GETTABLEKS                       R44 R44 K135 ["ButtonVariant"]
+      534 GETTABLEKS                       R44 R44 K103 ["Utility"]
+      536 SETTABLEKS                       R44 R43 K95 ["variant"]
+      538 CALL                             R41 2 1
+      539 JUMP                             ; [+1]
+      540 LOADNIL                          R41
+      541 SETTABLEKS                       R41 R40 K116 ["Add"]
+      543 GETUPVAL                         R41 0
+      544 GETTABLEKS                       R41 R41 K76 ["createElement"]
+      546 GETUPVAL                         R42 9
+      547 DUPTABLE                         R43 K140 [{["LayoutOrder"] = 1, ["model"], ["onModelChanged"], ["disabled"], ["testId"] = "TextureGenQuality"}]
+      548 SETTABLEKS                       R4 R43 K137 ["model"]
+      550 NEWCLOSURE                       R44 P2
+      551 CAPTURE                          VAL R5
+      552 CAPTURE                          VAL R0
+      553 SETTABLEKS                       R44 R43 K138 ["onModelChanged"]
+      555 NOT                              R44 R18
+      556 SETTABLEKS                       R44 R43 K22 ["disabled"]
+      558 CALL                             R41 2 1
+      559 SETTABLEKS                       R41 R40 K117 ["Quality"]
+      561 GETUPVAL                         R41 0
+      562 GETTABLEKS                       R41 R41 K76 ["createElement"]
+      564 GETUPVAL                         R42 5
+      565 GETTABLEKS                       R42 R42 K77 ["View"]
+      567 DUPTABLE                         R43 K143 [{["LayoutOrder"] = 4, ["tag"] = "fill"}]
+      568 CALL                             R41 2 1
+      569 SETTABLEKS                       R41 R40 K118 ["Spacer"]
+      571 JUMPIF                           R21 ; [+1]
+      572 JUMPIFNOT                        R22 ; [+24]
+      573 GETUPVAL                         R41 0
+      574 GETTABLEKS                       R41 R41 K76 ["createElement"]
+      576 GETUPVAL                         R42 10
+      577 DUPTABLE                         R43 K145 [{["LayoutOrder"] = 2, ["items"], ["onActivated"], ["disabled"], ["testId"] = "TextureGenMore"}]
+      578 SETTABLEKS                       R30 R43 K39 ["items"]
+      580 NEWCLOSURE                       R44 P3
+      581 CAPTURE                          VAL R7
+      582 CAPTURE                          VAL R0
+      583 CAPTURE                          VAL R9
+      584 CAPTURE                          UPVAL U4
+      585 CAPTURE                          VAL R3
+      586 CAPTURE                          VAL R5
+      587 CAPTURE                          UPVAL U2
+      588 CAPTURE                          VAL R21
+      589 CAPTURE                          VAL R22
+      590 SETTABLEKS                       R44 R43 K126 ["onActivated"]
+      592 NOT                              R44 R18
+      593 SETTABLEKS                       R44 R43 K22 ["disabled"]
+      595 CALL                             R41 2 1
+      596 JUMP                             ; [+1]
+      597 LOADNIL                          R41
+      598 SETTABLEKS                       R41 R40 K119 ["More"]
+      600 GETTABLEKS                       R42 R0 K146 ["onCancel"]
+      602 JUMPIFNOT                        R42 ; [+38]
+      603 GETUPVAL                         R41 0
+      604 GETTABLEKS                       R41 R41 K76 ["createElement"]
+      606 GETUPVAL                         R42 5
+      607 GETTABLEKS                       R42 R42 K147 ["Button"]
+      609 DUPTABLE                         R43 K150 [{["LayoutOrder"] = 7, ["text"], ["onActivated"], ["variant"], ["size"], ["testId"] = "TextureGenCancel"}]
+      610 LOADK                            R46 K151 ["Common"]
+      611 LOADK                            R47 K120 ["Cancel"]
+      612 NAMECALL                         R44 R1 K32 ["getText"]
+      614 CALL                             R44 3 1
+      615 SETTABLEKS                       R44 R43 K38 ["text"]
+      617 GETTABLEKS                       R44 R0 K146 ["onCancel"]
+      619 SETTABLEKS                       R44 R43 K126 ["onActivated"]
+      621 GETUPVAL                         R44 5
+      622 GETTABLEKS                       R44 R44 K12 ["Enums"]
+      624 GETTABLEKS                       R44 R44 K135 ["ButtonVariant"]
+      626 GETTABLEKS                       R44 R44 K152 ["Standard"]
+      628 SETTABLEKS                       R44 R43 K95 ["variant"]
+      630 GETUPVAL                         R44 5
+      631 GETTABLEKS                       R44 R44 K12 ["Enums"]
+      633 GETTABLEKS                       R44 R44 K100 ["InputSize"]
+      635 GETTABLEKS                       R44 R44 K101 ["XSmall"]
+      637 SETTABLEKS                       R44 R43 K94 ["size"]
+      639 CALL                             R41 2 1
+      640 JUMP                             ; [+1]
+      641 LOADNIL                          R41
+      642 SETTABLEKS                       R41 R40 K120 ["Cancel"]
+      644 GETUPVAL                         R41 0
+      645 GETTABLEKS                       R41 R41 K76 ["createElement"]
+      647 GETUPVAL                         R42 5
+      648 GETTABLEKS                       R42 R42 K147 ["Button"]
+      650 DUPTABLE                         R43 K155 [{["LayoutOrder"] = 8, ["text"], ["onActivated"], ["isDisabled"], ["variant"], ["size"], ["testId"] = "TextureGenGenerate"}]
+      651 GETTABLEKS                       R44 R0 K156 ["submitText"]
+      653 JUMPIF                           R44 ; [+5]
+      654 LOADK                            R46 K30 ["TextureGen"]
+      655 LOADK                            R47 K157 ["InputPreview"]
+      656 NAMECALL                         R44 R1 K32 ["getText"]
+      658 CALL                             R44 3 1
+      659 SETTABLEKS                       R44 R43 K38 ["text"]
+      661 SETTABLEKS                       R23 R43 K126 ["onActivated"]
+      663 SETTABLEKS                       R20 R43 K46 ["isDisabled"]
+      665 GETUPVAL                         R44 5
+      666 GETTABLEKS                       R44 R44 K12 ["Enums"]
+      668 GETTABLEKS                       R44 R44 K135 ["ButtonVariant"]
+      670 GETTABLEKS                       R44 R44 K158 ["Emphasis"]
+      672 SETTABLEKS                       R44 R43 K95 ["variant"]
+      674 GETUPVAL                         R44 5
+      675 GETTABLEKS                       R44 R44 K12 ["Enums"]
+      677 GETTABLEKS                       R44 R44 K100 ["InputSize"]
+      679 GETTABLEKS                       R44 R44 K101 ["XSmall"]
+      681 SETTABLEKS                       R44 R43 K94 ["size"]
+      683 CALL                             R41 2 1
+      684 SETTABLEKS                       R41 R40 K121 ["Generate"]
+      686 CALL                             R37 3 1
+      687 SETTABLEKS                       R37 R36 K85 ["Actions"]
+      689 CALL                             R33 3 -1
+      690 RETURN                           R33 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -760,59 +667,56 @@ MAIN:
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
        25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R3 K10 ["Utility"]
-       30 GETTABLEKS                       R4 R4 K11 ["normalizeFontFace"]
-       32 GETIMPORT                        R5 K5 [require]
-       34 GETTABLEKS                       R6 R0 K6 ["Packages"]
-       36 GETTABLEKS                       R6 R6 K12 ["StudioFoundation"]
-       38 CALL                             R5 1 1
-       39 GETTABLEKS                       R5 R5 K13 ["Contexts"]
-       41 GETTABLEKS                       R5 R5 K14 ["Localization"]
-       43 GETIMPORT                        R6 K5 [require]
-       45 GETTABLEKS                       R7 R0 K6 ["Packages"]
-       47 GETTABLEKS                       R7 R7 K15 ["Gen3dCore"]
-       49 CALL                             R6 1 1
-       50 GETIMPORT                        R7 K5 [require]
-       52 GETTABLEKS                       R8 R0 K16 ["Src"]
-       54 GETTABLEKS                       R8 R8 K17 ["Types"]
-       56 CALL                             R7 1 1
-       57 GETIMPORT                        R8 K5 [require]
-       59 GETTABLEKS                       R9 R0 K16 ["Src"]
-       61 GETTABLEKS                       R9 R9 K18 ["CoreGuiComponents"]
-       63 GETTABLEKS                       R9 R9 K19 ["ComposerMenu"]
-       65 CALL                             R8 1 1
-       66 GETIMPORT                        R9 K5 [require]
-       68 GETIMPORT                        R10 K1 [script]
-       70 GETTABLEKS                       R10 R10 K20 ["Parent"]
-       72 GETTABLEKS                       R10 R10 K21 ["ModelMenu"]
-       74 CALL                             R9 1 1
-       75 GETIMPORT                        R10 K5 [require]
-       77 GETIMPORT                        R11 K1 [script]
-       79 GETTABLEKS                       R11 R11 K20 ["Parent"]
-       81 GETTABLEKS                       R11 R11 K22 ["ReferenceImageThumbnail"]
-       83 CALL                             R10 1 1
-       84 GETIMPORT                        R11 K5 [require]
-       86 GETTABLEKS                       R12 R0 K16 ["Src"]
-       88 GETTABLEKS                       R12 R12 K23 ["Util"]
-       90 GETTABLEKS                       R12 R12 K24 ["getLocalizedTextOrDefault"]
-       92 CALL                             R11 1 1
-       93 GETIMPORT                        R12 K5 [require]
-       95 GETTABLEKS                       R13 R0 K25 ["Bin"]
-       97 GETTABLEKS                       R13 R13 K26 ["Common"]
-       99 GETTABLEKS                       R13 R13 K27 ["defineLuaFlags"]
-      101 CALL                             R12 1 1
-      102 DUPCLOSURE                       R13 K28 [PROTO_0]
-      103 DUPCLOSURE                       R14 K29 [PROTO_6]
-      104 CAPTURE                          VAL R3
-      105 CAPTURE                          VAL R1
-      106 CAPTURE                          VAL R5
-      107 CAPTURE                          VAL R6
-      108 CAPTURE                          VAL R2
-      109 CAPTURE                          VAL R12
-      110 CAPTURE                          VAL R11
-      111 CAPTURE                          VAL R4
-      112 CAPTURE                          VAL R10
-      113 CAPTURE                          VAL R13
-      114 CAPTURE                          VAL R9
-      115 CAPTURE                          VAL R8
-      116 RETURN                           R14 1
+       28 GETIMPORT                        R4 K5 [require]
+       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
+       32 GETTABLEKS                       R5 R5 K10 ["StudioFoundation"]
+       34 CALL                             R4 1 1
+       35 GETTABLEKS                       R4 R4 K11 ["Contexts"]
+       37 GETTABLEKS                       R4 R4 K12 ["Localization"]
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K6 ["Packages"]
+       43 GETTABLEKS                       R6 R6 K13 ["Gen3dCore"]
+       45 CALL                             R5 1 1
+       46 GETIMPORT                        R6 K5 [require]
+       48 GETTABLEKS                       R7 R0 K14 ["Src"]
+       50 GETTABLEKS                       R7 R7 K15 ["Types"]
+       52 CALL                             R6 1 1
+       53 GETIMPORT                        R7 K5 [require]
+       55 GETTABLEKS                       R8 R0 K14 ["Src"]
+       57 GETTABLEKS                       R8 R8 K16 ["CoreGuiComponents"]
+       59 GETTABLEKS                       R8 R8 K17 ["ComposerMenu"]
+       61 CALL                             R7 1 1
+       62 GETIMPORT                        R8 K5 [require]
+       64 GETIMPORT                        R9 K1 [script]
+       66 GETTABLEKS                       R9 R9 K18 ["Parent"]
+       68 GETTABLEKS                       R9 R9 K19 ["ModelMenu"]
+       70 CALL                             R8 1 1
+       71 GETIMPORT                        R9 K5 [require]
+       73 GETTABLEKS                       R10 R0 K14 ["Src"]
+       75 GETTABLEKS                       R10 R10 K20 ["Components"]
+       77 GETTABLEKS                       R10 R10 K21 ["PromptTextArea"]
+       79 CALL                             R9 1 1
+       80 GETIMPORT                        R10 K5 [require]
+       82 GETIMPORT                        R11 K1 [script]
+       84 GETTABLEKS                       R11 R11 K18 ["Parent"]
+       86 GETTABLEKS                       R11 R11 K22 ["ReferenceImageThumbnail"]
+       88 CALL                             R10 1 1
+       89 GETIMPORT                        R11 K5 [require]
+       91 GETTABLEKS                       R12 R0 K23 ["Bin"]
+       93 GETTABLEKS                       R12 R12 K24 ["Common"]
+       95 GETTABLEKS                       R12 R12 K25 ["defineLuaFlags"]
+       97 CALL                             R11 1 1
+       98 DUPCLOSURE                       R12 K26 [PROTO_0]
+       99 DUPCLOSURE                       R13 K27 [PROTO_5]
+      100 CAPTURE                          VAL R1
+      101 CAPTURE                          VAL R4
+      102 CAPTURE                          VAL R5
+      103 CAPTURE                          VAL R2
+      104 CAPTURE                          VAL R11
+      105 CAPTURE                          VAL R3
+      106 CAPTURE                          VAL R9
+      107 CAPTURE                          VAL R10
+      108 CAPTURE                          VAL R12
+      109 CAPTURE                          VAL R8
+      110 CAPTURE                          VAL R7
+      111 RETURN                           R13 1

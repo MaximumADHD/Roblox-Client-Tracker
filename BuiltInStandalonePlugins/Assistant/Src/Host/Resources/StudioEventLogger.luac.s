@@ -448,19 +448,13 @@ PROTO_14:
       170 RETURN                           R3 1
 
 PROTO_15:
-        0 NEWTABLE                         R0 0 0
-        2 GETUPVAL                         R1 0
-        3 GETTABLEKS                       R1 R1 K0 ["StandardizedFields"]
-        5 LOADNIL                          R2
-        6 LOADNIL                          R3
-        7 FORGPREP                         R1
-        8 FASTCALL2                        TABLE_INSERT R0 R5 ; [+5]
-       10 MOVE                             R7 R0
-       11 MOVE                             R8 R5
-       12 GETIMPORT                        R6 K3 [table.insert]
-       14 CALL                             R6 2 0
-       15 FORGLOOP                         R1 2 ; [-8]
-       17 RETURN                           R0 1
+        0 NEWTABLE                         R0 0 4
+        2 GETIMPORT                        R1 K3 [Enum.TelemetryStandardizedField.AddPlaceId]
+        4 GETIMPORT                        R2 K5 [Enum.TelemetryStandardizedField.AddUniverseId]
+        6 GETIMPORT                        R3 K7 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+        8 GETIMPORT                        R4 K9 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       10 SETLIST                          R0 R1 4 [1]
+       12 RETURN                           R0 1
 
 PROTO_16:
         0 LOADK                            R1 K0 ["StudioAssistant%*"]
@@ -644,30 +638,24 @@ PROTO_22:
       111 GETUPVAL                         R5 9
       112 DUPTABLE                         R6 K30 [{"customFields", "standardizedFields"}]
       113 SETTABLEKS                       R3 R6 K22 ["customFields"]
-      115 NEWTABLE                         R7 0 0
-      117 GETUPVAL                         R8 10
-      118 GETTABLEKS                       R8 R8 K31 ["StandardizedFields"]
-      120 LOADNIL                          R9
-      121 LOADNIL                          R10
-      122 FORGPREP                         R8
-      123 FASTCALL2                        TABLE_INSERT R7 R12 ; [+5]
-      125 MOVE                             R14 R7
-      126 MOVE                             R15 R12
-      127 GETIMPORT                        R13 K34 [table.insert]
-      129 CALL                             R13 2 0
-      130 FORGLOOP                         R8 2 ; [-8]
-      132 SETTABLEKS                       R7 R6 K29 ["standardizedFields"]
-      134 CALL                             R4 2 0
-      135 GETUPVAL                         R4 11
-      136 JUMPIFNOT                        R4 ; [+10]
-      137 GETUPVAL                         R4 11
-      138 LOADK                            R6 K35 ["user_message_sent"]
-      139 DUPTABLE                         R7 K36 [{"requestId"}]
-      140 GETTABLEKS                       R8 R0 K10 ["messageGuid"]
-      142 SETTABLEKS                       R8 R7 K0 ["requestId"]
-      144 NAMECALL                         R4 R4 K37 ["LogEventAsync"]
-      146 CALL                             R4 3 0
-      147 RETURN                           R0 0
+      115 NEWTABLE                         R7 0 4
+      117 GETIMPORT                        R8 K34 [Enum.TelemetryStandardizedField.AddPlaceId]
+      119 GETIMPORT                        R9 K36 [Enum.TelemetryStandardizedField.AddUniverseId]
+      121 GETIMPORT                        R10 K38 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      123 GETIMPORT                        R11 K40 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      125 SETLIST                          R7 R8 4 [1]
+      127 SETTABLEKS                       R7 R6 K29 ["standardizedFields"]
+      129 CALL                             R4 2 0
+      130 GETUPVAL                         R4 10
+      131 JUMPIFNOT                        R4 ; [+10]
+      132 GETUPVAL                         R4 10
+      133 LOADK                            R6 K41 ["user_message_sent"]
+      134 DUPTABLE                         R7 K42 [{"requestId"}]
+      135 GETTABLEKS                       R8 R0 K10 ["messageGuid"]
+      137 SETTABLEKS                       R8 R7 K0 ["requestId"]
+      139 NAMECALL                         R4 R4 K43 ["LogEventAsync"]
+      141 CALL                             R4 3 0
+      142 RETURN                           R0 0
 
 PROTO_23:
         0 DUPTABLE                         R2 K8 [{[1], ["conversationId"], ["threadId"], ["acpSessionId"], ["message"], ["role"] = "MCPAssistant", ["experimentGroup"]}]
@@ -715,21 +703,15 @@ PROTO_23:
        63 GETUPVAL                         R3 5
        64 DUPTABLE                         R4 K22 [{"customFields", "standardizedFields"}]
        65 SETTABLEKS                       R1 R4 K20 ["customFields"]
-       67 NEWTABLE                         R5 0 0
-       69 GETUPVAL                         R6 6
-       70 GETTABLEKS                       R6 R6 K23 ["StandardizedFields"]
-       72 LOADNIL                          R7
-       73 LOADNIL                          R8
-       74 FORGPREP                         R6
-       75 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       77 MOVE                             R12 R5
-       78 MOVE                             R13 R10
-       79 GETIMPORT                        R11 K26 [table.insert]
-       81 CALL                             R11 2 0
-       82 FORGLOOP                         R6 2 ; [-8]
-       84 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
-       86 CALL                             R2 2 0
-       87 RETURN                           R0 0
+       67 NEWTABLE                         R5 0 4
+       69 GETIMPORT                        R6 K26 [Enum.TelemetryStandardizedField.AddPlaceId]
+       71 GETIMPORT                        R7 K28 [Enum.TelemetryStandardizedField.AddUniverseId]
+       73 GETIMPORT                        R8 K30 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       75 GETIMPORT                        R9 K32 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       77 SETLIST                          R5 R6 4 [1]
+       79 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
+       81 CALL                             R2 2 0
+       82 RETURN                           R0 0
 
 PROTO_24:
         0 DUPTABLE                         R2 K1 [{"provider"}]
@@ -749,21 +731,15 @@ PROTO_24:
        19 GETUPVAL                         R3 3
        20 DUPTABLE                         R4 K9 [{"customFields", "standardizedFields"}]
        21 SETTABLEKS                       R1 R4 K7 ["customFields"]
-       23 NEWTABLE                         R5 0 0
-       25 GETUPVAL                         R6 4
-       26 GETTABLEKS                       R6 R6 K10 ["StandardizedFields"]
-       28 LOADNIL                          R7
-       29 LOADNIL                          R8
-       30 FORGPREP                         R6
-       31 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       33 MOVE                             R12 R5
-       34 MOVE                             R13 R10
-       35 GETIMPORT                        R11 K13 [table.insert]
-       37 CALL                             R11 2 0
-       38 FORGLOOP                         R6 2 ; [-8]
-       40 SETTABLEKS                       R5 R4 K8 ["standardizedFields"]
-       42 CALL                             R2 2 0
-       43 RETURN                           R0 0
+       23 NEWTABLE                         R5 0 4
+       25 GETIMPORT                        R6 K13 [Enum.TelemetryStandardizedField.AddPlaceId]
+       27 GETIMPORT                        R7 K15 [Enum.TelemetryStandardizedField.AddUniverseId]
+       29 GETIMPORT                        R8 K17 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       31 GETIMPORT                        R9 K19 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       33 SETLIST                          R5 R6 4 [1]
+       35 SETTABLEKS                       R5 R4 K8 ["standardizedFields"]
+       37 CALL                             R2 2 0
+       38 RETURN                           R0 0
 
 PROTO_25:
         0 GETUPVAL                         R2 0
@@ -810,21 +786,15 @@ PROTO_25:
        57 GETUPVAL                         R4 5
        58 DUPTABLE                         R5 K16 [{"customFields", "standardizedFields"}]
        59 SETTABLEKS                       R2 R5 K1 ["customFields"]
-       61 NEWTABLE                         R6 0 0
-       63 GETUPVAL                         R7 6
-       64 GETTABLEKS                       R7 R7 K17 ["StandardizedFields"]
-       66 LOADNIL                          R8
-       67 LOADNIL                          R9
-       68 FORGPREP                         R7
-       69 FASTCALL2                        TABLE_INSERT R6 R11 ; [+5]
-       71 MOVE                             R13 R6
-       72 MOVE                             R14 R11
-       73 GETIMPORT                        R12 K20 [table.insert]
-       75 CALL                             R12 2 0
-       76 FORGLOOP                         R7 2 ; [-8]
-       78 SETTABLEKS                       R6 R5 K15 ["standardizedFields"]
-       80 CALL                             R3 2 0
-       81 RETURN                           R0 0
+       61 NEWTABLE                         R6 0 4
+       63 GETIMPORT                        R7 K20 [Enum.TelemetryStandardizedField.AddPlaceId]
+       65 GETIMPORT                        R8 K22 [Enum.TelemetryStandardizedField.AddUniverseId]
+       67 GETIMPORT                        R9 K24 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       69 GETIMPORT                        R10 K26 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       71 SETLIST                          R6 R7 4 [1]
+       73 SETTABLEKS                       R6 R5 K15 ["standardizedFields"]
+       75 CALL                             R3 2 0
+       76 RETURN                           R0 0
 
 PROTO_26:
         0 GETUPVAL                         R1 0
@@ -861,30 +831,24 @@ PROTO_26:
        46 GETUPVAL                         R3 5
        47 DUPTABLE                         R4 K16 [{"customFields", "standardizedFields"}]
        48 SETTABLEKS                       R1 R4 K1 ["customFields"]
-       50 NEWTABLE                         R5 0 0
-       52 GETUPVAL                         R6 6
-       53 GETTABLEKS                       R6 R6 K17 ["StandardizedFields"]
-       55 LOADNIL                          R7
-       56 LOADNIL                          R8
-       57 FORGPREP                         R6
-       58 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       60 MOVE                             R12 R5
-       61 MOVE                             R13 R10
-       62 GETIMPORT                        R11 K20 [table.insert]
-       64 CALL                             R11 2 0
-       65 FORGLOOP                         R6 2 ; [-8]
-       67 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
-       69 CALL                             R2 2 0
-       70 GETUPVAL                         R2 7
-       71 JUMPIFNOT                        R2 ; [+10]
-       72 GETUPVAL                         R2 7
-       73 LOADK                            R4 K21 ["thumbs_up"]
-       74 DUPTABLE                         R5 K22 [{"requestId"}]
-       75 GETTABLEKS                       R6 R0 K8 ["messageGuid"]
-       77 SETTABLEKS                       R6 R5 K3 ["requestId"]
-       79 NAMECALL                         R2 R2 K23 ["LogEventAsync"]
-       81 CALL                             R2 3 0
-       82 RETURN                           R0 0
+       50 NEWTABLE                         R5 0 4
+       52 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddPlaceId]
+       54 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddUniverseId]
+       56 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       58 GETIMPORT                        R9 K26 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       60 SETLIST                          R5 R6 4 [1]
+       62 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
+       64 CALL                             R2 2 0
+       65 GETUPVAL                         R2 6
+       66 JUMPIFNOT                        R2 ; [+10]
+       67 GETUPVAL                         R2 6
+       68 LOADK                            R4 K27 ["thumbs_up"]
+       69 DUPTABLE                         R5 K28 [{"requestId"}]
+       70 GETTABLEKS                       R6 R0 K8 ["messageGuid"]
+       72 SETTABLEKS                       R6 R5 K3 ["requestId"]
+       74 NAMECALL                         R2 R2 K29 ["LogEventAsync"]
+       76 CALL                             R2 3 0
+       77 RETURN                           R0 0
 
 PROTO_27:
         0 GETUPVAL                         R1 0
@@ -921,30 +885,24 @@ PROTO_27:
        46 GETUPVAL                         R3 5
        47 DUPTABLE                         R4 K16 [{"customFields", "standardizedFields"}]
        48 SETTABLEKS                       R1 R4 K1 ["customFields"]
-       50 NEWTABLE                         R5 0 0
-       52 GETUPVAL                         R6 6
-       53 GETTABLEKS                       R6 R6 K17 ["StandardizedFields"]
-       55 LOADNIL                          R7
-       56 LOADNIL                          R8
-       57 FORGPREP                         R6
-       58 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       60 MOVE                             R12 R5
-       61 MOVE                             R13 R10
-       62 GETIMPORT                        R11 K20 [table.insert]
-       64 CALL                             R11 2 0
-       65 FORGLOOP                         R6 2 ; [-8]
-       67 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
-       69 CALL                             R2 2 0
-       70 GETUPVAL                         R2 7
-       71 JUMPIFNOT                        R2 ; [+10]
-       72 GETUPVAL                         R2 7
-       73 LOADK                            R4 K21 ["thumbs_down"]
-       74 DUPTABLE                         R5 K22 [{"requestId"}]
-       75 GETTABLEKS                       R6 R0 K8 ["messageGuid"]
-       77 SETTABLEKS                       R6 R5 K3 ["requestId"]
-       79 NAMECALL                         R2 R2 K23 ["LogEventAsync"]
-       81 CALL                             R2 3 0
-       82 RETURN                           R0 0
+       50 NEWTABLE                         R5 0 4
+       52 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddPlaceId]
+       54 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddUniverseId]
+       56 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       58 GETIMPORT                        R9 K26 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       60 SETLIST                          R5 R6 4 [1]
+       62 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
+       64 CALL                             R2 2 0
+       65 GETUPVAL                         R2 6
+       66 JUMPIFNOT                        R2 ; [+10]
+       67 GETUPVAL                         R2 6
+       68 LOADK                            R4 K27 ["thumbs_down"]
+       69 DUPTABLE                         R5 K28 [{"requestId"}]
+       70 GETTABLEKS                       R6 R0 K8 ["messageGuid"]
+       72 SETTABLEKS                       R6 R5 K3 ["requestId"]
+       74 NAMECALL                         R2 R2 K29 ["LogEventAsync"]
+       76 CALL                             R2 3 0
+       77 RETURN                           R0 0
 
 PROTO_28:
         0 GETUPVAL                         R1 0
@@ -974,6 +932,31 @@ PROTO_29:
 
 PROTO_30:
         0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
+        3 GETUPVAL                         R2 1
+        4 LOADN                            R3 1
+        5 DUPTABLE                         R4 K2 [{"customFields"}]
+        6 GETUPVAL                         R5 2
+        7 DUPTABLE                         R6 K6 [{"reason", "recovered", "loadSucceeded"}]
+        8 GETTABLEKS                       R7 R0 K3 ["reason"]
+       10 SETTABLEKS                       R7 R6 K3 ["reason"]
+       12 GETTABLEKS                       R8 R0 K4 ["recovered"]
+       14 FASTCALL1                        TOSTRING R8 ; [+2]
+       15 GETIMPORT                        R7 K8 [tostring]
+       17 CALL                             R7 1 1
+       18 SETTABLEKS                       R7 R6 K4 ["recovered"]
+       20 GETTABLEKS                       R8 R0 K5 ["loadSucceeded"]
+       22 FASTCALL1                        TOSTRING R8 ; [+2]
+       23 GETIMPORT                        R7 K8 [tostring]
+       25 CALL                             R7 1 1
+       26 SETTABLEKS                       R7 R6 K5 ["loadSucceeded"]
+       28 CALL                             R5 1 1
+       29 SETTABLEKS                       R5 R4 K1 ["customFields"]
+       31 CALL                             R1 3 0
+       32 RETURN                           R0 0
+
+PROTO_31:
+        0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
         4 DUPTABLE                         R3 K2 [{"customFields"}]
@@ -982,52 +965,6 @@ PROTO_30:
         8 SETTABLEKS                       R4 R3 K1 ["customFields"]
        10 CALL                             R1 2 0
        11 RETURN                           R0 0
-
-PROTO_31:
-        0 DUPTABLE                         R2 K2 [{"requestId", "conversationId"}]
-        1 GETTABLEKS                       R3 R0 K3 ["messageGuid"]
-        3 SETTABLEKS                       R3 R2 K0 ["requestId"]
-        5 GETTABLEKS                       R3 R0 K4 ["sessionId"]
-        7 SETTABLEKS                       R3 R2 K1 ["conversationId"]
-        9 GETUPVAL                         R3 0
-       10 GETTABLEKS                       R3 R3 K5 ["assign"]
-       12 MOVE                             R4 R2
-       13 DUPTABLE                         R5 K7 [{"timestampMilliseconds"}]
-       14 GETUPVAL                         R6 1
-       15 GETTABLEKS                       R6 R6 K8 ["getTimestampMilliseconds"]
-       17 CALL                             R6 0 1
-       18 SETTABLEKS                       R6 R5 K6 ["timestampMilliseconds"]
-       20 CALL                             R3 2 1
-       21 MOVE                             R1 R3
-       22 GETUPVAL                         R2 2
-       23 GETTABLEKS                       R2 R2 K9 ["logEvent"]
-       25 GETUPVAL                         R3 3
-       26 DUPTABLE                         R4 K12 [{"customFields", "standardizedFields"}]
-       27 SETTABLEKS                       R1 R4 K10 ["customFields"]
-       29 NEWTABLE                         R5 0 0
-       31 GETUPVAL                         R6 4
-       32 GETTABLEKS                       R6 R6 K13 ["StandardizedFields"]
-       34 LOADNIL                          R7
-       35 LOADNIL                          R8
-       36 FORGPREP                         R6
-       37 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       39 MOVE                             R12 R5
-       40 MOVE                             R13 R10
-       41 GETIMPORT                        R11 K16 [table.insert]
-       43 CALL                             R11 2 0
-       44 FORGLOOP                         R6 2 ; [-8]
-       46 SETTABLEKS                       R5 R4 K11 ["standardizedFields"]
-       48 CALL                             R2 2 0
-       49 GETUPVAL                         R2 5
-       50 JUMPIFNOT                        R2 ; [+10]
-       51 GETUPVAL                         R2 5
-       52 LOADK                            R4 K17 ["retry"]
-       53 DUPTABLE                         R5 K18 [{"requestId"}]
-       54 GETTABLEKS                       R6 R0 K3 ["messageGuid"]
-       56 SETTABLEKS                       R6 R5 K0 ["requestId"]
-       58 NAMECALL                         R2 R2 K19 ["LogEventAsync"]
-       60 CALL                             R2 3 0
-       61 RETURN                           R0 0
 
 PROTO_32:
         0 DUPTABLE                         R2 K2 [{"requestId", "conversationId"}]
@@ -1050,23 +987,57 @@ PROTO_32:
        25 GETUPVAL                         R3 3
        26 DUPTABLE                         R4 K12 [{"customFields", "standardizedFields"}]
        27 SETTABLEKS                       R1 R4 K10 ["customFields"]
-       29 NEWTABLE                         R5 0 0
-       31 GETUPVAL                         R6 4
-       32 GETTABLEKS                       R6 R6 K13 ["StandardizedFields"]
-       34 LOADNIL                          R7
-       35 LOADNIL                          R8
-       36 FORGPREP                         R6
-       37 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       39 MOVE                             R12 R5
-       40 MOVE                             R13 R10
-       41 GETIMPORT                        R11 K16 [table.insert]
-       43 CALL                             R11 2 0
-       44 FORGLOOP                         R6 2 ; [-8]
-       46 SETTABLEKS                       R5 R4 K11 ["standardizedFields"]
-       48 CALL                             R2 2 0
-       49 RETURN                           R0 0
+       29 NEWTABLE                         R5 0 4
+       31 GETIMPORT                        R6 K16 [Enum.TelemetryStandardizedField.AddPlaceId]
+       33 GETIMPORT                        R7 K18 [Enum.TelemetryStandardizedField.AddUniverseId]
+       35 GETIMPORT                        R8 K20 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       37 GETIMPORT                        R9 K22 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       39 SETLIST                          R5 R6 4 [1]
+       41 SETTABLEKS                       R5 R4 K11 ["standardizedFields"]
+       43 CALL                             R2 2 0
+       44 GETUPVAL                         R2 4
+       45 JUMPIFNOT                        R2 ; [+10]
+       46 GETUPVAL                         R2 4
+       47 LOADK                            R4 K23 ["retry"]
+       48 DUPTABLE                         R5 K24 [{"requestId"}]
+       49 GETTABLEKS                       R6 R0 K3 ["messageGuid"]
+       51 SETTABLEKS                       R6 R5 K0 ["requestId"]
+       53 NAMECALL                         R2 R2 K25 ["LogEventAsync"]
+       55 CALL                             R2 3 0
+       56 RETURN                           R0 0
 
 PROTO_33:
+        0 DUPTABLE                         R2 K2 [{"requestId", "conversationId"}]
+        1 GETTABLEKS                       R3 R0 K3 ["messageGuid"]
+        3 SETTABLEKS                       R3 R2 K0 ["requestId"]
+        5 GETTABLEKS                       R3 R0 K4 ["sessionId"]
+        7 SETTABLEKS                       R3 R2 K1 ["conversationId"]
+        9 GETUPVAL                         R3 0
+       10 GETTABLEKS                       R3 R3 K5 ["assign"]
+       12 MOVE                             R4 R2
+       13 DUPTABLE                         R5 K7 [{"timestampMilliseconds"}]
+       14 GETUPVAL                         R6 1
+       15 GETTABLEKS                       R6 R6 K8 ["getTimestampMilliseconds"]
+       17 CALL                             R6 0 1
+       18 SETTABLEKS                       R6 R5 K6 ["timestampMilliseconds"]
+       20 CALL                             R3 2 1
+       21 MOVE                             R1 R3
+       22 GETUPVAL                         R2 2
+       23 GETTABLEKS                       R2 R2 K9 ["logEvent"]
+       25 GETUPVAL                         R3 3
+       26 DUPTABLE                         R4 K12 [{"customFields", "standardizedFields"}]
+       27 SETTABLEKS                       R1 R4 K10 ["customFields"]
+       29 NEWTABLE                         R5 0 4
+       31 GETIMPORT                        R6 K16 [Enum.TelemetryStandardizedField.AddPlaceId]
+       33 GETIMPORT                        R7 K18 [Enum.TelemetryStandardizedField.AddUniverseId]
+       35 GETIMPORT                        R8 K20 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       37 GETIMPORT                        R9 K22 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       39 SETLIST                          R5 R6 4 [1]
+       41 SETTABLEKS                       R5 R4 K11 ["standardizedFields"]
+       43 CALL                             R2 2 0
+       44 RETURN                           R0 0
+
+PROTO_34:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -1193,23 +1164,17 @@ PROTO_33:
       189 GETUPVAL                         R4 9
       190 DUPTABLE                         R5 K39 [{"customFields", "standardizedFields"}]
       191 SETTABLEKS                       R1 R5 K1 ["customFields"]
-      193 NEWTABLE                         R6 0 0
-      195 GETUPVAL                         R7 10
-      196 GETTABLEKS                       R7 R7 K40 ["StandardizedFields"]
-      198 LOADNIL                          R8
-      199 LOADNIL                          R9
-      200 FORGPREP                         R7
-      201 FASTCALL2                        TABLE_INSERT R6 R11 ; [+5]
-      203 MOVE                             R13 R6
-      204 MOVE                             R14 R11
-      205 GETIMPORT                        R12 K43 [table.insert]
-      207 CALL                             R12 2 0
-      208 FORGLOOP                         R7 2 ; [-8]
-      210 SETTABLEKS                       R6 R5 K38 ["standardizedFields"]
-      212 CALL                             R3 2 0
-      213 RETURN                           R0 0
+      193 NEWTABLE                         R6 0 4
+      195 GETIMPORT                        R7 K43 [Enum.TelemetryStandardizedField.AddPlaceId]
+      197 GETIMPORT                        R8 K45 [Enum.TelemetryStandardizedField.AddUniverseId]
+      199 GETIMPORT                        R9 K47 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      201 GETIMPORT                        R10 K49 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      203 SETLIST                          R6 R7 4 [1]
+      205 SETTABLEKS                       R6 R5 K38 ["standardizedFields"]
+      207 CALL                             R3 2 0
+      208 RETURN                           R0 0
 
-PROTO_34:
+PROTO_35:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -1310,23 +1275,17 @@ PROTO_34:
       169 GETUPVAL                         R5 7
       170 DUPTABLE                         R6 K37 [{"customFields", "standardizedFields"}]
       171 SETTABLEKS                       R1 R6 K1 ["customFields"]
-      173 NEWTABLE                         R7 0 0
-      175 GETUPVAL                         R8 8
-      176 GETTABLEKS                       R8 R8 K38 ["StandardizedFields"]
-      178 LOADNIL                          R9
-      179 LOADNIL                          R10
-      180 FORGPREP                         R8
-      181 FASTCALL2                        TABLE_INSERT R7 R12 ; [+5]
-      183 MOVE                             R14 R7
-      184 MOVE                             R15 R12
-      185 GETIMPORT                        R13 K41 [table.insert]
-      187 CALL                             R13 2 0
-      188 FORGLOOP                         R8 2 ; [-8]
-      190 SETTABLEKS                       R7 R6 K36 ["standardizedFields"]
-      192 CALL                             R4 2 0
-      193 RETURN                           R0 0
+      173 NEWTABLE                         R7 0 4
+      175 GETIMPORT                        R8 K41 [Enum.TelemetryStandardizedField.AddPlaceId]
+      177 GETIMPORT                        R9 K43 [Enum.TelemetryStandardizedField.AddUniverseId]
+      179 GETIMPORT                        R10 K45 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      181 GETIMPORT                        R11 K47 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      183 SETLIST                          R7 R8 4 [1]
+      185 SETTABLEKS                       R7 R6 K36 ["standardizedFields"]
+      187 CALL                             R4 2 0
+      188 RETURN                           R0 0
 
-PROTO_35:
+PROTO_36:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -1407,23 +1366,17 @@ PROTO_35:
       119 CALL                             R6 2 1
       120 MOVE                             R4 R6
       121 SETTABLEKS                       R4 R3 K1 ["customFields"]
-      123 NEWTABLE                         R4 0 0
-      125 GETUPVAL                         R5 9
-      126 GETTABLEKS                       R5 R5 K32 ["StandardizedFields"]
-      128 LOADNIL                          R6
-      129 LOADNIL                          R7
-      130 FORGPREP                         R5
-      131 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-      133 MOVE                             R11 R4
-      134 MOVE                             R12 R9
-      135 GETIMPORT                        R10 K35 [table.insert]
-      137 CALL                             R10 2 0
-      138 FORGLOOP                         R5 2 ; [-8]
-      140 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
-      142 CALL                             R1 2 0
-      143 RETURN                           R0 0
+      123 NEWTABLE                         R4 0 4
+      125 GETIMPORT                        R5 K35 [Enum.TelemetryStandardizedField.AddPlaceId]
+      127 GETIMPORT                        R6 K37 [Enum.TelemetryStandardizedField.AddUniverseId]
+      129 GETIMPORT                        R7 K39 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      131 GETIMPORT                        R8 K41 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      133 SETLIST                          R4 R5 4 [1]
+      135 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
+      137 CALL                             R1 2 0
+      138 RETURN                           R0 0
 
-PROTO_36:
+PROTO_37:
         0 DUPTABLE                         R2 K4 [{"requestId", "toolName", "warningMessage", "serverName"}]
         1 GETTABLEKS                       R3 R0 K5 ["messageGuid"]
         3 SETTABLEKS                       R3 R2 K0 ["requestId"]
@@ -1448,23 +1401,17 @@ PROTO_36:
        33 GETUPVAL                         R3 3
        34 DUPTABLE                         R4 K13 [{"customFields", "standardizedFields"}]
        35 SETTABLEKS                       R1 R4 K11 ["customFields"]
-       37 NEWTABLE                         R5 0 0
-       39 GETUPVAL                         R6 4
-       40 GETTABLEKS                       R6 R6 K14 ["StandardizedFields"]
-       42 LOADNIL                          R7
-       43 LOADNIL                          R8
-       44 FORGPREP                         R6
-       45 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       47 MOVE                             R12 R5
-       48 MOVE                             R13 R10
-       49 GETIMPORT                        R11 K17 [table.insert]
-       51 CALL                             R11 2 0
-       52 FORGLOOP                         R6 2 ; [-8]
-       54 SETTABLEKS                       R5 R4 K12 ["standardizedFields"]
-       56 CALL                             R2 2 0
-       57 RETURN                           R0 0
+       37 NEWTABLE                         R5 0 4
+       39 GETIMPORT                        R6 K17 [Enum.TelemetryStandardizedField.AddPlaceId]
+       41 GETIMPORT                        R7 K19 [Enum.TelemetryStandardizedField.AddUniverseId]
+       43 GETIMPORT                        R8 K21 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       45 GETIMPORT                        R9 K23 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       47 SETLIST                          R5 R6 4 [1]
+       49 SETTABLEKS                       R5 R4 K12 ["standardizedFields"]
+       51 CALL                             R2 2 0
+       52 RETURN                           R0 0
 
-PROTO_37:
+PROTO_38:
         0 DUPTABLE                         R2 K2 [{"requestId", "result"}]
         1 GETTABLEKS                       R3 R0 K3 ["messageGuid"]
         3 SETTABLEKS                       R3 R2 K0 ["requestId"]
@@ -1485,23 +1432,17 @@ PROTO_37:
        25 GETUPVAL                         R3 3
        26 DUPTABLE                         R4 K11 [{"customFields", "standardizedFields"}]
        27 SETTABLEKS                       R1 R4 K9 ["customFields"]
-       29 NEWTABLE                         R5 0 0
-       31 GETUPVAL                         R6 4
-       32 GETTABLEKS                       R6 R6 K12 ["StandardizedFields"]
-       34 LOADNIL                          R7
-       35 LOADNIL                          R8
-       36 FORGPREP                         R6
-       37 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       39 MOVE                             R12 R5
-       40 MOVE                             R13 R10
-       41 GETIMPORT                        R11 K15 [table.insert]
-       43 CALL                             R11 2 0
-       44 FORGLOOP                         R6 2 ; [-8]
-       46 SETTABLEKS                       R5 R4 K10 ["standardizedFields"]
-       48 CALL                             R2 2 0
-       49 RETURN                           R0 0
+       29 NEWTABLE                         R5 0 4
+       31 GETIMPORT                        R6 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       33 GETIMPORT                        R7 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       35 GETIMPORT                        R8 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       37 GETIMPORT                        R9 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       39 SETLIST                          R5 R6 4 [1]
+       41 SETTABLEKS                       R5 R4 K10 ["standardizedFields"]
+       43 CALL                             R2 2 0
+       44 RETURN                           R0 0
 
-PROTO_38:
+PROTO_39:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logStat"]
         3 GETUPVAL                         R2 1
@@ -1571,23 +1512,17 @@ PROTO_38:
        99 GETUPVAL                         R3 9
       100 DUPTABLE                         R4 K27 [{"customFields", "standardizedFields"}]
       101 SETTABLEKS                       R1 R4 K2 ["customFields"]
-      103 NEWTABLE                         R5 0 0
-      105 GETUPVAL                         R6 10
-      106 GETTABLEKS                       R6 R6 K28 ["StandardizedFields"]
-      108 LOADNIL                          R7
-      109 LOADNIL                          R8
-      110 FORGPREP                         R6
-      111 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-      113 MOVE                             R12 R5
-      114 MOVE                             R13 R10
-      115 GETIMPORT                        R11 K31 [table.insert]
-      117 CALL                             R11 2 0
-      118 FORGLOOP                         R6 2 ; [-8]
-      120 SETTABLEKS                       R5 R4 K26 ["standardizedFields"]
-      122 CALL                             R2 2 0
-      123 RETURN                           R0 0
+      103 NEWTABLE                         R5 0 4
+      105 GETIMPORT                        R6 K31 [Enum.TelemetryStandardizedField.AddPlaceId]
+      107 GETIMPORT                        R7 K33 [Enum.TelemetryStandardizedField.AddUniverseId]
+      109 GETIMPORT                        R8 K35 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      111 GETIMPORT                        R9 K37 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      113 SETLIST                          R5 R6 4 [1]
+      115 SETTABLEKS                       R5 R4 K26 ["standardizedFields"]
+      117 CALL                             R2 2 0
+      118 RETURN                           R0 0
 
-PROTO_39:
+PROTO_40:
         0 DUPTABLE                         R2 K3 [{"requestId", "model", "statusCode"}]
         1 GETTABLEKS                       R3 R0 K4 ["messageGuid"]
         3 SETTABLEKS                       R3 R2 K0 ["requestId"]
@@ -1610,23 +1545,17 @@ PROTO_39:
        29 GETUPVAL                         R3 3
        30 DUPTABLE                         R4 K12 [{"customFields", "standardizedFields"}]
        31 SETTABLEKS                       R1 R4 K10 ["customFields"]
-       33 NEWTABLE                         R5 0 0
-       35 GETUPVAL                         R6 4
-       36 GETTABLEKS                       R6 R6 K13 ["StandardizedFields"]
-       38 LOADNIL                          R7
-       39 LOADNIL                          R8
-       40 FORGPREP                         R6
-       41 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       43 MOVE                             R12 R5
-       44 MOVE                             R13 R10
-       45 GETIMPORT                        R11 K16 [table.insert]
-       47 CALL                             R11 2 0
-       48 FORGLOOP                         R6 2 ; [-8]
-       50 SETTABLEKS                       R5 R4 K11 ["standardizedFields"]
-       52 CALL                             R2 2 0
-       53 RETURN                           R0 0
+       33 NEWTABLE                         R5 0 4
+       35 GETIMPORT                        R6 K16 [Enum.TelemetryStandardizedField.AddPlaceId]
+       37 GETIMPORT                        R7 K18 [Enum.TelemetryStandardizedField.AddUniverseId]
+       39 GETIMPORT                        R8 K20 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       41 GETIMPORT                        R9 K22 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       43 SETLIST                          R5 R6 4 [1]
+       45 SETTABLEKS                       R5 R4 K11 ["standardizedFields"]
+       47 CALL                             R2 2 0
+       48 RETURN                           R0 0
 
-PROTO_40:
+PROTO_41:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["logCounter"]
         3 GETUPVAL                         R1 1
@@ -1639,7 +1568,7 @@ PROTO_40:
        12 CALL                             R0 3 0
        13 RETURN                           R0 0
 
-PROTO_41:
+PROTO_42:
         0 GETTABLEKS                       R1 R0 K0 ["success"]
         2 JUMPIFNOT                        R1 ; [+14]
         3 GETUPVAL                         R1 0
@@ -1725,23 +1654,17 @@ PROTO_41:
       117 GETUPVAL                         R3 7
       118 DUPTABLE                         R4 K22 [{"customFields", "standardizedFields"}]
       119 SETTABLEKS                       R1 R4 K2 ["customFields"]
-      121 NEWTABLE                         R5 0 0
-      123 GETUPVAL                         R6 8
-      124 GETTABLEKS                       R6 R6 K23 ["StandardizedFields"]
-      126 LOADNIL                          R7
-      127 LOADNIL                          R8
-      128 FORGPREP                         R6
-      129 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-      131 MOVE                             R12 R5
-      132 MOVE                             R13 R10
-      133 GETIMPORT                        R11 K26 [table.insert]
-      135 CALL                             R11 2 0
-      136 FORGLOOP                         R6 2 ; [-8]
-      138 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
-      140 CALL                             R2 2 0
-      141 RETURN                           R0 0
+      121 NEWTABLE                         R5 0 4
+      123 GETIMPORT                        R6 K26 [Enum.TelemetryStandardizedField.AddPlaceId]
+      125 GETIMPORT                        R7 K28 [Enum.TelemetryStandardizedField.AddUniverseId]
+      127 GETIMPORT                        R8 K30 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      129 GETIMPORT                        R9 K32 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      131 SETLIST                          R5 R6 4 [1]
+      133 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
+      135 CALL                             R2 2 0
+      136 RETURN                           R0 0
 
-PROTO_42:
+PROTO_43:
         0 GETTABLEKS                       R1 R0 K0 ["success"]
         2 JUMPIFNOT                        R1 ; [+14]
         3 GETUPVAL                         R1 0
@@ -1793,23 +1716,17 @@ PROTO_42:
        71 GETUPVAL                         R3 6
        72 DUPTABLE                         R4 K16 [{"customFields", "standardizedFields"}]
        73 SETTABLEKS                       R1 R4 K2 ["customFields"]
-       75 NEWTABLE                         R5 0 0
-       77 GETUPVAL                         R6 7
-       78 GETTABLEKS                       R6 R6 K17 ["StandardizedFields"]
-       80 LOADNIL                          R7
-       81 LOADNIL                          R8
-       82 FORGPREP                         R6
-       83 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       85 MOVE                             R12 R5
-       86 MOVE                             R13 R10
-       87 GETIMPORT                        R11 K20 [table.insert]
-       89 CALL                             R11 2 0
-       90 FORGLOOP                         R6 2 ; [-8]
-       92 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
-       94 CALL                             R2 2 0
-       95 RETURN                           R0 0
+       75 NEWTABLE                         R5 0 4
+       77 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddPlaceId]
+       79 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddUniverseId]
+       81 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       83 GETIMPORT                        R9 K26 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       85 SETLIST                          R5 R6 4 [1]
+       87 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
+       89 CALL                             R2 2 0
+       90 RETURN                           R0 0
 
-PROTO_43:
+PROTO_44:
         0 GETTABLEKS                       R1 R0 K0 ["success"]
         2 JUMPIFNOT                        R1 ; [+14]
         3 GETUPVAL                         R1 0
@@ -1861,23 +1778,17 @@ PROTO_43:
        71 GETUPVAL                         R3 6
        72 DUPTABLE                         R4 K16 [{"customFields", "standardizedFields"}]
        73 SETTABLEKS                       R1 R4 K2 ["customFields"]
-       75 NEWTABLE                         R5 0 0
-       77 GETUPVAL                         R6 7
-       78 GETTABLEKS                       R6 R6 K17 ["StandardizedFields"]
-       80 LOADNIL                          R7
-       81 LOADNIL                          R8
-       82 FORGPREP                         R6
-       83 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       85 MOVE                             R12 R5
-       86 MOVE                             R13 R10
-       87 GETIMPORT                        R11 K20 [table.insert]
-       89 CALL                             R11 2 0
-       90 FORGLOOP                         R6 2 ; [-8]
-       92 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
-       94 CALL                             R2 2 0
-       95 RETURN                           R0 0
+       75 NEWTABLE                         R5 0 4
+       77 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddPlaceId]
+       79 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddUniverseId]
+       81 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       83 GETIMPORT                        R9 K26 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       85 SETLIST                          R5 R6 4 [1]
+       87 SETTABLEKS                       R5 R4 K15 ["standardizedFields"]
+       89 CALL                             R2 2 0
+       90 RETURN                           R0 0
 
-PROTO_44:
+PROTO_45:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -1964,23 +1875,17 @@ PROTO_44:
       127 GETUPVAL                         R3 6
       128 DUPTABLE                         R4 K28 [{"customFields", "standardizedFields"}]
       129 SETTABLEKS                       R1 R4 K1 ["customFields"]
-      131 NEWTABLE                         R5 0 0
-      133 GETUPVAL                         R6 7
-      134 GETTABLEKS                       R6 R6 K29 ["StandardizedFields"]
-      136 LOADNIL                          R7
-      137 LOADNIL                          R8
-      138 FORGPREP                         R6
-      139 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-      141 MOVE                             R12 R5
-      142 MOVE                             R13 R10
-      143 GETIMPORT                        R11 K32 [table.insert]
-      145 CALL                             R11 2 0
-      146 FORGLOOP                         R6 2 ; [-8]
-      148 SETTABLEKS                       R5 R4 K27 ["standardizedFields"]
-      150 CALL                             R2 2 0
-      151 RETURN                           R0 0
+      131 NEWTABLE                         R5 0 4
+      133 GETIMPORT                        R6 K32 [Enum.TelemetryStandardizedField.AddPlaceId]
+      135 GETIMPORT                        R7 K34 [Enum.TelemetryStandardizedField.AddUniverseId]
+      137 GETIMPORT                        R8 K36 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      139 GETIMPORT                        R9 K38 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      141 SETLIST                          R5 R6 4 [1]
+      143 SETTABLEKS                       R5 R4 K27 ["standardizedFields"]
+      145 CALL                             R2 2 0
+      146 RETURN                           R0 0
 
-PROTO_45:
+PROTO_46:
         0 DUPTABLE                         R3 K2 [{"clientJobId", "assetHash"}]
         1 SETTABLEKS                       R0 R3 K0 ["clientJobId"]
         3 SETTABLEKS                       R1 R3 K1 ["assetHash"]
@@ -2009,29 +1914,23 @@ PROTO_45:
        41 SETTABLEKS                       R10 R9 K18 ["timestampMilliseconds"]
        43 CALL                             R7 2 1
        44 SETTABLEKS                       R7 R6 K14 ["customFields"]
-       46 NEWTABLE                         R7 0 0
-       48 GETUPVAL                         R8 4
-       49 GETTABLEKS                       R8 R8 K21 ["StandardizedFields"]
-       51 LOADNIL                          R9
-       52 LOADNIL                          R10
-       53 FORGPREP                         R8
-       54 FASTCALL2                        TABLE_INSERT R7 R12 ; [+5]
-       56 MOVE                             R14 R7
-       57 MOVE                             R15 R12
-       58 GETIMPORT                        R13 K24 [table.insert]
-       60 CALL                             R13 2 0
-       61 FORGLOOP                         R8 2 ; [-8]
-       63 SETTABLEKS                       R7 R6 K15 ["standardizedFields"]
-       65 CALL                             R4 2 0
-       66 RETURN                           R0 0
+       46 NEWTABLE                         R7 0 4
+       48 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddPlaceId]
+       50 GETIMPORT                        R9 K26 [Enum.TelemetryStandardizedField.AddUniverseId]
+       52 GETIMPORT                        R10 K28 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       54 GETIMPORT                        R11 K30 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       56 SETLIST                          R7 R8 4 [1]
+       58 SETTABLEKS                       R7 R6 K15 ["standardizedFields"]
+       60 CALL                             R4 2 0
+       61 RETURN                           R0 0
 
-PROTO_46:
+PROTO_47:
         0 DUPTABLE                         R2 K2 [{"clientJobId", "setupType"}]
         1 SETTABLEKS                       R1 R2 K0 ["clientJobId"]
         3 GETTABLEKS                       R3 R0 K3 ["SetupType"]
         5 SETTABLEKS                       R3 R2 K1 ["setupType"]
         7 GETTABLEKS                       R3 R0 K3 ["SetupType"]
-        9 JUMPIFEQKS                       R3 K4 ["Unspecified"] ; [+17]
+        9 JUMPIFEQKS                       R3 K4 ["Unspecified"] ; [+45]
        11 GETTABLEKS                       R3 R0 K5 ["R15Plus"]
        13 SETTABLEKS                       R3 R2 K6 ["r15Plus"]
        15 GETTABLEKS                       R3 R0 K7 ["AlignFrontAngle"]
@@ -2040,41 +1939,50 @@ PROTO_46:
        21 SETTABLEKS                       R3 R2 K10 ["enableAdditionalHeadProcessing"]
        23 GETTABLEKS                       R3 R0 K11 ["DecalToDynamicHead"]
        25 SETTABLEKS                       R3 R2 K12 ["decalToDynamicHead"]
-       27 GETTABLEKS                       R3 R0 K3 ["SetupType"]
-       29 JUMPIFNOTEQKS                    R3 K13 ["Development"] ; [+5]
-       31 GETTABLEKS                       R3 R0 K14 ["DecimationOptions"]
-       33 SETTABLEKS                       R3 R2 K15 ["decimationOptions"]
-       35 GETUPVAL                         R3 0
-       36 GETTABLEKS                       R3 R3 K16 ["logEvent"]
-       38 GETUPVAL                         R4 1
-       39 DUPTABLE                         R5 K19 [{"customFields", "standardizedFields"}]
-       40 GETUPVAL                         R6 2
-       41 GETTABLEKS                       R6 R6 K20 ["assign"]
-       43 MOVE                             R7 R2
-       44 DUPTABLE                         R8 K22 [{"timestampMilliseconds"}]
-       45 GETUPVAL                         R9 3
-       46 GETTABLEKS                       R9 R9 K23 ["getTimestampMilliseconds"]
-       48 CALL                             R9 0 1
-       49 SETTABLEKS                       R9 R8 K21 ["timestampMilliseconds"]
-       51 CALL                             R6 2 1
-       52 SETTABLEKS                       R6 R5 K17 ["customFields"]
-       54 NEWTABLE                         R6 0 0
-       56 GETUPVAL                         R7 4
-       57 GETTABLEKS                       R7 R7 K24 ["StandardizedFields"]
-       59 LOADNIL                          R8
-       60 LOADNIL                          R9
-       61 FORGPREP                         R7
-       62 FASTCALL2                        TABLE_INSERT R6 R11 ; [+5]
-       64 MOVE                             R13 R6
-       65 MOVE                             R14 R11
-       66 GETIMPORT                        R12 K27 [table.insert]
-       68 CALL                             R12 2 0
-       69 FORGLOOP                         R7 2 ; [-8]
-       71 SETTABLEKS                       R6 R5 K18 ["standardizedFields"]
-       73 CALL                             R3 2 0
-       74 RETURN                           R0 0
+       27 GETUPVAL                         R3 0
+       28 GETTABLEKS                       R3 R3 K13 ["EngineFeatureAvatarAutosetupNonHumanoidRiggingOption"]
+       30 JUMPIFNOT                        R3 ; [+4]
+       31 GETTABLEKS                       R3 R0 K14 ["NonHumanoidRigging"]
+       33 SETTABLEKS                       R3 R2 K15 ["nonHumanoidRigging"]
+       35 GETTABLEKS                       R3 R0 K16 ["PipelineStageSelect"]
+       37 JUMPIFEQKNIL                     R3 ; [+17]
+       39 GETTABLEKS                       R4 R3 K17 ["EnableCaging"]
+       41 SETTABLEKS                       R4 R2 K18 ["enableCaging"]
+       43 GETTABLEKS                       R4 R3 K19 ["EnableR15Split"]
+       45 SETTABLEKS                       R4 R2 K20 ["enableR15Split"]
+       47 GETTABLEKS                       R4 R3 K21 ["EnableFACSShim"]
+       49 SETTABLEKS                       R4 R2 K22 ["enableFACSShim"]
+       51 GETTABLEKS                       R4 R3 K23 ["EnableImproveFacialCaging"]
+       53 SETTABLEKS                       R4 R2 K24 ["enableImproveFacialCaging"]
+       55 GETTABLEKS                       R3 R0 K3 ["SetupType"]
+       57 JUMPIFNOTEQKS                    R3 K25 ["Development"] ; [+5]
+       59 GETTABLEKS                       R3 R0 K26 ["DecimationOptions"]
+       61 SETTABLEKS                       R3 R2 K27 ["decimationOptions"]
+       63 GETUPVAL                         R3 1
+       64 GETTABLEKS                       R3 R3 K28 ["logEvent"]
+       66 GETUPVAL                         R4 2
+       67 DUPTABLE                         R5 K31 [{"customFields", "standardizedFields"}]
+       68 GETUPVAL                         R6 3
+       69 GETTABLEKS                       R6 R6 K32 ["assign"]
+       71 MOVE                             R7 R2
+       72 DUPTABLE                         R8 K34 [{"timestampMilliseconds"}]
+       73 GETUPVAL                         R9 4
+       74 GETTABLEKS                       R9 R9 K35 ["getTimestampMilliseconds"]
+       76 CALL                             R9 0 1
+       77 SETTABLEKS                       R9 R8 K33 ["timestampMilliseconds"]
+       79 CALL                             R6 2 1
+       80 SETTABLEKS                       R6 R5 K29 ["customFields"]
+       82 NEWTABLE                         R6 0 4
+       84 GETIMPORT                        R7 K39 [Enum.TelemetryStandardizedField.AddPlaceId]
+       86 GETIMPORT                        R8 K41 [Enum.TelemetryStandardizedField.AddUniverseId]
+       88 GETIMPORT                        R9 K43 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       90 GETIMPORT                        R10 K45 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       92 SETLIST                          R6 R7 4 [1]
+       94 SETTABLEKS                       R6 R5 K30 ["standardizedFields"]
+       96 CALL                             R3 2 0
+       97 RETURN                           R0 0
 
-PROTO_47:
+PROTO_48:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["logEvent"]
         3 GETUPVAL                         R3 1
@@ -2093,67 +2001,15 @@ PROTO_47:
        21 CALL                             R7 2 1
        22 MOVE                             R5 R7
        23 SETTABLEKS                       R5 R4 K1 ["customFields"]
-       25 NEWTABLE                         R5 0 0
-       27 GETUPVAL                         R6 4
-       28 GETTABLEKS                       R6 R6 K11 ["StandardizedFields"]
-       30 LOADNIL                          R7
-       31 LOADNIL                          R8
-       32 FORGPREP                         R6
-       33 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       35 MOVE                             R12 R5
-       36 MOVE                             R13 R10
-       37 GETIMPORT                        R11 K14 [table.insert]
-       39 CALL                             R11 2 0
-       40 FORGLOOP                         R6 2 ; [-8]
-       42 SETTABLEKS                       R5 R4 K2 ["standardizedFields"]
-       44 CALL                             R2 2 0
-       45 RETURN                           R0 0
-
-PROTO_48:
-        0 GETUPVAL                         R3 0
-        1 GETTABLEKS                       R3 R3 K0 ["logEvent"]
-        3 GETUPVAL                         R4 1
-        4 DUPTABLE                         R5 K3 [{"customFields", "standardizedFields"}]
-        5 DUPTABLE                         R7 K7 [{"assetUrl", "assetHash", "timeToComplete"}]
-        6 SETTABLEKS                       R1 R7 K4 ["assetUrl"]
-        8 SETTABLEKS                       R2 R7 K5 ["assetHash"]
-       10 SETTABLEKS                       R0 R7 K6 ["timeToComplete"]
-       12 GETUPVAL                         R8 2
-       13 GETTABLEKS                       R8 R8 K8 ["assign"]
-       15 MOVE                             R9 R7
-       16 DUPTABLE                         R10 K10 [{"timestampMilliseconds"}]
-       17 GETUPVAL                         R11 3
-       18 GETTABLEKS                       R11 R11 K11 ["getTimestampMilliseconds"]
-       20 CALL                             R11 0 1
-       21 SETTABLEKS                       R11 R10 K9 ["timestampMilliseconds"]
-       23 CALL                             R8 2 1
-       24 MOVE                             R6 R8
-       25 SETTABLEKS                       R6 R5 K1 ["customFields"]
-       27 NEWTABLE                         R6 0 0
-       29 GETUPVAL                         R7 4
-       30 GETTABLEKS                       R7 R7 K12 ["StandardizedFields"]
-       32 LOADNIL                          R8
-       33 LOADNIL                          R9
-       34 FORGPREP                         R7
-       35 FASTCALL2                        TABLE_INSERT R6 R11 ; [+5]
-       37 MOVE                             R13 R6
-       38 MOVE                             R14 R11
-       39 GETIMPORT                        R12 K15 [table.insert]
-       41 CALL                             R12 2 0
-       42 FORGLOOP                         R7 2 ; [-8]
-       44 SETTABLEKS                       R6 R5 K2 ["standardizedFields"]
-       46 CALL                             R3 2 0
-       47 GETUPVAL                         R3 0
-       48 GETTABLEKS                       R3 R3 K16 ["logCounter"]
-       50 GETUPVAL                         R4 5
-       51 LOADN                            R5 1
-       52 DUPTABLE                         R6 K17 [{"customFields"}]
-       53 GETUPVAL                         R7 6
-       54 NEWTABLE                         R8 0 0
-       56 CALL                             R7 1 1
-       57 SETTABLEKS                       R7 R6 K1 ["customFields"]
-       59 CALL                             R3 3 0
-       60 RETURN                           R0 0
+       25 NEWTABLE                         R5 0 4
+       27 GETIMPORT                        R6 K14 [Enum.TelemetryStandardizedField.AddPlaceId]
+       29 GETIMPORT                        R7 K16 [Enum.TelemetryStandardizedField.AddUniverseId]
+       31 GETIMPORT                        R8 K18 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       33 GETIMPORT                        R9 K20 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       35 SETLIST                          R5 R6 4 [1]
+       37 SETTABLEKS                       R5 R4 K2 ["standardizedFields"]
+       39 CALL                             R2 2 0
+       40 RETURN                           R0 0
 
 PROTO_49:
         0 GETUPVAL                         R3 0
@@ -2175,33 +2031,67 @@ PROTO_49:
        23 CALL                             R8 2 1
        24 MOVE                             R6 R8
        25 SETTABLEKS                       R6 R5 K1 ["customFields"]
-       27 NEWTABLE                         R6 0 0
-       29 GETUPVAL                         R7 4
-       30 GETTABLEKS                       R7 R7 K12 ["StandardizedFields"]
-       32 LOADNIL                          R8
-       33 LOADNIL                          R9
-       34 FORGPREP                         R7
-       35 FASTCALL2                        TABLE_INSERT R6 R11 ; [+5]
-       37 MOVE                             R13 R6
-       38 MOVE                             R14 R11
-       39 GETIMPORT                        R12 K15 [table.insert]
-       41 CALL                             R12 2 0
-       42 FORGLOOP                         R7 2 ; [-8]
-       44 SETTABLEKS                       R6 R5 K2 ["standardizedFields"]
-       46 CALL                             R3 2 0
-       47 GETUPVAL                         R3 0
-       48 GETTABLEKS                       R3 R3 K16 ["logCounter"]
-       50 GETUPVAL                         R4 5
-       51 LOADN                            R5 1
-       52 DUPTABLE                         R6 K17 [{"customFields"}]
-       53 GETUPVAL                         R7 6
-       54 NEWTABLE                         R8 0 0
-       56 CALL                             R7 1 1
-       57 SETTABLEKS                       R7 R6 K1 ["customFields"]
-       59 CALL                             R3 3 0
-       60 RETURN                           R0 0
+       27 NEWTABLE                         R6 0 4
+       29 GETIMPORT                        R7 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       31 GETIMPORT                        R8 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       33 GETIMPORT                        R9 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       35 GETIMPORT                        R10 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       37 SETLIST                          R6 R7 4 [1]
+       39 SETTABLEKS                       R6 R5 K2 ["standardizedFields"]
+       41 CALL                             R3 2 0
+       42 GETUPVAL                         R3 0
+       43 GETTABLEKS                       R3 R3 K22 ["logCounter"]
+       45 GETUPVAL                         R4 4
+       46 LOADN                            R5 1
+       47 DUPTABLE                         R6 K23 [{"customFields"}]
+       48 GETUPVAL                         R7 5
+       49 NEWTABLE                         R8 0 0
+       51 CALL                             R7 1 1
+       52 SETTABLEKS                       R7 R6 K1 ["customFields"]
+       54 CALL                             R3 3 0
+       55 RETURN                           R0 0
 
 PROTO_50:
+        0 GETUPVAL                         R3 0
+        1 GETTABLEKS                       R3 R3 K0 ["logEvent"]
+        3 GETUPVAL                         R4 1
+        4 DUPTABLE                         R5 K3 [{"customFields", "standardizedFields"}]
+        5 DUPTABLE                         R7 K7 [{"assetUrl", "assetHash", "timeToComplete"}]
+        6 SETTABLEKS                       R1 R7 K4 ["assetUrl"]
+        8 SETTABLEKS                       R2 R7 K5 ["assetHash"]
+       10 SETTABLEKS                       R0 R7 K6 ["timeToComplete"]
+       12 GETUPVAL                         R8 2
+       13 GETTABLEKS                       R8 R8 K8 ["assign"]
+       15 MOVE                             R9 R7
+       16 DUPTABLE                         R10 K10 [{"timestampMilliseconds"}]
+       17 GETUPVAL                         R11 3
+       18 GETTABLEKS                       R11 R11 K11 ["getTimestampMilliseconds"]
+       20 CALL                             R11 0 1
+       21 SETTABLEKS                       R11 R10 K9 ["timestampMilliseconds"]
+       23 CALL                             R8 2 1
+       24 MOVE                             R6 R8
+       25 SETTABLEKS                       R6 R5 K1 ["customFields"]
+       27 NEWTABLE                         R6 0 4
+       29 GETIMPORT                        R7 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       31 GETIMPORT                        R8 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       33 GETIMPORT                        R9 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       35 GETIMPORT                        R10 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       37 SETLIST                          R6 R7 4 [1]
+       39 SETTABLEKS                       R6 R5 K2 ["standardizedFields"]
+       41 CALL                             R3 2 0
+       42 GETUPVAL                         R3 0
+       43 GETTABLEKS                       R3 R3 K22 ["logCounter"]
+       45 GETUPVAL                         R4 4
+       46 LOADN                            R5 1
+       47 DUPTABLE                         R6 K23 [{"customFields"}]
+       48 GETUPVAL                         R7 5
+       49 NEWTABLE                         R8 0 0
+       51 CALL                             R7 1 1
+       52 SETTABLEKS                       R7 R6 K1 ["customFields"]
+       54 CALL                             R3 3 0
+       55 RETURN                           R0 0
+
+PROTO_51:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantGen3DTelemetryV2"]
         3 JUMPIF                           R1 ; [+1]
@@ -2222,7 +2112,7 @@ PROTO_50:
        24 CALL                             R1 3 0
        25 RETURN                           R0 0
 
-PROTO_51:
+PROTO_52:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantGen3DTelemetryV2"]
         3 JUMPIF                           R1 ; [+1]
@@ -2251,23 +2141,17 @@ PROTO_51:
        38 CALL                             R6 2 1
        39 MOVE                             R4 R6
        40 SETTABLEKS                       R4 R3 K2 ["customFields"]
-       42 NEWTABLE                         R4 0 0
-       44 GETUPVAL                         R5 5
-       45 GETTABLEKS                       R5 R5 K14 ["StandardizedFields"]
-       47 LOADNIL                          R6
-       48 LOADNIL                          R7
-       49 FORGPREP                         R5
-       50 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       52 MOVE                             R11 R4
-       53 MOVE                             R12 R9
-       54 GETIMPORT                        R10 K17 [table.insert]
-       56 CALL                             R10 2 0
-       57 FORGLOOP                         R5 2 ; [-8]
-       59 SETTABLEKS                       R4 R3 K3 ["standardizedFields"]
-       61 CALL                             R1 2 0
-       62 RETURN                           R0 0
+       42 NEWTABLE                         R4 0 4
+       44 GETIMPORT                        R5 K17 [Enum.TelemetryStandardizedField.AddPlaceId]
+       46 GETIMPORT                        R6 K19 [Enum.TelemetryStandardizedField.AddUniverseId]
+       48 GETIMPORT                        R7 K21 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       50 GETIMPORT                        R8 K23 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       52 SETLIST                          R4 R5 4 [1]
+       54 SETTABLEKS                       R4 R3 K3 ["standardizedFields"]
+       56 CALL                             R1 2 0
+       57 RETURN                           R0 0
 
-PROTO_52:
+PROTO_53:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantGen3DImagePreviewTelemetry"]
         3 JUMPIF                           R1 ; [+1]
@@ -2311,23 +2195,17 @@ PROTO_52:
        57 CALL                             R6 2 1
        58 MOVE                             R4 R6
        59 SETTABLEKS                       R4 R3 K2 ["customFields"]
-       61 NEWTABLE                         R4 0 0
-       63 GETUPVAL                         R5 6
-       64 GETTABLEKS                       R5 R5 K17 ["StandardizedFields"]
-       66 LOADNIL                          R6
-       67 LOADNIL                          R7
-       68 FORGPREP                         R5
-       69 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       71 MOVE                             R11 R4
-       72 MOVE                             R12 R9
-       73 GETIMPORT                        R10 K20 [table.insert]
-       75 CALL                             R10 2 0
-       76 FORGLOOP                         R5 2 ; [-8]
-       78 SETTABLEKS                       R4 R3 K3 ["standardizedFields"]
-       80 CALL                             R1 2 0
-       81 RETURN                           R0 0
+       61 NEWTABLE                         R4 0 4
+       63 GETIMPORT                        R5 K20 [Enum.TelemetryStandardizedField.AddPlaceId]
+       65 GETIMPORT                        R6 K22 [Enum.TelemetryStandardizedField.AddUniverseId]
+       67 GETIMPORT                        R7 K24 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       69 GETIMPORT                        R8 K26 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       71 SETLIST                          R4 R5 4 [1]
+       73 SETTABLEKS                       R4 R3 K3 ["standardizedFields"]
+       75 CALL                             R1 2 0
+       76 RETURN                           R0 0
 
-PROTO_53:
+PROTO_54:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantGen3DImagePreviewTelemetry"]
         3 JUMPIF                           R1 ; [+1]
@@ -2372,23 +2250,17 @@ PROTO_53:
        62 CALL                             R6 2 1
        63 MOVE                             R4 R6
        64 SETTABLEKS                       R4 R3 K2 ["customFields"]
-       66 NEWTABLE                         R4 0 0
-       68 GETUPVAL                         R5 7
-       69 GETTABLEKS                       R5 R5 K18 ["StandardizedFields"]
-       71 LOADNIL                          R6
-       72 LOADNIL                          R7
-       73 FORGPREP                         R5
-       74 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       76 MOVE                             R11 R4
-       77 MOVE                             R12 R9
-       78 GETIMPORT                        R10 K21 [table.insert]
-       80 CALL                             R10 2 0
-       81 FORGLOOP                         R5 2 ; [-8]
-       83 SETTABLEKS                       R4 R3 K8 ["standardizedFields"]
-       85 CALL                             R1 2 0
-       86 RETURN                           R0 0
+       66 NEWTABLE                         R4 0 4
+       68 GETIMPORT                        R5 K21 [Enum.TelemetryStandardizedField.AddPlaceId]
+       70 GETIMPORT                        R6 K23 [Enum.TelemetryStandardizedField.AddUniverseId]
+       72 GETIMPORT                        R7 K25 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       74 GETIMPORT                        R8 K27 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       76 SETLIST                          R4 R5 4 [1]
+       78 SETTABLEKS                       R4 R3 K8 ["standardizedFields"]
+       80 CALL                             R1 2 0
+       81 RETURN                           R0 0
 
-PROTO_54:
+PROTO_55:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantGen3DAssetPublishTracking"]
         3 JUMPIF                           R1 ; [+1]
@@ -2425,23 +2297,17 @@ PROTO_54:
        46 CALL                             R6 2 1
        47 MOVE                             R4 R6
        48 SETTABLEKS                       R4 R3 K2 ["customFields"]
-       50 NEWTABLE                         R4 0 0
-       52 GETUPVAL                         R5 7
-       53 GETTABLEKS                       R5 R5 K15 ["StandardizedFields"]
-       55 LOADNIL                          R6
-       56 LOADNIL                          R7
-       57 FORGPREP                         R5
-       58 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       60 MOVE                             R11 R4
-       61 MOVE                             R12 R9
-       62 GETIMPORT                        R10 K18 [table.insert]
-       64 CALL                             R10 2 0
-       65 FORGLOOP                         R5 2 ; [-8]
-       67 SETTABLEKS                       R4 R3 K7 ["standardizedFields"]
-       69 CALL                             R1 2 0
-       70 RETURN                           R0 0
+       50 NEWTABLE                         R4 0 4
+       52 GETIMPORT                        R5 K18 [Enum.TelemetryStandardizedField.AddPlaceId]
+       54 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddUniverseId]
+       56 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       58 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       60 SETLIST                          R4 R5 4 [1]
+       62 SETTABLEKS                       R4 R3 K7 ["standardizedFields"]
+       64 CALL                             R1 2 0
+       65 RETURN                           R0 0
 
-PROTO_55:
+PROTO_56:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -2504,23 +2370,17 @@ PROTO_55:
       101 CALL                             R6 2 1
       102 MOVE                             R4 R6
       103 SETTABLEKS                       R4 R3 K1 ["customFields"]
-      105 NEWTABLE                         R4 0 0
-      107 GETUPVAL                         R5 6
-      108 GETTABLEKS                       R5 R5 K26 ["StandardizedFields"]
-      110 LOADNIL                          R6
-      111 LOADNIL                          R7
-      112 FORGPREP                         R5
-      113 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-      115 MOVE                             R11 R4
-      116 MOVE                             R12 R9
-      117 GETIMPORT                        R10 K29 [table.insert]
-      119 CALL                             R10 2 0
-      120 FORGLOOP                         R5 2 ; [-8]
-      122 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
-      124 CALL                             R1 2 0
-      125 RETURN                           R0 0
+      105 NEWTABLE                         R4 0 4
+      107 GETIMPORT                        R5 K29 [Enum.TelemetryStandardizedField.AddPlaceId]
+      109 GETIMPORT                        R6 K31 [Enum.TelemetryStandardizedField.AddUniverseId]
+      111 GETIMPORT                        R7 K33 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      113 GETIMPORT                        R8 K35 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      115 SETLIST                          R4 R5 4 [1]
+      117 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
+      119 CALL                             R1 2 0
+      120 RETURN                           R0 0
 
-PROTO_56:
+PROTO_57:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -2582,23 +2442,17 @@ PROTO_56:
        86 CALL                             R6 2 1
        87 MOVE                             R4 R6
        88 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       90 NEWTABLE                         R4 0 0
-       92 GETUPVAL                         R5 7
-       93 GETTABLEKS                       R5 R5 K20 ["StandardizedFields"]
-       95 LOADNIL                          R6
-       96 LOADNIL                          R7
-       97 FORGPREP                         R5
-       98 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-      100 MOVE                             R11 R4
-      101 MOVE                             R12 R9
-      102 GETIMPORT                        R10 K23 [table.insert]
-      104 CALL                             R10 2 0
-      105 FORGLOOP                         R5 2 ; [-8]
-      107 SETTABLEKS                       R4 R3 K8 ["standardizedFields"]
-      109 CALL                             R1 2 0
-      110 RETURN                           R0 0
+       90 NEWTABLE                         R4 0 4
+       92 GETIMPORT                        R5 K23 [Enum.TelemetryStandardizedField.AddPlaceId]
+       94 GETIMPORT                        R6 K25 [Enum.TelemetryStandardizedField.AddUniverseId]
+       96 GETIMPORT                        R7 K27 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       98 GETIMPORT                        R8 K29 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      100 SETLIST                          R4 R5 4 [1]
+      102 SETTABLEKS                       R4 R3 K8 ["standardizedFields"]
+      104 CALL                             R1 2 0
+      105 RETURN                           R0 0
 
-PROTO_57:
+PROTO_58:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -2726,23 +2580,76 @@ PROTO_57:
       192 CALL                             R6 2 1
       193 MOVE                             R4 R6
       194 SETTABLEKS                       R4 R3 K1 ["customFields"]
-      196 NEWTABLE                         R4 0 0
-      198 GETUPVAL                         R5 7
-      199 GETTABLEKS                       R5 R5 K37 ["StandardizedFields"]
-      201 LOADNIL                          R6
-      202 LOADNIL                          R7
-      203 FORGPREP                         R5
-      204 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-      206 MOVE                             R11 R4
-      207 MOVE                             R12 R9
-      208 GETIMPORT                        R10 K40 [table.insert]
-      210 CALL                             R10 2 0
-      211 FORGLOOP                         R5 2 ; [-8]
-      213 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
-      215 CALL                             R1 2 0
-      216 RETURN                           R0 0
+      196 NEWTABLE                         R4 0 4
+      198 GETIMPORT                        R5 K40 [Enum.TelemetryStandardizedField.AddPlaceId]
+      200 GETIMPORT                        R6 K42 [Enum.TelemetryStandardizedField.AddUniverseId]
+      202 GETIMPORT                        R7 K44 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+      204 GETIMPORT                        R8 K46 [Enum.TelemetryStandardizedField.AddSessionInfo]
+      206 SETLIST                          R4 R5 4 [1]
+      208 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
+      210 CALL                             R1 2 0
+      211 RETURN                           R0 0
 
-PROTO_58:
+PROTO_59:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
+        3 GETUPVAL                         R2 1
+        4 LOADN                            R3 1
+        5 DUPTABLE                         R4 K2 [{"customFields"}]
+        6 GETUPVAL                         R5 2
+        7 DUPTABLE                         R6 K6 [{"entryPoint", "success", "failureReason"}]
+        8 GETTABLEKS                       R7 R0 K3 ["entryPoint"]
+       10 SETTABLEKS                       R7 R6 K3 ["entryPoint"]
+       12 GETTABLEKS                       R7 R0 K4 ["success"]
+       14 SETTABLEKS                       R7 R6 K4 ["success"]
+       16 GETTABLEKS                       R7 R0 K5 ["failureReason"]
+       18 SETTABLEKS                       R7 R6 K5 ["failureReason"]
+       20 CALL                             R5 1 1
+       21 SETTABLEKS                       R5 R4 K1 ["customFields"]
+       23 CALL                             R1 3 0
+       24 GETUPVAL                         R1 0
+       25 GETTABLEKS                       R1 R1 K7 ["logEvent"]
+       27 GETUPVAL                         R2 3
+       28 DUPTABLE                         R3 K9 [{"customFields", "standardizedFields"}]
+       29 DUPTABLE                         R5 K15 [{"requestId", "entryPoint", "success", "failureReason", "durationMilliseconds", "fileSizeBytes", "published", "cancelled"}]
+       30 GETTABLEKS                       R6 R0 K10 ["requestId"]
+       32 SETTABLEKS                       R6 R5 K10 ["requestId"]
+       34 GETTABLEKS                       R6 R0 K3 ["entryPoint"]
+       36 SETTABLEKS                       R6 R5 K3 ["entryPoint"]
+       38 GETTABLEKS                       R6 R0 K4 ["success"]
+       40 SETTABLEKS                       R6 R5 K4 ["success"]
+       42 GETTABLEKS                       R6 R0 K5 ["failureReason"]
+       44 SETTABLEKS                       R6 R5 K5 ["failureReason"]
+       46 GETTABLEKS                       R6 R0 K11 ["durationMilliseconds"]
+       48 SETTABLEKS                       R6 R5 K11 ["durationMilliseconds"]
+       50 GETTABLEKS                       R6 R0 K12 ["fileSizeBytes"]
+       52 SETTABLEKS                       R6 R5 K12 ["fileSizeBytes"]
+       54 GETTABLEKS                       R6 R0 K13 ["published"]
+       56 SETTABLEKS                       R6 R5 K13 ["published"]
+       58 GETTABLEKS                       R6 R0 K14 ["cancelled"]
+       60 SETTABLEKS                       R6 R5 K14 ["cancelled"]
+       62 GETUPVAL                         R6 4
+       63 GETTABLEKS                       R6 R6 K16 ["assign"]
+       65 MOVE                             R7 R5
+       66 DUPTABLE                         R8 K18 [{"timestampMilliseconds"}]
+       67 GETUPVAL                         R9 5
+       68 GETTABLEKS                       R9 R9 K19 ["getTimestampMilliseconds"]
+       70 CALL                             R9 0 1
+       71 SETTABLEKS                       R9 R8 K17 ["timestampMilliseconds"]
+       73 CALL                             R6 2 1
+       74 MOVE                             R4 R6
+       75 SETTABLEKS                       R4 R3 K1 ["customFields"]
+       77 NEWTABLE                         R4 0 4
+       79 GETIMPORT                        R5 K23 [Enum.TelemetryStandardizedField.AddPlaceId]
+       81 GETIMPORT                        R6 K25 [Enum.TelemetryStandardizedField.AddUniverseId]
+       83 GETIMPORT                        R7 K27 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       85 GETIMPORT                        R8 K29 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       87 SETLIST                          R4 R5 4 [1]
+       89 SETTABLEKS                       R4 R3 K8 ["standardizedFields"]
+       91 CALL                             R1 2 0
+       92 RETURN                           R0 0
+
+PROTO_60:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -2757,23 +2664,17 @@ PROTO_58:
        14 SETTABLEKS                       R7 R6 K5 ["timestampMilliseconds"]
        16 CALL                             R4 2 1
        17 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       19 NEWTABLE                         R4 0 0
-       21 GETUPVAL                         R5 4
-       22 GETTABLEKS                       R5 R5 K8 ["StandardizedFields"]
-       24 LOADNIL                          R6
-       25 LOADNIL                          R7
-       26 FORGPREP                         R5
-       27 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       29 MOVE                             R11 R4
-       30 MOVE                             R12 R9
-       31 GETIMPORT                        R10 K11 [table.insert]
-       33 CALL                             R10 2 0
-       34 FORGLOOP                         R5 2 ; [-8]
-       36 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       38 CALL                             R1 2 0
-       39 RETURN                           R0 0
+       19 NEWTABLE                         R4 0 4
+       21 GETIMPORT                        R5 K11 [Enum.TelemetryStandardizedField.AddPlaceId]
+       23 GETIMPORT                        R6 K13 [Enum.TelemetryStandardizedField.AddUniverseId]
+       25 GETIMPORT                        R7 K15 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       27 GETIMPORT                        R8 K17 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       29 SETLIST                          R4 R5 4 [1]
+       31 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       33 CALL                             R1 2 0
+       34 RETURN                           R0 0
 
-PROTO_59:
+PROTO_61:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -2800,100 +2701,82 @@ PROTO_59:
        30 SETTABLEKS                       R7 R6 K9 ["timestampMilliseconds"]
        32 CALL                             R4 2 1
        33 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       35 NEWTABLE                         R4 0 0
-       37 GETUPVAL                         R5 6
-       38 GETTABLEKS                       R5 R5 K12 ["StandardizedFields"]
-       40 LOADNIL                          R6
-       41 LOADNIL                          R7
-       42 FORGPREP                         R5
-       43 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       45 MOVE                             R11 R4
-       46 MOVE                             R12 R9
-       47 GETIMPORT                        R10 K15 [table.insert]
-       49 CALL                             R10 2 0
-       50 FORGLOOP                         R5 2 ; [-8]
-       52 SETTABLEKS                       R4 R3 K6 ["standardizedFields"]
-       54 CALL                             R1 2 0
-       55 RETURN                           R0 0
-
-PROTO_60:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
-        3 GETUPVAL                         R2 1
-        4 DUPTABLE                         R3 K3 [{"customFields", "standardizedFields"}]
-        5 GETUPVAL                         R4 2
-        6 GETTABLEKS                       R4 R4 K4 ["assign"]
-        8 MOVE                             R5 R0
-        9 DUPTABLE                         R6 K6 [{"timestampMilliseconds"}]
-       10 GETUPVAL                         R7 3
-       11 GETTABLEKS                       R7 R7 K7 ["getTimestampMilliseconds"]
-       13 CALL                             R7 0 1
-       14 SETTABLEKS                       R7 R6 K5 ["timestampMilliseconds"]
-       16 CALL                             R4 2 1
-       17 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       19 NEWTABLE                         R4 0 0
-       21 GETUPVAL                         R5 4
-       22 GETTABLEKS                       R5 R5 K8 ["StandardizedFields"]
-       24 LOADNIL                          R6
-       25 LOADNIL                          R7
-       26 FORGPREP                         R5
-       27 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       29 MOVE                             R11 R4
-       30 MOVE                             R12 R9
-       31 GETIMPORT                        R10 K11 [table.insert]
-       33 CALL                             R10 2 0
-       34 FORGLOOP                         R5 2 ; [-8]
-       36 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       38 CALL                             R1 2 0
-       39 RETURN                           R0 0
-
-PROTO_61:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
-        3 GETUPVAL                         R2 1
-        4 DUPTABLE                         R3 K3 [{"customFields", "standardizedFields"}]
-        5 GETUPVAL                         R4 2
-        6 GETTABLEKS                       R4 R4 K4 ["assign"]
-        8 MOVE                             R5 R0
-        9 DUPTABLE                         R6 K6 [{"timestampMilliseconds"}]
-       10 GETUPVAL                         R7 3
-       11 GETTABLEKS                       R7 R7 K7 ["getTimestampMilliseconds"]
-       13 CALL                             R7 0 1
-       14 SETTABLEKS                       R7 R6 K5 ["timestampMilliseconds"]
-       16 CALL                             R4 2 1
-       17 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       19 NEWTABLE                         R4 0 0
-       21 GETUPVAL                         R5 4
-       22 GETTABLEKS                       R5 R5 K8 ["StandardizedFields"]
-       24 LOADNIL                          R6
-       25 LOADNIL                          R7
-       26 FORGPREP                         R5
-       27 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       29 MOVE                             R11 R4
-       30 MOVE                             R12 R9
-       31 GETIMPORT                        R10 K11 [table.insert]
-       33 CALL                             R10 2 0
-       34 FORGLOOP                         R5 2 ; [-8]
-       36 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       38 CALL                             R1 2 0
-       39 GETUPVAL                         R1 0
-       40 GETTABLEKS                       R1 R1 K12 ["logCounter"]
-       42 GETUPVAL                         R2 5
-       43 LOADN                            R3 1
-       44 DUPTABLE                         R4 K13 [{"customFields"}]
-       45 GETUPVAL                         R5 6
-       46 NEWTABLE                         R6 0 0
-       48 CALL                             R5 1 1
-       49 SETTABLEKS                       R5 R4 K1 ["customFields"]
-       51 CALL                             R1 3 0
-       52 RETURN                           R0 0
+       35 NEWTABLE                         R4 0 4
+       37 GETIMPORT                        R5 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       39 GETIMPORT                        R6 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       41 GETIMPORT                        R7 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       43 GETIMPORT                        R8 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       45 SETLIST                          R4 R5 4 [1]
+       47 SETTABLEKS                       R4 R3 K6 ["standardizedFields"]
+       49 CALL                             R1 2 0
+       50 RETURN                           R0 0
 
 PROTO_62:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
         4 DUPTABLE                         R3 K3 [{"customFields", "standardizedFields"}]
-        5 DUPTABLE                         R5 K6 [{"outcome", "errorMessage"}]
+        5 GETUPVAL                         R4 2
+        6 GETTABLEKS                       R4 R4 K4 ["assign"]
+        8 MOVE                             R5 R0
+        9 DUPTABLE                         R6 K6 [{"timestampMilliseconds"}]
+       10 GETUPVAL                         R7 3
+       11 GETTABLEKS                       R7 R7 K7 ["getTimestampMilliseconds"]
+       13 CALL                             R7 0 1
+       14 SETTABLEKS                       R7 R6 K5 ["timestampMilliseconds"]
+       16 CALL                             R4 2 1
+       17 SETTABLEKS                       R4 R3 K1 ["customFields"]
+       19 NEWTABLE                         R4 0 4
+       21 GETIMPORT                        R5 K11 [Enum.TelemetryStandardizedField.AddPlaceId]
+       23 GETIMPORT                        R6 K13 [Enum.TelemetryStandardizedField.AddUniverseId]
+       25 GETIMPORT                        R7 K15 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       27 GETIMPORT                        R8 K17 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       29 SETLIST                          R4 R5 4 [1]
+       31 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       33 CALL                             R1 2 0
+       34 RETURN                           R0 0
+
+PROTO_63:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
+        3 GETUPVAL                         R2 1
+        4 DUPTABLE                         R3 K3 [{"customFields", "standardizedFields"}]
+        5 GETUPVAL                         R4 2
+        6 GETTABLEKS                       R4 R4 K4 ["assign"]
+        8 MOVE                             R5 R0
+        9 DUPTABLE                         R6 K6 [{"timestampMilliseconds"}]
+       10 GETUPVAL                         R7 3
+       11 GETTABLEKS                       R7 R7 K7 ["getTimestampMilliseconds"]
+       13 CALL                             R7 0 1
+       14 SETTABLEKS                       R7 R6 K5 ["timestampMilliseconds"]
+       16 CALL                             R4 2 1
+       17 SETTABLEKS                       R4 R3 K1 ["customFields"]
+       19 NEWTABLE                         R4 0 4
+       21 GETIMPORT                        R5 K11 [Enum.TelemetryStandardizedField.AddPlaceId]
+       23 GETIMPORT                        R6 K13 [Enum.TelemetryStandardizedField.AddUniverseId]
+       25 GETIMPORT                        R7 K15 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       27 GETIMPORT                        R8 K17 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       29 SETLIST                          R4 R5 4 [1]
+       31 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       33 CALL                             R1 2 0
+       34 GETUPVAL                         R1 0
+       35 GETTABLEKS                       R1 R1 K18 ["logCounter"]
+       37 GETUPVAL                         R2 4
+       38 LOADN                            R3 1
+       39 DUPTABLE                         R4 K19 [{"customFields"}]
+       40 GETUPVAL                         R5 5
+       41 NEWTABLE                         R6 0 0
+       43 CALL                             R5 1 1
+       44 SETTABLEKS                       R5 R4 K1 ["customFields"]
+       46 CALL                             R1 3 0
+       47 RETURN                           R0 0
+
+PROTO_64:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
+        3 GETUPVAL                         R2 1
+        4 DUPTABLE                         R3 K3 [{"customFields", "standardizedFields"}]
+        5 DUPTABLE                         R5 K9 [{"outcome", "errorMessage", "source", "copiesDiffer", "fallbackUsed"}]
         6 GETTABLEKS                       R6 R0 K4 ["outcome"]
         8 SETTABLEKS                       R6 R5 K4 ["outcome"]
        10 GETTABLEKS                       R7 R0 K5 ["errorMessage"]
@@ -2910,49 +2793,67 @@ PROTO_62:
        24 LOADN                            R10 500
        25 CALL                             R8 2 1
        26 MOVE                             R9 R8
-       27 LOADK                            R10 K7 ["..."]
+       27 LOADK                            R10 K10 ["..."]
        28 CONCAT                           R6 R9 R10
        29 SETTABLEKS                       R6 R5 K5 ["errorMessage"]
-       31 GETUPVAL                         R6 3
-       32 GETTABLEKS                       R6 R6 K8 ["assign"]
-       34 MOVE                             R7 R5
-       35 DUPTABLE                         R8 K10 [{"timestampMilliseconds"}]
-       36 GETUPVAL                         R9 4
-       37 GETTABLEKS                       R9 R9 K11 ["getTimestampMilliseconds"]
-       39 CALL                             R9 0 1
-       40 SETTABLEKS                       R9 R8 K9 ["timestampMilliseconds"]
-       42 CALL                             R6 2 1
-       43 MOVE                             R4 R6
-       44 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       46 NEWTABLE                         R4 0 0
-       48 GETUPVAL                         R5 5
-       49 GETTABLEKS                       R5 R5 K12 ["StandardizedFields"]
-       51 LOADNIL                          R6
-       52 LOADNIL                          R7
-       53 FORGPREP                         R5
-       54 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       56 MOVE                             R11 R4
-       57 MOVE                             R12 R9
-       58 GETIMPORT                        R10 K15 [table.insert]
-       60 CALL                             R10 2 0
-       61 FORGLOOP                         R5 2 ; [-8]
-       63 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       65 CALL                             R1 2 0
-       66 GETUPVAL                         R1 0
-       67 GETTABLEKS                       R1 R1 K16 ["logCounter"]
-       69 GETUPVAL                         R2 6
-       70 LOADN                            R3 1
-       71 DUPTABLE                         R4 K17 [{"customFields"}]
-       72 GETUPVAL                         R5 7
-       73 DUPTABLE                         R6 K18 [{"outcome"}]
-       74 GETTABLEKS                       R7 R0 K4 ["outcome"]
-       76 SETTABLEKS                       R7 R6 K4 ["outcome"]
-       78 CALL                             R5 1 1
-       79 SETTABLEKS                       R5 R4 K1 ["customFields"]
-       81 CALL                             R1 3 0
-       82 RETURN                           R0 0
+       31 GETTABLEKS                       R6 R0 K6 ["source"]
+       33 SETTABLEKS                       R6 R5 K6 ["source"]
+       35 GETTABLEKS                       R6 R0 K7 ["copiesDiffer"]
+       37 SETTABLEKS                       R6 R5 K7 ["copiesDiffer"]
+       39 GETTABLEKS                       R6 R0 K8 ["fallbackUsed"]
+       41 SETTABLEKS                       R6 R5 K8 ["fallbackUsed"]
+       43 GETUPVAL                         R6 3
+       44 GETTABLEKS                       R6 R6 K11 ["assign"]
+       46 MOVE                             R7 R5
+       47 DUPTABLE                         R8 K13 [{"timestampMilliseconds"}]
+       48 GETUPVAL                         R9 4
+       49 GETTABLEKS                       R9 R9 K14 ["getTimestampMilliseconds"]
+       51 CALL                             R9 0 1
+       52 SETTABLEKS                       R9 R8 K12 ["timestampMilliseconds"]
+       54 CALL                             R6 2 1
+       55 MOVE                             R4 R6
+       56 SETTABLEKS                       R4 R3 K1 ["customFields"]
+       58 NEWTABLE                         R4 0 4
+       60 GETIMPORT                        R5 K18 [Enum.TelemetryStandardizedField.AddPlaceId]
+       62 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddUniverseId]
+       64 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       66 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       68 SETLIST                          R4 R5 4 [1]
+       70 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       72 CALL                             R1 2 0
+       73 GETUPVAL                         R1 0
+       74 GETTABLEKS                       R1 R1 K25 ["logCounter"]
+       76 GETUPVAL                         R2 5
+       77 LOADN                            R3 1
+       78 DUPTABLE                         R4 K26 [{"customFields"}]
+       79 GETUPVAL                         R5 6
+       80 GETUPVAL                         R7 7
+       81 GETTABLEKS                       R7 R7 K27 ["EngineFeatureAssistantMCPProxyTokenSharedReadEnabled"]
+       83 JUMPIFNOT                        R7 ; [+23]
+       84 DUPTABLE                         R6 K28 [{"outcome", "source", "fallbackUsed"}]
+       85 GETTABLEKS                       R7 R0 K4 ["outcome"]
+       87 SETTABLEKS                       R7 R6 K4 ["outcome"]
+       89 GETTABLEKS                       R8 R0 K6 ["source"]
+       91 ORK                              R7 R8 K29 ["unknown"]
+       92 SETTABLEKS                       R7 R6 K6 ["source"]
+       94 GETTABLEKS                       R9 R0 K8 ["fallbackUsed"]
+       96 JUMPIFEQKB                       R9 TRUE ; [+2]
+       98 LOADB                            R8 0 +1
+       99 LOADB                            R8 1
+      100 FASTCALL1                        TOSTRING R8 ; [+2]
+      101 GETIMPORT                        R7 K31 [tostring]
+      103 CALL                             R7 1 1
+      104 SETTABLEKS                       R7 R6 K8 ["fallbackUsed"]
+      106 JUMP                             ; [+5]
+      107 DUPTABLE                         R6 K32 [{"outcome"}]
+      108 GETTABLEKS                       R7 R0 K4 ["outcome"]
+      110 SETTABLEKS                       R7 R6 K4 ["outcome"]
+      112 CALL                             R5 1 1
+      113 SETTABLEKS                       R5 R4 K1 ["customFields"]
+      115 CALL                             R1 3 0
+      116 RETURN                           R0 0
 
-PROTO_63:
+PROTO_65:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -2973,38 +2874,32 @@ PROTO_63:
        25 CALL                             R6 2 1
        26 MOVE                             R4 R6
        27 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       29 NEWTABLE                         R4 0 0
-       31 GETUPVAL                         R5 4
-       32 GETTABLEKS                       R5 R5 K11 ["StandardizedFields"]
-       34 LOADNIL                          R6
-       35 LOADNIL                          R7
-       36 FORGPREP                         R5
-       37 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       39 MOVE                             R11 R4
-       40 MOVE                             R12 R9
-       41 GETIMPORT                        R10 K14 [table.insert]
-       43 CALL                             R10 2 0
-       44 FORGLOOP                         R5 2 ; [-8]
-       46 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       48 CALL                             R1 2 0
-       49 GETUPVAL                         R1 0
-       50 GETTABLEKS                       R1 R1 K15 ["logCounter"]
-       52 GETUPVAL                         R2 5
-       53 LOADN                            R3 1
-       54 DUPTABLE                         R4 K16 [{"customFields"}]
-       55 GETUPVAL                         R5 6
-       56 DUPTABLE                         R6 K17 [{"sendTokenEnabled"}]
-       57 GETTABLEKS                       R8 R0 K4 ["sendTokenEnabled"]
-       59 FASTCALL1                        TOSTRING R8 ; [+2]
-       60 GETIMPORT                        R7 K19 [tostring]
-       62 CALL                             R7 1 1
-       63 SETTABLEKS                       R7 R6 K4 ["sendTokenEnabled"]
-       65 CALL                             R5 1 1
-       66 SETTABLEKS                       R5 R4 K1 ["customFields"]
-       68 CALL                             R1 3 0
-       69 RETURN                           R0 0
+       29 NEWTABLE                         R4 0 4
+       31 GETIMPORT                        R5 K14 [Enum.TelemetryStandardizedField.AddPlaceId]
+       33 GETIMPORT                        R6 K16 [Enum.TelemetryStandardizedField.AddUniverseId]
+       35 GETIMPORT                        R7 K18 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       37 GETIMPORT                        R8 K20 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       39 SETLIST                          R4 R5 4 [1]
+       41 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       43 CALL                             R1 2 0
+       44 GETUPVAL                         R1 0
+       45 GETTABLEKS                       R1 R1 K21 ["logCounter"]
+       47 GETUPVAL                         R2 4
+       48 LOADN                            R3 1
+       49 DUPTABLE                         R4 K22 [{"customFields"}]
+       50 GETUPVAL                         R5 5
+       51 DUPTABLE                         R6 K23 [{"sendTokenEnabled"}]
+       52 GETTABLEKS                       R8 R0 K4 ["sendTokenEnabled"]
+       54 FASTCALL1                        TOSTRING R8 ; [+2]
+       55 GETIMPORT                        R7 K25 [tostring]
+       57 CALL                             R7 1 1
+       58 SETTABLEKS                       R7 R6 K4 ["sendTokenEnabled"]
+       60 CALL                             R5 1 1
+       61 SETTABLEKS                       R5 R4 K1 ["customFields"]
+       63 CALL                             R1 3 0
+       64 RETURN                           R0 0
 
-PROTO_64:
+PROTO_66:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -3053,23 +2948,17 @@ PROTO_64:
        73 GETUPVAL                         R3 5
        74 DUPTABLE                         R4 K23 [{"customFields", "standardizedFields"}]
        75 SETTABLEKS                       R1 R4 K1 ["customFields"]
-       77 NEWTABLE                         R5 0 0
-       79 GETUPVAL                         R6 6
-       80 GETTABLEKS                       R6 R6 K24 ["StandardizedFields"]
-       82 LOADNIL                          R7
-       83 LOADNIL                          R8
-       84 FORGPREP                         R6
-       85 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       87 MOVE                             R12 R5
-       88 MOVE                             R13 R10
-       89 GETIMPORT                        R11 K27 [table.insert]
-       91 CALL                             R11 2 0
-       92 FORGLOOP                         R6 2 ; [-8]
-       94 SETTABLEKS                       R5 R4 K22 ["standardizedFields"]
-       96 CALL                             R2 2 0
-       97 RETURN                           R0 0
+       77 NEWTABLE                         R5 0 4
+       79 GETIMPORT                        R6 K27 [Enum.TelemetryStandardizedField.AddPlaceId]
+       81 GETIMPORT                        R7 K29 [Enum.TelemetryStandardizedField.AddUniverseId]
+       83 GETIMPORT                        R8 K31 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       85 GETIMPORT                        R9 K33 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       87 SETLIST                          R5 R6 4 [1]
+       89 SETTABLEKS                       R5 R4 K22 ["standardizedFields"]
+       91 CALL                             R2 2 0
+       92 RETURN                           R0 0
 
-PROTO_65:
+PROTO_67:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -3116,23 +3005,17 @@ PROTO_65:
        69 GETUPVAL                         R3 5
        70 DUPTABLE                         R4 K22 [{"customFields", "standardizedFields"}]
        71 SETTABLEKS                       R1 R4 K1 ["customFields"]
-       73 NEWTABLE                         R5 0 0
-       75 GETUPVAL                         R6 6
-       76 GETTABLEKS                       R6 R6 K23 ["StandardizedFields"]
-       78 LOADNIL                          R7
-       79 LOADNIL                          R8
-       80 FORGPREP                         R6
-       81 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       83 MOVE                             R12 R5
-       84 MOVE                             R13 R10
-       85 GETIMPORT                        R11 K26 [table.insert]
-       87 CALL                             R11 2 0
-       88 FORGLOOP                         R6 2 ; [-8]
-       90 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
-       92 CALL                             R2 2 0
-       93 RETURN                           R0 0
+       73 NEWTABLE                         R5 0 4
+       75 GETIMPORT                        R6 K26 [Enum.TelemetryStandardizedField.AddPlaceId]
+       77 GETIMPORT                        R7 K28 [Enum.TelemetryStandardizedField.AddUniverseId]
+       79 GETIMPORT                        R8 K30 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       81 GETIMPORT                        R9 K32 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       83 SETLIST                          R5 R6 4 [1]
+       85 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
+       87 CALL                             R2 2 0
+       88 RETURN                           R0 0
 
-PROTO_66:
+PROTO_68:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["logCounter"]
         3 GETUPVAL                         R1 1
@@ -3140,7 +3023,7 @@ PROTO_66:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_67:
+PROTO_69:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3171,23 +3054,17 @@ PROTO_67:
        45 CALL                             R6 2 1
        46 MOVE                             R4 R6
        47 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       49 NEWTABLE                         R4 0 0
-       51 GETUPVAL                         R5 4
-       52 GETTABLEKS                       R5 R5 K16 ["StandardizedFields"]
-       54 LOADNIL                          R6
-       55 LOADNIL                          R7
-       56 FORGPREP                         R5
-       57 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       59 MOVE                             R11 R4
-       60 MOVE                             R12 R9
-       61 GETIMPORT                        R10 K19 [table.insert]
-       63 CALL                             R10 2 0
-       64 FORGLOOP                         R5 2 ; [-8]
-       66 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       68 CALL                             R1 2 0
-       69 RETURN                           R0 0
+       49 NEWTABLE                         R4 0 4
+       51 GETIMPORT                        R5 K19 [Enum.TelemetryStandardizedField.AddPlaceId]
+       53 GETIMPORT                        R6 K21 [Enum.TelemetryStandardizedField.AddUniverseId]
+       55 GETIMPORT                        R7 K23 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       57 GETIMPORT                        R8 K25 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       59 SETLIST                          R4 R5 4 [1]
+       61 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       63 CALL                             R1 2 0
+       64 RETURN                           R0 0
 
-PROTO_68:
+PROTO_70:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3214,23 +3091,17 @@ PROTO_68:
        37 CALL                             R6 2 1
        38 MOVE                             R4 R6
        39 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       41 NEWTABLE                         R4 0 0
-       43 GETUPVAL                         R5 4
-       44 GETTABLEKS                       R5 R5 K14 ["StandardizedFields"]
-       46 LOADNIL                          R6
-       47 LOADNIL                          R7
-       48 FORGPREP                         R5
-       49 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       51 MOVE                             R11 R4
-       52 MOVE                             R12 R9
-       53 GETIMPORT                        R10 K17 [table.insert]
-       55 CALL                             R10 2 0
-       56 FORGLOOP                         R5 2 ; [-8]
-       58 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       60 CALL                             R1 2 0
-       61 RETURN                           R0 0
+       41 NEWTABLE                         R4 0 4
+       43 GETIMPORT                        R5 K17 [Enum.TelemetryStandardizedField.AddPlaceId]
+       45 GETIMPORT                        R6 K19 [Enum.TelemetryStandardizedField.AddUniverseId]
+       47 GETIMPORT                        R7 K21 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       49 GETIMPORT                        R8 K23 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       51 SETLIST                          R4 R5 4 [1]
+       53 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       55 CALL                             R1 2 0
+       56 RETURN                           R0 0
 
-PROTO_69:
+PROTO_71:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3253,23 +3124,17 @@ PROTO_69:
        29 CALL                             R6 2 1
        30 MOVE                             R4 R6
        31 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       33 NEWTABLE                         R4 0 0
-       35 GETUPVAL                         R5 4
-       36 GETTABLEKS                       R5 R5 K12 ["StandardizedFields"]
-       38 LOADNIL                          R6
-       39 LOADNIL                          R7
-       40 FORGPREP                         R5
-       41 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       43 MOVE                             R11 R4
-       44 MOVE                             R12 R9
-       45 GETIMPORT                        R10 K15 [table.insert]
-       47 CALL                             R10 2 0
-       48 FORGLOOP                         R5 2 ; [-8]
-       50 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       52 CALL                             R1 2 0
-       53 RETURN                           R0 0
+       33 NEWTABLE                         R4 0 4
+       35 GETIMPORT                        R5 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       37 GETIMPORT                        R6 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       39 GETIMPORT                        R7 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       41 GETIMPORT                        R8 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       43 SETLIST                          R4 R5 4 [1]
+       45 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       47 CALL                             R1 2 0
+       48 RETURN                           R0 0
 
-PROTO_70:
+PROTO_72:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3292,23 +3157,17 @@ PROTO_70:
        29 CALL                             R6 2 1
        30 MOVE                             R4 R6
        31 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       33 NEWTABLE                         R4 0 0
-       35 GETUPVAL                         R5 4
-       36 GETTABLEKS                       R5 R5 K12 ["StandardizedFields"]
-       38 LOADNIL                          R6
-       39 LOADNIL                          R7
-       40 FORGPREP                         R5
-       41 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       43 MOVE                             R11 R4
-       44 MOVE                             R12 R9
-       45 GETIMPORT                        R10 K15 [table.insert]
-       47 CALL                             R10 2 0
-       48 FORGLOOP                         R5 2 ; [-8]
-       50 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       52 CALL                             R1 2 0
-       53 RETURN                           R0 0
+       33 NEWTABLE                         R4 0 4
+       35 GETIMPORT                        R5 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       37 GETIMPORT                        R6 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       39 GETIMPORT                        R7 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       41 GETIMPORT                        R8 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       43 SETLIST                          R4 R5 4 [1]
+       45 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       47 CALL                             R1 2 0
+       48 RETURN                           R0 0
 
-PROTO_71:
+PROTO_73:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3335,23 +3194,17 @@ PROTO_71:
        37 CALL                             R6 2 1
        38 MOVE                             R4 R6
        39 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       41 NEWTABLE                         R4 0 0
-       43 GETUPVAL                         R5 4
-       44 GETTABLEKS                       R5 R5 K14 ["StandardizedFields"]
-       46 LOADNIL                          R6
-       47 LOADNIL                          R7
-       48 FORGPREP                         R5
-       49 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       51 MOVE                             R11 R4
-       52 MOVE                             R12 R9
-       53 GETIMPORT                        R10 K17 [table.insert]
-       55 CALL                             R10 2 0
-       56 FORGLOOP                         R5 2 ; [-8]
-       58 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       60 CALL                             R1 2 0
-       61 RETURN                           R0 0
+       41 NEWTABLE                         R4 0 4
+       43 GETIMPORT                        R5 K17 [Enum.TelemetryStandardizedField.AddPlaceId]
+       45 GETIMPORT                        R6 K19 [Enum.TelemetryStandardizedField.AddUniverseId]
+       47 GETIMPORT                        R7 K21 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       49 GETIMPORT                        R8 K23 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       51 SETLIST                          R4 R5 4 [1]
+       53 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       55 CALL                             R1 2 0
+       56 RETURN                           R0 0
 
-PROTO_72:
+PROTO_74:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3372,23 +3225,17 @@ PROTO_72:
        25 CALL                             R6 2 1
        26 MOVE                             R4 R6
        27 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       29 NEWTABLE                         R4 0 0
-       31 GETUPVAL                         R5 4
-       32 GETTABLEKS                       R5 R5 K11 ["StandardizedFields"]
-       34 LOADNIL                          R6
-       35 LOADNIL                          R7
-       36 FORGPREP                         R5
-       37 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       39 MOVE                             R11 R4
-       40 MOVE                             R12 R9
-       41 GETIMPORT                        R10 K14 [table.insert]
-       43 CALL                             R10 2 0
-       44 FORGLOOP                         R5 2 ; [-8]
-       46 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       48 CALL                             R1 2 0
-       49 RETURN                           R0 0
+       29 NEWTABLE                         R4 0 4
+       31 GETIMPORT                        R5 K14 [Enum.TelemetryStandardizedField.AddPlaceId]
+       33 GETIMPORT                        R6 K16 [Enum.TelemetryStandardizedField.AddUniverseId]
+       35 GETIMPORT                        R7 K18 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       37 GETIMPORT                        R8 K20 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       39 SETLIST                          R4 R5 4 [1]
+       41 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       43 CALL                             R1 2 0
+       44 RETURN                           R0 0
 
-PROTO_73:
+PROTO_75:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3431,7 +3278,7 @@ PROTO_73:
        58 CALL                             R1 3 0
        59 RETURN                           R0 0
 
-PROTO_74:
+PROTO_76:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -3451,7 +3298,7 @@ PROTO_74:
        24 CALL                             R1 3 0
        25 RETURN                           R0 0
 
-PROTO_75:
+PROTO_77:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3476,23 +3323,17 @@ PROTO_75:
        33 CALL                             R6 2 1
        34 MOVE                             R4 R6
        35 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       37 NEWTABLE                         R4 0 0
-       39 GETUPVAL                         R5 4
-       40 GETTABLEKS                       R5 R5 K13 ["StandardizedFields"]
-       42 LOADNIL                          R6
-       43 LOADNIL                          R7
-       44 FORGPREP                         R5
-       45 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       47 MOVE                             R11 R4
-       48 MOVE                             R12 R9
-       49 GETIMPORT                        R10 K16 [table.insert]
-       51 CALL                             R10 2 0
-       52 FORGLOOP                         R5 2 ; [-8]
-       54 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       56 CALL                             R1 2 0
-       57 RETURN                           R0 0
+       37 NEWTABLE                         R4 0 4
+       39 GETIMPORT                        R5 K16 [Enum.TelemetryStandardizedField.AddPlaceId]
+       41 GETIMPORT                        R6 K18 [Enum.TelemetryStandardizedField.AddUniverseId]
+       43 GETIMPORT                        R7 K20 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       45 GETIMPORT                        R8 K22 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       47 SETLIST                          R4 R5 4 [1]
+       49 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       51 CALL                             R1 2 0
+       52 RETURN                           R0 0
 
-PROTO_76:
+PROTO_78:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -3523,23 +3364,17 @@ PROTO_76:
        38 CALL                             R6 2 1
        39 MOVE                             R4 R6
        40 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       42 NEWTABLE                         R4 0 0
-       44 GETUPVAL                         R5 6
-       45 GETTABLEKS                       R5 R5 K13 ["StandardizedFields"]
-       47 LOADNIL                          R6
-       48 LOADNIL                          R7
-       49 FORGPREP                         R5
-       50 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       52 MOVE                             R11 R4
-       53 MOVE                             R12 R9
-       54 GETIMPORT                        R10 K16 [table.insert]
-       56 CALL                             R10 2 0
-       57 FORGLOOP                         R5 2 ; [-8]
-       59 SETTABLEKS                       R4 R3 K4 ["standardizedFields"]
-       61 CALL                             R1 2 0
-       62 RETURN                           R0 0
+       42 NEWTABLE                         R4 0 4
+       44 GETIMPORT                        R5 K16 [Enum.TelemetryStandardizedField.AddPlaceId]
+       46 GETIMPORT                        R6 K18 [Enum.TelemetryStandardizedField.AddUniverseId]
+       48 GETIMPORT                        R7 K20 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       50 GETIMPORT                        R8 K22 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       52 SETLIST                          R4 R5 4 [1]
+       54 SETTABLEKS                       R4 R3 K4 ["standardizedFields"]
+       56 CALL                             R1 2 0
+       57 RETURN                           R0 0
 
-PROTO_77:
+PROTO_79:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logCounter"]
         3 GETUPVAL                         R2 1
@@ -3588,23 +3423,17 @@ PROTO_77:
        74 CALL                             R6 2 1
        75 MOVE                             R4 R6
        76 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       78 NEWTABLE                         R4 0 0
-       80 GETUPVAL                         R5 6
-       81 GETTABLEKS                       R5 R5 K23 ["StandardizedFields"]
-       83 LOADNIL                          R6
-       84 LOADNIL                          R7
-       85 FORGPREP                         R5
-       86 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       88 MOVE                             R11 R4
-       89 MOVE                             R12 R9
-       90 GETIMPORT                        R10 K26 [table.insert]
-       92 CALL                             R10 2 0
-       93 FORGLOOP                         R5 2 ; [-8]
-       95 SETTABLEKS                       R4 R3 K4 ["standardizedFields"]
-       97 CALL                             R1 2 0
-       98 RETURN                           R0 0
+       78 NEWTABLE                         R4 0 4
+       80 GETIMPORT                        R5 K26 [Enum.TelemetryStandardizedField.AddPlaceId]
+       82 GETIMPORT                        R6 K28 [Enum.TelemetryStandardizedField.AddUniverseId]
+       84 GETIMPORT                        R7 K30 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       86 GETIMPORT                        R8 K32 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       88 SETLIST                          R4 R5 4 [1]
+       90 SETTABLEKS                       R4 R3 K4 ["standardizedFields"]
+       92 CALL                             R1 2 0
+       93 RETURN                           R0 0
 
-PROTO_78:
+PROTO_80:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logEvent"]
         3 GETUPVAL                         R2 1
@@ -3634,23 +3463,17 @@ PROTO_78:
        42 CALL                             R6 2 1
        43 MOVE                             R4 R6
        44 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       46 NEWTABLE                         R4 0 0
-       48 GETUPVAL                         R5 4
-       49 GETTABLEKS                       R5 R5 K15 ["StandardizedFields"]
-       51 LOADNIL                          R6
-       52 LOADNIL                          R7
-       53 FORGPREP                         R5
-       54 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       56 MOVE                             R11 R4
-       57 MOVE                             R12 R9
-       58 GETIMPORT                        R10 K18 [table.insert]
-       60 CALL                             R10 2 0
-       61 FORGLOOP                         R5 2 ; [-8]
-       63 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
-       65 CALL                             R1 2 0
-       66 RETURN                           R0 0
+       46 NEWTABLE                         R4 0 4
+       48 GETIMPORT                        R5 K18 [Enum.TelemetryStandardizedField.AddPlaceId]
+       50 GETIMPORT                        R6 K20 [Enum.TelemetryStandardizedField.AddUniverseId]
+       52 GETIMPORT                        R7 K22 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       54 GETIMPORT                        R8 K24 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       56 SETLIST                          R4 R5 4 [1]
+       58 SETTABLEKS                       R4 R3 K2 ["standardizedFields"]
+       60 CALL                             R1 2 0
+       61 RETURN                           R0 0
 
-PROTO_79:
+PROTO_81:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["redact"]
         3 GETTABLEKS                       R2 R0 K1 ["feedback"]
@@ -3678,23 +3501,17 @@ PROTO_79:
        36 CALL                             R7 2 1
        37 MOVE                             R5 R7
        38 SETTABLEKS                       R5 R4 K3 ["customFields"]
-       40 NEWTABLE                         R5 0 0
-       42 GETUPVAL                         R6 5
-       43 GETTABLEKS                       R6 R6 K14 ["StandardizedFields"]
-       45 LOADNIL                          R7
-       46 LOADNIL                          R8
-       47 FORGPREP                         R6
-       48 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       50 MOVE                             R12 R5
-       51 MOVE                             R13 R10
-       52 GETIMPORT                        R11 K17 [table.insert]
-       54 CALL                             R11 2 0
-       55 FORGLOOP                         R6 2 ; [-8]
-       57 SETTABLEKS                       R5 R4 K4 ["standardizedFields"]
-       59 CALL                             R2 2 0
-       60 RETURN                           R0 0
+       40 NEWTABLE                         R5 0 4
+       42 GETIMPORT                        R6 K17 [Enum.TelemetryStandardizedField.AddPlaceId]
+       44 GETIMPORT                        R7 K19 [Enum.TelemetryStandardizedField.AddUniverseId]
+       46 GETIMPORT                        R8 K21 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       48 GETIMPORT                        R9 K23 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       50 SETLIST                          R5 R6 4 [1]
+       52 SETTABLEKS                       R5 R4 K4 ["standardizedFields"]
+       54 CALL                             R2 2 0
+       55 RETURN                           R0 0
 
-PROTO_80:
+PROTO_82:
         0 GETTABLEKS                       R1 R0 K0 ["thinkingText"]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K1 ["logEvent"]
@@ -3730,23 +3547,17 @@ PROTO_80:
        51 CALL                             R7 2 1
        52 MOVE                             R5 R7
        53 SETTABLEKS                       R5 R4 K2 ["customFields"]
-       55 NEWTABLE                         R5 0 0
-       57 GETUPVAL                         R6 4
-       58 GETTABLEKS                       R6 R6 K19 ["StandardizedFields"]
-       60 LOADNIL                          R7
-       61 LOADNIL                          R8
-       62 FORGPREP                         R6
-       63 FASTCALL2                        TABLE_INSERT R5 R10 ; [+5]
-       65 MOVE                             R12 R5
-       66 MOVE                             R13 R10
-       67 GETIMPORT                        R11 K22 [table.insert]
-       69 CALL                             R11 2 0
-       70 FORGLOOP                         R6 2 ; [-8]
-       72 SETTABLEKS                       R5 R4 K3 ["standardizedFields"]
-       74 CALL                             R2 2 0
-       75 RETURN                           R0 0
+       55 NEWTABLE                         R5 0 4
+       57 GETIMPORT                        R6 K22 [Enum.TelemetryStandardizedField.AddPlaceId]
+       59 GETIMPORT                        R7 K24 [Enum.TelemetryStandardizedField.AddUniverseId]
+       61 GETIMPORT                        R8 K26 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       63 GETIMPORT                        R9 K28 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       65 SETLIST                          R5 R6 4 [1]
+       67 SETTABLEKS                       R5 R4 K3 ["standardizedFields"]
+       69 CALL                             R2 2 0
+       70 RETURN                           R0 0
 
-PROTO_81:
+PROTO_83:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["logStat"]
         3 GETUPVAL                         R2 1
@@ -3784,7 +3595,7 @@ PROTO_81:
        50 CALL                             R2 3 0
        51 RETURN                           R0 0
 
-PROTO_82:
+PROTO_84:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -3796,496 +3607,460 @@ PROTO_82:
         8 CAPTURE                          UPVAL U7
         9 CAPTURE                          UPVAL U8
        10 CAPTURE                          UPVAL U9
-       11 CAPTURE                          UPVAL U10
-       12 CAPTURE                          VAL R0
-       13 DUPCLOSURE                       R2 K0 [PROTO_23]
-       14 CAPTURE                          UPVAL U0
-       15 CAPTURE                          UPVAL U1
-       16 CAPTURE                          UPVAL U7
-       17 CAPTURE                          UPVAL U8
-       18 CAPTURE                          UPVAL U4
-       19 CAPTURE                          UPVAL U9
-       20 CAPTURE                          UPVAL U10
-       21 DUPCLOSURE                       R3 K1 [PROTO_24]
-       22 CAPTURE                          UPVAL U7
-       23 CAPTURE                          UPVAL U8
-       24 CAPTURE                          UPVAL U4
-       25 CAPTURE                          UPVAL U11
-       26 CAPTURE                          UPVAL U10
-       27 DUPCLOSURE                       R4 K2 [PROTO_25]
-       28 CAPTURE                          UPVAL U4
-       29 CAPTURE                          UPVAL U12
-       30 CAPTURE                          UPVAL U6
-       31 CAPTURE                          UPVAL U7
-       32 CAPTURE                          UPVAL U8
+       11 CAPTURE                          VAL R0
+       12 DUPCLOSURE                       R2 K0 [PROTO_23]
+       13 CAPTURE                          UPVAL U0
+       14 CAPTURE                          UPVAL U1
+       15 CAPTURE                          UPVAL U7
+       16 CAPTURE                          UPVAL U8
+       17 CAPTURE                          UPVAL U4
+       18 CAPTURE                          UPVAL U9
+       19 DUPCLOSURE                       R3 K1 [PROTO_24]
+       20 CAPTURE                          UPVAL U7
+       21 CAPTURE                          UPVAL U8
+       22 CAPTURE                          UPVAL U4
+       23 CAPTURE                          UPVAL U10
+       24 DUPCLOSURE                       R4 K2 [PROTO_25]
+       25 CAPTURE                          UPVAL U4
+       26 CAPTURE                          UPVAL U11
+       27 CAPTURE                          UPVAL U6
+       28 CAPTURE                          UPVAL U7
+       29 CAPTURE                          UPVAL U8
+       30 CAPTURE                          UPVAL U12
+       31 NEWCLOSURE                       R5 P4
+       32 CAPTURE                          UPVAL U4
        33 CAPTURE                          UPVAL U13
-       34 CAPTURE                          UPVAL U10
-       35 NEWCLOSURE                       R5 P4
-       36 CAPTURE                          UPVAL U4
+       34 CAPTURE                          UPVAL U6
+       35 CAPTURE                          UPVAL U7
+       36 CAPTURE                          UPVAL U8
        37 CAPTURE                          UPVAL U14
-       38 CAPTURE                          UPVAL U6
-       39 CAPTURE                          UPVAL U7
-       40 CAPTURE                          UPVAL U8
+       38 CAPTURE                          VAL R0
+       39 NEWCLOSURE                       R6 P5
+       40 CAPTURE                          UPVAL U4
        41 CAPTURE                          UPVAL U15
-       42 CAPTURE                          UPVAL U10
-       43 CAPTURE                          VAL R0
-       44 NEWCLOSURE                       R6 P5
-       45 CAPTURE                          UPVAL U4
-       46 CAPTURE                          UPVAL U16
-       47 CAPTURE                          UPVAL U6
-       48 CAPTURE                          UPVAL U7
-       49 CAPTURE                          UPVAL U8
-       50 CAPTURE                          UPVAL U17
-       51 CAPTURE                          UPVAL U10
-       52 CAPTURE                          VAL R0
-       53 DUPCLOSURE                       R7 K3 [PROTO_28]
-       54 CAPTURE                          UPVAL U4
-       55 CAPTURE                          UPVAL U18
-       56 CAPTURE                          UPVAL U6
-       57 DUPCLOSURE                       R8 K4 [PROTO_29]
-       58 CAPTURE                          UPVAL U4
-       59 CAPTURE                          UPVAL U19
-       60 CAPTURE                          UPVAL U6
-       61 DUPCLOSURE                       R9 K5 [PROTO_30]
-       62 CAPTURE                          UPVAL U4
-       63 CAPTURE                          UPVAL U20
-       64 NEWCLOSURE                       R10 P9
-       65 CAPTURE                          UPVAL U7
-       66 CAPTURE                          UPVAL U8
-       67 CAPTURE                          UPVAL U4
-       68 CAPTURE                          UPVAL U21
-       69 CAPTURE                          UPVAL U10
-       70 CAPTURE                          VAL R0
-       71 DUPCLOSURE                       R11 K6 [PROTO_32]
-       72 CAPTURE                          UPVAL U7
-       73 CAPTURE                          UPVAL U8
+       42 CAPTURE                          UPVAL U6
+       43 CAPTURE                          UPVAL U7
+       44 CAPTURE                          UPVAL U8
+       45 CAPTURE                          UPVAL U16
+       46 CAPTURE                          VAL R0
+       47 DUPCLOSURE                       R7 K3 [PROTO_28]
+       48 CAPTURE                          UPVAL U4
+       49 CAPTURE                          UPVAL U17
+       50 CAPTURE                          UPVAL U6
+       51 DUPCLOSURE                       R8 K4 [PROTO_29]
+       52 CAPTURE                          UPVAL U4
+       53 CAPTURE                          UPVAL U18
+       54 CAPTURE                          UPVAL U6
+       55 DUPCLOSURE                       R9 K5 [PROTO_30]
+       56 CAPTURE                          UPVAL U4
+       57 CAPTURE                          UPVAL U19
+       58 CAPTURE                          UPVAL U6
+       59 DUPCLOSURE                       R10 K6 [PROTO_31]
+       60 CAPTURE                          UPVAL U4
+       61 CAPTURE                          UPVAL U20
+       62 NEWCLOSURE                       R11 P10
+       63 CAPTURE                          UPVAL U7
+       64 CAPTURE                          UPVAL U8
+       65 CAPTURE                          UPVAL U4
+       66 CAPTURE                          UPVAL U21
+       67 CAPTURE                          VAL R0
+       68 DUPCLOSURE                       R12 K7 [PROTO_33]
+       69 CAPTURE                          UPVAL U7
+       70 CAPTURE                          UPVAL U8
+       71 CAPTURE                          UPVAL U4
+       72 CAPTURE                          UPVAL U22
+       73 DUPCLOSURE                       R13 K8 [PROTO_34]
        74 CAPTURE                          UPVAL U4
-       75 CAPTURE                          UPVAL U22
-       76 CAPTURE                          UPVAL U10
-       77 DUPCLOSURE                       R12 K7 [PROTO_33]
-       78 CAPTURE                          UPVAL U4
-       79 CAPTURE                          UPVAL U23
-       80 CAPTURE                          UPVAL U6
-       81 CAPTURE                          UPVAL U0
-       82 CAPTURE                          UPVAL U1
-       83 CAPTURE                          UPVAL U7
-       84 CAPTURE                          UPVAL U8
-       85 CAPTURE                          UPVAL U24
-       86 CAPTURE                          UPVAL U25
-       87 CAPTURE                          UPVAL U26
-       88 CAPTURE                          UPVAL U10
-       89 DUPCLOSURE                       R13 K8 [PROTO_34]
-       90 CAPTURE                          UPVAL U4
-       91 CAPTURE                          UPVAL U27
-       92 CAPTURE                          UPVAL U6
-       93 CAPTURE                          UPVAL U7
-       94 CAPTURE                          UPVAL U8
-       95 CAPTURE                          UPVAL U28
-       96 CAPTURE                          UPVAL U29
-       97 CAPTURE                          UPVAL U30
-       98 CAPTURE                          UPVAL U10
-       99 DUPCLOSURE                       R14 K9 [PROTO_35]
-      100 CAPTURE                          UPVAL U4
-      101 CAPTURE                          UPVAL U31
-      102 CAPTURE                          UPVAL U6
-      103 CAPTURE                          UPVAL U32
-      104 CAPTURE                          UPVAL U0
-      105 CAPTURE                          UPVAL U1
-      106 CAPTURE                          UPVAL U33
-      107 CAPTURE                          UPVAL U7
-      108 CAPTURE                          UPVAL U8
-      109 CAPTURE                          UPVAL U10
-      110 DUPCLOSURE                       R15 K10 [PROTO_36]
-      111 CAPTURE                          UPVAL U7
-      112 CAPTURE                          UPVAL U8
-      113 CAPTURE                          UPVAL U4
-      114 CAPTURE                          UPVAL U34
-      115 CAPTURE                          UPVAL U10
-      116 DUPCLOSURE                       R16 K11 [PROTO_37]
-      117 CAPTURE                          UPVAL U7
-      118 CAPTURE                          UPVAL U8
-      119 CAPTURE                          UPVAL U4
-      120 CAPTURE                          UPVAL U35
-      121 CAPTURE                          UPVAL U10
-      122 DUPCLOSURE                       R17 K12 [PROTO_38]
-      123 CAPTURE                          UPVAL U4
-      124 CAPTURE                          UPVAL U36
-      125 CAPTURE                          UPVAL U6
-      126 CAPTURE                          UPVAL U0
-      127 CAPTURE                          UPVAL U1
-      128 CAPTURE                          UPVAL U7
-      129 CAPTURE                          UPVAL U8
-      130 CAPTURE                          UPVAL U2
-      131 CAPTURE                          UPVAL U3
-      132 CAPTURE                          UPVAL U37
-      133 CAPTURE                          UPVAL U10
-      134 DUPCLOSURE                       R18 K13 [PROTO_39]
-      135 CAPTURE                          UPVAL U7
-      136 CAPTURE                          UPVAL U8
-      137 CAPTURE                          UPVAL U4
-      138 CAPTURE                          UPVAL U38
-      139 CAPTURE                          UPVAL U10
-      140 DUPCLOSURE                       R19 K14 [PROTO_40]
-      141 CAPTURE                          UPVAL U4
-      142 CAPTURE                          UPVAL U39
-      143 CAPTURE                          UPVAL U6
-      144 DUPCLOSURE                       R20 K15 [PROTO_41]
-      145 CAPTURE                          UPVAL U4
-      146 CAPTURE                          UPVAL U40
-      147 CAPTURE                          UPVAL U6
-      148 CAPTURE                          UPVAL U41
-      149 CAPTURE                          UPVAL U24
-      150 CAPTURE                          UPVAL U7
-      151 CAPTURE                          UPVAL U8
-      152 CAPTURE                          UPVAL U42
-      153 CAPTURE                          UPVAL U10
-      154 DUPCLOSURE                       R21 K16 [PROTO_42]
-      155 CAPTURE                          UPVAL U4
-      156 CAPTURE                          UPVAL U43
-      157 CAPTURE                          UPVAL U6
-      158 CAPTURE                          UPVAL U44
-      159 CAPTURE                          UPVAL U7
-      160 CAPTURE                          UPVAL U8
-      161 CAPTURE                          UPVAL U45
-      162 CAPTURE                          UPVAL U10
-      163 DUPCLOSURE                       R22 K17 [PROTO_43]
-      164 CAPTURE                          UPVAL U4
-      165 CAPTURE                          UPVAL U46
-      166 CAPTURE                          UPVAL U6
-      167 CAPTURE                          UPVAL U47
-      168 CAPTURE                          UPVAL U7
-      169 CAPTURE                          UPVAL U8
-      170 CAPTURE                          UPVAL U48
-      171 CAPTURE                          UPVAL U10
-      172 DUPCLOSURE                       R23 K18 [PROTO_44]
+       75 CAPTURE                          UPVAL U23
+       76 CAPTURE                          UPVAL U6
+       77 CAPTURE                          UPVAL U0
+       78 CAPTURE                          UPVAL U1
+       79 CAPTURE                          UPVAL U7
+       80 CAPTURE                          UPVAL U8
+       81 CAPTURE                          UPVAL U24
+       82 CAPTURE                          UPVAL U25
+       83 CAPTURE                          UPVAL U26
+       84 DUPCLOSURE                       R14 K9 [PROTO_35]
+       85 CAPTURE                          UPVAL U4
+       86 CAPTURE                          UPVAL U27
+       87 CAPTURE                          UPVAL U6
+       88 CAPTURE                          UPVAL U7
+       89 CAPTURE                          UPVAL U8
+       90 CAPTURE                          UPVAL U28
+       91 CAPTURE                          UPVAL U29
+       92 CAPTURE                          UPVAL U30
+       93 DUPCLOSURE                       R15 K10 [PROTO_36]
+       94 CAPTURE                          UPVAL U4
+       95 CAPTURE                          UPVAL U31
+       96 CAPTURE                          UPVAL U6
+       97 CAPTURE                          UPVAL U32
+       98 CAPTURE                          UPVAL U0
+       99 CAPTURE                          UPVAL U1
+      100 CAPTURE                          UPVAL U33
+      101 CAPTURE                          UPVAL U7
+      102 CAPTURE                          UPVAL U8
+      103 DUPCLOSURE                       R16 K11 [PROTO_37]
+      104 CAPTURE                          UPVAL U7
+      105 CAPTURE                          UPVAL U8
+      106 CAPTURE                          UPVAL U4
+      107 CAPTURE                          UPVAL U34
+      108 DUPCLOSURE                       R17 K12 [PROTO_38]
+      109 CAPTURE                          UPVAL U7
+      110 CAPTURE                          UPVAL U8
+      111 CAPTURE                          UPVAL U4
+      112 CAPTURE                          UPVAL U35
+      113 DUPCLOSURE                       R18 K13 [PROTO_39]
+      114 CAPTURE                          UPVAL U4
+      115 CAPTURE                          UPVAL U36
+      116 CAPTURE                          UPVAL U6
+      117 CAPTURE                          UPVAL U0
+      118 CAPTURE                          UPVAL U1
+      119 CAPTURE                          UPVAL U7
+      120 CAPTURE                          UPVAL U8
+      121 CAPTURE                          UPVAL U2
+      122 CAPTURE                          UPVAL U3
+      123 CAPTURE                          UPVAL U37
+      124 DUPCLOSURE                       R19 K14 [PROTO_40]
+      125 CAPTURE                          UPVAL U7
+      126 CAPTURE                          UPVAL U8
+      127 CAPTURE                          UPVAL U4
+      128 CAPTURE                          UPVAL U38
+      129 DUPCLOSURE                       R20 K15 [PROTO_41]
+      130 CAPTURE                          UPVAL U4
+      131 CAPTURE                          UPVAL U39
+      132 CAPTURE                          UPVAL U6
+      133 DUPCLOSURE                       R21 K16 [PROTO_42]
+      134 CAPTURE                          UPVAL U4
+      135 CAPTURE                          UPVAL U40
+      136 CAPTURE                          UPVAL U6
+      137 CAPTURE                          UPVAL U41
+      138 CAPTURE                          UPVAL U24
+      139 CAPTURE                          UPVAL U7
+      140 CAPTURE                          UPVAL U8
+      141 CAPTURE                          UPVAL U42
+      142 DUPCLOSURE                       R22 K17 [PROTO_43]
+      143 CAPTURE                          UPVAL U4
+      144 CAPTURE                          UPVAL U43
+      145 CAPTURE                          UPVAL U6
+      146 CAPTURE                          UPVAL U44
+      147 CAPTURE                          UPVAL U7
+      148 CAPTURE                          UPVAL U8
+      149 CAPTURE                          UPVAL U45
+      150 DUPCLOSURE                       R23 K18 [PROTO_44]
+      151 CAPTURE                          UPVAL U4
+      152 CAPTURE                          UPVAL U46
+      153 CAPTURE                          UPVAL U6
+      154 CAPTURE                          UPVAL U47
+      155 CAPTURE                          UPVAL U7
+      156 CAPTURE                          UPVAL U8
+      157 CAPTURE                          UPVAL U48
+      158 DUPCLOSURE                       R24 K19 [PROTO_45]
+      159 CAPTURE                          UPVAL U4
+      160 CAPTURE                          UPVAL U49
+      161 CAPTURE                          UPVAL U6
+      162 CAPTURE                          UPVAL U24
+      163 CAPTURE                          UPVAL U7
+      164 CAPTURE                          UPVAL U8
+      165 CAPTURE                          UPVAL U50
+      166 DUPCLOSURE                       R25 K20 [PROTO_46]
+      167 CAPTURE                          UPVAL U4
+      168 CAPTURE                          UPVAL U51
+      169 CAPTURE                          UPVAL U7
+      170 CAPTURE                          UPVAL U8
+      171 DUPCLOSURE                       R26 K21 [PROTO_47]
+      172 CAPTURE                          UPVAL U3
       173 CAPTURE                          UPVAL U4
-      174 CAPTURE                          UPVAL U49
-      175 CAPTURE                          UPVAL U6
-      176 CAPTURE                          UPVAL U24
-      177 CAPTURE                          UPVAL U7
-      178 CAPTURE                          UPVAL U8
-      179 CAPTURE                          UPVAL U50
-      180 CAPTURE                          UPVAL U10
-      181 DUPCLOSURE                       R24 K19 [PROTO_45]
-      182 CAPTURE                          UPVAL U4
-      183 CAPTURE                          UPVAL U51
-      184 CAPTURE                          UPVAL U7
-      185 CAPTURE                          UPVAL U8
-      186 CAPTURE                          UPVAL U10
-      187 DUPCLOSURE                       R25 K20 [PROTO_46]
-      188 CAPTURE                          UPVAL U4
-      189 CAPTURE                          UPVAL U52
-      190 CAPTURE                          UPVAL U7
-      191 CAPTURE                          UPVAL U8
-      192 CAPTURE                          UPVAL U10
-      193 DUPCLOSURE                       R26 K21 [PROTO_47]
-      194 CAPTURE                          UPVAL U4
-      195 CAPTURE                          UPVAL U53
-      196 CAPTURE                          UPVAL U7
-      197 CAPTURE                          UPVAL U8
-      198 CAPTURE                          UPVAL U10
-      199 DUPCLOSURE                       R27 K22 [PROTO_48]
-      200 CAPTURE                          UPVAL U4
-      201 CAPTURE                          UPVAL U54
-      202 CAPTURE                          UPVAL U7
-      203 CAPTURE                          UPVAL U8
-      204 CAPTURE                          UPVAL U10
-      205 CAPTURE                          UPVAL U55
-      206 CAPTURE                          UPVAL U6
-      207 DUPCLOSURE                       R28 K23 [PROTO_49]
-      208 CAPTURE                          UPVAL U4
-      209 CAPTURE                          UPVAL U56
-      210 CAPTURE                          UPVAL U7
-      211 CAPTURE                          UPVAL U8
-      212 CAPTURE                          UPVAL U10
-      213 CAPTURE                          UPVAL U57
-      214 CAPTURE                          UPVAL U6
-      215 DUPCLOSURE                       R29 K24 [PROTO_50]
-      216 CAPTURE                          UPVAL U3
-      217 CAPTURE                          UPVAL U4
-      218 CAPTURE                          UPVAL U58
-      219 CAPTURE                          UPVAL U6
-      220 DUPCLOSURE                       R30 K25 [PROTO_51]
-      221 CAPTURE                          UPVAL U3
-      222 CAPTURE                          UPVAL U4
-      223 CAPTURE                          UPVAL U59
-      224 CAPTURE                          UPVAL U7
-      225 CAPTURE                          UPVAL U8
-      226 CAPTURE                          UPVAL U10
-      227 DUPCLOSURE                       R31 K26 [PROTO_52]
-      228 CAPTURE                          UPVAL U3
-      229 CAPTURE                          UPVAL U4
-      230 CAPTURE                          UPVAL U60
-      231 CAPTURE                          UPVAL U24
-      232 CAPTURE                          UPVAL U7
-      233 CAPTURE                          UPVAL U8
-      234 CAPTURE                          UPVAL U10
-      235 DUPCLOSURE                       R32 K27 [PROTO_53]
-      236 CAPTURE                          UPVAL U3
-      237 CAPTURE                          UPVAL U4
-      238 CAPTURE                          UPVAL U61
-      239 CAPTURE                          UPVAL U6
-      240 CAPTURE                          UPVAL U62
-      241 CAPTURE                          UPVAL U7
-      242 CAPTURE                          UPVAL U8
-      243 CAPTURE                          UPVAL U10
-      244 DUPCLOSURE                       R33 K28 [PROTO_54]
-      245 CAPTURE                          UPVAL U3
+      174 CAPTURE                          UPVAL U52
+      175 CAPTURE                          UPVAL U7
+      176 CAPTURE                          UPVAL U8
+      177 DUPCLOSURE                       R27 K22 [PROTO_48]
+      178 CAPTURE                          UPVAL U4
+      179 CAPTURE                          UPVAL U53
+      180 CAPTURE                          UPVAL U7
+      181 CAPTURE                          UPVAL U8
+      182 DUPCLOSURE                       R28 K23 [PROTO_49]
+      183 CAPTURE                          UPVAL U4
+      184 CAPTURE                          UPVAL U54
+      185 CAPTURE                          UPVAL U7
+      186 CAPTURE                          UPVAL U8
+      187 CAPTURE                          UPVAL U55
+      188 CAPTURE                          UPVAL U6
+      189 DUPCLOSURE                       R29 K24 [PROTO_50]
+      190 CAPTURE                          UPVAL U4
+      191 CAPTURE                          UPVAL U56
+      192 CAPTURE                          UPVAL U7
+      193 CAPTURE                          UPVAL U8
+      194 CAPTURE                          UPVAL U57
+      195 CAPTURE                          UPVAL U6
+      196 DUPCLOSURE                       R30 K25 [PROTO_51]
+      197 CAPTURE                          UPVAL U3
+      198 CAPTURE                          UPVAL U4
+      199 CAPTURE                          UPVAL U58
+      200 CAPTURE                          UPVAL U6
+      201 DUPCLOSURE                       R31 K26 [PROTO_52]
+      202 CAPTURE                          UPVAL U3
+      203 CAPTURE                          UPVAL U4
+      204 CAPTURE                          UPVAL U59
+      205 CAPTURE                          UPVAL U7
+      206 CAPTURE                          UPVAL U8
+      207 DUPCLOSURE                       R32 K27 [PROTO_53]
+      208 CAPTURE                          UPVAL U3
+      209 CAPTURE                          UPVAL U4
+      210 CAPTURE                          UPVAL U60
+      211 CAPTURE                          UPVAL U24
+      212 CAPTURE                          UPVAL U7
+      213 CAPTURE                          UPVAL U8
+      214 DUPCLOSURE                       R33 K28 [PROTO_54]
+      215 CAPTURE                          UPVAL U3
+      216 CAPTURE                          UPVAL U4
+      217 CAPTURE                          UPVAL U61
+      218 CAPTURE                          UPVAL U6
+      219 CAPTURE                          UPVAL U62
+      220 CAPTURE                          UPVAL U7
+      221 CAPTURE                          UPVAL U8
+      222 DUPCLOSURE                       R34 K29 [PROTO_55]
+      223 CAPTURE                          UPVAL U3
+      224 CAPTURE                          UPVAL U4
+      225 CAPTURE                          UPVAL U63
+      226 CAPTURE                          UPVAL U6
+      227 CAPTURE                          UPVAL U64
+      228 CAPTURE                          UPVAL U7
+      229 CAPTURE                          UPVAL U8
+      230 DUPCLOSURE                       R35 K30 [PROTO_56]
+      231 CAPTURE                          UPVAL U4
+      232 CAPTURE                          UPVAL U65
+      233 CAPTURE                          UPVAL U6
+      234 CAPTURE                          UPVAL U66
+      235 CAPTURE                          UPVAL U7
+      236 CAPTURE                          UPVAL U8
+      237 DUPCLOSURE                       R36 K31 [PROTO_57]
+      238 CAPTURE                          UPVAL U4
+      239 CAPTURE                          UPVAL U67
+      240 CAPTURE                          UPVAL U6
+      241 CAPTURE                          UPVAL U68
+      242 CAPTURE                          UPVAL U25
+      243 CAPTURE                          UPVAL U7
+      244 CAPTURE                          UPVAL U8
+      245 DUPCLOSURE                       R37 K32 [PROTO_58]
       246 CAPTURE                          UPVAL U4
-      247 CAPTURE                          UPVAL U63
+      247 CAPTURE                          UPVAL U69
       248 CAPTURE                          UPVAL U6
-      249 CAPTURE                          UPVAL U64
-      250 CAPTURE                          UPVAL U7
-      251 CAPTURE                          UPVAL U8
-      252 CAPTURE                          UPVAL U10
-      253 DUPCLOSURE                       R34 K29 [PROTO_55]
+      249 CAPTURE                          UPVAL U70
+      250 CAPTURE                          UPVAL U25
+      251 CAPTURE                          UPVAL U7
+      252 CAPTURE                          UPVAL U8
+      253 DUPCLOSURE                       R38 K33 [PROTO_59]
       254 CAPTURE                          UPVAL U4
-      255 CAPTURE                          UPVAL U65
+      255 CAPTURE                          UPVAL U71
       256 CAPTURE                          UPVAL U6
-      257 CAPTURE                          UPVAL U66
+      257 CAPTURE                          UPVAL U72
       258 CAPTURE                          UPVAL U7
       259 CAPTURE                          UPVAL U8
-      260 CAPTURE                          UPVAL U10
-      261 DUPCLOSURE                       R35 K30 [PROTO_56]
-      262 CAPTURE                          UPVAL U4
-      263 CAPTURE                          UPVAL U67
-      264 CAPTURE                          UPVAL U6
-      265 CAPTURE                          UPVAL U68
-      266 CAPTURE                          UPVAL U25
-      267 CAPTURE                          UPVAL U7
-      268 CAPTURE                          UPVAL U8
-      269 CAPTURE                          UPVAL U10
-      270 DUPCLOSURE                       R36 K31 [PROTO_57]
-      271 CAPTURE                          UPVAL U4
-      272 CAPTURE                          UPVAL U69
-      273 CAPTURE                          UPVAL U6
-      274 CAPTURE                          UPVAL U70
-      275 CAPTURE                          UPVAL U25
-      276 CAPTURE                          UPVAL U7
-      277 CAPTURE                          UPVAL U8
-      278 CAPTURE                          UPVAL U10
-      279 DUPCLOSURE                       R37 K32 [PROTO_58]
-      280 CAPTURE                          UPVAL U4
-      281 CAPTURE                          UPVAL U71
-      282 CAPTURE                          UPVAL U7
-      283 CAPTURE                          UPVAL U8
-      284 CAPTURE                          UPVAL U10
-      285 DUPCLOSURE                       R38 K33 [PROTO_59]
-      286 CAPTURE                          UPVAL U4
-      287 CAPTURE                          UPVAL U72
-      288 CAPTURE                          UPVAL U6
-      289 CAPTURE                          UPVAL U73
-      290 CAPTURE                          UPVAL U7
-      291 CAPTURE                          UPVAL U8
-      292 CAPTURE                          UPVAL U10
-      293 DUPCLOSURE                       R39 K34 [PROTO_60]
+      260 DUPCLOSURE                       R39 K34 [PROTO_60]
+      261 CAPTURE                          UPVAL U4
+      262 CAPTURE                          UPVAL U73
+      263 CAPTURE                          UPVAL U7
+      264 CAPTURE                          UPVAL U8
+      265 DUPCLOSURE                       R40 K35 [PROTO_61]
+      266 CAPTURE                          UPVAL U4
+      267 CAPTURE                          UPVAL U74
+      268 CAPTURE                          UPVAL U6
+      269 CAPTURE                          UPVAL U75
+      270 CAPTURE                          UPVAL U7
+      271 CAPTURE                          UPVAL U8
+      272 DUPCLOSURE                       R41 K36 [PROTO_62]
+      273 CAPTURE                          UPVAL U4
+      274 CAPTURE                          UPVAL U76
+      275 CAPTURE                          UPVAL U7
+      276 CAPTURE                          UPVAL U8
+      277 DUPCLOSURE                       R42 K37 [PROTO_63]
+      278 CAPTURE                          UPVAL U4
+      279 CAPTURE                          UPVAL U77
+      280 CAPTURE                          UPVAL U7
+      281 CAPTURE                          UPVAL U8
+      282 CAPTURE                          UPVAL U78
+      283 CAPTURE                          UPVAL U6
+      284 DUPCLOSURE                       R43 K38 [PROTO_64]
+      285 CAPTURE                          UPVAL U4
+      286 CAPTURE                          UPVAL U79
+      287 CAPTURE                          UPVAL U25
+      288 CAPTURE                          UPVAL U7
+      289 CAPTURE                          UPVAL U8
+      290 CAPTURE                          UPVAL U80
+      291 CAPTURE                          UPVAL U6
+      292 CAPTURE                          UPVAL U3
+      293 DUPCLOSURE                       R44 K39 [PROTO_65]
       294 CAPTURE                          UPVAL U4
-      295 CAPTURE                          UPVAL U74
+      295 CAPTURE                          UPVAL U81
       296 CAPTURE                          UPVAL U7
       297 CAPTURE                          UPVAL U8
-      298 CAPTURE                          UPVAL U10
-      299 DUPCLOSURE                       R40 K35 [PROTO_61]
-      300 CAPTURE                          UPVAL U4
-      301 CAPTURE                          UPVAL U75
-      302 CAPTURE                          UPVAL U7
-      303 CAPTURE                          UPVAL U8
-      304 CAPTURE                          UPVAL U10
-      305 CAPTURE                          UPVAL U76
-      306 CAPTURE                          UPVAL U6
-      307 DUPCLOSURE                       R41 K36 [PROTO_62]
+      298 CAPTURE                          UPVAL U82
+      299 CAPTURE                          UPVAL U6
+      300 DUPCLOSURE                       R45 K40 [PROTO_66]
+      301 CAPTURE                          UPVAL U4
+      302 CAPTURE                          UPVAL U83
+      303 CAPTURE                          UPVAL U6
+      304 CAPTURE                          UPVAL U7
+      305 CAPTURE                          UPVAL U8
+      306 CAPTURE                          UPVAL U84
+      307 DUPCLOSURE                       R46 K41 [PROTO_67]
       308 CAPTURE                          UPVAL U4
-      309 CAPTURE                          UPVAL U77
-      310 CAPTURE                          UPVAL U25
+      309 CAPTURE                          UPVAL U85
+      310 CAPTURE                          UPVAL U6
       311 CAPTURE                          UPVAL U7
       312 CAPTURE                          UPVAL U8
-      313 CAPTURE                          UPVAL U10
-      314 CAPTURE                          UPVAL U78
-      315 CAPTURE                          UPVAL U6
-      316 DUPCLOSURE                       R42 K37 [PROTO_63]
-      317 CAPTURE                          UPVAL U4
-      318 CAPTURE                          UPVAL U79
-      319 CAPTURE                          UPVAL U7
-      320 CAPTURE                          UPVAL U8
-      321 CAPTURE                          UPVAL U10
-      322 CAPTURE                          UPVAL U80
-      323 CAPTURE                          UPVAL U6
-      324 DUPCLOSURE                       R43 K38 [PROTO_64]
-      325 CAPTURE                          UPVAL U4
-      326 CAPTURE                          UPVAL U81
-      327 CAPTURE                          UPVAL U6
-      328 CAPTURE                          UPVAL U7
-      329 CAPTURE                          UPVAL U8
-      330 CAPTURE                          UPVAL U82
-      331 CAPTURE                          UPVAL U10
-      332 DUPCLOSURE                       R44 K39 [PROTO_65]
+      313 CAPTURE                          UPVAL U86
+      314 DUPCLOSURE                       R47 K42 [PROTO_68]
+      315 CAPTURE                          UPVAL U4
+      316 CAPTURE                          UPVAL U87
+      317 DUPCLOSURE                       R48 K43 [PROTO_69]
+      318 CAPTURE                          UPVAL U4
+      319 CAPTURE                          UPVAL U88
+      320 CAPTURE                          UPVAL U7
+      321 CAPTURE                          UPVAL U8
+      322 DUPCLOSURE                       R49 K44 [PROTO_70]
+      323 CAPTURE                          UPVAL U4
+      324 CAPTURE                          UPVAL U89
+      325 CAPTURE                          UPVAL U7
+      326 CAPTURE                          UPVAL U8
+      327 DUPCLOSURE                       R50 K45 [PROTO_71]
+      328 CAPTURE                          UPVAL U4
+      329 CAPTURE                          UPVAL U90
+      330 CAPTURE                          UPVAL U7
+      331 CAPTURE                          UPVAL U8
+      332 DUPCLOSURE                       R51 K46 [PROTO_72]
       333 CAPTURE                          UPVAL U4
-      334 CAPTURE                          UPVAL U83
-      335 CAPTURE                          UPVAL U6
-      336 CAPTURE                          UPVAL U7
-      337 CAPTURE                          UPVAL U8
-      338 CAPTURE                          UPVAL U84
-      339 CAPTURE                          UPVAL U10
-      340 DUPCLOSURE                       R45 K40 [PROTO_66]
-      341 CAPTURE                          UPVAL U4
-      342 CAPTURE                          UPVAL U85
-      343 DUPCLOSURE                       R46 K41 [PROTO_67]
-      344 CAPTURE                          UPVAL U4
-      345 CAPTURE                          UPVAL U86
-      346 CAPTURE                          UPVAL U7
-      347 CAPTURE                          UPVAL U8
-      348 CAPTURE                          UPVAL U10
-      349 DUPCLOSURE                       R47 K42 [PROTO_68]
-      350 CAPTURE                          UPVAL U4
-      351 CAPTURE                          UPVAL U87
-      352 CAPTURE                          UPVAL U7
-      353 CAPTURE                          UPVAL U8
-      354 CAPTURE                          UPVAL U10
-      355 DUPCLOSURE                       R48 K43 [PROTO_69]
-      356 CAPTURE                          UPVAL U4
-      357 CAPTURE                          UPVAL U88
-      358 CAPTURE                          UPVAL U7
-      359 CAPTURE                          UPVAL U8
-      360 CAPTURE                          UPVAL U10
-      361 DUPCLOSURE                       R49 K44 [PROTO_70]
-      362 CAPTURE                          UPVAL U4
-      363 CAPTURE                          UPVAL U89
-      364 CAPTURE                          UPVAL U7
-      365 CAPTURE                          UPVAL U8
-      366 CAPTURE                          UPVAL U10
-      367 DUPCLOSURE                       R50 K45 [PROTO_71]
-      368 CAPTURE                          UPVAL U4
-      369 CAPTURE                          UPVAL U90
-      370 CAPTURE                          UPVAL U7
-      371 CAPTURE                          UPVAL U8
-      372 CAPTURE                          UPVAL U10
-      373 DUPCLOSURE                       R51 K46 [PROTO_72]
-      374 CAPTURE                          UPVAL U4
-      375 CAPTURE                          UPVAL U91
-      376 CAPTURE                          UPVAL U7
-      377 CAPTURE                          UPVAL U8
-      378 CAPTURE                          UPVAL U10
-      379 DUPCLOSURE                       R52 K47 [PROTO_73]
-      380 CAPTURE                          UPVAL U4
-      381 CAPTURE                          UPVAL U92
-      382 CAPTURE                          UPVAL U7
-      383 CAPTURE                          UPVAL U8
-      384 CAPTURE                          UPVAL U93
-      385 CAPTURE                          UPVAL U6
-      386 DUPCLOSURE                       R53 K48 [PROTO_74]
-      387 CAPTURE                          UPVAL U4
-      388 CAPTURE                          UPVAL U94
-      389 CAPTURE                          UPVAL U6
-      390 DUPCLOSURE                       R54 K49 [PROTO_75]
-      391 CAPTURE                          UPVAL U4
-      392 CAPTURE                          UPVAL U95
-      393 CAPTURE                          UPVAL U7
-      394 CAPTURE                          UPVAL U8
-      395 CAPTURE                          UPVAL U10
-      396 DUPCLOSURE                       R55 K50 [PROTO_76]
-      397 CAPTURE                          UPVAL U4
-      398 CAPTURE                          UPVAL U96
-      399 CAPTURE                          UPVAL U6
-      400 CAPTURE                          UPVAL U97
-      401 CAPTURE                          UPVAL U7
-      402 CAPTURE                          UPVAL U8
-      403 CAPTURE                          UPVAL U10
-      404 DUPCLOSURE                       R56 K51 [PROTO_77]
-      405 CAPTURE                          UPVAL U4
-      406 CAPTURE                          UPVAL U98
-      407 CAPTURE                          UPVAL U6
-      408 CAPTURE                          UPVAL U99
-      409 CAPTURE                          UPVAL U7
-      410 CAPTURE                          UPVAL U8
-      411 CAPTURE                          UPVAL U10
-      412 DUPCLOSURE                       R57 K52 [PROTO_78]
-      413 CAPTURE                          UPVAL U4
-      414 CAPTURE                          UPVAL U100
-      415 CAPTURE                          UPVAL U7
-      416 CAPTURE                          UPVAL U8
-      417 CAPTURE                          UPVAL U10
-      418 DUPCLOSURE                       R58 K53 [PROTO_79]
-      419 CAPTURE                          UPVAL U101
-      420 CAPTURE                          UPVAL U4
-      421 CAPTURE                          UPVAL U102
-      422 CAPTURE                          UPVAL U7
-      423 CAPTURE                          UPVAL U8
-      424 CAPTURE                          UPVAL U10
-      425 DUPCLOSURE                       R59 K54 [PROTO_80]
-      426 CAPTURE                          UPVAL U4
-      427 CAPTURE                          UPVAL U103
-      428 CAPTURE                          UPVAL U7
-      429 CAPTURE                          UPVAL U8
-      430 CAPTURE                          UPVAL U10
-      431 DUPCLOSURE                       R60 K55 [PROTO_81]
-      432 CAPTURE                          UPVAL U4
-      433 CAPTURE                          UPVAL U104
-      434 CAPTURE                          UPVAL U6
-      435 CAPTURE                          UPVAL U105
-      436 CAPTURE                          UPVAL U106
-      437 NEWTABLE                         R61 64 0
-      439 SETTABLEKS                       R1 R61 K56 ["logUserMessageSent"]
-      441 SETTABLEKS                       R2 R61 K57 ["logAssistantMessageSent"]
-      443 SETTABLEKS                       R3 R61 K58 ["logApiKeyAdded"]
-      445 SETTABLEKS                       R4 R61 K59 ["logErrorEvent"]
-      447 SETTABLEKS                       R18 R61 K60 ["logExternalAPIError"]
-      449 SETTABLEKS                       R5 R61 K61 ["logThumbsUp"]
-      451 SETTABLEKS                       R6 R61 K62 ["logThumbsDown"]
-      453 SETTABLEKS                       R7 R61 K63 ["logInitialResponseLatency"]
-      455 SETTABLEKS                       R8 R61 K64 ["logNotificationGapSkipped"]
-      457 SETTABLEKS                       R9 R61 K65 ["logMarkdownError"]
-      459 SETTABLEKS                       R10 R61 K66 ["logRetry"]
-      461 SETTABLEKS                       R11 R61 K67 ["logStopGeneration"]
-      463 SETTABLEKS                       R12 R61 K68 ["logToolStarted"]
-      465 SETTABLEKS                       R13 R61 K69 ["logToolEnded"]
-      467 SETTABLEKS                       R14 R61 K70 ["logFailedToolInvocation"]
-      469 SETTABLEKS                       R15 R61 K71 ["logToolConfirmationShown"]
-      471 SETTABLEKS                       R16 R61 K72 ["logToolConfirmationResult"]
-      473 SETTABLEKS                       R17 R61 K73 ["logRequestJourney"]
-      475 SETTABLEKS                       R19 R61 K74 ["logMeshGenActivated"]
-      477 SETTABLEKS                       R20 R61 K75 ["logMeshGenCompleted"]
-      479 SETTABLEKS                       R21 R61 K76 ["logMeshGenPublishedAssets"]
-      481 SETTABLEKS                       R22 R61 K77 ["logMeshGenMeshInserted"]
-      483 SETTABLEKS                       R23 R61 K78 ["logPrimitiveGen"]
-      485 SETTABLEKS                       R24 R61 K79 ["logAvatarAutoSetupRequested"]
-      487 SETTABLEKS                       R25 R61 K80 ["logAvatarAutoSetupOptions"]
-      489 SETTABLEKS                       R26 R61 K81 ["logAvatarAutoSetupJobInitialized"]
-      491 SETTABLEKS                       R27 R61 K82 ["logAvatarAutoSetupFinish"]
-      493 SETTABLEKS                       R28 R61 K83 ["logAvatarAutoSetupFailure"]
-      495 SETTABLEKS                       R29 R61 K84 ["logGen3DSegmentationRefresh"]
-      497 SETTABLEKS                       R30 R61 K85 ["logGen3DInstanceDeleted"]
-      499 SETTABLEKS                       R31 R61 K86 ["logGen3DImageImpression"]
-      501 SETTABLEKS                       R32 R61 K87 ["logGen3DImageAction"]
-      503 SETTABLEKS                       R33 R61 K88 ["logGen3DAssetPublished"]
-      505 SETTABLEKS                       R34 R61 K89 ["logTextureGenCompleted"]
-      507 SETTABLEKS                       R35 R61 K90 ["logSceneGenCompleted"]
-      509 SETTABLEKS                       R36 R61 K91 ["logAnimationGenCompleted"]
-      511 SETTABLEKS                       R37 R61 K92 ["logAnimationGenEditSession"]
-      513 SETTABLEKS                       R38 R61 K93 ["logAnimationGenClipAction"]
-      515 SETTABLEKS                       R39 R61 K94 ["logIntegrationEvent"]
-      517 SETTABLEKS                       R40 R61 K95 ["logExternalServerConnected"]
-      519 SETTABLEKS                       R41 R61 K96 ["logMCPProxyTokenRead"]
-      521 SETTABLEKS                       R42 R61 K97 ["logMCPProxyAuthRejected"]
-      523 SETTABLEKS                       R43 R61 K98 ["logQuestionAnswerCompleted"]
-      525 SETTABLEKS                       R44 R61 K99 ["logPlanDecision"]
-      527 SETTABLEKS                       R51 R61 K100 ["logQuickSetupToggled"]
-      529 SETTABLEKS                       R52 R61 K101 ["logMcpCaptureHooksInstall"]
-      531 SETTABLEKS                       R53 R61 K102 ["logMcpCaptureUpload"]
-      533 SETTABLEKS                       R45 R61 K103 ["logMaterialGeneratorSavedMaterial"]
-      535 SETTABLEKS                       R55 R61 K104 ["logCompactionSuccess"]
-      537 SETTABLEKS                       R56 R61 K105 ["logCompactionFallback"]
-      539 SETTABLEKS                       R57 R61 K106 ["logUserSkillEvent"]
-      541 SETTABLEKS                       R58 R61 K107 ["logMcpFeedback"]
-      543 SETTABLEKS                       R59 R61 K108 ["logThinkingBlock"]
-      545 SETTABLEKS                       R46 R61 K109 ["logThreadCreated"]
-      547 SETTABLEKS                       R47 R61 K110 ["logThreadRenamed"]
-      549 SETTABLEKS                       R48 R61 K111 ["logThreadPinnedChanged"]
-      551 SETTABLEKS                       R49 R61 K112 ["logThreadDeleted"]
-      553 SETTABLEKS                       R50 R61 K113 ["logThreadDuplicated"]
-      555 SETTABLEKS                       R54 R61 K114 ["logThreadSwitched"]
-      557 SETTABLEKS                       R60 R61 K115 ["logPersistenceOperation"]
-      559 RETURN                           R61 1
+      334 CAPTURE                          UPVAL U91
+      335 CAPTURE                          UPVAL U7
+      336 CAPTURE                          UPVAL U8
+      337 DUPCLOSURE                       R52 K47 [PROTO_73]
+      338 CAPTURE                          UPVAL U4
+      339 CAPTURE                          UPVAL U92
+      340 CAPTURE                          UPVAL U7
+      341 CAPTURE                          UPVAL U8
+      342 DUPCLOSURE                       R53 K48 [PROTO_74]
+      343 CAPTURE                          UPVAL U4
+      344 CAPTURE                          UPVAL U93
+      345 CAPTURE                          UPVAL U7
+      346 CAPTURE                          UPVAL U8
+      347 DUPCLOSURE                       R54 K49 [PROTO_75]
+      348 CAPTURE                          UPVAL U4
+      349 CAPTURE                          UPVAL U94
+      350 CAPTURE                          UPVAL U7
+      351 CAPTURE                          UPVAL U8
+      352 CAPTURE                          UPVAL U95
+      353 CAPTURE                          UPVAL U6
+      354 DUPCLOSURE                       R55 K50 [PROTO_76]
+      355 CAPTURE                          UPVAL U4
+      356 CAPTURE                          UPVAL U96
+      357 CAPTURE                          UPVAL U6
+      358 DUPCLOSURE                       R56 K51 [PROTO_77]
+      359 CAPTURE                          UPVAL U4
+      360 CAPTURE                          UPVAL U97
+      361 CAPTURE                          UPVAL U7
+      362 CAPTURE                          UPVAL U8
+      363 DUPCLOSURE                       R57 K52 [PROTO_78]
+      364 CAPTURE                          UPVAL U4
+      365 CAPTURE                          UPVAL U98
+      366 CAPTURE                          UPVAL U6
+      367 CAPTURE                          UPVAL U99
+      368 CAPTURE                          UPVAL U7
+      369 CAPTURE                          UPVAL U8
+      370 DUPCLOSURE                       R58 K53 [PROTO_79]
+      371 CAPTURE                          UPVAL U4
+      372 CAPTURE                          UPVAL U100
+      373 CAPTURE                          UPVAL U6
+      374 CAPTURE                          UPVAL U101
+      375 CAPTURE                          UPVAL U7
+      376 CAPTURE                          UPVAL U8
+      377 DUPCLOSURE                       R59 K54 [PROTO_80]
+      378 CAPTURE                          UPVAL U4
+      379 CAPTURE                          UPVAL U102
+      380 CAPTURE                          UPVAL U7
+      381 CAPTURE                          UPVAL U8
+      382 DUPCLOSURE                       R60 K55 [PROTO_81]
+      383 CAPTURE                          UPVAL U103
+      384 CAPTURE                          UPVAL U4
+      385 CAPTURE                          UPVAL U104
+      386 CAPTURE                          UPVAL U7
+      387 CAPTURE                          UPVAL U8
+      388 DUPCLOSURE                       R61 K56 [PROTO_82]
+      389 CAPTURE                          UPVAL U4
+      390 CAPTURE                          UPVAL U105
+      391 CAPTURE                          UPVAL U7
+      392 CAPTURE                          UPVAL U8
+      393 DUPCLOSURE                       R62 K57 [PROTO_83]
+      394 CAPTURE                          UPVAL U4
+      395 CAPTURE                          UPVAL U106
+      396 CAPTURE                          UPVAL U6
+      397 CAPTURE                          UPVAL U107
+      398 CAPTURE                          UPVAL U108
+      399 NEWTABLE                         R63 64 0
+      401 SETTABLEKS                       R1 R63 K58 ["logUserMessageSent"]
+      403 SETTABLEKS                       R2 R63 K59 ["logAssistantMessageSent"]
+      405 SETTABLEKS                       R3 R63 K60 ["logApiKeyAdded"]
+      407 SETTABLEKS                       R4 R63 K61 ["logErrorEvent"]
+      409 SETTABLEKS                       R19 R63 K62 ["logExternalAPIError"]
+      411 SETTABLEKS                       R5 R63 K63 ["logThumbsUp"]
+      413 SETTABLEKS                       R6 R63 K64 ["logThumbsDown"]
+      415 SETTABLEKS                       R7 R63 K65 ["logInitialResponseLatency"]
+      417 SETTABLEKS                       R8 R63 K66 ["logNotificationGapSkipped"]
+      419 SETTABLEKS                       R9 R63 K67 ["logSessionCatchUp"]
+      421 SETTABLEKS                       R10 R63 K68 ["logMarkdownError"]
+      423 SETTABLEKS                       R11 R63 K69 ["logRetry"]
+      425 SETTABLEKS                       R12 R63 K70 ["logStopGeneration"]
+      427 SETTABLEKS                       R13 R63 K71 ["logToolStarted"]
+      429 SETTABLEKS                       R14 R63 K72 ["logToolEnded"]
+      431 SETTABLEKS                       R15 R63 K73 ["logFailedToolInvocation"]
+      433 SETTABLEKS                       R16 R63 K74 ["logToolConfirmationShown"]
+      435 SETTABLEKS                       R17 R63 K75 ["logToolConfirmationResult"]
+      437 SETTABLEKS                       R18 R63 K76 ["logRequestJourney"]
+      439 SETTABLEKS                       R20 R63 K77 ["logMeshGenActivated"]
+      441 SETTABLEKS                       R21 R63 K78 ["logMeshGenCompleted"]
+      443 SETTABLEKS                       R22 R63 K79 ["logMeshGenPublishedAssets"]
+      445 SETTABLEKS                       R23 R63 K80 ["logMeshGenMeshInserted"]
+      447 SETTABLEKS                       R24 R63 K81 ["logPrimitiveGen"]
+      449 SETTABLEKS                       R25 R63 K82 ["logAvatarAutoSetupRequested"]
+      451 SETTABLEKS                       R26 R63 K83 ["logAvatarAutoSetupOptions"]
+      453 SETTABLEKS                       R27 R63 K84 ["logAvatarAutoSetupJobInitialized"]
+      455 SETTABLEKS                       R28 R63 K85 ["logAvatarAutoSetupFinish"]
+      457 SETTABLEKS                       R29 R63 K86 ["logAvatarAutoSetupFailure"]
+      459 SETTABLEKS                       R30 R63 K87 ["logGen3DSegmentationRefresh"]
+      461 SETTABLEKS                       R31 R63 K88 ["logGen3DInstanceDeleted"]
+      463 SETTABLEKS                       R32 R63 K89 ["logGen3DImageImpression"]
+      465 SETTABLEKS                       R33 R63 K90 ["logGen3DImageAction"]
+      467 SETTABLEKS                       R34 R63 K91 ["logGen3DAssetPublished"]
+      469 SETTABLEKS                       R35 R63 K92 ["logTextureGenCompleted"]
+      471 SETTABLEKS                       R36 R63 K93 ["logSceneGenCompleted"]
+      473 SETTABLEKS                       R37 R63 K94 ["logAnimationGenCompleted"]
+      475 SETTABLEKS                       R39 R63 K95 ["logAnimationGenEditSession"]
+      477 SETTABLEKS                       R40 R63 K96 ["logAnimationGenClipAction"]
+      479 SETTABLEKS                       R38 R63 K97 ["logAnimationFromVideoCompleted"]
+      481 SETTABLEKS                       R41 R63 K98 ["logIntegrationEvent"]
+      483 SETTABLEKS                       R42 R63 K99 ["logExternalServerConnected"]
+      485 SETTABLEKS                       R43 R63 K100 ["logMCPProxyTokenRead"]
+      487 SETTABLEKS                       R44 R63 K101 ["logMCPProxyAuthRejected"]
+      489 SETTABLEKS                       R45 R63 K102 ["logQuestionAnswerCompleted"]
+      491 SETTABLEKS                       R46 R63 K103 ["logPlanDecision"]
+      493 SETTABLEKS                       R53 R63 K104 ["logQuickSetupToggled"]
+      495 SETTABLEKS                       R54 R63 K105 ["logMcpCaptureHooksInstall"]
+      497 SETTABLEKS                       R55 R63 K106 ["logMcpCaptureUpload"]
+      499 SETTABLEKS                       R47 R63 K107 ["logMaterialGeneratorSavedMaterial"]
+      501 SETTABLEKS                       R57 R63 K108 ["logCompactionSuccess"]
+      503 SETTABLEKS                       R58 R63 K109 ["logCompactionFallback"]
+      505 SETTABLEKS                       R59 R63 K110 ["logUserSkillEvent"]
+      507 SETTABLEKS                       R60 R63 K111 ["logMcpFeedback"]
+      509 SETTABLEKS                       R61 R63 K112 ["logThinkingBlock"]
+      511 SETTABLEKS                       R48 R63 K113 ["logThreadCreated"]
+      513 SETTABLEKS                       R49 R63 K114 ["logThreadRenamed"]
+      515 SETTABLEKS                       R50 R63 K115 ["logThreadPinnedChanged"]
+      517 SETTABLEKS                       R51 R63 K116 ["logThreadDeleted"]
+      519 SETTABLEKS                       R52 R63 K117 ["logThreadDuplicated"]
+      521 SETTABLEKS                       R56 R63 K118 ["logThreadSwitched"]
+      523 SETTABLEKS                       R62 R63 K119 ["logPersistenceOperation"]
+      525 RETURN                           R63 1
 
-PROTO_83:
+PROTO_85:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 1
@@ -4354,51 +4129,53 @@ PROTO_83:
       127 SETTABLEKS                       R3 R2 K30 ["logAnimationGenEditSession"]
       129 GETTABLEKS                       R3 R1 K31 ["logAnimationGenClipAction"]
       131 SETTABLEKS                       R3 R2 K31 ["logAnimationGenClipAction"]
-      133 GETTABLEKS                       R3 R1 K32 ["logIntegrationEvent"]
-      135 SETTABLEKS                       R3 R2 K32 ["logIntegrationEvent"]
-      137 GETTABLEKS                       R3 R1 K33 ["logExternalServerConnected"]
-      139 SETTABLEKS                       R3 R2 K33 ["logExternalServerConnected"]
-      141 GETTABLEKS                       R3 R1 K34 ["logMCPProxyTokenRead"]
-      143 SETTABLEKS                       R3 R2 K34 ["logMCPProxyTokenRead"]
-      145 GETTABLEKS                       R3 R1 K35 ["logMCPProxyAuthRejected"]
-      147 SETTABLEKS                       R3 R2 K35 ["logMCPProxyAuthRejected"]
-      149 GETTABLEKS                       R3 R1 K36 ["logQuestionAnswerCompleted"]
-      151 SETTABLEKS                       R3 R2 K36 ["logQuestionAnswerCompleted"]
-      153 GETTABLEKS                       R3 R1 K37 ["logPlanDecision"]
-      155 SETTABLEKS                       R3 R2 K37 ["logPlanDecision"]
-      157 GETTABLEKS                       R3 R1 K38 ["logQuickSetupToggled"]
-      159 SETTABLEKS                       R3 R2 K38 ["logQuickSetupToggled"]
-      161 GETTABLEKS                       R3 R1 K39 ["logMcpCaptureHooksInstall"]
-      163 SETTABLEKS                       R3 R2 K39 ["logMcpCaptureHooksInstall"]
-      165 GETTABLEKS                       R3 R1 K40 ["logMcpCaptureUpload"]
-      167 SETTABLEKS                       R3 R2 K40 ["logMcpCaptureUpload"]
-      169 GETTABLEKS                       R3 R1 K41 ["logMaterialGeneratorSavedMaterial"]
-      171 SETTABLEKS                       R3 R2 K41 ["logMaterialGeneratorSavedMaterial"]
-      173 GETTABLEKS                       R3 R1 K42 ["logCompactionSuccess"]
-      175 SETTABLEKS                       R3 R2 K42 ["logCompactionSuccess"]
-      177 GETTABLEKS                       R3 R1 K43 ["logCompactionFallback"]
-      179 SETTABLEKS                       R3 R2 K43 ["logCompactionFallback"]
-      181 GETTABLEKS                       R3 R1 K44 ["logUserSkillEvent"]
-      183 SETTABLEKS                       R3 R2 K44 ["logUserSkillEvent"]
-      185 GETTABLEKS                       R3 R1 K45 ["logMcpFeedback"]
-      187 SETTABLEKS                       R3 R2 K45 ["logMcpFeedback"]
-      189 GETTABLEKS                       R3 R1 K46 ["logThinkingBlock"]
-      191 SETTABLEKS                       R3 R2 K46 ["logThinkingBlock"]
-      193 GETTABLEKS                       R3 R1 K47 ["logThreadCreated"]
-      195 SETTABLEKS                       R3 R2 K47 ["logThreadCreated"]
-      197 GETTABLEKS                       R3 R1 K48 ["logThreadRenamed"]
-      199 SETTABLEKS                       R3 R2 K48 ["logThreadRenamed"]
-      201 GETTABLEKS                       R3 R1 K49 ["logThreadPinnedChanged"]
-      203 SETTABLEKS                       R3 R2 K49 ["logThreadPinnedChanged"]
-      205 GETTABLEKS                       R3 R1 K50 ["logThreadDeleted"]
-      207 SETTABLEKS                       R3 R2 K50 ["logThreadDeleted"]
-      209 GETTABLEKS                       R3 R1 K51 ["logThreadDuplicated"]
-      211 SETTABLEKS                       R3 R2 K51 ["logThreadDuplicated"]
-      213 GETTABLEKS                       R3 R1 K52 ["logThreadSwitched"]
-      215 SETTABLEKS                       R3 R2 K52 ["logThreadSwitched"]
-      217 GETTABLEKS                       R3 R1 K53 ["logPersistenceOperation"]
-      219 SETTABLEKS                       R3 R2 K53 ["logPersistenceOperation"]
-      221 RETURN                           R2 1
+      133 GETTABLEKS                       R3 R1 K32 ["logAnimationFromVideoCompleted"]
+      135 SETTABLEKS                       R3 R2 K32 ["logAnimationFromVideoCompleted"]
+      137 GETTABLEKS                       R3 R1 K33 ["logIntegrationEvent"]
+      139 SETTABLEKS                       R3 R2 K33 ["logIntegrationEvent"]
+      141 GETTABLEKS                       R3 R1 K34 ["logExternalServerConnected"]
+      143 SETTABLEKS                       R3 R2 K34 ["logExternalServerConnected"]
+      145 GETTABLEKS                       R3 R1 K35 ["logMCPProxyTokenRead"]
+      147 SETTABLEKS                       R3 R2 K35 ["logMCPProxyTokenRead"]
+      149 GETTABLEKS                       R3 R1 K36 ["logMCPProxyAuthRejected"]
+      151 SETTABLEKS                       R3 R2 K36 ["logMCPProxyAuthRejected"]
+      153 GETTABLEKS                       R3 R1 K37 ["logQuestionAnswerCompleted"]
+      155 SETTABLEKS                       R3 R2 K37 ["logQuestionAnswerCompleted"]
+      157 GETTABLEKS                       R3 R1 K38 ["logPlanDecision"]
+      159 SETTABLEKS                       R3 R2 K38 ["logPlanDecision"]
+      161 GETTABLEKS                       R3 R1 K39 ["logQuickSetupToggled"]
+      163 SETTABLEKS                       R3 R2 K39 ["logQuickSetupToggled"]
+      165 GETTABLEKS                       R3 R1 K40 ["logMcpCaptureHooksInstall"]
+      167 SETTABLEKS                       R3 R2 K40 ["logMcpCaptureHooksInstall"]
+      169 GETTABLEKS                       R3 R1 K41 ["logMcpCaptureUpload"]
+      171 SETTABLEKS                       R3 R2 K41 ["logMcpCaptureUpload"]
+      173 GETTABLEKS                       R3 R1 K42 ["logMaterialGeneratorSavedMaterial"]
+      175 SETTABLEKS                       R3 R2 K42 ["logMaterialGeneratorSavedMaterial"]
+      177 GETTABLEKS                       R3 R1 K43 ["logCompactionSuccess"]
+      179 SETTABLEKS                       R3 R2 K43 ["logCompactionSuccess"]
+      181 GETTABLEKS                       R3 R1 K44 ["logCompactionFallback"]
+      183 SETTABLEKS                       R3 R2 K44 ["logCompactionFallback"]
+      185 GETTABLEKS                       R3 R1 K45 ["logUserSkillEvent"]
+      187 SETTABLEKS                       R3 R2 K45 ["logUserSkillEvent"]
+      189 GETTABLEKS                       R3 R1 K46 ["logMcpFeedback"]
+      191 SETTABLEKS                       R3 R2 K46 ["logMcpFeedback"]
+      193 GETTABLEKS                       R3 R1 K47 ["logThinkingBlock"]
+      195 SETTABLEKS                       R3 R2 K47 ["logThinkingBlock"]
+      197 GETTABLEKS                       R3 R1 K48 ["logThreadCreated"]
+      199 SETTABLEKS                       R3 R2 K48 ["logThreadCreated"]
+      201 GETTABLEKS                       R3 R1 K49 ["logThreadRenamed"]
+      203 SETTABLEKS                       R3 R2 K49 ["logThreadRenamed"]
+      205 GETTABLEKS                       R3 R1 K50 ["logThreadPinnedChanged"]
+      207 SETTABLEKS                       R3 R2 K50 ["logThreadPinnedChanged"]
+      209 GETTABLEKS                       R3 R1 K51 ["logThreadDeleted"]
+      211 SETTABLEKS                       R3 R2 K51 ["logThreadDeleted"]
+      213 GETTABLEKS                       R3 R1 K52 ["logThreadDuplicated"]
+      215 SETTABLEKS                       R3 R2 K52 ["logThreadDuplicated"]
+      217 GETTABLEKS                       R3 R1 K53 ["logThreadSwitched"]
+      219 SETTABLEKS                       R3 R2 K53 ["logThreadSwitched"]
+      221 GETTABLEKS                       R3 R1 K54 ["logPersistenceOperation"]
+      223 SETTABLEKS                       R3 R2 K54 ["logPersistenceOperation"]
+      225 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -4448,1406 +4225,1451 @@ MAIN:
        75 GETTABLEKS                       R10 R10 K14 ["Util"]
        77 GETTABLEKS                       R10 R10 K23 ["Telemetry"]
        79 CALL                             R9 1 1
-       80 GETIMPORT                        R10 K10 [require]
-       82 GETTABLEKS                       R11 R0 K11 ["Packages"]
-       84 GETTABLEKS                       R11 R11 K24 ["TelemetryProtocol"]
-       86 CALL                             R10 1 1
-       87 GETTABLEKS                       R11 R3 K25 ["Utils"]
-       89 GETTABLEKS                       R11 R11 K26 ["Time"]
-       91 GETTABLEKS                       R12 R3 K25 ["Utils"]
-       93 GETTABLEKS                       R12 R12 K27 ["ImageAttachmentUtils"]
-       95 GETTABLEKS                       R13 R3 K25 ["Utils"]
-       97 GETTABLEKS                       R13 R13 K28 ["truncateUtf8Safe"]
-       99 GETTABLEKS                       R14 R3 K29 ["FlagUtils"]
-      101 GETTABLEKS                       R14 R14 K30 ["getIsCreditMeteringEnabled"]
-      103 GETTABLEKS                       R15 R3 K29 ["FlagUtils"]
-      105 GETTABLEKS                       R15 R15 K31 ["getIsAssistantBuildParityUX"]
-      107 GETTABLEKS                       R15 R15 K32 ["get"]
-      109 GETTABLEKS                       R16 R3 K29 ["FlagUtils"]
-      111 GETTABLEKS                       R16 R16 K33 ["getIsAssistantUseRemoteService"]
-      113 GETTABLEKS                       R16 R16 K32 ["get"]
-      115 DUPCLOSURE                       R17 K34 [PROTO_1]
-      116 CAPTURE                          VAL R1
-      117 DUPCLOSURE                       R18 K35 [PROTO_2]
-      118 CAPTURE                          VAL R13
-      119 DUPCLOSURE                       R19 K36 [PROTO_3]
-      120 DUPCLOSURE                       R20 K37 [PROTO_4]
-      121 DUPCLOSURE                       R21 K38 [PROTO_5]
-      122 DUPCLOSURE                       R22 K39 [PROTO_6]
-      123 DUPCLOSURE                       R23 K40 [PROTO_7]
-      124 DUPCLOSURE                       R24 K41 [PROTO_8]
-      125 DUPCLOSURE                       R25 K42 [PROTO_9]
-      126 CAPTURE                          VAL R23
-      127 DUPCLOSURE                       R26 K43 [PROTO_11]
-      128 CAPTURE                          VAL R25
-      129 CAPTURE                          VAL R1
-      130 DUPCLOSURE                       R27 K44 [PROTO_12]
-      131 DUPCLOSURE                       R28 K45 [PROTO_13]
-      132 DUPCLOSURE                       R29 K46 [PROTO_14]
-      133 CAPTURE                          VAL R12
-      134 CAPTURE                          VAL R1
-      135 DUPCLOSURE                       R30 K47 [PROTO_15]
-      136 CAPTURE                          VAL R10
-      137 DUPCLOSURE                       R31 K48 [PROTO_16]
-      138 DUPCLOSURE                       R32 K49 [PROTO_17]
-      139 CAPTURE                          VAL R9
-      140 GETIMPORT                        R33 K52 [table.freeze]
-      142 NEWTABLE                         R34 0 0
-      144 GETTABLEKS                       R37 R9 K53 ["Backends"]
-      146 GETTABLEKS                       R37 R37 K54 ["EventIngest"]
-      148 FASTCALL2                        TABLE_INSERT R34 R37 ; [+4]
-      150 MOVE                             R36 R34
-      151 GETIMPORT                        R35 K56 [table.insert]
-      153 CALL                             R35 2 0
-      154 GETTABLEKS                       R37 R9 K53 ["Backends"]
-      156 GETTABLEKS                       R37 R37 K57 ["Points"]
-      158 FASTCALL2                        TABLE_INSERT R34 R37 ; [+4]
-      160 MOVE                             R36 R34
-      161 GETIMPORT                        R35 K56 [table.insert]
-      163 CALL                             R35 2 0
-      164 CALL                             R33 1 1
-      165 GETIMPORT                        R34 K52 [table.freeze]
-      167 DUPTABLE                         R35 K63 [{["eventName"], ["backends"], ["description"] = "Incrementing count of user messages sent.", ["lastUpdated"]}]
-      168 LOADK                            R36 K64 ["StudioAssistantUserMessageSent"]
-      169 SETTABLEKS                       R36 R35 K58 ["eventName"]
-      171 NEWTABLE                         R36 0 1
-      173 GETTABLEKS                       R37 R9 K53 ["Backends"]
-      175 GETTABLEKS                       R37 R37 K65 ["RobloxTelemetryCounter"]
-      177 SETLIST                          R36 R37 1 [1]
-      179 SETTABLEKS                       R36 R35 K59 ["backends"]
-      181 NEWTABLE                         R36 0 3
-      183 LOADN                            R37 26
-      184 LOADN                            R38 8
-      185 LOADN                            R39 19
-      186 SETLIST                          R36 R37 3 [1]
-      188 SETTABLEKS                       R36 R35 K62 ["lastUpdated"]
-      190 CALL                             R34 1 1
-      191 GETIMPORT                        R35 K52 [table.freeze]
-      193 DUPTABLE                         R36 K69 [{["eventName"] = "CAPMessageSent", ["backends"], ["description"] = "User message sent event with request ID.", ["throttlingPercentage"], ["lastUpdated"]}]
-      194 SETTABLEKS                       R33 R36 K59 ["backends"]
-      196 GETTABLEKS                       R37 R7 K70 ["FIntUserMessageSentEventThrottlingHundredthPercent"]
-      198 SETTABLEKS                       R37 R36 K68 ["throttlingPercentage"]
-      200 NEWTABLE                         R37 0 3
-      202 LOADN                            R38 26
-      203 LOADN                            R39 8
-      204 LOADN                            R40 19
-      205 SETLIST                          R37 R38 3 [1]
-      207 SETTABLEKS                       R37 R36 K62 ["lastUpdated"]
-      209 CALL                             R35 1 1
-      210 GETIMPORT                        R36 K52 [table.freeze]
-      212 DUPTABLE                         R37 K73 [{["eventName"] = "CAPAPIKeyAdded", ["backends"], ["description"] = "User added an API key for an LLM provider.", ["lastUpdated"]}]
-      213 SETTABLEKS                       R33 R37 K59 ["backends"]
-      215 NEWTABLE                         R38 0 3
-      217 LOADN                            R39 25
-      218 LOADN                            R40 11
-      219 LOADN                            R41 4
-      220 SETLIST                          R38 R39 3 [1]
-      222 SETTABLEKS                       R38 R37 K62 ["lastUpdated"]
-      224 CALL                             R36 1 1
-      225 GETIMPORT                        R37 K52 [table.freeze]
-      227 DUPTABLE                         R38 K76 [{["eventName"] = "CAPUserFeedbackThumbsUp", ["backends"], ["description"] = "User feedback thumbs up event with message context.", ["lastUpdated"]}]
-      228 SETTABLEKS                       R33 R38 K59 ["backends"]
-      230 NEWTABLE                         R39 0 3
-      232 LOADN                            R40 25
-      233 LOADN                            R41 7
-      234 LOADN                            R42 25
-      235 SETLIST                          R39 R40 3 [1]
-      237 SETTABLEKS                       R39 R38 K62 ["lastUpdated"]
-      239 CALL                             R37 1 1
-      240 GETIMPORT                        R38 K52 [table.freeze]
-      242 DUPTABLE                         R39 K79 [{["eventName"] = "CAPUserFeedbackThumbsDown", ["backends"], ["description"] = "User feedback thumbs down event with message context.", ["lastUpdated"]}]
-      243 SETTABLEKS                       R33 R39 K59 ["backends"]
-      245 NEWTABLE                         R40 0 3
-      247 LOADN                            R41 25
-      248 LOADN                            R42 7
-      249 LOADN                            R43 25
-      250 SETLIST                          R40 R41 3 [1]
-      252 SETTABLEKS                       R40 R39 K62 ["lastUpdated"]
-      254 CALL                             R38 1 1
-      255 GETIMPORT                        R39 K52 [table.freeze]
-      257 DUPTABLE                         R40 K81 [{["eventName"], ["backends"], ["description"] = "Incrementing count of thumbs up events.", ["lastUpdated"]}]
-      258 LOADK                            R41 K82 ["StudioAssistantThumbsUp"]
-      259 SETTABLEKS                       R41 R40 K58 ["eventName"]
-      261 NEWTABLE                         R41 0 1
-      263 GETTABLEKS                       R42 R9 K53 ["Backends"]
-      265 GETTABLEKS                       R42 R42 K65 ["RobloxTelemetryCounter"]
-      267 SETLIST                          R41 R42 1 [1]
-      269 SETTABLEKS                       R41 R40 K59 ["backends"]
-      271 NEWTABLE                         R41 0 3
-      273 LOADN                            R42 25
-      274 LOADN                            R43 7
-      275 LOADN                            R44 21
-      276 SETLIST                          R41 R42 3 [1]
-      278 SETTABLEKS                       R41 R40 K62 ["lastUpdated"]
-      280 CALL                             R39 1 1
-      281 GETIMPORT                        R40 K52 [table.freeze]
-      283 DUPTABLE                         R41 K84 [{["eventName"], ["backends"], ["description"] = "Incrementing count of thumbs down events.", ["lastUpdated"]}]
-      284 LOADK                            R42 K85 ["StudioAssistantThumbsDown"]
-      285 SETTABLEKS                       R42 R41 K58 ["eventName"]
-      287 NEWTABLE                         R42 0 1
-      289 GETTABLEKS                       R43 R9 K53 ["Backends"]
-      291 GETTABLEKS                       R43 R43 K65 ["RobloxTelemetryCounter"]
-      293 SETLIST                          R42 R43 1 [1]
-      295 SETTABLEKS                       R42 R41 K59 ["backends"]
-      297 NEWTABLE                         R42 0 3
-      299 LOADN                            R43 25
-      300 LOADN                            R44 7
-      301 LOADN                            R45 21
-      302 SETLIST                          R42 R43 3 [1]
-      304 SETTABLEKS                       R42 R41 K62 ["lastUpdated"]
-      306 CALL                             R40 1 1
-      307 GETIMPORT                        R41 K52 [table.freeze]
-      309 DUPTABLE                         R42 K87 [{["eventName"], ["backends"], ["description"] = "Initial response latency, in seconds. Time between making initial HTTP request and receiving first SignalR message.", ["lastUpdated"]}]
-      310 LOADK                            R43 K88 ["StudioAssistantInitialResponseLatency"]
-      311 SETTABLEKS                       R43 R42 K58 ["eventName"]
-      313 NEWTABLE                         R43 0 1
-      315 GETTABLEKS                       R44 R9 K53 ["Backends"]
-      317 GETTABLEKS                       R44 R44 K89 ["RobloxTelemetryStat"]
-      319 SETLIST                          R43 R44 1 [1]
-      321 SETTABLEKS                       R43 R42 K59 ["backends"]
-      323 NEWTABLE                         R43 0 3
-      325 LOADN                            R44 25
-      326 LOADN                            R45 7
-      327 LOADN                            R46 21
-      328 SETLIST                          R43 R44 3 [1]
-      330 SETTABLEKS                       R43 R42 K62 ["lastUpdated"]
-      332 CALL                             R41 1 1
-      333 GETIMPORT                        R42 K52 [table.freeze]
-      335 DUPTABLE                         R43 K91 [{["eventName"], ["backends"], ["description"] = "Count of LLM stream notification gaps that were skipped.", ["lastUpdated"]}]
-      336 LOADK                            R44 K92 ["StudioAssistantNotificationGapSkippedCount"]
-      337 SETTABLEKS                       R44 R43 K58 ["eventName"]
-      339 NEWTABLE                         R44 0 1
-      341 GETTABLEKS                       R45 R9 K53 ["Backends"]
-      343 GETTABLEKS                       R45 R45 K65 ["RobloxTelemetryCounter"]
-      345 SETLIST                          R44 R45 1 [1]
-      347 SETTABLEKS                       R44 R43 K59 ["backends"]
-      349 NEWTABLE                         R44 0 3
-      351 LOADN                            R45 26
-      352 LOADN                            R46 10
-      353 LOADN                            R47 5
-      354 SETLIST                          R44 R45 3 [1]
-      356 SETTABLEKS                       R44 R43 K62 ["lastUpdated"]
-      358 CALL                             R42 1 1
-      359 GETIMPORT                        R43 K52 [table.freeze]
-      361 DUPTABLE                         R44 K94 [{["eventName"], ["backends"], ["description"] = "User request journey duration in seconds. Time between sending first message to request ended.", ["lastUpdated"]}]
-      362 LOADK                            R45 K95 ["StudioAssistantRequestJourney"]
-      363 SETTABLEKS                       R45 R44 K58 ["eventName"]
-      365 NEWTABLE                         R45 0 1
-      367 GETTABLEKS                       R46 R9 K53 ["Backends"]
-      369 GETTABLEKS                       R46 R46 K89 ["RobloxTelemetryStat"]
-      371 SETLIST                          R45 R46 1 [1]
-      373 SETTABLEKS                       R45 R44 K59 ["backends"]
-      375 NEWTABLE                         R45 0 3
-      377 LOADN                            R46 25
-      378 LOADN                            R47 10
-      379 LOADN                            R48 22
-      380 SETLIST                          R45 R46 3 [1]
-      382 SETTABLEKS                       R45 R44 K62 ["lastUpdated"]
-      384 CALL                             R43 1 1
-      385 GETIMPORT                        R44 K52 [table.freeze]
-      387 DUPTABLE                         R45 K98 [{["eventName"] = "CAPRequestJourney", ["backends"], ["description"] = "User request journey detail.", ["lastUpdated"]}]
-      388 SETTABLEKS                       R33 R45 K59 ["backends"]
-      390 NEWTABLE                         R46 0 3
-      392 LOADN                            R47 25
-      393 LOADN                            R48 11
-      394 LOADN                            R49 1
-      395 SETLIST                          R46 R47 3 [1]
-      397 SETTABLEKS                       R46 R45 K62 ["lastUpdated"]
-      399 CALL                             R44 1 1
-      400 GETIMPORT                        R45 K52 [table.freeze]
-      402 DUPTABLE                         R46 K100 [{["eventName"], ["backends"], ["description"] = "Incrementing count of error events with error type attached.", ["lastUpdated"]}]
-      403 LOADK                            R47 K101 ["StudioAssistantErrorEvent"]
-      404 SETTABLEKS                       R47 R46 K58 ["eventName"]
-      406 NEWTABLE                         R47 0 1
-      408 GETTABLEKS                       R48 R9 K53 ["Backends"]
-      410 GETTABLEKS                       R48 R48 K65 ["RobloxTelemetryCounter"]
-      412 SETLIST                          R47 R48 1 [1]
-      414 SETTABLEKS                       R47 R46 K59 ["backends"]
-      416 NEWTABLE                         R47 0 3
-      418 LOADN                            R48 25
-      419 LOADN                            R49 7
-      420 LOADN                            R50 21
-      421 SETLIST                          R47 R48 3 [1]
-      423 SETTABLEKS                       R47 R46 K62 ["lastUpdated"]
-      425 CALL                             R45 1 1
-      426 GETIMPORT                        R46 K52 [table.freeze]
-      428 DUPTABLE                         R47 K104 [{["eventName"] = "CAPErrorEvent", ["backends"], ["description"] = "Assistant error detail.", ["lastUpdated"]}]
-      429 SETTABLEKS                       R33 R47 K59 ["backends"]
-      431 NEWTABLE                         R48 0 3
-      433 LOADN                            R49 26
-      434 LOADN                            R50 7
-      435 LOADN                            R51 26
-      436 SETLIST                          R48 R49 3 [1]
-      438 SETTABLEKS                       R48 R47 K62 ["lastUpdated"]
-      440 CALL                             R46 1 1
-      441 GETIMPORT                        R47 K52 [table.freeze]
-      443 DUPTABLE                         R48 K106 [{["eventName"], ["backends"], ["description"] = "Collection of markdown error events, with markdown attached.", ["throttlingPercentage"], ["lastUpdated"]}]
-      444 LOADK                            R49 K107 ["StudioAssistantMarkdownError"]
-      445 SETTABLEKS                       R49 R48 K58 ["eventName"]
-      447 NEWTABLE                         R49 0 1
-      449 GETTABLEKS                       R50 R9 K53 ["Backends"]
-      451 GETTABLEKS                       R50 R50 K57 ["Points"]
-      453 SETLIST                          R49 R50 1 [1]
-      455 SETTABLEKS                       R49 R48 K59 ["backends"]
-      457 GETTABLEKS                       R49 R7 K108 ["FIntMarkdownErrorEventThrottlingHundredthPercent"]
-      459 SETTABLEKS                       R49 R48 K68 ["throttlingPercentage"]
-      461 NEWTABLE                         R49 0 3
-      463 LOADN                            R50 25
-      464 LOADN                            R51 7
-      465 LOADN                            R52 21
-      466 SETLIST                          R49 R50 3 [1]
-      468 SETTABLEKS                       R49 R48 K62 ["lastUpdated"]
-      470 CALL                             R47 1 1
-      471 GETIMPORT                        R48 K52 [table.freeze]
-      473 DUPTABLE                         R49 K111 [{["eventName"] = "CAPMessageResubmitted", ["backends"], ["description"] = "User message retry/resubmit event with request ID.", ["lastUpdated"]}]
-      474 SETTABLEKS                       R33 R49 K59 ["backends"]
-      476 NEWTABLE                         R50 0 3
-      478 LOADN                            R51 25
-      479 LOADN                            R52 8
-      480 LOADN                            R53 7
-      481 SETLIST                          R50 R51 3 [1]
-      483 SETTABLEKS                       R50 R49 K62 ["lastUpdated"]
-      485 CALL                             R48 1 1
-      486 GETIMPORT                        R49 K52 [table.freeze]
-      488 DUPTABLE                         R50 K114 [{["eventName"] = "CAPStopGeneration", ["backends"], ["description"] = "User stop generation event with request ID.", ["lastUpdated"]}]
-      489 SETTABLEKS                       R33 R50 K59 ["backends"]
-      491 NEWTABLE                         R51 0 3
-      493 LOADN                            R52 25
-      494 LOADN                            R53 8
-      495 LOADN                            R54 7
-      496 SETLIST                          R51 R52 3 [1]
-      498 SETTABLEKS                       R51 R50 K62 ["lastUpdated"]
-      500 CALL                             R49 1 1
-      501 GETIMPORT                        R50 K52 [table.freeze]
-      503 DUPTABLE                         R51 K117 [{["eventName"] = "CAPToolEnded", ["backends"], ["description"] = "Tool invocation ended event with request ID and tool name", ["lastUpdated"]}]
-      504 SETTABLEKS                       R33 R51 K59 ["backends"]
-      506 NEWTABLE                         R52 0 3
-      508 LOADN                            R53 25
-      509 LOADN                            R54 7
-      510 LOADN                            R55 21
-      511 SETLIST                          R52 R53 3 [1]
-      513 SETTABLEKS                       R52 R51 K62 ["lastUpdated"]
-      515 CALL                             R50 1 1
-      516 GETIMPORT                        R51 K52 [table.freeze]
-      518 DUPTABLE                         R52 K120 [{["eventName"] = "StudioAssistantToolEndedCount", ["backends"], ["description"] = "Count of completed tool invocations.", ["lastUpdated"]}]
-      519 NEWTABLE                         R53 0 1
-      521 GETTABLEKS                       R54 R9 K53 ["Backends"]
-      523 GETTABLEKS                       R54 R54 K65 ["RobloxTelemetryCounter"]
-      525 SETLIST                          R53 R54 1 [1]
-      527 SETTABLEKS                       R53 R52 K59 ["backends"]
-      529 NEWTABLE                         R53 0 3
-      531 LOADN                            R54 26
-      532 LOADN                            R55 7
-      533 LOADN                            R56 24
-      534 SETLIST                          R53 R54 3 [1]
-      536 SETTABLEKS                       R53 R52 K62 ["lastUpdated"]
-      538 CALL                             R51 1 1
-      539 GETIMPORT                        R52 K52 [table.freeze]
-      541 DUPTABLE                         R53 K123 [{["eventName"] = "CAPToolStarted", ["backends"], ["description"] = "Tool invocation started event with request ID and tool name.", ["lastUpdated"]}]
-      542 SETTABLEKS                       R33 R53 K59 ["backends"]
-      544 NEWTABLE                         R54 0 3
-      546 LOADN                            R55 25
-      547 LOADN                            R56 8
-      548 LOADN                            R57 7
-      549 SETLIST                          R54 R55 3 [1]
-      551 SETTABLEKS                       R54 R53 K62 ["lastUpdated"]
-      553 CALL                             R52 1 1
-      554 GETIMPORT                        R53 K52 [table.freeze]
-      556 DUPTABLE                         R54 K126 [{["eventName"] = "StudioAssistantToolStartedCount", ["backends"], ["description"] = "Count of started tool invocations.", ["lastUpdated"]}]
-      557 NEWTABLE                         R55 0 1
-      559 GETTABLEKS                       R56 R9 K53 ["Backends"]
-      561 GETTABLEKS                       R56 R56 K65 ["RobloxTelemetryCounter"]
-      563 SETLIST                          R55 R56 1 [1]
-      565 SETTABLEKS                       R55 R54 K59 ["backends"]
-      567 NEWTABLE                         R55 0 3
-      569 LOADN                            R56 26
-      570 LOADN                            R57 7
-      571 LOADN                            R58 24
-      572 SETLIST                          R55 R56 3 [1]
-      574 SETTABLEKS                       R55 R54 K62 ["lastUpdated"]
-      576 CALL                             R53 1 1
-      577 GETIMPORT                        R54 K52 [table.freeze]
-      579 DUPTABLE                         R55 K129 [{["eventName"] = "StudioAssistantFailedToolInvocation", ["backends"], ["description"] = "Tool invocation failed before local execution began.", ["lastUpdated"]}]
-      580 SETTABLEKS                       R33 R55 K59 ["backends"]
-      582 NEWTABLE                         R56 0 3
-      584 LOADN                            R57 26
-      585 LOADN                            R58 7
-      586 LOADN                            R59 24
-      587 SETLIST                          R56 R57 3 [1]
-      589 SETTABLEKS                       R56 R55 K62 ["lastUpdated"]
-      591 CALL                             R54 1 1
-      592 GETIMPORT                        R55 K52 [table.freeze]
-      594 DUPTABLE                         R56 K132 [{["eventName"] = "StudioAssistantFailedToolInvocationCount", ["backends"], ["description"] = "Count of tool invocations that failed before local execution began.", ["lastUpdated"]}]
-      595 NEWTABLE                         R57 0 1
-      597 GETTABLEKS                       R58 R9 K53 ["Backends"]
-      599 GETTABLEKS                       R58 R58 K65 ["RobloxTelemetryCounter"]
-      601 SETLIST                          R57 R58 1 [1]
-      603 SETTABLEKS                       R57 R56 K59 ["backends"]
-      605 NEWTABLE                         R57 0 3
-      607 LOADN                            R58 26
-      608 LOADN                            R59 7
-      609 LOADN                            R60 24
-      610 SETLIST                          R57 R58 3 [1]
-      612 SETTABLEKS                       R57 R56 K62 ["lastUpdated"]
-      614 CALL                             R55 1 1
-      615 GETIMPORT                        R56 K52 [table.freeze]
-      617 DUPTABLE                         R57 K135 [{["eventName"] = "CAPToolConfirmationShown", ["backends"], ["description"] = "Tool confirmation dialog shown event with request ID, tool name, and warning message.", ["lastUpdated"]}]
-      618 SETTABLEKS                       R33 R57 K59 ["backends"]
-      620 NEWTABLE                         R58 0 3
-      622 LOADN                            R59 25
-      623 LOADN                            R60 9
-      624 LOADN                            R61 19
-      625 SETLIST                          R58 R59 3 [1]
-      627 SETTABLEKS                       R58 R57 K62 ["lastUpdated"]
-      629 CALL                             R56 1 1
-      630 GETIMPORT                        R57 K52 [table.freeze]
-      632 DUPTABLE                         R58 K138 [{["eventName"] = "CAPToolConfirmationResult", ["backends"], ["description"] = "Tool confirmation dialog result event with request ID and user choice.", ["lastUpdated"]}]
-      633 SETTABLEKS                       R33 R58 K59 ["backends"]
-      635 NEWTABLE                         R59 0 3
-      637 LOADN                            R60 25
-      638 LOADN                            R61 9
-      639 LOADN                            R62 19
-      640 SETLIST                          R59 R60 3 [1]
-      642 SETTABLEKS                       R59 R58 K62 ["lastUpdated"]
-      644 CALL                             R57 1 1
-      645 GETIMPORT                        R58 K52 [table.freeze]
-      647 DUPTABLE                         R59 K141 [{["eventName"] = "CAPExternalAPIError", ["backends"], ["description"] = "External LLM API error event with request ID, model, and HTTP status code.", ["lastUpdated"]}]
-      648 SETTABLEKS                       R33 R59 K59 ["backends"]
-      650 NEWTABLE                         R60 0 3
-      652 LOADN                            R61 25
-      653 LOADN                            R62 12
-      654 LOADN                            R63 16
-      655 SETLIST                          R60 R61 3 [1]
-      657 SETTABLEKS                       R60 R59 K62 ["lastUpdated"]
-      659 CALL                             R58 1 1
-      660 GETIMPORT                        R59 K52 [table.freeze]
-      662 DUPTABLE                         R60 K144 [{["eventName"] = "CAPMeshGenActivated", ["backends"], ["description"] = "Count of MeshGen tool activations.", ["lastUpdated"]}]
-      663 NEWTABLE                         R61 0 1
-      665 GETTABLEKS                       R62 R9 K53 ["Backends"]
-      667 GETTABLEKS                       R62 R62 K65 ["RobloxTelemetryCounter"]
-      669 SETLIST                          R61 R62 1 [1]
-      671 SETTABLEKS                       R61 R60 K59 ["backends"]
-      673 NEWTABLE                         R61 0 3
-      675 LOADN                            R62 26
-      676 LOADN                            R63 2
-      677 LOADN                            R64 6
-      678 SETLIST                          R61 R62 3 [1]
-      680 SETTABLEKS                       R61 R60 K62 ["lastUpdated"]
-      682 CALL                             R59 1 1
-      683 GETIMPORT                        R60 K52 [table.freeze]
-      685 DUPTABLE                         R61 K147 [{["eventName"] = "CAPMeshGenCompletedSuccess", ["backends"], ["description"] = "Count of successful MeshGen completions.", ["lastUpdated"]}]
-      686 NEWTABLE                         R62 0 1
-      688 GETTABLEKS                       R63 R9 K53 ["Backends"]
-      690 GETTABLEKS                       R63 R63 K65 ["RobloxTelemetryCounter"]
-      692 SETLIST                          R62 R63 1 [1]
-      694 SETTABLEKS                       R62 R61 K59 ["backends"]
-      696 NEWTABLE                         R62 0 3
-      698 LOADN                            R63 26
-      699 LOADN                            R64 2
-      700 LOADN                            R65 6
-      701 SETLIST                          R62 R63 3 [1]
-      703 SETTABLEKS                       R62 R61 K62 ["lastUpdated"]
-      705 CALL                             R60 1 1
-      706 GETIMPORT                        R61 K52 [table.freeze]
-      708 DUPTABLE                         R62 K150 [{["eventName"] = "CAPMeshGenCompletedFailure", ["backends"], ["description"] = "Count of failed MeshGen completions.", ["lastUpdated"]}]
-      709 NEWTABLE                         R63 0 1
-      711 GETTABLEKS                       R64 R9 K53 ["Backends"]
-      713 GETTABLEKS                       R64 R64 K65 ["RobloxTelemetryCounter"]
-      715 SETLIST                          R63 R64 1 [1]
-      717 SETTABLEKS                       R63 R62 K59 ["backends"]
-      719 NEWTABLE                         R63 0 3
-      721 LOADN                            R64 26
-      722 LOADN                            R65 2
-      723 LOADN                            R66 6
-      724 SETLIST                          R63 R64 3 [1]
-      726 SETTABLEKS                       R63 R62 K62 ["lastUpdated"]
-      728 CALL                             R61 1 1
-      729 GETIMPORT                        R62 K52 [table.freeze]
-      731 DUPTABLE                         R63 K153 [{["eventName"] = "CAPMeshGenCompleted", ["backends"], ["description"] = "MeshGen generation completed event with details.", ["lastUpdated"]}]
-      732 SETTABLEKS                       R33 R63 K59 ["backends"]
-      734 NEWTABLE                         R64 0 3
-      736 LOADN                            R65 26
-      737 LOADN                            R66 2
-      738 LOADN                            R67 6
-      739 SETLIST                          R64 R65 3 [1]
-      741 SETTABLEKS                       R64 R63 K62 ["lastUpdated"]
-      743 CALL                             R62 1 1
-      744 GETIMPORT                        R63 K52 [table.freeze]
-      746 DUPTABLE                         R64 K156 [{["eventName"] = "CAPMeshGenPublishedAssetsSuccess", ["backends"], ["description"] = "Count of successful MeshGen asset publications.", ["lastUpdated"]}]
-      747 NEWTABLE                         R65 0 1
-      749 GETTABLEKS                       R66 R9 K53 ["Backends"]
-      751 GETTABLEKS                       R66 R66 K65 ["RobloxTelemetryCounter"]
-      753 SETLIST                          R65 R66 1 [1]
-      755 SETTABLEKS                       R65 R64 K59 ["backends"]
-      757 NEWTABLE                         R65 0 3
-      759 LOADN                            R66 26
-      760 LOADN                            R67 2
-      761 LOADN                            R68 6
-      762 SETLIST                          R65 R66 3 [1]
-      764 SETTABLEKS                       R65 R64 K62 ["lastUpdated"]
-      766 CALL                             R63 1 1
-      767 GETIMPORT                        R64 K52 [table.freeze]
-      769 DUPTABLE                         R65 K159 [{["eventName"] = "CAPMeshGenPublishedAssetsFailure", ["backends"], ["description"] = "Count of failed MeshGen asset publications.", ["lastUpdated"]}]
-      770 NEWTABLE                         R66 0 1
-      772 GETTABLEKS                       R67 R9 K53 ["Backends"]
-      774 GETTABLEKS                       R67 R67 K65 ["RobloxTelemetryCounter"]
-      776 SETLIST                          R66 R67 1 [1]
-      778 SETTABLEKS                       R66 R65 K59 ["backends"]
-      780 NEWTABLE                         R66 0 3
-      782 LOADN                            R67 26
-      783 LOADN                            R68 2
-      784 LOADN                            R69 6
-      785 SETLIST                          R66 R67 3 [1]
-      787 SETTABLEKS                       R66 R65 K62 ["lastUpdated"]
-      789 CALL                             R64 1 1
-      790 GETIMPORT                        R65 K52 [table.freeze]
-      792 DUPTABLE                         R66 K162 [{["eventName"] = "CAPMeshGenPublishedAssets", ["backends"], ["description"] = "MeshGen assets published event with details.", ["lastUpdated"]}]
-      793 SETTABLEKS                       R33 R66 K59 ["backends"]
-      795 NEWTABLE                         R67 0 3
-      797 LOADN                            R68 26
-      798 LOADN                            R69 2
-      799 LOADN                            R70 6
-      800 SETLIST                          R67 R68 3 [1]
-      802 SETTABLEKS                       R67 R66 K62 ["lastUpdated"]
-      804 CALL                             R65 1 1
-      805 GETIMPORT                        R66 K52 [table.freeze]
-      807 DUPTABLE                         R67 K165 [{["eventName"] = "CAPMeshGenMeshInsertedSuccess", ["backends"], ["description"] = "Count of successful MeshGen mesh insertions.", ["lastUpdated"]}]
-      808 NEWTABLE                         R68 0 1
-      810 GETTABLEKS                       R69 R9 K53 ["Backends"]
-      812 GETTABLEKS                       R69 R69 K65 ["RobloxTelemetryCounter"]
-      814 SETLIST                          R68 R69 1 [1]
-      816 SETTABLEKS                       R68 R67 K59 ["backends"]
-      818 NEWTABLE                         R68 0 3
-      820 LOADN                            R69 26
-      821 LOADN                            R70 2
-      822 LOADN                            R71 6
-      823 SETLIST                          R68 R69 3 [1]
-      825 SETTABLEKS                       R68 R67 K62 ["lastUpdated"]
-      827 CALL                             R66 1 1
-      828 GETIMPORT                        R67 K52 [table.freeze]
-      830 DUPTABLE                         R68 K168 [{["eventName"] = "CAPMeshGenMeshInsertedFailure", ["backends"], ["description"] = "Count of failed MeshGen mesh insertions.", ["lastUpdated"]}]
-      831 NEWTABLE                         R69 0 1
-      833 GETTABLEKS                       R70 R9 K53 ["Backends"]
-      835 GETTABLEKS                       R70 R70 K65 ["RobloxTelemetryCounter"]
-      837 SETLIST                          R69 R70 1 [1]
-      839 SETTABLEKS                       R69 R68 K59 ["backends"]
-      841 NEWTABLE                         R69 0 3
-      843 LOADN                            R70 26
-      844 LOADN                            R71 2
-      845 LOADN                            R72 6
-      846 SETLIST                          R69 R70 3 [1]
-      848 SETTABLEKS                       R69 R68 K62 ["lastUpdated"]
-      850 CALL                             R67 1 1
-      851 GETIMPORT                        R68 K52 [table.freeze]
-      853 DUPTABLE                         R69 K171 [{["eventName"] = "CAPMeshGenMeshInserted", ["backends"], ["description"] = "MeshGen mesh inserted event with details.", ["lastUpdated"]}]
-      854 SETTABLEKS                       R33 R69 K59 ["backends"]
-      856 NEWTABLE                         R70 0 3
-      858 LOADN                            R71 26
-      859 LOADN                            R72 2
-      860 LOADN                            R73 6
-      861 SETLIST                          R70 R71 3 [1]
-      863 SETTABLEKS                       R70 R69 K62 ["lastUpdated"]
-      865 CALL                             R68 1 1
-      866 GETIMPORT                        R69 K52 [table.freeze]
-      868 DUPTABLE                         R70 K173 [{["eventName"], ["backends"], ["description"] = "Count of PrimitiveGen completions with success status.", ["lastUpdated"]}]
-      869 LOADK                            R71 K174 ["StudioAssistantPrimitiveGenCompletedCount"]
-      870 SETTABLEKS                       R71 R70 K58 ["eventName"]
-      872 NEWTABLE                         R71 0 1
-      874 GETTABLEKS                       R72 R9 K53 ["Backends"]
-      876 GETTABLEKS                       R72 R72 K65 ["RobloxTelemetryCounter"]
-      878 SETLIST                          R71 R72 1 [1]
-      880 SETTABLEKS                       R71 R70 K59 ["backends"]
-      882 NEWTABLE                         R71 0 3
-      884 LOADN                            R72 26
-      885 LOADN                            R73 3
-      886 LOADN                            R74 12
-      887 SETLIST                          R71 R72 3 [1]
-      889 SETTABLEKS                       R71 R70 K62 ["lastUpdated"]
-      891 CALL                             R69 1 1
-      892 GETIMPORT                        R70 K52 [table.freeze]
-      894 DUPTABLE                         R71 K176 [{["eventName"], ["backends"], ["description"] = "PrimitiveGen completion event with generation, prompt, render latency, and dependency details.", ["lastUpdated"]}]
-      895 LOADK                            R72 K177 ["StudioAssistantPrimitiveGenCompleted"]
-      896 SETTABLEKS                       R72 R71 K58 ["eventName"]
-      898 SETTABLEKS                       R33 R71 K59 ["backends"]
-      900 NEWTABLE                         R72 0 3
-      902 LOADN                            R73 26
-      903 LOADN                            R74 3
-      904 LOADN                            R75 12
-      905 SETLIST                          R72 R73 3 [1]
-      907 SETTABLEKS                       R72 R71 K62 ["lastUpdated"]
-      909 CALL                             R70 1 1
-      910 GETIMPORT                        R71 K52 [table.freeze]
-      912 DUPTABLE                         R72 K179 [{["eventName"], ["backends"], ["description"] = "MCP `auto_setup_avatar` tool call started.", ["lastUpdated"]}]
-      913 LOADK                            R73 K180 ["StudioAssistantAvatarAutoSetupRequested"]
-      914 SETTABLEKS                       R73 R72 K58 ["eventName"]
-      916 SETTABLEKS                       R33 R72 K59 ["backends"]
-      918 NEWTABLE                         R73 0 3
-      920 LOADN                            R74 26
-      921 LOADN                            R75 7
-      922 LOADN                            R76 22
-      923 SETLIST                          R73 R74 3 [1]
-      925 SETTABLEKS                       R73 R72 K62 ["lastUpdated"]
-      927 CALL                             R71 1 1
-      928 GETIMPORT                        R72 K52 [table.freeze]
-      930 DUPTABLE                         R73 K182 [{["eventName"], ["backends"], ["description"] = "Auto-setup options used for an MCP `auto_setup_avatar` call.", ["lastUpdated"]}]
-      931 LOADK                            R74 K183 ["StudioAssistantAvatarAutoSetupOptions"]
-      932 SETTABLEKS                       R74 R73 K58 ["eventName"]
-      934 SETTABLEKS                       R33 R73 K59 ["backends"]
-      936 NEWTABLE                         R74 0 3
-      938 LOADN                            R75 26
-      939 LOADN                            R76 7
-      940 LOADN                            R77 22
-      941 SETLIST                          R74 R75 3 [1]
-      943 SETTABLEKS                       R74 R73 K62 ["lastUpdated"]
-      945 CALL                             R72 1 1
-      946 GETIMPORT                        R73 K52 [table.freeze]
-      948 DUPTABLE                         R74 K185 [{["eventName"], ["backends"], ["description"] = "Engine assigned a job id to an MCP `auto_setup_avatar` call.", ["lastUpdated"]}]
-      949 LOADK                            R75 K186 ["StudioAssistantAvatarAutoSetupJobInitialized"]
-      950 SETTABLEKS                       R75 R74 K58 ["eventName"]
-      952 SETTABLEKS                       R33 R74 K59 ["backends"]
-      954 NEWTABLE                         R75 0 3
-      956 LOADN                            R76 26
-      957 LOADN                            R77 7
-      958 LOADN                            R78 22
-      959 SETLIST                          R75 R76 3 [1]
-      961 SETTABLEKS                       R75 R74 K62 ["lastUpdated"]
-      963 CALL                             R73 1 1
-      964 GETIMPORT                        R74 K52 [table.freeze]
-      966 DUPTABLE                         R75 K188 [{["eventName"], ["backends"], ["description"] = "MCP `auto_setup_avatar` tool call completed successfully.", ["lastUpdated"]}]
-      967 LOADK                            R76 K189 ["StudioAssistantAvatarAutoSetupFinish"]
-      968 SETTABLEKS                       R76 R75 K58 ["eventName"]
-      970 SETTABLEKS                       R33 R75 K59 ["backends"]
-      972 NEWTABLE                         R76 0 3
-      974 LOADN                            R77 26
-      975 LOADN                            R78 7
-      976 LOADN                            R79 22
-      977 SETLIST                          R76 R77 3 [1]
-      979 SETTABLEKS                       R76 R75 K62 ["lastUpdated"]
-      981 CALL                             R74 1 1
-      982 GETIMPORT                        R75 K52 [table.freeze]
-      984 DUPTABLE                         R76 K191 [{["eventName"], ["backends"], ["description"] = "MCP `auto_setup_avatar` tool call failed before returning a model.", ["lastUpdated"]}]
-      985 LOADK                            R77 K192 ["StudioAssistantAvatarAutoSetupFailure"]
-      986 SETTABLEKS                       R77 R76 K58 ["eventName"]
-      988 SETTABLEKS                       R33 R76 K59 ["backends"]
-      990 NEWTABLE                         R77 0 3
-      992 LOADN                            R78 26
-      993 LOADN                            R79 7
-      994 LOADN                            R80 22
-      995 SETLIST                          R77 R78 3 [1]
-      997 SETTABLEKS                       R77 R76 K62 ["lastUpdated"]
-      999 CALL                             R75 1 1
-     1000 GETIMPORT                        R76 K52 [table.freeze]
-     1002 DUPTABLE                         R77 K194 [{["eventName"], ["backends"], ["description"] = "Count of successful MCP `auto_setup_avatar` tool calls.", ["lastUpdated"]}]
-     1003 LOADK                            R78 K195 ["StudioAssistantAvatarAutoSetupFinishCount"]
-     1004 SETTABLEKS                       R78 R77 K58 ["eventName"]
-     1006 NEWTABLE                         R78 0 1
-     1008 GETTABLEKS                       R79 R9 K53 ["Backends"]
-     1010 GETTABLEKS                       R79 R79 K65 ["RobloxTelemetryCounter"]
-     1012 SETLIST                          R78 R79 1 [1]
-     1014 SETTABLEKS                       R78 R77 K59 ["backends"]
-     1016 NEWTABLE                         R78 0 3
-     1018 LOADN                            R79 26
-     1019 LOADN                            R80 7
-     1020 LOADN                            R81 29
-     1021 SETLIST                          R78 R79 3 [1]
-     1023 SETTABLEKS                       R78 R77 K62 ["lastUpdated"]
-     1025 CALL                             R76 1 1
-     1026 GETIMPORT                        R77 K52 [table.freeze]
-     1028 DUPTABLE                         R78 K197 [{["eventName"], ["backends"], ["description"] = "Count of failed MCP `auto_setup_avatar` tool calls.", ["lastUpdated"]}]
-     1029 LOADK                            R79 K198 ["StudioAssistantAvatarAutoSetupFailureCount"]
-     1030 SETTABLEKS                       R79 R78 K58 ["eventName"]
-     1032 NEWTABLE                         R79 0 1
-     1034 GETTABLEKS                       R80 R9 K53 ["Backends"]
-     1036 GETTABLEKS                       R80 R80 K65 ["RobloxTelemetryCounter"]
-     1038 SETLIST                          R79 R80 1 [1]
-     1040 SETTABLEKS                       R79 R78 K59 ["backends"]
-     1042 NEWTABLE                         R79 0 3
-     1044 LOADN                            R80 26
-     1045 LOADN                            R81 7
-     1046 LOADN                            R82 29
-     1047 SETLIST                          R79 R80 3 [1]
-     1049 SETTABLEKS                       R79 R78 K62 ["lastUpdated"]
-     1051 CALL                             R77 1 1
-     1052 GETIMPORT                        R78 K52 [table.freeze]
-     1054 DUPTABLE                         R79 K200 [{["eventName"], ["backends"], ["description"] = "Count of user clicks on the 'refresh' button of the suggest-segmentation row, labelled by modelFlow and inputFormat.", ["lastUpdated"]}]
-     1055 LOADK                            R80 K201 ["StudioAssistantGen3DSegmentationRefresh"]
-     1056 SETTABLEKS                       R80 R79 K58 ["eventName"]
-     1058 NEWTABLE                         R80 0 1
-     1060 GETTABLEKS                       R81 R9 K53 ["Backends"]
-     1062 GETTABLEKS                       R81 R81 K65 ["RobloxTelemetryCounter"]
-     1064 SETLIST                          R80 R81 1 [1]
-     1066 SETTABLEKS                       R80 R79 K59 ["backends"]
-     1068 NEWTABLE                         R80 0 3
-     1070 LOADN                            R81 26
-     1071 LOADN                            R82 6
-     1072 LOADN                            R83 9
-     1073 SETLIST                          R80 R81 3 [1]
-     1075 SETTABLEKS                       R80 R79 K62 ["lastUpdated"]
-     1077 CALL                             R78 1 1
-     1078 GETIMPORT                        R79 K52 [table.freeze]
-     1080 DUPTABLE                         R80 K203 [{["eventName"], ["backends"], ["description"] = "Fired when a tagged AI-generated instance is destroyed within the current Studio session. Join with the inserted event on generationId to compute % deleted within session.", ["lastUpdated"]}]
-     1081 LOADK                            R81 K204 ["StudioAssistantGen3DInstanceDeleted"]
-     1082 SETTABLEKS                       R81 R80 K58 ["eventName"]
-     1084 SETTABLEKS                       R33 R80 K59 ["backends"]
-     1086 NEWTABLE                         R81 0 3
-     1088 LOADN                            R82 26
-     1089 LOADN                            R83 6
-     1090 LOADN                            R84 9
-     1091 SETLIST                          R81 R82 3 [1]
-     1093 SETTABLEKS                       R81 R80 K62 ["lastUpdated"]
-     1095 CALL                             R79 1 1
-     1096 GETIMPORT                        R80 K52 [table.freeze]
-     1098 DUPTABLE                         R81 K206 [{["eventName"], ["backends"], ["description"] = "Fired once per image-preview batch (MeshGen/PrimitiveGen picker) with the option ids shown to the user.", ["lastUpdated"]}]
-     1099 LOADK                            R82 K207 ["StudioAssistantGen3DImageImpression"]
-     1100 SETTABLEKS                       R82 R81 K58 ["eventName"]
-     1102 SETTABLEKS                       R33 R81 K59 ["backends"]
-     1104 NEWTABLE                         R82 0 3
-     1106 LOADN                            R83 26
-     1107 LOADN                            R84 7
-     1108 LOADN                            R85 30
-     1109 SETLIST                          R82 R83 3 [1]
-     1111 SETTABLEKS                       R82 R81 K62 ["lastUpdated"]
-     1113 CALL                             R80 1 1
-     1114 GETIMPORT                        R81 K52 [table.freeze]
-     1116 DUPTABLE                         R82 K209 [{["eventName"], ["backends"], ["description"] = "Count of image-preview picker actions (select/refresh/refine/back), labelled by action and modelFlow.", ["lastUpdated"]}]
-     1117 LOADK                            R83 K210 ["StudioAssistantGen3DImageActionCount"]
-     1118 SETTABLEKS                       R83 R82 K58 ["eventName"]
-     1120 NEWTABLE                         R83 0 1
-     1122 GETTABLEKS                       R84 R9 K53 ["Backends"]
-     1124 GETTABLEKS                       R84 R84 K65 ["RobloxTelemetryCounter"]
-     1126 SETLIST                          R83 R84 1 [1]
-     1128 SETTABLEKS                       R83 R82 K59 ["backends"]
-     1130 NEWTABLE                         R83 0 3
-     1132 LOADN                            R84 26
-     1133 LOADN                            R85 7
-     1134 LOADN                            R86 30
-     1135 SETLIST                          R83 R84 3 [1]
-     1137 SETTABLEKS                       R83 R82 K62 ["lastUpdated"]
-     1139 CALL                             R81 1 1
-     1140 GETIMPORT                        R82 K52 [table.freeze]
-     1142 DUPTABLE                         R83 K212 [{["eventName"], ["backends"], ["description"] = "Fired for each user action taken on the image-preview picker (MeshGen/PrimitiveGen).", ["lastUpdated"]}]
-     1143 LOADK                            R84 K213 ["StudioAssistantGen3DImageAction"]
-     1144 SETTABLEKS                       R84 R83 K58 ["eventName"]
-     1146 SETTABLEKS                       R33 R83 K59 ["backends"]
-     1148 NEWTABLE                         R84 0 3
-     1150 LOADN                            R85 26
-     1151 LOADN                            R86 7
-     1152 LOADN                            R87 30
-     1153 SETLIST                          R84 R85 3 [1]
-     1155 SETTABLEKS                       R84 R83 K62 ["lastUpdated"]
-     1157 CALL                             R82 1 1
-     1158 GETIMPORT                        R83 K52 [table.freeze]
-     1160 DUPTABLE                         R84 K215 [{["eventName"], ["backends"], ["description"] = "Fired per distinct generationId still tagged in the DataModel when a place publish starts. Shared across MeshGen, PrimitiveGen, TextureGen, SegmentMesh, LayoutGen, and future Gen3D-style tools. modelFlow is mesh, procedural, texture1 (rbx-texture-1), texture2 (rbx-texture-2), segment (SegmentMesh), or scene (LayoutGen).", ["lastUpdated"]}]
-     1161 LOADK                            R85 K216 ["StudioAssistantGen3DAssetPublished"]
-     1162 SETTABLEKS                       R85 R84 K58 ["eventName"]
-     1164 SETTABLEKS                       R33 R84 K59 ["backends"]
-     1166 NEWTABLE                         R85 0 3
-     1168 LOADN                            R86 26
-     1169 LOADN                            R87 10
-     1170 LOADN                            R88 27
-     1171 SETLIST                          R85 R86 3 [1]
-     1173 SETTABLEKS                       R85 R84 K62 ["lastUpdated"]
-     1175 CALL                             R83 1 1
-     1176 GETIMPORT                        R84 K52 [table.freeze]
-     1178 DUPTABLE                         R85 K218 [{["eventName"], ["backends"], ["description"] = "Count of AI-generated assets still present at publish time, labelled by modelFlow.", ["lastUpdated"]}]
-     1179 LOADK                            R86 K219 ["StudioAssistantGen3DAssetPublishedCount"]
-     1180 SETTABLEKS                       R86 R85 K58 ["eventName"]
-     1182 NEWTABLE                         R86 0 1
-     1184 GETTABLEKS                       R87 R9 K53 ["Backends"]
-     1186 GETTABLEKS                       R87 R87 K65 ["RobloxTelemetryCounter"]
-     1188 SETLIST                          R86 R87 1 [1]
-     1190 SETTABLEKS                       R86 R85 K59 ["backends"]
-     1192 NEWTABLE                         R86 0 3
-     1194 LOADN                            R87 26
-     1195 LOADN                            R88 10
-     1196 LOADN                            R89 27
-     1197 SETLIST                          R86 R87 3 [1]
-     1199 SETTABLEKS                       R86 R85 K62 ["lastUpdated"]
-     1201 CALL                             R84 1 1
-     1202 GETIMPORT                        R85 K52 [table.freeze]
-     1204 DUPTABLE                         R86 K221 [{["eventName"], ["backends"], ["description"] = "Fired once per texture generation request (success, failure, or cancel) with the model and camera source used.", ["lastUpdated"]}]
-     1205 LOADK                            R87 K222 ["StudioAssistantGen3DTextureGenCompleted"]
-     1206 SETTABLEKS                       R87 R86 K58 ["eventName"]
-     1208 SETTABLEKS                       R33 R86 K59 ["backends"]
-     1210 NEWTABLE                         R87 0 3
-     1212 LOADN                            R88 26
-     1213 LOADN                            R89 10
-     1214 LOADN                            R90 1
-     1215 SETLIST                          R87 R88 3 [1]
-     1217 SETTABLEKS                       R87 R86 K62 ["lastUpdated"]
-     1219 CALL                             R85 1 1
-     1220 GETIMPORT                        R86 K52 [table.freeze]
-     1222 DUPTABLE                         R87 K224 [{["eventName"], ["backends"], ["description"] = "Count of texture generation requests, labelled by success, failureReason, model, and cameraSource.", ["lastUpdated"]}]
-     1223 LOADK                            R88 K225 ["StudioAssistantGen3DTextureGenCompletedCount"]
-     1224 SETTABLEKS                       R88 R87 K58 ["eventName"]
-     1226 NEWTABLE                         R88 0 1
-     1228 GETTABLEKS                       R89 R9 K53 ["Backends"]
-     1230 GETTABLEKS                       R89 R89 K65 ["RobloxTelemetryCounter"]
-     1232 SETLIST                          R88 R89 1 [1]
-     1234 SETTABLEKS                       R88 R87 K59 ["backends"]
-     1236 NEWTABLE                         R88 0 3
-     1238 LOADN                            R89 26
-     1239 LOADN                            R90 10
-     1240 LOADN                            R91 1
-     1241 SETLIST                          R88 R89 3 [1]
-     1243 SETTABLEKS                       R88 R87 K62 ["lastUpdated"]
-     1245 CALL                             R86 1 1
-     1246 GETIMPORT                        R87 K52 [table.freeze]
-     1248 DUPTABLE                         R88 K227 [{["eventName"], ["backends"], ["description"] = "Fired once per scene generation request (success, failure, or cancel). requestId equals the tool call id for Assistant and MCP requests, jobId is the gateway job id, and requestSource is Assistant, MCP, or Gen3dPanel.", ["lastUpdated"]}]
-     1249 LOADK                            R89 K228 ["StudioAssistantGen3DSceneGenCompleted"]
-     1250 SETTABLEKS                       R89 R88 K58 ["eventName"]
-     1252 SETTABLEKS                       R33 R88 K59 ["backends"]
-     1254 NEWTABLE                         R89 0 3
-     1256 LOADN                            R90 26
-     1257 LOADN                            R91 11
-     1258 LOADN                            R92 6
-     1259 SETLIST                          R89 R90 3 [1]
-     1261 SETTABLEKS                       R89 R88 K62 ["lastUpdated"]
-     1263 CALL                             R87 1 1
-     1264 GETIMPORT                        R88 K52 [table.freeze]
-     1266 DUPTABLE                         R89 K230 [{["eventName"], ["backends"], ["description"] = "Count of scene generation requests, labelled by success, failureReason, and requestSource.", ["lastUpdated"]}]
-     1267 LOADK                            R90 K231 ["StudioAssistantGen3DSceneGenCompletedCount"]
-     1268 SETTABLEKS                       R90 R89 K58 ["eventName"]
-     1270 NEWTABLE                         R90 0 1
-     1272 GETTABLEKS                       R91 R9 K53 ["Backends"]
-     1274 GETTABLEKS                       R91 R91 K65 ["RobloxTelemetryCounter"]
-     1276 SETLIST                          R90 R91 1 [1]
-     1278 SETTABLEKS                       R90 R89 K59 ["backends"]
-     1280 NEWTABLE                         R90 0 3
-     1282 LOADN                            R91 26
-     1283 LOADN                            R92 11
-     1284 LOADN                            R93 6
-     1285 SETLIST                          R90 R91 3 [1]
-     1287 SETTABLEKS                       R90 R89 K62 ["lastUpdated"]
-     1289 CALL                             R88 1 1
-     1290 GETIMPORT                        R89 K52 [table.freeze]
-     1292 DUPTABLE                         R90 K233 [{["eventName"], ["backends"], ["description"] = "Fired once per animation generation request (success or failure) with its mode, entry point, and rig.", ["lastUpdated"]}]
-     1293 LOADK                            R91 K234 ["StudioAssistantAnimationGenCompleted"]
-     1294 SETTABLEKS                       R91 R90 K58 ["eventName"]
-     1296 SETTABLEKS                       R33 R90 K59 ["backends"]
-     1298 NEWTABLE                         R91 0 3
-     1300 LOADN                            R92 26
-     1301 LOADN                            R93 10
-     1302 LOADN                            R94 23
-     1303 SETLIST                          R91 R92 3 [1]
-     1305 SETTABLEKS                       R91 R90 K62 ["lastUpdated"]
-     1307 CALL                             R89 1 1
-     1308 GETIMPORT                        R90 K52 [table.freeze]
-     1310 DUPTABLE                         R91 K236 [{["eventName"], ["backends"], ["description"] = "Count of animation generation requests, labelled by generationMode, entryPoint, success, and failureReason.", ["lastUpdated"]}]
-     1311 LOADK                            R92 K237 ["StudioAssistantAnimationGenCompletedCount"]
-     1312 SETTABLEKS                       R92 R91 K58 ["eventName"]
-     1314 NEWTABLE                         R92 0 1
-     1316 GETTABLEKS                       R93 R9 K53 ["Backends"]
-     1318 GETTABLEKS                       R93 R93 K65 ["RobloxTelemetryCounter"]
-     1320 SETLIST                          R92 R93 1 [1]
-     1322 SETTABLEKS                       R92 R91 K59 ["backends"]
-     1324 NEWTABLE                         R92 0 3
-     1326 LOADN                            R93 26
-     1327 LOADN                            R94 10
-     1328 LOADN                            R95 23
-     1329 SETLIST                          R92 R93 3 [1]
-     1331 SETTABLEKS                       R92 R91 K62 ["lastUpdated"]
-     1333 CALL                             R90 1 1
-     1334 GETIMPORT                        R91 K52 [table.freeze]
-     1336 DUPTABLE                         R92 K239 [{["eventName"], ["backends"], ["description"] = "Fired when an animation edit session ends, with its outcome and a tally of the pose edits made.", ["lastUpdated"]}]
-     1337 LOADK                            R93 K240 ["StudioAssistantAnimationGenEditSession"]
-     1338 SETTABLEKS                       R93 R92 K58 ["eventName"]
-     1340 SETTABLEKS                       R33 R92 K59 ["backends"]
-     1342 NEWTABLE                         R93 0 3
-     1344 LOADN                            R94 26
-     1345 LOADN                            R95 10
-     1346 LOADN                            R96 23
-     1347 SETLIST                          R93 R94 3 [1]
-     1349 SETTABLEKS                       R93 R92 K62 ["lastUpdated"]
-     1351 CALL                             R91 1 1
-     1352 GETIMPORT                        R92 K52 [table.freeze]
-     1354 DUPTABLE                         R93 K242 [{["eventName"], ["backends"], ["description"] = "Fired when a generated animation is published, opened in the Animation Clip Editor, or submitted from the upscale form.", ["lastUpdated"]}]
-     1355 LOADK                            R94 K243 ["StudioAssistantAnimationGenClipAction"]
-     1356 SETTABLEKS                       R94 R93 K58 ["eventName"]
-     1358 SETTABLEKS                       R33 R93 K59 ["backends"]
-     1360 NEWTABLE                         R94 0 3
-     1362 LOADN                            R95 26
-     1363 LOADN                            R96 10
-     1364 LOADN                            R97 23
-     1365 SETLIST                          R94 R95 3 [1]
-     1367 SETTABLEKS                       R94 R93 K62 ["lastUpdated"]
-     1369 CALL                             R92 1 1
-     1370 GETIMPORT                        R93 K52 [table.freeze]
-     1372 DUPTABLE                         R94 K245 [{["eventName"], ["backends"], ["description"] = "Count of generated animation clip actions, labelled by action.", ["lastUpdated"]}]
-     1373 LOADK                            R95 K246 ["StudioAssistantAnimationGenClipActionCount"]
-     1374 SETTABLEKS                       R95 R94 K58 ["eventName"]
-     1376 NEWTABLE                         R95 0 1
-     1378 GETTABLEKS                       R96 R9 K53 ["Backends"]
-     1380 GETTABLEKS                       R96 R96 K65 ["RobloxTelemetryCounter"]
-     1382 SETLIST                          R95 R96 1 [1]
-     1384 SETTABLEKS                       R95 R94 K59 ["backends"]
-     1386 NEWTABLE                         R95 0 3
-     1388 LOADN                            R96 26
-     1389 LOADN                            R97 10
-     1390 LOADN                            R98 23
-     1391 SETLIST                          R95 R96 3 [1]
-     1393 SETTABLEKS                       R95 R94 K62 ["lastUpdated"]
-     1395 CALL                             R93 1 1
-     1396 GETIMPORT                        R94 K52 [table.freeze]
-     1398 DUPTABLE                         R95 K248 [{["eventName"], ["backends"], ["description"] = "Integration event with action, label, and URL.", ["lastUpdated"]}]
-     1399 LOADK                            R96 K249 ["StudioAssistantIntegrationAction"]
-     1400 SETTABLEKS                       R96 R95 K58 ["eventName"]
-     1402 SETTABLEKS                       R33 R95 K59 ["backends"]
-     1404 NEWTABLE                         R96 0 3
-     1406 LOADN                            R97 26
-     1407 LOADN                            R98 2
-     1408 LOADN                            R99 3
-     1409 SETLIST                          R96 R97 3 [1]
-     1411 SETTABLEKS                       R96 R95 K62 ["lastUpdated"]
-     1413 CALL                             R94 1 1
-     1414 GETIMPORT                        R95 K52 [table.freeze]
-     1416 DUPTABLE                         R96 K251 [{["eventName"], ["backends"], ["description"] = "External server connected event with session ID", ["lastUpdated"]}]
-     1417 LOADK                            R97 K252 ["StudioAssistantExternalServerConnectedEvent"]
-     1418 SETTABLEKS                       R97 R96 K58 ["eventName"]
-     1420 SETTABLEKS                       R33 R96 K59 ["backends"]
-     1422 NEWTABLE                         R97 0 3
-     1424 LOADN                            R98 26
-     1425 LOADN                            R99 2
-     1426 LOADN                            R100 25
-     1427 SETLIST                          R97 R98 3 [1]
-     1429 SETTABLEKS                       R97 R96 K62 ["lastUpdated"]
-     1431 CALL                             R95 1 1
-     1432 GETIMPORT                        R96 K52 [table.freeze]
-     1434 DUPTABLE                         R97 K251 [{["eventName"], ["backends"], ["description"] = "External server connected event with session ID", ["lastUpdated"]}]
-     1435 LOADK                            R98 K253 ["StudioAssistantExternalServerConnectedCounter"]
-     1436 SETTABLEKS                       R98 R97 K58 ["eventName"]
-     1438 NEWTABLE                         R98 0 1
-     1440 GETTABLEKS                       R99 R9 K53 ["Backends"]
-     1442 GETTABLEKS                       R99 R99 K65 ["RobloxTelemetryCounter"]
-     1444 SETLIST                          R98 R99 1 [1]
-     1446 SETTABLEKS                       R98 R97 K59 ["backends"]
-     1448 NEWTABLE                         R98 0 3
-     1450 LOADN                            R99 26
-     1451 LOADN                            R100 2
-     1452 LOADN                            R101 25
-     1453 SETLIST                          R98 R99 3 [1]
-     1455 SETTABLEKS                       R98 R97 K62 ["lastUpdated"]
-     1457 CALL                             R96 1 1
-     1458 GETIMPORT                        R97 K52 [table.freeze]
-     1460 DUPTABLE                         R98 K255 [{["eventName"], ["backends"], ["description"] = "Studio read of the StudioMCP loopback token. outcome is ok, missing (no file), or threw.", ["lastUpdated"]}]
-     1461 LOADK                            R99 K256 ["StudioAssistantMCPProxyTokenReadEvent"]
-     1462 SETTABLEKS                       R99 R98 K58 ["eventName"]
-     1464 SETTABLEKS                       R33 R98 K59 ["backends"]
-     1466 NEWTABLE                         R99 0 3
-     1468 LOADN                            R100 26
-     1469 LOADN                            R101 9
-     1470 LOADN                            R102 18
-     1471 SETLIST                          R99 R100 3 [1]
-     1473 SETTABLEKS                       R99 R98 K62 ["lastUpdated"]
-     1475 CALL                             R97 1 1
-     1476 GETIMPORT                        R98 K52 [table.freeze]
-     1478 DUPTABLE                         R99 K258 [{["eventName"], ["backends"], ["description"] = "Count of StudioMCP loopback token reads, labelled by outcome (ok, missing, threw).", ["lastUpdated"]}]
-     1479 LOADK                            R100 K259 ["StudioAssistantMCPProxyTokenReadCounter"]
-     1480 SETTABLEKS                       R100 R99 K58 ["eventName"]
-     1482 NEWTABLE                         R100 0 1
-     1484 GETTABLEKS                       R101 R9 K53 ["Backends"]
-     1486 GETTABLEKS                       R101 R101 K65 ["RobloxTelemetryCounter"]
-     1488 SETLIST                          R100 R101 1 [1]
-     1490 SETTABLEKS                       R100 R99 K59 ["backends"]
-     1492 NEWTABLE                         R100 0 3
-     1494 LOADN                            R101 26
-     1495 LOADN                            R102 9
-     1496 LOADN                            R103 18
-     1497 SETLIST                          R100 R101 3 [1]
-     1499 SETTABLEKS                       R100 R99 K62 ["lastUpdated"]
-     1501 CALL                             R98 1 1
-     1502 GETIMPORT                        R99 K52 [table.freeze]
-     1504 DUPTABLE                         R100 K261 [{["eventName"], ["backends"], ["description"] = "StudioMCP proxy rejected the Studio WebSocket with 401. Logged once per rejection streak, with whether this Studio sends the token and the last token read outcome.", ["lastUpdated"]}]
-     1505 LOADK                            R101 K262 ["StudioAssistantMCPProxyAuthRejectedEvent"]
-     1506 SETTABLEKS                       R101 R100 K58 ["eventName"]
-     1508 SETTABLEKS                       R33 R100 K59 ["backends"]
-     1510 NEWTABLE                         R101 0 3
-     1512 LOADN                            R102 26
-     1513 LOADN                            R103 10
-     1514 LOADN                            R104 2
-     1515 SETLIST                          R101 R102 3 [1]
-     1517 SETTABLEKS                       R101 R100 K62 ["lastUpdated"]
-     1519 CALL                             R99 1 1
-     1520 GETIMPORT                        R100 K52 [table.freeze]
-     1522 DUPTABLE                         R101 K264 [{["eventName"], ["backends"], ["description"] = "Count of StudioMCP proxy 401 rejection streaks, labelled by whether this Studio sends the token.", ["lastUpdated"]}]
-     1523 LOADK                            R102 K265 ["StudioAssistantMCPProxyAuthRejectedCounter"]
-     1524 SETTABLEKS                       R102 R101 K58 ["eventName"]
-     1526 NEWTABLE                         R102 0 1
-     1528 GETTABLEKS                       R103 R9 K53 ["Backends"]
-     1530 GETTABLEKS                       R103 R103 K65 ["RobloxTelemetryCounter"]
-     1532 SETLIST                          R102 R103 1 [1]
-     1534 SETTABLEKS                       R102 R101 K59 ["backends"]
-     1536 NEWTABLE                         R102 0 3
-     1538 LOADN                            R103 26
-     1539 LOADN                            R104 10
-     1540 LOADN                            R105 2
-     1541 SETLIST                          R102 R103 3 [1]
-     1543 SETTABLEKS                       R102 R101 K62 ["lastUpdated"]
-     1545 CALL                             R100 1 1
-     1546 GETIMPORT                        R101 K52 [table.freeze]
-     1548 DUPTABLE                         R102 K268 [{["eventName"] = "CAPQuestionAnswerCompleted", ["backends"], ["description"] = "Question answer tool completed event with full question/answer context.", ["lastUpdated"]}]
-     1549 SETTABLEKS                       R33 R102 K59 ["backends"]
-     1551 NEWTABLE                         R103 0 3
-     1553 LOADN                            R104 26
-     1554 LOADN                            R105 4
-     1555 LOADN                            R106 1
-     1556 SETLIST                          R103 R104 3 [1]
-     1558 SETTABLEKS                       R103 R102 K62 ["lastUpdated"]
-     1560 CALL                             R101 1 1
-     1561 GETIMPORT                        R102 K52 [table.freeze]
-     1563 DUPTABLE                         R103 K270 [{["eventName"], ["backends"], ["description"] = "Count of question answer tool completions.", ["lastUpdated"]}]
-     1564 LOADK                            R104 K271 ["StudioAssistantQuestionAnswerCompleted"]
-     1565 SETTABLEKS                       R104 R103 K58 ["eventName"]
-     1567 NEWTABLE                         R104 0 1
-     1569 GETTABLEKS                       R105 R9 K53 ["Backends"]
-     1571 GETTABLEKS                       R105 R105 K65 ["RobloxTelemetryCounter"]
-     1573 SETLIST                          R104 R105 1 [1]
-     1575 SETTABLEKS                       R104 R103 K59 ["backends"]
-     1577 NEWTABLE                         R104 0 3
-     1579 LOADN                            R105 26
-     1580 LOADN                            R106 4
-     1581 LOADN                            R107 1
-     1582 SETLIST                          R104 R105 3 [1]
-     1584 SETTABLEKS                       R104 R103 K62 ["lastUpdated"]
-     1586 CALL                             R102 1 1
-     1587 GETIMPORT                        R103 K52 [table.freeze]
-     1589 DUPTABLE                         R104 K274 [{["eventName"] = "CAPPlanDecision", ["backends"], ["description"] = "Plan decision event with full plan context when user accepts or rejects a plan.", ["lastUpdated"]}]
-     1590 SETTABLEKS                       R33 R104 K59 ["backends"]
-     1592 NEWTABLE                         R105 0 3
-     1594 LOADN                            R106 26
-     1595 LOADN                            R107 4
-     1596 LOADN                            R108 1
-     1597 SETLIST                          R105 R106 3 [1]
-     1599 SETTABLEKS                       R105 R104 K62 ["lastUpdated"]
-     1601 CALL                             R103 1 1
-     1602 GETIMPORT                        R104 K52 [table.freeze]
-     1604 DUPTABLE                         R105 K276 [{["eventName"], ["backends"], ["description"] = "Count of plan decisions.", ["lastUpdated"]}]
-     1605 LOADK                            R106 K277 ["StudioAssistantPlanDecision"]
-     1606 SETTABLEKS                       R106 R105 K58 ["eventName"]
-     1608 NEWTABLE                         R106 0 1
-     1610 GETTABLEKS                       R107 R9 K53 ["Backends"]
-     1612 GETTABLEKS                       R107 R107 K65 ["RobloxTelemetryCounter"]
-     1614 SETLIST                          R106 R107 1 [1]
-     1616 SETTABLEKS                       R106 R105 K59 ["backends"]
-     1618 NEWTABLE                         R106 0 3
-     1620 LOADN                            R107 26
-     1621 LOADN                            R108 4
-     1622 LOADN                            R109 1
-     1623 SETLIST                          R106 R107 3 [1]
-     1625 SETTABLEKS                       R106 R105 K62 ["lastUpdated"]
-     1627 CALL                             R104 1 1
-     1628 GETIMPORT                        R105 K52 [table.freeze]
-     1630 DUPTABLE                         R106 K280 [{["eventName"] = "SBT_MaterialGeneratorSavedMaterial", ["backends"], ["description"] = "Counter to track number of saved materials", ["lastUpdated"]}]
-     1631 NEWTABLE                         R107 0 1
-     1633 GETTABLEKS                       R108 R9 K53 ["Backends"]
-     1635 GETTABLEKS                       R108 R108 K65 ["RobloxTelemetryCounter"]
-     1637 SETLIST                          R107 R108 1 [1]
-     1639 SETTABLEKS                       R107 R106 K59 ["backends"]
-     1641 NEWTABLE                         R107 0 3
-     1643 LOADN                            R108 24
-     1644 LOADN                            R109 10
-     1645 LOADN                            R110 15
-     1646 SETLIST                          R107 R108 3 [1]
-     1648 SETTABLEKS                       R107 R106 K62 ["lastUpdated"]
-     1650 CALL                             R105 1 1
-     1651 GETIMPORT                        R106 K52 [table.freeze]
-     1653 DUPTABLE                         R107 K282 [{["eventName"], ["backends"], ["description"] = "Thread created event with details.", ["lastUpdated"]}]
-     1654 LOADK                            R108 K283 ["StudioAssistantThreadCreated"]
-     1655 SETTABLEKS                       R108 R107 K58 ["eventName"]
-     1657 SETTABLEKS                       R33 R107 K59 ["backends"]
-     1659 NEWTABLE                         R108 0 3
-     1661 LOADN                            R109 26
-     1662 LOADN                            R110 3
-     1663 LOADN                            R111 10
-     1664 SETLIST                          R108 R109 3 [1]
-     1666 SETTABLEKS                       R108 R107 K62 ["lastUpdated"]
-     1668 CALL                             R106 1 1
-     1669 GETIMPORT                        R107 K52 [table.freeze]
-     1671 DUPTABLE                         R108 K285 [{["eventName"], ["backends"], ["description"] = "Thread named event with details.", ["lastUpdated"]}]
-     1672 LOADK                            R109 K286 ["StudioAssistantThreadRenamed"]
-     1673 SETTABLEKS                       R109 R108 K58 ["eventName"]
-     1675 SETTABLEKS                       R33 R108 K59 ["backends"]
-     1677 NEWTABLE                         R109 0 3
-     1679 LOADN                            R110 26
-     1680 LOADN                            R111 3
-     1681 LOADN                            R112 10
-     1682 SETLIST                          R109 R110 3 [1]
-     1684 SETTABLEKS                       R109 R108 K62 ["lastUpdated"]
-     1686 CALL                             R107 1 1
-     1687 GETIMPORT                        R108 K52 [table.freeze]
-     1689 DUPTABLE                         R109 K288 [{["eventName"], ["backends"], ["description"] = "Thread pinned changed event with details.", ["lastUpdated"]}]
-     1690 LOADK                            R110 K289 ["StudioAssistantThreadPinnedChanged"]
-     1691 SETTABLEKS                       R110 R109 K58 ["eventName"]
-     1693 SETTABLEKS                       R33 R109 K59 ["backends"]
-     1695 NEWTABLE                         R110 0 3
-     1697 LOADN                            R111 26
-     1698 LOADN                            R112 3
-     1699 LOADN                            R113 10
-     1700 SETLIST                          R110 R111 3 [1]
-     1702 SETTABLEKS                       R110 R109 K62 ["lastUpdated"]
-     1704 CALL                             R108 1 1
-     1705 GETIMPORT                        R109 K52 [table.freeze]
-     1707 DUPTABLE                         R110 K291 [{["eventName"], ["backends"], ["description"] = "Thread deleted event with details.", ["lastUpdated"]}]
-     1708 LOADK                            R111 K292 ["StudioAssistantThreadDeleted"]
-     1709 SETTABLEKS                       R111 R110 K58 ["eventName"]
-     1711 SETTABLEKS                       R33 R110 K59 ["backends"]
-     1713 NEWTABLE                         R111 0 3
-     1715 LOADN                            R112 26
-     1716 LOADN                            R113 3
-     1717 LOADN                            R114 10
-     1718 SETLIST                          R111 R112 3 [1]
-     1720 SETTABLEKS                       R111 R110 K62 ["lastUpdated"]
-     1722 CALL                             R109 1 1
-     1723 GETIMPORT                        R110 K52 [table.freeze]
-     1725 DUPTABLE                         R111 K294 [{["eventName"], ["backends"], ["description"] = "Thread duplicated event with details.", ["lastUpdated"]}]
-     1726 LOADK                            R112 K295 ["StudioAssistantThreadDuplicated"]
-     1727 SETTABLEKS                       R112 R111 K58 ["eventName"]
-     1729 SETTABLEKS                       R33 R111 K59 ["backends"]
-     1731 NEWTABLE                         R112 0 3
-     1733 LOADN                            R113 26
-     1734 LOADN                            R114 3
-     1735 LOADN                            R115 10
-     1736 SETLIST                          R112 R113 3 [1]
-     1738 SETTABLEKS                       R112 R111 K62 ["lastUpdated"]
-     1740 CALL                             R110 1 1
-     1741 GETIMPORT                        R111 K52 [table.freeze]
-     1743 DUPTABLE                         R112 K297 [{["eventName"], ["backends"], ["description"] = "Context compaction summarizer completed successfully.", ["lastUpdated"]}]
-     1744 LOADK                            R113 K298 ["StudioAssistantCompactionSuccess"]
-     1745 SETTABLEKS                       R113 R112 K58 ["eventName"]
-     1747 SETTABLEKS                       R33 R112 K59 ["backends"]
-     1749 NEWTABLE                         R113 0 3
-     1751 LOADN                            R114 26
-     1752 LOADN                            R115 4
-     1753 LOADN                            R116 28
-     1754 SETLIST                          R113 R114 3 [1]
-     1756 SETTABLEKS                       R113 R112 K62 ["lastUpdated"]
-     1758 CALL                             R111 1 1
-     1759 GETIMPORT                        R112 K52 [table.freeze]
-     1761 DUPTABLE                         R113 K300 [{["eventName"], ["backends"], ["description"] = "Count of successful compaction events.", ["lastUpdated"]}]
-     1762 LOADK                            R114 K301 ["StudioAssistantCompactionSuccessCount"]
-     1763 SETTABLEKS                       R114 R113 K58 ["eventName"]
-     1765 NEWTABLE                         R114 0 1
-     1767 GETTABLEKS                       R115 R9 K53 ["Backends"]
-     1769 GETTABLEKS                       R115 R115 K65 ["RobloxTelemetryCounter"]
-     1771 SETLIST                          R114 R115 1 [1]
-     1773 SETTABLEKS                       R114 R113 K59 ["backends"]
-     1775 NEWTABLE                         R114 0 3
-     1777 LOADN                            R115 26
-     1778 LOADN                            R116 4
-     1779 LOADN                            R117 28
-     1780 SETLIST                          R114 R115 3 [1]
-     1782 SETTABLEKS                       R114 R113 K62 ["lastUpdated"]
-     1784 CALL                             R112 1 1
-     1785 GETIMPORT                        R113 K52 [table.freeze]
-     1787 DUPTABLE                         R114 K303 [{["eventName"], ["backends"], ["description"] = "Context compaction summarizer failed. Includes the original context size, the serialized transcript, and the fallback message that replaced it.", ["lastUpdated"]}]
-     1788 LOADK                            R115 K304 ["StudioAssistantCompactionFallback"]
-     1789 SETTABLEKS                       R115 R114 K58 ["eventName"]
-     1791 SETTABLEKS                       R33 R114 K59 ["backends"]
-     1793 NEWTABLE                         R115 0 3
-     1795 LOADN                            R116 26
-     1796 LOADN                            R117 10
-     1797 LOADN                            R118 28
-     1798 SETLIST                          R115 R116 3 [1]
-     1800 SETTABLEKS                       R115 R114 K62 ["lastUpdated"]
-     1802 CALL                             R113 1 1
-     1803 GETIMPORT                        R114 K52 [table.freeze]
-     1805 DUPTABLE                         R115 K306 [{["eventName"], ["backends"], ["description"] = "Count of compaction fallback events.", ["lastUpdated"]}]
-     1806 LOADK                            R116 K307 ["StudioAssistantCompactionFallbackCount"]
-     1807 SETTABLEKS                       R116 R115 K58 ["eventName"]
-     1809 NEWTABLE                         R116 0 1
-     1811 GETTABLEKS                       R117 R9 K53 ["Backends"]
-     1813 GETTABLEKS                       R117 R117 K65 ["RobloxTelemetryCounter"]
-     1815 SETLIST                          R116 R117 1 [1]
-     1817 SETTABLEKS                       R116 R115 K59 ["backends"]
-     1819 NEWTABLE                         R116 0 3
-     1821 LOADN                            R117 26
-     1822 LOADN                            R118 4
-     1823 LOADN                            R119 28
-     1824 SETLIST                          R116 R117 3 [1]
-     1826 SETTABLEKS                       R116 R115 K62 ["lastUpdated"]
-     1828 CALL                             R114 1 1
-     1829 GETIMPORT                        R115 K52 [table.freeze]
-     1831 DUPTABLE                         R116 K309 [{["eventName"], ["backends"], ["description"] = "Quick setup toggled/copied.", ["lastUpdated"]}]
-     1832 LOADK                            R117 K310 ["StudioAssistantMCPQuickSetup"]
-     1833 SETTABLEKS                       R117 R116 K58 ["eventName"]
-     1835 SETTABLEKS                       R33 R116 K59 ["backends"]
-     1837 NEWTABLE                         R117 0 3
-     1839 LOADN                            R118 26
-     1840 LOADN                            R119 4
-     1841 LOADN                            R120 15
-     1842 SETLIST                          R117 R118 3 [1]
-     1844 SETTABLEKS                       R117 R116 K62 ["lastUpdated"]
-     1846 CALL                             R115 1 1
-     1847 GETIMPORT                        R116 K52 [table.freeze]
-     1849 DUPTABLE                         R117 K312 [{["eventName"], ["backends"], ["description"] = "MCP capture hook install outcome per AI client, sent when a client's outcome changes.", ["lastUpdated"]}]
-     1850 LOADK                            R118 K313 ["StudioAssistantMcpCaptureHooksInstall"]
-     1851 SETTABLEKS                       R118 R117 K58 ["eventName"]
-     1853 NEWTABLE                         R118 0 1
-     1855 GETTABLEKS                       R119 R9 K53 ["Backends"]
-     1857 GETTABLEKS                       R119 R119 K57 ["Points"]
-     1859 SETLIST                          R118 R119 1 [1]
-     1861 SETTABLEKS                       R118 R117 K59 ["backends"]
-     1863 NEWTABLE                         R118 0 3
-     1865 LOADN                            R119 26
-     1866 LOADN                            R120 11
-     1867 LOADN                            R121 3
-     1868 SETLIST                          R118 R119 3 [1]
-     1870 SETTABLEKS                       R118 R117 K62 ["lastUpdated"]
-     1872 CALL                             R116 1 1
-     1873 GETIMPORT                        R117 K52 [table.freeze]
-     1875 DUPTABLE                         R118 K315 [{["eventName"], ["backends"], ["description"] = "Count of MCP capture hook install outcome changes, labelled by harness, outcome and reason.", ["lastUpdated"]}]
-     1876 LOADK                            R119 K316 ["StudioAssistantMcpCaptureHooksInstallCount"]
-     1877 SETTABLEKS                       R119 R118 K58 ["eventName"]
-     1879 NEWTABLE                         R119 0 1
-     1881 GETTABLEKS                       R120 R9 K53 ["Backends"]
-     1883 GETTABLEKS                       R120 R120 K65 ["RobloxTelemetryCounter"]
-     1885 SETLIST                          R119 R120 1 [1]
-     1887 SETTABLEKS                       R119 R118 K59 ["backends"]
-     1889 NEWTABLE                         R119 0 3
-     1891 LOADN                            R120 26
-     1892 LOADN                            R121 11
-     1893 LOADN                            R122 3
-     1894 SETLIST                          R119 R120 3 [1]
-     1896 SETTABLEKS                       R119 R118 K62 ["lastUpdated"]
-     1898 CALL                             R117 1 1
-     1899 GETIMPORT                        R118 K52 [table.freeze]
-     1901 DUPTABLE                         R119 K318 [{["eventName"], ["backends"], ["description"] = "Count of MCP capture upload outcomes, labelled by harness, outcome and reason.", ["lastUpdated"]}]
-     1902 LOADK                            R120 K319 ["StudioAssistantMcpCaptureUploadCount"]
-     1903 SETTABLEKS                       R120 R119 K58 ["eventName"]
-     1905 NEWTABLE                         R120 0 1
-     1907 GETTABLEKS                       R121 R9 K53 ["Backends"]
-     1909 GETTABLEKS                       R121 R121 K65 ["RobloxTelemetryCounter"]
-     1911 SETLIST                          R120 R121 1 [1]
-     1913 SETTABLEKS                       R120 R119 K59 ["backends"]
-     1915 NEWTABLE                         R120 0 3
-     1917 LOADN                            R121 26
-     1918 LOADN                            R122 11
-     1919 LOADN                            R123 4
-     1920 SETLIST                          R120 R121 3 [1]
-     1922 SETTABLEKS                       R120 R119 K62 ["lastUpdated"]
-     1924 CALL                             R118 1 1
-     1925 GETIMPORT                        R119 K52 [table.freeze]
-     1927 DUPTABLE                         R120 K321 [{["eventName"], ["backends"], ["description"] = "Thread switched event with details.", ["lastUpdated"]}]
-     1928 LOADK                            R121 K322 ["StudioAssistantThreadSwitched"]
-     1929 SETTABLEKS                       R121 R120 K58 ["eventName"]
-     1931 SETTABLEKS                       R33 R120 K59 ["backends"]
-     1933 NEWTABLE                         R121 0 3
-     1935 LOADN                            R122 26
-     1936 LOADN                            R123 3
-     1937 LOADN                            R124 10
-     1938 SETLIST                          R121 R122 3 [1]
-     1940 SETTABLEKS                       R121 R120 K62 ["lastUpdated"]
-     1942 CALL                             R119 1 1
-     1943 GETIMPORT                        R120 K52 [table.freeze]
-     1945 DUPTABLE                         R121 K325 [{["eventName"] = "CAPUserSkillEvent", ["backends"], ["description"] = "User skill created or updated event with skill name and action.", ["lastUpdated"]}]
-     1946 SETTABLEKS                       R33 R121 K59 ["backends"]
-     1948 NEWTABLE                         R122 0 3
-     1950 LOADN                            R123 26
-     1951 LOADN                            R124 10
-     1952 LOADN                            R125 20
-     1953 SETLIST                          R122 R123 3 [1]
-     1955 SETTABLEKS                       R122 R121 K62 ["lastUpdated"]
-     1957 CALL                             R120 1 1
-     1958 GETIMPORT                        R121 K52 [table.freeze]
-     1960 DUPTABLE                         R122 K327 [{["eventName"], ["backends"], ["description"] = "Feedback an external MCP agent sent through the Studio MCP feedback tool.", ["lastUpdated"]}]
-     1961 LOADK                            R123 K328 ["StudioAssistantMcpFeedback"]
-     1962 SETTABLEKS                       R123 R122 K58 ["eventName"]
-     1964 SETTABLEKS                       R33 R122 K59 ["backends"]
-     1966 NEWTABLE                         R123 0 3
-     1968 LOADN                            R124 26
-     1969 LOADN                            R125 11
-     1970 LOADN                            R126 5
-     1971 SETLIST                          R123 R124 3 [1]
-     1973 SETTABLEKS                       R123 R122 K62 ["lastUpdated"]
-     1975 CALL                             R121 1 1
-     1976 GETIMPORT                        R122 K52 [table.freeze]
-     1978 DUPTABLE                         R123 K331 [{["eventName"] = "CAPThinkingBlock", ["backends"], ["description"] = "Thinking block completed event with thinking text, subagent attribution.", ["lastUpdated"]}]
-     1979 SETTABLEKS                       R33 R123 K59 ["backends"]
-     1981 NEWTABLE                         R124 0 3
-     1983 LOADN                            R125 26
-     1984 LOADN                            R126 7
-     1985 LOADN                            R127 22
-     1986 SETLIST                          R124 R125 3 [1]
-     1988 SETTABLEKS                       R124 R123 K62 ["lastUpdated"]
-     1990 CALL                             R122 1 1
-     1991 GETIMPORT                        R123 K52 [table.freeze]
-     1993 DUPTABLE                         R124 K333 [{["eventName"], ["backends"], ["description"] = "Count of successful persistence operations.", ["lastUpdated"]}]
-     1994 LOADK                            R125 K334 ["StudioAssistantPersistenceSuccess"]
-     1995 SETTABLEKS                       R125 R124 K58 ["eventName"]
-     1997 NEWTABLE                         R125 0 1
-     1999 GETTABLEKS                       R126 R9 K53 ["Backends"]
-     2001 GETTABLEKS                       R126 R126 K65 ["RobloxTelemetryCounter"]
-     2003 SETLIST                          R125 R126 1 [1]
-     2005 SETTABLEKS                       R125 R124 K59 ["backends"]
-     2007 NEWTABLE                         R125 0 3
-     2009 LOADN                            R126 26
-     2010 LOADN                            R127 3
-     2011 LOADN                            R128 10
-     2012 SETLIST                          R125 R126 3 [1]
-     2014 SETTABLEKS                       R125 R124 K62 ["lastUpdated"]
-     2016 CALL                             R123 1 1
-     2017 GETIMPORT                        R124 K52 [table.freeze]
-     2019 DUPTABLE                         R125 K336 [{["eventName"], ["backends"], ["description"] = "Count of failed persistence operations.", ["lastUpdated"]}]
-     2020 LOADK                            R126 K337 ["StudioAssistantPersistenceFailure"]
-     2021 SETTABLEKS                       R126 R125 K58 ["eventName"]
-     2023 NEWTABLE                         R126 0 1
-     2025 GETTABLEKS                       R127 R9 K53 ["Backends"]
-     2027 GETTABLEKS                       R127 R127 K65 ["RobloxTelemetryCounter"]
-     2029 SETLIST                          R126 R127 1 [1]
-     2031 SETTABLEKS                       R126 R125 K59 ["backends"]
-     2033 NEWTABLE                         R126 0 3
-     2035 LOADN                            R127 26
-     2036 LOADN                            R128 3
-     2037 LOADN                            R129 10
-     2038 SETLIST                          R126 R127 3 [1]
-     2040 SETTABLEKS                       R126 R125 K62 ["lastUpdated"]
-     2042 CALL                             R124 1 1
-     2043 GETIMPORT                        R125 K52 [table.freeze]
-     2045 DUPTABLE                         R126 K339 [{["eventName"], ["backends"], ["description"] = "Persistence operation latency in milliseconds.", ["lastUpdated"]}]
-     2046 LOADK                            R127 K340 ["StudioAssistantPersistenceLatencyMs"]
-     2047 SETTABLEKS                       R127 R126 K58 ["eventName"]
-     2049 NEWTABLE                         R127 0 1
-     2051 GETTABLEKS                       R128 R9 K53 ["Backends"]
-     2053 GETTABLEKS                       R128 R128 K89 ["RobloxTelemetryStat"]
-     2055 SETLIST                          R127 R128 1 [1]
-     2057 SETTABLEKS                       R127 R126 K59 ["backends"]
-     2059 NEWTABLE                         R127 0 3
-     2061 LOADN                            R128 26
-     2062 LOADN                            R129 3
-     2063 LOADN                            R130 10
-     2064 SETLIST                          R127 R128 3 [1]
-     2066 SETTABLEKS                       R127 R126 K62 ["lastUpdated"]
-     2068 CALL                             R125 1 1
-     2069 DUPCLOSURE                       R126 K341 [PROTO_18]
-     2070 CAPTURE                          VAL R5
-     2071 CAPTURE                          VAL R11
-     2072 GETTABLEKS                       R127 R7 K342 ["FStringAssistantGroupNameKey"]
-     2074 GETTABLEKS                       R128 R6 K343 ["new"]
-     2076 MOVE                             R129 R2
-     2077 GETTABLEKS                       R130 R7 K344 ["FStringNewAssistantExperimentLayer"]
-     2079 CALL                             R128 2 1
-     2080 DUPCLOSURE                       R129 K345 [PROTO_19]
-     2081 CAPTURE                          VAL R128
-     2082 CAPTURE                          VAL R127
-     2083 DUPCLOSURE                       R130 K346 [PROTO_20]
-     2084 CAPTURE                          VAL R16
-     2085 DUPCLOSURE                       R131 K347 [PROTO_21]
-     2086 CAPTURE                          VAL R5
-     2087 CAPTURE                          VAL R128
-     2088 CAPTURE                          VAL R127
-     2089 CAPTURE                          VAL R16
-     2090 CAPTURE                          VAL R15
-     2091 DUPCLOSURE                       R132 K348 [PROTO_82]
-     2092 CAPTURE                          VAL R128
-     2093 CAPTURE                          VAL R127
-     2094 CAPTURE                          VAL R14
-     2095 CAPTURE                          VAL R7
-     2096 CAPTURE                          VAL R9
-     2097 CAPTURE                          VAL R34
-     2098 CAPTURE                          VAL R131
-     2099 CAPTURE                          VAL R5
-     2100 CAPTURE                          VAL R11
-     2101 CAPTURE                          VAL R35
-     2102 CAPTURE                          VAL R10
-     2103 CAPTURE                          VAL R36
-     2104 CAPTURE                          VAL R45
-     2105 CAPTURE                          VAL R46
-     2106 CAPTURE                          VAL R39
-     2107 CAPTURE                          VAL R37
-     2108 CAPTURE                          VAL R40
-     2109 CAPTURE                          VAL R38
-     2110 CAPTURE                          VAL R41
-     2111 CAPTURE                          VAL R42
-     2112 CAPTURE                          VAL R47
-     2113 CAPTURE                          VAL R48
-     2114 CAPTURE                          VAL R49
-     2115 CAPTURE                          VAL R53
-     2116 CAPTURE                          VAL R1
-     2117 CAPTURE                          VAL R13
-     2118 CAPTURE                          VAL R52
-     2119 CAPTURE                          VAL R51
-     2120 CAPTURE                          VAL R26
-     2121 CAPTURE                          VAL R29
-     2122 CAPTURE                          VAL R50
-     2123 CAPTURE                          VAL R55
-     2124 CAPTURE                          VAL R54
-     2125 CAPTURE                          VAL R16
-     2126 CAPTURE                          VAL R56
-     2127 CAPTURE                          VAL R57
-     2128 CAPTURE                          VAL R43
-     2129 CAPTURE                          VAL R44
-     2130 CAPTURE                          VAL R58
-     2131 CAPTURE                          VAL R59
-     2132 CAPTURE                          VAL R60
-     2133 CAPTURE                          VAL R61
-     2134 CAPTURE                          VAL R62
-     2135 CAPTURE                          VAL R63
-     2136 CAPTURE                          VAL R64
-     2137 CAPTURE                          VAL R65
-     2138 CAPTURE                          VAL R66
-     2139 CAPTURE                          VAL R67
-     2140 CAPTURE                          VAL R68
-     2141 CAPTURE                          VAL R69
-     2142 CAPTURE                          VAL R70
-     2143 CAPTURE                          VAL R71
-     2144 CAPTURE                          VAL R72
-     2145 CAPTURE                          VAL R73
-     2146 CAPTURE                          VAL R74
-     2147 CAPTURE                          VAL R76
-     2148 CAPTURE                          VAL R75
-     2149 CAPTURE                          VAL R77
-     2150 CAPTURE                          VAL R78
-     2151 CAPTURE                          VAL R79
-     2152 CAPTURE                          VAL R80
-     2153 CAPTURE                          VAL R81
-     2154 CAPTURE                          VAL R82
-     2155 CAPTURE                          VAL R84
-     2156 CAPTURE                          VAL R83
-     2157 CAPTURE                          VAL R86
-     2158 CAPTURE                          VAL R85
-     2159 CAPTURE                          VAL R88
-     2160 CAPTURE                          VAL R87
-     2161 CAPTURE                          VAL R90
-     2162 CAPTURE                          VAL R89
-     2163 CAPTURE                          VAL R91
-     2164 CAPTURE                          VAL R93
-     2165 CAPTURE                          VAL R92
-     2166 CAPTURE                          VAL R94
-     2167 CAPTURE                          VAL R95
-     2168 CAPTURE                          VAL R96
-     2169 CAPTURE                          VAL R97
-     2170 CAPTURE                          VAL R98
-     2171 CAPTURE                          VAL R99
-     2172 CAPTURE                          VAL R100
-     2173 CAPTURE                          VAL R102
-     2174 CAPTURE                          VAL R101
-     2175 CAPTURE                          VAL R104
-     2176 CAPTURE                          VAL R103
-     2177 CAPTURE                          VAL R105
-     2178 CAPTURE                          VAL R106
-     2179 CAPTURE                          VAL R107
-     2180 CAPTURE                          VAL R108
-     2181 CAPTURE                          VAL R109
-     2182 CAPTURE                          VAL R110
-     2183 CAPTURE                          VAL R115
-     2184 CAPTURE                          VAL R116
-     2185 CAPTURE                          VAL R117
-     2186 CAPTURE                          VAL R118
-     2187 CAPTURE                          VAL R119
-     2188 CAPTURE                          VAL R112
-     2189 CAPTURE                          VAL R111
-     2190 CAPTURE                          VAL R114
-     2191 CAPTURE                          VAL R113
-     2192 CAPTURE                          VAL R120
-     2193 CAPTURE                          VAL R8
-     2194 CAPTURE                          VAL R121
-     2195 CAPTURE                          VAL R122
-     2196 CAPTURE                          VAL R125
-     2197 CAPTURE                          VAL R123
-     2198 CAPTURE                          VAL R124
-     2199 DUPCLOSURE                       R133 K349 [PROTO_83]
-     2200 CAPTURE                          VAL R132
-     2201 DUPTABLE                         R134 K352 [{"makeStudioTelemetryEvents", "createStudioEventLogger"}]
-     2202 SETTABLEKS                       R132 R134 K350 ["makeStudioTelemetryEvents"]
-     2204 SETTABLEKS                       R133 R134 K351 ["createStudioEventLogger"]
-     2206 RETURN                           R134 1
+       80 GETTABLEKS                       R10 R3 K24 ["Utils"]
+       82 GETTABLEKS                       R10 R10 K25 ["Time"]
+       84 GETTABLEKS                       R11 R3 K24 ["Utils"]
+       86 GETTABLEKS                       R11 R11 K26 ["ImageAttachmentUtils"]
+       88 GETTABLEKS                       R12 R3 K24 ["Utils"]
+       90 GETTABLEKS                       R12 R12 K27 ["truncateUtf8Safe"]
+       92 GETTABLEKS                       R13 R3 K28 ["FlagUtils"]
+       94 GETTABLEKS                       R13 R13 K29 ["getIsCreditMeteringEnabled"]
+       96 GETTABLEKS                       R14 R3 K28 ["FlagUtils"]
+       98 GETTABLEKS                       R14 R14 K30 ["getIsAssistantBuildParityUX"]
+      100 GETTABLEKS                       R14 R14 K31 ["get"]
+      102 GETTABLEKS                       R15 R3 K28 ["FlagUtils"]
+      104 GETTABLEKS                       R15 R15 K32 ["getIsAssistantUseRemoteService"]
+      106 GETTABLEKS                       R15 R15 K31 ["get"]
+      108 DUPCLOSURE                       R16 K33 [PROTO_1]
+      109 CAPTURE                          VAL R1
+      110 DUPCLOSURE                       R17 K34 [PROTO_2]
+      111 CAPTURE                          VAL R12
+      112 DUPCLOSURE                       R18 K35 [PROTO_3]
+      113 DUPCLOSURE                       R19 K36 [PROTO_4]
+      114 DUPCLOSURE                       R20 K37 [PROTO_5]
+      115 DUPCLOSURE                       R21 K38 [PROTO_6]
+      116 DUPCLOSURE                       R22 K39 [PROTO_7]
+      117 DUPCLOSURE                       R23 K40 [PROTO_8]
+      118 DUPCLOSURE                       R24 K41 [PROTO_9]
+      119 CAPTURE                          VAL R22
+      120 DUPCLOSURE                       R25 K42 [PROTO_11]
+      121 CAPTURE                          VAL R24
+      122 CAPTURE                          VAL R1
+      123 DUPCLOSURE                       R26 K43 [PROTO_12]
+      124 DUPCLOSURE                       R27 K44 [PROTO_13]
+      125 DUPCLOSURE                       R28 K45 [PROTO_14]
+      126 CAPTURE                          VAL R11
+      127 CAPTURE                          VAL R1
+      128 DUPCLOSURE                       R29 K46 [PROTO_15]
+      129 DUPCLOSURE                       R30 K47 [PROTO_16]
+      130 DUPCLOSURE                       R31 K48 [PROTO_17]
+      131 CAPTURE                          VAL R9
+      132 GETIMPORT                        R32 K51 [table.freeze]
+      134 NEWTABLE                         R33 0 0
+      136 GETTABLEKS                       R36 R9 K52 ["Backends"]
+      138 GETTABLEKS                       R36 R36 K53 ["EventIngest"]
+      140 FASTCALL2                        TABLE_INSERT R33 R36 ; [+4]
+      142 MOVE                             R35 R33
+      143 GETIMPORT                        R34 K55 [table.insert]
+      145 CALL                             R34 2 0
+      146 GETTABLEKS                       R36 R9 K52 ["Backends"]
+      148 GETTABLEKS                       R36 R36 K56 ["Points"]
+      150 FASTCALL2                        TABLE_INSERT R33 R36 ; [+4]
+      152 MOVE                             R35 R33
+      153 GETIMPORT                        R34 K55 [table.insert]
+      155 CALL                             R34 2 0
+      156 CALL                             R32 1 1
+      157 GETIMPORT                        R33 K51 [table.freeze]
+      159 DUPTABLE                         R34 K62 [{["eventName"], ["backends"], ["description"] = "Incrementing count of user messages sent.", ["lastUpdated"]}]
+      160 LOADK                            R35 K63 ["StudioAssistantUserMessageSent"]
+      161 SETTABLEKS                       R35 R34 K57 ["eventName"]
+      163 NEWTABLE                         R35 0 1
+      165 GETTABLEKS                       R36 R9 K52 ["Backends"]
+      167 GETTABLEKS                       R36 R36 K64 ["RobloxTelemetryCounter"]
+      169 SETLIST                          R35 R36 1 [1]
+      171 SETTABLEKS                       R35 R34 K58 ["backends"]
+      173 NEWTABLE                         R35 0 3
+      175 LOADN                            R36 26
+      176 LOADN                            R37 8
+      177 LOADN                            R38 19
+      178 SETLIST                          R35 R36 3 [1]
+      180 SETTABLEKS                       R35 R34 K61 ["lastUpdated"]
+      182 CALL                             R33 1 1
+      183 GETIMPORT                        R34 K51 [table.freeze]
+      185 DUPTABLE                         R35 K68 [{["eventName"] = "CAPMessageSent", ["backends"], ["description"] = "User message sent event with request ID.", ["throttlingPercentage"], ["lastUpdated"]}]
+      186 SETTABLEKS                       R32 R35 K58 ["backends"]
+      188 GETTABLEKS                       R36 R7 K69 ["FIntUserMessageSentEventThrottlingHundredthPercent"]
+      190 SETTABLEKS                       R36 R35 K67 ["throttlingPercentage"]
+      192 NEWTABLE                         R36 0 3
+      194 LOADN                            R37 26
+      195 LOADN                            R38 8
+      196 LOADN                            R39 19
+      197 SETLIST                          R36 R37 3 [1]
+      199 SETTABLEKS                       R36 R35 K61 ["lastUpdated"]
+      201 CALL                             R34 1 1
+      202 GETIMPORT                        R35 K51 [table.freeze]
+      204 DUPTABLE                         R36 K72 [{["eventName"] = "CAPAPIKeyAdded", ["backends"], ["description"] = "User added an API key for an LLM provider.", ["lastUpdated"]}]
+      205 SETTABLEKS                       R32 R36 K58 ["backends"]
+      207 NEWTABLE                         R37 0 3
+      209 LOADN                            R38 25
+      210 LOADN                            R39 11
+      211 LOADN                            R40 4
+      212 SETLIST                          R37 R38 3 [1]
+      214 SETTABLEKS                       R37 R36 K61 ["lastUpdated"]
+      216 CALL                             R35 1 1
+      217 GETIMPORT                        R36 K51 [table.freeze]
+      219 DUPTABLE                         R37 K75 [{["eventName"] = "CAPUserFeedbackThumbsUp", ["backends"], ["description"] = "User feedback thumbs up event with message context.", ["lastUpdated"]}]
+      220 SETTABLEKS                       R32 R37 K58 ["backends"]
+      222 NEWTABLE                         R38 0 3
+      224 LOADN                            R39 25
+      225 LOADN                            R40 7
+      226 LOADN                            R41 25
+      227 SETLIST                          R38 R39 3 [1]
+      229 SETTABLEKS                       R38 R37 K61 ["lastUpdated"]
+      231 CALL                             R36 1 1
+      232 GETIMPORT                        R37 K51 [table.freeze]
+      234 DUPTABLE                         R38 K78 [{["eventName"] = "CAPUserFeedbackThumbsDown", ["backends"], ["description"] = "User feedback thumbs down event with message context.", ["lastUpdated"]}]
+      235 SETTABLEKS                       R32 R38 K58 ["backends"]
+      237 NEWTABLE                         R39 0 3
+      239 LOADN                            R40 25
+      240 LOADN                            R41 7
+      241 LOADN                            R42 25
+      242 SETLIST                          R39 R40 3 [1]
+      244 SETTABLEKS                       R39 R38 K61 ["lastUpdated"]
+      246 CALL                             R37 1 1
+      247 GETIMPORT                        R38 K51 [table.freeze]
+      249 DUPTABLE                         R39 K80 [{["eventName"], ["backends"], ["description"] = "Incrementing count of thumbs up events.", ["lastUpdated"]}]
+      250 LOADK                            R40 K81 ["StudioAssistantThumbsUp"]
+      251 SETTABLEKS                       R40 R39 K57 ["eventName"]
+      253 NEWTABLE                         R40 0 1
+      255 GETTABLEKS                       R41 R9 K52 ["Backends"]
+      257 GETTABLEKS                       R41 R41 K64 ["RobloxTelemetryCounter"]
+      259 SETLIST                          R40 R41 1 [1]
+      261 SETTABLEKS                       R40 R39 K58 ["backends"]
+      263 NEWTABLE                         R40 0 3
+      265 LOADN                            R41 25
+      266 LOADN                            R42 7
+      267 LOADN                            R43 21
+      268 SETLIST                          R40 R41 3 [1]
+      270 SETTABLEKS                       R40 R39 K61 ["lastUpdated"]
+      272 CALL                             R38 1 1
+      273 GETIMPORT                        R39 K51 [table.freeze]
+      275 DUPTABLE                         R40 K83 [{["eventName"], ["backends"], ["description"] = "Incrementing count of thumbs down events.", ["lastUpdated"]}]
+      276 LOADK                            R41 K84 ["StudioAssistantThumbsDown"]
+      277 SETTABLEKS                       R41 R40 K57 ["eventName"]
+      279 NEWTABLE                         R41 0 1
+      281 GETTABLEKS                       R42 R9 K52 ["Backends"]
+      283 GETTABLEKS                       R42 R42 K64 ["RobloxTelemetryCounter"]
+      285 SETLIST                          R41 R42 1 [1]
+      287 SETTABLEKS                       R41 R40 K58 ["backends"]
+      289 NEWTABLE                         R41 0 3
+      291 LOADN                            R42 25
+      292 LOADN                            R43 7
+      293 LOADN                            R44 21
+      294 SETLIST                          R41 R42 3 [1]
+      296 SETTABLEKS                       R41 R40 K61 ["lastUpdated"]
+      298 CALL                             R39 1 1
+      299 GETIMPORT                        R40 K51 [table.freeze]
+      301 DUPTABLE                         R41 K86 [{["eventName"], ["backends"], ["description"] = "Initial response latency, in seconds. Time between making initial HTTP request and receiving first SignalR message.", ["lastUpdated"]}]
+      302 LOADK                            R42 K87 ["StudioAssistantInitialResponseLatency"]
+      303 SETTABLEKS                       R42 R41 K57 ["eventName"]
+      305 NEWTABLE                         R42 0 1
+      307 GETTABLEKS                       R43 R9 K52 ["Backends"]
+      309 GETTABLEKS                       R43 R43 K88 ["RobloxTelemetryStat"]
+      311 SETLIST                          R42 R43 1 [1]
+      313 SETTABLEKS                       R42 R41 K58 ["backends"]
+      315 NEWTABLE                         R42 0 3
+      317 LOADN                            R43 25
+      318 LOADN                            R44 7
+      319 LOADN                            R45 21
+      320 SETLIST                          R42 R43 3 [1]
+      322 SETTABLEKS                       R42 R41 K61 ["lastUpdated"]
+      324 CALL                             R40 1 1
+      325 GETIMPORT                        R41 K51 [table.freeze]
+      327 DUPTABLE                         R42 K90 [{["eventName"], ["backends"], ["description"] = "Count of LLM stream notification gaps that were skipped.", ["lastUpdated"]}]
+      328 LOADK                            R43 K91 ["StudioAssistantNotificationGapSkippedCount"]
+      329 SETTABLEKS                       R43 R42 K57 ["eventName"]
+      331 NEWTABLE                         R43 0 1
+      333 GETTABLEKS                       R44 R9 K52 ["Backends"]
+      335 GETTABLEKS                       R44 R44 K64 ["RobloxTelemetryCounter"]
+      337 SETLIST                          R43 R44 1 [1]
+      339 SETTABLEKS                       R43 R42 K58 ["backends"]
+      341 NEWTABLE                         R43 0 3
+      343 LOADN                            R44 26
+      344 LOADN                            R45 10
+      345 LOADN                            R46 5
+      346 SETLIST                          R43 R44 3 [1]
+      348 SETTABLEKS                       R43 R42 K61 ["lastUpdated"]
+      350 CALL                             R41 1 1
+      351 GETIMPORT                        R42 K51 [table.freeze]
+      353 DUPTABLE                         R43 K93 [{["eventName"], ["backends"], ["description"] = "Count of remote ACP session/load catch-ups, by trigger reason and whether they delivered missed session updates.", ["lastUpdated"]}]
+      354 LOADK                            R44 K94 ["StudioAssistantSessionCatchUpCount"]
+      355 SETTABLEKS                       R44 R43 K57 ["eventName"]
+      357 NEWTABLE                         R44 0 1
+      359 GETTABLEKS                       R45 R9 K52 ["Backends"]
+      361 GETTABLEKS                       R45 R45 K64 ["RobloxTelemetryCounter"]
+      363 SETLIST                          R44 R45 1 [1]
+      365 SETTABLEKS                       R44 R43 K58 ["backends"]
+      367 NEWTABLE                         R44 0 3
+      369 LOADN                            R45 26
+      370 LOADN                            R46 12
+      371 LOADN                            R47 4
+      372 SETLIST                          R44 R45 3 [1]
+      374 SETTABLEKS                       R44 R43 K61 ["lastUpdated"]
+      376 CALL                             R42 1 1
+      377 GETIMPORT                        R43 K51 [table.freeze]
+      379 DUPTABLE                         R44 K96 [{["eventName"], ["backends"], ["description"] = "User request journey duration in seconds. Time between sending first message to request ended.", ["lastUpdated"]}]
+      380 LOADK                            R45 K97 ["StudioAssistantRequestJourney"]
+      381 SETTABLEKS                       R45 R44 K57 ["eventName"]
+      383 NEWTABLE                         R45 0 1
+      385 GETTABLEKS                       R46 R9 K52 ["Backends"]
+      387 GETTABLEKS                       R46 R46 K88 ["RobloxTelemetryStat"]
+      389 SETLIST                          R45 R46 1 [1]
+      391 SETTABLEKS                       R45 R44 K58 ["backends"]
+      393 NEWTABLE                         R45 0 3
+      395 LOADN                            R46 25
+      396 LOADN                            R47 10
+      397 LOADN                            R48 22
+      398 SETLIST                          R45 R46 3 [1]
+      400 SETTABLEKS                       R45 R44 K61 ["lastUpdated"]
+      402 CALL                             R43 1 1
+      403 GETIMPORT                        R44 K51 [table.freeze]
+      405 DUPTABLE                         R45 K100 [{["eventName"] = "CAPRequestJourney", ["backends"], ["description"] = "User request journey detail.", ["lastUpdated"]}]
+      406 SETTABLEKS                       R32 R45 K58 ["backends"]
+      408 NEWTABLE                         R46 0 3
+      410 LOADN                            R47 25
+      411 LOADN                            R48 11
+      412 LOADN                            R49 1
+      413 SETLIST                          R46 R47 3 [1]
+      415 SETTABLEKS                       R46 R45 K61 ["lastUpdated"]
+      417 CALL                             R44 1 1
+      418 GETIMPORT                        R45 K51 [table.freeze]
+      420 DUPTABLE                         R46 K102 [{["eventName"], ["backends"], ["description"] = "Incrementing count of error events with error type attached.", ["lastUpdated"]}]
+      421 LOADK                            R47 K103 ["StudioAssistantErrorEvent"]
+      422 SETTABLEKS                       R47 R46 K57 ["eventName"]
+      424 NEWTABLE                         R47 0 1
+      426 GETTABLEKS                       R48 R9 K52 ["Backends"]
+      428 GETTABLEKS                       R48 R48 K64 ["RobloxTelemetryCounter"]
+      430 SETLIST                          R47 R48 1 [1]
+      432 SETTABLEKS                       R47 R46 K58 ["backends"]
+      434 NEWTABLE                         R47 0 3
+      436 LOADN                            R48 25
+      437 LOADN                            R49 7
+      438 LOADN                            R50 21
+      439 SETLIST                          R47 R48 3 [1]
+      441 SETTABLEKS                       R47 R46 K61 ["lastUpdated"]
+      443 CALL                             R45 1 1
+      444 GETIMPORT                        R46 K51 [table.freeze]
+      446 DUPTABLE                         R47 K106 [{["eventName"] = "CAPErrorEvent", ["backends"], ["description"] = "Assistant error detail.", ["lastUpdated"]}]
+      447 SETTABLEKS                       R32 R47 K58 ["backends"]
+      449 NEWTABLE                         R48 0 3
+      451 LOADN                            R49 26
+      452 LOADN                            R50 7
+      453 LOADN                            R51 26
+      454 SETLIST                          R48 R49 3 [1]
+      456 SETTABLEKS                       R48 R47 K61 ["lastUpdated"]
+      458 CALL                             R46 1 1
+      459 GETIMPORT                        R47 K51 [table.freeze]
+      461 DUPTABLE                         R48 K108 [{["eventName"], ["backends"], ["description"] = "Collection of markdown error events, with markdown attached.", ["throttlingPercentage"], ["lastUpdated"]}]
+      462 LOADK                            R49 K109 ["StudioAssistantMarkdownError"]
+      463 SETTABLEKS                       R49 R48 K57 ["eventName"]
+      465 NEWTABLE                         R49 0 1
+      467 GETTABLEKS                       R50 R9 K52 ["Backends"]
+      469 GETTABLEKS                       R50 R50 K56 ["Points"]
+      471 SETLIST                          R49 R50 1 [1]
+      473 SETTABLEKS                       R49 R48 K58 ["backends"]
+      475 GETTABLEKS                       R49 R7 K110 ["FIntMarkdownErrorEventThrottlingHundredthPercent"]
+      477 SETTABLEKS                       R49 R48 K67 ["throttlingPercentage"]
+      479 NEWTABLE                         R49 0 3
+      481 LOADN                            R50 25
+      482 LOADN                            R51 7
+      483 LOADN                            R52 21
+      484 SETLIST                          R49 R50 3 [1]
+      486 SETTABLEKS                       R49 R48 K61 ["lastUpdated"]
+      488 CALL                             R47 1 1
+      489 GETIMPORT                        R48 K51 [table.freeze]
+      491 DUPTABLE                         R49 K113 [{["eventName"] = "CAPMessageResubmitted", ["backends"], ["description"] = "User message retry/resubmit event with request ID.", ["lastUpdated"]}]
+      492 SETTABLEKS                       R32 R49 K58 ["backends"]
+      494 NEWTABLE                         R50 0 3
+      496 LOADN                            R51 25
+      497 LOADN                            R52 8
+      498 LOADN                            R53 7
+      499 SETLIST                          R50 R51 3 [1]
+      501 SETTABLEKS                       R50 R49 K61 ["lastUpdated"]
+      503 CALL                             R48 1 1
+      504 GETIMPORT                        R49 K51 [table.freeze]
+      506 DUPTABLE                         R50 K116 [{["eventName"] = "CAPStopGeneration", ["backends"], ["description"] = "User stop generation event with request ID.", ["lastUpdated"]}]
+      507 SETTABLEKS                       R32 R50 K58 ["backends"]
+      509 NEWTABLE                         R51 0 3
+      511 LOADN                            R52 25
+      512 LOADN                            R53 8
+      513 LOADN                            R54 7
+      514 SETLIST                          R51 R52 3 [1]
+      516 SETTABLEKS                       R51 R50 K61 ["lastUpdated"]
+      518 CALL                             R49 1 1
+      519 GETIMPORT                        R50 K51 [table.freeze]
+      521 DUPTABLE                         R51 K119 [{["eventName"] = "CAPToolEnded", ["backends"], ["description"] = "Tool invocation ended event with request ID and tool name", ["lastUpdated"]}]
+      522 SETTABLEKS                       R32 R51 K58 ["backends"]
+      524 NEWTABLE                         R52 0 3
+      526 LOADN                            R53 25
+      527 LOADN                            R54 7
+      528 LOADN                            R55 21
+      529 SETLIST                          R52 R53 3 [1]
+      531 SETTABLEKS                       R52 R51 K61 ["lastUpdated"]
+      533 CALL                             R50 1 1
+      534 GETIMPORT                        R51 K51 [table.freeze]
+      536 DUPTABLE                         R52 K122 [{["eventName"] = "StudioAssistantToolEndedCount", ["backends"], ["description"] = "Count of completed tool invocations.", ["lastUpdated"]}]
+      537 NEWTABLE                         R53 0 1
+      539 GETTABLEKS                       R54 R9 K52 ["Backends"]
+      541 GETTABLEKS                       R54 R54 K64 ["RobloxTelemetryCounter"]
+      543 SETLIST                          R53 R54 1 [1]
+      545 SETTABLEKS                       R53 R52 K58 ["backends"]
+      547 NEWTABLE                         R53 0 3
+      549 LOADN                            R54 26
+      550 LOADN                            R55 7
+      551 LOADN                            R56 24
+      552 SETLIST                          R53 R54 3 [1]
+      554 SETTABLEKS                       R53 R52 K61 ["lastUpdated"]
+      556 CALL                             R51 1 1
+      557 GETIMPORT                        R52 K51 [table.freeze]
+      559 DUPTABLE                         R53 K125 [{["eventName"] = "CAPToolStarted", ["backends"], ["description"] = "Tool invocation started event with request ID and tool name.", ["lastUpdated"]}]
+      560 SETTABLEKS                       R32 R53 K58 ["backends"]
+      562 NEWTABLE                         R54 0 3
+      564 LOADN                            R55 25
+      565 LOADN                            R56 8
+      566 LOADN                            R57 7
+      567 SETLIST                          R54 R55 3 [1]
+      569 SETTABLEKS                       R54 R53 K61 ["lastUpdated"]
+      571 CALL                             R52 1 1
+      572 GETIMPORT                        R53 K51 [table.freeze]
+      574 DUPTABLE                         R54 K128 [{["eventName"] = "StudioAssistantToolStartedCount", ["backends"], ["description"] = "Count of started tool invocations.", ["lastUpdated"]}]
+      575 NEWTABLE                         R55 0 1
+      577 GETTABLEKS                       R56 R9 K52 ["Backends"]
+      579 GETTABLEKS                       R56 R56 K64 ["RobloxTelemetryCounter"]
+      581 SETLIST                          R55 R56 1 [1]
+      583 SETTABLEKS                       R55 R54 K58 ["backends"]
+      585 NEWTABLE                         R55 0 3
+      587 LOADN                            R56 26
+      588 LOADN                            R57 7
+      589 LOADN                            R58 24
+      590 SETLIST                          R55 R56 3 [1]
+      592 SETTABLEKS                       R55 R54 K61 ["lastUpdated"]
+      594 CALL                             R53 1 1
+      595 GETIMPORT                        R54 K51 [table.freeze]
+      597 DUPTABLE                         R55 K131 [{["eventName"] = "StudioAssistantFailedToolInvocation", ["backends"], ["description"] = "Tool invocation failed before local execution began.", ["lastUpdated"]}]
+      598 SETTABLEKS                       R32 R55 K58 ["backends"]
+      600 NEWTABLE                         R56 0 3
+      602 LOADN                            R57 26
+      603 LOADN                            R58 7
+      604 LOADN                            R59 24
+      605 SETLIST                          R56 R57 3 [1]
+      607 SETTABLEKS                       R56 R55 K61 ["lastUpdated"]
+      609 CALL                             R54 1 1
+      610 GETIMPORT                        R55 K51 [table.freeze]
+      612 DUPTABLE                         R56 K134 [{["eventName"] = "StudioAssistantFailedToolInvocationCount", ["backends"], ["description"] = "Count of tool invocations that failed before local execution began.", ["lastUpdated"]}]
+      613 NEWTABLE                         R57 0 1
+      615 GETTABLEKS                       R58 R9 K52 ["Backends"]
+      617 GETTABLEKS                       R58 R58 K64 ["RobloxTelemetryCounter"]
+      619 SETLIST                          R57 R58 1 [1]
+      621 SETTABLEKS                       R57 R56 K58 ["backends"]
+      623 NEWTABLE                         R57 0 3
+      625 LOADN                            R58 26
+      626 LOADN                            R59 7
+      627 LOADN                            R60 24
+      628 SETLIST                          R57 R58 3 [1]
+      630 SETTABLEKS                       R57 R56 K61 ["lastUpdated"]
+      632 CALL                             R55 1 1
+      633 GETIMPORT                        R56 K51 [table.freeze]
+      635 DUPTABLE                         R57 K137 [{["eventName"] = "CAPToolConfirmationShown", ["backends"], ["description"] = "Tool confirmation dialog shown event with request ID, tool name, and warning message.", ["lastUpdated"]}]
+      636 SETTABLEKS                       R32 R57 K58 ["backends"]
+      638 NEWTABLE                         R58 0 3
+      640 LOADN                            R59 25
+      641 LOADN                            R60 9
+      642 LOADN                            R61 19
+      643 SETLIST                          R58 R59 3 [1]
+      645 SETTABLEKS                       R58 R57 K61 ["lastUpdated"]
+      647 CALL                             R56 1 1
+      648 GETIMPORT                        R57 K51 [table.freeze]
+      650 DUPTABLE                         R58 K140 [{["eventName"] = "CAPToolConfirmationResult", ["backends"], ["description"] = "Tool confirmation dialog result event with request ID and user choice.", ["lastUpdated"]}]
+      651 SETTABLEKS                       R32 R58 K58 ["backends"]
+      653 NEWTABLE                         R59 0 3
+      655 LOADN                            R60 25
+      656 LOADN                            R61 9
+      657 LOADN                            R62 19
+      658 SETLIST                          R59 R60 3 [1]
+      660 SETTABLEKS                       R59 R58 K61 ["lastUpdated"]
+      662 CALL                             R57 1 1
+      663 GETIMPORT                        R58 K51 [table.freeze]
+      665 DUPTABLE                         R59 K143 [{["eventName"] = "CAPExternalAPIError", ["backends"], ["description"] = "External LLM API error event with request ID, model, and HTTP status code.", ["lastUpdated"]}]
+      666 SETTABLEKS                       R32 R59 K58 ["backends"]
+      668 NEWTABLE                         R60 0 3
+      670 LOADN                            R61 25
+      671 LOADN                            R62 12
+      672 LOADN                            R63 16
+      673 SETLIST                          R60 R61 3 [1]
+      675 SETTABLEKS                       R60 R59 K61 ["lastUpdated"]
+      677 CALL                             R58 1 1
+      678 GETIMPORT                        R59 K51 [table.freeze]
+      680 DUPTABLE                         R60 K146 [{["eventName"] = "CAPMeshGenActivated", ["backends"], ["description"] = "Count of MeshGen tool activations.", ["lastUpdated"]}]
+      681 NEWTABLE                         R61 0 1
+      683 GETTABLEKS                       R62 R9 K52 ["Backends"]
+      685 GETTABLEKS                       R62 R62 K64 ["RobloxTelemetryCounter"]
+      687 SETLIST                          R61 R62 1 [1]
+      689 SETTABLEKS                       R61 R60 K58 ["backends"]
+      691 NEWTABLE                         R61 0 3
+      693 LOADN                            R62 26
+      694 LOADN                            R63 2
+      695 LOADN                            R64 6
+      696 SETLIST                          R61 R62 3 [1]
+      698 SETTABLEKS                       R61 R60 K61 ["lastUpdated"]
+      700 CALL                             R59 1 1
+      701 GETIMPORT                        R60 K51 [table.freeze]
+      703 DUPTABLE                         R61 K149 [{["eventName"] = "CAPMeshGenCompletedSuccess", ["backends"], ["description"] = "Count of successful MeshGen completions.", ["lastUpdated"]}]
+      704 NEWTABLE                         R62 0 1
+      706 GETTABLEKS                       R63 R9 K52 ["Backends"]
+      708 GETTABLEKS                       R63 R63 K64 ["RobloxTelemetryCounter"]
+      710 SETLIST                          R62 R63 1 [1]
+      712 SETTABLEKS                       R62 R61 K58 ["backends"]
+      714 NEWTABLE                         R62 0 3
+      716 LOADN                            R63 26
+      717 LOADN                            R64 2
+      718 LOADN                            R65 6
+      719 SETLIST                          R62 R63 3 [1]
+      721 SETTABLEKS                       R62 R61 K61 ["lastUpdated"]
+      723 CALL                             R60 1 1
+      724 GETIMPORT                        R61 K51 [table.freeze]
+      726 DUPTABLE                         R62 K152 [{["eventName"] = "CAPMeshGenCompletedFailure", ["backends"], ["description"] = "Count of failed MeshGen completions.", ["lastUpdated"]}]
+      727 NEWTABLE                         R63 0 1
+      729 GETTABLEKS                       R64 R9 K52 ["Backends"]
+      731 GETTABLEKS                       R64 R64 K64 ["RobloxTelemetryCounter"]
+      733 SETLIST                          R63 R64 1 [1]
+      735 SETTABLEKS                       R63 R62 K58 ["backends"]
+      737 NEWTABLE                         R63 0 3
+      739 LOADN                            R64 26
+      740 LOADN                            R65 2
+      741 LOADN                            R66 6
+      742 SETLIST                          R63 R64 3 [1]
+      744 SETTABLEKS                       R63 R62 K61 ["lastUpdated"]
+      746 CALL                             R61 1 1
+      747 GETIMPORT                        R62 K51 [table.freeze]
+      749 DUPTABLE                         R63 K155 [{["eventName"] = "CAPMeshGenCompleted", ["backends"], ["description"] = "MeshGen generation completed event with details.", ["lastUpdated"]}]
+      750 SETTABLEKS                       R32 R63 K58 ["backends"]
+      752 NEWTABLE                         R64 0 3
+      754 LOADN                            R65 26
+      755 LOADN                            R66 2
+      756 LOADN                            R67 6
+      757 SETLIST                          R64 R65 3 [1]
+      759 SETTABLEKS                       R64 R63 K61 ["lastUpdated"]
+      761 CALL                             R62 1 1
+      762 GETIMPORT                        R63 K51 [table.freeze]
+      764 DUPTABLE                         R64 K158 [{["eventName"] = "CAPMeshGenPublishedAssetsSuccess", ["backends"], ["description"] = "Count of successful MeshGen asset publications.", ["lastUpdated"]}]
+      765 NEWTABLE                         R65 0 1
+      767 GETTABLEKS                       R66 R9 K52 ["Backends"]
+      769 GETTABLEKS                       R66 R66 K64 ["RobloxTelemetryCounter"]
+      771 SETLIST                          R65 R66 1 [1]
+      773 SETTABLEKS                       R65 R64 K58 ["backends"]
+      775 NEWTABLE                         R65 0 3
+      777 LOADN                            R66 26
+      778 LOADN                            R67 2
+      779 LOADN                            R68 6
+      780 SETLIST                          R65 R66 3 [1]
+      782 SETTABLEKS                       R65 R64 K61 ["lastUpdated"]
+      784 CALL                             R63 1 1
+      785 GETIMPORT                        R64 K51 [table.freeze]
+      787 DUPTABLE                         R65 K161 [{["eventName"] = "CAPMeshGenPublishedAssetsFailure", ["backends"], ["description"] = "Count of failed MeshGen asset publications.", ["lastUpdated"]}]
+      788 NEWTABLE                         R66 0 1
+      790 GETTABLEKS                       R67 R9 K52 ["Backends"]
+      792 GETTABLEKS                       R67 R67 K64 ["RobloxTelemetryCounter"]
+      794 SETLIST                          R66 R67 1 [1]
+      796 SETTABLEKS                       R66 R65 K58 ["backends"]
+      798 NEWTABLE                         R66 0 3
+      800 LOADN                            R67 26
+      801 LOADN                            R68 2
+      802 LOADN                            R69 6
+      803 SETLIST                          R66 R67 3 [1]
+      805 SETTABLEKS                       R66 R65 K61 ["lastUpdated"]
+      807 CALL                             R64 1 1
+      808 GETIMPORT                        R65 K51 [table.freeze]
+      810 DUPTABLE                         R66 K164 [{["eventName"] = "CAPMeshGenPublishedAssets", ["backends"], ["description"] = "MeshGen assets published event with details.", ["lastUpdated"]}]
+      811 SETTABLEKS                       R32 R66 K58 ["backends"]
+      813 NEWTABLE                         R67 0 3
+      815 LOADN                            R68 26
+      816 LOADN                            R69 2
+      817 LOADN                            R70 6
+      818 SETLIST                          R67 R68 3 [1]
+      820 SETTABLEKS                       R67 R66 K61 ["lastUpdated"]
+      822 CALL                             R65 1 1
+      823 GETIMPORT                        R66 K51 [table.freeze]
+      825 DUPTABLE                         R67 K167 [{["eventName"] = "CAPMeshGenMeshInsertedSuccess", ["backends"], ["description"] = "Count of successful MeshGen mesh insertions.", ["lastUpdated"]}]
+      826 NEWTABLE                         R68 0 1
+      828 GETTABLEKS                       R69 R9 K52 ["Backends"]
+      830 GETTABLEKS                       R69 R69 K64 ["RobloxTelemetryCounter"]
+      832 SETLIST                          R68 R69 1 [1]
+      834 SETTABLEKS                       R68 R67 K58 ["backends"]
+      836 NEWTABLE                         R68 0 3
+      838 LOADN                            R69 26
+      839 LOADN                            R70 2
+      840 LOADN                            R71 6
+      841 SETLIST                          R68 R69 3 [1]
+      843 SETTABLEKS                       R68 R67 K61 ["lastUpdated"]
+      845 CALL                             R66 1 1
+      846 GETIMPORT                        R67 K51 [table.freeze]
+      848 DUPTABLE                         R68 K170 [{["eventName"] = "CAPMeshGenMeshInsertedFailure", ["backends"], ["description"] = "Count of failed MeshGen mesh insertions.", ["lastUpdated"]}]
+      849 NEWTABLE                         R69 0 1
+      851 GETTABLEKS                       R70 R9 K52 ["Backends"]
+      853 GETTABLEKS                       R70 R70 K64 ["RobloxTelemetryCounter"]
+      855 SETLIST                          R69 R70 1 [1]
+      857 SETTABLEKS                       R69 R68 K58 ["backends"]
+      859 NEWTABLE                         R69 0 3
+      861 LOADN                            R70 26
+      862 LOADN                            R71 2
+      863 LOADN                            R72 6
+      864 SETLIST                          R69 R70 3 [1]
+      866 SETTABLEKS                       R69 R68 K61 ["lastUpdated"]
+      868 CALL                             R67 1 1
+      869 GETIMPORT                        R68 K51 [table.freeze]
+      871 DUPTABLE                         R69 K173 [{["eventName"] = "CAPMeshGenMeshInserted", ["backends"], ["description"] = "MeshGen mesh inserted event with details.", ["lastUpdated"]}]
+      872 SETTABLEKS                       R32 R69 K58 ["backends"]
+      874 NEWTABLE                         R70 0 3
+      876 LOADN                            R71 26
+      877 LOADN                            R72 2
+      878 LOADN                            R73 6
+      879 SETLIST                          R70 R71 3 [1]
+      881 SETTABLEKS                       R70 R69 K61 ["lastUpdated"]
+      883 CALL                             R68 1 1
+      884 GETIMPORT                        R69 K51 [table.freeze]
+      886 DUPTABLE                         R70 K175 [{["eventName"], ["backends"], ["description"] = "Count of PrimitiveGen completions with success status.", ["lastUpdated"]}]
+      887 LOADK                            R71 K176 ["StudioAssistantPrimitiveGenCompletedCount"]
+      888 SETTABLEKS                       R71 R70 K57 ["eventName"]
+      890 NEWTABLE                         R71 0 1
+      892 GETTABLEKS                       R72 R9 K52 ["Backends"]
+      894 GETTABLEKS                       R72 R72 K64 ["RobloxTelemetryCounter"]
+      896 SETLIST                          R71 R72 1 [1]
+      898 SETTABLEKS                       R71 R70 K58 ["backends"]
+      900 NEWTABLE                         R71 0 3
+      902 LOADN                            R72 26
+      903 LOADN                            R73 3
+      904 LOADN                            R74 12
+      905 SETLIST                          R71 R72 3 [1]
+      907 SETTABLEKS                       R71 R70 K61 ["lastUpdated"]
+      909 CALL                             R69 1 1
+      910 GETIMPORT                        R70 K51 [table.freeze]
+      912 DUPTABLE                         R71 K178 [{["eventName"], ["backends"], ["description"] = "PrimitiveGen completion event with generation, prompt, render latency, and dependency details.", ["lastUpdated"]}]
+      913 LOADK                            R72 K179 ["StudioAssistantPrimitiveGenCompleted"]
+      914 SETTABLEKS                       R72 R71 K57 ["eventName"]
+      916 SETTABLEKS                       R32 R71 K58 ["backends"]
+      918 NEWTABLE                         R72 0 3
+      920 LOADN                            R73 26
+      921 LOADN                            R74 3
+      922 LOADN                            R75 12
+      923 SETLIST                          R72 R73 3 [1]
+      925 SETTABLEKS                       R72 R71 K61 ["lastUpdated"]
+      927 CALL                             R70 1 1
+      928 GETIMPORT                        R71 K51 [table.freeze]
+      930 DUPTABLE                         R72 K181 [{["eventName"], ["backends"], ["description"] = "MCP `auto_setup_avatar` tool call started.", ["lastUpdated"]}]
+      931 LOADK                            R73 K182 ["StudioAssistantAvatarAutoSetupRequested"]
+      932 SETTABLEKS                       R73 R72 K57 ["eventName"]
+      934 SETTABLEKS                       R32 R72 K58 ["backends"]
+      936 NEWTABLE                         R73 0 3
+      938 LOADN                            R74 26
+      939 LOADN                            R75 7
+      940 LOADN                            R76 22
+      941 SETLIST                          R73 R74 3 [1]
+      943 SETTABLEKS                       R73 R72 K61 ["lastUpdated"]
+      945 CALL                             R71 1 1
+      946 GETIMPORT                        R72 K51 [table.freeze]
+      948 DUPTABLE                         R73 K184 [{["eventName"], ["backends"], ["description"] = "Auto-setup options used for an MCP `auto_setup_avatar` call.", ["lastUpdated"]}]
+      949 LOADK                            R74 K185 ["StudioAssistantAvatarAutoSetupOptions"]
+      950 SETTABLEKS                       R74 R73 K57 ["eventName"]
+      952 SETTABLEKS                       R32 R73 K58 ["backends"]
+      954 NEWTABLE                         R74 0 3
+      956 LOADN                            R75 26
+      957 LOADN                            R76 7
+      958 LOADN                            R77 22
+      959 SETLIST                          R74 R75 3 [1]
+      961 SETTABLEKS                       R74 R73 K61 ["lastUpdated"]
+      963 CALL                             R72 1 1
+      964 GETIMPORT                        R73 K51 [table.freeze]
+      966 DUPTABLE                         R74 K187 [{["eventName"], ["backends"], ["description"] = "Engine assigned a job id to an MCP `auto_setup_avatar` call.", ["lastUpdated"]}]
+      967 LOADK                            R75 K188 ["StudioAssistantAvatarAutoSetupJobInitialized"]
+      968 SETTABLEKS                       R75 R74 K57 ["eventName"]
+      970 SETTABLEKS                       R32 R74 K58 ["backends"]
+      972 NEWTABLE                         R75 0 3
+      974 LOADN                            R76 26
+      975 LOADN                            R77 7
+      976 LOADN                            R78 22
+      977 SETLIST                          R75 R76 3 [1]
+      979 SETTABLEKS                       R75 R74 K61 ["lastUpdated"]
+      981 CALL                             R73 1 1
+      982 GETIMPORT                        R74 K51 [table.freeze]
+      984 DUPTABLE                         R75 K190 [{["eventName"], ["backends"], ["description"] = "MCP `auto_setup_avatar` tool call completed successfully.", ["lastUpdated"]}]
+      985 LOADK                            R76 K191 ["StudioAssistantAvatarAutoSetupFinish"]
+      986 SETTABLEKS                       R76 R75 K57 ["eventName"]
+      988 SETTABLEKS                       R32 R75 K58 ["backends"]
+      990 NEWTABLE                         R76 0 3
+      992 LOADN                            R77 26
+      993 LOADN                            R78 7
+      994 LOADN                            R79 22
+      995 SETLIST                          R76 R77 3 [1]
+      997 SETTABLEKS                       R76 R75 K61 ["lastUpdated"]
+      999 CALL                             R74 1 1
+     1000 GETIMPORT                        R75 K51 [table.freeze]
+     1002 DUPTABLE                         R76 K193 [{["eventName"], ["backends"], ["description"] = "MCP `auto_setup_avatar` tool call failed before returning a model.", ["lastUpdated"]}]
+     1003 LOADK                            R77 K194 ["StudioAssistantAvatarAutoSetupFailure"]
+     1004 SETTABLEKS                       R77 R76 K57 ["eventName"]
+     1006 SETTABLEKS                       R32 R76 K58 ["backends"]
+     1008 NEWTABLE                         R77 0 3
+     1010 LOADN                            R78 26
+     1011 LOADN                            R79 7
+     1012 LOADN                            R80 22
+     1013 SETLIST                          R77 R78 3 [1]
+     1015 SETTABLEKS                       R77 R76 K61 ["lastUpdated"]
+     1017 CALL                             R75 1 1
+     1018 GETIMPORT                        R76 K51 [table.freeze]
+     1020 DUPTABLE                         R77 K196 [{["eventName"], ["backends"], ["description"] = "Count of successful MCP `auto_setup_avatar` tool calls.", ["lastUpdated"]}]
+     1021 LOADK                            R78 K197 ["StudioAssistantAvatarAutoSetupFinishCount"]
+     1022 SETTABLEKS                       R78 R77 K57 ["eventName"]
+     1024 NEWTABLE                         R78 0 1
+     1026 GETTABLEKS                       R79 R9 K52 ["Backends"]
+     1028 GETTABLEKS                       R79 R79 K64 ["RobloxTelemetryCounter"]
+     1030 SETLIST                          R78 R79 1 [1]
+     1032 SETTABLEKS                       R78 R77 K58 ["backends"]
+     1034 NEWTABLE                         R78 0 3
+     1036 LOADN                            R79 26
+     1037 LOADN                            R80 7
+     1038 LOADN                            R81 29
+     1039 SETLIST                          R78 R79 3 [1]
+     1041 SETTABLEKS                       R78 R77 K61 ["lastUpdated"]
+     1043 CALL                             R76 1 1
+     1044 GETIMPORT                        R77 K51 [table.freeze]
+     1046 DUPTABLE                         R78 K199 [{["eventName"], ["backends"], ["description"] = "Count of failed MCP `auto_setup_avatar` tool calls.", ["lastUpdated"]}]
+     1047 LOADK                            R79 K200 ["StudioAssistantAvatarAutoSetupFailureCount"]
+     1048 SETTABLEKS                       R79 R78 K57 ["eventName"]
+     1050 NEWTABLE                         R79 0 1
+     1052 GETTABLEKS                       R80 R9 K52 ["Backends"]
+     1054 GETTABLEKS                       R80 R80 K64 ["RobloxTelemetryCounter"]
+     1056 SETLIST                          R79 R80 1 [1]
+     1058 SETTABLEKS                       R79 R78 K58 ["backends"]
+     1060 NEWTABLE                         R79 0 3
+     1062 LOADN                            R80 26
+     1063 LOADN                            R81 7
+     1064 LOADN                            R82 29
+     1065 SETLIST                          R79 R80 3 [1]
+     1067 SETTABLEKS                       R79 R78 K61 ["lastUpdated"]
+     1069 CALL                             R77 1 1
+     1070 GETIMPORT                        R78 K51 [table.freeze]
+     1072 DUPTABLE                         R79 K202 [{["eventName"], ["backends"], ["description"] = "Count of user clicks on the 'refresh' button of the suggest-segmentation row, labelled by modelFlow and inputFormat.", ["lastUpdated"]}]
+     1073 LOADK                            R80 K203 ["StudioAssistantGen3DSegmentationRefresh"]
+     1074 SETTABLEKS                       R80 R79 K57 ["eventName"]
+     1076 NEWTABLE                         R80 0 1
+     1078 GETTABLEKS                       R81 R9 K52 ["Backends"]
+     1080 GETTABLEKS                       R81 R81 K64 ["RobloxTelemetryCounter"]
+     1082 SETLIST                          R80 R81 1 [1]
+     1084 SETTABLEKS                       R80 R79 K58 ["backends"]
+     1086 NEWTABLE                         R80 0 3
+     1088 LOADN                            R81 26
+     1089 LOADN                            R82 6
+     1090 LOADN                            R83 9
+     1091 SETLIST                          R80 R81 3 [1]
+     1093 SETTABLEKS                       R80 R79 K61 ["lastUpdated"]
+     1095 CALL                             R78 1 1
+     1096 GETIMPORT                        R79 K51 [table.freeze]
+     1098 DUPTABLE                         R80 K205 [{["eventName"], ["backends"], ["description"] = "Fired when a tagged AI-generated instance is destroyed within the current Studio session. Join with the inserted event on generationId to compute % deleted within session.", ["lastUpdated"]}]
+     1099 LOADK                            R81 K206 ["StudioAssistantGen3DInstanceDeleted"]
+     1100 SETTABLEKS                       R81 R80 K57 ["eventName"]
+     1102 SETTABLEKS                       R32 R80 K58 ["backends"]
+     1104 NEWTABLE                         R81 0 3
+     1106 LOADN                            R82 26
+     1107 LOADN                            R83 6
+     1108 LOADN                            R84 9
+     1109 SETLIST                          R81 R82 3 [1]
+     1111 SETTABLEKS                       R81 R80 K61 ["lastUpdated"]
+     1113 CALL                             R79 1 1
+     1114 GETIMPORT                        R80 K51 [table.freeze]
+     1116 DUPTABLE                         R81 K208 [{["eventName"], ["backends"], ["description"] = "Fired once per image-preview batch (MeshGen/PrimitiveGen picker) with the option ids shown to the user.", ["lastUpdated"]}]
+     1117 LOADK                            R82 K209 ["StudioAssistantGen3DImageImpression"]
+     1118 SETTABLEKS                       R82 R81 K57 ["eventName"]
+     1120 SETTABLEKS                       R32 R81 K58 ["backends"]
+     1122 NEWTABLE                         R82 0 3
+     1124 LOADN                            R83 26
+     1125 LOADN                            R84 7
+     1126 LOADN                            R85 30
+     1127 SETLIST                          R82 R83 3 [1]
+     1129 SETTABLEKS                       R82 R81 K61 ["lastUpdated"]
+     1131 CALL                             R80 1 1
+     1132 GETIMPORT                        R81 K51 [table.freeze]
+     1134 DUPTABLE                         R82 K211 [{["eventName"], ["backends"], ["description"] = "Count of image-preview picker actions (select/refresh/refine/back), labelled by action and modelFlow.", ["lastUpdated"]}]
+     1135 LOADK                            R83 K212 ["StudioAssistantGen3DImageActionCount"]
+     1136 SETTABLEKS                       R83 R82 K57 ["eventName"]
+     1138 NEWTABLE                         R83 0 1
+     1140 GETTABLEKS                       R84 R9 K52 ["Backends"]
+     1142 GETTABLEKS                       R84 R84 K64 ["RobloxTelemetryCounter"]
+     1144 SETLIST                          R83 R84 1 [1]
+     1146 SETTABLEKS                       R83 R82 K58 ["backends"]
+     1148 NEWTABLE                         R83 0 3
+     1150 LOADN                            R84 26
+     1151 LOADN                            R85 7
+     1152 LOADN                            R86 30
+     1153 SETLIST                          R83 R84 3 [1]
+     1155 SETTABLEKS                       R83 R82 K61 ["lastUpdated"]
+     1157 CALL                             R81 1 1
+     1158 GETIMPORT                        R82 K51 [table.freeze]
+     1160 DUPTABLE                         R83 K214 [{["eventName"], ["backends"], ["description"] = "Fired for each user action taken on the image-preview picker (MeshGen/PrimitiveGen).", ["lastUpdated"]}]
+     1161 LOADK                            R84 K215 ["StudioAssistantGen3DImageAction"]
+     1162 SETTABLEKS                       R84 R83 K57 ["eventName"]
+     1164 SETTABLEKS                       R32 R83 K58 ["backends"]
+     1166 NEWTABLE                         R84 0 3
+     1168 LOADN                            R85 26
+     1169 LOADN                            R86 7
+     1170 LOADN                            R87 30
+     1171 SETLIST                          R84 R85 3 [1]
+     1173 SETTABLEKS                       R84 R83 K61 ["lastUpdated"]
+     1175 CALL                             R82 1 1
+     1176 GETIMPORT                        R83 K51 [table.freeze]
+     1178 DUPTABLE                         R84 K217 [{["eventName"], ["backends"], ["description"] = "Fired per distinct generationId still tagged in the DataModel when a place publish starts. Shared across MeshGen, PrimitiveGen, TextureGen, SegmentMesh, LayoutGen, and future Gen3D-style tools. modelFlow is mesh, procedural, texture1 (rbx-texture-1), texture2 (rbx-texture-2), segment (SegmentMesh), or scene (LayoutGen).", ["lastUpdated"]}]
+     1179 LOADK                            R85 K218 ["StudioAssistantGen3DAssetPublished"]
+     1180 SETTABLEKS                       R85 R84 K57 ["eventName"]
+     1182 SETTABLEKS                       R32 R84 K58 ["backends"]
+     1184 NEWTABLE                         R85 0 3
+     1186 LOADN                            R86 26
+     1187 LOADN                            R87 10
+     1188 LOADN                            R88 27
+     1189 SETLIST                          R85 R86 3 [1]
+     1191 SETTABLEKS                       R85 R84 K61 ["lastUpdated"]
+     1193 CALL                             R83 1 1
+     1194 GETIMPORT                        R84 K51 [table.freeze]
+     1196 DUPTABLE                         R85 K220 [{["eventName"], ["backends"], ["description"] = "Count of AI-generated assets still present at publish time, labelled by modelFlow.", ["lastUpdated"]}]
+     1197 LOADK                            R86 K221 ["StudioAssistantGen3DAssetPublishedCount"]
+     1198 SETTABLEKS                       R86 R85 K57 ["eventName"]
+     1200 NEWTABLE                         R86 0 1
+     1202 GETTABLEKS                       R87 R9 K52 ["Backends"]
+     1204 GETTABLEKS                       R87 R87 K64 ["RobloxTelemetryCounter"]
+     1206 SETLIST                          R86 R87 1 [1]
+     1208 SETTABLEKS                       R86 R85 K58 ["backends"]
+     1210 NEWTABLE                         R86 0 3
+     1212 LOADN                            R87 26
+     1213 LOADN                            R88 10
+     1214 LOADN                            R89 27
+     1215 SETLIST                          R86 R87 3 [1]
+     1217 SETTABLEKS                       R86 R85 K61 ["lastUpdated"]
+     1219 CALL                             R84 1 1
+     1220 GETIMPORT                        R85 K51 [table.freeze]
+     1222 DUPTABLE                         R86 K223 [{["eventName"], ["backends"], ["description"] = "Fired once per texture generation request (success, failure, or cancel) with the model and camera source used.", ["lastUpdated"]}]
+     1223 LOADK                            R87 K224 ["StudioAssistantGen3DTextureGenCompleted"]
+     1224 SETTABLEKS                       R87 R86 K57 ["eventName"]
+     1226 SETTABLEKS                       R32 R86 K58 ["backends"]
+     1228 NEWTABLE                         R87 0 3
+     1230 LOADN                            R88 26
+     1231 LOADN                            R89 10
+     1232 LOADN                            R90 1
+     1233 SETLIST                          R87 R88 3 [1]
+     1235 SETTABLEKS                       R87 R86 K61 ["lastUpdated"]
+     1237 CALL                             R85 1 1
+     1238 GETIMPORT                        R86 K51 [table.freeze]
+     1240 DUPTABLE                         R87 K226 [{["eventName"], ["backends"], ["description"] = "Count of texture generation requests, labelled by success, failureReason, model, and cameraSource.", ["lastUpdated"]}]
+     1241 LOADK                            R88 K227 ["StudioAssistantGen3DTextureGenCompletedCount"]
+     1242 SETTABLEKS                       R88 R87 K57 ["eventName"]
+     1244 NEWTABLE                         R88 0 1
+     1246 GETTABLEKS                       R89 R9 K52 ["Backends"]
+     1248 GETTABLEKS                       R89 R89 K64 ["RobloxTelemetryCounter"]
+     1250 SETLIST                          R88 R89 1 [1]
+     1252 SETTABLEKS                       R88 R87 K58 ["backends"]
+     1254 NEWTABLE                         R88 0 3
+     1256 LOADN                            R89 26
+     1257 LOADN                            R90 10
+     1258 LOADN                            R91 1
+     1259 SETLIST                          R88 R89 3 [1]
+     1261 SETTABLEKS                       R88 R87 K61 ["lastUpdated"]
+     1263 CALL                             R86 1 1
+     1264 GETIMPORT                        R87 K51 [table.freeze]
+     1266 DUPTABLE                         R88 K229 [{["eventName"], ["backends"], ["description"] = "Fired once per scene generation request (success, failure, or cancel). requestId equals the tool call id for Assistant and MCP requests, jobId is the gateway job id, and requestSource is Assistant, MCP, or Gen3dPanel.", ["lastUpdated"]}]
+     1267 LOADK                            R89 K230 ["StudioAssistantGen3DSceneGenCompleted"]
+     1268 SETTABLEKS                       R89 R88 K57 ["eventName"]
+     1270 SETTABLEKS                       R32 R88 K58 ["backends"]
+     1272 NEWTABLE                         R89 0 3
+     1274 LOADN                            R90 26
+     1275 LOADN                            R91 11
+     1276 LOADN                            R92 6
+     1277 SETLIST                          R89 R90 3 [1]
+     1279 SETTABLEKS                       R89 R88 K61 ["lastUpdated"]
+     1281 CALL                             R87 1 1
+     1282 GETIMPORT                        R88 K51 [table.freeze]
+     1284 DUPTABLE                         R89 K232 [{["eventName"], ["backends"], ["description"] = "Count of scene generation requests, labelled by success, failureReason, and requestSource.", ["lastUpdated"]}]
+     1285 LOADK                            R90 K233 ["StudioAssistantGen3DSceneGenCompletedCount"]
+     1286 SETTABLEKS                       R90 R89 K57 ["eventName"]
+     1288 NEWTABLE                         R90 0 1
+     1290 GETTABLEKS                       R91 R9 K52 ["Backends"]
+     1292 GETTABLEKS                       R91 R91 K64 ["RobloxTelemetryCounter"]
+     1294 SETLIST                          R90 R91 1 [1]
+     1296 SETTABLEKS                       R90 R89 K58 ["backends"]
+     1298 NEWTABLE                         R90 0 3
+     1300 LOADN                            R91 26
+     1301 LOADN                            R92 11
+     1302 LOADN                            R93 6
+     1303 SETLIST                          R90 R91 3 [1]
+     1305 SETTABLEKS                       R90 R89 K61 ["lastUpdated"]
+     1307 CALL                             R88 1 1
+     1308 GETIMPORT                        R89 K51 [table.freeze]
+     1310 DUPTABLE                         R90 K235 [{["eventName"], ["backends"], ["description"] = "Fired once per animation generation request (success or failure) with its mode, entry point, and rig.", ["lastUpdated"]}]
+     1311 LOADK                            R91 K236 ["StudioAssistantAnimationGenCompleted"]
+     1312 SETTABLEKS                       R91 R90 K57 ["eventName"]
+     1314 SETTABLEKS                       R32 R90 K58 ["backends"]
+     1316 NEWTABLE                         R91 0 3
+     1318 LOADN                            R92 26
+     1319 LOADN                            R93 10
+     1320 LOADN                            R94 23
+     1321 SETLIST                          R91 R92 3 [1]
+     1323 SETTABLEKS                       R91 R90 K61 ["lastUpdated"]
+     1325 CALL                             R89 1 1
+     1326 GETIMPORT                        R90 K51 [table.freeze]
+     1328 DUPTABLE                         R91 K238 [{["eventName"], ["backends"], ["description"] = "Count of animation generation requests, labelled by generationMode, entryPoint, success, and failureReason.", ["lastUpdated"]}]
+     1329 LOADK                            R92 K239 ["StudioAssistantAnimationGenCompletedCount"]
+     1330 SETTABLEKS                       R92 R91 K57 ["eventName"]
+     1332 NEWTABLE                         R92 0 1
+     1334 GETTABLEKS                       R93 R9 K52 ["Backends"]
+     1336 GETTABLEKS                       R93 R93 K64 ["RobloxTelemetryCounter"]
+     1338 SETLIST                          R92 R93 1 [1]
+     1340 SETTABLEKS                       R92 R91 K58 ["backends"]
+     1342 NEWTABLE                         R92 0 3
+     1344 LOADN                            R93 26
+     1345 LOADN                            R94 10
+     1346 LOADN                            R95 23
+     1347 SETLIST                          R92 R93 3 [1]
+     1349 SETTABLEKS                       R92 R91 K61 ["lastUpdated"]
+     1351 CALL                             R90 1 1
+     1352 GETIMPORT                        R91 K51 [table.freeze]
+     1354 DUPTABLE                         R92 K241 [{["eventName"], ["backends"], ["description"] = "Fired when an animation edit session ends, with its outcome and a tally of the pose edits made.", ["lastUpdated"]}]
+     1355 LOADK                            R93 K242 ["StudioAssistantAnimationGenEditSession"]
+     1356 SETTABLEKS                       R93 R92 K57 ["eventName"]
+     1358 SETTABLEKS                       R32 R92 K58 ["backends"]
+     1360 NEWTABLE                         R93 0 3
+     1362 LOADN                            R94 26
+     1363 LOADN                            R95 10
+     1364 LOADN                            R96 23
+     1365 SETLIST                          R93 R94 3 [1]
+     1367 SETTABLEKS                       R93 R92 K61 ["lastUpdated"]
+     1369 CALL                             R91 1 1
+     1370 GETIMPORT                        R92 K51 [table.freeze]
+     1372 DUPTABLE                         R93 K244 [{["eventName"], ["backends"], ["description"] = "Fired when a generated animation is published, opened in the Animation Clip Editor, or submitted from the upscale form.", ["lastUpdated"]}]
+     1373 LOADK                            R94 K245 ["StudioAssistantAnimationGenClipAction"]
+     1374 SETTABLEKS                       R94 R93 K57 ["eventName"]
+     1376 SETTABLEKS                       R32 R93 K58 ["backends"]
+     1378 NEWTABLE                         R94 0 3
+     1380 LOADN                            R95 26
+     1381 LOADN                            R96 10
+     1382 LOADN                            R97 23
+     1383 SETLIST                          R94 R95 3 [1]
+     1385 SETTABLEKS                       R94 R93 K61 ["lastUpdated"]
+     1387 CALL                             R92 1 1
+     1388 GETIMPORT                        R93 K51 [table.freeze]
+     1390 DUPTABLE                         R94 K247 [{["eventName"], ["backends"], ["description"] = "Count of generated animation clip actions, labelled by action.", ["lastUpdated"]}]
+     1391 LOADK                            R95 K248 ["StudioAssistantAnimationGenClipActionCount"]
+     1392 SETTABLEKS                       R95 R94 K57 ["eventName"]
+     1394 NEWTABLE                         R95 0 1
+     1396 GETTABLEKS                       R96 R9 K52 ["Backends"]
+     1398 GETTABLEKS                       R96 R96 K64 ["RobloxTelemetryCounter"]
+     1400 SETLIST                          R95 R96 1 [1]
+     1402 SETTABLEKS                       R95 R94 K58 ["backends"]
+     1404 NEWTABLE                         R95 0 3
+     1406 LOADN                            R96 26
+     1407 LOADN                            R97 10
+     1408 LOADN                            R98 23
+     1409 SETLIST                          R95 R96 3 [1]
+     1411 SETTABLEKS                       R95 R94 K61 ["lastUpdated"]
+     1413 CALL                             R93 1 1
+     1414 GETIMPORT                        R94 K51 [table.freeze]
+     1416 DUPTABLE                         R95 K250 [{["eventName"], ["backends"], ["description"] = "Fired once per video-to-animation request (success or failure) with entry point and failure reason.", ["lastUpdated"]}]
+     1417 LOADK                            R96 K251 ["StudioAssistantAnimationFromVideoCompleted"]
+     1418 SETTABLEKS                       R96 R95 K57 ["eventName"]
+     1420 SETTABLEKS                       R32 R95 K58 ["backends"]
+     1422 NEWTABLE                         R96 0 3
+     1424 LOADN                            R97 26
+     1425 LOADN                            R98 12
+     1426 LOADN                            R99 2
+     1427 SETLIST                          R96 R97 3 [1]
+     1429 SETTABLEKS                       R96 R95 K61 ["lastUpdated"]
+     1431 CALL                             R94 1 1
+     1432 GETIMPORT                        R95 K51 [table.freeze]
+     1434 DUPTABLE                         R96 K253 [{["eventName"], ["backends"], ["description"] = "Count of video-to-animation requests, labelled by entryPoint, success, and failureReason.", ["lastUpdated"]}]
+     1435 LOADK                            R97 K254 ["StudioAssistantAnimationFromVideoCompletedCount"]
+     1436 SETTABLEKS                       R97 R96 K57 ["eventName"]
+     1438 NEWTABLE                         R97 0 1
+     1440 GETTABLEKS                       R98 R9 K52 ["Backends"]
+     1442 GETTABLEKS                       R98 R98 K64 ["RobloxTelemetryCounter"]
+     1444 SETLIST                          R97 R98 1 [1]
+     1446 SETTABLEKS                       R97 R96 K58 ["backends"]
+     1448 NEWTABLE                         R97 0 3
+     1450 LOADN                            R98 26
+     1451 LOADN                            R99 12
+     1452 LOADN                            R100 2
+     1453 SETLIST                          R97 R98 3 [1]
+     1455 SETTABLEKS                       R97 R96 K61 ["lastUpdated"]
+     1457 CALL                             R95 1 1
+     1458 GETIMPORT                        R96 K51 [table.freeze]
+     1460 DUPTABLE                         R97 K256 [{["eventName"], ["backends"], ["description"] = "Integration event with action, label, and URL.", ["lastUpdated"]}]
+     1461 LOADK                            R98 K257 ["StudioAssistantIntegrationAction"]
+     1462 SETTABLEKS                       R98 R97 K57 ["eventName"]
+     1464 SETTABLEKS                       R32 R97 K58 ["backends"]
+     1466 NEWTABLE                         R98 0 3
+     1468 LOADN                            R99 26
+     1469 LOADN                            R100 2
+     1470 LOADN                            R101 3
+     1471 SETLIST                          R98 R99 3 [1]
+     1473 SETTABLEKS                       R98 R97 K61 ["lastUpdated"]
+     1475 CALL                             R96 1 1
+     1476 GETIMPORT                        R97 K51 [table.freeze]
+     1478 DUPTABLE                         R98 K259 [{["eventName"], ["backends"], ["description"] = "External server connected event with session ID", ["lastUpdated"]}]
+     1479 LOADK                            R99 K260 ["StudioAssistantExternalServerConnectedEvent"]
+     1480 SETTABLEKS                       R99 R98 K57 ["eventName"]
+     1482 SETTABLEKS                       R32 R98 K58 ["backends"]
+     1484 NEWTABLE                         R99 0 3
+     1486 LOADN                            R100 26
+     1487 LOADN                            R101 2
+     1488 LOADN                            R102 25
+     1489 SETLIST                          R99 R100 3 [1]
+     1491 SETTABLEKS                       R99 R98 K61 ["lastUpdated"]
+     1493 CALL                             R97 1 1
+     1494 GETIMPORT                        R98 K51 [table.freeze]
+     1496 DUPTABLE                         R99 K259 [{["eventName"], ["backends"], ["description"] = "External server connected event with session ID", ["lastUpdated"]}]
+     1497 LOADK                            R100 K261 ["StudioAssistantExternalServerConnectedCounter"]
+     1498 SETTABLEKS                       R100 R99 K57 ["eventName"]
+     1500 NEWTABLE                         R100 0 1
+     1502 GETTABLEKS                       R101 R9 K52 ["Backends"]
+     1504 GETTABLEKS                       R101 R101 K64 ["RobloxTelemetryCounter"]
+     1506 SETLIST                          R100 R101 1 [1]
+     1508 SETTABLEKS                       R100 R99 K58 ["backends"]
+     1510 NEWTABLE                         R100 0 3
+     1512 LOADN                            R101 26
+     1513 LOADN                            R102 2
+     1514 LOADN                            R103 25
+     1515 SETLIST                          R100 R101 3 [1]
+     1517 SETTABLEKS                       R100 R99 K61 ["lastUpdated"]
+     1519 CALL                             R98 1 1
+     1520 GETIMPORT                        R99 K51 [table.freeze]
+     1522 DUPTABLE                         R100 K263 [{["eventName"], ["backends"], ["description"] = "Studio read of the StudioMCP loopback token. outcome is ok, missing (no file), or threw. source is shared, legacy, or none; copiesDiffer means both copies exist with different tokens; fallbackUsed means the other copy connected after a 401.", ["lastUpdated"]}]
+     1523 LOADK                            R101 K264 ["StudioAssistantMCPProxyTokenReadEvent"]
+     1524 SETTABLEKS                       R101 R100 K57 ["eventName"]
+     1526 SETTABLEKS                       R32 R100 K58 ["backends"]
+     1528 NEWTABLE                         R101 0 3
+     1530 LOADN                            R102 26
+     1531 LOADN                            R103 11
+     1532 LOADN                            R104 2
+     1533 SETLIST                          R101 R102 3 [1]
+     1535 SETTABLEKS                       R101 R100 K61 ["lastUpdated"]
+     1537 CALL                             R99 1 1
+     1538 GETIMPORT                        R100 K51 [table.freeze]
+     1540 DUPTABLE                         R101 K266 [{["eventName"], ["backends"], ["description"] = "Count of StudioMCP loopback token reads, labelled by outcome (ok, missing, threw), source, and fallbackUsed.", ["lastUpdated"]}]
+     1541 LOADK                            R102 K267 ["StudioAssistantMCPProxyTokenReadCounter"]
+     1542 SETTABLEKS                       R102 R101 K57 ["eventName"]
+     1544 NEWTABLE                         R102 0 1
+     1546 GETTABLEKS                       R103 R9 K52 ["Backends"]
+     1548 GETTABLEKS                       R103 R103 K64 ["RobloxTelemetryCounter"]
+     1550 SETLIST                          R102 R103 1 [1]
+     1552 SETTABLEKS                       R102 R101 K58 ["backends"]
+     1554 NEWTABLE                         R102 0 3
+     1556 LOADN                            R103 26
+     1557 LOADN                            R104 11
+     1558 LOADN                            R105 2
+     1559 SETLIST                          R102 R103 3 [1]
+     1561 SETTABLEKS                       R102 R101 K61 ["lastUpdated"]
+     1563 CALL                             R100 1 1
+     1564 GETIMPORT                        R101 K51 [table.freeze]
+     1566 DUPTABLE                         R102 K269 [{["eventName"], ["backends"], ["description"] = "StudioMCP proxy rejected the Studio WebSocket with 401. Logged once per rejection streak, with whether this Studio sends the token and the last token read outcome.", ["lastUpdated"]}]
+     1567 LOADK                            R103 K270 ["StudioAssistantMCPProxyAuthRejectedEvent"]
+     1568 SETTABLEKS                       R103 R102 K57 ["eventName"]
+     1570 SETTABLEKS                       R32 R102 K58 ["backends"]
+     1572 NEWTABLE                         R103 0 3
+     1574 LOADN                            R104 26
+     1575 LOADN                            R105 10
+     1576 LOADN                            R106 2
+     1577 SETLIST                          R103 R104 3 [1]
+     1579 SETTABLEKS                       R103 R102 K61 ["lastUpdated"]
+     1581 CALL                             R101 1 1
+     1582 GETIMPORT                        R102 K51 [table.freeze]
+     1584 DUPTABLE                         R103 K272 [{["eventName"], ["backends"], ["description"] = "Count of StudioMCP proxy 401 rejection streaks, labelled by whether this Studio sends the token.", ["lastUpdated"]}]
+     1585 LOADK                            R104 K273 ["StudioAssistantMCPProxyAuthRejectedCounter"]
+     1586 SETTABLEKS                       R104 R103 K57 ["eventName"]
+     1588 NEWTABLE                         R104 0 1
+     1590 GETTABLEKS                       R105 R9 K52 ["Backends"]
+     1592 GETTABLEKS                       R105 R105 K64 ["RobloxTelemetryCounter"]
+     1594 SETLIST                          R104 R105 1 [1]
+     1596 SETTABLEKS                       R104 R103 K58 ["backends"]
+     1598 NEWTABLE                         R104 0 3
+     1600 LOADN                            R105 26
+     1601 LOADN                            R106 10
+     1602 LOADN                            R107 2
+     1603 SETLIST                          R104 R105 3 [1]
+     1605 SETTABLEKS                       R104 R103 K61 ["lastUpdated"]
+     1607 CALL                             R102 1 1
+     1608 GETIMPORT                        R103 K51 [table.freeze]
+     1610 DUPTABLE                         R104 K276 [{["eventName"] = "CAPQuestionAnswerCompleted", ["backends"], ["description"] = "Question answer tool completed event with full question/answer context.", ["lastUpdated"]}]
+     1611 SETTABLEKS                       R32 R104 K58 ["backends"]
+     1613 NEWTABLE                         R105 0 3
+     1615 LOADN                            R106 26
+     1616 LOADN                            R107 4
+     1617 LOADN                            R108 1
+     1618 SETLIST                          R105 R106 3 [1]
+     1620 SETTABLEKS                       R105 R104 K61 ["lastUpdated"]
+     1622 CALL                             R103 1 1
+     1623 GETIMPORT                        R104 K51 [table.freeze]
+     1625 DUPTABLE                         R105 K278 [{["eventName"], ["backends"], ["description"] = "Count of question answer tool completions.", ["lastUpdated"]}]
+     1626 LOADK                            R106 K279 ["StudioAssistantQuestionAnswerCompleted"]
+     1627 SETTABLEKS                       R106 R105 K57 ["eventName"]
+     1629 NEWTABLE                         R106 0 1
+     1631 GETTABLEKS                       R107 R9 K52 ["Backends"]
+     1633 GETTABLEKS                       R107 R107 K64 ["RobloxTelemetryCounter"]
+     1635 SETLIST                          R106 R107 1 [1]
+     1637 SETTABLEKS                       R106 R105 K58 ["backends"]
+     1639 NEWTABLE                         R106 0 3
+     1641 LOADN                            R107 26
+     1642 LOADN                            R108 4
+     1643 LOADN                            R109 1
+     1644 SETLIST                          R106 R107 3 [1]
+     1646 SETTABLEKS                       R106 R105 K61 ["lastUpdated"]
+     1648 CALL                             R104 1 1
+     1649 GETIMPORT                        R105 K51 [table.freeze]
+     1651 DUPTABLE                         R106 K282 [{["eventName"] = "CAPPlanDecision", ["backends"], ["description"] = "Plan decision event with full plan context when user accepts or rejects a plan.", ["lastUpdated"]}]
+     1652 SETTABLEKS                       R32 R106 K58 ["backends"]
+     1654 NEWTABLE                         R107 0 3
+     1656 LOADN                            R108 26
+     1657 LOADN                            R109 4
+     1658 LOADN                            R110 1
+     1659 SETLIST                          R107 R108 3 [1]
+     1661 SETTABLEKS                       R107 R106 K61 ["lastUpdated"]
+     1663 CALL                             R105 1 1
+     1664 GETIMPORT                        R106 K51 [table.freeze]
+     1666 DUPTABLE                         R107 K284 [{["eventName"], ["backends"], ["description"] = "Count of plan decisions.", ["lastUpdated"]}]
+     1667 LOADK                            R108 K285 ["StudioAssistantPlanDecision"]
+     1668 SETTABLEKS                       R108 R107 K57 ["eventName"]
+     1670 NEWTABLE                         R108 0 1
+     1672 GETTABLEKS                       R109 R9 K52 ["Backends"]
+     1674 GETTABLEKS                       R109 R109 K64 ["RobloxTelemetryCounter"]
+     1676 SETLIST                          R108 R109 1 [1]
+     1678 SETTABLEKS                       R108 R107 K58 ["backends"]
+     1680 NEWTABLE                         R108 0 3
+     1682 LOADN                            R109 26
+     1683 LOADN                            R110 4
+     1684 LOADN                            R111 1
+     1685 SETLIST                          R108 R109 3 [1]
+     1687 SETTABLEKS                       R108 R107 K61 ["lastUpdated"]
+     1689 CALL                             R106 1 1
+     1690 GETIMPORT                        R107 K51 [table.freeze]
+     1692 DUPTABLE                         R108 K288 [{["eventName"] = "SBT_MaterialGeneratorSavedMaterial", ["backends"], ["description"] = "Counter to track number of saved materials", ["lastUpdated"]}]
+     1693 NEWTABLE                         R109 0 1
+     1695 GETTABLEKS                       R110 R9 K52 ["Backends"]
+     1697 GETTABLEKS                       R110 R110 K64 ["RobloxTelemetryCounter"]
+     1699 SETLIST                          R109 R110 1 [1]
+     1701 SETTABLEKS                       R109 R108 K58 ["backends"]
+     1703 NEWTABLE                         R109 0 3
+     1705 LOADN                            R110 24
+     1706 LOADN                            R111 10
+     1707 LOADN                            R112 15
+     1708 SETLIST                          R109 R110 3 [1]
+     1710 SETTABLEKS                       R109 R108 K61 ["lastUpdated"]
+     1712 CALL                             R107 1 1
+     1713 GETIMPORT                        R108 K51 [table.freeze]
+     1715 DUPTABLE                         R109 K290 [{["eventName"], ["backends"], ["description"] = "Thread created event with details.", ["lastUpdated"]}]
+     1716 LOADK                            R110 K291 ["StudioAssistantThreadCreated"]
+     1717 SETTABLEKS                       R110 R109 K57 ["eventName"]
+     1719 SETTABLEKS                       R32 R109 K58 ["backends"]
+     1721 NEWTABLE                         R110 0 3
+     1723 LOADN                            R111 26
+     1724 LOADN                            R112 3
+     1725 LOADN                            R113 10
+     1726 SETLIST                          R110 R111 3 [1]
+     1728 SETTABLEKS                       R110 R109 K61 ["lastUpdated"]
+     1730 CALL                             R108 1 1
+     1731 GETIMPORT                        R109 K51 [table.freeze]
+     1733 DUPTABLE                         R110 K293 [{["eventName"], ["backends"], ["description"] = "Thread named event with details.", ["lastUpdated"]}]
+     1734 LOADK                            R111 K294 ["StudioAssistantThreadRenamed"]
+     1735 SETTABLEKS                       R111 R110 K57 ["eventName"]
+     1737 SETTABLEKS                       R32 R110 K58 ["backends"]
+     1739 NEWTABLE                         R111 0 3
+     1741 LOADN                            R112 26
+     1742 LOADN                            R113 3
+     1743 LOADN                            R114 10
+     1744 SETLIST                          R111 R112 3 [1]
+     1746 SETTABLEKS                       R111 R110 K61 ["lastUpdated"]
+     1748 CALL                             R109 1 1
+     1749 GETIMPORT                        R110 K51 [table.freeze]
+     1751 DUPTABLE                         R111 K296 [{["eventName"], ["backends"], ["description"] = "Thread pinned changed event with details.", ["lastUpdated"]}]
+     1752 LOADK                            R112 K297 ["StudioAssistantThreadPinnedChanged"]
+     1753 SETTABLEKS                       R112 R111 K57 ["eventName"]
+     1755 SETTABLEKS                       R32 R111 K58 ["backends"]
+     1757 NEWTABLE                         R112 0 3
+     1759 LOADN                            R113 26
+     1760 LOADN                            R114 3
+     1761 LOADN                            R115 10
+     1762 SETLIST                          R112 R113 3 [1]
+     1764 SETTABLEKS                       R112 R111 K61 ["lastUpdated"]
+     1766 CALL                             R110 1 1
+     1767 GETIMPORT                        R111 K51 [table.freeze]
+     1769 DUPTABLE                         R112 K299 [{["eventName"], ["backends"], ["description"] = "Thread deleted event with details.", ["lastUpdated"]}]
+     1770 LOADK                            R113 K300 ["StudioAssistantThreadDeleted"]
+     1771 SETTABLEKS                       R113 R112 K57 ["eventName"]
+     1773 SETTABLEKS                       R32 R112 K58 ["backends"]
+     1775 NEWTABLE                         R113 0 3
+     1777 LOADN                            R114 26
+     1778 LOADN                            R115 3
+     1779 LOADN                            R116 10
+     1780 SETLIST                          R113 R114 3 [1]
+     1782 SETTABLEKS                       R113 R112 K61 ["lastUpdated"]
+     1784 CALL                             R111 1 1
+     1785 GETIMPORT                        R112 K51 [table.freeze]
+     1787 DUPTABLE                         R113 K302 [{["eventName"], ["backends"], ["description"] = "Thread duplicated event with details.", ["lastUpdated"]}]
+     1788 LOADK                            R114 K303 ["StudioAssistantThreadDuplicated"]
+     1789 SETTABLEKS                       R114 R113 K57 ["eventName"]
+     1791 SETTABLEKS                       R32 R113 K58 ["backends"]
+     1793 NEWTABLE                         R114 0 3
+     1795 LOADN                            R115 26
+     1796 LOADN                            R116 3
+     1797 LOADN                            R117 10
+     1798 SETLIST                          R114 R115 3 [1]
+     1800 SETTABLEKS                       R114 R113 K61 ["lastUpdated"]
+     1802 CALL                             R112 1 1
+     1803 GETIMPORT                        R113 K51 [table.freeze]
+     1805 DUPTABLE                         R114 K305 [{["eventName"], ["backends"], ["description"] = "Context compaction summarizer completed successfully.", ["lastUpdated"]}]
+     1806 LOADK                            R115 K306 ["StudioAssistantCompactionSuccess"]
+     1807 SETTABLEKS                       R115 R114 K57 ["eventName"]
+     1809 SETTABLEKS                       R32 R114 K58 ["backends"]
+     1811 NEWTABLE                         R115 0 3
+     1813 LOADN                            R116 26
+     1814 LOADN                            R117 4
+     1815 LOADN                            R118 28
+     1816 SETLIST                          R115 R116 3 [1]
+     1818 SETTABLEKS                       R115 R114 K61 ["lastUpdated"]
+     1820 CALL                             R113 1 1
+     1821 GETIMPORT                        R114 K51 [table.freeze]
+     1823 DUPTABLE                         R115 K308 [{["eventName"], ["backends"], ["description"] = "Count of successful compaction events.", ["lastUpdated"]}]
+     1824 LOADK                            R116 K309 ["StudioAssistantCompactionSuccessCount"]
+     1825 SETTABLEKS                       R116 R115 K57 ["eventName"]
+     1827 NEWTABLE                         R116 0 1
+     1829 GETTABLEKS                       R117 R9 K52 ["Backends"]
+     1831 GETTABLEKS                       R117 R117 K64 ["RobloxTelemetryCounter"]
+     1833 SETLIST                          R116 R117 1 [1]
+     1835 SETTABLEKS                       R116 R115 K58 ["backends"]
+     1837 NEWTABLE                         R116 0 3
+     1839 LOADN                            R117 26
+     1840 LOADN                            R118 4
+     1841 LOADN                            R119 28
+     1842 SETLIST                          R116 R117 3 [1]
+     1844 SETTABLEKS                       R116 R115 K61 ["lastUpdated"]
+     1846 CALL                             R114 1 1
+     1847 GETIMPORT                        R115 K51 [table.freeze]
+     1849 DUPTABLE                         R116 K311 [{["eventName"], ["backends"], ["description"] = "Context compaction summarizer failed. Includes the original context size, the serialized transcript, and the fallback message that replaced it.", ["lastUpdated"]}]
+     1850 LOADK                            R117 K312 ["StudioAssistantCompactionFallback"]
+     1851 SETTABLEKS                       R117 R116 K57 ["eventName"]
+     1853 SETTABLEKS                       R32 R116 K58 ["backends"]
+     1855 NEWTABLE                         R117 0 3
+     1857 LOADN                            R118 26
+     1858 LOADN                            R119 10
+     1859 LOADN                            R120 28
+     1860 SETLIST                          R117 R118 3 [1]
+     1862 SETTABLEKS                       R117 R116 K61 ["lastUpdated"]
+     1864 CALL                             R115 1 1
+     1865 GETIMPORT                        R116 K51 [table.freeze]
+     1867 DUPTABLE                         R117 K314 [{["eventName"], ["backends"], ["description"] = "Count of compaction fallback events.", ["lastUpdated"]}]
+     1868 LOADK                            R118 K315 ["StudioAssistantCompactionFallbackCount"]
+     1869 SETTABLEKS                       R118 R117 K57 ["eventName"]
+     1871 NEWTABLE                         R118 0 1
+     1873 GETTABLEKS                       R119 R9 K52 ["Backends"]
+     1875 GETTABLEKS                       R119 R119 K64 ["RobloxTelemetryCounter"]
+     1877 SETLIST                          R118 R119 1 [1]
+     1879 SETTABLEKS                       R118 R117 K58 ["backends"]
+     1881 NEWTABLE                         R118 0 3
+     1883 LOADN                            R119 26
+     1884 LOADN                            R120 4
+     1885 LOADN                            R121 28
+     1886 SETLIST                          R118 R119 3 [1]
+     1888 SETTABLEKS                       R118 R117 K61 ["lastUpdated"]
+     1890 CALL                             R116 1 1
+     1891 GETIMPORT                        R117 K51 [table.freeze]
+     1893 DUPTABLE                         R118 K317 [{["eventName"], ["backends"], ["description"] = "Quick setup toggled/copied.", ["lastUpdated"]}]
+     1894 LOADK                            R119 K318 ["StudioAssistantMCPQuickSetup"]
+     1895 SETTABLEKS                       R119 R118 K57 ["eventName"]
+     1897 SETTABLEKS                       R32 R118 K58 ["backends"]
+     1899 NEWTABLE                         R119 0 3
+     1901 LOADN                            R120 26
+     1902 LOADN                            R121 4
+     1903 LOADN                            R122 15
+     1904 SETLIST                          R119 R120 3 [1]
+     1906 SETTABLEKS                       R119 R118 K61 ["lastUpdated"]
+     1908 CALL                             R117 1 1
+     1909 GETIMPORT                        R118 K51 [table.freeze]
+     1911 DUPTABLE                         R119 K320 [{["eventName"], ["backends"], ["description"] = "MCP capture hook install outcome per AI client, sent when a client's outcome changes.", ["lastUpdated"]}]
+     1912 LOADK                            R120 K321 ["StudioAssistantMcpCaptureHooksInstall"]
+     1913 SETTABLEKS                       R120 R119 K57 ["eventName"]
+     1915 NEWTABLE                         R120 0 1
+     1917 GETTABLEKS                       R121 R9 K52 ["Backends"]
+     1919 GETTABLEKS                       R121 R121 K56 ["Points"]
+     1921 SETLIST                          R120 R121 1 [1]
+     1923 SETTABLEKS                       R120 R119 K58 ["backends"]
+     1925 NEWTABLE                         R120 0 3
+     1927 LOADN                            R121 26
+     1928 LOADN                            R122 11
+     1929 LOADN                            R123 3
+     1930 SETLIST                          R120 R121 3 [1]
+     1932 SETTABLEKS                       R120 R119 K61 ["lastUpdated"]
+     1934 CALL                             R118 1 1
+     1935 GETIMPORT                        R119 K51 [table.freeze]
+     1937 DUPTABLE                         R120 K323 [{["eventName"], ["backends"], ["description"] = "Count of MCP capture hook install outcome changes, labelled by harness, outcome and reason.", ["lastUpdated"]}]
+     1938 LOADK                            R121 K324 ["StudioAssistantMcpCaptureHooksInstallCount"]
+     1939 SETTABLEKS                       R121 R120 K57 ["eventName"]
+     1941 NEWTABLE                         R121 0 1
+     1943 GETTABLEKS                       R122 R9 K52 ["Backends"]
+     1945 GETTABLEKS                       R122 R122 K64 ["RobloxTelemetryCounter"]
+     1947 SETLIST                          R121 R122 1 [1]
+     1949 SETTABLEKS                       R121 R120 K58 ["backends"]
+     1951 NEWTABLE                         R121 0 3
+     1953 LOADN                            R122 26
+     1954 LOADN                            R123 11
+     1955 LOADN                            R124 3
+     1956 SETLIST                          R121 R122 3 [1]
+     1958 SETTABLEKS                       R121 R120 K61 ["lastUpdated"]
+     1960 CALL                             R119 1 1
+     1961 GETIMPORT                        R120 K51 [table.freeze]
+     1963 DUPTABLE                         R121 K326 [{["eventName"], ["backends"], ["description"] = "Count of MCP capture upload outcomes, labelled by harness, outcome and reason.", ["lastUpdated"]}]
+     1964 LOADK                            R122 K327 ["StudioAssistantMcpCaptureUploadCount"]
+     1965 SETTABLEKS                       R122 R121 K57 ["eventName"]
+     1967 NEWTABLE                         R122 0 1
+     1969 GETTABLEKS                       R123 R9 K52 ["Backends"]
+     1971 GETTABLEKS                       R123 R123 K64 ["RobloxTelemetryCounter"]
+     1973 SETLIST                          R122 R123 1 [1]
+     1975 SETTABLEKS                       R122 R121 K58 ["backends"]
+     1977 NEWTABLE                         R122 0 3
+     1979 LOADN                            R123 26
+     1980 LOADN                            R124 11
+     1981 LOADN                            R125 4
+     1982 SETLIST                          R122 R123 3 [1]
+     1984 SETTABLEKS                       R122 R121 K61 ["lastUpdated"]
+     1986 CALL                             R120 1 1
+     1987 GETIMPORT                        R121 K51 [table.freeze]
+     1989 DUPTABLE                         R122 K329 [{["eventName"], ["backends"], ["description"] = "Thread switched event with details.", ["lastUpdated"]}]
+     1990 LOADK                            R123 K330 ["StudioAssistantThreadSwitched"]
+     1991 SETTABLEKS                       R123 R122 K57 ["eventName"]
+     1993 SETTABLEKS                       R32 R122 K58 ["backends"]
+     1995 NEWTABLE                         R123 0 3
+     1997 LOADN                            R124 26
+     1998 LOADN                            R125 3
+     1999 LOADN                            R126 10
+     2000 SETLIST                          R123 R124 3 [1]
+     2002 SETTABLEKS                       R123 R122 K61 ["lastUpdated"]
+     2004 CALL                             R121 1 1
+     2005 GETIMPORT                        R122 K51 [table.freeze]
+     2007 DUPTABLE                         R123 K333 [{["eventName"] = "CAPUserSkillEvent", ["backends"], ["description"] = "User skill created or updated event with skill name and action.", ["lastUpdated"]}]
+     2008 SETTABLEKS                       R32 R123 K58 ["backends"]
+     2010 NEWTABLE                         R124 0 3
+     2012 LOADN                            R125 26
+     2013 LOADN                            R126 10
+     2014 LOADN                            R127 20
+     2015 SETLIST                          R124 R125 3 [1]
+     2017 SETTABLEKS                       R124 R123 K61 ["lastUpdated"]
+     2019 CALL                             R122 1 1
+     2020 GETIMPORT                        R123 K51 [table.freeze]
+     2022 DUPTABLE                         R124 K335 [{["eventName"], ["backends"], ["description"] = "Feedback an external MCP agent sent through the Studio MCP feedback tool.", ["lastUpdated"]}]
+     2023 LOADK                            R125 K336 ["StudioAssistantMcpFeedback"]
+     2024 SETTABLEKS                       R125 R124 K57 ["eventName"]
+     2026 SETTABLEKS                       R32 R124 K58 ["backends"]
+     2028 NEWTABLE                         R125 0 3
+     2030 LOADN                            R126 26
+     2031 LOADN                            R127 11
+     2032 LOADN                            R128 5
+     2033 SETLIST                          R125 R126 3 [1]
+     2035 SETTABLEKS                       R125 R124 K61 ["lastUpdated"]
+     2037 CALL                             R123 1 1
+     2038 GETIMPORT                        R124 K51 [table.freeze]
+     2040 DUPTABLE                         R125 K339 [{["eventName"] = "CAPThinkingBlock", ["backends"], ["description"] = "Thinking block completed event with thinking text, subagent attribution.", ["lastUpdated"]}]
+     2041 SETTABLEKS                       R32 R125 K58 ["backends"]
+     2043 NEWTABLE                         R126 0 3
+     2045 LOADN                            R127 26
+     2046 LOADN                            R128 7
+     2047 LOADN                            R129 22
+     2048 SETLIST                          R126 R127 3 [1]
+     2050 SETTABLEKS                       R126 R125 K61 ["lastUpdated"]
+     2052 CALL                             R124 1 1
+     2053 GETIMPORT                        R125 K51 [table.freeze]
+     2055 DUPTABLE                         R126 K341 [{["eventName"], ["backends"], ["description"] = "Count of successful persistence operations.", ["lastUpdated"]}]
+     2056 LOADK                            R127 K342 ["StudioAssistantPersistenceSuccess"]
+     2057 SETTABLEKS                       R127 R126 K57 ["eventName"]
+     2059 NEWTABLE                         R127 0 1
+     2061 GETTABLEKS                       R128 R9 K52 ["Backends"]
+     2063 GETTABLEKS                       R128 R128 K64 ["RobloxTelemetryCounter"]
+     2065 SETLIST                          R127 R128 1 [1]
+     2067 SETTABLEKS                       R127 R126 K58 ["backends"]
+     2069 NEWTABLE                         R127 0 3
+     2071 LOADN                            R128 26
+     2072 LOADN                            R129 3
+     2073 LOADN                            R130 10
+     2074 SETLIST                          R127 R128 3 [1]
+     2076 SETTABLEKS                       R127 R126 K61 ["lastUpdated"]
+     2078 CALL                             R125 1 1
+     2079 GETIMPORT                        R126 K51 [table.freeze]
+     2081 DUPTABLE                         R127 K344 [{["eventName"], ["backends"], ["description"] = "Count of failed persistence operations.", ["lastUpdated"]}]
+     2082 MOVE                             R128 R30
+     2083 LOADK                            R129 K345 ["PersistenceFailure"]
+     2084 CALL                             R128 1 1
+     2085 SETTABLEKS                       R128 R127 K57 ["eventName"]
+     2087 NEWTABLE                         R128 0 1
+     2089 GETTABLEKS                       R129 R9 K52 ["Backends"]
+     2091 GETTABLEKS                       R129 R129 K64 ["RobloxTelemetryCounter"]
+     2093 SETLIST                          R128 R129 1 [1]
+     2095 SETTABLEKS                       R128 R127 K58 ["backends"]
+     2097 NEWTABLE                         R128 0 3
+     2099 LOADN                            R129 26
+     2100 LOADN                            R130 3
+     2101 LOADN                            R131 10
+     2102 SETLIST                          R128 R129 3 [1]
+     2104 SETTABLEKS                       R128 R127 K61 ["lastUpdated"]
+     2106 CALL                             R126 1 1
+     2107 GETIMPORT                        R127 K51 [table.freeze]
+     2109 DUPTABLE                         R128 K347 [{["eventName"], ["backends"], ["description"] = "Persistence operation latency in milliseconds.", ["lastUpdated"]}]
+     2110 MOVE                             R129 R30
+     2111 LOADK                            R130 K348 ["PersistenceLatencyMs"]
+     2112 CALL                             R129 1 1
+     2113 SETTABLEKS                       R129 R128 K57 ["eventName"]
+     2115 NEWTABLE                         R129 0 1
+     2117 GETTABLEKS                       R130 R9 K52 ["Backends"]
+     2119 GETTABLEKS                       R130 R130 K88 ["RobloxTelemetryStat"]
+     2121 SETLIST                          R129 R130 1 [1]
+     2123 SETTABLEKS                       R129 R128 K58 ["backends"]
+     2125 NEWTABLE                         R129 0 3
+     2127 LOADN                            R130 26
+     2128 LOADN                            R131 3
+     2129 LOADN                            R132 10
+     2130 SETLIST                          R129 R130 3 [1]
+     2132 SETTABLEKS                       R129 R128 K61 ["lastUpdated"]
+     2134 CALL                             R127 1 1
+     2135 DUPCLOSURE                       R128 K349 [PROTO_18]
+     2136 CAPTURE                          VAL R5
+     2137 CAPTURE                          VAL R10
+     2138 GETTABLEKS                       R129 R7 K350 ["FStringAssistantGroupNameKey"]
+     2140 GETTABLEKS                       R130 R6 K351 ["new"]
+     2142 MOVE                             R131 R2
+     2143 GETTABLEKS                       R132 R7 K352 ["FStringNewAssistantExperimentLayer"]
+     2145 CALL                             R130 2 1
+     2146 DUPCLOSURE                       R131 K353 [PROTO_19]
+     2147 CAPTURE                          VAL R130
+     2148 CAPTURE                          VAL R129
+     2149 DUPCLOSURE                       R132 K354 [PROTO_20]
+     2150 CAPTURE                          VAL R15
+     2151 DUPCLOSURE                       R133 K355 [PROTO_21]
+     2152 CAPTURE                          VAL R5
+     2153 CAPTURE                          VAL R130
+     2154 CAPTURE                          VAL R129
+     2155 CAPTURE                          VAL R15
+     2156 CAPTURE                          VAL R14
+     2157 DUPCLOSURE                       R134 K356 [PROTO_84]
+     2158 CAPTURE                          VAL R130
+     2159 CAPTURE                          VAL R129
+     2160 CAPTURE                          VAL R13
+     2161 CAPTURE                          VAL R7
+     2162 CAPTURE                          VAL R9
+     2163 CAPTURE                          VAL R33
+     2164 CAPTURE                          VAL R133
+     2165 CAPTURE                          VAL R5
+     2166 CAPTURE                          VAL R10
+     2167 CAPTURE                          VAL R34
+     2168 CAPTURE                          VAL R35
+     2169 CAPTURE                          VAL R45
+     2170 CAPTURE                          VAL R46
+     2171 CAPTURE                          VAL R38
+     2172 CAPTURE                          VAL R36
+     2173 CAPTURE                          VAL R39
+     2174 CAPTURE                          VAL R37
+     2175 CAPTURE                          VAL R40
+     2176 CAPTURE                          VAL R41
+     2177 CAPTURE                          VAL R42
+     2178 CAPTURE                          VAL R47
+     2179 CAPTURE                          VAL R48
+     2180 CAPTURE                          VAL R49
+     2181 CAPTURE                          VAL R53
+     2182 CAPTURE                          VAL R1
+     2183 CAPTURE                          VAL R12
+     2184 CAPTURE                          VAL R52
+     2185 CAPTURE                          VAL R51
+     2186 CAPTURE                          VAL R25
+     2187 CAPTURE                          VAL R28
+     2188 CAPTURE                          VAL R50
+     2189 CAPTURE                          VAL R55
+     2190 CAPTURE                          VAL R54
+     2191 CAPTURE                          VAL R15
+     2192 CAPTURE                          VAL R56
+     2193 CAPTURE                          VAL R57
+     2194 CAPTURE                          VAL R43
+     2195 CAPTURE                          VAL R44
+     2196 CAPTURE                          VAL R58
+     2197 CAPTURE                          VAL R59
+     2198 CAPTURE                          VAL R60
+     2199 CAPTURE                          VAL R61
+     2200 CAPTURE                          VAL R62
+     2201 CAPTURE                          VAL R63
+     2202 CAPTURE                          VAL R64
+     2203 CAPTURE                          VAL R65
+     2204 CAPTURE                          VAL R66
+     2205 CAPTURE                          VAL R67
+     2206 CAPTURE                          VAL R68
+     2207 CAPTURE                          VAL R69
+     2208 CAPTURE                          VAL R70
+     2209 CAPTURE                          VAL R71
+     2210 CAPTURE                          VAL R72
+     2211 CAPTURE                          VAL R73
+     2212 CAPTURE                          VAL R74
+     2213 CAPTURE                          VAL R76
+     2214 CAPTURE                          VAL R75
+     2215 CAPTURE                          VAL R77
+     2216 CAPTURE                          VAL R78
+     2217 CAPTURE                          VAL R79
+     2218 CAPTURE                          VAL R80
+     2219 CAPTURE                          VAL R81
+     2220 CAPTURE                          VAL R82
+     2221 CAPTURE                          VAL R84
+     2222 CAPTURE                          VAL R83
+     2223 CAPTURE                          VAL R86
+     2224 CAPTURE                          VAL R85
+     2225 CAPTURE                          VAL R88
+     2226 CAPTURE                          VAL R87
+     2227 CAPTURE                          VAL R90
+     2228 CAPTURE                          VAL R89
+     2229 CAPTURE                          VAL R95
+     2230 CAPTURE                          VAL R94
+     2231 CAPTURE                          VAL R91
+     2232 CAPTURE                          VAL R93
+     2233 CAPTURE                          VAL R92
+     2234 CAPTURE                          VAL R96
+     2235 CAPTURE                          VAL R97
+     2236 CAPTURE                          VAL R98
+     2237 CAPTURE                          VAL R99
+     2238 CAPTURE                          VAL R100
+     2239 CAPTURE                          VAL R101
+     2240 CAPTURE                          VAL R102
+     2241 CAPTURE                          VAL R104
+     2242 CAPTURE                          VAL R103
+     2243 CAPTURE                          VAL R106
+     2244 CAPTURE                          VAL R105
+     2245 CAPTURE                          VAL R107
+     2246 CAPTURE                          VAL R108
+     2247 CAPTURE                          VAL R109
+     2248 CAPTURE                          VAL R110
+     2249 CAPTURE                          VAL R111
+     2250 CAPTURE                          VAL R112
+     2251 CAPTURE                          VAL R117
+     2252 CAPTURE                          VAL R118
+     2253 CAPTURE                          VAL R119
+     2254 CAPTURE                          VAL R120
+     2255 CAPTURE                          VAL R121
+     2256 CAPTURE                          VAL R114
+     2257 CAPTURE                          VAL R113
+     2258 CAPTURE                          VAL R116
+     2259 CAPTURE                          VAL R115
+     2260 CAPTURE                          VAL R122
+     2261 CAPTURE                          VAL R8
+     2262 CAPTURE                          VAL R123
+     2263 CAPTURE                          VAL R124
+     2264 CAPTURE                          VAL R127
+     2265 CAPTURE                          VAL R125
+     2266 CAPTURE                          VAL R126
+     2267 DUPCLOSURE                       R135 K357 [PROTO_85]
+     2268 CAPTURE                          VAL R134
+     2269 DUPTABLE                         R136 K360 [{"makeStudioTelemetryEvents", "createStudioEventLogger"}]
+     2270 SETTABLEKS                       R134 R136 K358 ["makeStudioTelemetryEvents"]
+     2272 SETTABLEKS                       R135 R136 K359 ["createStudioEventLogger"]
+     2274 RETURN                           R136 1

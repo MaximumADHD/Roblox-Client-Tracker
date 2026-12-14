@@ -17,7 +17,7 @@ PROTO_2:
         6 GETTABLEKS                       R4 R0 K3 ["OnClick"]
         8 GETUPVAL                         R5 0
         9 CALL                             R5 0 1
-       10 JUMPIFNOT                        R5 ; [+93]
+       10 JUMPIFNOT                        R5 ; [+101]
        11 GETUPVAL                         R5 1
        12 GETTABLEKS                       R5 R5 K4 ["createElement"]
        14 GETUPVAL                         R6 2
@@ -45,92 +45,108 @@ PROTO_2:
        47 GETTABLEKS                       R13 R13 K4 ["createElement"]
        49 GETUPVAL                         R14 2
        50 GETTABLEKS                       R14 R14 K5 ["View"]
-       52 DUPTABLE                         R15 K22 [{["tag"], ["onActivated"], ["LayoutOrder"] = 1}]
+       52 DUPTABLE                         R15 K23 [{["tag"], ["testId"], ["onActivated"], ["LayoutOrder"] = 1}]
        53 NEWTABLE                         R16 2 0
        55 LOADB                            R17 1
-       56 SETTABLEKS                       R17 R16 K23 ["row align-x-center align-y-center auto-xy padding-xsmall radius-small"]
+       56 SETTABLEKS                       R17 R16 K24 ["row align-x-center align-y-center auto-xy padding-xsmall radius-small"]
        58 GETTABLEKS                       R18 R0 K17 ["Selected"]
        60 JUMPIFEQ                         R2 R18 ; [+2]
        62 LOADB                            R17 0 +1
        63 LOADB                            R17 1
        64 SETTABLEKS                       R17 R16 K18 ["bg-action-standard"]
        66 SETTABLEKS                       R16 R15 K7 ["tag"]
-       68 NEWCLOSURE                       R16 P0
-       69 CAPTURE                          VAL R4
-       70 CAPTURE                          VAL R2
-       71 SETTABLEKS                       R16 R15 K21 ["onActivated"]
-       73 DUPTABLE                         R16 K25 [{"ButtonIcon"}]
-       74 GETUPVAL                         R17 1
-       75 GETTABLEKS                       R17 R17 K4 ["createElement"]
-       77 GETUPVAL                         R18 2
-       78 GETTABLEKS                       R18 R18 K26 ["Image"]
-       80 MOVE                             R19 R1
-       81 CALL                             R17 2 1
-       82 SETTABLEKS                       R17 R16 K24 ["ButtonIcon"]
-       84 CALL                             R13 3 1
-       85 SETTABLEKS                       R13 R12 K19 ["Button"]
-       87 CALL                             R9 3 1
-       88 SETTABLEKS                       R9 R8 K10 ["ButtonContainer"]
-       90 GETUPVAL                         R9 1
-       91 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       93 GETUPVAL                         R10 2
-       94 GETTABLEKS                       R10 R10 K11 ["Text"]
-       96 DUPTABLE                         R11 K29 [{["LayoutOrder"] = 2, ["tag"] = "text-caption-small", ["Text"]}]
-       97 SETTABLEKS                       R3 R11 K11 ["Text"]
-       99 CALL                             R9 2 1
-      100 SETTABLEKS                       R9 R8 K11 ["Text"]
-      102 CALL                             R5 3 -1
-      103 RETURN                           R5 -1
-      104 GETUPVAL                         R5 1
-      105 GETTABLEKS                       R5 R5 K4 ["createElement"]
-      107 GETUPVAL                         R6 3
-      108 DUPTABLE                         R7 K34 [{["OnClick"], ["Position"], ["Size"], ["Style"] = "RoundSubtle", ["StyleModifier"]}]
-      109 NEWCLOSURE                       R8 P1
-      110 CAPTURE                          VAL R4
-      111 CAPTURE                          VAL R2
-      112 SETTABLEKS                       R8 R7 K3 ["OnClick"]
-      114 GETTABLEKS                       R8 R0 K6 ["Position"]
-      116 SETTABLEKS                       R8 R7 K6 ["Position"]
-      118 GETTABLEKS                       R8 R0 K30 ["Size"]
-      120 SETTABLEKS                       R8 R7 K30 ["Size"]
-      122 GETTABLEKS                       R9 R0 K17 ["Selected"]
-      124 JUMPIFNOTEQ                      R2 R9 ; [+5]
-      126 GETUPVAL                         R8 4
-      127 GETTABLEKS                       R8 R8 K17 ["Selected"]
-      129 JUMP                             ; [+1]
-      130 LOADNIL                          R8
-      131 SETTABLEKS                       R8 R7 K33 ["StyleModifier"]
-      133 DUPTABLE                         R8 K36 [{"Pane"}]
-      134 GETUPVAL                         R9 1
-      135 GETTABLEKS                       R9 R9 K4 ["createElement"]
-      137 GETUPVAL                         R10 5
-      138 DUPTABLE                         R11 K41 [{["HorizontalAlignment"], ["Layout"], ["Padding"] = 2, ["Spacing"] = 2}]
-      139 GETIMPORT                        R12 K44 [Enum.HorizontalAlignment.Center]
-      141 SETTABLEKS                       R12 R11 K37 ["HorizontalAlignment"]
-      143 GETIMPORT                        R12 K47 [Enum.FillDirection.Vertical]
-      145 SETTABLEKS                       R12 R11 K38 ["Layout"]
-      147 DUPTABLE                         R12 K48 [{"Icon", "Text"}]
-      148 GETUPVAL                         R13 1
-      149 GETTABLEKS                       R13 R13 K4 ["createElement"]
-      151 GETUPVAL                         R14 6
-      152 MOVE                             R15 R1
-      153 CALL                             R13 2 1
-      154 SETTABLEKS                       R13 R12 K0 ["Icon"]
-      156 GETUPVAL                         R13 1
-      157 GETTABLEKS                       R13 R13 K4 ["createElement"]
-      159 GETUPVAL                         R14 7
-      160 DUPTABLE                         R15 K51 [{["AutomaticSize"], ["LayoutOrder"] = 2, ["Text"], ["TextSize"]}]
-      161 GETIMPORT                        R16 K53 [Enum.AutomaticSize.XY]
-      163 SETTABLEKS                       R16 R15 K49 ["AutomaticSize"]
-      165 SETTABLEKS                       R3 R15 K11 ["Text"]
-      167 GETTABLEKS                       R16 R0 K50 ["TextSize"]
-      169 SETTABLEKS                       R16 R15 K50 ["TextSize"]
-      171 CALL                             R13 2 1
-      172 SETTABLEKS                       R13 R12 K11 ["Text"]
-      174 CALL                             R9 3 1
-      175 SETTABLEKS                       R9 R8 K35 ["Pane"]
-      177 CALL                             R5 3 -1
-      178 RETURN                           R5 -1
+       68 LOADK                            R16 K25 ["terrain-tool-%*"]
+       69 GETTABLEKS                       R18 R0 K26 ["Id"]
+       71 NAMECALL                         R16 R16 K27 ["format"]
+       73 CALL                             R16 2 1
+       74 SETTABLEKS                       R16 R15 K21 ["testId"]
+       76 NEWCLOSURE                       R16 P0
+       77 CAPTURE                          VAL R4
+       78 CAPTURE                          VAL R2
+       79 SETTABLEKS                       R16 R15 K22 ["onActivated"]
+       81 DUPTABLE                         R16 K29 [{"ButtonIcon"}]
+       82 GETUPVAL                         R17 1
+       83 GETTABLEKS                       R17 R17 K4 ["createElement"]
+       85 GETUPVAL                         R18 2
+       86 GETTABLEKS                       R18 R18 K30 ["Image"]
+       88 MOVE                             R19 R1
+       89 CALL                             R17 2 1
+       90 SETTABLEKS                       R17 R16 K28 ["ButtonIcon"]
+       92 CALL                             R13 3 1
+       93 SETTABLEKS                       R13 R12 K19 ["Button"]
+       95 CALL                             R9 3 1
+       96 SETTABLEKS                       R9 R8 K10 ["ButtonContainer"]
+       98 GETUPVAL                         R9 1
+       99 GETTABLEKS                       R9 R9 K4 ["createElement"]
+      101 GETUPVAL                         R10 2
+      102 GETTABLEKS                       R10 R10 K11 ["Text"]
+      104 DUPTABLE                         R11 K33 [{["LayoutOrder"] = 2, ["tag"] = "text-caption-small", ["Text"]}]
+      105 SETTABLEKS                       R3 R11 K11 ["Text"]
+      107 CALL                             R9 2 1
+      108 SETTABLEKS                       R9 R8 K11 ["Text"]
+      110 CALL                             R5 3 -1
+      111 RETURN                           R5 -1
+      112 GETUPVAL                         R5 1
+      113 GETTABLEKS                       R5 R5 K4 ["createElement"]
+      115 GETUPVAL                         R6 3
+      116 DUPTABLE                         R7 K38 [{["OnClick"], ["Position"], ["Size"], ["Style"] = "RoundSubtle", ["StyleModifier"]}]
+      117 NEWCLOSURE                       R8 P1
+      118 CAPTURE                          VAL R4
+      119 CAPTURE                          VAL R2
+      120 SETTABLEKS                       R8 R7 K3 ["OnClick"]
+      122 GETTABLEKS                       R8 R0 K6 ["Position"]
+      124 SETTABLEKS                       R8 R7 K6 ["Position"]
+      126 GETTABLEKS                       R8 R0 K34 ["Size"]
+      128 SETTABLEKS                       R8 R7 K34 ["Size"]
+      130 GETTABLEKS                       R9 R0 K17 ["Selected"]
+      132 JUMPIFNOTEQ                      R2 R9 ; [+5]
+      134 GETUPVAL                         R8 4
+      135 GETTABLEKS                       R8 R8 K17 ["Selected"]
+      137 JUMP                             ; [+1]
+      138 LOADNIL                          R8
+      139 SETTABLEKS                       R8 R7 K37 ["StyleModifier"]
+      141 DUPTABLE                         R8 K40 [{"Pane"}]
+      142 GETUPVAL                         R9 1
+      143 GETTABLEKS                       R9 R9 K4 ["createElement"]
+      145 GETUPVAL                         R10 5
+      146 NEWTABLE                         R11 8 0
+      148 GETUPVAL                         R12 1
+      149 GETTABLEKS                       R12 R12 K41 ["Tag"]
+      151 LOADK                            R13 K42 ["data-testid=terrain-tool-%*"]
+      152 GETTABLEKS                       R15 R0 K26 ["Id"]
+      154 NAMECALL                         R13 R13 K27 ["format"]
+      156 CALL                             R13 2 1
+      157 SETTABLE                         R13 R11 R12
+      158 GETIMPORT                        R12 K46 [Enum.HorizontalAlignment.Center]
+      160 SETTABLEKS                       R12 R11 K44 ["HorizontalAlignment"]
+      162 GETIMPORT                        R12 K49 [Enum.FillDirection.Vertical]
+      164 SETTABLEKS                       R12 R11 K50 ["Layout"]
+      166 LOADN                            R12 2
+      167 SETTABLEKS                       R12 R11 K51 ["Padding"]
+      169 LOADN                            R12 2
+      170 SETTABLEKS                       R12 R11 K52 ["Spacing"]
+      172 DUPTABLE                         R12 K53 [{"Icon", "Text"}]
+      173 GETUPVAL                         R13 1
+      174 GETTABLEKS                       R13 R13 K4 ["createElement"]
+      176 GETUPVAL                         R14 6
+      177 MOVE                             R15 R1
+      178 CALL                             R13 2 1
+      179 SETTABLEKS                       R13 R12 K0 ["Icon"]
+      181 GETUPVAL                         R13 1
+      182 GETTABLEKS                       R13 R13 K4 ["createElement"]
+      184 GETUPVAL                         R14 7
+      185 DUPTABLE                         R15 K56 [{["AutomaticSize"], ["LayoutOrder"] = 2, ["Text"], ["TextSize"]}]
+      186 GETIMPORT                        R16 K58 [Enum.AutomaticSize.XY]
+      188 SETTABLEKS                       R16 R15 K54 ["AutomaticSize"]
+      190 SETTABLEKS                       R3 R15 K11 ["Text"]
+      192 GETTABLEKS                       R16 R0 K55 ["TextSize"]
+      194 SETTABLEKS                       R16 R15 K55 ["TextSize"]
+      196 CALL                             R13 2 1
+      197 SETTABLEKS                       R13 R12 K11 ["Text"]
+      199 CALL                             R9 3 1
+      200 SETTABLEKS                       R9 R8 K39 ["Pane"]
+      202 CALL                             R5 3 -1
+      203 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

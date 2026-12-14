@@ -42,7 +42,7 @@ PROTO_3:
        22 GETTABLEKS                       R6 R6 K5 ["createElement"]
        24 GETUPVAL                         R7 1
        25 GETTABLEKS                       R7 R7 K6 ["View"]
-       27 DUPTABLE                         R8 K13 [{["tag"] = "row align-y-center auto-x size-0-600 radius-circle clip gap-xsmall padding-left-small padding-right-xsmall", ["backgroundStyle"], ["onActivated"], ["isDisabled"], ["testId"]}]
+       27 DUPTABLE                         R8 K13 [{["tag"] = "row align-y-center gap-xsmall size-0-600 auto-x padding-left-small padding-right-xsmall radius-circle clip", ["backgroundStyle"], ["onActivated"], ["isDisabled"], ["testId"]}]
        28 GETTABLEKS                       R9 R3 K14 ["Color"]
        30 GETTABLEKS                       R9 R9 K15 ["ActionStandard"]
        32 GETTABLEKS                       R9 R9 K16 ["Background"]
@@ -119,14 +119,14 @@ PROTO_3:
       152 SETTABLEKS                       R10 R9 K20 ["Chevron"]
       154 CALL                             R6 3 1
       155 MOVE                             R5 R6
-      156 JUMP                             ; [+94]
+      156 JUMP                             ; [+101]
       157 GETTABLEKS                       R6 R0 K3 ["text"]
-      159 JUMPIFNOT                        R6 ; [+42]
+      159 JUMPIFNOT                        R6 ; [+49]
       160 GETUPVAL                         R6 0
       161 GETTABLEKS                       R6 R6 K5 ["createElement"]
       163 GETUPVAL                         R7 1
       164 GETTABLEKS                       R7 R7 K52 ["Chip"]
-      166 DUPTABLE                         R8 K54 [{"text", "trailing", "size", "isDisabled", "onActivated", "testId"}]
+      166 DUPTABLE                         R8 K55 [{"text", "trailing", "size", "isChecked", "isDisabled", "onActivated", "testId"}]
       167 GETTABLEKS                       R9 R0 K3 ["text"]
       169 SETTABLEKS                       R9 R8 K3 ["text"]
       171 GETUPVAL                         R9 1
@@ -136,79 +136,84 @@ PROTO_3:
       178 SETTABLEKS                       R9 R8 K53 ["trailing"]
       180 GETUPVAL                         R9 1
       181 GETTABLEKS                       R9 R9 K47 ["Enums"]
-      183 GETTABLEKS                       R9 R9 K55 ["ChipSize"]
-      185 GETTABLEKS                       R9 R9 K56 ["Small"]
+      183 GETTABLEKS                       R9 R9 K56 ["ChipSize"]
+      185 GETTABLEKS                       R9 R9 K57 ["Small"]
       187 SETTABLEKS                       R9 R8 K44 ["size"]
-      189 GETTABLEKS                       R9 R0 K17 ["disabled"]
-      191 SETTABLEKS                       R9 R8 K11 ["isDisabled"]
-      193 SETTABLEKS                       R4 R8 K10 ["onActivated"]
-      195 GETTABLEKS                       R9 R0 K12 ["testId"]
-      197 SETTABLEKS                       R9 R8 K12 ["testId"]
-      199 CALL                             R6 2 1
-      200 MOVE                             R5 R6
-      201 JUMP                             ; [+49]
-      202 GETUPVAL                         R6 0
-      203 GETTABLEKS                       R6 R6 K5 ["createElement"]
-      205 GETUPVAL                         R7 1
-      206 GETTABLEKS                       R7 R7 K57 ["IconButton"]
-      208 DUPTABLE                         R8 K60 [{"icon", "size", "variant", "isDisabled", "onActivated", "testId"}]
-      209 GETTABLEKS                       R9 R0 K58 ["icon"]
-      211 JUMPIF                           R9 ; [+7]
-      212 GETUPVAL                         R9 1
-      213 GETTABLEKS                       R9 R9 K47 ["Enums"]
-      215 GETTABLEKS                       R9 R9 K48 ["IconName"]
-      217 GETTABLEKS                       R9 R9 K61 ["ThreeDotsHorizontal"]
-      219 SETTABLEKS                       R9 R8 K58 ["icon"]
-      221 GETUPVAL                         R9 1
-      222 GETTABLEKS                       R9 R9 K47 ["Enums"]
-      224 GETTABLEKS                       R9 R9 K62 ["InputSize"]
-      226 GETTABLEKS                       R9 R9 K51 ["XSmall"]
-      228 SETTABLEKS                       R9 R8 K44 ["size"]
-      230 GETUPVAL                         R9 1
-      231 GETTABLEKS                       R9 R9 K47 ["Enums"]
-      233 GETTABLEKS                       R9 R9 K63 ["ButtonVariant"]
-      235 GETTABLEKS                       R9 R9 K64 ["Utility"]
-      237 SETTABLEKS                       R9 R8 K59 ["variant"]
-      239 GETTABLEKS                       R9 R0 K17 ["disabled"]
-      241 SETTABLEKS                       R9 R8 K11 ["isDisabled"]
-      243 SETTABLEKS                       R4 R8 K10 ["onActivated"]
-      245 GETTABLEKS                       R9 R0 K12 ["testId"]
-      247 SETTABLEKS                       R9 R8 K12 ["testId"]
-      249 CALL                             R6 2 1
-      250 MOVE                             R5 R6
-      251 GETUPVAL                         R6 0
-      252 GETTABLEKS                       R6 R6 K5 ["createElement"]
-      254 GETUPVAL                         R7 1
-      255 GETTABLEKS                       R7 R7 K65 ["Menu"]
-      257 DUPTABLE                         R8 K71 [{"isOpen", "items", "side", "size", "width", "LayoutOrder", "onPressedOutside", "onActivated"}]
-      258 SETTABLEKS                       R1 R8 K66 ["isOpen"]
-      260 GETTABLEKS                       R9 R0 K67 ["items"]
-      262 SETTABLEKS                       R9 R8 K67 ["items"]
-      264 GETUPVAL                         R9 1
-      265 GETTABLEKS                       R9 R9 K47 ["Enums"]
-      267 GETTABLEKS                       R9 R9 K72 ["PopoverSide"]
-      269 GETTABLEKS                       R9 R9 K73 ["Top"]
-      271 SETTABLEKS                       R9 R8 K68 ["side"]
-      273 GETUPVAL                         R9 1
-      274 GETTABLEKS                       R9 R9 K47 ["Enums"]
-      276 GETTABLEKS                       R9 R9 K62 ["InputSize"]
-      278 GETTABLEKS                       R9 R9 K56 ["Small"]
-      280 SETTABLEKS                       R9 R8 K44 ["size"]
-      282 GETTABLEKS                       R9 R0 K69 ["width"]
-      284 SETTABLEKS                       R9 R8 K69 ["width"]
-      286 GETTABLEKS                       R9 R0 K22 ["LayoutOrder"]
-      288 SETTABLEKS                       R9 R8 K22 ["LayoutOrder"]
-      290 NEWCLOSURE                       R9 P1
-      291 CAPTURE                          VAL R2
-      292 SETTABLEKS                       R9 R8 K70 ["onPressedOutside"]
-      294 NEWCLOSURE                       R9 P2
-      295 CAPTURE                          VAL R2
-      296 CAPTURE                          VAL R0
-      297 SETTABLEKS                       R9 R8 K10 ["onActivated"]
-      299 DUPTABLE                         R9 K75 [{"Anchor"}]
-      300 SETTABLEKS                       R5 R9 K74 ["Anchor"]
-      302 CALL                             R6 3 -1
-      303 RETURN                           R6 -1
+      189 GETUPVAL                         R10 2
+      190 GETTABLEKS                       R10 R10 K58 ["getFFlagGen3dMeshGen"]
+      192 CALL                             R10 0 1
+      193 AND                              R9 R10 R1
+      194 SETTABLEKS                       R9 R8 K54 ["isChecked"]
+      196 GETTABLEKS                       R9 R0 K17 ["disabled"]
+      198 SETTABLEKS                       R9 R8 K11 ["isDisabled"]
+      200 SETTABLEKS                       R4 R8 K10 ["onActivated"]
+      202 GETTABLEKS                       R9 R0 K12 ["testId"]
+      204 SETTABLEKS                       R9 R8 K12 ["testId"]
+      206 CALL                             R6 2 1
+      207 MOVE                             R5 R6
+      208 JUMP                             ; [+49]
+      209 GETUPVAL                         R6 0
+      210 GETTABLEKS                       R6 R6 K5 ["createElement"]
+      212 GETUPVAL                         R7 1
+      213 GETTABLEKS                       R7 R7 K59 ["IconButton"]
+      215 DUPTABLE                         R8 K62 [{"icon", "size", "variant", "isDisabled", "onActivated", "testId"}]
+      216 GETTABLEKS                       R9 R0 K60 ["icon"]
+      218 JUMPIF                           R9 ; [+7]
+      219 GETUPVAL                         R9 1
+      220 GETTABLEKS                       R9 R9 K47 ["Enums"]
+      222 GETTABLEKS                       R9 R9 K48 ["IconName"]
+      224 GETTABLEKS                       R9 R9 K63 ["ThreeDotsHorizontal"]
+      226 SETTABLEKS                       R9 R8 K60 ["icon"]
+      228 GETUPVAL                         R9 1
+      229 GETTABLEKS                       R9 R9 K47 ["Enums"]
+      231 GETTABLEKS                       R9 R9 K64 ["InputSize"]
+      233 GETTABLEKS                       R9 R9 K51 ["XSmall"]
+      235 SETTABLEKS                       R9 R8 K44 ["size"]
+      237 GETUPVAL                         R9 1
+      238 GETTABLEKS                       R9 R9 K47 ["Enums"]
+      240 GETTABLEKS                       R9 R9 K65 ["ButtonVariant"]
+      242 GETTABLEKS                       R9 R9 K66 ["Utility"]
+      244 SETTABLEKS                       R9 R8 K61 ["variant"]
+      246 GETTABLEKS                       R9 R0 K17 ["disabled"]
+      248 SETTABLEKS                       R9 R8 K11 ["isDisabled"]
+      250 SETTABLEKS                       R4 R8 K10 ["onActivated"]
+      252 GETTABLEKS                       R9 R0 K12 ["testId"]
+      254 SETTABLEKS                       R9 R8 K12 ["testId"]
+      256 CALL                             R6 2 1
+      257 MOVE                             R5 R6
+      258 GETUPVAL                         R6 0
+      259 GETTABLEKS                       R6 R6 K5 ["createElement"]
+      261 GETUPVAL                         R7 1
+      262 GETTABLEKS                       R7 R7 K67 ["Menu"]
+      264 DUPTABLE                         R8 K73 [{"isOpen", "items", "side", "size", "width", "LayoutOrder", "onPressedOutside", "onActivated"}]
+      265 SETTABLEKS                       R1 R8 K68 ["isOpen"]
+      267 GETTABLEKS                       R9 R0 K69 ["items"]
+      269 SETTABLEKS                       R9 R8 K69 ["items"]
+      271 GETUPVAL                         R9 1
+      272 GETTABLEKS                       R9 R9 K47 ["Enums"]
+      274 GETTABLEKS                       R9 R9 K74 ["PopoverSide"]
+      276 GETTABLEKS                       R9 R9 K75 ["Top"]
+      278 SETTABLEKS                       R9 R8 K70 ["side"]
+      280 GETUPVAL                         R9 1
+      281 GETTABLEKS                       R9 R9 K47 ["Enums"]
+      283 GETTABLEKS                       R9 R9 K64 ["InputSize"]
+      285 GETTABLEKS                       R9 R9 K57 ["Small"]
+      287 SETTABLEKS                       R9 R8 K44 ["size"]
+      289 GETTABLEKS                       R9 R0 K71 ["width"]
+      291 SETTABLEKS                       R9 R8 K71 ["width"]
+      293 GETTABLEKS                       R9 R0 K22 ["LayoutOrder"]
+      295 SETTABLEKS                       R9 R8 K22 ["LayoutOrder"]
+      297 NEWCLOSURE                       R9 P1
+      298 CAPTURE                          VAL R2
+      299 SETTABLEKS                       R9 R8 K72 ["onPressedOutside"]
+      301 NEWCLOSURE                       R9 P2
+      302 CAPTURE                          VAL R2
+      303 CAPTURE                          VAL R0
+      304 SETTABLEKS                       R9 R8 K10 ["onActivated"]
+      306 DUPTABLE                         R9 K77 [{"Anchor"}]
+      307 SETTABLEKS                       R5 R9 K76 ["Anchor"]
+      309 CALL                             R6 3 -1
+      310 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -224,7 +229,13 @@ MAIN:
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
        18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
-       21 DUPCLOSURE                       R3 K9 [PROTO_3]
-       22 CAPTURE                          VAL R1
-       23 CAPTURE                          VAL R2
-       24 RETURN                           R3 1
+       21 GETIMPORT                        R3 K5 [require]
+       23 GETTABLEKS                       R4 R0 K9 ["Bin"]
+       25 GETTABLEKS                       R4 R4 K10 ["Common"]
+       27 GETTABLEKS                       R4 R4 K11 ["defineLuaFlags"]
+       29 CALL                             R3 1 1
+       30 DUPCLOSURE                       R4 K12 [PROTO_3]
+       31 CAPTURE                          VAL R1
+       32 CAPTURE                          VAL R2
+       33 CAPTURE                          VAL R3
+       34 RETURN                           R4 1

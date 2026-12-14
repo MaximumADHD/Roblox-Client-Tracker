@@ -142,48 +142,48 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["AssetInsertFramework"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K9 ["AssetInsertFramework"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Types"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K6 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["convertToEngineAssetTypeEnum"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K6 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Asset"]
-       36 GETTABLEKS                       R5 R5 K10 ["Util"]
-       38 GETTABLEKS                       R5 R5 K13 ["DEPRECATED_publishDraftAssetsForInsert"]
+       23 GETTABLEKS                       R4 R0 K8 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Asset"]
+       27 GETTABLEKS                       R4 R4 K11 ["Util"]
+       29 GETTABLEKS                       R4 R4 K12 ["DEPRECATED_publishDraftAssetsForInsert"]
+       31 CALL                             R3 1 1
+       32 GETIMPORT                        R4 K5 [require]
+       34 GETTABLEKS                       R5 R0 K8 ["Src"]
+       36 GETTABLEKS                       R5 R5 K11 ["Util"]
+       38 GETTABLEKS                       R5 R5 K13 ["convertToEngineAssetTypeEnum"]
        40 CALL                             R4 1 1
-       41 GETTABLEKS                       R5 R2 K14 ["Utils"]
+       41 GETTABLEKS                       R5 R1 K14 ["Utils"]
        43 GETTABLEKS                       R5 R5 K15 ["publishInventoryDraftAssetsForInsert"]
        45 GETIMPORT                        R6 K5 [require]
-       47 GETTABLEKS                       R7 R0 K6 ["Src"]
-       49 GETTABLEKS                       R7 R7 K10 ["Util"]
+       47 GETTABLEKS                       R7 R0 K8 ["Src"]
+       49 GETTABLEKS                       R7 R7 K11 ["Util"]
        51 GETTABLEKS                       R7 R7 K16 ["logIfDebug"]
        53 CALL                             R6 1 1
        54 GETIMPORT                        R7 K5 [require]
-       56 GETTABLEKS                       R8 R0 K6 ["Src"]
+       56 GETTABLEKS                       R8 R0 K8 ["Src"]
        58 GETTABLEKS                       R8 R8 K17 ["Flags"]
        60 GETTABLEKS                       R8 R8 K18 ["getFFlagAmrPublishDraftAssetsOnInsert"]
        62 CALL                             R7 1 1
        63 GETIMPORT                        R8 K5 [require]
-       65 GETTABLEKS                       R9 R0 K6 ["Src"]
+       65 GETTABLEKS                       R9 R0 K8 ["Src"]
        67 GETTABLEKS                       R9 R9 K17 ["Flags"]
        69 GETTABLEKS                       R9 R9 K19 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
        71 CALL                             R8 1 1
        72 DUPCLOSURE                       R9 K20 [PROTO_0]
        73 DUPCLOSURE                       R10 K21 [PROTO_1]
-       74 CAPTURE                          VAL R3
+       74 CAPTURE                          VAL R4
        75 CAPTURE                          VAL R7
-       76 CAPTURE                          VAL R2
+       76 CAPTURE                          VAL R1
        77 CAPTURE                          VAL R8
        78 CAPTURE                          VAL R5
-       79 CAPTURE                          VAL R4
+       79 CAPTURE                          VAL R3
        80 CAPTURE                          VAL R6
        81 RETURN                           R10 1

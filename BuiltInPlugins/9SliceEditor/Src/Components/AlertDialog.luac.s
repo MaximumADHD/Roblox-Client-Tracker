@@ -25,68 +25,115 @@ PROTO_2:
         2 GETTABLEKS                       R2 R1 K1 ["Stylizer"]
         4 GETTABLEKS                       R3 R1 K2 ["Localization"]
         6 GETUPVAL                         R4 0
-        7 GETTABLEKS                       R4 R4 K3 ["createElement"]
-        9 GETUPVAL                         R5 1
-       10 DUPTABLE                         R6 K14 [{["Style"] = "Alert", ["Enabled"], ["Title"], ["Buttons"], ["OnButtonPressed"], ["OnClose"], ["MinContentSize"], ["Modal"] = True}]
-       11 GETTABLEKS                       R7 R0 K15 ["state"]
-       13 GETTABLEKS                       R7 R7 K16 ["enabled"]
-       15 SETTABLEKS                       R7 R6 K6 ["Enabled"]
-       17 LOADK                            R9 K17 ["AlertDialog"]
-       18 GETTABLEKS                       R10 R1 K18 ["TitleKey"]
-       20 NAMECALL                         R7 R3 K19 ["getText"]
-       22 CALL                             R7 3 1
-       23 SETTABLEKS                       R7 R6 K7 ["Title"]
-       25 NEWTABLE                         R7 0 1
-       27 DUPTABLE                         R8 K23 [{["Key"] = "ok", ["Text"]}]
-       28 LOADK                            R11 K17 ["AlertDialog"]
-       29 LOADK                            R12 K24 ["OkButtonText"]
-       30 NAMECALL                         R9 R3 K19 ["getText"]
-       32 CALL                             R9 3 1
-       33 SETTABLEKS                       R9 R8 K22 ["Text"]
-       35 SETLIST                          R7 R8 1 [1]
-       37 SETTABLEKS                       R7 R6 K8 ["Buttons"]
-       39 GETTABLEKS                       R7 R0 K25 ["closeDialog"]
-       41 SETTABLEKS                       R7 R6 K9 ["OnButtonPressed"]
-       43 GETTABLEKS                       R7 R1 K10 ["OnClose"]
-       45 SETTABLEKS                       R7 R6 K10 ["OnClose"]
-       47 GETTABLEKS                       R7 R2 K26 ["PopupMessageSize"]
-       49 SETTABLEKS                       R7 R6 K11 ["MinContentSize"]
-       51 DUPTABLE                         R7 K28 [{"Label"}]
-       52 GETUPVAL                         R8 0
-       53 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       55 GETUPVAL                         R9 2
-       56 DUPTABLE                         R10 K36 [{["Size"], ["AnchorPoint"], ["Position"], ["Text"], ["TextColor"], ["TextWrapped"] = True, ["TextSize"], ["TextXAlignment"]}]
-       57 GETIMPORT                        R11 K39 [UDim2.fromScale]
-       59 LOADK                            R12 K40 [0.95]
-       60 LOADN                            R13 1
-       61 CALL                             R11 2 1
-       62 SETTABLEKS                       R11 R10 K29 ["Size"]
-       64 GETIMPORT                        R11 K43 [Vector2.new]
-       66 LOADK                            R12 K44 [0.5]
-       67 LOADN                            R13 0
-       68 CALL                             R11 2 1
-       69 SETTABLEKS                       R11 R10 K30 ["AnchorPoint"]
-       71 GETIMPORT                        R11 K39 [UDim2.fromScale]
-       73 LOADK                            R12 K44 [0.5]
-       74 LOADN                            R13 0
-       75 CALL                             R11 2 1
-       76 SETTABLEKS                       R11 R10 K31 ["Position"]
-       78 LOADK                            R13 K17 ["AlertDialog"]
-       79 GETTABLEKS                       R14 R1 K45 ["MessageKey"]
-       81 GETTABLEKS                       R15 R1 K46 ["MessageKeyFormatTable"]
-       83 NAMECALL                         R11 R3 K19 ["getText"]
-       85 CALL                             R11 4 1
-       86 SETTABLEKS                       R11 R10 K22 ["Text"]
-       88 GETTABLEKS                       R11 R2 K32 ["TextColor"]
-       90 SETTABLEKS                       R11 R10 K32 ["TextColor"]
-       92 GETTABLEKS                       R11 R2 K34 ["TextSize"]
-       94 SETTABLEKS                       R11 R10 K34 ["TextSize"]
-       96 GETIMPORT                        R11 K49 [Enum.TextXAlignment.Left]
-       98 SETTABLEKS                       R11 R10 K35 ["TextXAlignment"]
-      100 CALL                             R8 2 1
-      101 SETTABLEKS                       R8 R7 K27 ["Label"]
-      103 CALL                             R4 3 -1
-      104 RETURN                           R4 -1
+        7 JUMPIFNOT                        R4 ; [+69]
+        8 GETTABLEKS                       R4 R0 K3 ["state"]
+       10 GETTABLEKS                       R4 R4 K4 ["enabled"]
+       12 JUMPIF                           R4 ; [+2]
+       13 LOADNIL                          R4
+       14 RETURN                           R4 1
+       15 GETUPVAL                         R4 1
+       16 GETTABLEKS                       R4 R4 K5 ["createElement"]
+       18 GETUPVAL                         R5 2
+       19 DUPTABLE                         R6 K18 [{["uri"], ["type"] = "Default", ["title"] = , ["windowTitle"], ["description"], ["modal"] = True, ["width"], ["primaryAction"], ["escapeAction"]}]
+       20 GETUPVAL                         R7 3
+       21 SETTABLEKS                       R7 R6 K6 ["uri"]
+       23 LOADK                            R9 K19 ["AlertDialog"]
+       24 GETTABLEKS                       R10 R1 K20 ["TitleKey"]
+       26 NAMECALL                         R7 R3 K21 ["getText"]
+       28 CALL                             R7 3 1
+       29 SETTABLEKS                       R7 R6 K11 ["windowTitle"]
+       31 LOADK                            R9 K19 ["AlertDialog"]
+       32 GETTABLEKS                       R10 R1 K22 ["MessageKey"]
+       34 GETTABLEKS                       R11 R1 K23 ["MessageKeyFormatTable"]
+       36 NAMECALL                         R7 R3 K21 ["getText"]
+       38 CALL                             R7 4 1
+       39 SETTABLEKS                       R7 R6 K12 ["description"]
+       41 GETTABLEKS                       R8 R2 K25 ["PopupMessageSize"]
+       43 GETTABLEKS                       R8 R8 K26 ["X"]
+       45 ADDK                             R7 R8 K24 [40]
+       46 SETTABLEKS                       R7 R6 K15 ["width"]
+       48 DUPTABLE                         R7 K29 [{"uri", "text", "onActivated"}]
+       49 GETUPVAL                         R8 4
+       50 SETTABLEKS                       R8 R7 K6 ["uri"]
+       52 LOADK                            R10 K19 ["AlertDialog"]
+       53 LOADK                            R11 K30 ["OkButtonText"]
+       54 NAMECALL                         R8 R3 K21 ["getText"]
+       56 CALL                             R8 3 1
+       57 SETTABLEKS                       R8 R7 K27 ["text"]
+       59 GETTABLEKS                       R8 R0 K31 ["closeDialog"]
+       61 SETTABLEKS                       R8 R7 K28 ["onActivated"]
+       63 SETTABLEKS                       R7 R6 K16 ["primaryAction"]
+       65 DUPTABLE                         R7 K33 [{"uri", "onClose"}]
+       66 GETUPVAL                         R8 5
+       67 SETTABLEKS                       R8 R7 K6 ["uri"]
+       69 GETTABLEKS                       R8 R1 K34 ["OnClose"]
+       71 SETTABLEKS                       R8 R7 K32 ["onClose"]
+       73 SETTABLEKS                       R7 R6 K17 ["escapeAction"]
+       75 CALL                             R4 2 -1
+       76 RETURN                           R4 -1
+       77 GETUPVAL                         R4 1
+       78 GETTABLEKS                       R4 R4 K5 ["createElement"]
+       80 GETUPVAL                         R5 6
+       81 DUPTABLE                         R6 K43 [{["Style"] = "Alert", ["Enabled"], ["Title"], ["Buttons"], ["OnButtonPressed"], ["OnClose"], ["MinContentSize"], ["Modal"] = True}]
+       82 GETTABLEKS                       R7 R0 K3 ["state"]
+       84 GETTABLEKS                       R7 R7 K4 ["enabled"]
+       86 SETTABLEKS                       R7 R6 K37 ["Enabled"]
+       88 LOADK                            R9 K19 ["AlertDialog"]
+       89 GETTABLEKS                       R10 R1 K20 ["TitleKey"]
+       91 NAMECALL                         R7 R3 K21 ["getText"]
+       93 CALL                             R7 3 1
+       94 SETTABLEKS                       R7 R6 K38 ["Title"]
+       96 NEWTABLE                         R7 0 1
+       98 DUPTABLE                         R8 K47 [{["Key"] = "ok", ["Text"]}]
+       99 LOADK                            R11 K19 ["AlertDialog"]
+      100 LOADK                            R12 K30 ["OkButtonText"]
+      101 NAMECALL                         R9 R3 K21 ["getText"]
+      103 CALL                             R9 3 1
+      104 SETTABLEKS                       R9 R8 K46 ["Text"]
+      106 SETLIST                          R7 R8 1 [1]
+      108 SETTABLEKS                       R7 R6 K39 ["Buttons"]
+      110 GETTABLEKS                       R7 R0 K31 ["closeDialog"]
+      112 SETTABLEKS                       R7 R6 K40 ["OnButtonPressed"]
+      114 GETTABLEKS                       R7 R1 K34 ["OnClose"]
+      116 SETTABLEKS                       R7 R6 K34 ["OnClose"]
+      118 GETTABLEKS                       R7 R2 K25 ["PopupMessageSize"]
+      120 SETTABLEKS                       R7 R6 K41 ["MinContentSize"]
+      122 DUPTABLE                         R7 K49 [{"Label"}]
+      123 GETUPVAL                         R8 1
+      124 GETTABLEKS                       R8 R8 K5 ["createElement"]
+      126 GETUPVAL                         R9 7
+      127 DUPTABLE                         R10 K57 [{["Size"], ["AnchorPoint"], ["Position"], ["Text"], ["TextColor"], ["TextWrapped"] = True, ["TextSize"], ["TextXAlignment"]}]
+      128 GETIMPORT                        R11 K60 [UDim2.fromScale]
+      130 LOADK                            R12 K61 [0.95]
+      131 LOADN                            R13 1
+      132 CALL                             R11 2 1
+      133 SETTABLEKS                       R11 R10 K50 ["Size"]
+      135 GETIMPORT                        R11 K64 [Vector2.new]
+      137 LOADK                            R12 K65 [0.5]
+      138 LOADN                            R13 0
+      139 CALL                             R11 2 1
+      140 SETTABLEKS                       R11 R10 K51 ["AnchorPoint"]
+      142 GETIMPORT                        R11 K60 [UDim2.fromScale]
+      144 LOADK                            R12 K65 [0.5]
+      145 LOADN                            R13 0
+      146 CALL                             R11 2 1
+      147 SETTABLEKS                       R11 R10 K52 ["Position"]
+      149 LOADK                            R13 K19 ["AlertDialog"]
+      150 GETTABLEKS                       R14 R1 K22 ["MessageKey"]
+      152 GETTABLEKS                       R15 R1 K23 ["MessageKeyFormatTable"]
+      154 NAMECALL                         R11 R3 K21 ["getText"]
+      156 CALL                             R11 4 1
+      157 SETTABLEKS                       R11 R10 K46 ["Text"]
+      159 GETTABLEKS                       R11 R2 K53 ["TextColor"]
+      161 SETTABLEKS                       R11 R10 K53 ["TextColor"]
+      163 GETTABLEKS                       R11 R2 K55 ["TextSize"]
+      165 SETTABLEKS                       R11 R10 K55 ["TextSize"]
+      167 GETIMPORT                        R11 K68 [Enum.TextXAlignment.Left]
+      169 SETTABLEKS                       R11 R10 K56 ["TextXAlignment"]
+      171 CALL                             R8 2 1
+      172 SETTABLEKS                       R8 R7 K48 ["Label"]
+      174 CALL                             R4 3 -1
+      175 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -102,30 +149,61 @@ MAIN:
        18 GETTABLEKS                       R3 R0 K5 ["Packages"]
        20 GETTABLEKS                       R3 R3 K7 ["Framework"]
        22 CALL                             R2 1 1
-       23 GETTABLEKS                       R3 R2 K8 ["ContextServices"]
-       25 GETTABLEKS                       R4 R3 K9 ["withContext"]
-       27 GETTABLEKS                       R5 R3 K10 ["Localization"]
-       29 GETTABLEKS                       R6 R2 K11 ["UI"]
-       31 GETTABLEKS                       R7 R6 K12 ["TextLabel"]
-       33 GETTABLEKS                       R8 R6 K13 ["StyledDialog"]
-       35 GETTABLEKS                       R9 R1 K14 ["PureComponent"]
-       37 LOADK                            R11 K15 ["AlertDialog"]
-       38 NAMECALL                         R9 R9 K16 ["extend"]
-       40 CALL                             R9 2 1
-       41 DUPCLOSURE                       R10 K17 [PROTO_1]
-       42 SETTABLEKS                       R10 R9 K18 ["init"]
-       44 DUPCLOSURE                       R10 K19 [PROTO_2]
-       45 CAPTURE                          VAL R1
-       46 CAPTURE                          VAL R8
-       47 CAPTURE                          VAL R7
-       48 SETTABLEKS                       R10 R9 K20 ["render"]
-       50 MOVE                             R10 R4
-       51 DUPTABLE                         R11 K22 [{"Localization", "Stylizer"}]
-       52 SETTABLEKS                       R5 R11 K10 ["Localization"]
-       54 GETTABLEKS                       R12 R3 K21 ["Stylizer"]
-       56 SETTABLEKS                       R12 R11 K21 ["Stylizer"]
-       58 CALL                             R10 1 1
-       59 MOVE                             R11 R9
-       60 CALL                             R10 1 1
-       61 MOVE                             R9 R10
-       62 RETURN                           R9 1
+       23 GETIMPORT                        R3 K4 [require]
+       25 GETTABLEKS                       R4 R0 K5 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K8 ["StudioFoundation"]
+       29 CALL                             R3 1 1
+       30 GETTABLEKS                       R4 R2 K9 ["ContextServices"]
+       32 GETTABLEKS                       R5 R4 K10 ["withContext"]
+       34 GETTABLEKS                       R6 R4 K11 ["Localization"]
+       36 GETTABLEKS                       R7 R2 K12 ["UI"]
+       38 GETTABLEKS                       R8 R7 K13 ["TextLabel"]
+       40 GETTABLEKS                       R9 R7 K14 ["StyledDialog"]
+       42 GETTABLEKS                       R10 R3 K15 ["Components"]
+       44 GETTABLEKS                       R10 R10 K16 ["Dialog"]
+       46 GETTABLEKS                       R11 R3 K17 ["Util"]
+       48 GETTABLEKS                       R11 R11 K18 ["StudioUri"]
+       50 GETIMPORT                        R12 K4 [require]
+       52 GETTABLEKS                       R13 R0 K19 ["Src"]
+       54 GETTABLEKS                       R13 R13 K20 ["Flags"]
+       56 GETTABLEKS                       R13 R13 K21 ["getFFlag9SliceEditorMigrateStyledDialog"]
+       58 CALL                             R12 1 1
+       59 CALL                             R12 0 1
+       60 GETTABLEKS                       R13 R11 K22 ["fromWidget"]
+       62 LOADK                            R14 K23 ["9SliceEditor"]
+       63 LOADK                            R15 K24 ["AlertDialog"]
+       64 CALL                             R13 2 1
+       65 GETTABLEKS                       R14 R11 K25 ["child"]
+       67 MOVE                             R15 R13
+       68 LOADK                            R16 K26 ["ok"]
+       69 CALL                             R14 2 1
+       70 GETTABLEKS                       R15 R11 K25 ["child"]
+       72 MOVE                             R16 R13
+       73 LOADK                            R17 K27 ["Escape"]
+       74 CALL                             R15 2 1
+       75 GETTABLEKS                       R16 R1 K28 ["PureComponent"]
+       77 LOADK                            R18 K24 ["AlertDialog"]
+       78 NAMECALL                         R16 R16 K29 ["extend"]
+       80 CALL                             R16 2 1
+       81 DUPCLOSURE                       R17 K30 [PROTO_1]
+       82 SETTABLEKS                       R17 R16 K31 ["init"]
+       84 DUPCLOSURE                       R17 K32 [PROTO_2]
+       85 CAPTURE                          VAL R12
+       86 CAPTURE                          VAL R1
+       87 CAPTURE                          VAL R10
+       88 CAPTURE                          VAL R13
+       89 CAPTURE                          VAL R14
+       90 CAPTURE                          VAL R15
+       91 CAPTURE                          VAL R9
+       92 CAPTURE                          VAL R8
+       93 SETTABLEKS                       R17 R16 K33 ["render"]
+       95 MOVE                             R17 R5
+       96 DUPTABLE                         R18 K35 [{"Localization", "Stylizer"}]
+       97 SETTABLEKS                       R6 R18 K11 ["Localization"]
+       99 GETTABLEKS                       R19 R4 K34 ["Stylizer"]
+      101 SETTABLEKS                       R19 R18 K34 ["Stylizer"]
+      103 CALL                             R17 1 1
+      104 MOVE                             R18 R16
+      105 CALL                             R17 1 1
+      106 MOVE                             R16 R17
+      107 RETURN                           R16 1

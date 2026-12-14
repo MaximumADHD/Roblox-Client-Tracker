@@ -183,35 +183,35 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["AssetManagement"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Dash"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K9 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Types"]
-       27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K9 ["Src"]
-       32 GETTABLEKS                       R5 R5 K11 ["Resources"]
-       34 GETTABLEKS                       R5 R5 K12 ["Constants"]
-       36 CALL                             R4 1 1
-       37 GETIMPORT                        R5 K5 [require]
-       39 GETTABLEKS                       R6 R0 K9 ["Src"]
-       41 GETTABLEKS                       R6 R6 K13 ["Util"]
-       43 GETTABLEKS                       R6 R6 K14 ["Services"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Resources"]
+       20 GETTABLEKS                       R3 R3 K10 ["Constants"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K11 ["Dash"]
+       29 CALL                             R3 1 1
+       30 GETIMPORT                        R4 K5 [require]
+       32 GETTABLEKS                       R5 R0 K8 ["Src"]
+       34 GETTABLEKS                       R5 R5 K12 ["Util"]
+       36 GETTABLEKS                       R5 R5 K13 ["Services"]
+       38 CALL                             R4 1 1
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K8 ["Src"]
+       43 GETTABLEKS                       R6 R6 K14 ["Types"]
        45 CALL                             R5 1 1
-       46 GETTABLEKS                       R6 R5 K15 ["GetService"]
+       46 GETTABLEKS                       R6 R4 K15 ["GetService"]
        48 LOADK                            R7 K16 ["StudioService"]
        49 CALL                             R6 1 1
        50 GETIMPORT                        R7 K5 [require]
-       52 GETTABLEKS                       R8 R0 K9 ["Src"]
+       52 GETTABLEKS                       R8 R0 K8 ["Src"]
        54 GETTABLEKS                       R8 R8 K17 ["Flags"]
        56 GETTABLEKS                       R8 R8 K18 ["getFFlagAmrUseAssetManagementNetworking"]
        58 CALL                             R7 1 1
        59 DUPCLOSURE                       R8 K19 [PROTO_3]
        60 CAPTURE                          VAL R6
-       61 CAPTURE                          VAL R4
-       62 CAPTURE                          VAL R2
+       61 CAPTURE                          VAL R2
+       62 CAPTURE                          VAL R3
        63 CAPTURE                          VAL R7
        64 CAPTURE                          VAL R1
        65 RETURN                           R8 1

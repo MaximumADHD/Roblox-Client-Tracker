@@ -1,4 +1,39 @@
 PROTO_0:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIF                           R1 ; [+3]
+        3 NEWTABLE                         R1 0 0
+        5 RETURN                           R1 1
+        6 GETTABLEKS                       R1 R0 K0 ["PipelineStageSelect"]
+        8 DUPTABLE                         R2 K6 [{"pipelineMode", "enableCaging", "enableR15Split", "enableFACSShim", "enableImproveFacialCaging"}]
+        9 JUMPIFEQKNIL                     R1 ; [+3]
+       11 LOADK                            R3 K7 ["ChooseStages"]
+       12 JUMP                             ; [+1]
+       13 LOADK                            R3 K8 ["FullSetup"]
+       14 SETTABLEKS                       R3 R2 K1 ["pipelineMode"]
+       16 JUMPIFEQKNIL                     R1 ; [+4]
+       18 GETTABLEKS                       R3 R1 K9 ["EnableCaging"]
+       20 JUMP                             ; [+1]
+       21 LOADNIL                          R3
+       22 SETTABLEKS                       R3 R2 K2 ["enableCaging"]
+       24 JUMPIFEQKNIL                     R1 ; [+4]
+       26 GETTABLEKS                       R3 R1 K10 ["EnableR15Split"]
+       28 JUMP                             ; [+1]
+       29 LOADNIL                          R3
+       30 SETTABLEKS                       R3 R2 K3 ["enableR15Split"]
+       32 JUMPIFEQKNIL                     R1 ; [+4]
+       34 GETTABLEKS                       R3 R1 K11 ["EnableFACSShim"]
+       36 JUMP                             ; [+1]
+       37 LOADNIL                          R3
+       38 SETTABLEKS                       R3 R2 K4 ["enableFACSShim"]
+       40 JUMPIFEQKNIL                     R1 ; [+4]
+       42 GETTABLEKS                       R3 R1 K12 ["EnableImproveFacialCaging"]
+       44 JUMP                             ; [+1]
+       45 LOADNIL                          R3
+       46 SETTABLEKS                       R3 R2 K5 ["enableImproveFacialCaging"]
+       48 RETURN                           R2 1
+
+PROTO_1:
         0 DUPTABLE                         R1 K3 [{"paletteKey", "source", "serializedValue"}]
         1 GETTABLEKS                       R2 R0 K4 ["palette"]
         3 GETTABLEKS                       R2 R2 K5 ["Key"]
@@ -32,7 +67,7 @@ PROTO_0:
        50 SETTABLEKS                       R2 R1 K2 ["serializedValue"]
        52 RETURN                           R1 1
 
-PROTO_1:
+PROTO_2:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["join"]
         3 DUPTABLE                         R3 K4 [{"studioSid", "clientId", "placeId"}]
@@ -58,7 +93,7 @@ PROTO_1:
        31 CALL                             R3 5 0
        32 RETURN                           R0 0
 
-PROTO_2:
+PROTO_3:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -66,7 +101,7 @@ PROTO_2:
         5 CALL                             R2 3 0
         6 RETURN                           R0 0
 
-PROTO_3:
+PROTO_4:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -74,7 +109,7 @@ PROTO_3:
         5 CALL                             R2 3 0
         6 RETURN                           R0 0
 
-PROTO_4:
+PROTO_5:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -83,7 +118,7 @@ PROTO_4:
         6 CALL                             R2 4 0
         7 RETURN                           R0 0
 
-PROTO_5:
+PROTO_6:
         0 GETUPVAL                         R3 0
         1 LOADK                            R4 K0 ["AddUserItems"]
         2 DUPTABLE                         R5 K3 [{"itemsSelected", "itemsSucceeded"}]
@@ -92,7 +127,7 @@ PROTO_5:
         7 CALL                             R3 2 0
         8 RETURN                           R0 0
 
-PROTO_6:
+PROTO_7:
         0 GETUPVAL                         R4 0
         1 LOADK                            R5 K0 ["AutoSetupFailure"]
         2 DUPTABLE                         R6 K4 [{"assetUrl", "assetHash", "timeToComplete"}]
@@ -106,7 +141,7 @@ PROTO_6:
        14 CALL                             R4 2 0
        15 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 GETUPVAL                         R3 0
         1 LOADK                            R4 K0 ["AutoSetupJobInitialized"]
         2 DUPTABLE                         R5 K3 [{"clientJobId", "jobId"}]
@@ -115,7 +150,7 @@ PROTO_7:
         7 CALL                             R3 2 0
         8 RETURN                           R0 0
 
-PROTO_8:
+PROTO_9:
         0 JUMPIFEQKNIL                     R1 ; [+34]
         2 GETUPVAL                         R4 0
         3 LOADK                            R5 K0 ["AutoSetupRequested"]
@@ -142,27 +177,41 @@ PROTO_8:
        39 CALL                             R4 2 0
        40 RETURN                           R0 0
 
-PROTO_9:
-        0 GETUPVAL                         R3 0
-        1 LOADK                            R4 K0 ["AutoSetupOptions"]
-        2 DUPTABLE                         R5 K8 [{"clientJobId", "setupType", "decimationOptions", "r15Plus", "alignFrontAngle", "enableAdditionalHeadProcessing", "decalToDynamicHead"}]
-        3 SETTABLEKS                       R2 R5 K1 ["clientJobId"]
-        5 GETTABLEKS                       R6 R1 K9 ["SetupType"]
-        7 SETTABLEKS                       R6 R5 K2 ["setupType"]
-        9 GETTABLEKS                       R6 R1 K10 ["DecimationOptions"]
-       11 SETTABLEKS                       R6 R5 K3 ["decimationOptions"]
-       13 GETTABLEKS                       R6 R1 K11 ["CustomHumanoid"]
-       15 SETTABLEKS                       R6 R5 K4 ["r15Plus"]
-       17 GETTABLEKS                       R6 R1 K12 ["AlignFrontAngle"]
-       19 SETTABLEKS                       R6 R5 K5 ["alignFrontAngle"]
-       21 GETTABLEKS                       R6 R1 K13 ["EnableAdditionalHeadProcessing"]
-       23 SETTABLEKS                       R6 R5 K6 ["enableAdditionalHeadProcessing"]
-       25 GETTABLEKS                       R6 R1 K14 ["DecalToDynamicHead"]
-       27 SETTABLEKS                       R6 R5 K7 ["decalToDynamicHead"]
-       29 CALL                             R3 2 0
-       30 RETURN                           R0 0
-
 PROTO_10:
+        0 DUPTABLE                         R3 K8 [{"clientJobId", "setupType", "decimationOptions", "r15Plus", "alignFrontAngle", "enableAdditionalHeadProcessing", "decalToDynamicHead", "nonHumanoidRigging"}]
+        1 SETTABLEKS                       R2 R3 K0 ["clientJobId"]
+        3 GETTABLEKS                       R4 R1 K9 ["SetupType"]
+        5 SETTABLEKS                       R4 R3 K1 ["setupType"]
+        7 GETTABLEKS                       R4 R1 K10 ["DecimationOptions"]
+        9 SETTABLEKS                       R4 R3 K2 ["decimationOptions"]
+       11 GETTABLEKS                       R4 R1 K11 ["CustomHumanoid"]
+       13 SETTABLEKS                       R4 R3 K3 ["r15Plus"]
+       15 GETTABLEKS                       R4 R1 K12 ["AlignFrontAngle"]
+       17 SETTABLEKS                       R4 R3 K4 ["alignFrontAngle"]
+       19 GETTABLEKS                       R4 R1 K13 ["EnableAdditionalHeadProcessing"]
+       21 SETTABLEKS                       R4 R3 K5 ["enableAdditionalHeadProcessing"]
+       23 GETTABLEKS                       R4 R1 K14 ["DecalToDynamicHead"]
+       25 SETTABLEKS                       R4 R3 K6 ["decalToDynamicHead"]
+       27 GETUPVAL                         R5 0
+       28 CALL                             R5 0 1
+       29 JUMPIFNOT                        R5 ; [+3]
+       30 GETTABLEKS                       R4 R1 K15 ["NonHumanoidRigging"]
+       32 JUMP                             ; [+1]
+       33 LOADNIL                          R4
+       34 SETTABLEKS                       R4 R3 K7 ["nonHumanoidRigging"]
+       36 GETUPVAL                         R4 1
+       37 LOADK                            R5 K16 ["AutoSetupOptions"]
+       38 GETUPVAL                         R6 2
+       39 GETTABLEKS                       R6 R6 K17 ["join"]
+       41 MOVE                             R7 R3
+       42 GETUPVAL                         R8 3
+       43 MOVE                             R9 R1
+       44 CALL                             R8 1 1
+       45 CALL                             R6 2 -1
+       46 CALL                             R4 -1 0
+       47 RETURN                           R0 0
+
+PROTO_11:
         0 GETUPVAL                         R5 0
         1 LOADK                            R6 K0 ["AutoSetupCancelled"]
         2 DUPTABLE                         R7 K5 [{"assetUrl", "assetHash", "timeToComplete", "cancelReason"}]
@@ -177,27 +226,41 @@ PROTO_10:
        16 CALL                             R5 2 0
        17 RETURN                           R0 0
 
-PROTO_11:
-        0 GETUPVAL                         R3 0
-        1 LOADK                            R4 K0 ["AutoSetupClothingOnlyFinish"]
-        2 DUPTABLE                         R5 K8 [{"clientJobId", "setupType", "decimationOptions", "r15Plus", "alignFrontAngle", "enableAdditionalHeadProcessing", "decalToDynamicHead"}]
-        3 SETTABLEKS                       R2 R5 K1 ["clientJobId"]
-        5 GETTABLEKS                       R6 R1 K9 ["SetupType"]
-        7 SETTABLEKS                       R6 R5 K2 ["setupType"]
-        9 GETTABLEKS                       R6 R1 K10 ["DecimationOptions"]
-       11 SETTABLEKS                       R6 R5 K3 ["decimationOptions"]
-       13 GETTABLEKS                       R6 R1 K11 ["CustomHumanoid"]
-       15 SETTABLEKS                       R6 R5 K4 ["r15Plus"]
-       17 GETTABLEKS                       R6 R1 K12 ["AlignFrontAngle"]
-       19 SETTABLEKS                       R6 R5 K5 ["alignFrontAngle"]
-       21 GETTABLEKS                       R6 R1 K13 ["EnableAdditionalHeadProcessing"]
-       23 SETTABLEKS                       R6 R5 K6 ["enableAdditionalHeadProcessing"]
-       25 GETTABLEKS                       R6 R1 K14 ["DecalToDynamicHead"]
-       27 SETTABLEKS                       R6 R5 K7 ["decalToDynamicHead"]
-       29 CALL                             R3 2 0
-       30 RETURN                           R0 0
-
 PROTO_12:
+        0 DUPTABLE                         R3 K8 [{"clientJobId", "setupType", "decimationOptions", "r15Plus", "alignFrontAngle", "enableAdditionalHeadProcessing", "decalToDynamicHead", "nonHumanoidRigging"}]
+        1 SETTABLEKS                       R2 R3 K0 ["clientJobId"]
+        3 GETTABLEKS                       R4 R1 K9 ["SetupType"]
+        5 SETTABLEKS                       R4 R3 K1 ["setupType"]
+        7 GETTABLEKS                       R4 R1 K10 ["DecimationOptions"]
+        9 SETTABLEKS                       R4 R3 K2 ["decimationOptions"]
+       11 GETTABLEKS                       R4 R1 K11 ["CustomHumanoid"]
+       13 SETTABLEKS                       R4 R3 K3 ["r15Plus"]
+       15 GETTABLEKS                       R4 R1 K12 ["AlignFrontAngle"]
+       17 SETTABLEKS                       R4 R3 K4 ["alignFrontAngle"]
+       19 GETTABLEKS                       R4 R1 K13 ["EnableAdditionalHeadProcessing"]
+       21 SETTABLEKS                       R4 R3 K5 ["enableAdditionalHeadProcessing"]
+       23 GETTABLEKS                       R4 R1 K14 ["DecalToDynamicHead"]
+       25 SETTABLEKS                       R4 R3 K6 ["decalToDynamicHead"]
+       27 GETUPVAL                         R5 0
+       28 CALL                             R5 0 1
+       29 JUMPIFNOT                        R5 ; [+3]
+       30 GETTABLEKS                       R4 R1 K15 ["NonHumanoidRigging"]
+       32 JUMP                             ; [+1]
+       33 LOADNIL                          R4
+       34 SETTABLEKS                       R4 R3 K7 ["nonHumanoidRigging"]
+       36 GETUPVAL                         R4 1
+       37 LOADK                            R5 K16 ["AutoSetupClothingOnlyFinish"]
+       38 GETUPVAL                         R6 2
+       39 GETTABLEKS                       R6 R6 K17 ["join"]
+       41 MOVE                             R7 R3
+       42 GETUPVAL                         R8 3
+       43 MOVE                             R9 R1
+       44 CALL                             R8 1 1
+       45 CALL                             R6 2 -1
+       46 CALL                             R4 -1 0
+       47 RETURN                           R0 0
+
+PROTO_13:
         0 GETUPVAL                         R4 0
         1 LOADK                            R5 K0 ["AutoSetupFinish"]
         2 DUPTABLE                         R6 K4 [{"assetUrl", "assetHash", "timeToComplete"}]
@@ -211,7 +274,7 @@ PROTO_12:
        14 CALL                             R4 2 0
        15 RETURN                           R0 0
 
-PROTO_13:
+PROTO_14:
         0 GETUPVAL                         R4 0
         1 LOADK                            R5 K0 ["AutoSetupAssetsGenerated"]
         2 DUPTABLE                         R6 K4 [{"inputAssetId", "outputAssetIds", "jobId"}]
@@ -231,7 +294,7 @@ PROTO_13:
        20 CALL                             R4 2 0
        21 RETURN                           R0 0
 
-PROTO_14:
+PROTO_15:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["BundlesMetadataError"]
         2 DUPTABLE                         R4 K2 [{"problem"}]
@@ -239,13 +302,13 @@ PROTO_14:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_15:
+PROTO_16:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["ChangedLayers"]
         2 CALL                             R0 1 0
         3 RETURN                           R0 0
 
-PROTO_16:
+PROTO_17:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["EquipItem"]
         2 GETUPVAL                         R4 1
@@ -258,19 +321,19 @@ PROTO_16:
        10 CALL                             R2 2 0
        11 RETURN                           R0 0
 
-PROTO_17:
+PROTO_18:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["AutoSetupScreenOpen"]
         2 CALL                             R0 1 0
         3 RETURN                           R0 0
 
-PROTO_18:
+PROTO_19:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["AutoSetupOptionsOpen"]
         2 CALL                             R0 1 0
         3 RETURN                           R0 0
 
-PROTO_19:
+PROTO_20:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["EditingToolOpen"]
         2 DUPTABLE                         R4 K2 [{"editingTool"}]
@@ -278,7 +341,7 @@ PROTO_19:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_20:
+PROTO_21:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["PaletteOpen"]
         2 DUPTABLE                         R4 K2 [{"paletteKey"}]
@@ -286,13 +349,13 @@ PROTO_20:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_21:
+PROTO_22:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["PluginOpen"]
         2 CALL                             R0 1 0
         3 RETURN                           R0 0
 
-PROTO_22:
+PROTO_23:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["TabOpen"]
         2 DUPTABLE                         R4 K2 [{"tabKey"}]
@@ -300,7 +363,7 @@ PROTO_22:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_23:
+PROTO_24:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["Publish"]
         2 DUPTABLE                         R4 K2 [{"isAutoSetupped"}]
@@ -312,7 +375,7 @@ PROTO_23:
        10 CALL                             R2 2 0
        11 RETURN                           R0 0
 
-PROTO_24:
+PROTO_25:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["SelectionChanged"]
         2 DUPTABLE                         R4 K4 [{"isSelected", "avatar", "autoSetupTarget"}]
@@ -337,7 +400,7 @@ PROTO_24:
        29 CALL                             R2 2 0
        30 RETURN                           R0 0
 
-PROTO_25:
+PROTO_26:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["SelectScreenChoice"]
         2 DUPTABLE                         R4 K2 [{"choice"}]
@@ -345,7 +408,7 @@ PROTO_25:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_26:
+PROTO_27:
         0 GETUPVAL                         R4 0
         1 LOADK                            R5 K0 ["AutoSetupSurvey"]
         2 DUPTABLE                         R6 K7 [{"userId", "rating", "message", "problems", "inputAssetId", "outputAssetIds"}]
@@ -374,7 +437,7 @@ PROTO_26:
        38 CALL                             R4 2 0
        39 RETURN                           R0 0
 
-PROTO_27:
+PROTO_28:
         0 GETUPVAL                         R4 0
         1 LOADK                            R5 K0 ["AvatarCreationUserFeedback"]
         2 DUPTABLE                         R6 K6 [{"user_id", "job_id", "prompt", "rating", "feedback"}]
@@ -394,7 +457,7 @@ PROTO_27:
        25 CALL                             R4 2 0
        26 RETURN                           R0 0
 
-PROTO_28:
+PROTO_29:
         0 GETUPVAL                         R3 0
         1 LOADK                            R4 K0 ["AvatarCreationFailure"]
         2 DUPTABLE                         R5 K4 [{"user_id", "stage", "error_code"}]
@@ -410,51 +473,61 @@ PROTO_28:
        17 CALL                             R3 2 0
        18 RETURN                           R0 0
 
-PROTO_29:
-        0 GETUPVAL                         R4 0
-        1 LOADK                            R5 K0 ["AvatarCreationUsage"]
-        2 DUPTABLE                         R6 K8 [{"user_id", "job_id", "place_id", "universe_id", "output_asset_ids", "job_config", "request_source"}]
-        3 GETUPVAL                         R8 1
-        4 NAMECALL                         R8 R8 K9 ["GetUserId"]
-        6 CALL                             R8 1 -1
-        7 FASTCALL                         TOSTRING ; [+2]
-        8 GETIMPORT                        R7 K11 [tostring]
-       10 CALL                             R7 -1 1
-       11 SETTABLEKS                       R7 R6 K1 ["user_id"]
-       13 SETTABLEKS                       R1 R6 K2 ["job_id"]
-       15 GETIMPORT                        R8 K13 [game]
-       17 GETTABLEKS                       R8 R8 K14 ["PlaceId"]
-       19 FASTCALL1                        TOSTRING R8 ; [+2]
-       20 GETIMPORT                        R7 K11 [tostring]
-       22 CALL                             R7 1 1
-       23 SETTABLEKS                       R7 R6 K3 ["place_id"]
-       25 GETIMPORT                        R8 K13 [game]
-       27 GETTABLEKS                       R8 R8 K15 ["GameId"]
-       29 FASTCALL1                        TOSTRING R8 ; [+2]
-       30 GETIMPORT                        R7 K11 [tostring]
-       32 CALL                             R7 1 1
-       33 SETTABLEKS                       R7 R6 K4 ["universe_id"]
-       35 GETIMPORT                        R7 K18 [table.concat]
-       37 MOVE                             R8 R2
-       38 LOADK                            R9 K19 [","]
-       39 CALL                             R7 2 1
-       40 SETTABLEKS                       R7 R6 K5 ["output_asset_ids"]
-       42 GETUPVAL                         R7 2
-       43 MOVE                             R9 R3
-       44 NAMECALL                         R7 R7 K20 ["JSONEncode"]
-       46 CALL                             R7 2 1
-       47 SETTABLEKS                       R7 R6 K6 ["job_config"]
-       49 GETUPVAL                         R8 3
-       50 CALL                             R8 0 1
-       51 JUMPIFNOT                        R8 ; [+2]
-       52 LOADK                            R7 K21 ["AvatarCompatibilityPreviewer"]
-       53 JUMP                             ; [+1]
-       54 LOADNIL                          R7
-       55 SETTABLEKS                       R7 R6 K7 ["request_source"]
-       57 CALL                             R4 2 0
-       58 RETURN                           R0 0
-
 PROTO_30:
+        0 GETUPVAL                         R5 0
+        1 LOADK                            R6 K0 ["AvatarCreationUsage"]
+        2 DUPTABLE                         R7 K9 [{"user_id", "job_id", "place_id", "universe_id", "output_asset_ids", "reference_image_asset_ids", "job_config", "request_source"}]
+        3 GETUPVAL                         R9 1
+        4 NAMECALL                         R9 R9 K10 ["GetUserId"]
+        6 CALL                             R9 1 -1
+        7 FASTCALL                         TOSTRING ; [+2]
+        8 GETIMPORT                        R8 K12 [tostring]
+       10 CALL                             R8 -1 1
+       11 SETTABLEKS                       R8 R7 K1 ["user_id"]
+       13 SETTABLEKS                       R1 R7 K2 ["job_id"]
+       15 GETIMPORT                        R9 K14 [game]
+       17 GETTABLEKS                       R9 R9 K15 ["PlaceId"]
+       19 FASTCALL1                        TOSTRING R9 ; [+2]
+       20 GETIMPORT                        R8 K12 [tostring]
+       22 CALL                             R8 1 1
+       23 SETTABLEKS                       R8 R7 K3 ["place_id"]
+       25 GETIMPORT                        R9 K14 [game]
+       27 GETTABLEKS                       R9 R9 K16 ["GameId"]
+       29 FASTCALL1                        TOSTRING R9 ; [+2]
+       30 GETIMPORT                        R8 K12 [tostring]
+       32 CALL                             R8 1 1
+       33 SETTABLEKS                       R8 R7 K4 ["universe_id"]
+       35 GETIMPORT                        R8 K19 [table.concat]
+       37 MOVE                             R9 R2
+       38 LOADK                            R10 K20 [","]
+       39 CALL                             R8 2 1
+       40 SETTABLEKS                       R8 R7 K5 ["output_asset_ids"]
+       42 GETUPVAL                         R9 2
+       43 CALL                             R9 0 1
+       44 JUMPIFNOT                        R9 ; [+6]
+       45 GETIMPORT                        R8 K19 [table.concat]
+       47 MOVE                             R9 R4
+       48 LOADK                            R10 K20 [","]
+       49 CALL                             R8 2 1
+       50 JUMP                             ; [+1]
+       51 LOADNIL                          R8
+       52 SETTABLEKS                       R8 R7 K6 ["reference_image_asset_ids"]
+       54 GETUPVAL                         R8 3
+       55 MOVE                             R10 R3
+       56 NAMECALL                         R8 R8 K21 ["JSONEncode"]
+       58 CALL                             R8 2 1
+       59 SETTABLEKS                       R8 R7 K7 ["job_config"]
+       61 GETUPVAL                         R9 4
+       62 CALL                             R9 0 1
+       63 JUMPIFNOT                        R9 ; [+2]
+       64 LOADK                            R8 K22 ["AvatarCompatibilityPreviewer"]
+       65 JUMP                             ; [+1]
+       66 LOADNIL                          R8
+       67 SETTABLEKS                       R8 R7 K8 ["request_source"]
+       69 CALL                             R5 2 0
+       70 RETURN                           R0 0
+
+PROTO_31:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["SetStage"]
         2 DUPTABLE                         R4 K2 [{"stageKey"}]
@@ -462,13 +535,13 @@ PROTO_30:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_31:
+PROTO_32:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["TestInExperience"]
         2 CALL                             R0 1 0
         3 RETURN                           R0 0
 
-PROTO_32:
+PROTO_33:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["UnequipItem"]
         2 GETUPVAL                         R4 1
@@ -477,7 +550,7 @@ PROTO_32:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_33:
+PROTO_34:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["AutoSetupPassedValidation"]
         2 LOADNIL                          R3
@@ -485,7 +558,7 @@ PROTO_33:
         5 CALL                             R0 3 0
         6 RETURN                           R0 0
 
-PROTO_34:
+PROTO_35:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["AutoSetupFailedValidation"]
         2 LOADNIL                          R3
@@ -493,7 +566,7 @@ PROTO_34:
         5 CALL                             R0 3 0
         6 RETURN                           R0 0
 
-PROTO_35:
+PROTO_36:
         0 GETUPVAL                         R2 0
         1 LOADK                            R4 K0 ["AutoSetupValidationDuration"]
         2 MOVE                             R5 R1
@@ -501,7 +574,7 @@ PROTO_35:
         5 CALL                             R2 3 0
         6 RETURN                           R0 0
 
-PROTO_36:
+PROTO_37:
         0 GETUPVAL                         R2 0
         1 LOADK                            R4 K0 ["AutoSetupValidationErrorCount"]
         2 MOVE                             R5 R1
@@ -509,7 +582,7 @@ PROTO_36:
         5 CALL                             R2 3 0
         6 RETURN                           R0 0
 
-PROTO_37:
+PROTO_38:
         0 DUPTABLE                         R3 K2 [{"inputAssetId", "errorText"}]
         1 SETTABLEKS                       R1 R3 K0 ["inputAssetId"]
         3 SETTABLEKS                       R2 R3 K1 ["errorText"]
@@ -520,13 +593,6 @@ PROTO_37:
         9 NAMECALL                         R4 R4 K4 ["ReportInfluxSeries"]
        11 CALL                             R4 4 0
        12 RETURN                           R0 0
-
-PROTO_38:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["LogCounter"]
-        4 CALL                             R0 2 0
-        5 RETURN                           R0 0
 
 PROTO_39:
         0 GETUPVAL                         R0 0
@@ -599,6 +665,13 @@ PROTO_48:
         5 RETURN                           R0 0
 
 PROTO_49:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 NAMECALL                         R0 R0 K0 ["LogCounter"]
+        4 CALL                             R0 2 0
+        5 RETURN                           R0 0
+
+PROTO_50:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
@@ -625,211 +698,163 @@ PROTO_49:
        27 CAPTURE                          VAL R1
        28 SETTABLEKS                       R6 R5 K3 ["autoSetupRequested"]
        30 NEWCLOSURE                       R6 P8
-       31 CAPTURE                          VAL R1
-       32 SETTABLEKS                       R6 R5 K4 ["autoSetupOptions"]
-       34 NEWCLOSURE                       R6 P9
-       35 CAPTURE                          VAL R1
-       36 CAPTURE                          UPVAL U2
-       37 CAPTURE                          UPVAL U4
-       38 SETTABLEKS                       R6 R5 K5 ["autoSetupCancelled"]
-       40 NEWCLOSURE                       R6 P10
-       41 CAPTURE                          VAL R1
-       42 SETTABLEKS                       R6 R5 K6 ["autoSetupClothingOnlyFinish"]
-       44 NEWCLOSURE                       R6 P11
+       31 CAPTURE                          UPVAL U4
+       32 CAPTURE                          VAL R1
+       33 CAPTURE                          UPVAL U0
+       34 CAPTURE                          UPVAL U5
+       35 SETTABLEKS                       R6 R5 K4 ["autoSetupOptions"]
+       37 NEWCLOSURE                       R6 P9
+       38 CAPTURE                          VAL R1
+       39 CAPTURE                          UPVAL U2
+       40 CAPTURE                          UPVAL U6
+       41 SETTABLEKS                       R6 R5 K5 ["autoSetupCancelled"]
+       43 NEWCLOSURE                       R6 P10
+       44 CAPTURE                          UPVAL U4
        45 CAPTURE                          VAL R1
-       46 CAPTURE                          UPVAL U2
+       46 CAPTURE                          UPVAL U0
        47 CAPTURE                          UPVAL U5
-       48 SETTABLEKS                       R6 R5 K7 ["autoSetupFinish"]
-       50 NEWCLOSURE                       R6 P12
+       48 SETTABLEKS                       R6 R5 K6 ["autoSetupClothingOnlyFinish"]
+       50 NEWCLOSURE                       R6 P11
        51 CAPTURE                          VAL R1
-       52 CAPTURE                          UPVAL U6
-       53 SETTABLEKS                       R6 R5 K8 ["autoSetupAssetsGenerated"]
-       55 NEWCLOSURE                       R6 P13
-       56 CAPTURE                          VAL R1
-       57 SETTABLEKS                       R6 R5 K9 ["bundlesMetadataError"]
-       59 NEWCLOSURE                       R6 P14
-       60 CAPTURE                          VAL R1
-       61 SETTABLEKS                       R6 R5 K10 ["changedLayers"]
-       63 NEWCLOSURE                       R6 P15
-       64 CAPTURE                          VAL R1
-       65 CAPTURE                          UPVAL U7
-       66 CAPTURE                          UPVAL U2
-       67 CAPTURE                          UPVAL U8
-       68 SETTABLEKS                       R6 R5 K11 ["equipItem"]
-       70 NEWCLOSURE                       R6 P16
-       71 CAPTURE                          VAL R1
-       72 SETTABLEKS                       R6 R5 K12 ["openAutoSetupScreen"]
-       74 NEWCLOSURE                       R6 P17
-       75 CAPTURE                          VAL R1
-       76 SETTABLEKS                       R6 R5 K13 ["openAutoSetupOptions"]
-       78 NEWCLOSURE                       R6 P18
-       79 CAPTURE                          VAL R1
-       80 SETTABLEKS                       R6 R5 K14 ["openEditingTool"]
-       82 NEWCLOSURE                       R6 P19
-       83 CAPTURE                          VAL R1
-       84 SETTABLEKS                       R6 R5 K15 ["openPalette"]
-       86 NEWCLOSURE                       R6 P20
-       87 CAPTURE                          VAL R1
-       88 SETTABLEKS                       R6 R5 K16 ["openPlugin"]
-       90 NEWCLOSURE                       R6 P21
-       91 CAPTURE                          VAL R1
-       92 SETTABLEKS                       R6 R5 K17 ["openTab"]
-       94 NEWCLOSURE                       R6 P22
-       95 CAPTURE                          VAL R1
-       96 CAPTURE                          UPVAL U2
-       97 CAPTURE                          UPVAL U9
-       98 SETTABLEKS                       R6 R5 K18 ["publish"]
-      100 NEWCLOSURE                       R6 P23
+       52 CAPTURE                          UPVAL U2
+       53 CAPTURE                          UPVAL U7
+       54 SETTABLEKS                       R6 R5 K7 ["autoSetupFinish"]
+       56 NEWCLOSURE                       R6 P12
+       57 CAPTURE                          VAL R1
+       58 CAPTURE                          UPVAL U8
+       59 SETTABLEKS                       R6 R5 K8 ["autoSetupAssetsGenerated"]
+       61 NEWCLOSURE                       R6 P13
+       62 CAPTURE                          VAL R1
+       63 SETTABLEKS                       R6 R5 K9 ["bundlesMetadataError"]
+       65 NEWCLOSURE                       R6 P14
+       66 CAPTURE                          VAL R1
+       67 SETTABLEKS                       R6 R5 K10 ["changedLayers"]
+       69 NEWCLOSURE                       R6 P15
+       70 CAPTURE                          VAL R1
+       71 CAPTURE                          UPVAL U9
+       72 CAPTURE                          UPVAL U2
+       73 CAPTURE                          UPVAL U10
+       74 SETTABLEKS                       R6 R5 K11 ["equipItem"]
+       76 NEWCLOSURE                       R6 P16
+       77 CAPTURE                          VAL R1
+       78 SETTABLEKS                       R6 R5 K12 ["openAutoSetupScreen"]
+       80 NEWCLOSURE                       R6 P17
+       81 CAPTURE                          VAL R1
+       82 SETTABLEKS                       R6 R5 K13 ["openAutoSetupOptions"]
+       84 NEWCLOSURE                       R6 P18
+       85 CAPTURE                          VAL R1
+       86 SETTABLEKS                       R6 R5 K14 ["openEditingTool"]
+       88 NEWCLOSURE                       R6 P19
+       89 CAPTURE                          VAL R1
+       90 SETTABLEKS                       R6 R5 K15 ["openPalette"]
+       92 NEWCLOSURE                       R6 P20
+       93 CAPTURE                          VAL R1
+       94 SETTABLEKS                       R6 R5 K16 ["openPlugin"]
+       96 NEWCLOSURE                       R6 P21
+       97 CAPTURE                          VAL R1
+       98 SETTABLEKS                       R6 R5 K17 ["openTab"]
+      100 NEWCLOSURE                       R6 P22
       101 CAPTURE                          VAL R1
-      102 SETTABLEKS                       R6 R5 K19 ["selectionChanged"]
-      104 NEWCLOSURE                       R6 P24
-      105 CAPTURE                          VAL R1
-      106 SETTABLEKS                       R6 R5 K20 ["selectScreenChoice"]
-      108 NEWCLOSURE                       R6 P25
-      109 CAPTURE                          VAL R1
-      110 CAPTURE                          UPVAL U10
-      111 CAPTURE                          UPVAL U0
-      112 SETTABLEKS                       R6 R5 K21 ["sendAutoSetupSurvey"]
-      114 NEWCLOSURE                       R6 P26
+      102 CAPTURE                          UPVAL U2
+      103 CAPTURE                          UPVAL U11
+      104 SETTABLEKS                       R6 R5 K18 ["publish"]
+      106 NEWCLOSURE                       R6 P23
+      107 CAPTURE                          VAL R1
+      108 SETTABLEKS                       R6 R5 K19 ["selectionChanged"]
+      110 NEWCLOSURE                       R6 P24
+      111 CAPTURE                          VAL R1
+      112 SETTABLEKS                       R6 R5 K20 ["selectScreenChoice"]
+      114 NEWCLOSURE                       R6 P25
       115 CAPTURE                          VAL R1
-      116 CAPTURE                          UPVAL U10
-      117 SETTABLEKS                       R6 R5 K22 ["sendAvatarCreationFeedback"]
-      119 NEWCLOSURE                       R6 P27
-      120 CAPTURE                          VAL R1
-      121 CAPTURE                          UPVAL U10
-      122 SETTABLEKS                       R6 R5 K23 ["sendAvatarCreationFailure"]
-      124 NEWCLOSURE                       R6 P28
-      125 CAPTURE                          VAL R1
-      126 CAPTURE                          UPVAL U10
-      127 CAPTURE                          UPVAL U11
-      128 CAPTURE                          UPVAL U12
-      129 SETTABLEKS                       R6 R5 K24 ["sendAvatarCreationUsage"]
-      131 NEWCLOSURE                       R6 P29
-      132 CAPTURE                          VAL R1
-      133 SETTABLEKS                       R6 R5 K25 ["setStage"]
-      135 NEWCLOSURE                       R6 P30
-      136 CAPTURE                          VAL R1
-      137 SETTABLEKS                       R6 R5 K26 ["testInExperience"]
-      139 NEWCLOSURE                       R6 P31
-      140 CAPTURE                          VAL R1
-      141 CAPTURE                          UPVAL U7
-      142 SETTABLEKS                       R6 R5 K27 ["unequipItem"]
-      144 NEWCLOSURE                       R6 P32
-      145 CAPTURE                          VAL R0
-      146 SETTABLEKS                       R6 R5 K28 ["autoSetupPassedValidation"]
-      148 NEWCLOSURE                       R6 P33
-      149 CAPTURE                          VAL R0
-      150 SETTABLEKS                       R6 R5 K29 ["autoSetupFailedValidation"]
-      152 NEWCLOSURE                       R6 P34
-      153 CAPTURE                          VAL R0
-      154 SETTABLEKS                       R6 R5 K30 ["autoSetupValidationDuration"]
-      156 NEWCLOSURE                       R6 P35
-      157 CAPTURE                          VAL R0
-      158 SETTABLEKS                       R6 R5 K31 ["autoSetupValidationErrorCount"]
-      160 NEWCLOSURE                       R6 P36
-      161 CAPTURE                          VAL R0
-      162 CAPTURE                          UPVAL U1
-      163 SETTABLEKS                       R6 R5 K32 ["autoSetupValidationError"]
-      165 GETUPVAL                         R7 13
-      166 CALL                             R7 0 1
-      167 JUMPIFNOT                        R7 ; [+4]
-      168 DUPCLOSURE                       R6 K33 [PROTO_38]
-      169 CAPTURE                          UPVAL U2
-      170 CAPTURE                          UPVAL U14
-      171 JUMP                             ; [+1]
-      172 LOADNIL                          R6
-      173 SETTABLEKS                       R6 R5 K34 ["marketplaceGetItemsError"]
-      175 GETUPVAL                         R7 13
-      176 CALL                             R7 0 1
-      177 JUMPIFNOT                        R7 ; [+4]
-      178 DUPCLOSURE                       R6 K35 [PROTO_39]
-      179 CAPTURE                          UPVAL U2
-      180 CAPTURE                          UPVAL U15
-      181 JUMP                             ; [+1]
-      182 LOADNIL                          R6
-      183 SETTABLEKS                       R6 R5 K36 ["marketplaceItemsAddedToPlugin"]
-      185 GETUPVAL                         R7 13
-      186 CALL                             R7 0 1
-      187 JUMPIFNOT                        R7 ; [+4]
-      188 DUPCLOSURE                       R6 K37 [PROTO_40]
-      189 CAPTURE                          UPVAL U2
-      190 CAPTURE                          UPVAL U16
-      191 JUMP                             ; [+1]
-      192 LOADNIL                          R6
-      193 SETTABLEKS                       R6 R5 K38 ["marketplaceLookAccessFailure"]
-      195 GETUPVAL                         R7 13
-      196 CALL                             R7 0 1
-      197 JUMPIFNOT                        R7 ; [+4]
-      198 DUPCLOSURE                       R6 K39 [PROTO_41]
-      199 CAPTURE                          UPVAL U2
-      200 CAPTURE                          UPVAL U17
-      201 JUMP                             ; [+1]
-      202 LOADNIL                          R6
-      203 SETTABLEKS                       R6 R5 K40 ["marketplaceManageableGroupsFailure"]
-      205 GETUPVAL                         R7 13
-      206 CALL                             R7 0 1
-      207 JUMPIFNOT                        R7 ; [+4]
-      208 DUPCLOSURE                       R6 K41 [PROTO_42]
-      209 CAPTURE                          UPVAL U2
-      210 CAPTURE                          UPVAL U18
-      211 JUMP                             ; [+1]
-      212 LOADNIL                          R6
-      213 SETTABLEKS                       R6 R5 K42 ["marketplaceLookPreviewSuccess"]
-      215 GETUPVAL                         R7 13
-      216 CALL                             R7 0 1
-      217 JUMPIFNOT                        R7 ; [+4]
-      218 DUPCLOSURE                       R6 K43 [PROTO_43]
-      219 CAPTURE                          UPVAL U2
-      220 CAPTURE                          UPVAL U19
-      221 JUMP                             ; [+1]
-      222 LOADNIL                          R6
-      223 SETTABLEKS                       R6 R5 K44 ["marketplaceLookValidationSuccess"]
-      225 GETUPVAL                         R7 13
-      226 CALL                             R7 0 1
-      227 JUMPIFNOT                        R7 ; [+4]
-      228 DUPCLOSURE                       R6 K45 [PROTO_44]
-      229 CAPTURE                          UPVAL U2
-      230 CAPTURE                          UPVAL U20
-      231 JUMP                             ; [+1]
-      232 LOADNIL                          R6
-      233 SETTABLEKS                       R6 R5 K46 ["marketplaceLookCreationSuccess"]
-      235 GETUPVAL                         R7 13
-      236 CALL                             R7 0 1
-      237 JUMPIFNOT                        R7 ; [+4]
-      238 DUPCLOSURE                       R6 K47 [PROTO_45]
-      239 CAPTURE                          UPVAL U2
-      240 CAPTURE                          UPVAL U21
-      241 JUMP                             ; [+1]
-      242 LOADNIL                          R6
-      243 SETTABLEKS                       R6 R5 K48 ["marketplaceLookPreviewError"]
-      245 GETUPVAL                         R7 13
-      246 CALL                             R7 0 1
-      247 JUMPIFNOT                        R7 ; [+4]
-      248 DUPCLOSURE                       R6 K49 [PROTO_46]
-      249 CAPTURE                          UPVAL U2
-      250 CAPTURE                          UPVAL U22
-      251 JUMP                             ; [+1]
-      252 LOADNIL                          R6
-      253 SETTABLEKS                       R6 R5 K50 ["marketplaceLookValidationError"]
-      255 GETUPVAL                         R7 13
-      256 CALL                             R7 0 1
-      257 JUMPIFNOT                        R7 ; [+4]
-      258 DUPCLOSURE                       R6 K51 [PROTO_47]
-      259 CAPTURE                          UPVAL U2
-      260 CAPTURE                          UPVAL U23
-      261 JUMP                             ; [+1]
-      262 LOADNIL                          R6
-      263 SETTABLEKS                       R6 R5 K52 ["marketplaceLookCreationError"]
-      265 GETUPVAL                         R7 13
-      266 CALL                             R7 0 1
-      267 JUMPIFNOT                        R7 ; [+4]
-      268 DUPCLOSURE                       R6 K53 [PROTO_48]
-      269 CAPTURE                          UPVAL U2
-      270 CAPTURE                          UPVAL U24
-      271 JUMP                             ; [+1]
-      272 LOADNIL                          R6
-      273 SETTABLEKS                       R6 R5 K54 ["marketplaceLookCreatorHubLink"]
-      275 RETURN                           R5 1
+      116 CAPTURE                          UPVAL U12
+      117 CAPTURE                          UPVAL U0
+      118 SETTABLEKS                       R6 R5 K21 ["sendAutoSetupSurvey"]
+      120 NEWCLOSURE                       R6 P26
+      121 CAPTURE                          VAL R1
+      122 CAPTURE                          UPVAL U12
+      123 SETTABLEKS                       R6 R5 K22 ["sendAvatarCreationFeedback"]
+      125 NEWCLOSURE                       R6 P27
+      126 CAPTURE                          VAL R1
+      127 CAPTURE                          UPVAL U12
+      128 SETTABLEKS                       R6 R5 K23 ["sendAvatarCreationFailure"]
+      130 NEWCLOSURE                       R6 P28
+      131 CAPTURE                          VAL R1
+      132 CAPTURE                          UPVAL U12
+      133 CAPTURE                          UPVAL U13
+      134 CAPTURE                          UPVAL U14
+      135 CAPTURE                          UPVAL U15
+      136 SETTABLEKS                       R6 R5 K24 ["sendAvatarCreationUsage"]
+      138 NEWCLOSURE                       R6 P29
+      139 CAPTURE                          VAL R1
+      140 SETTABLEKS                       R6 R5 K25 ["setStage"]
+      142 NEWCLOSURE                       R6 P30
+      143 CAPTURE                          VAL R1
+      144 SETTABLEKS                       R6 R5 K26 ["testInExperience"]
+      146 NEWCLOSURE                       R6 P31
+      147 CAPTURE                          VAL R1
+      148 CAPTURE                          UPVAL U9
+      149 SETTABLEKS                       R6 R5 K27 ["unequipItem"]
+      151 NEWCLOSURE                       R6 P32
+      152 CAPTURE                          VAL R0
+      153 SETTABLEKS                       R6 R5 K28 ["autoSetupPassedValidation"]
+      155 NEWCLOSURE                       R6 P33
+      156 CAPTURE                          VAL R0
+      157 SETTABLEKS                       R6 R5 K29 ["autoSetupFailedValidation"]
+      159 NEWCLOSURE                       R6 P34
+      160 CAPTURE                          VAL R0
+      161 SETTABLEKS                       R6 R5 K30 ["autoSetupValidationDuration"]
+      163 NEWCLOSURE                       R6 P35
+      164 CAPTURE                          VAL R0
+      165 SETTABLEKS                       R6 R5 K31 ["autoSetupValidationErrorCount"]
+      167 NEWCLOSURE                       R6 P36
+      168 CAPTURE                          VAL R0
+      169 CAPTURE                          UPVAL U1
+      170 SETTABLEKS                       R6 R5 K32 ["autoSetupValidationError"]
+      172 DUPCLOSURE                       R6 K33 [PROTO_39]
+      173 CAPTURE                          UPVAL U2
+      174 CAPTURE                          UPVAL U16
+      175 SETTABLEKS                       R6 R5 K34 ["marketplaceGetItemsError"]
+      177 DUPCLOSURE                       R6 K35 [PROTO_40]
+      178 CAPTURE                          UPVAL U2
+      179 CAPTURE                          UPVAL U17
+      180 SETTABLEKS                       R6 R5 K36 ["marketplaceItemsAddedToPlugin"]
+      182 DUPCLOSURE                       R6 K37 [PROTO_41]
+      183 CAPTURE                          UPVAL U2
+      184 CAPTURE                          UPVAL U18
+      185 SETTABLEKS                       R6 R5 K38 ["marketplaceLookAccessFailure"]
+      187 DUPCLOSURE                       R6 K39 [PROTO_42]
+      188 CAPTURE                          UPVAL U2
+      189 CAPTURE                          UPVAL U19
+      190 SETTABLEKS                       R6 R5 K40 ["marketplaceManageableGroupsFailure"]
+      192 DUPCLOSURE                       R6 K41 [PROTO_43]
+      193 CAPTURE                          UPVAL U2
+      194 CAPTURE                          UPVAL U20
+      195 SETTABLEKS                       R6 R5 K42 ["marketplaceLookPreviewSuccess"]
+      197 DUPCLOSURE                       R6 K43 [PROTO_44]
+      198 CAPTURE                          UPVAL U2
+      199 CAPTURE                          UPVAL U21
+      200 SETTABLEKS                       R6 R5 K44 ["marketplaceLookValidationSuccess"]
+      202 DUPCLOSURE                       R6 K45 [PROTO_45]
+      203 CAPTURE                          UPVAL U2
+      204 CAPTURE                          UPVAL U22
+      205 SETTABLEKS                       R6 R5 K46 ["marketplaceLookCreationSuccess"]
+      207 DUPCLOSURE                       R6 K47 [PROTO_46]
+      208 CAPTURE                          UPVAL U2
+      209 CAPTURE                          UPVAL U23
+      210 SETTABLEKS                       R6 R5 K48 ["marketplaceLookPreviewError"]
+      212 DUPCLOSURE                       R6 K49 [PROTO_47]
+      213 CAPTURE                          UPVAL U2
+      214 CAPTURE                          UPVAL U24
+      215 SETTABLEKS                       R6 R5 K50 ["marketplaceLookValidationError"]
+      217 DUPCLOSURE                       R6 K51 [PROTO_48]
+      218 CAPTURE                          UPVAL U2
+      219 CAPTURE                          UPVAL U25
+      220 SETTABLEKS                       R6 R5 K52 ["marketplaceLookCreationError"]
+      222 DUPCLOSURE                       R6 K53 [PROTO_49]
+      223 CAPTURE                          UPVAL U2
+      224 CAPTURE                          UPVAL U26
+      225 SETTABLEKS                       R6 R5 K54 ["marketplaceLookCreatorHubLink"]
+      227 RETURN                           R5 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -865,219 +890,233 @@ MAIN:
        48 GETIMPORT                        R7 K10 [require]
        50 GETTABLEKS                       R8 R0 K13 ["Src"]
        52 GETTABLEKS                       R8 R8 K17 ["Flags"]
-       54 GETTABLEKS                       R8 R8 K18 ["getFFlagAvatarAutosetupJobIdTelemetry"]
+       54 GETTABLEKS                       R8 R8 K18 ["getEngineFeatureAvatarAutosetupNonHumanoidRiggingOption"]
        56 CALL                             R7 1 1
        57 GETIMPORT                        R8 K10 [require]
        59 GETTABLEKS                       R9 R0 K13 ["Src"]
        61 GETTABLEKS                       R9 R9 K17 ["Flags"]
-       63 GETTABLEKS                       R9 R9 K19 ["getFFlagAvatarPreviewerAvatarCreationUsageRequestSource"]
+       63 GETTABLEKS                       R9 R9 K19 ["getFFlagAvatarAutosetupJobIdTelemetry"]
        65 CALL                             R8 1 1
        66 GETIMPORT                        R9 K10 [require]
        68 GETTABLEKS                       R10 R0 K13 ["Src"]
        70 GETTABLEKS                       R10 R10 K17 ["Flags"]
-       72 GETTABLEKS                       R10 R10 K20 ["getFFlagAvatarPreviewerLookComposer"]
+       72 GETTABLEKS                       R10 R10 K20 ["getFFlagAvatarPreviewerAvatarCreationReferenceImage"]
        74 CALL                             R9 1 1
-       75 DUPTABLE                         R10 K29 [{["eventName"] = "SBT_AvatarAutoSetupSucceeded", ["lastUpdated"], ["description"] = "Avatar auto setup succeeded.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
-       76 NEWTABLE                         R11 0 3
-       78 LOADN                            R12 2024
-       79 LOADN                            R13 11
-       80 LOADN                            R14 21
-       81 SETLIST                          R11 R12 3 [1]
-       83 SETTABLEKS                       R11 R10 K23 ["lastUpdated"]
-       85 NEWTABLE                         R11 0 1
-       87 LOADK                            R12 K30 ["RobloxTelemetryCounter"]
-       88 SETLIST                          R11 R12 1 [1]
-       90 SETTABLEKS                       R11 R10 K28 ["backends"]
-       92 DUPTABLE                         R11 K33 [{["eventName"] = "SBT_AvatarAutoSetupFailed", ["lastUpdated"], ["description"] = "Avatar auto setup failed.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
-       93 NEWTABLE                         R12 0 3
-       95 LOADN                            R13 2025
-       96 LOADN                            R14 2
-       97 LOADN                            R15 13
-       98 SETLIST                          R12 R13 3 [1]
-      100 SETTABLEKS                       R12 R11 K23 ["lastUpdated"]
-      102 NEWTABLE                         R12 0 1
-      104 LOADK                            R13 K30 ["RobloxTelemetryCounter"]
-      105 SETLIST                          R12 R13 1 [1]
-      107 SETTABLEKS                       R12 R11 K28 ["backends"]
-      109 DUPTABLE                         R12 K36 [{["eventName"] = "SBT_AvatarAutoSetupCanceled", ["lastUpdated"], ["description"] = "Avatar auto setup canceled.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
-      110 NEWTABLE                         R13 0 3
-      112 LOADN                            R14 2025
-      113 LOADN                            R15 2
-      114 LOADN                            R16 13
-      115 SETLIST                          R13 R14 3 [1]
-      117 SETTABLEKS                       R13 R12 K23 ["lastUpdated"]
-      119 NEWTABLE                         R13 0 1
-      121 LOADK                            R14 K30 ["RobloxTelemetryCounter"]
-      122 SETLIST                          R13 R14 1 [1]
-      124 SETTABLEKS                       R13 R12 K28 ["backends"]
-      126 DUPTABLE                         R13 K39 [{["eventName"] = "SBT_AvatarPreviewerItemEquipped", ["lastUpdated"], ["description"] = "Avatar previewer equipped an avatar item for testing.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
-      127 NEWTABLE                         R14 0 3
-      129 LOADN                            R15 2024
-      130 LOADN                            R16 11
-      131 LOADN                            R17 21
-      132 SETLIST                          R14 R15 3 [1]
-      134 SETTABLEKS                       R14 R13 K23 ["lastUpdated"]
-      136 NEWTABLE                         R14 0 1
-      138 LOADK                            R15 K30 ["RobloxTelemetryCounter"]
-      139 SETLIST                          R14 R15 1 [1]
-      141 SETTABLEKS                       R14 R13 K28 ["backends"]
-      143 DUPTABLE                         R14 K42 [{["eventName"] = "SBT_AvatarPreviewerPublished", ["lastUpdated"], ["description"] = "Avatar previewer published an asset to the marketplace.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
-      144 NEWTABLE                         R15 0 3
-      146 LOADN                            R16 2024
-      147 LOADN                            R17 11
-      148 LOADN                            R18 21
-      149 SETLIST                          R15 R16 3 [1]
-      151 SETTABLEKS                       R15 R14 K23 ["lastUpdated"]
-      153 NEWTABLE                         R15 0 1
-      155 LOADK                            R16 K30 ["RobloxTelemetryCounter"]
-      156 SETLIST                          R15 R16 1 [1]
-      158 SETTABLEKS                       R15 R14 K28 ["backends"]
-      160 DUPTABLE                         R15 K46 [{["eventName"] = "MKTUJ_LookComposerGetItemsError", ["lastUpdated"], ["description"] = "getMarketplaceItems returned >= 1 error.", ["links"] = "", ["backends"]}]
-      161 NEWTABLE                         R16 0 3
-      163 LOADN                            R17 2026
-      164 LOADN                            R18 3
-      165 LOADN                            R19 10
-      166 SETLIST                          R16 R17 3 [1]
-      168 SETTABLEKS                       R16 R15 K23 ["lastUpdated"]
-      170 NEWTABLE                         R16 0 1
-      172 LOADK                            R17 K30 ["RobloxTelemetryCounter"]
-      173 SETLIST                          R16 R17 1 [1]
-      175 SETTABLEKS                       R16 R15 K28 ["backends"]
-      177 DUPTABLE                         R16 K49 [{["eventName"] = "MKTUJ_LookComposerItemsAddedToPlugin", ["lastUpdated"], ["description"] = "Marketplace items imported into auto setup plugin.", ["links"] = "", ["backends"]}]
-      178 NEWTABLE                         R17 0 3
-      180 LOADN                            R18 2026
-      181 LOADN                            R19 3
-      182 LOADN                            R20 10
-      183 SETLIST                          R17 R18 3 [1]
-      185 SETTABLEKS                       R17 R16 K23 ["lastUpdated"]
-      187 NEWTABLE                         R17 0 1
-      189 LOADK                            R18 K30 ["RobloxTelemetryCounter"]
-      190 SETLIST                          R17 R18 1 [1]
-      192 SETTABLEKS                       R17 R16 K28 ["backends"]
-      194 DUPTABLE                         R17 K52 [{["eventName"] = "MKTUJ_LookComposerFeatureAccessFailure", ["lastUpdated"], ["description"] = "Marketplace look feature access failure.", ["links"] = "", ["backends"]}]
-      195 NEWTABLE                         R18 0 3
-      197 LOADN                            R19 2026
-      198 LOADN                            R20 3
-      199 LOADN                            R21 10
-      200 SETLIST                          R18 R19 3 [1]
-      202 SETTABLEKS                       R18 R17 K23 ["lastUpdated"]
-      204 NEWTABLE                         R18 0 1
-      206 LOADK                            R19 K30 ["RobloxTelemetryCounter"]
-      207 SETLIST                          R18 R19 1 [1]
-      209 SETTABLEKS                       R18 R17 K28 ["backends"]
-      211 DUPTABLE                         R18 K55 [{["eventName"] = "MKTUJ_LookComposerManageableGroupsFailure", ["lastUpdated"], ["description"] = "Marketplace manageable groups failure.", ["links"] = "", ["backends"]}]
-      212 NEWTABLE                         R19 0 3
-      214 LOADN                            R20 2026
-      215 LOADN                            R21 3
-      216 LOADN                            R22 10
-      217 SETLIST                          R19 R20 3 [1]
-      219 SETTABLEKS                       R19 R18 K23 ["lastUpdated"]
-      221 NEWTABLE                         R19 0 1
-      223 LOADK                            R20 K30 ["RobloxTelemetryCounter"]
-      224 SETLIST                          R19 R20 1 [1]
-      226 SETTABLEKS                       R19 R18 K28 ["backends"]
-      228 DUPTABLE                         R19 K58 [{["eventName"] = "MKTUJ_LookComposerPreviewSuccess", ["lastUpdated"], ["description"] = "Marketplace look composer dialog preview success.", ["links"] = "", ["backends"]}]
-      229 NEWTABLE                         R20 0 3
-      231 LOADN                            R21 2026
-      232 LOADN                            R22 3
-      233 LOADN                            R23 10
-      234 SETLIST                          R20 R21 3 [1]
-      236 SETTABLEKS                       R20 R19 K23 ["lastUpdated"]
-      238 NEWTABLE                         R20 0 1
-      240 LOADK                            R21 K30 ["RobloxTelemetryCounter"]
-      241 SETLIST                          R20 R21 1 [1]
-      243 SETTABLEKS                       R20 R19 K28 ["backends"]
-      245 DUPTABLE                         R20 K61 [{["eventName"] = "MKTUJ_LookComposerValidationSuccess", ["lastUpdated"], ["description"] = "Marketplace look composer dialog validation success.", ["links"] = "", ["backends"]}]
-      246 NEWTABLE                         R21 0 3
-      248 LOADN                            R22 2026
-      249 LOADN                            R23 3
-      250 LOADN                            R24 10
-      251 SETLIST                          R21 R22 3 [1]
-      253 SETTABLEKS                       R21 R20 K23 ["lastUpdated"]
-      255 NEWTABLE                         R21 0 1
-      257 LOADK                            R22 K30 ["RobloxTelemetryCounter"]
-      258 SETLIST                          R21 R22 1 [1]
-      260 SETTABLEKS                       R21 R20 K28 ["backends"]
-      262 DUPTABLE                         R21 K64 [{["eventName"] = "MKTUJ_LookComposerCreationSuccess", ["lastUpdated"], ["description"] = "Marketplace look composer dialog creation success.", ["links"] = "", ["backends"]}]
-      263 NEWTABLE                         R22 0 3
-      265 LOADN                            R23 2026
-      266 LOADN                            R24 3
-      267 LOADN                            R25 10
-      268 SETLIST                          R22 R23 3 [1]
-      270 SETTABLEKS                       R22 R21 K23 ["lastUpdated"]
-      272 NEWTABLE                         R22 0 1
-      274 LOADK                            R23 K30 ["RobloxTelemetryCounter"]
-      275 SETLIST                          R22 R23 1 [1]
-      277 SETTABLEKS                       R22 R21 K28 ["backends"]
-      279 DUPTABLE                         R22 K67 [{["eventName"] = "MKTUJ_LookComposerPreviewError", ["lastUpdated"], ["description"] = "Marketplace look composer dialog preview error.", ["links"] = "", ["backends"]}]
-      280 NEWTABLE                         R23 0 3
-      282 LOADN                            R24 2026
-      283 LOADN                            R25 3
-      284 LOADN                            R26 10
-      285 SETLIST                          R23 R24 3 [1]
-      287 SETTABLEKS                       R23 R22 K23 ["lastUpdated"]
-      289 NEWTABLE                         R23 0 1
-      291 LOADK                            R24 K30 ["RobloxTelemetryCounter"]
-      292 SETLIST                          R23 R24 1 [1]
-      294 SETTABLEKS                       R23 R22 K28 ["backends"]
-      296 DUPTABLE                         R23 K70 [{["eventName"] = "MKTUJ_LookComposerValidationError", ["lastUpdated"], ["description"] = "Marketplace look composer dialog validation error.", ["links"] = "", ["backends"]}]
-      297 NEWTABLE                         R24 0 3
-      299 LOADN                            R25 2026
-      300 LOADN                            R26 3
-      301 LOADN                            R27 10
-      302 SETLIST                          R24 R25 3 [1]
-      304 SETTABLEKS                       R24 R23 K23 ["lastUpdated"]
-      306 NEWTABLE                         R24 0 1
-      308 LOADK                            R25 K30 ["RobloxTelemetryCounter"]
-      309 SETLIST                          R24 R25 1 [1]
-      311 SETTABLEKS                       R24 R23 K28 ["backends"]
-      313 DUPTABLE                         R24 K73 [{["eventName"] = "MKTUJ_LookComposerCreationError", ["lastUpdated"], ["description"] = "Marketplace look composer dialog creation error.", ["links"] = "", ["backends"]}]
-      314 NEWTABLE                         R25 0 3
-      316 LOADN                            R26 2026
-      317 LOADN                            R27 3
-      318 LOADN                            R28 10
-      319 SETLIST                          R25 R26 3 [1]
-      321 SETTABLEKS                       R25 R24 K23 ["lastUpdated"]
-      323 NEWTABLE                         R25 0 1
-      325 LOADK                            R26 K30 ["RobloxTelemetryCounter"]
-      326 SETLIST                          R25 R26 1 [1]
-      328 SETTABLEKS                       R25 R24 K28 ["backends"]
-      330 DUPTABLE                         R25 K76 [{["eventName"] = "MKTUJ_LookComposerCreatorHubLink", ["lastUpdated"], ["description"] = "Marketplace look creator hub link opened.", ["links"] = "", ["backends"]}]
-      331 NEWTABLE                         R26 0 3
-      333 LOADN                            R27 2026
-      334 LOADN                            R28 3
-      335 LOADN                            R29 10
-      336 SETLIST                          R26 R27 3 [1]
-      338 SETTABLEKS                       R26 R25 K23 ["lastUpdated"]
-      340 NEWTABLE                         R26 0 1
-      342 LOADK                            R27 K30 ["RobloxTelemetryCounter"]
-      343 SETLIST                          R26 R27 1 [1]
-      345 SETTABLEKS                       R26 R25 K28 ["backends"]
-      347 DUPCLOSURE                       R26 K77 [PROTO_0]
-      348 DUPCLOSURE                       R27 K78 [PROTO_49]
-      349 CAPTURE                          VAL R4
-      350 CAPTURE                          VAL R6
-      351 CAPTURE                          VAL R3
-      352 CAPTURE                          VAL R11
-      353 CAPTURE                          VAL R12
-      354 CAPTURE                          VAL R10
-      355 CAPTURE                          VAL R7
-      356 CAPTURE                          VAL R26
-      357 CAPTURE                          VAL R13
-      358 CAPTURE                          VAL R14
-      359 CAPTURE                          VAL R2
-      360 CAPTURE                          VAL R1
-      361 CAPTURE                          VAL R8
-      362 CAPTURE                          VAL R9
-      363 CAPTURE                          VAL R15
-      364 CAPTURE                          VAL R16
-      365 CAPTURE                          VAL R17
-      366 CAPTURE                          VAL R18
-      367 CAPTURE                          VAL R19
-      368 CAPTURE                          VAL R20
-      369 CAPTURE                          VAL R21
-      370 CAPTURE                          VAL R22
-      371 CAPTURE                          VAL R23
-      372 CAPTURE                          VAL R24
-      373 CAPTURE                          VAL R25
-      374 RETURN                           R27 1
+       75 GETIMPORT                        R10 K10 [require]
+       77 GETTABLEKS                       R11 R0 K13 ["Src"]
+       79 GETTABLEKS                       R11 R11 K17 ["Flags"]
+       81 GETTABLEKS                       R11 R11 K21 ["getFFlagAvatarPreviewerAvatarCreationUsageRequestSource"]
+       83 CALL                             R10 1 1
+       84 GETIMPORT                        R11 K10 [require]
+       86 GETTABLEKS                       R12 R0 K13 ["Src"]
+       88 GETTABLEKS                       R12 R12 K17 ["Flags"]
+       90 GETTABLEKS                       R12 R12 K22 ["getFFlagAvatarPreviewerModularAutoSetup"]
+       92 CALL                             R11 1 1
+       93 DUPCLOSURE                       R12 K23 [PROTO_0]
+       94 CAPTURE                          VAL R11
+       95 DUPTABLE                         R13 K32 [{["eventName"] = "SBT_AvatarAutoSetupSucceeded", ["lastUpdated"], ["description"] = "Avatar auto setup succeeded.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
+       96 NEWTABLE                         R14 0 3
+       98 LOADN                            R15 2024
+       99 LOADN                            R16 11
+      100 LOADN                            R17 21
+      101 SETLIST                          R14 R15 3 [1]
+      103 SETTABLEKS                       R14 R13 K26 ["lastUpdated"]
+      105 NEWTABLE                         R14 0 1
+      107 LOADK                            R15 K33 ["RobloxTelemetryCounter"]
+      108 SETLIST                          R14 R15 1 [1]
+      110 SETTABLEKS                       R14 R13 K31 ["backends"]
+      112 DUPTABLE                         R14 K36 [{["eventName"] = "SBT_AvatarAutoSetupFailed", ["lastUpdated"], ["description"] = "Avatar auto setup failed.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
+      113 NEWTABLE                         R15 0 3
+      115 LOADN                            R16 2025
+      116 LOADN                            R17 2
+      117 LOADN                            R18 13
+      118 SETLIST                          R15 R16 3 [1]
+      120 SETTABLEKS                       R15 R14 K26 ["lastUpdated"]
+      122 NEWTABLE                         R15 0 1
+      124 LOADK                            R16 K33 ["RobloxTelemetryCounter"]
+      125 SETLIST                          R15 R16 1 [1]
+      127 SETTABLEKS                       R15 R14 K31 ["backends"]
+      129 DUPTABLE                         R15 K39 [{["eventName"] = "SBT_AvatarAutoSetupCanceled", ["lastUpdated"], ["description"] = "Avatar auto setup canceled.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
+      130 NEWTABLE                         R16 0 3
+      132 LOADN                            R17 2025
+      133 LOADN                            R18 2
+      134 LOADN                            R19 13
+      135 SETLIST                          R16 R17 3 [1]
+      137 SETTABLEKS                       R16 R15 K26 ["lastUpdated"]
+      139 NEWTABLE                         R16 0 1
+      141 LOADK                            R17 K33 ["RobloxTelemetryCounter"]
+      142 SETLIST                          R16 R17 1 [1]
+      144 SETTABLEKS                       R16 R15 K31 ["backends"]
+      146 DUPTABLE                         R16 K42 [{["eventName"] = "SBT_AvatarPreviewerItemEquipped", ["lastUpdated"], ["description"] = "Avatar previewer equipped an avatar item for testing.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
+      147 NEWTABLE                         R17 0 3
+      149 LOADN                            R18 2024
+      150 LOADN                            R19 11
+      151 LOADN                            R20 21
+      152 SETLIST                          R17 R18 3 [1]
+      154 SETTABLEKS                       R17 R16 K26 ["lastUpdated"]
+      156 NEWTABLE                         R17 0 1
+      158 LOADK                            R18 K33 ["RobloxTelemetryCounter"]
+      159 SETLIST                          R17 R18 1 [1]
+      161 SETTABLEKS                       R17 R16 K31 ["backends"]
+      163 DUPTABLE                         R17 K45 [{["eventName"] = "SBT_AvatarPreviewerPublished", ["lastUpdated"], ["description"] = "Avatar previewer published an asset to the marketplace.", ["links"] = "https://grafana.rbx.com/d/ae0dljzicfs3kb?from=now-10d", ["backends"]}]
+      164 NEWTABLE                         R18 0 3
+      166 LOADN                            R19 2024
+      167 LOADN                            R20 11
+      168 LOADN                            R21 21
+      169 SETLIST                          R18 R19 3 [1]
+      171 SETTABLEKS                       R18 R17 K26 ["lastUpdated"]
+      173 NEWTABLE                         R18 0 1
+      175 LOADK                            R19 K33 ["RobloxTelemetryCounter"]
+      176 SETLIST                          R18 R19 1 [1]
+      178 SETTABLEKS                       R18 R17 K31 ["backends"]
+      180 DUPTABLE                         R18 K49 [{["eventName"] = "MKTUJ_LookComposerGetItemsError", ["lastUpdated"], ["description"] = "getMarketplaceItems returned >= 1 error.", ["links"] = "", ["backends"]}]
+      181 NEWTABLE                         R19 0 3
+      183 LOADN                            R20 2026
+      184 LOADN                            R21 3
+      185 LOADN                            R22 10
+      186 SETLIST                          R19 R20 3 [1]
+      188 SETTABLEKS                       R19 R18 K26 ["lastUpdated"]
+      190 NEWTABLE                         R19 0 1
+      192 LOADK                            R20 K33 ["RobloxTelemetryCounter"]
+      193 SETLIST                          R19 R20 1 [1]
+      195 SETTABLEKS                       R19 R18 K31 ["backends"]
+      197 DUPTABLE                         R19 K52 [{["eventName"] = "MKTUJ_LookComposerItemsAddedToPlugin", ["lastUpdated"], ["description"] = "Marketplace items imported into auto setup plugin.", ["links"] = "", ["backends"]}]
+      198 NEWTABLE                         R20 0 3
+      200 LOADN                            R21 2026
+      201 LOADN                            R22 3
+      202 LOADN                            R23 10
+      203 SETLIST                          R20 R21 3 [1]
+      205 SETTABLEKS                       R20 R19 K26 ["lastUpdated"]
+      207 NEWTABLE                         R20 0 1
+      209 LOADK                            R21 K33 ["RobloxTelemetryCounter"]
+      210 SETLIST                          R20 R21 1 [1]
+      212 SETTABLEKS                       R20 R19 K31 ["backends"]
+      214 DUPTABLE                         R20 K55 [{["eventName"] = "MKTUJ_LookComposerFeatureAccessFailure", ["lastUpdated"], ["description"] = "Marketplace look feature access failure.", ["links"] = "", ["backends"]}]
+      215 NEWTABLE                         R21 0 3
+      217 LOADN                            R22 2026
+      218 LOADN                            R23 3
+      219 LOADN                            R24 10
+      220 SETLIST                          R21 R22 3 [1]
+      222 SETTABLEKS                       R21 R20 K26 ["lastUpdated"]
+      224 NEWTABLE                         R21 0 1
+      226 LOADK                            R22 K33 ["RobloxTelemetryCounter"]
+      227 SETLIST                          R21 R22 1 [1]
+      229 SETTABLEKS                       R21 R20 K31 ["backends"]
+      231 DUPTABLE                         R21 K58 [{["eventName"] = "MKTUJ_LookComposerManageableGroupsFailure", ["lastUpdated"], ["description"] = "Marketplace manageable groups failure.", ["links"] = "", ["backends"]}]
+      232 NEWTABLE                         R22 0 3
+      234 LOADN                            R23 2026
+      235 LOADN                            R24 3
+      236 LOADN                            R25 10
+      237 SETLIST                          R22 R23 3 [1]
+      239 SETTABLEKS                       R22 R21 K26 ["lastUpdated"]
+      241 NEWTABLE                         R22 0 1
+      243 LOADK                            R23 K33 ["RobloxTelemetryCounter"]
+      244 SETLIST                          R22 R23 1 [1]
+      246 SETTABLEKS                       R22 R21 K31 ["backends"]
+      248 DUPTABLE                         R22 K61 [{["eventName"] = "MKTUJ_LookComposerPreviewSuccess", ["lastUpdated"], ["description"] = "Marketplace look composer dialog preview success.", ["links"] = "", ["backends"]}]
+      249 NEWTABLE                         R23 0 3
+      251 LOADN                            R24 2026
+      252 LOADN                            R25 3
+      253 LOADN                            R26 10
+      254 SETLIST                          R23 R24 3 [1]
+      256 SETTABLEKS                       R23 R22 K26 ["lastUpdated"]
+      258 NEWTABLE                         R23 0 1
+      260 LOADK                            R24 K33 ["RobloxTelemetryCounter"]
+      261 SETLIST                          R23 R24 1 [1]
+      263 SETTABLEKS                       R23 R22 K31 ["backends"]
+      265 DUPTABLE                         R23 K64 [{["eventName"] = "MKTUJ_LookComposerValidationSuccess", ["lastUpdated"], ["description"] = "Marketplace look composer dialog validation success.", ["links"] = "", ["backends"]}]
+      266 NEWTABLE                         R24 0 3
+      268 LOADN                            R25 2026
+      269 LOADN                            R26 3
+      270 LOADN                            R27 10
+      271 SETLIST                          R24 R25 3 [1]
+      273 SETTABLEKS                       R24 R23 K26 ["lastUpdated"]
+      275 NEWTABLE                         R24 0 1
+      277 LOADK                            R25 K33 ["RobloxTelemetryCounter"]
+      278 SETLIST                          R24 R25 1 [1]
+      280 SETTABLEKS                       R24 R23 K31 ["backends"]
+      282 DUPTABLE                         R24 K67 [{["eventName"] = "MKTUJ_LookComposerCreationSuccess", ["lastUpdated"], ["description"] = "Marketplace look composer dialog creation success.", ["links"] = "", ["backends"]}]
+      283 NEWTABLE                         R25 0 3
+      285 LOADN                            R26 2026
+      286 LOADN                            R27 3
+      287 LOADN                            R28 10
+      288 SETLIST                          R25 R26 3 [1]
+      290 SETTABLEKS                       R25 R24 K26 ["lastUpdated"]
+      292 NEWTABLE                         R25 0 1
+      294 LOADK                            R26 K33 ["RobloxTelemetryCounter"]
+      295 SETLIST                          R25 R26 1 [1]
+      297 SETTABLEKS                       R25 R24 K31 ["backends"]
+      299 DUPTABLE                         R25 K70 [{["eventName"] = "MKTUJ_LookComposerPreviewError", ["lastUpdated"], ["description"] = "Marketplace look composer dialog preview error.", ["links"] = "", ["backends"]}]
+      300 NEWTABLE                         R26 0 3
+      302 LOADN                            R27 2026
+      303 LOADN                            R28 3
+      304 LOADN                            R29 10
+      305 SETLIST                          R26 R27 3 [1]
+      307 SETTABLEKS                       R26 R25 K26 ["lastUpdated"]
+      309 NEWTABLE                         R26 0 1
+      311 LOADK                            R27 K33 ["RobloxTelemetryCounter"]
+      312 SETLIST                          R26 R27 1 [1]
+      314 SETTABLEKS                       R26 R25 K31 ["backends"]
+      316 DUPTABLE                         R26 K73 [{["eventName"] = "MKTUJ_LookComposerValidationError", ["lastUpdated"], ["description"] = "Marketplace look composer dialog validation error.", ["links"] = "", ["backends"]}]
+      317 NEWTABLE                         R27 0 3
+      319 LOADN                            R28 2026
+      320 LOADN                            R29 3
+      321 LOADN                            R30 10
+      322 SETLIST                          R27 R28 3 [1]
+      324 SETTABLEKS                       R27 R26 K26 ["lastUpdated"]
+      326 NEWTABLE                         R27 0 1
+      328 LOADK                            R28 K33 ["RobloxTelemetryCounter"]
+      329 SETLIST                          R27 R28 1 [1]
+      331 SETTABLEKS                       R27 R26 K31 ["backends"]
+      333 DUPTABLE                         R27 K76 [{["eventName"] = "MKTUJ_LookComposerCreationError", ["lastUpdated"], ["description"] = "Marketplace look composer dialog creation error.", ["links"] = "", ["backends"]}]
+      334 NEWTABLE                         R28 0 3
+      336 LOADN                            R29 2026
+      337 LOADN                            R30 3
+      338 LOADN                            R31 10
+      339 SETLIST                          R28 R29 3 [1]
+      341 SETTABLEKS                       R28 R27 K26 ["lastUpdated"]
+      343 NEWTABLE                         R28 0 1
+      345 LOADK                            R29 K33 ["RobloxTelemetryCounter"]
+      346 SETLIST                          R28 R29 1 [1]
+      348 SETTABLEKS                       R28 R27 K31 ["backends"]
+      350 DUPTABLE                         R28 K79 [{["eventName"] = "MKTUJ_LookComposerCreatorHubLink", ["lastUpdated"], ["description"] = "Marketplace look creator hub link opened.", ["links"] = "", ["backends"]}]
+      351 NEWTABLE                         R29 0 3
+      353 LOADN                            R30 2026
+      354 LOADN                            R31 3
+      355 LOADN                            R32 10
+      356 SETLIST                          R29 R30 3 [1]
+      358 SETTABLEKS                       R29 R28 K26 ["lastUpdated"]
+      360 NEWTABLE                         R29 0 1
+      362 LOADK                            R30 K33 ["RobloxTelemetryCounter"]
+      363 SETLIST                          R29 R30 1 [1]
+      365 SETTABLEKS                       R29 R28 K31 ["backends"]
+      367 DUPCLOSURE                       R29 K80 [PROTO_1]
+      368 DUPCLOSURE                       R30 K81 [PROTO_50]
+      369 CAPTURE                          VAL R4
+      370 CAPTURE                          VAL R6
+      371 CAPTURE                          VAL R3
+      372 CAPTURE                          VAL R14
+      373 CAPTURE                          VAL R7
+      374 CAPTURE                          VAL R12
+      375 CAPTURE                          VAL R15
+      376 CAPTURE                          VAL R13
+      377 CAPTURE                          VAL R8
+      378 CAPTURE                          VAL R29
+      379 CAPTURE                          VAL R16
+      380 CAPTURE                          VAL R17
+      381 CAPTURE                          VAL R2
+      382 CAPTURE                          VAL R9
+      383 CAPTURE                          VAL R1
+      384 CAPTURE                          VAL R10
+      385 CAPTURE                          VAL R18
+      386 CAPTURE                          VAL R19
+      387 CAPTURE                          VAL R20
+      388 CAPTURE                          VAL R21
+      389 CAPTURE                          VAL R22
+      390 CAPTURE                          VAL R23
+      391 CAPTURE                          VAL R24
+      392 CAPTURE                          VAL R25
+      393 CAPTURE                          VAL R26
+      394 CAPTURE                          VAL R27
+      395 CAPTURE                          VAL R28
+      396 RETURN                           R30 1

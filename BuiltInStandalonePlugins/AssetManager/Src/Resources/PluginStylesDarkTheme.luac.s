@@ -115,5 +115,5 @@ MAIN:
       192 LOADK                            R7 K66 ["AssetManagerDarkTheme"]
       193 NEWTABLE                         R8 0 0
       195 MOVE                             R9 R5
-      196 CALL                             R6 3 -1
-      197 RETURN                           R6 -1
+      196 CALL                             R6 3 1
+      197 RETURN                           R6 1

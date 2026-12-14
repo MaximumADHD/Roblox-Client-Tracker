@@ -1,113 +1,108 @@
 PROTO_0:
         0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+2]
-        3 LOADNIL                          R1
-        4 RETURN                           R1 1
-        5 GETUPVAL                         R1 1
-        6 NAMECALL                         R1 R1 K0 ["use"]
-        8 CALL                             R1 1 1
-        9 GETTABLEKS                       R3 R0 K1 ["dialogStage"]
-       11 JUMPIFEQKS                       R3 K2 ["ConfirmItems"] ; [+2]
-       13 LOADB                            R2 0 +1
-       14 LOADB                            R2 1
-       15 GETTABLEKS                       R4 R0 K1 ["dialogStage"]
-       17 JUMPIFEQKS                       R4 K3 ["EditInfo"] ; [+2]
-       19 LOADB                            R3 0 +1
-       20 LOADB                            R3 1
-       21 GETTABLEKS                       R5 R0 K1 ["dialogStage"]
-       23 JUMPIFEQKS                       R5 K4 ["Success"] ; [+2]
-       25 LOADB                            R4 0 +1
-       26 LOADB                            R4 1
-       27 GETTABLEKS                       R6 R0 K1 ["dialogStage"]
-       29 JUMPIFEQKS                       R6 K5 ["Failure"] ; [+2]
-       31 LOADB                            R5 0 +1
-       32 LOADB                            R5 1
-       33 JUMPIFNOT                        R2 ; [+6]
-       34 LOADK                            R8 K6 ["LookComposerDialog"]
-       35 LOADK                            R9 K7 ["Continue"]
-       36 NAMECALL                         R6 R1 K8 ["getText"]
-       38 CALL                             R6 3 1
-       39 JUMP                             ; [+19]
-       40 JUMPIFNOT                        R3 ; [+6]
-       41 LOADK                            R8 K6 ["LookComposerDialog"]
-       42 LOADK                            R9 K9 ["Create"]
-       43 NAMECALL                         R6 R1 K8 ["getText"]
-       45 CALL                             R6 3 1
-       46 JUMP                             ; [+12]
-       47 JUMPIFNOT                        R5 ; [+6]
-       48 LOADK                            R8 K6 ["LookComposerDialog"]
-       49 LOADK                            R9 K10 ["Ok"]
-       50 NAMECALL                         R6 R1 K8 ["getText"]
-       52 CALL                             R6 3 1
-       53 JUMP                             ; [+5]
-       54 LOADK                            R8 K6 ["LookComposerDialog"]
-       55 LOADK                            R9 K11 ["ViewOnCreatorHub"]
-       56 NAMECALL                         R6 R1 K8 ["getText"]
-       58 CALL                             R6 3 1
-       59 JUMPIFNOT                        R3 ; [+6]
-       60 LOADK                            R9 K6 ["LookComposerDialog"]
-       61 LOADK                            R10 K12 ["Back"]
-       62 NAMECALL                         R7 R1 K8 ["getText"]
-       64 CALL                             R7 3 1
-       65 JUMP                             ; [+12]
-       66 JUMPIFNOT                        R4 ; [+6]
-       67 LOADK                            R9 K6 ["LookComposerDialog"]
-       68 LOADK                            R10 K13 ["Close"]
-       69 NAMECALL                         R7 R1 K8 ["getText"]
-       71 CALL                             R7 3 1
-       72 JUMP                             ; [+5]
-       73 LOADK                            R9 K6 ["LookComposerDialog"]
-       74 LOADK                            R10 K14 ["Cancel"]
-       75 NAMECALL                         R7 R1 K8 ["getText"]
-       77 CALL                             R7 3 1
-       78 GETUPVAL                         R8 2
-       79 GETTABLEKS                       R8 R8 K15 ["createElement"]
-       81 GETUPVAL                         R9 3
-       82 DUPTABLE                         R10 K23 [{["text"], ["variant"], ["onActivated"], ["icon"], ["LayoutOrder"] = 1, ["isDisabled"]}]
-       83 SETTABLEKS                       R6 R10 K16 ["text"]
-       85 GETUPVAL                         R11 4
-       86 GETTABLEKS                       R11 R11 K24 ["Enums"]
-       88 GETTABLEKS                       R11 R11 K25 ["ButtonVariant"]
-       90 GETTABLEKS                       R11 R11 K26 ["Emphasis"]
-       92 SETTABLEKS                       R11 R10 K17 ["variant"]
-       94 GETTABLEKS                       R11 R0 K27 ["onForward"]
-       96 SETTABLEKS                       R11 R10 K18 ["onActivated"]
-       98 JUMPIFNOT                        R4 ; [+8]
-       99 GETUPVAL                         R11 4
-      100 GETTABLEKS                       R11 R11 K24 ["Enums"]
-      102 GETTABLEKS                       R11 R11 K28 ["IconName"]
-      104 GETTABLEKS                       R11 R11 K29 ["ArrowUpRightFromSquare"]
-      106 JUMP                             ; [+1]
-      107 LOADNIL                          R11
-      108 SETTABLEKS                       R11 R10 K19 ["icon"]
-      110 GETTABLEKS                       R11 R0 K30 ["isForwardDisabled"]
-      112 SETTABLEKS                       R11 R10 K22 ["isDisabled"]
-      114 CALL                             R8 2 1
-      115 GETUPVAL                         R9 2
-      116 GETTABLEKS                       R9 R9 K15 ["createElement"]
-      118 GETUPVAL                         R10 5
-      119 DUPTABLE                         R11 K33 [{["tag"] = "row align-x-right align-y-center gap-medium size-full-0 auto-y padding-large bg-surface-100", ["LayoutOrder"]}]
-      120 GETTABLEKS                       R12 R0 K20 ["LayoutOrder"]
-      122 SETTABLEKS                       R12 R11 K20 ["LayoutOrder"]
-      124 DUPTABLE                         R12 K36 [{"PrimaryButton", "SecondaryButton"}]
-      125 SETTABLEKS                       R8 R12 K34 ["PrimaryButton"]
-      127 JUMPIF                           R5 ; [+17]
-      128 GETUPVAL                         R13 2
-      129 GETTABLEKS                       R13 R13 K15 ["createElement"]
-      131 GETUPVAL                         R14 3
-      132 DUPTABLE                         R15 K38 [{["text"], ["onActivated"], ["LayoutOrder"] = 2, ["isDisabled"]}]
-      133 SETTABLEKS                       R7 R15 K16 ["text"]
-      135 GETTABLEKS                       R16 R0 K39 ["onBack"]
-      137 SETTABLEKS                       R16 R15 K18 ["onActivated"]
-      139 GETTABLEKS                       R16 R0 K40 ["isBackDisabled"]
-      141 SETTABLEKS                       R16 R15 K22 ["isDisabled"]
-      143 CALL                             R13 2 1
-      144 JUMP                             ; [+1]
-      145 LOADNIL                          R13
-      146 SETTABLEKS                       R13 R12 K35 ["SecondaryButton"]
-      148 CALL                             R9 3 -1
-      149 RETURN                           R9 -1
+        1 NAMECALL                         R1 R1 K0 ["use"]
+        3 CALL                             R1 1 1
+        4 GETTABLEKS                       R3 R0 K1 ["dialogStage"]
+        6 JUMPIFEQKS                       R3 K2 ["ConfirmItems"] ; [+2]
+        8 LOADB                            R2 0 +1
+        9 LOADB                            R2 1
+       10 GETTABLEKS                       R4 R0 K1 ["dialogStage"]
+       12 JUMPIFEQKS                       R4 K3 ["EditInfo"] ; [+2]
+       14 LOADB                            R3 0 +1
+       15 LOADB                            R3 1
+       16 GETTABLEKS                       R5 R0 K1 ["dialogStage"]
+       18 JUMPIFEQKS                       R5 K4 ["Success"] ; [+2]
+       20 LOADB                            R4 0 +1
+       21 LOADB                            R4 1
+       22 GETTABLEKS                       R6 R0 K1 ["dialogStage"]
+       24 JUMPIFEQKS                       R6 K5 ["Failure"] ; [+2]
+       26 LOADB                            R5 0 +1
+       27 LOADB                            R5 1
+       28 JUMPIFNOT                        R2 ; [+6]
+       29 LOADK                            R8 K6 ["LookComposerDialog"]
+       30 LOADK                            R9 K7 ["Continue"]
+       31 NAMECALL                         R6 R1 K8 ["getText"]
+       33 CALL                             R6 3 1
+       34 JUMP                             ; [+19]
+       35 JUMPIFNOT                        R3 ; [+6]
+       36 LOADK                            R8 K6 ["LookComposerDialog"]
+       37 LOADK                            R9 K9 ["Create"]
+       38 NAMECALL                         R6 R1 K8 ["getText"]
+       40 CALL                             R6 3 1
+       41 JUMP                             ; [+12]
+       42 JUMPIFNOT                        R5 ; [+6]
+       43 LOADK                            R8 K6 ["LookComposerDialog"]
+       44 LOADK                            R9 K10 ["Ok"]
+       45 NAMECALL                         R6 R1 K8 ["getText"]
+       47 CALL                             R6 3 1
+       48 JUMP                             ; [+5]
+       49 LOADK                            R8 K6 ["LookComposerDialog"]
+       50 LOADK                            R9 K11 ["ViewOnCreatorHub"]
+       51 NAMECALL                         R6 R1 K8 ["getText"]
+       53 CALL                             R6 3 1
+       54 JUMPIFNOT                        R3 ; [+6]
+       55 LOADK                            R9 K6 ["LookComposerDialog"]
+       56 LOADK                            R10 K12 ["Back"]
+       57 NAMECALL                         R7 R1 K8 ["getText"]
+       59 CALL                             R7 3 1
+       60 JUMP                             ; [+12]
+       61 JUMPIFNOT                        R4 ; [+6]
+       62 LOADK                            R9 K6 ["LookComposerDialog"]
+       63 LOADK                            R10 K13 ["Close"]
+       64 NAMECALL                         R7 R1 K8 ["getText"]
+       66 CALL                             R7 3 1
+       67 JUMP                             ; [+5]
+       68 LOADK                            R9 K6 ["LookComposerDialog"]
+       69 LOADK                            R10 K14 ["Cancel"]
+       70 NAMECALL                         R7 R1 K8 ["getText"]
+       72 CALL                             R7 3 1
+       73 GETUPVAL                         R8 1
+       74 GETTABLEKS                       R8 R8 K15 ["createElement"]
+       76 GETUPVAL                         R9 2
+       77 DUPTABLE                         R10 K23 [{["text"], ["variant"], ["onActivated"], ["icon"], ["LayoutOrder"] = 1, ["isDisabled"]}]
+       78 SETTABLEKS                       R6 R10 K16 ["text"]
+       80 GETUPVAL                         R11 3
+       81 GETTABLEKS                       R11 R11 K24 ["Enums"]
+       83 GETTABLEKS                       R11 R11 K25 ["ButtonVariant"]
+       85 GETTABLEKS                       R11 R11 K26 ["Emphasis"]
+       87 SETTABLEKS                       R11 R10 K17 ["variant"]
+       89 GETTABLEKS                       R11 R0 K27 ["onForward"]
+       91 SETTABLEKS                       R11 R10 K18 ["onActivated"]
+       93 JUMPIFNOT                        R4 ; [+8]
+       94 GETUPVAL                         R11 3
+       95 GETTABLEKS                       R11 R11 K24 ["Enums"]
+       97 GETTABLEKS                       R11 R11 K28 ["IconName"]
+       99 GETTABLEKS                       R11 R11 K29 ["ArrowUpRightFromSquare"]
+      101 JUMP                             ; [+1]
+      102 LOADNIL                          R11
+      103 SETTABLEKS                       R11 R10 K19 ["icon"]
+      105 GETTABLEKS                       R11 R0 K30 ["isForwardDisabled"]
+      107 SETTABLEKS                       R11 R10 K22 ["isDisabled"]
+      109 CALL                             R8 2 1
+      110 GETUPVAL                         R9 1
+      111 GETTABLEKS                       R9 R9 K15 ["createElement"]
+      113 GETUPVAL                         R10 4
+      114 DUPTABLE                         R11 K33 [{["tag"] = "row align-x-right align-y-center gap-medium size-full-0 auto-y padding-large bg-surface-100", ["LayoutOrder"]}]
+      115 GETTABLEKS                       R12 R0 K20 ["LayoutOrder"]
+      117 SETTABLEKS                       R12 R11 K20 ["LayoutOrder"]
+      119 DUPTABLE                         R12 K36 [{"PrimaryButton", "SecondaryButton"}]
+      120 SETTABLEKS                       R8 R12 K34 ["PrimaryButton"]
+      122 JUMPIF                           R5 ; [+17]
+      123 GETUPVAL                         R13 1
+      124 GETTABLEKS                       R13 R13 K15 ["createElement"]
+      126 GETUPVAL                         R14 2
+      127 DUPTABLE                         R15 K38 [{["text"], ["onActivated"], ["LayoutOrder"] = 2, ["isDisabled"]}]
+      128 SETTABLEKS                       R7 R15 K16 ["text"]
+      130 GETTABLEKS                       R16 R0 K39 ["onBack"]
+      132 SETTABLEKS                       R16 R15 K18 ["onActivated"]
+      134 GETTABLEKS                       R16 R0 K40 ["isBackDisabled"]
+      136 SETTABLEKS                       R16 R15 K22 ["isDisabled"]
+      138 CALL                             R13 2 1
+      139 JUMP                             ; [+1]
+      140 LOADNIL                          R13
+      141 SETTABLEKS                       R13 R12 K35 ["SecondaryButton"]
+      143 CALL                             R9 3 -1
+      144 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -135,16 +130,10 @@ MAIN:
        38 GETTABLEKS                       R8 R0 K14 ["Src"]
        40 GETTABLEKS                       R8 R8 K15 ["Types"]
        42 CALL                             R7 1 1
-       43 GETIMPORT                        R8 K5 [require]
-       45 GETTABLEKS                       R9 R0 K14 ["Src"]
-       47 GETTABLEKS                       R9 R9 K16 ["Flags"]
-       49 GETTABLEKS                       R9 R9 K17 ["getFFlagAvatarPreviewerLookComposer"]
-       51 CALL                             R8 1 1
-       52 DUPCLOSURE                       R9 K18 [PROTO_0]
-       53 CAPTURE                          VAL R8
-       54 CAPTURE                          VAL R6
-       55 CAPTURE                          VAL R1
-       56 CAPTURE                          VAL R4
-       57 CAPTURE                          VAL R2
-       58 CAPTURE                          VAL R3
-       59 RETURN                           R9 1
+       43 DUPCLOSURE                       R8 K16 [PROTO_0]
+       44 CAPTURE                          VAL R6
+       45 CAPTURE                          VAL R1
+       46 CAPTURE                          VAL R4
+       47 CAPTURE                          VAL R2
+       48 CAPTURE                          VAL R3
+       49 RETURN                           R8 1

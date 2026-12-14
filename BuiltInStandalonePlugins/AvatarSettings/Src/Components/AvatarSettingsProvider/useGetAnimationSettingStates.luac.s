@@ -86,51 +86,41 @@ PROTO_0:
       104 GETUPVAL                         R6 5
       105 MOVE                             R7 R0
       106 GETUPVAL                         R8 3
-      107 GETTABLEKS                       R8 R8 K9 ["animationClipsIdleAlt2Setting"]
+      107 GETTABLEKS                       R8 R8 K9 ["animationClipsSwimSetting"]
       109 CALL                             R6 2 -1
       110 CALL                             R3 -1 1
-      111 SETTABLEKS                       R3 R2 K9 ["animationClipsIdleAlt2Setting"]
+      111 SETTABLEKS                       R3 R2 K9 ["animationClipsSwimSetting"]
       113 GETUPVAL                         R3 4
       114 LOADB                            R4 0
       115 LOADN                            R5 0
       116 GETUPVAL                         R6 5
       117 MOVE                             R7 R0
       118 GETUPVAL                         R8 3
-      119 GETTABLEKS                       R8 R8 K10 ["animationClipsSwimSetting"]
+      119 GETTABLEKS                       R8 R8 K10 ["animationClipsSwimIdleSetting"]
       121 CALL                             R6 2 -1
       122 CALL                             R3 -1 1
-      123 SETTABLEKS                       R3 R2 K10 ["animationClipsSwimSetting"]
+      123 SETTABLEKS                       R3 R2 K10 ["animationClipsSwimIdleSetting"]
       125 GETUPVAL                         R3 4
       126 LOADB                            R4 0
       127 LOADN                            R5 0
       128 GETUPVAL                         R6 5
       129 MOVE                             R7 R0
       130 GETUPVAL                         R8 3
-      131 GETTABLEKS                       R8 R8 K11 ["animationClipsSwimIdleSetting"]
+      131 GETTABLEKS                       R8 R8 K11 ["animationClipsClimbSetting"]
       133 CALL                             R6 2 -1
       134 CALL                             R3 -1 1
-      135 SETTABLEKS                       R3 R2 K11 ["animationClipsSwimIdleSetting"]
+      135 SETTABLEKS                       R3 R2 K11 ["animationClipsClimbSetting"]
       137 GETUPVAL                         R3 4
       138 LOADB                            R4 0
       139 LOADN                            R5 0
       140 GETUPVAL                         R6 5
       141 MOVE                             R7 R0
       142 GETUPVAL                         R8 3
-      143 GETTABLEKS                       R8 R8 K12 ["animationClipsClimbSetting"]
+      143 GETTABLEKS                       R8 R8 K12 ["bodyAppearanceCustomPartsMood"]
       145 CALL                             R6 2 -1
       146 CALL                             R3 -1 1
-      147 SETTABLEKS                       R3 R2 K12 ["animationClipsClimbSetting"]
-      149 GETUPVAL                         R3 4
-      150 LOADB                            R4 0
-      151 LOADN                            R5 0
-      152 GETUPVAL                         R6 5
-      153 MOVE                             R7 R0
-      154 GETUPVAL                         R8 3
-      155 GETTABLEKS                       R8 R8 K13 ["bodyAppearanceCustomPartsMood"]
-      157 CALL                             R6 2 -1
-      158 CALL                             R3 -1 1
-      159 SETTABLEKS                       R3 R2 K14 ["animationClipsMoodSetting"]
-      161 RETURN                           R2 1
+      147 SETTABLEKS                       R3 R2 K13 ["animationClipsMoodSetting"]
+      149 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0

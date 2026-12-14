@@ -184,17 +184,6 @@ PROTO_34:
         0 LOADK                            R0 K0 ["activity-feed-api/v1/history"]
         1 RETURN                           R0 1
 
-PROTO_35:
-        0 LOADK                            R0 K0 ["studio-user-data-api/pinned-experiences"]
-        1 RETURN                           R0 1
-
-PROTO_36:
-        0 LOADK                            R1 K0 ["studio-user-data-api/pinned-experiences/%*"]
-        1 MOVE                             R3 R0
-        2 NAMECALL                         R1 R1 K1 ["format"]
-        4 CALL                             R1 2 1
-        5 RETURN                           R1 1
-
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [script]
@@ -420,16 +409,4 @@ MAIN:
       368 DUPCLOSURE                       R6 K86 [PROTO_34]
       369 SETTABLEKS                       R6 R5 K9 ["Url"]
       371 SETTABLEKS                       R5 R4 K87 ["WRITE_ACTIVITY_HISTORY"]
-      373 DUPTABLE                         R5 K12 [{"Prefix", "Url"}]
-      374 GETTABLEKS                       R6 R3 K13 ["APIS_URL"]
-      376 SETTABLEKS                       R6 R5 K11 ["Prefix"]
-      378 DUPCLOSURE                       R6 K88 [PROTO_35]
-      379 SETTABLEKS                       R6 R5 K9 ["Url"]
-      381 SETTABLEKS                       R5 R4 K89 ["PINNED_EXPERIENCES"]
-      383 DUPTABLE                         R5 K12 [{"Prefix", "Url"}]
-      384 GETTABLEKS                       R6 R3 K13 ["APIS_URL"]
-      386 SETTABLEKS                       R6 R5 K11 ["Prefix"]
-      388 DUPCLOSURE                       R6 K90 [PROTO_36]
-      389 SETTABLEKS                       R6 R5 K9 ["Url"]
-      391 SETTABLEKS                       R5 R4 K91 ["PINNED_EXPERIENCE"]
-      393 RETURN                           R4 1
+      373 RETURN                           R4 1

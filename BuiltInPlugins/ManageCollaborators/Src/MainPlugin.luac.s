@@ -120,6 +120,11 @@ PROTO_10:
 
 PROTO_11:
         0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["design"]
+        3 RETURN                           R0 1
+
+PROTO_12:
+        0 GETUPVAL                         R0 0
         1 NEWTABLE                         R2 0 1
         3 GETUPVAL                         R3 1
         4 SETLIST                          R2 R3 1 [1]
@@ -127,7 +132,7 @@ PROTO_11:
         8 CALL                             R0 2 0
         9 RETURN                           R0 0
 
-PROTO_12:
+PROTO_13:
         0 JUMPIFNOT                        R0 ; [+10]
         1 GETTABLEKS                       R2 R1 K0 ["StatusCode"]
         3 LOADN                            R3 200
@@ -192,36 +197,34 @@ PROTO_12:
        92 JUMPIFNOT                        R5 ; [+1]
        93 LOADB                            R4 1
        94 GETUPVAL                         R5 8
-       95 JUMPIFNOT                        R5 ; [+17]
-       96 GETUPVAL                         R5 9
-       97 GETTABLEKS                       R5 R5 K20 ["Plugin"]
-       99 LOADK                            R7 K21 ["Settings"]
-      100 NAMECALL                         R5 R5 K22 ["GetPluginComponent"]
-      102 CALL                             R5 2 1
-      103 GETUPVAL                         R6 10
-      104 NOT                              R7 R4
-      105 SETTABLEKS                       R7 R6 K23 ["Value"]
-      107 GETIMPORT                        R6 K26 [task.spawn]
-      109 NEWCLOSURE                       R7 P0
-      110 CAPTURE                          VAL R5
-      111 CAPTURE                          UPVAL U10
-      112 CALL                             R6 1 0
-      113 JUMPIFNOT                        R4 ; [+12]
-      114 GETUPVAL                         R5 0
-      115 GETUPVAL                         R7 11
-      116 DUPTABLE                         R8 K32 [{["userid"], ["telemetryType"] = "load", ["upsellEntrySurface"] = "manage_collaborators"}]
-      117 GETUPVAL                         R9 3
-      118 NAMECALL                         R9 R9 K10 ["GetUserId"]
-      120 CALL                             R9 1 1
-      121 SETTABLEKS                       R9 R8 K27 ["userid"]
-      123 NAMECALL                         R5 R5 K11 ["logRobloxTelemetryEvent"]
-      125 CALL                             R5 3 0
-      126 GETUPVAL                         R5 12
-      127 MOVE                             R6 R4
-      128 CALL                             R5 1 -1
-      129 RETURN                           R5 -1
+       95 GETTABLEKS                       R5 R5 K20 ["Plugin"]
+       97 LOADK                            R7 K21 ["Settings"]
+       98 NAMECALL                         R5 R5 K22 ["GetPluginComponent"]
+      100 CALL                             R5 2 1
+      101 GETUPVAL                         R6 9
+      102 NOT                              R7 R4
+      103 SETTABLEKS                       R7 R6 K23 ["Value"]
+      105 GETIMPORT                        R6 K26 [task.spawn]
+      107 NEWCLOSURE                       R7 P0
+      108 CAPTURE                          VAL R5
+      109 CAPTURE                          UPVAL U9
+      110 CALL                             R6 1 0
+      111 JUMPIFNOT                        R4 ; [+12]
+      112 GETUPVAL                         R6 0
+      113 GETUPVAL                         R8 10
+      114 DUPTABLE                         R9 K32 [{["userid"], ["telemetryType"] = "load", ["upsellEntrySurface"] = "manage_collaborators"}]
+      115 GETUPVAL                         R10 3
+      116 NAMECALL                         R10 R10 K10 ["GetUserId"]
+      118 CALL                             R10 1 1
+      119 SETTABLEKS                       R10 R9 K27 ["userid"]
+      121 NAMECALL                         R6 R6 K11 ["logRobloxTelemetryEvent"]
+      123 CALL                             R6 3 0
+      124 GETUPVAL                         R6 11
+      125 MOVE                             R7 R4
+      126 CALL                             R6 1 -1
+      127 RETURN                           R6 -1
 
-PROTO_13:
+PROTO_14:
         0 DUPTABLE                         R2 K4 [{[1] = "GET", ["Url"], ["Headers"]}]
         1 GETUPVAL                         R3 0
         2 GETTABLEKS                       R3 R3 K5 ["BuildRobloxUrl"]
@@ -249,13 +252,12 @@ PROTO_13:
        30 CAPTURE                          UPVAL U7
        31 CAPTURE                          UPVAL U8
        32 CAPTURE                          UPVAL U9
-       33 CAPTURE                          UPVAL U10
-       34 CAPTURE                          VAL R0
-       35 NAMECALL                         R3 R3 K11 ["Start"]
-       37 CALL                             R3 2 -1
-       38 RETURN                           R3 -1
+       33 CAPTURE                          VAL R0
+       34 NAMECALL                         R3 R3 K11 ["Start"]
+       36 CALL                             R3 2 -1
+       37 RETURN                           R3 -1
 
-PROTO_14:
+PROTO_15:
         0 GETIMPORT                        R0 K1 [game]
         2 GETTABLEKS                       R0 R0 K2 ["PlaceId"]
         4 JUMPIFEQKN                       R0 K3 [0] ; [+4]
@@ -280,11 +282,10 @@ PROTO_14:
        26 CAPTURE                          UPVAL U9
        27 CAPTURE                          UPVAL U10
        28 CAPTURE                          UPVAL U11
-       29 CAPTURE                          UPVAL U12
-       30 CALL                             R0 1 -1
-       31 RETURN                           R0 -1
+       29 CALL                             R0 1 -1
+       30 RETURN                           R0 -1
 
-PROTO_15:
+PROTO_16:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["new"]
         3 GETTABLEKS                       R3 R1 K1 ["Plugin"]
@@ -460,27 +461,30 @@ PROTO_15:
       250 CALL                             R19 4 -1
       251 CALL                             R18 -1 1
       252 SETTABLEKS                       R18 R0 K63 ["design"]
-      254 GETUPVAL                         R19 25
-      255 NOT                              R18 R19
-      256 JUMPIFNOT                        R18 ; [+14]
-      257 NEWCLOSURE                       R18 P8
-      258 CAPTURE                          UPVAL U26
-      259 CAPTURE                          UPVAL U5
-      260 CAPTURE                          UPVAL U27
-      261 CAPTURE                          UPVAL U28
-      262 CAPTURE                          UPVAL U29
-      263 CAPTURE                          UPVAL U30
-      264 CAPTURE                          UPVAL U31
-      265 CAPTURE                          UPVAL U32
-      266 CAPTURE                          UPVAL U33
-      267 CAPTURE                          UPVAL U34
-      268 CAPTURE                          VAL R1
-      269 CAPTURE                          UPVAL U35
-      270 CAPTURE                          UPVAL U36
-      271 SETTABLEKS                       R18 R0 K64 ["getCollabAuthStatus"]
-      273 RETURN                           R0 0
+      254 GETTABLEKS                       R18 R0 K2 ["plugin"]
+      256 NEWCLOSURE                       R19 P8
+      257 CAPTURE                          VAL R0
+      258 SETTABLEKS                       R19 R18 K64 ["getDesign"]
+      260 GETUPVAL                         R19 25
+      261 NOT                              R18 R19
+      262 JUMPIFNOT                        R18 ; [+13]
+      263 NEWCLOSURE                       R18 P9
+      264 CAPTURE                          UPVAL U26
+      265 CAPTURE                          UPVAL U5
+      266 CAPTURE                          UPVAL U27
+      267 CAPTURE                          UPVAL U28
+      268 CAPTURE                          UPVAL U29
+      269 CAPTURE                          UPVAL U30
+      270 CAPTURE                          UPVAL U31
+      271 CAPTURE                          UPVAL U32
+      272 CAPTURE                          UPVAL U33
+      273 CAPTURE                          VAL R1
+      274 CAPTURE                          UPVAL U34
+      275 CAPTURE                          UPVAL U35
+      276 SETTABLEKS                       R18 R0 K65 ["getCollabAuthStatus"]
+      278 RETURN                           R0 0
 
-PROTO_16:
+PROTO_17:
         0 GETIMPORT                        R1 K1 [warn]
         2 LOADK                            R3 K2 ["Failed to prefetch game link: "]
         3 FASTCALL1                        TOSTRING R0 ; [+3]
@@ -491,13 +495,13 @@ PROTO_16:
         9 CALL                             R1 1 0
        10 RETURN                           R0 0
 
-PROTO_17:
+PROTO_18:
         0 DUPTABLE                         R1 K1 [{"shouldPromptCollabAuth"}]
         1 GETUPVAL                         R2 0
         2 SETTABLEKS                       R2 R1 K0 ["shouldPromptCollabAuth"]
         4 RETURN                           R1 1
 
-PROTO_18:
+PROTO_19:
         0 GETUPVAL                         R1 0
         1 NEWCLOSURE                       R3 P0
         2 CAPTURE                          VAL R0
@@ -505,18 +509,18 @@ PROTO_18:
         5 CALL                             R1 2 0
         6 RETURN                           R0 0
 
-PROTO_19:
+PROTO_20:
         0 DUPTABLE                         R1 K2 [{[1] = False}]
         1 RETURN                           R1 1
 
-PROTO_20:
+PROTO_21:
         0 GETUPVAL                         R1 0
-        1 DUPCLOSURE                       R3 K0 [PROTO_19]
+        1 DUPCLOSURE                       R3 K0 [PROTO_20]
         2 NAMECALL                         R1 R1 K1 ["setState"]
         4 CALL                             R1 2 0
         5 RETURN                           R0 0
 
-PROTO_21:
+PROTO_22:
         0 GETTABLEKS                       R3 R0 K0 ["hasPrefetchedGameLink"]
         2 JUMPIF                           R3 ; [+27]
         3 GETTABLEKS                       R3 R2 K1 ["enabled"]
@@ -534,7 +538,7 @@ PROTO_21:
        21 SETTABLEKS                       R3 R0 K0 ["hasPrefetchedGameLink"]
        23 GETTABLEKS                       R3 R0 K7 ["fetchGameLink"]
        25 CALL                             R3 0 1
-       26 DUPCLOSURE                       R5 K8 [PROTO_16]
+       26 DUPCLOSURE                       R5 K8 [PROTO_17]
        27 NAMECALL                         R3 R3 K9 ["catch"]
        29 CALL                             R3 2 0
        30 GETUPVAL                         R3 1
@@ -560,13 +564,13 @@ PROTO_21:
        59 CALL                             R3 2 0
        60 RETURN                           R0 0
 
-PROTO_22:
+PROTO_23:
         0 GETTABLEKS                       R1 R0 K0 ["onActionActivated"]
         2 NAMECALL                         R1 R1 K1 ["Disconnect"]
         4 CALL                             R1 1 0
         5 RETURN                           R0 0
 
-PROTO_23:
+PROTO_24:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R0 K1 ["state"]
         4 GETTABLEKS                       R3 R2 K2 ["enabled"]
@@ -858,101 +862,96 @@ MAIN:
       291 GETTABLEKS                       R46 R45 K63 ["new"]
       293 CALL                             R46 0 1
       294 GETIMPORT                        R47 K4 [game]
-      296 LOADK                            R49 K64 ["AddVerifyAgeActionToLogoutMenu"]
+      296 LOADK                            R49 K64 ["UpsellCollabSafety2"]
       297 NAMECALL                         R47 R47 K6 ["GetFastFlag"]
       299 CALL                             R47 2 1
-      300 GETIMPORT                        R48 K4 [game]
-      302 LOADK                            R50 K65 ["UpsellCollabSafety2"]
-      303 NAMECALL                         R48 R48 K6 ["GetFastFlag"]
-      305 CALL                             R48 2 1
-      306 GETIMPORT                        R49 K8 [require]
-      308 GETTABLEKS                       R50 R0 K29 ["Src"]
-      310 GETTABLEKS                       R50 R50 K13 ["Util"]
-      312 GETTABLEKS                       R50 R50 K66 ["Telemetry"]
-      314 GETTABLEKS                       R50 R50 K67 ["FetchAMPStatusFailureEvent"]
-      316 CALL                             R49 1 1
-      317 GETIMPORT                        R50 K8 [require]
-      319 GETTABLEKS                       R51 R0 K29 ["Src"]
-      321 GETTABLEKS                       R51 R51 K13 ["Util"]
-      323 GETTABLEKS                       R51 R51 K66 ["Telemetry"]
-      325 GETTABLEKS                       R51 R51 K68 ["SafetyUpsellBannerShownEvent"]
-      327 CALL                             R50 1 1
-      328 DUPTABLE                         R51 K74 [{["Uri"], ["Text"] = "placeholder", ["Enabled"] = True}]
-      329 DUPTABLE                         R52 K83 [{["DataModel"] = "Standalone", ["PluginId"] = "LogoutMenu", ["Category"] = "Settings", ["ItemId"] = "UserIsAMPAgeVerified"}]
-      330 SETTABLEKS                       R52 R51 K69 ["Uri"]
+      300 GETIMPORT                        R48 K8 [require]
+      302 GETTABLEKS                       R49 R0 K29 ["Src"]
+      304 GETTABLEKS                       R49 R49 K13 ["Util"]
+      306 GETTABLEKS                       R49 R49 K65 ["Telemetry"]
+      308 GETTABLEKS                       R49 R49 K66 ["FetchAMPStatusFailureEvent"]
+      310 CALL                             R48 1 1
+      311 GETIMPORT                        R49 K8 [require]
+      313 GETTABLEKS                       R50 R0 K29 ["Src"]
+      315 GETTABLEKS                       R50 R50 K13 ["Util"]
+      317 GETTABLEKS                       R50 R50 K65 ["Telemetry"]
+      319 GETTABLEKS                       R50 R50 K67 ["SafetyUpsellBannerShownEvent"]
+      321 CALL                             R49 1 1
+      322 DUPTABLE                         R50 K73 [{["Uri"], ["Text"] = "placeholder", ["Enabled"] = True}]
+      323 DUPTABLE                         R51 K82 [{["DataModel"] = "Standalone", ["PluginId"] = "LogoutMenu", ["Category"] = "Settings", ["ItemId"] = "UserIsAMPAgeVerified"}]
+      324 SETTABLEKS                       R51 R50 K68 ["Uri"]
+      326 GETIMPORT                        R51 K4 [game]
+      328 LOADK                            R53 K83 ["UpsellTreatAMPErrorAsShowBanner"]
+      329 NAMECALL                         R51 R51 K6 ["GetFastFlag"]
+      331 CALL                             R51 2 1
       332 GETIMPORT                        R52 K4 [game]
-      334 LOADK                            R54 K84 ["UpsellTreatAMPErrorAsShowBanner"]
+      334 LOADK                            R54 K84 ["UpsellTreatAMPActionableAsShowBanner"]
       335 NAMECALL                         R52 R52 K6 ["GetFastFlag"]
       337 CALL                             R52 2 1
       338 GETIMPORT                        R53 K4 [game]
-      340 LOADK                            R55 K85 ["UpsellTreatAMPActionableAsShowBanner"]
+      340 LOADK                            R55 K85 ["UpsellCollabTrustedConnection2"]
       341 NAMECALL                         R53 R53 K6 ["GetFastFlag"]
       343 CALL                             R53 2 1
-      344 GETIMPORT                        R54 K4 [game]
-      346 LOADK                            R56 K86 ["UpsellCollabTrustedConnection2"]
-      347 NAMECALL                         R54 R54 K6 ["GetFastFlag"]
-      349 CALL                             R54 2 1
-      350 NEWCLOSURE                       R55 P0
-      351 CAPTURE                          VAL R16
-      352 CAPTURE                          VAL R40
-      353 CAPTURE                          VAL R2
-      354 CAPTURE                          VAL R27
-      355 CAPTURE                          VAL R32
-      356 CAPTURE                          VAL R6
-      357 CAPTURE                          VAL R28
-      358 CAPTURE                          VAL R29
-      359 CAPTURE                          VAL R30
-      360 CAPTURE                          VAL R33
-      361 CAPTURE                          VAL R34
-      362 CAPTURE                          VAL R35
-      363 CAPTURE                          VAL R36
-      364 CAPTURE                          VAL R38
-      365 CAPTURE                          REF R39
-      366 CAPTURE                          VAL R31
-      367 CAPTURE                          VAL R5
-      368 CAPTURE                          VAL R3
-      369 CAPTURE                          VAL R19
-      370 CAPTURE                          VAL R15
-      371 CAPTURE                          VAL R21
-      372 CAPTURE                          VAL R22
-      373 CAPTURE                          VAL R8
-      374 CAPTURE                          VAL R11
-      375 CAPTURE                          VAL R10
-      376 CAPTURE                          VAL R54
-      377 CAPTURE                          VAL R44
-      378 CAPTURE                          VAL R42
-      379 CAPTURE                          VAL R43
-      380 CAPTURE                          VAL R46
-      381 CAPTURE                          VAL R49
-      382 CAPTURE                          VAL R41
-      383 CAPTURE                          VAL R52
-      384 CAPTURE                          VAL R53
+      344 NEWCLOSURE                       R54 P0
+      345 CAPTURE                          VAL R16
+      346 CAPTURE                          VAL R40
+      347 CAPTURE                          VAL R2
+      348 CAPTURE                          VAL R27
+      349 CAPTURE                          VAL R32
+      350 CAPTURE                          VAL R6
+      351 CAPTURE                          VAL R28
+      352 CAPTURE                          VAL R29
+      353 CAPTURE                          VAL R30
+      354 CAPTURE                          VAL R33
+      355 CAPTURE                          VAL R34
+      356 CAPTURE                          VAL R35
+      357 CAPTURE                          VAL R36
+      358 CAPTURE                          VAL R38
+      359 CAPTURE                          REF R39
+      360 CAPTURE                          VAL R31
+      361 CAPTURE                          VAL R5
+      362 CAPTURE                          VAL R3
+      363 CAPTURE                          VAL R19
+      364 CAPTURE                          VAL R15
+      365 CAPTURE                          VAL R21
+      366 CAPTURE                          VAL R22
+      367 CAPTURE                          VAL R8
+      368 CAPTURE                          VAL R11
+      369 CAPTURE                          VAL R10
+      370 CAPTURE                          VAL R53
+      371 CAPTURE                          VAL R44
+      372 CAPTURE                          VAL R42
+      373 CAPTURE                          VAL R43
+      374 CAPTURE                          VAL R46
+      375 CAPTURE                          VAL R48
+      376 CAPTURE                          VAL R41
+      377 CAPTURE                          VAL R51
+      378 CAPTURE                          VAL R52
+      379 CAPTURE                          VAL R50
+      380 CAPTURE                          VAL R49
+      381 SETTABLEKS                       R54 R26 K86 ["init"]
+      383 DUPCLOSURE                       R54 K87 [PROTO_22]
+      384 CAPTURE                          VAL R44
       385 CAPTURE                          VAL R47
-      386 CAPTURE                          VAL R51
-      387 CAPTURE                          VAL R50
-      388 SETTABLEKS                       R55 R26 K87 ["init"]
-      390 DUPCLOSURE                       R55 K88 [PROTO_21]
-      391 CAPTURE                          VAL R44
-      392 CAPTURE                          VAL R48
-      393 CAPTURE                          VAL R54
-      394 SETTABLEKS                       R55 R26 K89 ["didUpdate"]
-      396 DUPCLOSURE                       R55 K90 [PROTO_22]
-      397 SETTABLEKS                       R55 R26 K91 ["componentWillUnmount"]
-      399 DUPCLOSURE                       R55 K92 [PROTO_23]
-      400 CAPTURE                          VAL R20
-      401 CAPTURE                          VAL R7
-      402 CAPTURE                          VAL R9
-      403 CAPTURE                          VAL R2
-      404 CAPTURE                          VAL R24
-      405 CAPTURE                          VAL R48
-      406 CAPTURE                          VAL R54
-      407 CAPTURE                          VAL R25
-      408 CAPTURE                          VAL R15
-      409 CAPTURE                          VAL R18
-      410 CAPTURE                          VAL R17
-      411 CAPTURE                          VAL R13
-      412 CAPTURE                          VAL R1
-      413 CAPTURE                          VAL R14
-      414 SETTABLEKS                       R55 R26 K93 ["render"]
-      416 CLOSEUPVALS                      R39
-      417 RETURN                           R26 1
+      386 CAPTURE                          VAL R53
+      387 SETTABLEKS                       R54 R26 K88 ["didUpdate"]
+      389 DUPCLOSURE                       R54 K89 [PROTO_23]
+      390 SETTABLEKS                       R54 R26 K90 ["componentWillUnmount"]
+      392 DUPCLOSURE                       R54 K91 [PROTO_24]
+      393 CAPTURE                          VAL R20
+      394 CAPTURE                          VAL R7
+      395 CAPTURE                          VAL R9
+      396 CAPTURE                          VAL R2
+      397 CAPTURE                          VAL R24
+      398 CAPTURE                          VAL R47
+      399 CAPTURE                          VAL R53
+      400 CAPTURE                          VAL R25
+      401 CAPTURE                          VAL R15
+      402 CAPTURE                          VAL R18
+      403 CAPTURE                          VAL R17
+      404 CAPTURE                          VAL R13
+      405 CAPTURE                          VAL R1
+      406 CAPTURE                          VAL R14
+      407 SETTABLEKS                       R54 R26 K92 ["render"]
+      409 CLOSEUPVALS                      R39
+      410 RETURN                           R26 1

@@ -9,58 +9,58 @@ PROTO_1:
         3 RETURN                           R0 0
 
 PROTO_2:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["useContext"]
-        3 GETUPVAL                         R2 1
-        4 GETTABLEKS                       R2 R2 K1 ["Context"]
-        6 CALL                             R1 1 1
-        7 GETUPVAL                         R2 0
-        8 GETTABLEKS                       R2 R2 K2 ["useState"]
-       10 LOADN                            R3 0
-       11 CALL                             R2 1 2
-       12 GETUPVAL                         R4 0
-       13 GETTABLEKS                       R4 R4 K3 ["useCallback"]
-       15 NEWCLOSURE                       R5 P0
-       16 CAPTURE                          VAL R3
-       17 NEWTABLE                         R6 0 1
-       19 MOVE                             R7 R3
-       20 SETLIST                          R6 R7 1 [1]
-       22 CALL                             R4 2 1
-       23 GETUPVAL                         R5 0
-       24 GETTABLEKS                       R5 R5 K4 ["createElement"]
-       26 GETUPVAL                         R6 2
-       27 DUPTABLE                         R7 K7 [{["tag"] = "col gap-medium auto-xy radius-medium bg-surface-0"}]
-       28 DUPTABLE                         R8 K10 [{"Label", "Button"}]
-       29 GETUPVAL                         R9 0
-       30 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       32 GETUPVAL                         R10 3
-       33 DUPTABLE                         R11 K15 [{["Text"], ["tag"] = "auto-xy content-emphasis", ["testId"] = "--counter-example-text"}]
-       34 LOADK                            R14 K16 ["CounterExample"]
-       35 LOADK                            R15 K17 ["CounterLabel"]
-       36 DUPTABLE                         R16 K19 [{"counter"}]
-       37 SETTABLEKS                       R2 R16 K18 ["counter"]
-       39 NAMECALL                         R12 R1 K20 ["getText"]
-       41 CALL                             R12 4 1
-       42 SETTABLEKS                       R12 R11 K11 ["Text"]
-       44 CALL                             R9 2 1
-       45 SETTABLEKS                       R9 R8 K8 ["Label"]
-       47 GETUPVAL                         R9 0
-       48 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       50 GETUPVAL                         R10 4
-       51 DUPTABLE                         R11 K25 [{["text"], ["onActivated"], ["variant"], ["testId"] = "--counter-example-button"}]
-       52 LOADK                            R14 K16 ["CounterExample"]
-       53 LOADK                            R15 K9 ["Button"]
-       54 NAMECALL                         R12 R1 K20 ["getText"]
-       56 CALL                             R12 3 1
-       57 SETTABLEKS                       R12 R11 K21 ["text"]
-       59 SETTABLEKS                       R4 R11 K22 ["onActivated"]
-       61 GETUPVAL                         R12 5
-       62 GETTABLEKS                       R12 R12 K26 ["Emphasis"]
-       64 SETTABLEKS                       R12 R11 K23 ["variant"]
-       66 CALL                             R9 2 1
-       67 SETTABLEKS                       R9 R8 K9 ["Button"]
-       69 CALL                             R5 3 -1
-       70 RETURN                           R5 -1
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["useContext"]
+        3 GETUPVAL                         R1 1
+        4 GETTABLEKS                       R1 R1 K1 ["Context"]
+        6 CALL                             R0 1 1
+        7 GETUPVAL                         R1 0
+        8 GETTABLEKS                       R1 R1 K2 ["useState"]
+       10 LOADN                            R2 0
+       11 CALL                             R1 1 2
+       12 GETUPVAL                         R3 0
+       13 GETTABLEKS                       R3 R3 K3 ["useCallback"]
+       15 NEWCLOSURE                       R4 P0
+       16 CAPTURE                          VAL R2
+       17 NEWTABLE                         R5 0 1
+       19 MOVE                             R6 R2
+       20 SETLIST                          R5 R6 1 [1]
+       22 CALL                             R3 2 1
+       23 GETUPVAL                         R4 0
+       24 GETTABLEKS                       R4 R4 K4 ["createElement"]
+       26 GETUPVAL                         R5 2
+       27 DUPTABLE                         R6 K7 [{["tag"] = "col gap-medium auto-xy radius-medium bg-surface-0"}]
+       28 DUPTABLE                         R7 K10 [{"Label", "Button"}]
+       29 GETUPVAL                         R8 0
+       30 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       32 GETUPVAL                         R9 3
+       33 DUPTABLE                         R10 K15 [{["Text"], ["tag"] = "auto-xy content-emphasis", ["testId"] = "--counter-example-text"}]
+       34 LOADK                            R13 K16 ["CounterExample"]
+       35 LOADK                            R14 K17 ["CounterLabel"]
+       36 DUPTABLE                         R15 K19 [{"counter"}]
+       37 SETTABLEKS                       R1 R15 K18 ["counter"]
+       39 NAMECALL                         R11 R0 K20 ["getText"]
+       41 CALL                             R11 4 1
+       42 SETTABLEKS                       R11 R10 K11 ["Text"]
+       44 CALL                             R8 2 1
+       45 SETTABLEKS                       R8 R7 K8 ["Label"]
+       47 GETUPVAL                         R8 0
+       48 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       50 GETUPVAL                         R9 4
+       51 DUPTABLE                         R10 K25 [{["text"], ["onActivated"], ["variant"], ["testId"] = "--counter-example-button"}]
+       52 LOADK                            R13 K16 ["CounterExample"]
+       53 LOADK                            R14 K9 ["Button"]
+       54 NAMECALL                         R11 R0 K20 ["getText"]
+       56 CALL                             R11 3 1
+       57 SETTABLEKS                       R11 R10 K21 ["text"]
+       59 SETTABLEKS                       R3 R10 K22 ["onActivated"]
+       61 GETUPVAL                         R11 5
+       62 GETTABLEKS                       R11 R11 K26 ["Emphasis"]
+       64 SETTABLEKS                       R11 R10 K23 ["variant"]
+       66 CALL                             R8 2 1
+       67 SETTABLEKS                       R8 R7 K9 ["Button"]
+       69 CALL                             R4 3 -1
+       70 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

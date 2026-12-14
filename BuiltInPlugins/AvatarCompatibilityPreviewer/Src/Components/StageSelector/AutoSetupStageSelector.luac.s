@@ -142,17 +142,30 @@ PROTO_0:
       208 CALL                             R10 2 1
       209 SETTABLEKS                       R10 R9 K19 ["SettingsButton"]
       211 GETTABLEKS                       R10 R5 K78 ["enabled"]
-      213 JUMPIFNOT                        R10 ; [+10]
-      214 GETUPVAL                         R10 3
-      215 GETTABLEKS                       R10 R10 K5 ["createElement"]
-      217 GETUPVAL                         R11 10
-      218 DUPTABLE                         R12 K81 [{["type"] = "autoSetup", ["close"]}]
-      219 GETTABLEKS                       R13 R5 K82 ["disable"]
-      221 SETTABLEKS                       R13 R12 K80 ["close"]
-      223 CALL                             R10 2 1
-      224 SETTABLEKS                       R10 R9 K20 ["SettingsMenu"]
-      226 CALL                             R6 3 -1
-      227 RETURN                           R6 -1
+      213 JUMPIFNOT                        R10 ; [+28]
+      214 GETUPVAL                         R11 10
+      215 CALL                             R11 0 1
+      216 JUMPIFNOT                        R11 ; [+15]
+      217 GETUPVAL                         R10 3
+      218 GETTABLEKS                       R10 R10 K5 ["createElement"]
+      220 GETUPVAL                         R11 11
+      221 DUPTABLE                         R12 K81 [{"close", "model"}]
+      222 GETTABLEKS                       R13 R5 K82 ["disable"]
+      224 SETTABLEKS                       R13 R12 K79 ["close"]
+      226 GETTABLEKS                       R13 R0 K80 ["model"]
+      228 SETTABLEKS                       R13 R12 K80 ["model"]
+      230 CALL                             R10 2 1
+      231 JUMP                             ; [+10]
+      232 GETUPVAL                         R10 3
+      233 GETTABLEKS                       R10 R10 K5 ["createElement"]
+      235 GETUPVAL                         R11 12
+      236 DUPTABLE                         R12 K84 [{["type"] = "autoSetup", ["close"]}]
+      237 GETTABLEKS                       R13 R5 K82 ["disable"]
+      239 SETTABLEKS                       R13 R12 K79 ["close"]
+      241 CALL                             R10 2 1
+      242 SETTABLEKS                       R10 R9 K20 ["SettingsMenu"]
+      244 CALL                             R6 3 -1
+      245 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -184,43 +197,55 @@ MAIN:
        45 CALL                             R5 1 1
        46 GETIMPORT                        R6 K5 [require]
        48 GETTABLEKS                       R7 R0 K10 ["Src"]
-       50 GETTABLEKS                       R7 R7 K15 ["Hooks"]
-       52 GETTABLEKS                       R7 R7 K16 ["useToggleState"]
+       50 GETTABLEKS                       R7 R7 K13 ["Flags"]
+       52 GETTABLEKS                       R7 R7 K15 ["getFFlagAvatarPreviewerModularAutoSetup"]
        54 CALL                             R6 1 1
        55 GETIMPORT                        R7 K5 [require]
        57 GETTABLEKS                       R8 R0 K10 ["Src"]
-       59 GETTABLEKS                       R8 R8 K17 ["Components"]
-       61 GETTABLEKS                       R8 R8 K18 ["AvatarSettings"]
+       59 GETTABLEKS                       R8 R8 K16 ["Hooks"]
+       61 GETTABLEKS                       R8 R8 K17 ["useToggleState"]
        63 CALL                             R7 1 1
        64 GETIMPORT                        R8 K5 [require]
        66 GETTABLEKS                       R9 R0 K10 ["Src"]
-       68 GETTABLEKS                       R9 R9 K17 ["Components"]
-       70 GETTABLEKS                       R9 R9 K19 ["UGCValidationContext"]
+       68 GETTABLEKS                       R9 R9 K18 ["Components"]
+       70 GETTABLEKS                       R9 R9 K19 ["AutoSetupSettings"]
        72 CALL                             R8 1 1
        73 GETIMPORT                        R9 K5 [require]
        75 GETTABLEKS                       R10 R0 K10 ["Src"]
-       77 GETTABLEKS                       R10 R10 K17 ["Components"]
-       79 GETTABLEKS                       R10 R10 K20 ["StageSelector"]
-       81 GETTABLEKS                       R10 R10 K21 ["StageSelectorButton"]
-       83 CALL                             R9 1 1
-       84 GETTABLEKS                       R10 R1 K22 ["UI"]
-       86 GETTABLEKS                       R11 R10 K23 ["Pane"]
-       88 GETTABLEKS                       R12 R1 K24 ["Util"]
-       90 GETTABLEKS                       R12 R12 K25 ["LayoutOrderIterator"]
-       92 GETTABLEKS                       R13 R1 K26 ["ContextServices"]
-       94 GETTABLEKS                       R13 R13 K27 ["Localization"]
-       96 GETTABLEKS                       R14 R1 K26 ["ContextServices"]
-       98 GETTABLEKS                       R14 R14 K28 ["Stylizer"]
-      100 DUPCLOSURE                       R15 K29 [PROTO_0]
-      101 CAPTURE                          VAL R14
-      102 CAPTURE                          VAL R13
-      103 CAPTURE                          VAL R12
-      104 CAPTURE                          VAL R3
-      105 CAPTURE                          VAL R8
-      106 CAPTURE                          VAL R6
-      107 CAPTURE                          VAL R11
-      108 CAPTURE                          VAL R5
-      109 CAPTURE                          VAL R9
-      110 CAPTURE                          VAL R2
-      111 CAPTURE                          VAL R7
-      112 RETURN                           R15 1
+       77 GETTABLEKS                       R10 R10 K18 ["Components"]
+       79 GETTABLEKS                       R10 R10 K20 ["AvatarSettings"]
+       81 CALL                             R9 1 1
+       82 GETIMPORT                        R10 K5 [require]
+       84 GETTABLEKS                       R11 R0 K10 ["Src"]
+       86 GETTABLEKS                       R11 R11 K18 ["Components"]
+       88 GETTABLEKS                       R11 R11 K21 ["UGCValidationContext"]
+       90 CALL                             R10 1 1
+       91 GETIMPORT                        R11 K5 [require]
+       93 GETTABLEKS                       R12 R0 K10 ["Src"]
+       95 GETTABLEKS                       R12 R12 K18 ["Components"]
+       97 GETTABLEKS                       R12 R12 K22 ["StageSelector"]
+       99 GETTABLEKS                       R12 R12 K23 ["StageSelectorButton"]
+      101 CALL                             R11 1 1
+      102 GETTABLEKS                       R12 R1 K24 ["UI"]
+      104 GETTABLEKS                       R13 R12 K25 ["Pane"]
+      106 GETTABLEKS                       R14 R1 K26 ["Util"]
+      108 GETTABLEKS                       R14 R14 K27 ["LayoutOrderIterator"]
+      110 GETTABLEKS                       R15 R1 K28 ["ContextServices"]
+      112 GETTABLEKS                       R15 R15 K29 ["Localization"]
+      114 GETTABLEKS                       R16 R1 K28 ["ContextServices"]
+      116 GETTABLEKS                       R16 R16 K30 ["Stylizer"]
+      118 DUPCLOSURE                       R17 K31 [PROTO_0]
+      119 CAPTURE                          VAL R16
+      120 CAPTURE                          VAL R15
+      121 CAPTURE                          VAL R14
+      122 CAPTURE                          VAL R3
+      123 CAPTURE                          VAL R10
+      124 CAPTURE                          VAL R7
+      125 CAPTURE                          VAL R13
+      126 CAPTURE                          VAL R5
+      127 CAPTURE                          VAL R11
+      128 CAPTURE                          VAL R2
+      129 CAPTURE                          VAL R6
+      130 CAPTURE                          VAL R8
+      131 CAPTURE                          VAL R9
+      132 RETURN                           R17 1

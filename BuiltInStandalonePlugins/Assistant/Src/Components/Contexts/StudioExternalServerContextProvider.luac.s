@@ -296,57 +296,73 @@ PROTO_21:
         3 JUMPIF                           R0 ; [+2]
         4 LOADNIL                          R0
         5 RETURN                           R0 1
-        6 DUPCLOSURE                       R1 K1 [PROTO_19]
-        7 CAPTURE                          UPVAL U1
-        8 FASTPCALL                        pcall 1 ; [+2]
-        9 GETIMPORT                        R0 K3 [pcall]
-       11 CALL                             R0 1 2
-       12 LOADNIL                          R2
-       13 LOADNIL                          R3
-       14 LOADNIL                          R4
-       15 JUMPIF                           R0 ; [+8]
-       16 LOADK                            R2 K4 ["threw"]
-       17 FASTCALL1                        TOSTRING R1 ; [+3]
-       18 MOVE                             R6 R1
-       19 GETIMPORT                        R5 K6 [tostring]
-       21 CALL                             R5 1 1
-       22 MOVE                             R3 R5
-       23 JUMP                             ; [+13]
-       24 FASTCALL1                        TYPE R1 ; [+3]
-       25 MOVE                             R6 R1
-       26 GETIMPORT                        R5 K8 [type]
-       28 CALL                             R5 1 1
-       29 JUMPIFNOTEQKS                    R5 K9 ["string"] ; [+3]
-       31 JUMPIFNOTEQKS                    R1 K10 [""] ; [+3]
-       33 LOADK                            R2 K11 ["missing"]
-       34 JUMP                             ; [+2]
-       35 LOADK                            R2 K12 ["ok"]
-       36 MOVE                             R4 R1
-       37 GETUPVAL                         R5 2
-       38 GETTABLEKS                       R5 R5 K13 ["current"]
-       40 JUMPIFEQ                         R5 R2 ; [+12]
-       42 GETUPVAL                         R5 2
-       43 SETTABLEKS                       R2 R5 K13 ["current"]
-       45 NEWCLOSURE                       R6 P1
-       46 CAPTURE                          UPVAL U1
-       47 CAPTURE                          REF R2
-       48 CAPTURE                          REF R3
-       49 FASTPCALL                        pcall 1 ; [+2]
-       50 GETIMPORT                        R5 K3 [pcall]
-       52 CALL                             R5 1 0
-       53 JUMPIFNOT                        R4 ; [+9]
-       54 DUPTABLE                         R5 K15 [{"authorization"}]
-       55 LOADK                            R6 K16 ["Bearer %*"]
-       56 MOVE                             R8 R4
-       57 NAMECALL                         R6 R6 K17 ["format"]
-       59 CALL                             R6 2 1
-       60 SETTABLEKS                       R6 R5 K14 ["authorization"]
-       62 JUMP                             ; [+1]
-       63 LOADNIL                          R5
-       64 CLOSEUPVALS                      R2
-       65 RETURN                           R5 1
+        6 GETUPVAL                         R0 0
+        7 GETTABLEKS                       R0 R0 K1 ["EngineFeatureAssistantMCPProxyTokenSharedReadEnabled"]
+        9 JUMPIFNOT                        R0 ; [+5]
+       10 GETUPVAL                         R0 1
+       11 GETTABLEKS                       R0 R0 K2 ["getAuthHeaders"]
+       13 CALL                             R0 0 -1
+       14 RETURN                           R0 -1
+       15 DUPCLOSURE                       R1 K3 [PROTO_19]
+       16 CAPTURE                          UPVAL U2
+       17 FASTPCALL                        pcall 1 ; [+2]
+       18 GETIMPORT                        R0 K5 [pcall]
+       20 CALL                             R0 1 2
+       21 LOADNIL                          R2
+       22 LOADNIL                          R3
+       23 LOADNIL                          R4
+       24 JUMPIF                           R0 ; [+8]
+       25 LOADK                            R2 K6 ["threw"]
+       26 FASTCALL1                        TOSTRING R1 ; [+3]
+       27 MOVE                             R6 R1
+       28 GETIMPORT                        R5 K8 [tostring]
+       30 CALL                             R5 1 1
+       31 MOVE                             R3 R5
+       32 JUMP                             ; [+13]
+       33 FASTCALL1                        TYPE R1 ; [+3]
+       34 MOVE                             R6 R1
+       35 GETIMPORT                        R5 K10 [type]
+       37 CALL                             R5 1 1
+       38 JUMPIFNOTEQKS                    R5 K11 ["string"] ; [+3]
+       40 JUMPIFNOTEQKS                    R1 K12 [""] ; [+3]
+       42 LOADK                            R2 K13 ["missing"]
+       43 JUMP                             ; [+2]
+       44 LOADK                            R2 K14 ["ok"]
+       45 MOVE                             R4 R1
+       46 GETUPVAL                         R5 3
+       47 GETTABLEKS                       R5 R5 K15 ["current"]
+       49 JUMPIFEQ                         R5 R2 ; [+12]
+       51 GETUPVAL                         R5 3
+       52 SETTABLEKS                       R2 R5 K15 ["current"]
+       54 NEWCLOSURE                       R6 P1
+       55 CAPTURE                          UPVAL U2
+       56 CAPTURE                          REF R2
+       57 CAPTURE                          REF R3
+       58 FASTPCALL                        pcall 1 ; [+2]
+       59 GETIMPORT                        R5 K5 [pcall]
+       61 CALL                             R5 1 0
+       62 JUMPIFNOT                        R4 ; [+9]
+       63 DUPTABLE                         R5 K17 [{"authorization"}]
+       64 LOADK                            R6 K18 ["Bearer %*"]
+       65 MOVE                             R8 R4
+       66 NAMECALL                         R6 R6 K19 ["format"]
+       68 CALL                             R6 2 1
+       69 SETTABLEKS                       R6 R5 K16 ["authorization"]
+       71 JUMP                             ; [+1]
+       72 LOADNIL                          R5
+       73 CLOSEUPVALS                      R2
+       74 RETURN                           R5 1
 
 PROTO_22:
+        0 GETUPVAL                         R0 0
+        1 JUMPIFNOT                        R0 ; [+4]
+        2 GETUPVAL                         R0 0
+        3 CALL                             R0 0 0
+        4 LOADNIL                          R0
+        5 SETUPVAL                         R0 0
+        6 RETURN                           R0 0
+
+PROTO_23:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["startExternalServer"]
         3 GETUPVAL                         R1 1
@@ -354,40 +370,46 @@ PROTO_22:
         5 CALL                             R0 2 -1
         6 RETURN                           R0 -1
 
-PROTO_23:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["destructor"]
-        3 CALL                             R0 0 0
-        4 GETUPVAL                         R0 1
-        5 NAMECALL                         R0 R0 K1 ["close"]
-        7 CALL                             R0 1 0
-        8 GETUPVAL                         R0 2
-        9 GETTABLEKS                       R0 R0 K2 ["current"]
-       11 LOADNIL                          R2
-       12 NAMECALL                         R0 R0 K3 ["set"]
-       14 CALL                             R0 2 0
-       15 GETUPVAL                         R0 3
-       16 LOADNIL                          R1
-       17 SETTABLEKS                       R1 R0 K2 ["current"]
-       19 GETUPVAL                         R0 4
-       20 GETTABLEKS                       R0 R0 K4 ["FFlagMCPClientCountAsASetting"]
-       22 JUMPIFNOT                        R0 ; [+15]
-       23 GETUPVAL                         R1 5
-       24 JUMPIFNOT                        R1 ; [+1]
-       25 GETUPVAL                         R1 6
-       26 FASTCALL2K                       ASSERT R1 K5 ; [+4]
-       28 LOADK                            R2 K5 ["MCP status setters are not initialized"]
-       29 GETIMPORT                        R0 K7 [assert]
-       31 CALL                             R0 2 0
-       32 GETUPVAL                         R0 5
-       33 LOADNIL                          R1
-       34 CALL                             R0 1 0
-       35 GETUPVAL                         R0 6
-       36 LOADNIL                          R1
-       37 CALL                             R0 1 0
-       38 RETURN                           R0 0
-
 PROTO_24:
+        0 GETUPVAL                         R0 0
+        1 JUMPIFNOT                        R0 ; [+4]
+        2 GETUPVAL                         R0 0
+        3 CALL                             R0 0 0
+        4 LOADNIL                          R0
+        5 SETUPVAL                         R0 0
+        6 GETUPVAL                         R0 1
+        7 GETTABLEKS                       R0 R0 K0 ["destructor"]
+        9 CALL                             R0 0 0
+       10 GETUPVAL                         R0 2
+       11 NAMECALL                         R0 R0 K1 ["close"]
+       13 CALL                             R0 1 0
+       14 GETUPVAL                         R0 3
+       15 GETTABLEKS                       R0 R0 K2 ["current"]
+       17 LOADNIL                          R2
+       18 NAMECALL                         R0 R0 K3 ["set"]
+       20 CALL                             R0 2 0
+       21 GETUPVAL                         R0 4
+       22 LOADNIL                          R1
+       23 SETTABLEKS                       R1 R0 K2 ["current"]
+       25 GETUPVAL                         R0 5
+       26 GETTABLEKS                       R0 R0 K4 ["FFlagMCPClientCountAsASetting"]
+       28 JUMPIFNOT                        R0 ; [+15]
+       29 GETUPVAL                         R1 6
+       30 JUMPIFNOT                        R1 ; [+1]
+       31 GETUPVAL                         R1 7
+       32 FASTCALL2K                       ASSERT R1 K5 ; [+4]
+       34 LOADK                            R2 K5 ["MCP status setters are not initialized"]
+       35 GETIMPORT                        R0 K7 [assert]
+       37 CALL                             R0 2 0
+       38 GETUPVAL                         R0 6
+       39 LOADNIL                          R1
+       40 CALL                             R0 1 0
+       41 GETUPVAL                         R0 7
+       42 LOADNIL                          R1
+       43 CALL                             R0 1 0
+       44 RETURN                           R0 0
+
+PROTO_25:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["new"]
         3 DUPTABLE                         R1 K4 [{["url"] = "ws://localhost:13469/studio", ["getHeadersAsync"]}]
@@ -401,107 +423,126 @@ PROTO_24:
        13 CALL                             R0 1 1
        14 GETUPVAL                         R1 3
        15 SETTABLEKS                       R0 R1 K6 ["current"]
-       17 GETUPVAL                         R1 1
-       18 GETTABLEKS                       R1 R1 K7 ["FFlagMCPClientCountAsASetting"]
-       20 JUMPIFNOT                        R1 ; [+10]
-       21 GETUPVAL                         R2 4
-       22 FASTCALL2K                       ASSERT R2 K8 ; [+4]
-       24 LOADK                            R3 K8 ["MCP status transport setter is not initialized"]
-       25 GETIMPORT                        R1 K10 [assert]
-       27 CALL                             R1 2 0
-       28 GETUPVAL                         R1 4
-       29 MOVE                             R2 R0
-       30 CALL                             R1 1 0
+       17 GETUPVAL                         R2 1
+       18 GETTABLEKS                       R2 R2 K5 ["EngineFeatureAssistantMCPProxyTokenEnabled"]
+       20 JUMPIFNOT                        R2 ; [+10]
+       21 GETUPVAL                         R2 1
+       22 GETTABLEKS                       R2 R2 K7 ["EngineFeatureAssistantMCPProxyTokenSharedReadEnabled"]
+       24 JUMPIFNOT                        R2 ; [+6]
+       25 GETUPVAL                         R1 4
+       26 GETTABLEKS                       R1 R1 K8 ["watchTransport"]
+       28 MOVE                             R2 R0
+       29 CALL                             R1 1 1
+       30 JUMP                             ; [+1]
        31 LOADNIL                          R1
-       32 GETUPVAL                         R2 1
-       33 GETTABLEKS                       R2 R2 K7 ["FFlagMCPClientCountAsASetting"]
-       35 JUMPIFNOT                        R2 ; [+37]
-       36 NEWCLOSURE                       R3 P0
-       37 CAPTURE                          UPVAL U5
-       38 CAPTURE                          VAL R0
-       39 CAPTURE                          UPVAL U6
-       40 FASTPCALL                        pcall 1 ; [+2]
-       41 GETIMPORT                        R2 K12 [pcall]
-       43 CALL                             R2 1 2
-       44 JUMPIF                           R2 ; [+26]
-       45 NAMECALL                         R4 R0 K13 ["close"]
-       47 CALL                             R4 1 0
-       48 GETUPVAL                         R4 3
-       49 LOADNIL                          R5
-       50 SETTABLEKS                       R5 R4 K6 ["current"]
-       52 GETUPVAL                         R5 4
-       53 JUMPIFNOT                        R5 ; [+1]
-       54 GETUPVAL                         R5 7
-       55 FASTCALL2K                       ASSERT R5 K14 ; [+4]
-       57 LOADK                            R6 K14 ["MCP status setters are not initialized"]
-       58 GETIMPORT                        R4 K10 [assert]
-       60 CALL                             R4 2 0
-       61 GETUPVAL                         R4 4
-       62 LOADNIL                          R5
-       63 CALL                             R4 1 0
-       64 GETUPVAL                         R4 7
-       65 LOADNIL                          R5
-       66 CALL                             R4 1 0
-       67 GETIMPORT                        R4 K16 [error]
-       69 MOVE                             R5 R3
-       70 CALL                             R4 1 0
-       71 MOVE                             R1 R3
-       72 JUMP                             ; [+7]
-       73 GETUPVAL                         R2 5
-       74 GETTABLEKS                       R2 R2 K17 ["startExternalServer"]
-       76 MOVE                             R3 R0
-       77 GETUPVAL                         R4 6
-       78 CALL                             R2 2 1
-       79 MOVE                             R1 R2
-       80 GETTABLEKS                       R2 R1 K18 ["promise"]
-       82 NAMECALL                         R2 R2 K19 ["await"]
-       84 CALL                             R2 1 2
-       85 NEWCLOSURE                       R4 P1
-       86 CAPTURE                          REF R1
-       87 CAPTURE                          VAL R0
-       88 CAPTURE                          UPVAL U8
-       89 CAPTURE                          UPVAL U3
-       90 CAPTURE                          UPVAL U1
-       91 CAPTURE                          UPVAL U4
-       92 CAPTURE                          UPVAL U7
-       93 JUMPIF                           R2 ; [+13]
-       94 GETIMPORT                        R5 K21 [warn]
-       96 LOADK                            R6 K22 ["Failed to start external server: %*"]
-       97 MOVE                             R8 R3
-       98 NAMECALL                         R6 R6 K23 ["format"]
-      100 CALL                             R6 2 1
-      101 CALL                             R5 1 0
-      102 MOVE                             R5 R4
-      103 CALL                             R5 0 0
-      104 LOADNIL                          R5
-      105 CLOSEUPVALS                      R1
-      106 RETURN                           R5 1
-      107 GETUPVAL                         R5 8
-      108 GETTABLEKS                       R5 R5 K6 ["current"]
-      110 GETTABLEKS                       R7 R1 K24 ["server"]
-      112 NAMECALL                         R5 R5 K25 ["set"]
-      114 CALL                             R5 2 0
-      115 GETUPVAL                         R5 1
-      116 GETTABLEKS                       R5 R5 K7 ["FFlagMCPClientCountAsASetting"]
-      118 JUMPIFNOT                        R5 ; [+11]
-      119 GETUPVAL                         R6 7
-      120 FASTCALL2K                       ASSERT R6 K26 ; [+4]
-      122 LOADK                            R7 K26 ["MCP status clients setter is not initialized"]
-      123 GETIMPORT                        R5 K10 [assert]
-      125 CALL                             R5 2 0
-      126 GETUPVAL                         R5 7
-      127 GETTABLEKS                       R6 R1 K27 ["activeConnectionsObservable"]
-      129 CALL                             R5 1 0
-      130 DUPTABLE                         R5 K30 [{"disconnect", "connectionCountObservable", "activeConnectionsObservable"}]
-      131 SETTABLEKS                       R4 R5 K28 ["disconnect"]
-      133 GETTABLEKS                       R6 R1 K29 ["connectionCountObservable"]
-      135 SETTABLEKS                       R6 R5 K29 ["connectionCountObservable"]
-      137 GETTABLEKS                       R6 R1 K27 ["activeConnectionsObservable"]
-      139 SETTABLEKS                       R6 R5 K27 ["activeConnectionsObservable"]
-      141 CLOSEUPVALS                      R1
-      142 RETURN                           R5 1
+       32 NEWCLOSURE                       R2 P0
+       33 CAPTURE                          REF R1
+       34 GETUPVAL                         R3 1
+       35 GETTABLEKS                       R3 R3 K9 ["FFlagMCPClientCountAsASetting"]
+       37 JUMPIFNOT                        R3 ; [+10]
+       38 GETUPVAL                         R4 5
+       39 FASTCALL2K                       ASSERT R4 K10 ; [+4]
+       41 LOADK                            R5 K10 ["MCP status transport setter is not initialized"]
+       42 GETIMPORT                        R3 K12 [assert]
+       44 CALL                             R3 2 0
+       45 GETUPVAL                         R3 5
+       46 MOVE                             R4 R0
+       47 CALL                             R3 1 0
+       48 LOADNIL                          R3
+       49 GETUPVAL                         R4 1
+       50 GETTABLEKS                       R4 R4 K9 ["FFlagMCPClientCountAsASetting"]
+       52 JUMPIFNOT                        R4 ; [+41]
+       53 NEWCLOSURE                       R5 P1
+       54 CAPTURE                          UPVAL U6
+       55 CAPTURE                          VAL R0
+       56 CAPTURE                          UPVAL U7
+       57 FASTPCALL                        pcall 1 ; [+2]
+       58 GETIMPORT                        R4 K14 [pcall]
+       60 CALL                             R4 1 2
+       61 JUMPIF                           R4 ; [+30]
+       62 JUMPIFNOT                        R1 ; [+3]
+       63 MOVE                             R6 R1
+       64 CALL                             R6 0 0
+       65 LOADNIL                          R1
+       66 NAMECALL                         R6 R0 K15 ["close"]
+       68 CALL                             R6 1 0
+       69 GETUPVAL                         R6 3
+       70 LOADNIL                          R7
+       71 SETTABLEKS                       R7 R6 K6 ["current"]
+       73 GETUPVAL                         R7 5
+       74 JUMPIFNOT                        R7 ; [+1]
+       75 GETUPVAL                         R7 8
+       76 FASTCALL2K                       ASSERT R7 K16 ; [+4]
+       78 LOADK                            R8 K16 ["MCP status setters are not initialized"]
+       79 GETIMPORT                        R6 K12 [assert]
+       81 CALL                             R6 2 0
+       82 GETUPVAL                         R6 5
+       83 LOADNIL                          R7
+       84 CALL                             R6 1 0
+       85 GETUPVAL                         R6 8
+       86 LOADNIL                          R7
+       87 CALL                             R6 1 0
+       88 GETIMPORT                        R6 K18 [error]
+       90 MOVE                             R7 R5
+       91 CALL                             R6 1 0
+       92 MOVE                             R3 R5
+       93 JUMP                             ; [+7]
+       94 GETUPVAL                         R4 6
+       95 GETTABLEKS                       R4 R4 K19 ["startExternalServer"]
+       97 MOVE                             R5 R0
+       98 GETUPVAL                         R6 7
+       99 CALL                             R4 2 1
+      100 MOVE                             R3 R4
+      101 GETTABLEKS                       R4 R3 K20 ["promise"]
+      103 NAMECALL                         R4 R4 K21 ["await"]
+      105 CALL                             R4 1 2
+      106 NEWCLOSURE                       R6 P2
+      107 CAPTURE                          REF R1
+      108 CAPTURE                          REF R3
+      109 CAPTURE                          VAL R0
+      110 CAPTURE                          UPVAL U9
+      111 CAPTURE                          UPVAL U3
+      112 CAPTURE                          UPVAL U1
+      113 CAPTURE                          UPVAL U5
+      114 CAPTURE                          UPVAL U8
+      115 JUMPIF                           R4 ; [+13]
+      116 GETIMPORT                        R7 K23 [warn]
+      118 LOADK                            R8 K24 ["Failed to start external server: %*"]
+      119 MOVE                             R10 R5
+      120 NAMECALL                         R8 R8 K25 ["format"]
+      122 CALL                             R8 2 1
+      123 CALL                             R7 1 0
+      124 MOVE                             R7 R6
+      125 CALL                             R7 0 0
+      126 LOADNIL                          R7
+      127 CLOSEUPVALS                      R1
+      128 RETURN                           R7 1
+      129 GETUPVAL                         R7 9
+      130 GETTABLEKS                       R7 R7 K6 ["current"]
+      132 GETTABLEKS                       R9 R3 K26 ["server"]
+      134 NAMECALL                         R7 R7 K27 ["set"]
+      136 CALL                             R7 2 0
+      137 GETUPVAL                         R7 1
+      138 GETTABLEKS                       R7 R7 K9 ["FFlagMCPClientCountAsASetting"]
+      140 JUMPIFNOT                        R7 ; [+11]
+      141 GETUPVAL                         R8 8
+      142 FASTCALL2K                       ASSERT R8 K28 ; [+4]
+      144 LOADK                            R9 K28 ["MCP status clients setter is not initialized"]
+      145 GETIMPORT                        R7 K12 [assert]
+      147 CALL                             R7 2 0
+      148 GETUPVAL                         R7 8
+      149 GETTABLEKS                       R8 R3 K29 ["activeConnectionsObservable"]
+      151 CALL                             R7 1 0
+      152 DUPTABLE                         R7 K32 [{"disconnect", "connectionCountObservable", "activeConnectionsObservable"}]
+      153 SETTABLEKS                       R6 R7 K30 ["disconnect"]
+      155 GETTABLEKS                       R8 R3 K31 ["connectionCountObservable"]
+      157 SETTABLEKS                       R8 R7 K31 ["connectionCountObservable"]
+      159 GETTABLEKS                       R8 R3 K29 ["activeConnectionsObservable"]
+      161 SETTABLEKS                       R8 R7 K29 ["activeConnectionsObservable"]
+      163 CLOSEUPVALS                      R1
+      164 RETURN                           R7 1
 
-PROTO_25:
+PROTO_26:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+9]
         2 GETIMPORT                        R1 K2 [task.cancel]
@@ -513,7 +554,7 @@ PROTO_25:
        10 SETUPVAL                         R0 0
        11 RETURN                           R0 0
 
-PROTO_26:
+PROTO_27:
         0 LOADNIL                          R0
         1 GETUPVAL                         R1 0
         2 GETTABLEKS                       R1 R1 K0 ["getNameAsync"]
@@ -539,7 +580,7 @@ PROTO_26:
        31 JUMPBACK                         ; [-31]
        32 RETURN                           R0 0
 
-PROTO_27:
+PROTO_28:
         0 GETIMPORT                        R1 K2 [task.spawn]
         2 NEWCLOSURE                       R2 P0
         3 CAPTURE                          UPVAL U1
@@ -549,7 +590,7 @@ PROTO_27:
         7 SETUPVAL                         R1 0
         8 RETURN                           R0 0
 
-PROTO_28:
+PROTO_29:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+9]
         2 GETIMPORT                        R1 K2 [task.cancel]
@@ -568,7 +609,7 @@ PROTO_28:
        18 SETUPVAL                         R0 1
        19 RETURN                           R0 0
 
-PROTO_29:
+PROTO_30:
         0 JUMPIFNOT                        R0 ; [+10]
         1 GETUPVAL                         R1 0
         2 GETIMPORT                        R2 K2 [task.spawn]
@@ -590,7 +631,7 @@ PROTO_29:
        21 SETUPVAL                         R1 1
        22 RETURN                           R0 0
 
-PROTO_30:
+PROTO_31:
         0 GETUPVAL                         R1 0
         1 JUMPIFNOT                        R1 ; [+9]
         2 GETIMPORT                        R2 K2 [task.cancel]
@@ -628,7 +669,7 @@ PROTO_30:
        42 SETUPVAL                         R2 1
        43 RETURN                           R0 0
 
-PROTO_31:
+PROTO_32:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+9]
         2 GETIMPORT                        R1 K2 [task.cancel]
@@ -650,7 +691,7 @@ PROTO_31:
        22 CALL                             R0 1 0
        23 RETURN                           R0 0
 
-PROTO_32:
+PROTO_33:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+25]
         2 GETUPVAL                         R0 1
@@ -701,7 +742,7 @@ PROTO_32:
        55 CLOSEUPVALS                      R0
        56 RETURN                           R6 1
 
-PROTO_33:
+PROTO_34:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
         2 LOADNIL                          R2
@@ -791,63 +832,74 @@ PROTO_33:
       109 GETTABLEKS                       R9 R9 K6 ["useRef"]
       111 LOADNIL                          R10
       112 CALL                             R9 1 1
-      113 DUPCLOSURE                       R10 K9 [PROTO_18]
-      114 CAPTURE                          UPVAL U1
-      115 GETUPVAL                         R11 3
-      116 GETTABLEKS                       R11 R11 K8 ["useCallback"]
-      118 NEWCLOSURE                       R12 P7
-      119 CAPTURE                          UPVAL U1
-      120 CAPTURE                          UPVAL U8
-      121 CAPTURE                          VAL R9
-      122 NEWTABLE                         R13 0 0
-      124 CALL                             R11 2 1
-      125 GETUPVAL                         R12 3
-      126 GETTABLEKS                       R12 R12 K8 ["useCallback"]
-      128 NEWCLOSURE                       R13 P8
-      129 CAPTURE                          UPVAL U9
-      130 CAPTURE                          UPVAL U1
-      131 CAPTURE                          VAL R11
-      132 CAPTURE                          VAL R5
-      133 CAPTURE                          REF R2
-      134 CAPTURE                          UPVAL U10
-      135 CAPTURE                          VAL R7
-      136 CAPTURE                          REF R3
-      137 CAPTURE                          VAL R4
-      138 NEWTABLE                         R14 0 3
-      140 MOVE                             R15 R11
-      141 MOVE                             R16 R2
-      142 MOVE                             R17 R3
-      143 SETLIST                          R14 R15 3 [1]
-      145 CALL                             R12 2 1
-      146 GETIMPORT                        R14 K13 [Enum.StudioDataModelType.None]
-      148 JUMPIFNOTEQ                      R1 R14 ; [+2]
-      150 LOADB                            R13 0 +1
-      151 LOADB                            R13 1
-      152 GETUPVAL                         R14 3
-      153 GETTABLEKS                       R14 R14 K5 ["useEffect"]
-      155 NEWCLOSURE                       R15 P9
-      156 CAPTURE                          VAL R13
-      157 CAPTURE                          VAL R4
-      158 CAPTURE                          VAL R8
-      159 CAPTURE                          UPVAL U7
-      160 CAPTURE                          UPVAL U1
-      161 CAPTURE                          VAL R5
-      162 NEWTABLE                         R16 0 2
-      164 MOVE                             R17 R13
-      165 MOVE                             R18 R8
-      166 SETLIST                          R16 R17 2 [1]
-      168 CALL                             R14 2 0
-      169 GETUPVAL                         R14 11
-      170 GETUPVAL                         R15 12
-      171 GETTABLEKS                       R15 R15 K14 ["Provider"]
-      173 DUPTABLE                         R16 K16 [{"onConnect"}]
-      174 SETTABLEKS                       R12 R16 K15 ["onConnect"]
-      176 GETTABLEKS                       R17 R0 K17 ["children"]
-      178 CALL                             R14 3 -1
-      179 CLOSEUPVALS                      R2
-      180 RETURN                           R14 -1
+      113 GETUPVAL                         R10 3
+      114 GETTABLEKS                       R10 R10 K4 ["useMemo"]
+      116 GETUPVAL                         R11 8
+      117 GETTABLEKS                       R11 R11 K7 ["new"]
+      119 NEWTABLE                         R12 0 0
+      121 CALL                             R10 2 1
+      122 DUPCLOSURE                       R11 K9 [PROTO_18]
+      123 CAPTURE                          UPVAL U1
+      124 GETUPVAL                         R12 3
+      125 GETTABLEKS                       R12 R12 K8 ["useCallback"]
+      127 NEWCLOSURE                       R13 P7
+      128 CAPTURE                          UPVAL U1
+      129 CAPTURE                          VAL R10
+      130 CAPTURE                          UPVAL U9
+      131 CAPTURE                          VAL R9
+      132 NEWTABLE                         R14 0 1
+      134 MOVE                             R15 R10
+      135 SETLIST                          R14 R15 1 [1]
+      137 CALL                             R12 2 1
+      138 GETUPVAL                         R13 3
+      139 GETTABLEKS                       R13 R13 K8 ["useCallback"]
+      141 NEWCLOSURE                       R14 P8
+      142 CAPTURE                          UPVAL U10
+      143 CAPTURE                          UPVAL U1
+      144 CAPTURE                          VAL R12
+      145 CAPTURE                          VAL R5
+      146 CAPTURE                          VAL R10
+      147 CAPTURE                          REF R2
+      148 CAPTURE                          UPVAL U11
+      149 CAPTURE                          VAL R7
+      150 CAPTURE                          REF R3
+      151 CAPTURE                          VAL R4
+      152 NEWTABLE                         R15 0 4
+      154 MOVE                             R16 R12
+      155 MOVE                             R17 R10
+      156 MOVE                             R18 R2
+      157 MOVE                             R19 R3
+      158 SETLIST                          R15 R16 4 [1]
+      160 CALL                             R13 2 1
+      161 GETIMPORT                        R15 K13 [Enum.StudioDataModelType.None]
+      163 JUMPIFNOTEQ                      R1 R15 ; [+2]
+      165 LOADB                            R14 0 +1
+      166 LOADB                            R14 1
+      167 GETUPVAL                         R15 3
+      168 GETTABLEKS                       R15 R15 K5 ["useEffect"]
+      170 NEWCLOSURE                       R16 P9
+      171 CAPTURE                          VAL R14
+      172 CAPTURE                          VAL R4
+      173 CAPTURE                          VAL R8
+      174 CAPTURE                          UPVAL U7
+      175 CAPTURE                          UPVAL U1
+      176 CAPTURE                          VAL R5
+      177 NEWTABLE                         R17 0 2
+      179 MOVE                             R18 R14
+      180 MOVE                             R19 R8
+      181 SETLIST                          R17 R18 2 [1]
+      183 CALL                             R15 2 0
+      184 GETUPVAL                         R15 12
+      185 GETUPVAL                         R16 13
+      186 GETTABLEKS                       R16 R16 K14 ["Provider"]
+      188 DUPTABLE                         R17 K16 [{"onConnect"}]
+      189 SETTABLEKS                       R13 R17 K15 ["onConnect"]
+      191 GETTABLEKS                       R18 R0 K17 ["children"]
+      193 CALL                             R15 3 -1
+      194 CLOSEUPVALS                      R2
+      195 RETURN                           R15 -1
 
-PROTO_34:
+PROTO_35:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantStartMcpServerWithoutUI"]
         3 JUMPIFNOT                        R1 ; [+14]
@@ -900,72 +952,78 @@ MAIN:
        48 GETIMPORT                        R6 K5 [require]
        50 GETTABLEKS                       R7 R0 K8 ["Src"]
        52 GETTABLEKS                       R7 R7 K9 ["Host"]
-       54 GETTABLEKS                       R7 R7 K15 ["McpStatusSetting"]
+       54 GETTABLEKS                       R7 R7 K15 ["MCPProxyTokenReader"]
        56 CALL                             R6 1 1
        57 GETIMPORT                        R7 K5 [require]
-       59 GETTABLEKS                       R8 R0 K6 ["Packages"]
-       61 GETTABLEKS                       R8 R8 K16 ["ModelContextProtocol"]
-       63 CALL                             R7 1 1
-       64 GETIMPORT                        R8 K5 [require]
-       66 GETTABLEKS                       R9 R0 K6 ["Packages"]
-       68 GETTABLEKS                       R9 R9 K17 ["React"]
-       70 CALL                             R8 1 1
-       71 GETIMPORT                        R9 K5 [require]
-       73 GETTABLEKS                       R10 R0 K6 ["Packages"]
-       75 GETTABLEKS                       R10 R10 K18 ["Signal"]
-       77 CALL                             R9 1 1
-       78 GETIMPORT                        R10 K5 [require]
-       80 GETTABLEKS                       R11 R0 K8 ["Src"]
-       82 GETTABLEKS                       R11 R11 K19 ["Util"]
-       84 GETTABLEKS                       R11 R11 K20 ["StudioIdentification"]
+       59 GETTABLEKS                       R8 R0 K8 ["Src"]
+       61 GETTABLEKS                       R8 R8 K9 ["Host"]
+       63 GETTABLEKS                       R8 R8 K16 ["McpStatusSetting"]
+       65 CALL                             R7 1 1
+       66 GETIMPORT                        R8 K5 [require]
+       68 GETTABLEKS                       R9 R0 K6 ["Packages"]
+       70 GETTABLEKS                       R9 R9 K17 ["ModelContextProtocol"]
+       72 CALL                             R8 1 1
+       73 GETIMPORT                        R9 K5 [require]
+       75 GETTABLEKS                       R10 R0 K6 ["Packages"]
+       77 GETTABLEKS                       R10 R10 K18 ["React"]
+       79 CALL                             R9 1 1
+       80 GETIMPORT                        R10 K5 [require]
+       82 GETTABLEKS                       R11 R0 K6 ["Packages"]
+       84 GETTABLEKS                       R11 R11 K19 ["Signal"]
        86 CALL                             R10 1 1
        87 GETIMPORT                        R11 K5 [require]
        89 GETTABLEKS                       R12 R0 K8 ["Src"]
-       91 GETTABLEKS                       R12 R12 K9 ["Host"]
-       93 GETTABLEKS                       R12 R12 K21 ["startMcpHost"]
+       91 GETTABLEKS                       R12 R12 K20 ["Util"]
+       93 GETTABLEKS                       R12 R12 K21 ["StudioIdentification"]
        95 CALL                             R11 1 1
        96 GETIMPORT                        R12 K5 [require]
        98 GETTABLEKS                       R13 R0 K8 ["Src"]
-      100 GETTABLEKS                       R13 R13 K22 ["Hooks"]
-      102 GETTABLEKS                       R13 R13 K23 ["useFocusedDataModelType"]
+      100 GETTABLEKS                       R13 R13 K9 ["Host"]
+      102 GETTABLEKS                       R13 R13 K22 ["startMcpHost"]
       104 CALL                             R12 1 1
-      105 GETTABLEKS                       R13 R7 K19 ["Util"]
-      107 GETTABLEKS                       R13 R13 K24 ["Observable"]
-      109 GETTABLEKS                       R14 R1 K25 ["Components"]
-      111 GETTABLEKS                       R14 R14 K26 ["Contexts"]
-      113 GETTABLEKS                       R14 R14 K27 ["ExternalServerContext"]
-      115 GETTABLEKS                       R15 R1 K28 ["Guest"]
-      117 GETTABLEKS                       R15 R15 K29 ["Environment"]
-      119 GETTABLEKS                       R16 R4 K30 ["ContextServices"]
-      121 GETTABLEKS                       R16 R16 K31 ["Plugin"]
-      123 GETTABLEKS                       R17 R7 K32 ["WebSocketTransport"]
-      125 GETTABLEKS                       R17 R17 K32 ["WebSocketTransport"]
-      127 GETTABLEKS                       R18 R8 K33 ["createElement"]
-      129 DUPCLOSURE                       R19 K34 [PROTO_4]
-      130 CAPTURE                          VAL R8
-      131 DUPCLOSURE                       R20 K35 [PROTO_7]
-      132 CAPTURE                          VAL R19
-      133 CAPTURE                          VAL R8
-      134 CAPTURE                          VAL R3
-      135 CAPTURE                          VAL R18
-      136 CAPTURE                          VAL R14
-      137 DUPCLOSURE                       R21 K36 [PROTO_33]
-      138 CAPTURE                          VAL R12
-      139 CAPTURE                          VAL R3
-      140 CAPTURE                          VAL R16
-      141 CAPTURE                          VAL R8
-      142 CAPTURE                          VAL R6
-      143 CAPTURE                          VAL R5
-      144 CAPTURE                          VAL R13
-      145 CAPTURE                          VAL R10
-      146 CAPTURE                          VAL R15
-      147 CAPTURE                          VAL R17
-      148 CAPTURE                          VAL R11
-      149 CAPTURE                          VAL R18
-      150 CAPTURE                          VAL R14
-      151 DUPCLOSURE                       R22 K37 [PROTO_34]
-      152 CAPTURE                          VAL R3
-      153 CAPTURE                          VAL R18
-      154 CAPTURE                          VAL R20
-      155 CAPTURE                          VAL R21
-      156 RETURN                           R22 1
+      105 GETIMPORT                        R13 K5 [require]
+      107 GETTABLEKS                       R14 R0 K8 ["Src"]
+      109 GETTABLEKS                       R14 R14 K23 ["Hooks"]
+      111 GETTABLEKS                       R14 R14 K24 ["useFocusedDataModelType"]
+      113 CALL                             R13 1 1
+      114 GETTABLEKS                       R14 R8 K20 ["Util"]
+      116 GETTABLEKS                       R14 R14 K25 ["Observable"]
+      118 GETTABLEKS                       R15 R1 K26 ["Components"]
+      120 GETTABLEKS                       R15 R15 K27 ["Contexts"]
+      122 GETTABLEKS                       R15 R15 K28 ["ExternalServerContext"]
+      124 GETTABLEKS                       R16 R1 K29 ["Guest"]
+      126 GETTABLEKS                       R16 R16 K30 ["Environment"]
+      128 GETTABLEKS                       R17 R4 K31 ["ContextServices"]
+      130 GETTABLEKS                       R17 R17 K32 ["Plugin"]
+      132 GETTABLEKS                       R18 R8 K33 ["WebSocketTransport"]
+      134 GETTABLEKS                       R18 R18 K33 ["WebSocketTransport"]
+      136 GETTABLEKS                       R19 R9 K34 ["createElement"]
+      138 DUPCLOSURE                       R20 K35 [PROTO_4]
+      139 CAPTURE                          VAL R9
+      140 DUPCLOSURE                       R21 K36 [PROTO_7]
+      141 CAPTURE                          VAL R20
+      142 CAPTURE                          VAL R9
+      143 CAPTURE                          VAL R3
+      144 CAPTURE                          VAL R19
+      145 CAPTURE                          VAL R15
+      146 DUPCLOSURE                       R22 K37 [PROTO_34]
+      147 CAPTURE                          VAL R13
+      148 CAPTURE                          VAL R3
+      149 CAPTURE                          VAL R17
+      150 CAPTURE                          VAL R9
+      151 CAPTURE                          VAL R7
+      152 CAPTURE                          VAL R5
+      153 CAPTURE                          VAL R14
+      154 CAPTURE                          VAL R11
+      155 CAPTURE                          VAL R6
+      156 CAPTURE                          VAL R16
+      157 CAPTURE                          VAL R18
+      158 CAPTURE                          VAL R12
+      159 CAPTURE                          VAL R19
+      160 CAPTURE                          VAL R15
+      161 DUPCLOSURE                       R23 K38 [PROTO_35]
+      162 CAPTURE                          VAL R3
+      163 CAPTURE                          VAL R19
+      164 CAPTURE                          VAL R21
+      165 CAPTURE                          VAL R22
+      166 RETURN                           R23 1

@@ -42,46 +42,48 @@ PROTO_0:
        57 CALL                             R6 3 1
        58 LOADN                            R7 0
        59 CALL                             R5 2 0
-       60 JUMP                             ; [+43]
+       60 JUMP                             ; [+47]
        61 GETTABLEKS                       R4 R3 K11 ["kind"]
-       63 JUMPIFNOTEQKS                    R4 K20 ["Validation"] ; [+23]
-       65 GETTABLEKS                       R5 R3 K21 ["validationErrors"]
-       67 JUMPIFNOT                        R5 ; [+7]
-       68 GETIMPORT                        R4 K23 [table.concat]
-       70 GETTABLEKS                       R5 R3 K21 ["validationErrors"]
-       72 LOADK                            R6 K24 [", "]
-       73 CALL                             R4 2 1
-       74 JUMPIF                           R4 ; [+1]
-       75 LOADK                            R4 K17 ["Unknown"]
-       76 GETIMPORT                        R5 K14 [error]
-       78 LOADK                            R6 K25 ["%* with validation error (%*)"]
-       79 MOVE                             R8 R2
-       80 MOVE                             R9 R4
-       81 NAMECALL                         R6 R6 K5 ["format"]
-       83 CALL                             R6 3 1
-       84 LOADN                            R7 0
-       85 CALL                             R5 2 0
-       86 JUMP                             ; [+17]
-       87 GETTABLEKS                       R4 R3 K11 ["kind"]
-       89 JUMPIFNOTEQKS                    R4 K26 ["Network"] ; [+14]
-       91 GETTABLEKS                       R5 R3 K27 ["networkError"]
-       93 ORK                              R4 R5 K17 ["Unknown"]
-       94 GETIMPORT                        R5 K14 [error]
-       96 LOADK                            R6 K28 ["%* with network error (%*)"]
-       97 MOVE                             R8 R2
-       98 MOVE                             R9 R4
-       99 NAMECALL                         R6 R6 K5 ["format"]
-      101 CALL                             R6 3 1
-      102 LOADN                            R7 0
-      103 CALL                             R5 2 0
-      104 GETIMPORT                        R4 K14 [error]
-      106 LOADK                            R5 K15 ["%* with unknown HTTP error"]
-      107 MOVE                             R7 R2
-      108 NAMECALL                         R5 R5 K5 ["format"]
-      110 CALL                             R5 2 1
-      111 LOADN                            R6 0
-      112 CALL                             R4 2 0
-      113 RETURN                           R0 0
+       63 JUMPIFEQKS                       R4 K20 ["Validation"] ; [+5]
+       65 GETTABLEKS                       R4 R3 K11 ["kind"]
+       67 JUMPIFNOTEQKS                    R4 K21 ["InvalidRequest"] ; [+23]
+       69 GETTABLEKS                       R5 R3 K22 ["validationErrors"]
+       71 JUMPIFNOT                        R5 ; [+7]
+       72 GETIMPORT                        R4 K24 [table.concat]
+       74 GETTABLEKS                       R5 R3 K22 ["validationErrors"]
+       76 LOADK                            R6 K25 [", "]
+       77 CALL                             R4 2 1
+       78 JUMPIF                           R4 ; [+1]
+       79 LOADK                            R4 K17 ["Unknown"]
+       80 GETIMPORT                        R5 K14 [error]
+       82 LOADK                            R6 K26 ["%* with validation error (%*)"]
+       83 MOVE                             R8 R2
+       84 MOVE                             R9 R4
+       85 NAMECALL                         R6 R6 K5 ["format"]
+       87 CALL                             R6 3 1
+       88 LOADN                            R7 0
+       89 CALL                             R5 2 0
+       90 JUMP                             ; [+17]
+       91 GETTABLEKS                       R4 R3 K11 ["kind"]
+       93 JUMPIFNOTEQKS                    R4 K27 ["Network"] ; [+14]
+       95 GETTABLEKS                       R5 R3 K28 ["networkError"]
+       97 ORK                              R4 R5 K17 ["Unknown"]
+       98 GETIMPORT                        R5 K14 [error]
+      100 LOADK                            R6 K29 ["%* with network error (%*)"]
+      101 MOVE                             R8 R2
+      102 MOVE                             R9 R4
+      103 NAMECALL                         R6 R6 K5 ["format"]
+      105 CALL                             R6 3 1
+      106 LOADN                            R7 0
+      107 CALL                             R5 2 0
+      108 GETIMPORT                        R4 K14 [error]
+      110 LOADK                            R5 K15 ["%* with unknown HTTP error"]
+      111 MOVE                             R7 R2
+      112 NAMECALL                         R5 R5 K5 ["format"]
+      114 CALL                             R5 2 1
+      115 LOADN                            R6 0
+      116 CALL                             R4 2 0
+      117 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R0 0
@@ -313,18 +315,22 @@ MAIN:
        22 GETTABLEKS                       R4 R0 K10 ["Packages"]
        24 GETTABLEKS                       R4 R4 K12 ["Promise"]
        26 CALL                             R3 1 1
-       27 DUPCLOSURE                       R4 K13 [PROTO_0]
-       28 DUPCLOSURE                       R5 K14 [PROTO_5]
-       29 CAPTURE                          VAL R3
-       30 DUPCLOSURE                       R6 K15 [PROTO_7]
-       31 CAPTURE                          VAL R1
-       32 DUPCLOSURE                       R7 K16 [PROTO_8]
-       33 CAPTURE                          VAL R1
-       34 DUPCLOSURE                       R8 K17 [PROTO_10]
-       35 CAPTURE                          VAL R1
-       36 DUPTABLE                         R9 K22 [{"throwError", "callWithOptions", "parseResponseModel", "decodeValidationFailureBody"}]
-       37 SETTABLEKS                       R4 R9 K18 ["throwError"]
-       39 SETTABLEKS                       R5 R9 K19 ["callWithOptions"]
-       41 SETTABLEKS                       R7 R9 K20 ["parseResponseModel"]
-       43 SETTABLEKS                       R8 R9 K21 ["decodeValidationFailureBody"]
-       45 RETURN                           R9 1
+       27 GETIMPORT                        R4 K9 [require]
+       29 GETTABLEKS                       R5 R0 K10 ["Packages"]
+       31 GETTABLEKS                       R5 R5 K13 ["StudioOpenApi"]
+       33 CALL                             R4 1 1
+       34 DUPCLOSURE                       R5 K14 [PROTO_0]
+       35 DUPCLOSURE                       R6 K15 [PROTO_5]
+       36 CAPTURE                          VAL R3
+       37 DUPCLOSURE                       R7 K16 [PROTO_7]
+       38 CAPTURE                          VAL R1
+       39 DUPCLOSURE                       R8 K17 [PROTO_8]
+       40 CAPTURE                          VAL R1
+       41 DUPCLOSURE                       R9 K18 [PROTO_10]
+       42 CAPTURE                          VAL R1
+       43 DUPTABLE                         R10 K23 [{"throwError", "callWithOptions", "parseResponseModel", "decodeValidationFailureBody"}]
+       44 SETTABLEKS                       R5 R10 K19 ["throwError"]
+       46 SETTABLEKS                       R6 R10 K20 ["callWithOptions"]
+       48 SETTABLEKS                       R8 R10 K21 ["parseResponseModel"]
+       50 SETTABLEKS                       R9 R10 K22 ["decodeValidationFailureBody"]
+       52 RETURN                           R10 1

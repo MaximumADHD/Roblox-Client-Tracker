@@ -20,91 +20,115 @@ PROTO_1:
        12 JUMPIFEQ                         R3 R4 ; [+2]
        14 LOADB                            R2 0 +1
        15 LOADB                            R2 1
-       16 NEWTABLE                         R3 0 2
-       18 DUPTABLE                         R4 K8 [{"id", "text", "trailing", "isChecked"}]
-       19 GETUPVAL                         R5 2
-       20 GETTABLEKS                       R5 R5 K9 ["RbxTexture1"]
-       22 SETTABLEKS                       R5 R4 K4 ["id"]
-       24 GETUPVAL                         R5 3
-       25 MOVE                             R6 R1
-       26 LOADK                            R7 K10 ["TextureGen"]
-       27 LOADK                            R8 K11 ["ModelFastTitle"]
-       28 LOADK                            R9 K12 ["Fast (1K diffuse map, 30 sec)"]
-       29 CALL                             R5 4 1
-       30 SETTABLEKS                       R5 R4 K5 ["text"]
-       32 DUPTABLE                         R5 K15 [{["type"] = "Hint", ["text"]}]
-       33 GETUPVAL                         R6 3
-       34 MOVE                             R7 R1
-       35 LOADK                            R8 K10 ["TextureGen"]
-       36 LOADK                            R9 K16 ["ModelFastDescription"]
-       37 LOADK                            R10 K17 ["Quick flat texture. Great for trying ideas."]
-       38 CALL                             R6 4 1
-       39 SETTABLEKS                       R6 R5 K5 ["text"]
-       41 SETTABLEKS                       R5 R4 K6 ["trailing"]
-       43 NOT                              R5 R2
-       44 SETTABLEKS                       R5 R4 K7 ["isChecked"]
-       46 DUPTABLE                         R5 K8 [{"id", "text", "trailing", "isChecked"}]
-       47 GETUPVAL                         R6 2
-       48 GETTABLEKS                       R6 R6 K3 ["RbxTexture2"]
-       50 SETTABLEKS                       R6 R5 K4 ["id"]
-       52 GETUPVAL                         R6 3
-       53 MOVE                             R7 R1
-       54 LOADK                            R8 K10 ["TextureGen"]
-       55 LOADK                            R9 K18 ["ModelQualityTitle"]
-       56 LOADK                            R10 K19 ["Quality (4K, PBR, minutes)"]
-       57 CALL                             R6 4 1
-       58 SETTABLEKS                       R6 R5 K5 ["text"]
-       60 DUPTABLE                         R6 K15 [{["type"] = "Hint", ["text"]}]
-       61 GETUPVAL                         R7 3
-       62 MOVE                             R8 R1
-       63 LOADK                            R9 K10 ["TextureGen"]
-       64 LOADK                            R10 K20 ["ModelQualityDescription"]
-       65 LOADK                            R11 K21 ["Detailed realistic texture. Great for final assets."]
-       66 CALL                             R7 4 1
-       67 SETTABLEKS                       R7 R6 K5 ["text"]
-       69 SETTABLEKS                       R6 R5 K6 ["trailing"]
-       71 SETTABLEKS                       R2 R5 K7 ["isChecked"]
-       73 SETLIST                          R3 R4 2 [1]
-       75 GETUPVAL                         R4 0
-       76 GETTABLEKS                       R4 R4 K22 ["createElement"]
-       78 GETUPVAL                         R5 4
-       79 DUPTABLE                         R6 K30 [{"LayoutOrder", "text", "items", "onActivated", "disabled", "width", "badge", "testId"}]
-       80 GETTABLEKS                       R7 R0 K23 ["LayoutOrder"]
-       82 SETTABLEKS                       R7 R6 K23 ["LayoutOrder"]
-       84 LOADK                            R9 K10 ["TextureGen"]
-       85 JUMPIFNOT                        R2 ; [+2]
-       86 LOADK                            R10 K31 ["ModelQuality"]
-       87 JUMP                             ; [+1]
-       88 LOADK                            R10 K32 ["ModelFast"]
-       89 NAMECALL                         R7 R1 K33 ["getText"]
-       91 CALL                             R7 3 1
-       92 SETTABLEKS                       R7 R6 K5 ["text"]
-       94 SETTABLEKS                       R3 R6 K24 ["items"]
-       96 NEWCLOSURE                       R7 P0
-       97 CAPTURE                          VAL R0
-       98 SETTABLEKS                       R7 R6 K25 ["onActivated"]
-      100 GETTABLEKS                       R7 R0 K26 ["disabled"]
-      102 SETTABLEKS                       R7 R6 K26 ["disabled"]
-      104 GETUPVAL                         R7 5
-      105 SETTABLEKS                       R7 R6 K27 ["width"]
-      107 JUMPIFNOT                        R2 ; [+12]
-      108 GETUPVAL                         R8 6
-      109 GETTABLEKS                       R8 R8 K34 ["getFFlagTexture2ModelSupportBetaFeature"]
-      111 CALL                             R8 0 1
-      112 JUMPIFNOT                        R8 ; [+7]
-      113 GETUPVAL                         R7 3
-      114 MOVE                             R8 R1
-      115 LOADK                            R9 K35 ["Common"]
-      116 LOADK                            R10 K36 ["Beta"]
-      117 LOADK                            R11 K36 ["Beta"]
-      118 CALL                             R7 4 1
-      119 JUMP                             ; [+1]
-      120 LOADNIL                          R7
-      121 SETTABLEKS                       R7 R6 K28 ["badge"]
-      123 GETTABLEKS                       R7 R0 K29 ["testId"]
-      125 SETTABLEKS                       R7 R6 K29 ["testId"]
-      127 CALL                             R4 2 -1
-      128 RETURN                           R4 -1
+       16 GETUPVAL                         R4 3
+       17 GETTABLEKS                       R4 R4 K4 ["getFFlagGen3dMeshGen"]
+       19 CALL                             R4 0 1
+       20 JUMPIFNOT                        R4 ; [+36]
+       21 NEWTABLE                         R3 0 2
+       23 DUPTABLE                         R4 K8 [{"id", "text", "isChecked"}]
+       24 GETUPVAL                         R5 2
+       25 GETTABLEKS                       R5 R5 K9 ["RbxTexture1"]
+       27 SETTABLEKS                       R5 R4 K5 ["id"]
+       29 LOADK                            R7 K10 ["TextureGen"]
+       30 LOADK                            R8 K11 ["ModelFast"]
+       31 NAMECALL                         R5 R1 K12 ["getText"]
+       33 CALL                             R5 3 1
+       34 SETTABLEKS                       R5 R4 K6 ["text"]
+       36 NOT                              R5 R2
+       37 SETTABLEKS                       R5 R4 K7 ["isChecked"]
+       39 DUPTABLE                         R5 K8 [{"id", "text", "isChecked"}]
+       40 GETUPVAL                         R6 2
+       41 GETTABLEKS                       R6 R6 K3 ["RbxTexture2"]
+       43 SETTABLEKS                       R6 R5 K5 ["id"]
+       45 LOADK                            R8 K10 ["TextureGen"]
+       46 LOADK                            R9 K13 ["ModelQuality"]
+       47 NAMECALL                         R6 R1 K12 ["getText"]
+       49 CALL                             R6 3 1
+       50 SETTABLEKS                       R6 R5 K6 ["text"]
+       52 SETTABLEKS                       R2 R5 K7 ["isChecked"]
+       54 SETLIST                          R3 R4 2 [1]
+       56 JUMP                             ; [+55]
+       57 NEWTABLE                         R3 0 2
+       59 DUPTABLE                         R4 K15 [{"id", "text", "trailing", "isChecked"}]
+       60 GETUPVAL                         R5 2
+       61 GETTABLEKS                       R5 R5 K9 ["RbxTexture1"]
+       63 SETTABLEKS                       R5 R4 K5 ["id"]
+       65 LOADK                            R7 K10 ["TextureGen"]
+       66 LOADK                            R8 K16 ["ModelFastTitle"]
+       67 NAMECALL                         R5 R1 K12 ["getText"]
+       69 CALL                             R5 3 1
+       70 SETTABLEKS                       R5 R4 K6 ["text"]
+       72 DUPTABLE                         R5 K19 [{["type"] = "Hint", ["text"]}]
+       73 LOADK                            R8 K10 ["TextureGen"]
+       74 LOADK                            R9 K20 ["ModelFastDescription"]
+       75 NAMECALL                         R6 R1 K12 ["getText"]
+       77 CALL                             R6 3 1
+       78 SETTABLEKS                       R6 R5 K6 ["text"]
+       80 SETTABLEKS                       R5 R4 K14 ["trailing"]
+       82 NOT                              R5 R2
+       83 SETTABLEKS                       R5 R4 K7 ["isChecked"]
+       85 DUPTABLE                         R5 K15 [{"id", "text", "trailing", "isChecked"}]
+       86 GETUPVAL                         R6 2
+       87 GETTABLEKS                       R6 R6 K3 ["RbxTexture2"]
+       89 SETTABLEKS                       R6 R5 K5 ["id"]
+       91 LOADK                            R8 K10 ["TextureGen"]
+       92 LOADK                            R9 K21 ["ModelQualityTitle"]
+       93 NAMECALL                         R6 R1 K12 ["getText"]
+       95 CALL                             R6 3 1
+       96 SETTABLEKS                       R6 R5 K6 ["text"]
+       98 DUPTABLE                         R6 K19 [{["type"] = "Hint", ["text"]}]
+       99 LOADK                            R9 K10 ["TextureGen"]
+      100 LOADK                            R10 K22 ["ModelQualityDescription"]
+      101 NAMECALL                         R7 R1 K12 ["getText"]
+      103 CALL                             R7 3 1
+      104 SETTABLEKS                       R7 R6 K6 ["text"]
+      106 SETTABLEKS                       R6 R5 K14 ["trailing"]
+      108 SETTABLEKS                       R2 R5 K7 ["isChecked"]
+      110 SETLIST                          R3 R4 2 [1]
+      112 GETUPVAL                         R4 0
+      113 GETTABLEKS                       R4 R4 K23 ["createElement"]
+      115 GETUPVAL                         R5 4
+      116 DUPTABLE                         R6 K31 [{"LayoutOrder", "text", "items", "onActivated", "disabled", "width", "badge", "testId"}]
+      117 GETTABLEKS                       R7 R0 K24 ["LayoutOrder"]
+      119 SETTABLEKS                       R7 R6 K24 ["LayoutOrder"]
+      121 LOADK                            R9 K10 ["TextureGen"]
+      122 JUMPIFNOT                        R2 ; [+2]
+      123 LOADK                            R10 K13 ["ModelQuality"]
+      124 JUMP                             ; [+1]
+      125 LOADK                            R10 K11 ["ModelFast"]
+      126 NAMECALL                         R7 R1 K12 ["getText"]
+      128 CALL                             R7 3 1
+      129 SETTABLEKS                       R7 R6 K6 ["text"]
+      131 SETTABLEKS                       R3 R6 K25 ["items"]
+      133 NEWCLOSURE                       R7 P0
+      134 CAPTURE                          VAL R0
+      135 SETTABLEKS                       R7 R6 K26 ["onActivated"]
+      137 GETTABLEKS                       R7 R0 K27 ["disabled"]
+      139 SETTABLEKS                       R7 R6 K27 ["disabled"]
+      141 GETUPVAL                         R8 3
+      142 GETTABLEKS                       R8 R8 K4 ["getFFlagGen3dMeshGen"]
+      144 CALL                             R8 0 1
+      145 JUMPIFNOT                        R8 ; [+2]
+      146 LOADNIL                          R7
+      147 JUMP                             ; [+1]
+      148 GETUPVAL                         R7 5
+      149 SETTABLEKS                       R7 R6 K28 ["width"]
+      151 JUMPIFNOT                        R2 ; [+11]
+      152 GETUPVAL                         R8 3
+      153 GETTABLEKS                       R8 R8 K32 ["getFFlagTexture2ModelSupportBetaFeature"]
+      155 CALL                             R8 0 1
+      156 JUMPIFNOT                        R8 ; [+6]
+      157 LOADK                            R9 K33 ["Common"]
+      158 LOADK                            R10 K34 ["Beta"]
+      159 NAMECALL                         R7 R1 K12 ["getText"]
+      161 CALL                             R7 3 1
+      162 JUMP                             ; [+1]
+      163 LOADNIL                          R7
+      164 SETTABLEKS                       R7 R6 K29 ["badge"]
+      166 GETTABLEKS                       R7 R0 K30 ["testId"]
+      168 SETTABLEKS                       R7 R6 K30 ["testId"]
+      170 CALL                             R4 2 -1
+      171 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -136,28 +160,22 @@ MAIN:
        45 GETTABLEKS                       R6 R6 K15 ["ComposerMenu"]
        47 CALL                             R5 1 1
        48 GETIMPORT                        R6 K5 [require]
-       50 GETTABLEKS                       R7 R0 K13 ["Src"]
-       52 GETTABLEKS                       R7 R7 K16 ["Util"]
-       54 GETTABLEKS                       R7 R7 K17 ["getLocalizedTextOrDefault"]
+       50 GETTABLEKS                       R7 R0 K16 ["Bin"]
+       52 GETTABLEKS                       R7 R7 K17 ["Common"]
+       54 GETTABLEKS                       R7 R7 K18 ["defineLuaFlags"]
        56 CALL                             R6 1 1
-       57 GETIMPORT                        R7 K5 [require]
-       59 GETTABLEKS                       R8 R0 K18 ["Bin"]
-       61 GETTABLEKS                       R8 R8 K19 ["Common"]
-       63 GETTABLEKS                       R8 R8 K20 ["defineLuaFlags"]
-       65 CALL                             R7 1 1
-       66 GETTABLEKS                       R8 R4 K21 ["Constants"]
-       68 GETTABLEKS                       R8 R8 K22 ["Enums"]
-       70 GETTABLEKS                       R8 R8 K23 ["TextureGenModel"]
-       72 GETIMPORT                        R9 K26 [UDim.new]
-       74 LOADN                            R10 0
-       75 LOADN                            R11 500
-       76 CALL                             R9 2 1
-       77 DUPCLOSURE                       R10 K27 [PROTO_1]
-       78 CAPTURE                          VAL R1
-       79 CAPTURE                          VAL R3
-       80 CAPTURE                          VAL R8
-       81 CAPTURE                          VAL R6
-       82 CAPTURE                          VAL R5
-       83 CAPTURE                          VAL R9
-       84 CAPTURE                          VAL R7
-       85 RETURN                           R10 1
+       57 GETTABLEKS                       R7 R4 K19 ["Constants"]
+       59 GETTABLEKS                       R7 R7 K20 ["Enums"]
+       61 GETTABLEKS                       R7 R7 K21 ["TextureGenModel"]
+       63 GETIMPORT                        R8 K24 [UDim.new]
+       65 LOADN                            R9 0
+       66 LOADN                            R10 500
+       67 CALL                             R8 2 1
+       68 DUPCLOSURE                       R9 K25 [PROTO_1]
+       69 CAPTURE                          VAL R1
+       70 CAPTURE                          VAL R3
+       71 CAPTURE                          VAL R7
+       72 CAPTURE                          VAL R6
+       73 CAPTURE                          VAL R5
+       74 CAPTURE                          VAL R8
+       75 RETURN                           R9 1

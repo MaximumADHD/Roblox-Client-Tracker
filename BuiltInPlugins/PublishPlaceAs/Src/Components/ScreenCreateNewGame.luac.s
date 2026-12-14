@@ -21,6 +21,76 @@ PROTO_1:
        14 RETURN                           R2 1
 
 PROTO_2:
+        0 GETUPVAL                         R0 0
+        1 DUPTABLE                         R2 K4 [{[1] = False, ["bottomText"] = ""}]
+        2 NAMECALL                         R0 R0 K5 ["setState"]
+        4 CALL                             R0 2 0
+        5 RETURN                           R0 0
+
+PROTO_3:
+        0 GETUPVAL                         R3 0
+        1 GETTABLEKS                       R3 R3 K0 ["props"]
+        3 GETTABLEKS                       R4 R3 K1 ["Localization"]
+        5 GETTABLEKS                       R5 R3 K2 ["Changed"]
+        7 JUMPIFEQKS                       R0 K3 ["Submit"] ; [+2]
+        9 LOADB                            R6 0 +1
+       10 LOADB                            R6 1
+       11 JUMPIFNOT                        R6 ; [+63]
+       12 NEWTABLE                         R7 2 0
+       14 GETUPVAL                         R8 1
+       15 GETUPVAL                         R9 2
+       16 SETTABLE                         R9 R7 R8
+       17 GETUPVAL                         R8 3
+       18 LOADB                            R9 1
+       19 SETTABLE                         R9 R7 R8
+       20 GETUPVAL                         R8 4
+       21 GETUPVAL                         R9 5
+       22 GETUPVAL                         R10 6
+       23 GETUPVAL                         R11 7
+       24 MOVE                             R12 R7
+       25 CALL                             R8 4 0
+       26 JUMPIFNOTEQ                      R1 R2 ; [+35]
+       28 GETUPVAL                         R8 0
+       29 DUPTABLE                         R10 K8 [{["showEmailDialog"] = False, ["bottomText"] = ""}]
+       30 NAMECALL                         R8 R8 K9 ["setState"]
+       32 CALL                             R8 2 0
+       33 GETTABLEKS                       R8 R3 K10 ["OnCreateNewGame"]
+       35 JUMPIFNOT                        R8 ; [+5]
+       36 GETTABLEKS                       R8 R3 K10 ["OnCreateNewGame"]
+       38 GETTABLEKS                       R9 R5 K11 ["teamCreateEnabled"]
+       40 CALL                             R8 1 0
+       41 GETTABLEKS                       R8 R3 K12 ["dispatchSetIsPublishing"]
+       43 LOADB                            R9 1
+       44 CALL                             R8 1 0
+       45 GETUPVAL                         R8 8
+       46 GETTABLEKS                       R8 R8 K13 ["saveAll"]
+       48 MOVE                             R9 R5
+       49 MOVE                             R10 R4
+       50 GETTABLEKS                       R11 R3 K14 ["API"]
+       52 NAMECALL                         R11 R11 K15 ["get"]
+       54 CALL                             R11 1 1
+       55 MOVE                             R12 R1
+       56 GETTABLEKS                       R13 R3 K16 ["IsPublish"]
+       58 GETTABLEKS                       R14 R3 K17 ["OwnedGroups"]
+       60 CALL                             R8 6 0
+       61 RETURN                           R0 0
+       62 GETUPVAL                         R8 0
+       63 DUPTABLE                         R10 K18 [{"bottomText"}]
+       64 GETUPVAL                         R13 1
+       65 LOADK                            R14 K19 ["ErrorEmailNotEqual"]
+       66 NAMECALL                         R11 R4 K20 ["getText"]
+       68 CALL                             R11 3 1
+       69 SETTABLEKS                       R11 R10 K6 ["bottomText"]
+       71 NAMECALL                         R8 R8 K9 ["setState"]
+       73 CALL                             R8 2 0
+       74 RETURN                           R0 0
+       75 GETUPVAL                         R7 0
+       76 DUPTABLE                         R9 K8 [{["showEmailDialog"] = False, ["bottomText"] = ""}]
+       77 NAMECALL                         R7 R7 K9 ["setState"]
+       79 CALL                             R7 2 0
+       80 RETURN                           R0 0
+
+PROTO_4:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["isFirstPublish"]
         3 GETTABLEKS                       R2 R0 K1 ["props"]
@@ -44,9 +114,23 @@ PROTO_2:
        31 CAPTURE                          VAL R0
        32 CAPTURE                          UPVAL U2
        33 SETTABLEKS                       R1 R0 K18 ["shouldShowEmailDialog"]
-       35 RETURN                           R0 0
+       35 NEWCLOSURE                       R1 P2
+       36 CAPTURE                          VAL R0
+       37 SETTABLEKS                       R1 R0 K19 ["closeEmailDialog"]
+       39 NEWCLOSURE                       R1 P3
+       40 CAPTURE                          VAL R0
+       41 CAPTURE                          UPVAL U3
+       42 CAPTURE                          UPVAL U2
+       43 CAPTURE                          UPVAL U4
+       44 CAPTURE                          UPVAL U5
+       45 CAPTURE                          UPVAL U6
+       46 CAPTURE                          UPVAL U7
+       47 CAPTURE                          UPVAL U8
+       48 CAPTURE                          UPVAL U9
+       49 SETTABLEKS                       R1 R0 K20 ["onEmailDialogButtonPressed"]
+       51 RETURN                           R0 0
 
-PROTO_3:
+PROTO_5:
         0 JUMPIFNOT                        R0 ; [+22]
         1 JUMPIFEQKN                       R1 K0 [0] ; [+21]
         3 GETUPVAL                         R2 0
@@ -73,7 +157,7 @@ PROTO_3:
        33 CALL                             R2 1 0
        34 RETURN                           R0 0
 
-PROTO_4:
+PROTO_6:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["GamePublishFinished"]
         3 NEWCLOSURE                       R3 P0
@@ -92,7 +176,7 @@ PROTO_4:
        24 CALL                             R1 0 0
        25 RETURN                           R0 0
 
-PROTO_5:
+PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["finishedConnection"]
         2 JUMPIFNOT                        R1 ; [+5]
         3 GETTABLEKS                       R1 R0 K0 ["finishedConnection"]
@@ -100,7 +184,22 @@ PROTO_5:
         7 CALL                             R1 1 0
         8 RETURN                           R0 0
 
-PROTO_6:
+PROTO_8:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["onEmailDialogButtonPressed"]
+        3 LOADK                            R2 K1 ["Submit"]
+        4 GETTABLEN                        R3 R0 1
+        5 GETTABLEN                        R4 R0 2
+        6 CALL                             R1 3 0
+        7 RETURN                           R0 0
+
+PROTO_9:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["closeEmailDialog"]
+        3 CALL                             R0 0 0
+        4 RETURN                           R0 0
+
+PROTO_10:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 JUMPIFNOT                        R0 ; [+11]
@@ -152,76 +251,7 @@ PROTO_6:
        56 CALL                             R0 6 0
        57 RETURN                           R0 0
 
-PROTO_7:
-        0 GETUPVAL                         R0 0
-        1 DUPTABLE                         R2 K4 [{[1] = False, ["bottomText"] = ""}]
-        2 NAMECALL                         R0 R0 K5 ["setState"]
-        4 CALL                             R0 2 0
-        5 RETURN                           R0 0
-
-PROTO_8:
-        0 JUMPIFEQKS                       R0 K0 ["Submit"] ; [+2]
-        2 LOADB                            R3 0 +1
-        3 LOADB                            R3 1
-        4 JUMPIFNOT                        R3 ; [+62]
-        5 NEWTABLE                         R4 2 0
-        7 GETUPVAL                         R5 0
-        8 GETUPVAL                         R6 1
-        9 SETTABLE                         R6 R4 R5
-       10 GETUPVAL                         R5 2
-       11 LOADB                            R6 1
-       12 SETTABLE                         R6 R4 R5
-       13 GETUPVAL                         R5 3
-       14 GETUPVAL                         R6 4
-       15 GETUPVAL                         R7 5
-       16 GETUPVAL                         R8 6
-       17 MOVE                             R9 R4
-       18 CALL                             R5 4 0
-       19 JUMPIFNOTEQ                      R1 R2 ; [+33]
-       21 GETUPVAL                         R5 7
-       22 DUPTABLE                         R7 K5 [{["showEmailDialog"] = False, ["bottomText"] = ""}]
-       23 NAMECALL                         R5 R5 K6 ["setState"]
-       25 CALL                             R5 2 0
-       26 GETUPVAL                         R5 8
-       27 GETTABLEKS                       R5 R5 K7 ["OnCreateNewGame"]
-       29 JUMPIFNOT                        R5 ; [+7]
-       30 GETUPVAL                         R5 8
-       31 GETTABLEKS                       R5 R5 K7 ["OnCreateNewGame"]
-       33 GETUPVAL                         R6 9
-       34 GETTABLEKS                       R6 R6 K8 ["teamCreateEnabled"]
-       36 CALL                             R5 1 0
-       37 GETUPVAL                         R5 10
-       38 LOADB                            R6 1
-       39 CALL                             R5 1 0
-       40 GETUPVAL                         R5 11
-       41 GETTABLEKS                       R5 R5 K9 ["saveAll"]
-       43 GETUPVAL                         R6 9
-       44 GETUPVAL                         R7 12
-       45 GETUPVAL                         R8 13
-       46 MOVE                             R9 R1
-       47 GETUPVAL                         R10 14
-       48 GETUPVAL                         R11 8
-       49 GETTABLEKS                       R11 R11 K10 ["OwnedGroups"]
-       51 CALL                             R5 6 0
-       52 RETURN                           R0 0
-       53 GETUPVAL                         R5 7
-       54 DUPTABLE                         R7 K11 [{"bottomText"}]
-       55 GETUPVAL                         R8 12
-       56 GETUPVAL                         R10 0
-       57 LOADK                            R11 K12 ["ErrorEmailNotEqual"]
-       58 NAMECALL                         R8 R8 K13 ["getText"]
-       60 CALL                             R8 3 1
-       61 SETTABLEKS                       R8 R7 K3 ["bottomText"]
-       63 NAMECALL                         R5 R5 K6 ["setState"]
-       65 CALL                             R5 2 0
-       66 RETURN                           R0 0
-       67 GETUPVAL                         R4 7
-       68 DUPTABLE                         R6 K5 [{["showEmailDialog"] = False, ["bottomText"] = ""}]
-       69 NAMECALL                         R4 R4 K6 ["setState"]
-       71 CALL                             R4 2 0
-       72 RETURN                           R0 0
-
-PROTO_9:
+PROTO_11:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R1 K1 ["Stylizer"]
         4 GETTABLEKS                       R3 R1 K2 ["Localization"]
@@ -271,229 +301,298 @@ PROTO_9:
        63 LOADK                            R14 K22 ["UpdateExistingExperience"]
        64 JUMP                             ; [+1]
        65 LOADK                            R14 K23 ["UpdateExistingGame"]
-       66 DUPTABLE                         R15 K27 [{"MenuBar", "Separator", "Footer"}]
-       67 LOADN                            R17 0
-       68 JUMPIFNOTLT                      R17 R12 ; [+17]
-       70 GETUPVAL                         R16 2
-       71 GETTABLEKS                       R16 R16 K15 ["createElement"]
-       73 GETUPVAL                         R17 5
-       74 DUPTABLE                         R18 K31 [{"Entries", "Selected", "SelectionChanged"}]
-       75 GETUPVAL                         R19 6
-       76 SETTABLEKS                       R19 R18 K28 ["Entries"]
-       78 SETTABLEKS                       R11 R18 K29 ["Selected"]
-       80 GETTABLEKS                       R19 R0 K32 ["changeSelection"]
-       82 SETTABLEKS                       R19 R18 K30 ["SelectionChanged"]
-       84 CALL                             R16 2 1
-       85 JUMP                             ; [+1]
-       86 LOADNIL                          R16
-       87 SETTABLEKS                       R16 R15 K24 ["MenuBar"]
-       89 LOADN                            R17 0
-       90 JUMPIFNOTLT                      R17 R12 ; [+21]
-       92 GETUPVAL                         R16 2
-       93 GETTABLEKS                       R16 R16 K15 ["createElement"]
-       95 GETUPVAL                         R17 7
-       96 DUPTABLE                         R18 K35 [{"Position", "DominantAxis"}]
-       97 GETIMPORT                        R19 K38 [UDim2.new]
-       99 LOADN                            R20 0
-      100 MOVE                             R21 R12
-      101 LOADK                            R22 K39 [0.5]
-      102 LOADN                            R23 0
-      103 CALL                             R19 4 1
-      104 SETTABLEKS                       R19 R18 K33 ["Position"]
-      106 GETIMPORT                        R19 K42 [Enum.DominantAxis.Height]
-      108 SETTABLEKS                       R19 R18 K34 ["DominantAxis"]
-      110 CALL                             R16 2 1
-      111 JUMP                             ; [+1]
-      112 LOADNIL                          R16
-      113 SETTABLEKS                       R16 R15 K25 ["Separator"]
-      115 GETUPVAL                         R16 2
-      116 GETTABLEKS                       R16 R16 K15 ["createElement"]
-      118 GETUPVAL                         R17 8
-      119 DUPTABLE                         R18 K46 [{"MainButton", "OnClose", "NextScreen", "NextScreenText", "IsPublish"}]
-      120 DUPTABLE                         R19 K50 [{"Name", "Active", "OnActivated"}]
-      121 SETTABLEKS                       R13 R19 K47 ["Name"]
-      123 MOVE                             R20 R6
-      124 JUMPIFNOT                        R20 ; [+1]
-      125 NOT                              R20 R7
-      126 SETTABLEKS                       R20 R19 K48 ["Active"]
-      128 NEWCLOSURE                       R20 P0
-      129 CAPTURE                          UPVAL U9
-      130 CAPTURE                          VAL R0
-      131 CAPTURE                          UPVAL U10
-      132 CAPTURE                          UPVAL U11
-      133 CAPTURE                          UPVAL U12
-      134 CAPTURE                          UPVAL U13
-      135 CAPTURE                          UPVAL U14
-      136 CAPTURE                          UPVAL U15
-      137 CAPTURE                          UPVAL U16
-      138 CAPTURE                          VAL R1
-      139 CAPTURE                          VAL R8
-      140 CAPTURE                          VAL R10
-      141 CAPTURE                          UPVAL U17
-      142 CAPTURE                          VAL R3
-      143 CAPTURE                          VAL R4
-      144 CAPTURE                          VAL R9
-      145 SETTABLEKS                       R20 R19 K49 ["OnActivated"]
-      147 SETTABLEKS                       R19 R18 K43 ["MainButton"]
-      149 SETTABLEKS                       R5 R18 K5 ["OnClose"]
-      151 GETUPVAL                         R19 18
-      152 GETTABLEKS                       R19 R19 K51 ["SCREENS"]
-      154 GETTABLEKS                       R19 R19 K52 ["CHOOSE_GAME"]
-      156 SETTABLEKS                       R19 R18 K44 ["NextScreen"]
-      158 SETTABLEKS                       R14 R18 K45 ["NextScreenText"]
-      160 SETTABLEKS                       R9 R18 K9 ["IsPublish"]
-      162 DUPTABLE                         R19 K54 [{"EmailDialog"}]
-      163 GETUPVAL                         R20 2
-      164 GETTABLEKS                       R20 R20 K15 ["createElement"]
-      166 GETUPVAL                         R21 19
-      167 DUPTABLE                         R22 K64 [{"Enabled", "Size", "Title", "Header", "Buttons", "Body", "Description", "TextInput", "OnClose", "OnButtonPressed"}]
-      168 GETTABLEKS                       R23 R0 K11 ["state"]
-      170 GETTABLEKS                       R23 R23 K65 ["showEmailDialog"]
-      172 SETTABLEKS                       R23 R22 K55 ["Enabled"]
-      174 GETIMPORT                        R23 K67 [Vector2.new]
-      176 GETTABLEKS                       R24 R2 K68 ["emailDialog"]
-      178 GETTABLEKS                       R24 R24 K56 ["Size"]
-      180 GETTABLEKS                       R24 R24 K69 ["X"]
-      182 GETTABLEKS                       R25 R2 K68 ["emailDialog"]
-      184 GETTABLEKS                       R25 R25 K56 ["Size"]
-      186 GETTABLEKS                       R25 R25 K70 ["Y"]
-      188 CALL                             R23 2 1
-      189 SETTABLEKS                       R23 R22 K56 ["Size"]
-      191 GETUPVAL                         R25 10
-      192 LOADK                            R26 K71 ["EmailDialogHeader"]
-      193 NAMECALL                         R23 R3 K72 ["getText"]
-      195 CALL                             R23 3 1
-      196 SETTABLEKS                       R23 R22 K57 ["Title"]
-      198 GETUPVAL                         R25 10
-      199 LOADK                            R26 K71 ["EmailDialogHeader"]
-      200 NAMECALL                         R23 R3 K72 ["getText"]
-      202 CALL                             R23 3 1
-      203 SETTABLEKS                       R23 R22 K58 ["Header"]
-      205 NEWTABLE                         R23 0 2
-      207 DUPTABLE                         R24 K76 [{["Key"] = "Submit", ["Text"]}]
-      208 LOADK                            R27 K77 ["Button"]
-      209 LOADK                            R28 K74 ["Submit"]
-      210 NAMECALL                         R25 R3 K72 ["getText"]
-      212 CALL                             R25 3 1
-      213 SETTABLEKS                       R25 R24 K75 ["Text"]
-      215 DUPTABLE                         R25 K79 [{["Key"] = "Cancel", ["Text"]}]
-      216 LOADK                            R28 K77 ["Button"]
-      217 LOADK                            R29 K78 ["Cancel"]
-      218 NAMECALL                         R26 R3 K72 ["getText"]
-      220 CALL                             R26 3 1
-      221 SETTABLEKS                       R26 R25 K75 ["Text"]
-      223 SETLIST                          R23 R24 2 [1]
-      225 SETTABLEKS                       R23 R22 K59 ["Buttons"]
-      227 GETUPVAL                         R25 10
-      228 LOADK                            R26 K80 ["EmailDialogBody"]
-      229 NAMECALL                         R23 R3 K72 ["getText"]
-      231 CALL                             R23 3 1
-      232 SETTABLEKS                       R23 R22 K60 ["Body"]
-      234 GETUPVAL                         R25 10
-      235 LOADK                            R26 K81 ["EmailDialogDescription"]
-      236 NAMECALL                         R23 R3 K72 ["getText"]
-      238 CALL                             R23 3 1
-      239 SETTABLEKS                       R23 R22 K61 ["Description"]
-      241 NEWTABLE                         R23 0 2
-      243 DUPTABLE                         R24 K83 [{"PlaceholderText"}]
-      244 GETUPVAL                         R27 10
-      245 LOADK                            R28 K84 ["EmailAddress"]
-      246 NAMECALL                         R25 R3 K72 ["getText"]
-      248 CALL                             R25 3 1
-      249 SETTABLEKS                       R25 R24 K82 ["PlaceholderText"]
-      251 DUPTABLE                         R25 K86 [{"PlaceholderText", "BottomText"}]
-      252 GETUPVAL                         R28 10
-      253 LOADK                            R29 K87 ["ConfirmEmailAddress"]
-      254 NAMECALL                         R26 R3 K72 ["getText"]
-      256 CALL                             R26 3 1
-      257 SETTABLEKS                       R26 R25 K82 ["PlaceholderText"]
-      259 GETTABLEKS                       R26 R0 K11 ["state"]
-      261 GETTABLEKS                       R26 R26 K88 ["bottomText"]
-      263 SETTABLEKS                       R26 R25 K85 ["BottomText"]
-      265 SETLIST                          R23 R24 2 [1]
-      267 SETTABLEKS                       R23 R22 K62 ["TextInput"]
-      269 NEWCLOSURE                       R23 P1
-      270 CAPTURE                          VAL R0
-      271 SETTABLEKS                       R23 R22 K5 ["OnClose"]
-      273 NEWCLOSURE                       R23 P2
-      274 CAPTURE                          UPVAL U10
-      275 CAPTURE                          UPVAL U11
-      276 CAPTURE                          UPVAL U12
-      277 CAPTURE                          UPVAL U13
-      278 CAPTURE                          UPVAL U14
-      279 CAPTURE                          UPVAL U15
-      280 CAPTURE                          UPVAL U16
-      281 CAPTURE                          VAL R0
-      282 CAPTURE                          VAL R1
-      283 CAPTURE                          VAL R8
-      284 CAPTURE                          VAL R10
-      285 CAPTURE                          UPVAL U17
-      286 CAPTURE                          VAL R3
-      287 CAPTURE                          VAL R4
-      288 CAPTURE                          VAL R9
-      289 SETTABLEKS                       R23 R22 K63 ["OnButtonPressed"]
-      291 CALL                             R20 2 1
-      292 SETTABLEKS                       R20 R19 K53 ["EmailDialog"]
-      294 CALL                             R16 3 1
-      295 SETTABLEKS                       R16 R15 K26 ["Footer"]
-      297 GETUPVAL                         R16 2
-      298 GETTABLEKS                       R16 R16 K15 ["createElement"]
-      300 GETUPVAL                         R17 20
-      301 NEWTABLE                         R18 8 0
-      303 LOADN                            R19 1
-      304 SETTABLEKS                       R19 R18 K89 ["BackgroundTransparency"]
-      306 GETIMPORT                        R19 K91 [UDim2.fromOffset]
-      308 MOVE                             R20 R12
-      309 LOADN                            R21 0
-      310 CALL                             R19 2 1
-      311 SETTABLEKS                       R19 R18 K33 ["Position"]
-      313 GETIMPORT                        R19 K38 [UDim2.new]
-      315 LOADN                            R20 1
-      316 MINUS                            R21 R12
-      317 LOADN                            R22 1
-      318 GETTABLEKS                       R24 R2 K92 ["FOOTER_HEIGHT"]
-      320 MINUS                            R23 R24
-      321 CALL                             R19 4 1
-      322 SETTABLEKS                       R19 R18 K56 ["Size"]
-      324 GETIMPORT                        R19 K38 [UDim2.new]
-      326 LOADN                            R20 1
-      327 MINUS                            R21 R12
-      328 LOADN                            R22 0
-      329 LOADN                            R23 0
-      330 CALL                             R19 4 1
-      331 SETTABLEKS                       R19 R18 K93 ["CanvasSize"]
-      333 GETIMPORT                        R19 K95 [Enum.AutomaticSize.Y]
-      335 SETTABLEKS                       R19 R18 K96 ["AutomaticCanvasSize"]
-      337 GETUPVAL                         R19 2
-      338 GETTABLEKS                       R19 R19 K97 ["Ref"]
-      340 GETTABLEKS                       R20 R0 K98 ["scrollingFrameRef"]
-      342 SETTABLE                         R20 R18 R19
-      343 NEWTABLE                         R19 0 1
-      345 GETUPVAL                         R20 2
-      346 GETTABLEKS                       R20 R20 K15 ["createElement"]
-      348 GETUPVAL                         R21 21
-      349 DUPTABLE                         R22 K99 [{"IsPublish"}]
-      350 SETTABLEKS                       R9 R22 K9 ["IsPublish"]
-      352 CALL                             R20 2 -1
-      353 SETLIST                          R19 R20 -1 [1]
-      355 CALL                             R16 3 1
-      356 SETTABLEKS                       R16 R15 K100 ["Page"]
-      358 GETUPVAL                         R16 2
-      359 GETTABLEKS                       R16 R16 K15 ["createElement"]
-      361 LOADK                            R17 K101 ["Frame"]
-      362 DUPTABLE                         R18 K103 [{"Size", "BackgroundColor3"}]
-      363 GETIMPORT                        R19 K105 [UDim2.fromScale]
-      365 LOADN                            R20 1
-      366 LOADN                            R21 1
-      367 CALL                             R19 2 1
-      368 SETTABLEKS                       R19 R18 K56 ["Size"]
-      370 GETTABLEKS                       R19 R2 K106 ["backgroundColor"]
-      372 SETTABLEKS                       R19 R18 K102 ["BackgroundColor3"]
-      374 MOVE                             R19 R15
-      375 CALL                             R16 3 -1
-      376 RETURN                           R16 -1
+       66 LOADNIL                          R15
+       67 GETUPVAL                         R16 5
+       68 JUMPIFNOT                        R16 ; [+109]
+       69 GETTABLEKS                       R16 R0 K11 ["state"]
+       71 GETTABLEKS                       R16 R16 K24 ["showEmailDialog"]
+       73 JUMPIFNOT                        R16 ; [+220]
+       74 GETUPVAL                         R18 6
+       75 LOADK                            R19 K25 ["EmailDialogHeader"]
+       76 NAMECALL                         R16 R3 K26 ["getText"]
+       78 CALL                             R16 3 1
+       79 GETUPVAL                         R17 2
+       80 GETTABLEKS                       R17 R17 K15 ["createElement"]
+       82 GETUPVAL                         R18 7
+       83 DUPTABLE                         R19 K37 [{"uri", "windowTitle", "title", "description", "width", "inputs", "submitText", "cancelText", "onSubmit", "onCancel"}]
+       84 GETUPVAL                         R20 8
+       85 GETTABLEKS                       R20 R20 K38 ["join"]
+       87 GETTABLEKS                       R21 R1 K39 ["Plugin"]
+       89 NAMECALL                         R21 R21 K4 ["get"]
+       91 CALL                             R21 1 1
+       92 NAMECALL                         R21 R21 K40 ["GetUri"]
+       94 CALL                             R21 1 1
+       95 DUPTABLE                         R22 K45 [{["Category"] = "Widget", ["ItemId"] = "Dialog/EmailInput"}]
+       96 CALL                             R20 2 1
+       97 SETTABLEKS                       R20 R19 K27 ["uri"]
+       99 SETTABLEKS                       R16 R19 K28 ["windowTitle"]
+      101 SETTABLEKS                       R16 R19 K29 ["title"]
+      103 GETUPVAL                         R23 6
+      104 LOADK                            R24 K46 ["EmailDialogBody"]
+      105 NAMECALL                         R21 R3 K26 ["getText"]
+      107 CALL                             R21 3 1
+      108 LOADK                            R22 K47 ["\n\n"]
+      109 GETUPVAL                         R25 6
+      110 LOADK                            R26 K48 ["EmailDialogDescription"]
+      111 NAMECALL                         R23 R3 K26 ["getText"]
+      113 CALL                             R23 3 1
+      114 CONCAT                           R20 R21 R23
+      115 SETTABLEKS                       R20 R19 K30 ["description"]
+      117 GETTABLEKS                       R20 R2 K49 ["emailDialog"]
+      119 GETTABLEKS                       R20 R20 K50 ["Size"]
+      121 GETTABLEKS                       R20 R20 K51 ["X"]
+      123 SETTABLEKS                       R20 R19 K31 ["width"]
+      125 NEWTABLE                         R20 0 2
+      127 DUPTABLE                         R21 K53 [{"placeholder"}]
+      128 GETUPVAL                         R24 6
+      129 LOADK                            R25 K54 ["EmailAddress"]
+      130 NAMECALL                         R22 R3 K26 ["getText"]
+      132 CALL                             R22 3 1
+      133 SETTABLEKS                       R22 R21 K52 ["placeholder"]
+      135 DUPTABLE                         R22 K56 [{"placeholder", "error"}]
+      136 GETUPVAL                         R25 6
+      137 LOADK                            R26 K57 ["ConfirmEmailAddress"]
+      138 NAMECALL                         R23 R3 K26 ["getText"]
+      140 CALL                             R23 3 1
+      141 SETTABLEKS                       R23 R22 K52 ["placeholder"]
+      143 GETTABLEKS                       R23 R0 K11 ["state"]
+      145 GETTABLEKS                       R23 R23 K58 ["bottomText"]
+      147 SETTABLEKS                       R23 R22 K55 ["error"]
+      149 SETLIST                          R20 R21 2 [1]
+      151 SETTABLEKS                       R20 R19 K32 ["inputs"]
+      153 LOADK                            R22 K59 ["Button"]
+      154 LOADK                            R23 K60 ["Submit"]
+      155 NAMECALL                         R20 R3 K26 ["getText"]
+      157 CALL                             R20 3 1
+      158 SETTABLEKS                       R20 R19 K33 ["submitText"]
+      160 LOADK                            R22 K59 ["Button"]
+      161 LOADK                            R23 K61 ["Cancel"]
+      162 NAMECALL                         R20 R3 K26 ["getText"]
+      164 CALL                             R20 3 1
+      165 SETTABLEKS                       R20 R19 K34 ["cancelText"]
+      167 NEWCLOSURE                       R20 P0
+      168 CAPTURE                          VAL R0
+      169 SETTABLEKS                       R20 R19 K35 ["onSubmit"]
+      171 NEWCLOSURE                       R20 P1
+      172 CAPTURE                          VAL R0
+      173 SETTABLEKS                       R20 R19 K36 ["onCancel"]
+      175 CALL                             R17 2 1
+      176 MOVE                             R15 R17
+      177 JUMP                             ; [+116]
+      178 GETUPVAL                         R16 2
+      179 GETTABLEKS                       R16 R16 K15 ["createElement"]
+      181 GETUPVAL                         R17 9
+      182 DUPTABLE                         R18 K70 [{"Enabled", "Size", "Title", "Header", "Buttons", "Body", "Description", "TextInput", "OnClose", "OnButtonPressed"}]
+      183 GETTABLEKS                       R19 R0 K11 ["state"]
+      185 GETTABLEKS                       R19 R19 K24 ["showEmailDialog"]
+      187 SETTABLEKS                       R19 R18 K62 ["Enabled"]
+      189 GETIMPORT                        R19 K73 [Vector2.new]
+      191 GETTABLEKS                       R20 R2 K49 ["emailDialog"]
+      193 GETTABLEKS                       R20 R20 K50 ["Size"]
+      195 GETTABLEKS                       R20 R20 K51 ["X"]
+      197 GETTABLEKS                       R21 R2 K49 ["emailDialog"]
+      199 GETTABLEKS                       R21 R21 K50 ["Size"]
+      201 GETTABLEKS                       R21 R21 K74 ["Y"]
+      203 CALL                             R19 2 1
+      204 SETTABLEKS                       R19 R18 K50 ["Size"]
+      206 GETUPVAL                         R21 6
+      207 LOADK                            R22 K25 ["EmailDialogHeader"]
+      208 NAMECALL                         R19 R3 K26 ["getText"]
+      210 CALL                             R19 3 1
+      211 SETTABLEKS                       R19 R18 K63 ["Title"]
+      213 GETUPVAL                         R21 6
+      214 LOADK                            R22 K25 ["EmailDialogHeader"]
+      215 NAMECALL                         R19 R3 K26 ["getText"]
+      217 CALL                             R19 3 1
+      218 SETTABLEKS                       R19 R18 K64 ["Header"]
+      220 NEWTABLE                         R19 0 2
+      222 DUPTABLE                         R20 K77 [{["Key"] = "Submit", ["Text"]}]
+      223 LOADK                            R23 K59 ["Button"]
+      224 LOADK                            R24 K60 ["Submit"]
+      225 NAMECALL                         R21 R3 K26 ["getText"]
+      227 CALL                             R21 3 1
+      228 SETTABLEKS                       R21 R20 K76 ["Text"]
+      230 DUPTABLE                         R21 K78 [{["Key"] = "Cancel", ["Text"]}]
+      231 LOADK                            R24 K59 ["Button"]
+      232 LOADK                            R25 K61 ["Cancel"]
+      233 NAMECALL                         R22 R3 K26 ["getText"]
+      235 CALL                             R22 3 1
+      236 SETTABLEKS                       R22 R21 K76 ["Text"]
+      238 SETLIST                          R19 R20 2 [1]
+      240 SETTABLEKS                       R19 R18 K65 ["Buttons"]
+      242 GETUPVAL                         R21 6
+      243 LOADK                            R22 K46 ["EmailDialogBody"]
+      244 NAMECALL                         R19 R3 K26 ["getText"]
+      246 CALL                             R19 3 1
+      247 SETTABLEKS                       R19 R18 K66 ["Body"]
+      249 GETUPVAL                         R21 6
+      250 LOADK                            R22 K48 ["EmailDialogDescription"]
+      251 NAMECALL                         R19 R3 K26 ["getText"]
+      253 CALL                             R19 3 1
+      254 SETTABLEKS                       R19 R18 K67 ["Description"]
+      256 NEWTABLE                         R19 0 2
+      258 DUPTABLE                         R20 K80 [{"PlaceholderText"}]
+      259 GETUPVAL                         R23 6
+      260 LOADK                            R24 K54 ["EmailAddress"]
+      261 NAMECALL                         R21 R3 K26 ["getText"]
+      263 CALL                             R21 3 1
+      264 SETTABLEKS                       R21 R20 K79 ["PlaceholderText"]
+      266 DUPTABLE                         R21 K82 [{"PlaceholderText", "BottomText"}]
+      267 GETUPVAL                         R24 6
+      268 LOADK                            R25 K57 ["ConfirmEmailAddress"]
+      269 NAMECALL                         R22 R3 K26 ["getText"]
+      271 CALL                             R22 3 1
+      272 SETTABLEKS                       R22 R21 K79 ["PlaceholderText"]
+      274 GETTABLEKS                       R22 R0 K11 ["state"]
+      276 GETTABLEKS                       R22 R22 K58 ["bottomText"]
+      278 SETTABLEKS                       R22 R21 K81 ["BottomText"]
+      280 SETLIST                          R19 R20 2 [1]
+      282 SETTABLEKS                       R19 R18 K68 ["TextInput"]
+      284 GETTABLEKS                       R19 R0 K83 ["closeEmailDialog"]
+      286 SETTABLEKS                       R19 R18 K5 ["OnClose"]
+      288 GETTABLEKS                       R19 R0 K84 ["onEmailDialogButtonPressed"]
+      290 SETTABLEKS                       R19 R18 K69 ["OnButtonPressed"]
+      292 CALL                             R16 2 1
+      293 MOVE                             R15 R16
+      294 DUPTABLE                         R16 K88 [{"MenuBar", "Separator", "Footer"}]
+      295 LOADN                            R18 0
+      296 JUMPIFNOTLT                      R18 R12 ; [+17]
+      298 GETUPVAL                         R17 2
+      299 GETTABLEKS                       R17 R17 K15 ["createElement"]
+      301 GETUPVAL                         R18 10
+      302 DUPTABLE                         R19 K92 [{"Entries", "Selected", "SelectionChanged"}]
+      303 GETUPVAL                         R20 11
+      304 SETTABLEKS                       R20 R19 K89 ["Entries"]
+      306 SETTABLEKS                       R11 R19 K90 ["Selected"]
+      308 GETTABLEKS                       R20 R0 K93 ["changeSelection"]
+      310 SETTABLEKS                       R20 R19 K91 ["SelectionChanged"]
+      312 CALL                             R17 2 1
+      313 JUMP                             ; [+1]
+      314 LOADNIL                          R17
+      315 SETTABLEKS                       R17 R16 K85 ["MenuBar"]
+      317 LOADN                            R18 0
+      318 JUMPIFNOTLT                      R18 R12 ; [+21]
+      320 GETUPVAL                         R17 2
+      321 GETTABLEKS                       R17 R17 K15 ["createElement"]
+      323 GETUPVAL                         R18 12
+      324 DUPTABLE                         R19 K96 [{"Position", "DominantAxis"}]
+      325 GETIMPORT                        R20 K98 [UDim2.new]
+      327 LOADN                            R21 0
+      328 MOVE                             R22 R12
+      329 LOADK                            R23 K99 [0.5]
+      330 LOADN                            R24 0
+      331 CALL                             R20 4 1
+      332 SETTABLEKS                       R20 R19 K94 ["Position"]
+      334 GETIMPORT                        R20 K102 [Enum.DominantAxis.Height]
+      336 SETTABLEKS                       R20 R19 K95 ["DominantAxis"]
+      338 CALL                             R17 2 1
+      339 JUMP                             ; [+1]
+      340 LOADNIL                          R17
+      341 SETTABLEKS                       R17 R16 K86 ["Separator"]
+      343 GETUPVAL                         R17 2
+      344 GETTABLEKS                       R17 R17 K15 ["createElement"]
+      346 GETUPVAL                         R18 13
+      347 DUPTABLE                         R19 K106 [{"MainButton", "OnClose", "NextScreen", "NextScreenText", "IsPublish"}]
+      348 DUPTABLE                         R20 K110 [{"Name", "Active", "OnActivated"}]
+      349 SETTABLEKS                       R13 R20 K107 ["Name"]
+      351 MOVE                             R21 R6
+      352 JUMPIFNOT                        R21 ; [+1]
+      353 NOT                              R21 R7
+      354 SETTABLEKS                       R21 R20 K108 ["Active"]
+      356 NEWCLOSURE                       R21 P2
+      357 CAPTURE                          UPVAL U14
+      358 CAPTURE                          VAL R0
+      359 CAPTURE                          UPVAL U6
+      360 CAPTURE                          UPVAL U15
+      361 CAPTURE                          UPVAL U16
+      362 CAPTURE                          UPVAL U17
+      363 CAPTURE                          UPVAL U18
+      364 CAPTURE                          UPVAL U19
+      365 CAPTURE                          UPVAL U20
+      366 CAPTURE                          VAL R1
+      367 CAPTURE                          VAL R8
+      368 CAPTURE                          VAL R10
+      369 CAPTURE                          UPVAL U21
+      370 CAPTURE                          VAL R3
+      371 CAPTURE                          VAL R4
+      372 CAPTURE                          VAL R9
+      373 SETTABLEKS                       R21 R20 K109 ["OnActivated"]
+      375 SETTABLEKS                       R20 R19 K103 ["MainButton"]
+      377 SETTABLEKS                       R5 R19 K5 ["OnClose"]
+      379 GETUPVAL                         R20 22
+      380 GETTABLEKS                       R20 R20 K111 ["SCREENS"]
+      382 GETTABLEKS                       R20 R20 K112 ["CHOOSE_GAME"]
+      384 SETTABLEKS                       R20 R19 K104 ["NextScreen"]
+      386 SETTABLEKS                       R14 R19 K105 ["NextScreenText"]
+      388 SETTABLEKS                       R9 R19 K9 ["IsPublish"]
+      390 DUPTABLE                         R20 K114 [{"EmailDialog"}]
+      391 SETTABLEKS                       R15 R20 K113 ["EmailDialog"]
+      393 CALL                             R17 3 1
+      394 SETTABLEKS                       R17 R16 K87 ["Footer"]
+      396 GETUPVAL                         R17 2
+      397 GETTABLEKS                       R17 R17 K15 ["createElement"]
+      399 GETUPVAL                         R18 23
+      400 NEWTABLE                         R19 8 0
+      402 LOADN                            R20 1
+      403 SETTABLEKS                       R20 R19 K115 ["BackgroundTransparency"]
+      405 GETIMPORT                        R20 K117 [UDim2.fromOffset]
+      407 MOVE                             R21 R12
+      408 LOADN                            R22 0
+      409 CALL                             R20 2 1
+      410 SETTABLEKS                       R20 R19 K94 ["Position"]
+      412 GETIMPORT                        R20 K98 [UDim2.new]
+      414 LOADN                            R21 1
+      415 MINUS                            R22 R12
+      416 LOADN                            R23 1
+      417 GETTABLEKS                       R25 R2 K118 ["FOOTER_HEIGHT"]
+      419 MINUS                            R24 R25
+      420 CALL                             R20 4 1
+      421 SETTABLEKS                       R20 R19 K50 ["Size"]
+      423 GETUPVAL                         R21 24
+      424 CALL                             R21 0 1
+      425 JUMPIFNOT                        R21 ; [+4]
+      426 GETIMPORT                        R20 K98 [UDim2.new]
+      428 CALL                             R20 0 1
+      429 JUMP                             ; [+7]
+      430 GETIMPORT                        R20 K98 [UDim2.new]
+      432 LOADN                            R21 1
+      433 MINUS                            R22 R12
+      434 LOADN                            R23 0
+      435 LOADN                            R24 0
+      436 CALL                             R20 4 1
+      437 SETTABLEKS                       R20 R19 K119 ["CanvasSize"]
+      439 GETIMPORT                        R20 K121 [Enum.AutomaticSize.Y]
+      441 SETTABLEKS                       R20 R19 K122 ["AutomaticCanvasSize"]
+      443 GETUPVAL                         R20 2
+      444 GETTABLEKS                       R20 R20 K123 ["Ref"]
+      446 GETTABLEKS                       R21 R0 K124 ["scrollingFrameRef"]
+      448 SETTABLE                         R21 R19 R20
+      449 NEWTABLE                         R20 0 1
+      451 GETUPVAL                         R21 2
+      452 GETTABLEKS                       R21 R21 K15 ["createElement"]
+      454 GETUPVAL                         R22 25
+      455 DUPTABLE                         R23 K125 [{"IsPublish"}]
+      456 SETTABLEKS                       R9 R23 K9 ["IsPublish"]
+      458 CALL                             R21 2 -1
+      459 SETLIST                          R20 R21 -1 [1]
+      461 CALL                             R17 3 1
+      462 SETTABLEKS                       R17 R16 K126 ["Page"]
+      464 GETUPVAL                         R17 2
+      465 GETTABLEKS                       R17 R17 K15 ["createElement"]
+      467 LOADK                            R18 K127 ["Frame"]
+      468 DUPTABLE                         R19 K129 [{"Size", "BackgroundColor3"}]
+      469 GETIMPORT                        R20 K131 [UDim2.fromScale]
+      471 LOADN                            R21 1
+      472 LOADN                            R22 1
+      473 CALL                             R20 2 1
+      474 SETTABLEKS                       R20 R19 K50 ["Size"]
+      476 GETTABLEKS                       R20 R2 K132 ["backgroundColor"]
+      478 SETTABLEKS                       R20 R19 K128 ["BackgroundColor3"]
+      480 MOVE                             R20 R16
+      481 CALL                             R17 3 -1
+      482 RETURN                           R17 -1
 
-PROTO_10:
+PROTO_12:
         0 GETTABLEKS                       R2 R0 K0 ["NewGameSettings"]
         2 GETTABLEKS                       R3 R0 K1 ["GroupsHavePermission"]
         4 GETTABLEKS                       R3 R3 K2 ["groupInfo"]
@@ -517,7 +616,7 @@ PROTO_10:
        36 SETTABLEKS                       R3 R4 K8 ["OwnedGroups"]
        38 RETURN                           R4 1
 
-PROTO_11:
+PROTO_13:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 DUPTABLE                         R3 K3 [{"id", "name", "parentGameName"}]
@@ -539,7 +638,7 @@ PROTO_11:
        27 CALL                             R1 -1 0
        28 RETURN                           R0 0
 
-PROTO_12:
+PROTO_14:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 DUPTABLE                         R3 K8 [{[1], ["name"], ["parentGameName"], ["parentGameId"] = 0, ["settings"], ["failed"] = True}]
@@ -562,7 +661,7 @@ PROTO_12:
        29 CALL                             R1 -1 0
        30 RETURN                           R0 0
 
-PROTO_13:
+PROTO_15:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 MOVE                             R3 R0
@@ -571,14 +670,14 @@ PROTO_13:
         5 CALL                             R1 -1 0
         6 RETURN                           R0 0
 
-PROTO_14:
+PROTO_16:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 CALL                             R1 0 -1
         3 CALL                             R0 -1 0
         4 RETURN                           R0 0
 
-PROTO_15:
+PROTO_17:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 MOVE                             R3 R0
@@ -586,7 +685,7 @@ PROTO_15:
         4 CALL                             R1 -1 0
         5 RETURN                           R0 0
 
-PROTO_16:
+PROTO_18:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 LOADK                            R3 K0 ["name"]
@@ -611,7 +710,7 @@ PROTO_16:
        26 CALL                             R1 -1 0
        27 RETURN                           R0 0
 
-PROTO_17:
+PROTO_19:
         0 DUPTABLE                         R1 K6 [{"OpenPublishSuccessfulPage", "OpenPublishFailPage", "DispatchLoadGroups", "DispatchDataSharingDefault", "dispatchSetIsPublishing", "dispatchSetExistingUniverseConfiguration"}]
         1 NEWCLOSURE                       R2 P0
         2 CAPTURE                          VAL R0
@@ -661,199 +760,231 @@ MAIN:
        25 GETTABLEKS                       R4 R0 K5 ["Packages"]
        27 GETTABLEKS                       R4 R4 K8 ["Framework"]
        29 CALL                             R3 1 1
-       30 GETTABLEKS                       R4 R3 K9 ["ContextServices"]
-       32 GETTABLEKS                       R5 R4 K10 ["withContext"]
-       34 GETTABLEKS                       R6 R3 K11 ["UI"]
-       36 GETTABLEKS                       R7 R6 K12 ["ScrollingFrame"]
-       38 GETIMPORT                        R8 K4 [require]
-       40 GETTABLEKS                       R9 R0 K13 ["Src"]
-       42 GETTABLEKS                       R9 R9 K14 ["Network"]
-       44 GETTABLEKS                       R9 R9 K15 ["Requests"]
-       46 GETTABLEKS                       R9 R9 K16 ["SettingsImpl"]
-       48 CALL                             R8 1 1
-       49 GETIMPORT                        R9 K4 [require]
-       51 GETTABLEKS                       R10 R0 K13 ["Src"]
-       53 GETTABLEKS                       R10 R10 K17 ["Resources"]
-       55 GETTABLEKS                       R10 R10 K18 ["Constants"]
-       57 CALL                             R9 1 1
-       58 GETTABLEKS                       R10 R3 K11 ["UI"]
-       60 GETTABLEKS                       R10 R10 K19 ["Separator"]
-       62 GETIMPORT                        R11 K4 [require]
-       64 GETTABLEKS                       R12 R0 K13 ["Src"]
-       66 GETTABLEKS                       R12 R12 K20 ["Components"]
-       68 GETTABLEKS                       R12 R12 K21 ["Menu"]
-       70 GETTABLEKS                       R12 R12 K22 ["MenuBar"]
-       72 CALL                             R11 1 1
-       73 GETIMPORT                        R12 K4 [require]
-       75 GETTABLEKS                       R13 R0 K13 ["Src"]
-       77 GETTABLEKS                       R13 R13 K20 ["Components"]
-       79 GETTABLEKS                       R13 R13 K23 ["Footer"]
-       81 CALL                             R12 1 1
-       82 GETIMPORT                        R13 K4 [require]
-       84 GETTABLEKS                       R14 R0 K13 ["Src"]
-       86 GETTABLEKS                       R14 R14 K20 ["Components"]
-       88 GETTABLEKS                       R14 R14 K24 ["BasicInfo"]
-       90 CALL                             R13 1 1
-       91 GETIMPORT                        R14 K4 [require]
-       93 GETTABLEKS                       R15 R0 K13 ["Src"]
-       95 GETTABLEKS                       R15 R15 K20 ["Components"]
-       97 GETTABLEKS                       R15 R15 K25 ["ScreenPublishInProgress"]
-       99 CALL                             R14 1 1
-      100 GETIMPORT                        R15 K4 [require]
-      102 GETTABLEKS                       R16 R0 K13 ["Src"]
-      104 GETTABLEKS                       R16 R16 K26 ["Actions"]
-      106 GETTABLEKS                       R16 R16 K27 ["AddChange"]
-      108 CALL                             R15 1 1
-      109 GETIMPORT                        R16 K4 [require]
-      111 GETTABLEKS                       R17 R0 K13 ["Src"]
-      113 GETTABLEKS                       R17 R17 K26 ["Actions"]
-      115 GETTABLEKS                       R17 R17 K28 ["SetIsPublishing"]
-      117 CALL                             R16 1 1
-      118 GETIMPORT                        R17 K4 [require]
-      120 GETTABLEKS                       R18 R0 K13 ["Src"]
-      122 GETTABLEKS                       R18 R18 K26 ["Actions"]
-      124 GETTABLEKS                       R18 R18 K29 ["SetScreen"]
-      126 CALL                             R17 1 1
-      127 GETIMPORT                        R18 K4 [require]
-      129 GETTABLEKS                       R19 R0 K13 ["Src"]
-      131 GETTABLEKS                       R19 R19 K26 ["Actions"]
-      133 GETTABLEKS                       R19 R19 K30 ["SetPublishInfo"]
-      135 CALL                             R18 1 1
-      136 GETIMPORT                        R19 K4 [require]
-      138 GETTABLEKS                       R20 R0 K13 ["Src"]
-      140 GETTABLEKS                       R20 R20 K31 ["Thunks"]
-      142 GETTABLEKS                       R20 R20 K32 ["LoadGroups"]
-      144 CALL                             R19 1 1
-      145 GETIMPORT                        R20 K4 [require]
-      147 GETTABLEKS                       R21 R0 K13 ["Src"]
-      149 GETTABLEKS                       R21 R21 K31 ["Thunks"]
-      151 GETTABLEKS                       R21 R21 K33 ["LoadDataSharingDefault"]
-      153 CALL                             R20 1 1
-      154 GETIMPORT                        R21 K4 [require]
-      156 GETTABLEKS                       R22 R0 K13 ["Src"]
-      158 GETTABLEKS                       R22 R22 K34 ["Util"]
-      160 GETTABLEKS                       R22 R22 K35 ["PublishPlaceAsUtilities"]
-      162 CALL                             R21 1 1
-      163 GETTABLEKS                       R21 R21 K36 ["shouldShowDevPublishLocations"]
-      165 GETIMPORT                        R22 K4 [require]
-      167 GETTABLEKS                       R23 R0 K13 ["Src"]
-      169 GETTABLEKS                       R23 R23 K34 ["Util"]
-      171 GETTABLEKS                       R23 R23 K35 ["PublishPlaceAsUtilities"]
-      173 CALL                             R22 1 1
-      174 GETTABLEKS                       R22 R22 K37 ["sendAnalyticsToKibana"]
-      176 GETIMPORT                        R23 K39 [game]
-      178 LOADK                            R25 K40 ["LuobuDevPublishAnalyticsHundredthsPercentage"]
-      179 NAMECALL                         R23 R23 K41 ["GetFastInt"]
-      181 CALL                             R23 2 1
-      182 GETIMPORT                        R24 K4 [require]
-      184 GETTABLEKS                       R25 R0 K13 ["Src"]
-      186 GETTABLEKS                       R25 R25 K42 ["Flags"]
-      188 GETTABLEKS                       R25 R25 K43 ["getFFlagPublishPlaceAsGameToExperience"]
-      190 CALL                             R24 1 1
-      191 CALL                             R24 0 1
-      192 GETIMPORT                        R25 K4 [require]
-      194 GETTABLEKS                       R26 R0 K13 ["Src"]
-      196 GETTABLEKS                       R26 R26 K42 ["Flags"]
-      198 GETTABLEKS                       R26 R26 K44 ["getFFlagSTUDIOPLAT45359RemoveSaveExperienceSidebar"]
-      200 CALL                             R25 1 1
-      201 GETIMPORT                        R26 K4 [require]
-      203 GETTABLEKS                       R27 R0 K13 ["Src"]
-      205 GETTABLEKS                       R27 R27 K42 ["Flags"]
-      207 GETTABLEKS                       R27 R27 K45 ["getEngineFeatureStudioUnifiedPublishAction"]
-      209 CALL                             R26 1 1
-      210 GETIMPORT                        R27 K4 [require]
-      212 GETTABLEKS                       R28 R0 K13 ["Src"]
-      214 GETTABLEKS                       R28 R28 K34 ["Util"]
-      216 GETTABLEKS                       R28 R28 K46 ["FirstPublishFlow"]
-      218 CALL                             R27 1 1
-      219 GETTABLEKS                       R28 R3 K11 ["UI"]
-      221 GETTABLEKS                       R28 R28 K47 ["TextInputDialog"]
-      223 GETIMPORT                        R29 K4 [require]
-      225 GETTABLEKS                       R30 R0 K13 ["Src"]
-      227 GETTABLEKS                       R30 R30 K34 ["Util"]
-      229 GETTABLEKS                       R30 R30 K48 ["KeyProvider"]
-      231 CALL                             R29 1 1
-      232 GETTABLEKS                       R30 R29 K49 ["getOptInLocationsKeyName"]
-      234 CALL                             R30 0 1
-      235 GETTABLEKS                       R31 R29 K50 ["getChinaKeyName"]
-      237 CALL                             R31 0 1
-      238 GETTABLEKS                       R32 R29 K51 ["getLuobuStudioDevPublishKeyName"]
-      240 CALL                             R32 0 1
-      241 GETTABLEKS                       R33 R29 K52 ["getSelectedKeyName"]
-      243 CALL                             R33 0 1
-      244 GETTABLEKS                       R34 R29 K53 ["getCreateNewGameKeyName"]
-      246 CALL                             R34 0 1
-      247 GETIMPORT                        R35 K39 [game]
-      249 LOADK                            R37 K54 ["StudioPublishService"]
-      250 NAMECALL                         R35 R35 K55 ["GetService"]
-      252 CALL                             R35 2 1
-      253 NEWTABLE                         R36 0 1
-      255 LOADK                            R37 K24 ["BasicInfo"]
-      256 SETLIST                          R36 R37 1 [1]
-      258 GETTABLEKS                       R37 R1 K56 ["PureComponent"]
-      260 LOADK                            R39 K57 ["ScreenCreateNewGame"]
-      261 NAMECALL                         R37 R37 K58 ["extend"]
-      263 CALL                             R37 2 1
-      264 DUPCLOSURE                       R38 K59 [PROTO_2]
-      265 CAPTURE                          VAL R27
-      266 CAPTURE                          VAL R1
-      267 CAPTURE                          VAL R31
-      268 SETTABLEKS                       R38 R37 K60 ["init"]
-      270 DUPCLOSURE                       R38 K61 [PROTO_4]
-      271 CAPTURE                          VAL R35
-      272 CAPTURE                          VAL R26
-      273 SETTABLEKS                       R38 R37 K62 ["didMount"]
-      275 DUPCLOSURE                       R38 K63 [PROTO_5]
-      276 SETTABLEKS                       R38 R37 K64 ["willUnmount"]
-      278 DUPCLOSURE                       R38 K65 [PROTO_9]
-      279 CAPTURE                          VAL R25
-      280 CAPTURE                          VAL R26
-      281 CAPTURE                          VAL R1
-      282 CAPTURE                          VAL R14
-      283 CAPTURE                          VAL R24
-      284 CAPTURE                          VAL R11
-      285 CAPTURE                          VAL R36
-      286 CAPTURE                          VAL R10
-      287 CAPTURE                          VAL R12
-      288 CAPTURE                          VAL R21
-      289 CAPTURE                          VAL R30
-      290 CAPTURE                          VAL R31
-      291 CAPTURE                          VAL R33
-      292 CAPTURE                          VAL R22
-      293 CAPTURE                          VAL R32
-      294 CAPTURE                          VAL R23
-      295 CAPTURE                          VAL R34
-      296 CAPTURE                          VAL R8
-      297 CAPTURE                          VAL R9
-      298 CAPTURE                          VAL R28
-      299 CAPTURE                          VAL R7
-      300 CAPTURE                          VAL R13
-      301 SETTABLEKS                       R38 R37 K66 ["render"]
-      303 MOVE                             R38 R5
-      304 DUPTABLE                         R39 K70 [{"Stylizer", "Localization", "API"}]
-      305 GETTABLEKS                       R40 R4 K67 ["Stylizer"]
-      307 SETTABLEKS                       R40 R39 K67 ["Stylizer"]
-      309 GETTABLEKS                       R40 R4 K68 ["Localization"]
-      311 SETTABLEKS                       R40 R39 K68 ["Localization"]
-      313 GETTABLEKS                       R40 R4 K69 ["API"]
-      315 SETTABLEKS                       R40 R39 K69 ["API"]
-      317 CALL                             R38 1 1
-      318 MOVE                             R39 R37
-      319 CALL                             R38 1 1
-      320 MOVE                             R37 R38
-      321 DUPCLOSURE                       R38 K71 [PROTO_10]
-      322 DUPCLOSURE                       R39 K72 [PROTO_17]
-      323 CAPTURE                          VAL R18
-      324 CAPTURE                          VAL R17
-      325 CAPTURE                          VAL R9
-      326 CAPTURE                          VAL R19
-      327 CAPTURE                          VAL R20
-      328 CAPTURE                          VAL R16
-      329 CAPTURE                          VAL R15
-      330 GETTABLEKS                       R40 R2 K73 ["connect"]
-      332 MOVE                             R41 R38
-      333 MOVE                             R42 R39
-      334 CALL                             R40 2 1
-      335 MOVE                             R41 R37
-      336 CALL                             R40 1 -1
-      337 RETURN                           R40 -1
+       30 GETIMPORT                        R4 K4 [require]
+       32 GETTABLEKS                       R5 R0 K5 ["Packages"]
+       34 GETTABLEKS                       R5 R5 K9 ["StudioFoundation"]
+       36 CALL                             R4 1 1
+       37 GETTABLEKS                       R5 R3 K10 ["ContextServices"]
+       39 GETTABLEKS                       R6 R5 K11 ["withContext"]
+       41 GETTABLEKS                       R7 R3 K12 ["UI"]
+       43 GETTABLEKS                       R8 R7 K13 ["ScrollingFrame"]
+       45 GETTABLEKS                       R9 R4 K14 ["Components"]
+       47 GETTABLEKS                       R9 R9 K15 ["TextInputDialog"]
+       49 GETTABLEKS                       R10 R4 K16 ["Util"]
+       51 GETTABLEKS                       R10 R10 K17 ["StudioUri"]
+       53 GETIMPORT                        R11 K4 [require]
+       55 GETTABLEKS                       R12 R0 K18 ["Src"]
+       57 GETTABLEKS                       R12 R12 K19 ["Network"]
+       59 GETTABLEKS                       R12 R12 K20 ["Requests"]
+       61 GETTABLEKS                       R12 R12 K21 ["SettingsImpl"]
+       63 CALL                             R11 1 1
+       64 GETIMPORT                        R12 K4 [require]
+       66 GETTABLEKS                       R13 R0 K18 ["Src"]
+       68 GETTABLEKS                       R13 R13 K22 ["Resources"]
+       70 GETTABLEKS                       R13 R13 K23 ["Constants"]
+       72 CALL                             R12 1 1
+       73 GETTABLEKS                       R13 R3 K12 ["UI"]
+       75 GETTABLEKS                       R13 R13 K24 ["Separator"]
+       77 GETIMPORT                        R14 K4 [require]
+       79 GETTABLEKS                       R15 R0 K18 ["Src"]
+       81 GETTABLEKS                       R15 R15 K14 ["Components"]
+       83 GETTABLEKS                       R15 R15 K25 ["Menu"]
+       85 GETTABLEKS                       R15 R15 K26 ["MenuBar"]
+       87 CALL                             R14 1 1
+       88 GETIMPORT                        R15 K4 [require]
+       90 GETTABLEKS                       R16 R0 K18 ["Src"]
+       92 GETTABLEKS                       R16 R16 K14 ["Components"]
+       94 GETTABLEKS                       R16 R16 K27 ["Footer"]
+       96 CALL                             R15 1 1
+       97 GETIMPORT                        R16 K4 [require]
+       99 GETTABLEKS                       R17 R0 K18 ["Src"]
+      101 GETTABLEKS                       R17 R17 K14 ["Components"]
+      103 GETTABLEKS                       R17 R17 K28 ["BasicInfo"]
+      105 CALL                             R16 1 1
+      106 GETIMPORT                        R17 K4 [require]
+      108 GETTABLEKS                       R18 R0 K18 ["Src"]
+      110 GETTABLEKS                       R18 R18 K14 ["Components"]
+      112 GETTABLEKS                       R18 R18 K29 ["ScreenPublishInProgress"]
+      114 CALL                             R17 1 1
+      115 GETIMPORT                        R18 K4 [require]
+      117 GETTABLEKS                       R19 R0 K18 ["Src"]
+      119 GETTABLEKS                       R19 R19 K30 ["Actions"]
+      121 GETTABLEKS                       R19 R19 K31 ["AddChange"]
+      123 CALL                             R18 1 1
+      124 GETIMPORT                        R19 K4 [require]
+      126 GETTABLEKS                       R20 R0 K18 ["Src"]
+      128 GETTABLEKS                       R20 R20 K30 ["Actions"]
+      130 GETTABLEKS                       R20 R20 K32 ["SetIsPublishing"]
+      132 CALL                             R19 1 1
+      133 GETIMPORT                        R20 K4 [require]
+      135 GETTABLEKS                       R21 R0 K18 ["Src"]
+      137 GETTABLEKS                       R21 R21 K30 ["Actions"]
+      139 GETTABLEKS                       R21 R21 K33 ["SetScreen"]
+      141 CALL                             R20 1 1
+      142 GETIMPORT                        R21 K4 [require]
+      144 GETTABLEKS                       R22 R0 K18 ["Src"]
+      146 GETTABLEKS                       R22 R22 K30 ["Actions"]
+      148 GETTABLEKS                       R22 R22 K34 ["SetPublishInfo"]
+      150 CALL                             R21 1 1
+      151 GETIMPORT                        R22 K4 [require]
+      153 GETTABLEKS                       R23 R0 K18 ["Src"]
+      155 GETTABLEKS                       R23 R23 K35 ["Thunks"]
+      157 GETTABLEKS                       R23 R23 K36 ["LoadGroups"]
+      159 CALL                             R22 1 1
+      160 GETIMPORT                        R23 K4 [require]
+      162 GETTABLEKS                       R24 R0 K18 ["Src"]
+      164 GETTABLEKS                       R24 R24 K35 ["Thunks"]
+      166 GETTABLEKS                       R24 R24 K37 ["LoadDataSharingDefault"]
+      168 CALL                             R23 1 1
+      169 GETIMPORT                        R24 K4 [require]
+      171 GETTABLEKS                       R25 R0 K18 ["Src"]
+      173 GETTABLEKS                       R25 R25 K16 ["Util"]
+      175 GETTABLEKS                       R25 R25 K38 ["PublishPlaceAsUtilities"]
+      177 CALL                             R24 1 1
+      178 GETTABLEKS                       R24 R24 K39 ["shouldShowDevPublishLocations"]
+      180 GETIMPORT                        R25 K4 [require]
+      182 GETTABLEKS                       R26 R0 K18 ["Src"]
+      184 GETTABLEKS                       R26 R26 K16 ["Util"]
+      186 GETTABLEKS                       R26 R26 K38 ["PublishPlaceAsUtilities"]
+      188 CALL                             R25 1 1
+      189 GETTABLEKS                       R25 R25 K40 ["sendAnalyticsToKibana"]
+      191 GETIMPORT                        R26 K42 [game]
+      193 LOADK                            R28 K43 ["LuobuDevPublishAnalyticsHundredthsPercentage"]
+      194 NAMECALL                         R26 R26 K44 ["GetFastInt"]
+      196 CALL                             R26 2 1
+      197 GETIMPORT                        R27 K4 [require]
+      199 GETTABLEKS                       R28 R0 K18 ["Src"]
+      201 GETTABLEKS                       R28 R28 K45 ["Flags"]
+      203 GETTABLEKS                       R28 R28 K46 ["getFFlagPublishPlaceAsGameToExperience"]
+      205 CALL                             R27 1 1
+      206 CALL                             R27 0 1
+      207 GETIMPORT                        R28 K4 [require]
+      209 GETTABLEKS                       R29 R0 K18 ["Src"]
+      211 GETTABLEKS                       R29 R29 K45 ["Flags"]
+      213 GETTABLEKS                       R29 R29 K47 ["getFFlagSTUDIOPLAT45359RemoveSaveExperienceSidebar"]
+      215 CALL                             R28 1 1
+      216 GETIMPORT                        R29 K4 [require]
+      218 GETTABLEKS                       R30 R0 K18 ["Src"]
+      220 GETTABLEKS                       R30 R30 K45 ["Flags"]
+      222 GETTABLEKS                       R30 R30 K48 ["getEngineFeatureStudioUnifiedPublishAction"]
+      224 CALL                             R29 1 1
+      225 GETIMPORT                        R30 K4 [require]
+      227 GETTABLEKS                       R31 R0 K18 ["Src"]
+      229 GETTABLEKS                       R31 R31 K45 ["Flags"]
+      231 GETTABLEKS                       R31 R31 K49 ["getFFlagSTUDIOPLAT45990FixCompactPublishLayout"]
+      233 CALL                             R30 1 1
+      234 GETIMPORT                        R31 K4 [require]
+      236 GETTABLEKS                       R32 R0 K18 ["Src"]
+      238 GETTABLEKS                       R32 R32 K45 ["Flags"]
+      240 GETTABLEKS                       R32 R32 K50 ["getFFlagPublishPlaceAsMigrateStyledDialog"]
+      242 CALL                             R31 1 1
+      243 CALL                             R31 0 1
+      244 GETIMPORT                        R32 K4 [require]
+      246 GETTABLEKS                       R33 R0 K18 ["Src"]
+      248 GETTABLEKS                       R33 R33 K16 ["Util"]
+      250 GETTABLEKS                       R33 R33 K51 ["FirstPublishFlow"]
+      252 CALL                             R32 1 1
+      253 GETTABLEKS                       R33 R3 K12 ["UI"]
+      255 GETTABLEKS                       R33 R33 K15 ["TextInputDialog"]
+      257 GETIMPORT                        R34 K4 [require]
+      259 GETTABLEKS                       R35 R0 K18 ["Src"]
+      261 GETTABLEKS                       R35 R35 K16 ["Util"]
+      263 GETTABLEKS                       R35 R35 K52 ["KeyProvider"]
+      265 CALL                             R34 1 1
+      266 GETTABLEKS                       R35 R34 K53 ["getOptInLocationsKeyName"]
+      268 CALL                             R35 0 1
+      269 GETTABLEKS                       R36 R34 K54 ["getChinaKeyName"]
+      271 CALL                             R36 0 1
+      272 GETTABLEKS                       R37 R34 K55 ["getLuobuStudioDevPublishKeyName"]
+      274 CALL                             R37 0 1
+      275 GETTABLEKS                       R38 R34 K56 ["getSelectedKeyName"]
+      277 CALL                             R38 0 1
+      278 GETTABLEKS                       R39 R34 K57 ["getCreateNewGameKeyName"]
+      280 CALL                             R39 0 1
+      281 GETIMPORT                        R40 K42 [game]
+      283 LOADK                            R42 K58 ["StudioPublishService"]
+      284 NAMECALL                         R40 R40 K59 ["GetService"]
+      286 CALL                             R40 2 1
+      287 NEWTABLE                         R41 0 1
+      289 LOADK                            R42 K28 ["BasicInfo"]
+      290 SETLIST                          R41 R42 1 [1]
+      292 GETTABLEKS                       R42 R1 K60 ["PureComponent"]
+      294 LOADK                            R44 K61 ["ScreenCreateNewGame"]
+      295 NAMECALL                         R42 R42 K62 ["extend"]
+      297 CALL                             R42 2 1
+      298 DUPCLOSURE                       R43 K63 [PROTO_4]
+      299 CAPTURE                          VAL R32
+      300 CAPTURE                          VAL R1
+      301 CAPTURE                          VAL R36
+      302 CAPTURE                          VAL R35
+      303 CAPTURE                          VAL R38
+      304 CAPTURE                          VAL R25
+      305 CAPTURE                          VAL R37
+      306 CAPTURE                          VAL R26
+      307 CAPTURE                          VAL R39
+      308 CAPTURE                          VAL R11
+      309 SETTABLEKS                       R43 R42 K64 ["init"]
+      311 DUPCLOSURE                       R43 K65 [PROTO_6]
+      312 CAPTURE                          VAL R40
+      313 CAPTURE                          VAL R29
+      314 SETTABLEKS                       R43 R42 K66 ["didMount"]
+      316 DUPCLOSURE                       R43 K67 [PROTO_7]
+      317 SETTABLEKS                       R43 R42 K68 ["willUnmount"]
+      319 DUPCLOSURE                       R43 K69 [PROTO_11]
+      320 CAPTURE                          VAL R28
+      321 CAPTURE                          VAL R29
+      322 CAPTURE                          VAL R1
+      323 CAPTURE                          VAL R17
+      324 CAPTURE                          VAL R27
+      325 CAPTURE                          VAL R31
+      326 CAPTURE                          VAL R35
+      327 CAPTURE                          VAL R9
+      328 CAPTURE                          VAL R10
+      329 CAPTURE                          VAL R33
+      330 CAPTURE                          VAL R14
+      331 CAPTURE                          VAL R41
+      332 CAPTURE                          VAL R13
+      333 CAPTURE                          VAL R15
+      334 CAPTURE                          VAL R24
+      335 CAPTURE                          VAL R36
+      336 CAPTURE                          VAL R38
+      337 CAPTURE                          VAL R25
+      338 CAPTURE                          VAL R37
+      339 CAPTURE                          VAL R26
+      340 CAPTURE                          VAL R39
+      341 CAPTURE                          VAL R11
+      342 CAPTURE                          VAL R12
+      343 CAPTURE                          VAL R8
+      344 CAPTURE                          VAL R30
+      345 CAPTURE                          VAL R16
+      346 SETTABLEKS                       R43 R42 K70 ["render"]
+      348 MOVE                             R43 R6
+      349 DUPTABLE                         R44 K75 [{"Stylizer", "Localization", "API", "Plugin"}]
+      350 GETTABLEKS                       R45 R5 K71 ["Stylizer"]
+      352 SETTABLEKS                       R45 R44 K71 ["Stylizer"]
+      354 GETTABLEKS                       R45 R5 K72 ["Localization"]
+      356 SETTABLEKS                       R45 R44 K72 ["Localization"]
+      358 GETTABLEKS                       R45 R5 K73 ["API"]
+      360 SETTABLEKS                       R45 R44 K73 ["API"]
+      362 GETTABLEKS                       R45 R5 K74 ["Plugin"]
+      364 SETTABLEKS                       R45 R44 K74 ["Plugin"]
+      366 CALL                             R43 1 1
+      367 MOVE                             R44 R42
+      368 CALL                             R43 1 1
+      369 MOVE                             R42 R43
+      370 DUPCLOSURE                       R43 K76 [PROTO_12]
+      371 DUPCLOSURE                       R44 K77 [PROTO_19]
+      372 CAPTURE                          VAL R21
+      373 CAPTURE                          VAL R20
+      374 CAPTURE                          VAL R12
+      375 CAPTURE                          VAL R22
+      376 CAPTURE                          VAL R23
+      377 CAPTURE                          VAL R19
+      378 CAPTURE                          VAL R18
+      379 GETTABLEKS                       R45 R2 K78 ["connect"]
+      381 MOVE                             R46 R43
+      382 MOVE                             R47 R44
+      383 CALL                             R45 2 1
+      384 MOVE                             R46 R42
+      385 CALL                             R45 1 -1
+      386 RETURN                           R45 -1

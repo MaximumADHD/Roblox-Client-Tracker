@@ -153,77 +153,77 @@ MAIN:
        17 GETTABLEKS                       R3 R3 K11 ["Gen3dCore"]
        19 CALL                             R2 1 1
        20 NEWTABLE                         R3 0 4
-       22 LOADK                            R4 K12 ["addPlaceId"]
-       23 LOADK                            R5 K13 ["addUniverseId"]
-       24 LOADK                            R6 K14 ["addPlaceInstanceId"]
-       25 LOADK                            R7 K15 ["addSessionInfo"]
-       26 SETLIST                          R3 R4 4 [1]
-       28 GETIMPORT                        R4 K18 [table.freeze]
-       30 DUPTABLE                         R5 K27 [{["eventName"] = "StudioAssistantGen3DTextureGenCompleted", ["backends"], ["description"] = "Fired once per texture generation request (success, failure, or cancel) with the model and camera source used.", ["lastUpdated"], ["throttlingPercentage"] = 10000}]
-       31 NEWTABLE                         R6 0 2
-       33 LOADK                            R7 K28 ["EventIngest"]
-       34 LOADK                            R8 K29 ["Points"]
-       35 SETLIST                          R6 R7 2 [1]
-       37 SETTABLEKS                       R6 R5 K21 ["backends"]
-       39 NEWTABLE                         R6 0 3
-       41 LOADN                            R7 26
-       42 LOADN                            R8 10
-       43 LOADN                            R9 1
-       44 SETLIST                          R6 R7 3 [1]
-       46 SETTABLEKS                       R6 R5 K24 ["lastUpdated"]
-       48 CALL                             R4 1 1
-       49 GETIMPORT                        R5 K18 [table.freeze]
-       51 DUPTABLE                         R6 K32 [{["eventName"] = "StudioAssistantGen3DTextureGenCompletedCount", ["backends"], ["description"] = "Count of texture generation requests, labelled by success, failureReason, model, and cameraSource.", ["lastUpdated"]}]
-       52 NEWTABLE                         R7 0 1
-       54 LOADK                            R8 K33 ["RobloxTelemetryCounter"]
-       55 SETLIST                          R7 R8 1 [1]
-       57 SETTABLEKS                       R7 R6 K21 ["backends"]
-       59 NEWTABLE                         R7 0 3
-       61 LOADN                            R8 26
-       62 LOADN                            R9 10
-       63 LOADN                            R10 1
-       64 SETLIST                          R7 R8 3 [1]
-       66 SETTABLEKS                       R7 R6 K24 ["lastUpdated"]
-       68 CALL                             R5 1 1
-       69 GETIMPORT                        R6 K18 [table.freeze]
-       71 DUPTABLE                         R7 K36 [{["eventName"] = "StudioAssistantGen3DSceneGenCompleted", ["backends"], ["description"] = "Fired once per scene generation request (success, failure, or cancel). requestId equals the tool call id for Assistant and MCP requests, jobId is the gateway job id, and requestSource is Assistant, MCP, or Gen3dPanel.", ["lastUpdated"], ["throttlingPercentage"] = 10000}]
-       72 NEWTABLE                         R8 0 2
-       74 LOADK                            R9 K28 ["EventIngest"]
-       75 LOADK                            R10 K29 ["Points"]
-       76 SETLIST                          R8 R9 2 [1]
-       78 SETTABLEKS                       R8 R7 K21 ["backends"]
-       80 NEWTABLE                         R8 0 3
-       82 LOADN                            R9 26
-       83 LOADN                            R10 11
-       84 LOADN                            R11 6
-       85 SETLIST                          R8 R9 3 [1]
-       87 SETTABLEKS                       R8 R7 K24 ["lastUpdated"]
-       89 CALL                             R6 1 1
-       90 GETIMPORT                        R7 K18 [table.freeze]
-       92 DUPTABLE                         R8 K39 [{["eventName"] = "StudioAssistantGen3DSceneGenCompletedCount", ["backends"], ["description"] = "Count of scene generation requests, labelled by success, failureReason, and requestSource.", ["lastUpdated"]}]
-       93 NEWTABLE                         R9 0 1
-       95 LOADK                            R10 K33 ["RobloxTelemetryCounter"]
-       96 SETLIST                          R9 R10 1 [1]
-       98 SETTABLEKS                       R9 R8 K21 ["backends"]
-      100 NEWTABLE                         R9 0 3
-      102 LOADN                            R10 26
-      103 LOADN                            R11 11
-      104 LOADN                            R12 6
-      105 SETLIST                          R9 R10 3 [1]
-      107 SETTABLEKS                       R9 R8 K24 ["lastUpdated"]
-      109 CALL                             R7 1 1
-      110 DUPTABLE                         R8 K42 [{"logEvent", "logCounter"}]
-      111 DUPCLOSURE                       R9 K43 [PROTO_0]
-      112 CAPTURE                          VAL R0
-      113 SETTABLEKS                       R9 R8 K40 ["logEvent"]
-      115 DUPCLOSURE                       R9 K44 [PROTO_1]
+       22 GETIMPORT                        R4 K15 [Enum.TelemetryStandardizedField.AddPlaceId]
+       24 GETIMPORT                        R5 K17 [Enum.TelemetryStandardizedField.AddUniverseId]
+       26 GETIMPORT                        R6 K19 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       28 GETIMPORT                        R7 K21 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       30 SETLIST                          R3 R4 4 [1]
+       32 GETIMPORT                        R4 K24 [table.freeze]
+       34 DUPTABLE                         R5 K33 [{["eventName"] = "StudioAssistantGen3DTextureGenCompleted", ["backends"], ["description"] = "Fired once per texture generation request (success, failure, or cancel) with the model and camera source used.", ["lastUpdated"], ["throttlingPercentage"] = 10000}]
+       35 NEWTABLE                         R6 0 2
+       37 LOADK                            R7 K34 ["EventIngest"]
+       38 LOADK                            R8 K35 ["Points"]
+       39 SETLIST                          R6 R7 2 [1]
+       41 SETTABLEKS                       R6 R5 K27 ["backends"]
+       43 NEWTABLE                         R6 0 3
+       45 LOADN                            R7 26
+       46 LOADN                            R8 10
+       47 LOADN                            R9 1
+       48 SETLIST                          R6 R7 3 [1]
+       50 SETTABLEKS                       R6 R5 K30 ["lastUpdated"]
+       52 CALL                             R4 1 1
+       53 GETIMPORT                        R5 K24 [table.freeze]
+       55 DUPTABLE                         R6 K38 [{["eventName"] = "StudioAssistantGen3DTextureGenCompletedCount", ["backends"], ["description"] = "Count of texture generation requests, labelled by success, failureReason, model, and cameraSource.", ["lastUpdated"]}]
+       56 NEWTABLE                         R7 0 1
+       58 LOADK                            R8 K39 ["RobloxTelemetryCounter"]
+       59 SETLIST                          R7 R8 1 [1]
+       61 SETTABLEKS                       R7 R6 K27 ["backends"]
+       63 NEWTABLE                         R7 0 3
+       65 LOADN                            R8 26
+       66 LOADN                            R9 10
+       67 LOADN                            R10 1
+       68 SETLIST                          R7 R8 3 [1]
+       70 SETTABLEKS                       R7 R6 K30 ["lastUpdated"]
+       72 CALL                             R5 1 1
+       73 GETIMPORT                        R6 K24 [table.freeze]
+       75 DUPTABLE                         R7 K42 [{["eventName"] = "StudioAssistantGen3DSceneGenCompleted", ["backends"], ["description"] = "Fired once per scene generation request (success, failure, or cancel). requestId equals the tool call id for Assistant and MCP requests, jobId is the gateway job id, and requestSource is Assistant, MCP, or Gen3dPanel.", ["lastUpdated"], ["throttlingPercentage"] = 10000}]
+       76 NEWTABLE                         R8 0 2
+       78 LOADK                            R9 K34 ["EventIngest"]
+       79 LOADK                            R10 K35 ["Points"]
+       80 SETLIST                          R8 R9 2 [1]
+       82 SETTABLEKS                       R8 R7 K27 ["backends"]
+       84 NEWTABLE                         R8 0 3
+       86 LOADN                            R9 26
+       87 LOADN                            R10 11
+       88 LOADN                            R11 6
+       89 SETLIST                          R8 R9 3 [1]
+       91 SETTABLEKS                       R8 R7 K30 ["lastUpdated"]
+       93 CALL                             R6 1 1
+       94 GETIMPORT                        R7 K24 [table.freeze]
+       96 DUPTABLE                         R8 K45 [{["eventName"] = "StudioAssistantGen3DSceneGenCompletedCount", ["backends"], ["description"] = "Count of scene generation requests, labelled by success, failureReason, and requestSource.", ["lastUpdated"]}]
+       97 NEWTABLE                         R9 0 1
+       99 LOADK                            R10 K39 ["RobloxTelemetryCounter"]
+      100 SETLIST                          R9 R10 1 [1]
+      102 SETTABLEKS                       R9 R8 K27 ["backends"]
+      104 NEWTABLE                         R9 0 3
+      106 LOADN                            R10 26
+      107 LOADN                            R11 11
+      108 LOADN                            R12 6
+      109 SETLIST                          R9 R10 3 [1]
+      111 SETTABLEKS                       R9 R8 K30 ["lastUpdated"]
+      113 CALL                             R7 1 1
+      114 DUPTABLE                         R8 K48 [{"logEvent", "logCounter"}]
+      115 DUPCLOSURE                       R9 K49 [PROTO_0]
       116 CAPTURE                          VAL R0
-      117 SETTABLEKS                       R9 R8 K41 ["logCounter"]
-      119 DUPCLOSURE                       R9 K45 [PROTO_4]
-      120 CAPTURE                          VAL R8
-      121 CAPTURE                          VAL R5
-      122 CAPTURE                          VAL R4
-      123 CAPTURE                          VAL R3
-      124 CAPTURE                          VAL R7
-      125 CAPTURE                          VAL R6
-      126 RETURN                           R9 1
+      117 SETTABLEKS                       R9 R8 K46 ["logEvent"]
+      119 DUPCLOSURE                       R9 K50 [PROTO_1]
+      120 CAPTURE                          VAL R0
+      121 SETTABLEKS                       R9 R8 K47 ["logCounter"]
+      123 DUPCLOSURE                       R9 K51 [PROTO_4]
+      124 CAPTURE                          VAL R8
+      125 CAPTURE                          VAL R5
+      126 CAPTURE                          VAL R4
+      127 CAPTURE                          VAL R3
+      128 CAPTURE                          VAL R7
+      129 CAPTURE                          VAL R6
+      130 RETURN                           R9 1

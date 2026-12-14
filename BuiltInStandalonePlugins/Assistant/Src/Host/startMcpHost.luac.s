@@ -285,10 +285,20 @@ PROTO_9:
        10 RETURN                           R2 1
 
 PROTO_10:
+        0 GETUPVAL                         R2 0
+        1 GETTABLEKS                       R2 R2 K0 ["FFlagAssistantMcpPermissionTools"]
+        3 JUMPIFNOT                        R2 ; [+8]
+        4 GETTABLEKS                       R2 R1 K1 ["inputResponses"]
+        6 SETTABLEKS                       R2 R0 K1 ["inputResponses"]
+        8 GETTABLEKS                       R2 R1 K2 ["requestState"]
+       10 SETTABLEKS                       R2 R0 K2 ["requestState"]
+       12 RETURN                           R0 0
+
+PROTO_11:
         0 SETUPVAL                         R0 0
         1 RETURN                           R0 0
 
-PROTO_11:
+PROTO_12:
         0 JUMPIF                           R1 ; [+3]
         1 NEWTABLE                         R2 0 0
         3 RETURN                           R2 1
@@ -308,7 +318,7 @@ PROTO_11:
        21 FORGLOOP                         R3 2 ; [-12]
        23 RETURN                           R2 1
 
-PROTO_12:
+PROTO_13:
         0 JUMPIF                           R1 ; [+1]
         1 RETURN                           R0 1
         2 NEWTABLE                         R2 0 0
@@ -335,7 +345,7 @@ PROTO_12:
        29 FORGLOOP                         R4 2 ; [-12]
        31 RETURN                           R3 1
 
-PROTO_13:
+PROTO_14:
         0 GETIMPORT                        R2 K2 [table.clone]
         2 MOVE                             R3 R0
         3 CALL                             R2 1 1
@@ -349,7 +359,7 @@ PROTO_13:
        12 CALL                             R3 5 0
        13 RETURN                           R2 1
 
-PROTO_14:
+PROTO_15:
         0 GETIMPORT                        R2 K2 [table.clone]
         2 MOVE                             R3 R0
         3 CALL                             R2 1 1
@@ -364,7 +374,7 @@ PROTO_14:
        13 FORGLOOP                         R3 2 ; [-6]
        15 RETURN                           R2 1
 
-PROTO_15:
+PROTO_16:
         0 JUMPIF                           R1 ; [+3]
         1 NEWTABLE                         R2 0 0
         3 RETURN                           R2 1
@@ -382,7 +392,7 @@ PROTO_15:
        17 CALL                             R3 2 1
        18 RETURN                           R3 1
 
-PROTO_16:
+PROTO_17:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["getDefinitions"]
         3 CALL                             R0 0 1
@@ -404,7 +414,7 @@ PROTO_16:
        24 FORGLOOP                         R2 2 ; [-15]
        26 RETURN                           R1 1
 
-PROTO_17:
+PROTO_18:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["getDefinitions"]
         3 CALL                             R0 0 1
@@ -426,18 +436,18 @@ PROTO_17:
        24 FORGLOOP                         R2 2 ; [-15]
        26 RETURN                           R1 1
 
-PROTO_18:
+PROTO_19:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["checkAndGetTargetDataModel"]
         3 GETUPVAL                         R1 1
-        4 GETTABLEKS                       R1 R1 K1 ["args"]
-        6 GETTABLEKS                       R1 R1 K2 ["datamodel_type"]
-        8 GETUPVAL                         R2 2
-        9 GETUPVAL                         R3 3
-       10 CALL                             R0 3 -1
-       11 RETURN                           R0 -1
+        4 GETUPVAL                         R2 2
+        5 GETUPVAL                         R3 3
+        6 GETUPVAL                         R4 4
+        7 GETTABLEKS                       R4 R4 K1 ["name"]
+        9 CALL                             R0 4 -1
+       10 RETURN                           R0 -1
 
-PROTO_19:
+PROTO_20:
         0 GETUPVAL                         R3 0
         1 GETUPVAL                         R4 1
         2 GETUPVAL                         R5 2
@@ -449,7 +459,7 @@ PROTO_19:
        11 CALL                             R3 -1 -1
        12 RETURN                           R3 -1
 
-PROTO_20:
+PROTO_21:
         0 GETTABLEKS                       R1 R0 K0 ["isInternal"]
         2 JUMPIFNOT                        R1 ; [+24]
         3 GETUPVAL                         R2 0
@@ -539,96 +549,136 @@ PROTO_20:
       118 GETTABLEKS                       R4 R4 K25 ["getToolAvailableDataModelTypes"]
       120 GETTABLEKS                       R5 R0 K1 ["name"]
       122 CALL                             R4 1 1
-      123 NEWCLOSURE                       R6 P0
-      124 CAPTURE                          UPVAL U9
-      125 CAPTURE                          VAL R0
-      126 CAPTURE                          VAL R4
-      127 CAPTURE                          REF R3
-      128 FASTPCALL                        pcall 1 ; [+2]
-      129 GETIMPORT                        R5 K14 [pcall]
-      131 CALL                             R5 1 2
-      132 JUMPIF                           R5 ; [+19]
-      133 GETUPVAL                         R7 1
-      134 CALL                             R7 0 1
-      135 FASTCALL1                        TOSTRING R6 ; [+3]
-      136 MOVE                             R10 R6
-      137 GETIMPORT                        R9 K22 [tostring]
-      139 CALL                             R9 1 1
-      140 NAMECALL                         R7 R7 K4 ["addText"]
-      142 CALL                             R7 2 1
-      143 LOADB                            R9 1
-      144 NAMECALL                         R7 R7 K5 ["setError"]
-      146 CALL                             R7 2 1
-      147 NAMECALL                         R7 R7 K6 ["build"]
-      149 CALL                             R7 1 -1
-      150 CLOSEUPVALS                      R3
-      151 RETURN                           R7 -1
-      152 MOVE                             R7 R3
-      153 JUMPIF                           R7 ; [+2]
-      154 NEWTABLE                         R7 0 0
-      156 SETTABLEKS                       R6 R7 K26 ["targetDataModel"]
-      158 MOVE                             R3 R7
-      159 GETUPVAL                         R8 10
-      160 GETTABLEKS                       R9 R0 K27 ["extra"]
-      162 DUPTABLE                         R10 K30 [{"listTools", "callTool"}]
-      163 GETTABLEKS                       R11 R0 K28 ["listTools"]
-      165 SETTABLEKS                       R11 R10 K28 ["listTools"]
-      167 NEWCLOSURE                       R11 P1
-      168 CAPTURE                          UPVAL U11
-      169 CAPTURE                          UPVAL U10
-      170 CAPTURE                          VAL R0
-      171 SETTABLEKS                       R11 R10 K29 ["callTool"]
-      173 CALL                             R8 2 1
-      174 GETUPVAL                         R9 12
-      175 GETTABLEKS                       R9 R9 K31 ["tryRunAsync"]
-      177 DUPTABLE                         R10 K35 [{"toolName", "handler", "args", "meta", "extra"}]
-      178 GETTABLEKS                       R11 R0 K1 ["name"]
-      180 SETTABLEKS                       R11 R10 K32 ["toolName"]
-      182 SETTABLEKS                       R2 R10 K33 ["handler"]
-      184 GETTABLEKS                       R11 R0 K34 ["args"]
-      186 SETTABLEKS                       R11 R10 K34 ["args"]
-      188 SETTABLEKS                       R3 R10 K24 ["meta"]
-      190 SETTABLEKS                       R8 R10 K27 ["extra"]
-      192 CALL                             R9 1 1
-      193 JUMPIFNOT                        R9 ; [+2]
-      194 CLOSEUPVALS                      R3
-      195 RETURN                           R9 1
-      196 MOVE                             R11 R2
-      197 GETTABLEKS                       R12 R0 K34 ["args"]
-      199 MOVE                             R13 R3
-      200 MOVE                             R14 R8
-      201 FASTPCALL                        pcall 4 ; [+2]
-      202 GETIMPORT                        R10 K14 [pcall]
-      204 CALL                             R10 4 2
-      205 JUMPIF                           R10 ; [+31]
-      206 GETIMPORT                        R12 K18 [warn]
-      208 LOADK                            R13 K36 ["[startMcpHost] Tool handler error for"]
-      209 GETTABLEKS                       R14 R0 K1 ["name"]
-      211 LOADK                            R15 K20 [":"]
-      212 FASTCALL1                        TOSTRING R11 ; [+3]
-      213 MOVE                             R17 R11
-      214 GETIMPORT                        R16 K22 [tostring]
-      216 CALL                             R16 1 1
-      217 CALL                             R12 4 0
-      218 GETUPVAL                         R12 1
-      219 CALL                             R12 0 1
-      220 FASTCALL1                        TOSTRING R11 ; [+3]
-      221 MOVE                             R15 R11
-      222 GETIMPORT                        R14 K22 [tostring]
-      224 CALL                             R14 1 1
-      225 NAMECALL                         R12 R12 K4 ["addText"]
-      227 CALL                             R12 2 1
-      228 LOADB                            R14 1
-      229 NAMECALL                         R12 R12 K5 ["setError"]
-      231 CALL                             R12 2 1
-      232 NAMECALL                         R12 R12 K6 ["build"]
-      234 CALL                             R12 1 -1
-      235 CLOSEUPVALS                      R3
-      236 RETURN                           R12 -1
-      237 CLOSEUPVALS                      R3
-      238 RETURN                           R11 1
+      123 GETTABLEKS                       R7 R0 K26 ["args"]
+      125 FASTCALL1                        TYPEOF R7 ; [+2]
+      126 GETIMPORT                        R6 K28 [typeof]
+      128 CALL                             R6 1 1
+      129 JUMPIFNOTEQKS                    R6 K29 ["table"] ; [+6]
+      131 GETTABLEKS                       R5 R0 K26 ["args"]
+      133 GETTABLEKS                       R5 R5 K30 ["datamodel_type"]
+      135 JUMP                             ; [+1]
+      136 LOADNIL                          R5
+      137 JUMPIFEQKNIL                     R5 ; [+40]
+      139 JUMPIFNOT                        R4 ; [+3]
+      140 LENGTH                           R6 R4
+      141 JUMPIFNOTEQKN                    R6 K31 [0] ; [+36]
+      143 GETUPVAL                         R6 9
+      144 GETTABLEKS                       R6 R6 K32 ["isEditDuringPlayTool"]
+      146 GETTABLEKS                       R7 R0 K1 ["name"]
+      148 CALL                             R6 1 1
+      149 JUMPIFNOT                        R6 ; [+28]
+      150 GETUPVAL                         R6 4
+      151 GETTABLEKS                       R6 R6 K8 ["getFocusedDataModelType"]
+      153 CALL                             R6 0 1
+      154 JUMPIFEQ                         R5 R6 ; [+23]
+      156 GETUPVAL                         R7 1
+      157 CALL                             R7 0 1
+      158 LOADK                            R9 K33 ["%* can't target a DataModel in this Studio: it runs in the focused %* DataModel, not %*."]
+      159 GETTABLEKS                       R11 R0 K1 ["name"]
+      161 MOVE                             R12 R6
+      162 MOVE                             R13 R5
+      163 NAMECALL                         R9 R9 K3 ["format"]
+      165 CALL                             R9 4 1
+      166 NAMECALL                         R7 R7 K4 ["addText"]
+      168 CALL                             R7 2 1
+      169 LOADB                            R9 1
+      170 NAMECALL                         R7 R7 K5 ["setError"]
+      172 CALL                             R7 2 1
+      173 NAMECALL                         R7 R7 K6 ["build"]
+      175 CALL                             R7 1 -1
+      176 CLOSEUPVALS                      R3
+      177 RETURN                           R7 -1
+      178 NEWCLOSURE                       R7 P0
+      179 CAPTURE                          UPVAL U9
+      180 CAPTURE                          VAL R5
+      181 CAPTURE                          VAL R4
+      182 CAPTURE                          REF R3
+      183 CAPTURE                          VAL R0
+      184 FASTPCALL                        pcall 1 ; [+2]
+      185 GETIMPORT                        R6 K14 [pcall]
+      187 CALL                             R6 1 2
+      188 JUMPIF                           R6 ; [+19]
+      189 GETUPVAL                         R8 1
+      190 CALL                             R8 0 1
+      191 FASTCALL1                        TOSTRING R7 ; [+3]
+      192 MOVE                             R11 R7
+      193 GETIMPORT                        R10 K22 [tostring]
+      195 CALL                             R10 1 1
+      196 NAMECALL                         R8 R8 K4 ["addText"]
+      198 CALL                             R8 2 1
+      199 LOADB                            R10 1
+      200 NAMECALL                         R8 R8 K5 ["setError"]
+      202 CALL                             R8 2 1
+      203 NAMECALL                         R8 R8 K6 ["build"]
+      205 CALL                             R8 1 -1
+      206 CLOSEUPVALS                      R3
+      207 RETURN                           R8 -1
+      208 MOVE                             R8 R3
+      209 JUMPIF                           R8 ; [+2]
+      210 NEWTABLE                         R8 0 0
+      212 SETTABLEKS                       R7 R8 K34 ["targetDataModel"]
+      214 MOVE                             R3 R8
+      215 GETUPVAL                         R9 10
+      216 GETTABLEKS                       R10 R0 K35 ["extra"]
+      218 DUPTABLE                         R11 K38 [{"listTools", "callTool"}]
+      219 GETTABLEKS                       R12 R0 K36 ["listTools"]
+      221 SETTABLEKS                       R12 R11 K36 ["listTools"]
+      223 NEWCLOSURE                       R12 P1
+      224 CAPTURE                          UPVAL U11
+      225 CAPTURE                          UPVAL U10
+      226 CAPTURE                          VAL R0
+      227 SETTABLEKS                       R12 R11 K37 ["callTool"]
+      229 CALL                             R9 2 1
+      230 GETUPVAL                         R10 12
+      231 GETTABLEKS                       R10 R10 K39 ["tryRunAsync"]
+      233 DUPTABLE                         R11 K42 [{"toolName", "handler", "args", "meta", "extra"}]
+      234 GETTABLEKS                       R12 R0 K1 ["name"]
+      236 SETTABLEKS                       R12 R11 K40 ["toolName"]
+      238 SETTABLEKS                       R2 R11 K41 ["handler"]
+      240 GETTABLEKS                       R12 R0 K26 ["args"]
+      242 SETTABLEKS                       R12 R11 K26 ["args"]
+      244 SETTABLEKS                       R3 R11 K24 ["meta"]
+      246 SETTABLEKS                       R9 R11 K35 ["extra"]
+      248 CALL                             R10 1 1
+      249 JUMPIFNOT                        R10 ; [+2]
+      250 CLOSEUPVALS                      R3
+      251 RETURN                           R10 1
+      252 MOVE                             R12 R2
+      253 GETTABLEKS                       R13 R0 K26 ["args"]
+      255 MOVE                             R14 R3
+      256 MOVE                             R15 R9
+      257 FASTPCALL                        pcall 4 ; [+2]
+      258 GETIMPORT                        R11 K14 [pcall]
+      260 CALL                             R11 4 2
+      261 JUMPIF                           R11 ; [+31]
+      262 GETIMPORT                        R13 K18 [warn]
+      264 LOADK                            R14 K43 ["[startMcpHost] Tool handler error for"]
+      265 GETTABLEKS                       R15 R0 K1 ["name"]
+      267 LOADK                            R16 K20 [":"]
+      268 FASTCALL1                        TOSTRING R12 ; [+3]
+      269 MOVE                             R18 R12
+      270 GETIMPORT                        R17 K22 [tostring]
+      272 CALL                             R17 1 1
+      273 CALL                             R13 4 0
+      274 GETUPVAL                         R13 1
+      275 CALL                             R13 0 1
+      276 FASTCALL1                        TOSTRING R12 ; [+3]
+      277 MOVE                             R16 R12
+      278 GETIMPORT                        R15 K22 [tostring]
+      280 CALL                             R15 1 1
+      281 NAMECALL                         R13 R13 K4 ["addText"]
+      283 CALL                             R13 2 1
+      284 LOADB                            R15 1
+      285 NAMECALL                         R13 R13 K5 ["setError"]
+      287 CALL                             R13 2 1
+      288 NAMECALL                         R13 R13 K6 ["build"]
+      290 CALL                             R13 1 -1
+      291 CLOSEUPVALS                      R3
+      292 RETURN                           R13 -1
+      293 CLOSEUPVALS                      R3
+      294 RETURN                           R12 1
 
-PROTO_21:
+PROTO_22:
         0 GETTABLEKS                       R1 R0 K0 ["name"]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K1 ["getToolAvailableDataModelTypes"]
@@ -662,24 +712,33 @@ PROTO_21:
        42 LENGTH                           R5 R3
        43 JUMPIFNOTEQKN                    R5 K2 [0] ; [+2]
        45 RETURN                           R0 1
-       46 GETUPVAL                         R5 3
-       47 MOVE                             R6 R0
-       48 DUPTABLE                         R7 K14 [{[1] = "datamodel_type", ["required"] = True, ["schema"]}]
-       49 DUPTABLE                         R8 K19 [{["type"] = "string", ["enum"], ["description"]}]
-       50 SETTABLEKS                       R3 R8 K17 ["enum"]
-       52 LOADK                            R9 K20 ["The target datamodel to operate on, the tool can only be performed in those datamodel types. call %* to get current available datamodel types. if the target datamodel is not available in current mode, consider using %* to switch to the desired mode and then use the tools. This is a required argument."]
-       53 GETUPVAL                         R11 4
-       54 GETTABLEKS                       R11 R11 K21 ["GetStudioState"]
-       56 GETUPVAL                         R12 4
-       57 GETTABLEKS                       R12 R12 K22 ["StartStopPlay"]
-       59 NAMECALL                         R9 R9 K23 ["format"]
-       61 CALL                             R9 3 1
-       62 SETTABLEKS                       R9 R8 K18 ["description"]
-       64 SETTABLEKS                       R8 R7 K13 ["schema"]
-       66 CALL                             R5 2 -1
-       67 RETURN                           R5 -1
+       46 GETUPVAL                         R6 3
+       47 GETTABLEKS                       R6 R6 K10 ["isEditAvailableDuringPlay"]
+       49 MOVE                             R7 R1
+       50 CALL                             R6 1 1
+       51 JUMPIFNOT                        R6 ; [+2]
+       52 LOADK                            R5 K11 [" During a playtest, Edit is also available: changes made there are kept after the playtest stops, but the running playtest doesn't see them until the next one starts. Changes made in Client or Server are lost when the playtest stops."]
+       53 JUMP                             ; [+1]
+       54 LOADK                            R5 K12 [""]
+       55 GETUPVAL                         R6 4
+       56 MOVE                             R7 R0
+       57 DUPTABLE                         R8 K17 [{[1] = "datamodel_type", ["required"] = True, ["schema"]}]
+       58 DUPTABLE                         R9 K22 [{["type"] = "string", ["enum"], ["description"]}]
+       59 SETTABLEKS                       R3 R9 K20 ["enum"]
+       61 LOADK                            R10 K23 ["The target datamodel to operate on, the tool can only be performed in those datamodel types. call %* to get current available datamodel types. if the target datamodel is not available in current mode, consider using %* to switch to the desired mode and then use the tools. This is a required argument.%*"]
+       62 GETUPVAL                         R12 5
+       63 GETTABLEKS                       R12 R12 K24 ["GetStudioState"]
+       65 GETUPVAL                         R13 5
+       66 GETTABLEKS                       R13 R13 K25 ["StartStopPlay"]
+       68 MOVE                             R14 R5
+       69 NAMECALL                         R10 R10 K26 ["format"]
+       71 CALL                             R10 4 1
+       72 SETTABLEKS                       R10 R9 K21 ["description"]
+       74 SETTABLEKS                       R9 R8 K16 ["schema"]
+       76 CALL                             R6 2 -1
+       77 RETURN                           R6 -1
 
-PROTO_22:
+PROTO_23:
         0 GETTABLEKS                       R1 R0 K0 ["name"]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K1 ["ListRobloxStudios"]
@@ -699,7 +758,7 @@ PROTO_22:
        23 CALL                             R1 2 -1
        24 RETURN                           R1 -1
 
-PROTO_23:
+PROTO_24:
         0 JUMPIFEQKNIL                     R0 ; [+5]
         2 GETTABLEKS                       R2 R0 K0 ["studio_id"]
         4 JUMPIFNOTEQKNIL                  R2 ; [+4]
@@ -729,7 +788,7 @@ PROTO_23:
        36 LOADNIL                          R4
        37 RETURN                           R3 2
 
-PROTO_24:
+PROTO_25:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagAssistantLogUnifiedActivitySessionId"]
         3 JUMPIF                           R1 ; [+2]
@@ -749,7 +808,7 @@ PROTO_24:
        20 LOADNIL                          R3
        21 RETURN                           R3 1
 
-PROTO_25:
+PROTO_26:
         0 MOVE                             R2 R0
         1 LOADNIL                          R3
         2 LOADNIL                          R4
@@ -776,7 +835,7 @@ PROTO_25:
        30 CALL                             R2 1 0
        31 RETURN                           R0 1
 
-PROTO_26:
+PROTO_27:
         0 GETTABLEKS                       R1 R0 K0 ["structuredContent"]
         2 JUMPIFNOTEQKNIL                  R1 ; [+2]
         4 RETURN                           R0 1
@@ -809,7 +868,7 @@ PROTO_26:
        45 FORGLOOP                         R1 2 ; [-28]
        47 RETURN                           R0 1
 
-PROTO_27:
+PROTO_28:
         0 JUMPIF                           R0 ; [+6]
         1 DUPTABLE                         R1 K1 [{"tools"}]
         2 GETUPVAL                         R2 0
@@ -959,7 +1018,7 @@ PROTO_27:
       181 SETTABLEKS                       R1 R3 K0 ["tools"]
       183 RETURN                           R3 1
 
-PROTO_28:
+PROTO_29:
         0 DUPTABLE                         R0 K1 [{"message"}]
         1 LOADK                            R2 K2 ["pong from "]
         2 GETUPVAL                         R3 0
@@ -969,7 +1028,7 @@ PROTO_28:
         8 SETTABLEKS                       R1 R0 K0 ["message"]
        10 RETURN                           R0 1
 
-PROTO_29:
+PROTO_30:
         0 LOADNIL                          R2
         1 GETTABLEKS                       R3 R0 K0 ["params"]
         3 JUMPIFNOT                        R3 ; [+9]
@@ -987,7 +1046,7 @@ PROTO_29:
        21 CALL                             R3 1 1
        22 RETURN                           R3 1
 
-PROTO_30:
+PROTO_31:
         0 GETTABLEKS                       R2 R0 K0 ["params"]
         2 FASTCALL2K                       ASSERT R2 K1 ; [+5]
         4 MOVE                             R4 R2
@@ -1048,7 +1107,7 @@ PROTO_30:
        82 CALL                             R5 1 0
        83 RETURN                           R4 1
 
-PROTO_31:
+PROTO_32:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["new"]
         3 DUPTABLE                         R1 K5 [{["name"] = "RobloxStudio", ["version"] = "0.1.0"}]
@@ -1088,7 +1147,7 @@ PROTO_31:
        40 CALL                             R2 3 0
        41 RETURN                           R0 1
 
-PROTO_32:
+PROTO_33:
         0 GETGLOBAL                        R1 K0 ["getBuiltinServer"]
         2 CALL                             R1 0 1
         3 GETUPVAL                         R2 0
@@ -1100,7 +1159,7 @@ PROTO_32:
        11 CALL                             R2 2 -1
        12 RETURN                           R2 -1
 
-PROTO_33:
+PROTO_34:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -1119,7 +1178,7 @@ PROTO_33:
        22 SETTABLEKS                       R4 R3 K4 ["studioSessionId"]
        24 RETURN                           R2 1
 
-PROTO_34:
+PROTO_35:
         0 DUPTABLE                         R0 K1 [{"message"}]
         1 LOADK                            R1 K2 ["pong from %*"]
         2 GETUPVAL                         R3 0
@@ -1130,7 +1189,7 @@ PROTO_34:
        10 SETTABLEKS                       R1 R0 K0 ["message"]
        12 RETURN                           R0 1
 
-PROTO_35:
+PROTO_36:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["receiveRecord"]
         3 GETTABLEKS                       R2 R0 K1 ["params"]
@@ -1138,7 +1197,7 @@ PROTO_35:
         6 LOADNIL                          R1
         7 RETURN                           R1 1
 
-PROTO_36:
+PROTO_37:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["receiveExecution"]
         3 GETTABLEKS                       R2 R0 K1 ["params"]
@@ -1146,7 +1205,7 @@ PROTO_36:
         6 LOADNIL                          R1
         7 RETURN                           R1 1
 
-PROTO_37:
+PROTO_38:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["receiveSharingChange"]
         3 GETTABLEKS                       R2 R0 K1 ["params"]
@@ -1154,7 +1213,7 @@ PROTO_37:
         6 LOADNIL                          R1
         7 RETURN                           R1 1
 
-PROTO_38:
+PROTO_39:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 GETUPVAL                         R1 1
@@ -1206,12 +1265,12 @@ PROTO_38:
        58 SETTABLEKS                       R3 R2 K9 ["tools"]
        60 RETURN                           R2 1
 
-PROTO_39:
+PROTO_40:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 RETURN                           R0 1
 
-PROTO_40:
+PROTO_41:
         0 GETTABLEKS                       R2 R0 K0 ["params"]
         2 FASTCALL2K                       ASSERT R2 K1 ; [+5]
         4 MOVE                             R4 R2
@@ -1269,166 +1328,173 @@ PROTO_40:
        73 NAMECALL                         R9 R9 K17 ["GenerateGUID"]
        75 CALL                             R9 2 1
        76 SETTABLEKS                       R9 R3 K18 ["toolId"]
-       78 GETUPVAL                         R11 2
-       79 GETTABLEKS                       R11 R11 K19 ["FFlagAssistantLogUnifiedActivitySessionId"]
-       81 JUMPIF                           R11 ; [+2]
-       82 LOADNIL                          R10
-       83 JUMP                             ; [+15]
-       84 GETUPVAL                         R12 1
-       85 GETTABLEKS                       R12 R12 K13 ["get"]
-       87 CALL                             R12 0 1
-       88 GETTABLEKS                       R12 R12 K20 ["reportMcpToolCallAsync"]
-       90 LOADB                            R13 0
-       91 FASTPCALL                        pcall 2 ; [+2]
-       92 GETIMPORT                        R11 K22 [pcall]
-       94 CALL                             R11 2 2
-       95 JUMPIFNOT                        R11 ; [+2]
-       96 MOVE                             R10 R12
-       97 JUMP                             ; [+1]
-       98 LOADNIL                          R10
-       99 GETTABLEKS                       R11 R7 K23 ["logToolStarted"]
-      101 DUPTABLE                         R12 K33 [{["messageGuid"], ["sessionId"], ["toolId"], ["toolName"], ["clientName"], ["isThirdPartyRequest"] = True, ["isSlashCommand"] = False, ["input"], ["unifiedActivitySessionId"]}]
-      102 SETTABLEKS                       R8 R12 K24 ["messageGuid"]
-      104 GETUPVAL                         R14 5
-      105 ORK                              R13 R14 K34 [""]
-      106 SETTABLEKS                       R13 R12 K25 ["sessionId"]
-      108 SETTABLEKS                       R9 R12 K18 ["toolId"]
-      110 SETTABLEKS                       R5 R12 K26 ["toolName"]
-      112 GETTABLEKS                       R13 R3 K35 ["client_name"]
-      114 SETTABLEKS                       R13 R12 K27 ["clientName"]
-      116 SETTABLEKS                       R6 R12 K31 ["input"]
-      118 SETTABLEKS                       R10 R12 K32 ["unifiedActivitySessionId"]
-      120 CALL                             R11 1 0
-      121 GETUPVAL                         R11 6
-      122 GETTABLEKS                       R11 R11 K36 ["getTimestampMilliseconds"]
-      124 CALL                             R11 0 1
-      125 LOADNIL                          R12
-      126 GETUPVAL                         R14 7
-      127 GETUPVAL                         R13 2
-      128 GETTABLEKS                       R13 R13 K37 ["FFlagSkipExternalToolsNoDebugMode"]
-      130 JUMPIFNOT                        R13 ; [+7]
-      131 GETUPVAL                         R16 8
-      132 GETTABLE                         R15 R16 R5
-      133 NOT                              R13 R15
-      134 JUMPIFNOT                        R13 ; [+3]
-      135 MOVE                             R15 R14
-      136 CALL                             R15 0 1
-      137 MOVE                             R13 R15
-      138 JUMPIFNOT                        R13 ; [+10]
-      139 DUPTABLE                         R13 K40 [{["isError"] = True, ["content"]}]
-      140 NEWTABLE                         R14 0 1
-      142 DUPTABLE                         R15 K44 [{["type"] = "text", ["text"] = "Tool calls are not allowed while in Play mode."}]
-      143 SETLIST                          R14 R15 1 [1]
-      145 SETTABLEKS                       R14 R13 K39 ["content"]
-      147 MOVE                             R12 R13
-      148 JUMP                             ; [+85]
-      149 GETUPVAL                         R13 2
-      150 GETTABLEKS                       R13 R13 K45 ["FFlagAssistantMcpCapturePerTurn"]
-      152 JUMPIFNOT                        R13 ; [+66]
-      153 GETUPVAL                         R14 9
-      154 DUPTABLE                         R15 K50 [{"name", "args", "meta", "extra", "listTools"}]
-      155 SETTABLEKS                       R5 R15 K6 ["name"]
-      157 SETTABLEKS                       R6 R15 K46 ["args"]
-      159 SETTABLEKS                       R3 R15 K47 ["meta"]
-      161 SETTABLEKS                       R1 R15 K48 ["extra"]
-      163 GETUPVAL                         R16 10
-      164 SETTABLEKS                       R16 R15 K49 ["listTools"]
-      166 FASTPCALL                        pcall 2 ; [+2]
-      167 GETIMPORT                        R13 K22 [pcall]
-      169 CALL                             R13 2 2
-      170 GETUPVAL                         R15 11
-      171 GETTABLEKS                       R15 R15 K51 ["recordStudioToolExecution"]
-      173 DUPTABLE                         R16 K55 [{"callId", "toolId", "toolName", "args", "result", "errorMessage"}]
-      174 GETTABLEKS                       R19 R3 K56 ["roblox_call_id"]
-      176 FASTCALL1                        TYPEOF R19 ; [+2]
-      177 GETIMPORT                        R18 K8 [typeof]
-      179 CALL                             R18 1 1
-      180 JUMPIFNOTEQKS                    R18 K9 ["string"] ; [+4]
-      182 GETTABLEKS                       R17 R3 K56 ["roblox_call_id"]
-      184 JUMP                             ; [+1]
-      185 LOADNIL                          R17
-      186 SETTABLEKS                       R17 R16 K52 ["callId"]
-      188 SETTABLEKS                       R9 R16 K18 ["toolId"]
-      190 SETTABLEKS                       R5 R16 K26 ["toolName"]
-      192 SETTABLEKS                       R6 R16 K46 ["args"]
-      194 JUMPIFNOT                        R13 ; [+2]
-      195 MOVE                             R17 R14
+       78 GETUPVAL                         R10 2
+       79 GETTABLEKS                       R10 R10 K19 ["FFlagAssistantMcpPermissionTools"]
+       81 JUMPIFNOT                        R10 ; [+8]
+       82 GETTABLEKS                       R10 R2 K20 ["inputResponses"]
+       84 SETTABLEKS                       R10 R3 K20 ["inputResponses"]
+       86 GETTABLEKS                       R10 R2 K21 ["requestState"]
+       88 SETTABLEKS                       R10 R3 K21 ["requestState"]
+       90 GETUPVAL                         R11 2
+       91 GETTABLEKS                       R11 R11 K22 ["FFlagAssistantLogUnifiedActivitySessionId"]
+       93 JUMPIF                           R11 ; [+2]
+       94 LOADNIL                          R10
+       95 JUMP                             ; [+15]
+       96 GETUPVAL                         R12 1
+       97 GETTABLEKS                       R12 R12 K13 ["get"]
+       99 CALL                             R12 0 1
+      100 GETTABLEKS                       R12 R12 K23 ["reportMcpToolCallAsync"]
+      102 LOADB                            R13 0
+      103 FASTPCALL                        pcall 2 ; [+2]
+      104 GETIMPORT                        R11 K25 [pcall]
+      106 CALL                             R11 2 2
+      107 JUMPIFNOT                        R11 ; [+2]
+      108 MOVE                             R10 R12
+      109 JUMP                             ; [+1]
+      110 LOADNIL                          R10
+      111 GETTABLEKS                       R11 R7 K26 ["logToolStarted"]
+      113 DUPTABLE                         R12 K36 [{["messageGuid"], ["sessionId"], ["toolId"], ["toolName"], ["clientName"], ["isThirdPartyRequest"] = True, ["isSlashCommand"] = False, ["input"], ["unifiedActivitySessionId"]}]
+      114 SETTABLEKS                       R8 R12 K27 ["messageGuid"]
+      116 GETUPVAL                         R14 5
+      117 ORK                              R13 R14 K37 [""]
+      118 SETTABLEKS                       R13 R12 K28 ["sessionId"]
+      120 SETTABLEKS                       R9 R12 K18 ["toolId"]
+      122 SETTABLEKS                       R5 R12 K29 ["toolName"]
+      124 GETTABLEKS                       R13 R3 K38 ["client_name"]
+      126 SETTABLEKS                       R13 R12 K30 ["clientName"]
+      128 SETTABLEKS                       R6 R12 K34 ["input"]
+      130 SETTABLEKS                       R10 R12 K35 ["unifiedActivitySessionId"]
+      132 CALL                             R11 1 0
+      133 GETUPVAL                         R11 6
+      134 GETTABLEKS                       R11 R11 K39 ["getTimestampMilliseconds"]
+      136 CALL                             R11 0 1
+      137 LOADNIL                          R12
+      138 GETUPVAL                         R14 7
+      139 GETUPVAL                         R13 2
+      140 GETTABLEKS                       R13 R13 K40 ["FFlagSkipExternalToolsNoDebugMode"]
+      142 JUMPIFNOT                        R13 ; [+7]
+      143 GETUPVAL                         R16 8
+      144 GETTABLE                         R15 R16 R5
+      145 NOT                              R13 R15
+      146 JUMPIFNOT                        R13 ; [+3]
+      147 MOVE                             R15 R14
+      148 CALL                             R15 0 1
+      149 MOVE                             R13 R15
+      150 JUMPIFNOT                        R13 ; [+10]
+      151 DUPTABLE                         R13 K43 [{["isError"] = True, ["content"]}]
+      152 NEWTABLE                         R14 0 1
+      154 DUPTABLE                         R15 K47 [{["type"] = "text", ["text"] = "Tool calls are not allowed while in Play mode."}]
+      155 SETLIST                          R14 R15 1 [1]
+      157 SETTABLEKS                       R14 R13 K42 ["content"]
+      159 MOVE                             R12 R13
+      160 JUMP                             ; [+85]
+      161 GETUPVAL                         R13 2
+      162 GETTABLEKS                       R13 R13 K48 ["FFlagAssistantMcpCapturePerTurn"]
+      164 JUMPIFNOT                        R13 ; [+66]
+      165 GETUPVAL                         R14 9
+      166 DUPTABLE                         R15 K53 [{"name", "args", "meta", "extra", "listTools"}]
+      167 SETTABLEKS                       R5 R15 K6 ["name"]
+      169 SETTABLEKS                       R6 R15 K49 ["args"]
+      171 SETTABLEKS                       R3 R15 K50 ["meta"]
+      173 SETTABLEKS                       R1 R15 K51 ["extra"]
+      175 GETUPVAL                         R16 10
+      176 SETTABLEKS                       R16 R15 K52 ["listTools"]
+      178 FASTPCALL                        pcall 2 ; [+2]
+      179 GETIMPORT                        R13 K25 [pcall]
+      181 CALL                             R13 2 2
+      182 GETUPVAL                         R15 11
+      183 GETTABLEKS                       R15 R15 K54 ["recordStudioToolExecution"]
+      185 DUPTABLE                         R16 K58 [{"callId", "toolId", "toolName", "args", "result", "errorMessage"}]
+      186 GETTABLEKS                       R19 R3 K59 ["roblox_call_id"]
+      188 FASTCALL1                        TYPEOF R19 ; [+2]
+      189 GETIMPORT                        R18 K8 [typeof]
+      191 CALL                             R18 1 1
+      192 JUMPIFNOTEQKS                    R18 K9 ["string"] ; [+4]
+      194 GETTABLEKS                       R17 R3 K59 ["roblox_call_id"]
       196 JUMP                             ; [+1]
       197 LOADNIL                          R17
-      198 SETTABLEKS                       R17 R16 K53 ["result"]
-      200 JUMPIFNOT                        R13 ; [+2]
-      201 LOADNIL                          R17
-      202 JUMP                             ; [+5]
-      203 FASTCALL1                        TOSTRING R14 ; [+3]
-      204 MOVE                             R18 R14
-      205 GETIMPORT                        R17 K58 [tostring]
-      207 CALL                             R17 1 1
-      208 SETTABLEKS                       R17 R16 K54 ["errorMessage"]
-      210 CALL                             R15 1 0
-      211 JUMPIF                           R13 ; [+5]
-      212 GETIMPORT                        R15 K60 [error]
-      214 MOVE                             R16 R14
-      215 LOADN                            R17 0
-      216 CALL                             R15 2 0
-      217 MOVE                             R12 R14
-      218 JUMP                             ; [+15]
-      219 GETUPVAL                         R13 9
-      220 DUPTABLE                         R14 K50 [{"name", "args", "meta", "extra", "listTools"}]
-      221 SETTABLEKS                       R5 R14 K6 ["name"]
-      223 SETTABLEKS                       R6 R14 K46 ["args"]
-      225 SETTABLEKS                       R3 R14 K47 ["meta"]
-      227 SETTABLEKS                       R1 R14 K48 ["extra"]
-      229 GETUPVAL                         R15 10
-      230 SETTABLEKS                       R15 R14 K49 ["listTools"]
-      232 CALL                             R13 1 1
-      233 MOVE                             R12 R13
-      234 GETUPVAL                         R13 6
-      235 GETTABLEKS                       R13 R13 K36 ["getTimestampMilliseconds"]
-      237 CALL                             R13 0 1
-      238 GETIMPORT                        R14 K63 [task.spawn]
-      240 GETUPVAL                         R15 12
-      241 LOADB                            R16 1
-      242 CALL                             R14 2 0
-      243 GETTABLEKS                       R14 R7 K64 ["logToolEnded"]
-      245 DUPTABLE                         R15 K69 [{["messageGuid"], ["toolId"], ["toolName"], ["startTime"], ["startTimeAfterConfirmation"], ["endTime"], ["isError"], ["clientName"], ["isThirdPartyRequest"] = True, ["isSlashCommand"] = False, ["toolResultContent"], ["unifiedActivitySessionId"]}]
-      246 SETTABLEKS                       R8 R15 K24 ["messageGuid"]
-      248 SETTABLEKS                       R9 R15 K18 ["toolId"]
-      250 SETTABLEKS                       R5 R15 K26 ["toolName"]
-      252 SETTABLEKS                       R11 R15 K65 ["startTime"]
-      254 SETTABLEKS                       R11 R15 K66 ["startTimeAfterConfirmation"]
-      256 SETTABLEKS                       R13 R15 K67 ["endTime"]
-      258 GETTABLEKS                       R17 R12 K38 ["isError"]
-      260 ORK                              R16 R17 K30 [False]
-      261 SETTABLEKS                       R16 R15 K38 ["isError"]
-      263 GETTABLEKS                       R16 R3 K35 ["client_name"]
-      265 SETTABLEKS                       R16 R15 K27 ["clientName"]
-      267 GETTABLEKS                       R16 R12 K39 ["content"]
-      269 SETTABLEKS                       R16 R15 K68 ["toolResultContent"]
-      271 SETTABLEKS                       R10 R15 K32 ["unifiedActivitySessionId"]
-      273 CALL                             R14 1 0
-      274 GETUPVAL                         R14 13
-      275 GETTABLEKS                       R14 R14 K70 ["addCodeNotes"]
-      277 MOVE                             R15 R5
-      278 MOVE                             R16 R6
-      279 MOVE                             R17 R12
-      280 CALL                             R14 3 1
-      281 MOVE                             R12 R14
-      282 GETUPVAL                         R14 14
-      283 MOVE                             R15 R12
-      284 CALL                             R14 1 1
-      285 MOVE                             R12 R14
-      286 GETUPVAL                         R14 0
-      287 GETTABLEKS                       R14 R14 K71 ["patchResult"]
+      198 SETTABLEKS                       R17 R16 K55 ["callId"]
+      200 SETTABLEKS                       R9 R16 K18 ["toolId"]
+      202 SETTABLEKS                       R5 R16 K29 ["toolName"]
+      204 SETTABLEKS                       R6 R16 K49 ["args"]
+      206 JUMPIFNOT                        R13 ; [+2]
+      207 MOVE                             R17 R14
+      208 JUMP                             ; [+1]
+      209 LOADNIL                          R17
+      210 SETTABLEKS                       R17 R16 K56 ["result"]
+      212 JUMPIFNOT                        R13 ; [+2]
+      213 LOADNIL                          R17
+      214 JUMP                             ; [+5]
+      215 FASTCALL1                        TOSTRING R14 ; [+3]
+      216 MOVE                             R18 R14
+      217 GETIMPORT                        R17 K61 [tostring]
+      219 CALL                             R17 1 1
+      220 SETTABLEKS                       R17 R16 K57 ["errorMessage"]
+      222 CALL                             R15 1 0
+      223 JUMPIF                           R13 ; [+5]
+      224 GETIMPORT                        R15 K63 [error]
+      226 MOVE                             R16 R14
+      227 LOADN                            R17 0
+      228 CALL                             R15 2 0
+      229 MOVE                             R12 R14
+      230 JUMP                             ; [+15]
+      231 GETUPVAL                         R13 9
+      232 DUPTABLE                         R14 K53 [{"name", "args", "meta", "extra", "listTools"}]
+      233 SETTABLEKS                       R5 R14 K6 ["name"]
+      235 SETTABLEKS                       R6 R14 K49 ["args"]
+      237 SETTABLEKS                       R3 R14 K50 ["meta"]
+      239 SETTABLEKS                       R1 R14 K51 ["extra"]
+      241 GETUPVAL                         R15 10
+      242 SETTABLEKS                       R15 R14 K52 ["listTools"]
+      244 CALL                             R13 1 1
+      245 MOVE                             R12 R13
+      246 GETUPVAL                         R13 6
+      247 GETTABLEKS                       R13 R13 K39 ["getTimestampMilliseconds"]
+      249 CALL                             R13 0 1
+      250 GETIMPORT                        R14 K66 [task.spawn]
+      252 GETUPVAL                         R15 12
+      253 LOADB                            R16 1
+      254 CALL                             R14 2 0
+      255 GETTABLEKS                       R14 R7 K67 ["logToolEnded"]
+      257 DUPTABLE                         R15 K72 [{["messageGuid"], ["toolId"], ["toolName"], ["startTime"], ["startTimeAfterConfirmation"], ["endTime"], ["isError"], ["clientName"], ["isThirdPartyRequest"] = True, ["isSlashCommand"] = False, ["toolResultContent"], ["unifiedActivitySessionId"]}]
+      258 SETTABLEKS                       R8 R15 K27 ["messageGuid"]
+      260 SETTABLEKS                       R9 R15 K18 ["toolId"]
+      262 SETTABLEKS                       R5 R15 K29 ["toolName"]
+      264 SETTABLEKS                       R11 R15 K68 ["startTime"]
+      266 SETTABLEKS                       R11 R15 K69 ["startTimeAfterConfirmation"]
+      268 SETTABLEKS                       R13 R15 K70 ["endTime"]
+      270 GETTABLEKS                       R17 R12 K41 ["isError"]
+      272 ORK                              R16 R17 K33 [False]
+      273 SETTABLEKS                       R16 R15 K41 ["isError"]
+      275 GETTABLEKS                       R16 R3 K38 ["client_name"]
+      277 SETTABLEKS                       R16 R15 K30 ["clientName"]
+      279 GETTABLEKS                       R16 R12 K42 ["content"]
+      281 SETTABLEKS                       R16 R15 K71 ["toolResultContent"]
+      283 SETTABLEKS                       R10 R15 K35 ["unifiedActivitySessionId"]
+      285 CALL                             R14 1 0
+      286 GETUPVAL                         R14 13
+      287 GETTABLEKS                       R14 R14 K73 ["addCodeNotes"]
       289 MOVE                             R15 R5
-      290 MOVE                             R16 R12
-      291 CALL                             R14 2 1
-      292 MOVE                             R12 R14
-      293 RETURN                           R12 1
-
-PROTO_41:
-        0 RETURN                           R0 0
+      290 MOVE                             R16 R6
+      291 MOVE                             R17 R12
+      292 CALL                             R14 3 1
+      293 MOVE                             R12 R14
+      294 GETUPVAL                         R14 14
+      295 MOVE                             R15 R12
+      296 CALL                             R14 1 1
+      297 MOVE                             R12 R14
+      298 GETUPVAL                         R14 0
+      299 GETTABLEKS                       R14 R14 K74 ["patchResult"]
+      301 MOVE                             R15 R5
+      302 MOVE                             R16 R12
+      303 CALL                             R14 2 1
+      304 MOVE                             R12 R14
+      305 RETURN                           R12 1
 
 PROTO_42:
+        0 RETURN                           R0 0
+
+PROTO_43:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["sendNotification"]
         3 DUPTABLE                         R3 K4 [{"jsonrpc", "method", "params"}]
@@ -1438,12 +1504,12 @@ PROTO_42:
         9 SETTABLEKS                       R0 R3 K2 ["method"]
        11 SETTABLEKS                       R1 R3 K3 ["params"]
        13 CALL                             R2 1 1
-       14 DUPCLOSURE                       R4 K6 [PROTO_41]
+       14 DUPCLOSURE                       R4 K6 [PROTO_42]
        15 NAMECALL                         R2 R2 K7 ["catch"]
        17 CALL                             R2 2 0
        18 RETURN                           R0 0
 
-PROTO_43:
+PROTO_44:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["isActive"]
         3 NAMECALL                         R0 R0 K1 ["get"]
@@ -1496,7 +1562,7 @@ PROTO_43:
        69 JUMPBACK                         ; [-70]
        70 RETURN                           R0 0
 
-PROTO_44:
+PROTO_45:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["get"]
         3 CALL                             R1 0 1
@@ -1526,14 +1592,14 @@ PROTO_44:
        33 SETUPVAL                         R2 5
        34 RETURN                           R0 0
 
-PROTO_45:
+PROTO_46:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 NAMECALL                         R0 R0 K0 ["connect"]
         4 CALL                             R0 2 -1
         5 RETURN                           R0 -1
 
-PROTO_46:
+PROTO_47:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["Disconnect"]
         3 CALL                             R0 1 0
@@ -1555,7 +1621,7 @@ PROTO_46:
        23 SETUPVAL                         R0 4
        24 RETURN                           R0 0
 
-PROTO_47:
+PROTO_48:
         0 GETTABLEKS                       R2 R0 K0 ["transport"]
         2 GETUPVAL                         R3 0
         3 GETTABLEKS                       R3 R3 K1 ["new"]
@@ -1590,7 +1656,7 @@ PROTO_47:
        40 GETUPVAL                         R11 5
        41 GETTABLEKS                       R11 R11 K16 ["CAPTURE_RECORD_METHOD"]
        43 SETTABLEKS                       R11 R10 K8 ["method"]
-       45 DUPCLOSURE                       R11 K17 [PROTO_35]
+       45 DUPCLOSURE                       R11 K17 [PROTO_36]
        46 CAPTURE                          UPVAL U5
        47 NAMECALL                         R8 R3 K18 ["setNotificationHandler"]
        49 CALL                             R8 3 0
@@ -1598,7 +1664,7 @@ PROTO_47:
        51 GETUPVAL                         R11 5
        52 GETTABLEKS                       R11 R11 K19 ["CAPTURE_EXECUTION_METHOD"]
        54 SETTABLEKS                       R11 R10 K8 ["method"]
-       56 DUPCLOSURE                       R11 K20 [PROTO_36]
+       56 DUPCLOSURE                       R11 K20 [PROTO_37]
        57 CAPTURE                          UPVAL U5
        58 NAMECALL                         R8 R3 K18 ["setNotificationHandler"]
        60 CALL                             R8 3 0
@@ -1606,11 +1672,11 @@ PROTO_47:
        62 GETUPVAL                         R11 5
        63 GETTABLEKS                       R11 R11 K21 ["CAPTURE_SHARING_METHOD"]
        65 SETTABLEKS                       R11 R10 K8 ["method"]
-       67 DUPCLOSURE                       R11 K22 [PROTO_37]
+       67 DUPCLOSURE                       R11 K22 [PROTO_38]
        68 CAPTURE                          UPVAL U5
        69 NAMECALL                         R8 R3 K18 ["setNotificationHandler"]
        71 CALL                             R8 3 0
-       72 DUPCLOSURE                       R8 K23 [PROTO_38]
+       72 DUPCLOSURE                       R8 K23 [PROTO_39]
        73 CAPTURE                          UPVAL U6
        74 CAPTURE                          UPVAL U7
        75 CAPTURE                          UPVAL U8
@@ -1619,7 +1685,7 @@ PROTO_47:
        78 CAPTURE                          UPVAL U10
        79 CAPTURE                          UPVAL U11
        80 DUPTABLE                         R11 K25 [{["method"] = "tools/list"}]
-       81 DUPCLOSURE                       R12 K26 [PROTO_39]
+       81 DUPCLOSURE                       R12 K26 [PROTO_40]
        82 CAPTURE                          VAL R8
        83 NAMECALL                         R9 R3 K11 ["setRequestHandler"]
        85 CALL                             R9 3 0
@@ -1709,7 +1775,7 @@ PROTO_47:
       183 CLOSEUPVALS                      R7
       184 RETURN                           R12 1
 
-PROTO_48:
+PROTO_49:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["new"]
         3 LOADK                            R1 K1 ["Client->Side"]
@@ -1724,7 +1790,7 @@ PROTO_48:
        14 CALL                             R2 3 0
        15 RETURN                           R0 2
 
-PROTO_49:
+PROTO_50:
         0 GETUPVAL                         R1 0
         1 GETIMPORT                        R3 K3 [Enum.WebStreamClientType.RawStream]
         3 MOVE                             R4 R0
@@ -1732,19 +1798,19 @@ PROTO_49:
         6 CALL                             R1 3 -1
         7 RETURN                           R1 -1
 
-PROTO_50:
+PROTO_51:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["FFlagDebugLogAssistantUI"]
         4 SETTABLEKS                       R1 R0 K1 ["ALL_LOGGING_ENABLED"]
         6 GETUPVAL                         R0 2
         7 GETTABLEKS                       R0 R0 K2 ["setStreamingClientCreationFunc"]
-        9 DUPCLOSURE                       R1 K3 [PROTO_49]
+        9 DUPCLOSURE                       R1 K3 [PROTO_50]
        10 CAPTURE                          UPVAL U3
        11 CALL                             R0 1 0
        12 RETURN                           R0 0
 
-PROTO_51:
+PROTO_52:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 JUMPIFNOT                        R0 ; [+5]
@@ -1767,7 +1833,7 @@ PROTO_51:
        24 CALL                             R0 1 0
        25 RETURN                           R0 0
 
-PROTO_52:
+PROTO_53:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["FFlagMCPAssistantManagementMenu"]
         3 JUMPIFNOT                        R2 ; [+65]
@@ -1859,7 +1925,7 @@ PROTO_52:
       116 CALL                             R4 1 0
       117 RETURN                           R0 0
 
-PROTO_53:
+PROTO_54:
         0 GETUPVAL                         R4 0
         1 GETTABLEKS                       R4 R4 K0 ["new"]
         3 LOADK                            R5 K1 ["Client->Side"]
@@ -2094,451 +2160,501 @@ MAIN:
       265 GETTABLEKS                       R47 R5 K86 ["FFlagAssistantAnimationGenEnableExternalMCP"]
       267 SETTABLEKS                       R47 R46 K80 ["external"]
       269 SETTABLE                         R46 R44 R45
-      270 GETTABLEKS                       R45 R39 K87 ["AskInput"]
-      272 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      273 SETTABLE                         R46 R44 R45
-      274 GETTABLEKS                       R45 R39 K90 ["AssetInsert"]
-      276 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      277 SETTABLE                         R46 R44 R45
-      278 GETTABLEKS                       R45 R39 K92 ["AssetSearch"]
-      280 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
+      270 GETTABLEKS                       R45 R39 K87 ["AnimationFromVideo"]
+      272 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      273 GETTABLEKS                       R47 R5 K88 ["FFlagAssistantAnimationFromVideoTool"]
+      275 SETTABLEKS                       R47 R46 K79 ["internal"]
+      277 GETTABLEKS                       R47 R5 K89 ["FFlagAssistantAnimationFromVideoEnableExternalMCP"]
+      279 SETTABLEKS                       R47 R46 K80 ["external"]
       281 SETTABLE                         R46 R44 R45
-      282 GETTABLEKS                       R45 R39 K93 ["AvatarAutoSetup"]
-      284 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
+      282 GETTABLEKS                       R45 R39 K90 ["AskInput"]
+      284 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
       285 SETTABLE                         R46 R44 R45
-      286 GETTABLEKS                       R45 R39 K94 ["AvatarGen"]
-      288 DUPTABLE                         R46 K81 [{"internal", "external"}]
-      289 GETTABLEKS                       R47 R5 K95 ["FFlagAssistantAvatarGenTool"]
-      291 SETTABLEKS                       R47 R46 K79 ["internal"]
-      293 GETTABLEKS                       R47 R5 K95 ["FFlagAssistantAvatarGenTool"]
-      295 SETTABLEKS                       R47 R46 K80 ["external"]
+      286 GETTABLEKS                       R45 R39 K93 ["AssetInsert"]
+      288 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      289 SETTABLE                         R46 R44 R45
+      290 GETTABLEKS                       R45 R39 K95 ["AssetSearch"]
+      292 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      293 SETTABLE                         R46 R44 R45
+      294 GETTABLEKS                       R45 R39 K96 ["AvatarAutoSetup"]
+      296 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
       297 SETTABLE                         R46 R44 R45
-      298 GETTABLEKS                       R45 R39 K96 ["BestPractices"]
-      300 NEWTABLE                         R47 0 0
-      302 DUPTABLE                         R48 K98 [{"__index"}]
-      303 DUPCLOSURE                       R49 K99 [PROTO_0]
-      304 CAPTURE                          VAL R5
-      305 SETTABLEKS                       R49 R48 K97 ["__index"]
-      307 FASTCALL2                        SETMETATABLE R47 R48 ; [+3]
-      309 GETIMPORT                        R46 K101 [setmetatable]
-      311 CALL                             R46 2 1
-      312 SETTABLE                         R46 R44 R45
-      313 GETTABLEKS                       R45 R39 K102 ["CapturePluginGui"]
-      315 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      316 GETTABLEKS                       R47 R5 K104 ["FFlagAssistantListPluginGuisTool"]
-      318 JUMPIFNOT                        R47 ; [+2]
-      319 GETTABLEKS                       R47 R5 K105 ["FFlagAssistantCapturePluginGuiTool"]
-      321 SETTABLEKS                       R47 R46 K80 ["external"]
-      323 SETTABLE                         R46 R44 R45
-      324 GETTABLEKS                       R45 R39 K106 ["CharacterNavigation"]
-      326 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      327 SETTABLE                         R46 R44 R45
-      328 GETTABLEKS                       R45 R39 K107 ["ClosePlace"]
-      330 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      331 GETTABLEKS                       R47 R5 K108 ["FFlagAssistantMcpOpenPlaceTool"]
-      333 SETTABLEKS                       R47 R46 K80 ["external"]
-      335 SETTABLE                         R46 R44 R45
-      336 GETTABLEKS                       R45 R39 K109 ["CompleteTodoItems"]
-      338 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      339 SETTABLE                         R46 R44 R45
-      340 GETTABLEKS                       R45 R39 K110 ["CreateSkill"]
-      342 DUPTABLE                         R46 K85 [{["internal"] = True, ["external"]}]
-      343 GETTABLEKS                       R47 R5 K111 ["FFlagAssistantMcpListSkillsTool"]
-      345 SETTABLEKS                       R47 R46 K80 ["external"]
-      347 SETTABLE                         R46 R44 R45
-      348 GETTABLEKS                       R45 R39 K112 ["EditSkill"]
-      350 DUPTABLE                         R46 K85 [{["internal"] = True, ["external"]}]
-      351 GETTABLEKS                       R47 R5 K111 ["FFlagAssistantMcpListSkillsTool"]
-      353 SETTABLEKS                       R47 R46 K80 ["external"]
-      355 SETTABLE                         R46 R44 R45
-      356 GETTABLEKS                       R45 R39 K113 ["ExecuteLuau"]
-      358 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      359 SETTABLE                         R46 R44 R45
-      360 GETTABLEKS                       R45 R39 K114 ["FileSearch"]
-      362 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      363 SETTABLE                         R46 R44 R45
-      364 GETTABLEKS                       R45 R39 K115 ["FinalizePlan"]
-      366 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      367 SETTABLE                         R46 R44 R45
-      368 GETTABLEKS                       R45 R39 K116 ["FromHistory"]
-      370 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      371 SETTABLE                         R46 R44 R45
-      372 GETTABLEKS                       R45 R39 K117 ["GameTree"]
-      374 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      375 SETTABLE                         R46 R44 R45
-      376 GETTABLEKS                       R45 R39 K118 ["GenerateScene"]
-      378 DUPTABLE                         R46 K81 [{"internal", "external"}]
-      379 GETTABLEKS                       R47 R5 K119 ["FFlagAssistantGenerateLayoutTool"]
-      381 SETTABLEKS                       R47 R46 K79 ["internal"]
-      383 GETTABLEKS                       R47 R5 K119 ["FFlagAssistantGenerateLayoutTool"]
-      385 SETTABLEKS                       R47 R46 K80 ["external"]
-      387 SETTABLE                         R46 R44 R45
-      388 GETTABLEKS                       R45 R39 K120 ["GetConsoleOutput"]
-      390 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      391 SETTABLE                         R46 R44 R45
-      392 GETTABLEKS                       R45 R39 K121 ["GetStudioState"]
-      394 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      395 SETTABLE                         R46 R44 R45
-      396 GETTABLEKS                       R45 R39 K122 ["GrepSearch"]
-      398 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      399 SETTABLE                         R46 R44 R45
-      400 GETTABLEKS                       R45 R39 K123 ["HttpGet"]
-      402 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      403 SETTABLE                         R46 R44 R45
-      404 GETTABLEKS                       R45 R39 K124 ["InspectInstance"]
-      406 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      407 SETTABLE                         R46 R44 R45
-      408 GETTABLEKS                       R45 R39 K125 ["JobWait"]
-      410 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      411 SETTABLE                         R46 R44 R45
-      412 GETTABLEKS                       R45 R39 K126 ["ListPlace"]
-      414 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      415 GETTABLEKS                       R47 R5 K127 ["FFlagAssistantMcpListPlaceTool"]
-      417 SETTABLEKS                       R47 R46 K80 ["external"]
-      419 SETTABLE                         R46 R44 R45
-      420 GETTABLEKS                       R45 R39 K128 ["ListPluginGuis"]
-      422 DUPTABLE                         R46 K81 [{"internal", "external"}]
-      423 GETTABLEKS                       R47 R5 K104 ["FFlagAssistantListPluginGuisTool"]
-      425 SETTABLEKS                       R47 R46 K79 ["internal"]
-      427 GETTABLEKS                       R47 R5 K104 ["FFlagAssistantListPluginGuisTool"]
-      429 SETTABLEKS                       R47 R46 K80 ["external"]
-      431 SETTABLE                         R46 R44 R45
-      432 GETTABLEKS                       R45 R39 K129 ["ListRobloxStudios"]
-      434 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      435 GETTABLEKS                       R47 R5 K130 ["FFlagAssistantMcpListStudiosTool"]
-      437 SETTABLEKS                       R47 R46 K80 ["external"]
-      439 SETTABLE                         R46 R44 R45
-      440 GETTABLEKS                       R45 R39 K131 ["ListSkills"]
-      442 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      443 GETTABLEKS                       R47 R5 K111 ["FFlagAssistantMcpListSkillsTool"]
-      445 SETTABLEKS                       R47 R46 K80 ["external"]
-      447 SETTABLE                         R46 R44 R45
-      448 GETTABLEKS                       R45 R39 K132 ["MaterialGen"]
-      450 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      451 SETTABLE                         R46 R44 R45
-      452 GETTABLEKS                       R45 R39 K133 ["MeshGen"]
-      454 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      455 SETTABLE                         R46 R44 R45
-      456 GETTABLEKS                       R45 R39 K134 ["MultiEdit"]
-      458 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      459 SETTABLE                         R46 R44 R45
-      460 GETTABLEKS                       R45 R39 K135 ["MultiPlayerAgentsCommunication"]
-      462 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      463 SETTABLE                         R46 R44 R45
-      464 GETTABLEKS                       R45 R39 K136 ["OpenCloudInvoke"]
-      466 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      467 GETTABLEKS                       R47 R5 K137 ["FFlagAssistantOpenCloudInvokeTool"]
-      469 JUMPIFNOT                        R47 ; [+2]
-      470 GETTABLEKS                       R47 R5 K138 ["EngineFeatureAssistantExecuteLuauArguments"]
-      472 SETTABLEKS                       R47 R46 K80 ["external"]
-      474 SETTABLE                         R46 R44 R45
-      475 GETTABLEKS                       R45 R39 K139 ["OpenPlace"]
-      477 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      478 GETTABLEKS                       R47 R5 K108 ["FFlagAssistantMcpOpenPlaceTool"]
-      480 SETTABLEKS                       R47 R46 K80 ["external"]
-      482 SETTABLE                         R46 R44 R45
-      483 GETTABLEKS                       R45 R39 K140 ["PlaytestLook"]
-      485 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      486 SETTABLE                         R46 R44 R45
-      487 GETTABLEKS                       R45 R39 K141 ["PrimitiveGen"]
-      489 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      490 SETTABLE                         R46 R44 R45
-      491 GETTABLEKS                       R45 R39 K142 ["QuestionAnswer"]
-      493 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      494 SETTABLE                         R46 R44 R45
-      495 GETTABLEKS                       R45 R39 K143 ["ReadFile"]
-      497 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      498 SETTABLE                         R46 R44 R45
-      499 GETTABLEKS                       R45 R39 K144 ["SavePlace"]
-      501 DUPTABLE                         R46 K81 [{"internal", "external"}]
-      502 GETTABLEKS                       R47 R5 K145 ["FFlagAssistantSavePlaceTool"]
-      504 SETTABLEKS                       R47 R46 K79 ["internal"]
-      506 GETTABLEKS                       R47 R5 K145 ["FFlagAssistantSavePlaceTool"]
-      508 SETTABLEKS                       R47 R46 K80 ["external"]
-      510 SETTABLE                         R46 R44 R45
-      511 GETTABLEKS                       R45 R39 K146 ["ScreenCapture"]
-      513 DUPTABLE                         R46 K147 [{["internal"] = False, ["external"] = True}]
-      514 SETTABLE                         R46 R44 R45
-      515 GETTABLEKS                       R45 R39 K148 ["SegmentMesh"]
-      517 DUPTABLE                         R46 K81 [{"internal", "external"}]
-      518 GETTABLEKS                       R47 R5 K149 ["FFlagAssistantSegmentMeshTool"]
-      520 SETTABLEKS                       R47 R46 K79 ["internal"]
-      522 GETTABLEKS                       R47 R5 K149 ["FFlagAssistantSegmentMeshTool"]
-      524 SETTABLEKS                       R47 R46 K80 ["external"]
-      526 SETTABLE                         R46 R44 R45
-      527 GETTABLEKS                       R45 R39 K150 ["Skill"]
-      529 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      530 SETTABLE                         R46 R44 R45
-      531 GETTABLEKS                       R45 R39 K151 ["StartMultiPlayerAgents"]
-      533 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      534 SETTABLE                         R46 R44 R45
-      535 GETTABLEKS                       R45 R39 K152 ["StartStopPlay"]
-      537 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      538 SETTABLE                         R46 R44 R45
-      539 GETTABLEKS                       R45 R39 K153 ["StopMultiPlayerAgents"]
-      541 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      542 SETTABLE                         R46 R44 R45
-      543 GETTABLEKS                       R45 R39 K154 ["StoreImage"]
-      545 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      546 SETTABLE                         R46 R44 R45
-      547 GETTABLEKS                       R45 R39 K155 ["Subagent"]
-      549 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      550 SETTABLE                         R46 R44 R45
-      551 GETTABLEKS                       R45 R39 K156 ["SubmitFeedback"]
-      553 DUPTABLE                         R46 K103 [{["internal"] = False, ["external"]}]
-      554 GETTABLEKS                       R47 R5 K157 ["FFlagAssistantMcpSubmitFeedbackTool"]
-      556 SETTABLEKS                       R47 R46 K80 ["external"]
-      558 SETTABLE                         R46 R44 R45
-      559 GETTABLEKS                       R45 R39 K158 ["TextureGen"]
-      561 DUPTABLE                         R46 K81 [{"internal", "external"}]
-      562 GETTABLEKS                       R47 R5 K159 ["FFlagAssistantTextureGenTool"]
-      564 SETTABLEKS                       R47 R46 K79 ["internal"]
-      566 GETTABLEKS                       R47 R5 K159 ["FFlagAssistantTextureGenTool"]
-      568 SETTABLEKS                       R47 R46 K80 ["external"]
-      570 SETTABLE                         R46 R44 R45
-      571 GETTABLEKS                       R45 R39 K160 ["UpdatePlan"]
-      573 DUPTABLE                         R46 K89 [{["internal"] = True, ["external"] = False}]
-      574 SETTABLE                         R46 R44 R45
-      575 GETTABLEKS                       R45 R39 K161 ["UploadImage"]
-      577 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      578 SETTABLE                         R46 R44 R45
-      579 GETTABLEKS                       R45 R39 K162 ["UserKeyboardInput"]
-      581 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      582 SETTABLE                         R46 R44 R45
-      583 GETTABLEKS                       R45 R39 K163 ["UserMouseInput"]
-      585 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      586 SETTABLE                         R46 R44 R45
-      587 GETTABLEKS                       R45 R39 K164 ["VideoCapture"]
-      589 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      590 SETTABLE                         R46 R44 R45
-      591 GETTABLEKS                       R45 R39 K165 ["WaitForMultiPlayerAgentsCommunication"]
-      593 DUPTABLE                         R46 K91 [{["internal"] = True, ["external"] = True}]
-      594 SETTABLE                         R46 R44 R45
-      595 CALL                             R43 1 1
-      596 NEWTABLE                         R44 2 0
-      598 GETTABLEKS                       R45 R39 K136 ["OpenCloudInvoke"]
-      600 LOADB                            R46 1
-      601 SETTABLE                         R46 R44 R45
-      602 GETTABLEKS                       R45 R39 K156 ["SubmitFeedback"]
-      604 LOADB                            R46 1
-      605 SETTABLE                         R46 R44 R45
-      606 GETTABLEKS                       R45 R5 K108 ["FFlagAssistantMcpOpenPlaceTool"]
-      608 JUMPIFNOT                        R45 ; [+8]
-      609 GETTABLEKS                       R45 R39 K139 ["OpenPlace"]
-      611 LOADB                            R46 1
-      612 SETTABLE                         R46 R44 R45
-      613 GETTABLEKS                       R45 R39 K107 ["ClosePlace"]
-      615 LOADB                            R46 1
+      298 GETTABLEKS                       R45 R39 K97 ["AvatarGen"]
+      300 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      301 GETTABLEKS                       R47 R5 K98 ["FFlagAssistantAvatarGenTool"]
+      303 SETTABLEKS                       R47 R46 K79 ["internal"]
+      305 GETTABLEKS                       R47 R5 K98 ["FFlagAssistantAvatarGenTool"]
+      307 SETTABLEKS                       R47 R46 K80 ["external"]
+      309 SETTABLE                         R46 R44 R45
+      310 GETTABLEKS                       R45 R39 K99 ["BestPractices"]
+      312 NEWTABLE                         R47 0 0
+      314 DUPTABLE                         R48 K101 [{"__index"}]
+      315 DUPCLOSURE                       R49 K102 [PROTO_0]
+      316 CAPTURE                          VAL R5
+      317 SETTABLEKS                       R49 R48 K100 ["__index"]
+      319 FASTCALL2                        SETMETATABLE R47 R48 ; [+3]
+      321 GETIMPORT                        R46 K104 [setmetatable]
+      323 CALL                             R46 2 1
+      324 SETTABLE                         R46 R44 R45
+      325 GETTABLEKS                       R45 R39 K105 ["BranchService"]
+      327 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      328 GETTABLEKS                       R47 R5 K106 ["FFlagAssistantBranchServiceTool"]
+      330 JUMPIFNOT                        R47 ; [+2]
+      331 GETTABLEKS                       R47 R5 K107 ["EngineFeatureBranchServiceTeamCreateMergeLuau"]
+      333 SETTABLEKS                       R47 R46 K79 ["internal"]
+      335 GETTABLEKS                       R47 R5 K106 ["FFlagAssistantBranchServiceTool"]
+      337 JUMPIFNOT                        R47 ; [+2]
+      338 GETTABLEKS                       R47 R5 K107 ["EngineFeatureBranchServiceTeamCreateMergeLuau"]
+      340 SETTABLEKS                       R47 R46 K80 ["external"]
+      342 SETTABLE                         R46 R44 R45
+      343 GETTABLEKS                       R45 R39 K108 ["CapturePluginGui"]
+      345 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      346 GETTABLEKS                       R47 R5 K110 ["FFlagAssistantListPluginGuisTool"]
+      348 JUMPIFNOT                        R47 ; [+2]
+      349 GETTABLEKS                       R47 R5 K111 ["FFlagAssistantCapturePluginGuiTool"]
+      351 SETTABLEKS                       R47 R46 K80 ["external"]
+      353 SETTABLE                         R46 R44 R45
+      354 GETTABLEKS                       R45 R39 K112 ["CharacterNavigation"]
+      356 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      357 SETTABLE                         R46 R44 R45
+      358 GETTABLEKS                       R45 R39 K113 ["ClosePlace"]
+      360 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      361 GETTABLEKS                       R47 R5 K114 ["FFlagAssistantMcpOpenPlaceTool"]
+      363 SETTABLEKS                       R47 R46 K80 ["external"]
+      365 SETTABLE                         R46 R44 R45
+      366 GETTABLEKS                       R45 R39 K115 ["CompleteTodoItems"]
+      368 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
+      369 SETTABLE                         R46 R44 R45
+      370 GETTABLEKS                       R45 R39 K116 ["CreateSkill"]
+      372 DUPTABLE                         R46 K85 [{["internal"] = True, ["external"]}]
+      373 GETTABLEKS                       R47 R5 K117 ["FFlagAssistantMcpListSkillsTool"]
+      375 SETTABLEKS                       R47 R46 K80 ["external"]
+      377 SETTABLE                         R46 R44 R45
+      378 GETTABLEKS                       R45 R39 K118 ["EditSkill"]
+      380 DUPTABLE                         R46 K85 [{["internal"] = True, ["external"]}]
+      381 GETTABLEKS                       R47 R5 K117 ["FFlagAssistantMcpListSkillsTool"]
+      383 SETTABLEKS                       R47 R46 K80 ["external"]
+      385 SETTABLE                         R46 R44 R45
+      386 GETTABLEKS                       R45 R39 K119 ["ExecuteLuau"]
+      388 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      389 SETTABLE                         R46 R44 R45
+      390 GETTABLEKS                       R45 R39 K120 ["FileSearch"]
+      392 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      393 SETTABLE                         R46 R44 R45
+      394 GETTABLEKS                       R45 R39 K121 ["FinalizePlan"]
+      396 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
+      397 SETTABLE                         R46 R44 R45
+      398 GETTABLEKS                       R45 R39 K122 ["FromHistory"]
+      400 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
+      401 SETTABLE                         R46 R44 R45
+      402 GETTABLEKS                       R45 R39 K123 ["GameTree"]
+      404 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      405 SETTABLE                         R46 R44 R45
+      406 GETTABLEKS                       R45 R39 K124 ["GenerateScene"]
+      408 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      409 GETTABLEKS                       R47 R5 K125 ["FFlagAssistantGenerateLayoutTool"]
+      411 SETTABLEKS                       R47 R46 K79 ["internal"]
+      413 GETTABLEKS                       R47 R5 K125 ["FFlagAssistantGenerateLayoutTool"]
+      415 SETTABLEKS                       R47 R46 K80 ["external"]
+      417 SETTABLE                         R46 R44 R45
+      418 GETTABLEKS                       R45 R39 K126 ["GetConsoleOutput"]
+      420 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      421 SETTABLE                         R46 R44 R45
+      422 GETTABLEKS                       R45 R39 K127 ["GetPermissions"]
+      424 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      425 GETTABLEKS                       R47 R5 K128 ["FFlagAssistantMcpPermissionTools"]
+      427 SETTABLEKS                       R47 R46 K80 ["external"]
+      429 SETTABLE                         R46 R44 R45
+      430 GETTABLEKS                       R45 R39 K129 ["GetStudioState"]
+      432 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      433 SETTABLE                         R46 R44 R45
+      434 GETTABLEKS                       R45 R39 K130 ["GrepSearch"]
+      436 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      437 SETTABLE                         R46 R44 R45
+      438 GETTABLEKS                       R45 R39 K131 ["HttpGet"]
+      440 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      441 SETTABLE                         R46 R44 R45
+      442 GETTABLEKS                       R45 R39 K132 ["InspectInstance"]
+      444 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      445 SETTABLE                         R46 R44 R45
+      446 GETTABLEKS                       R45 R39 K133 ["JobWait"]
+      448 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      449 SETTABLE                         R46 R44 R45
+      450 GETTABLEKS                       R45 R39 K134 ["ListPlace"]
+      452 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      453 GETTABLEKS                       R47 R5 K135 ["FFlagAssistantMcpListPlaceTool"]
+      455 SETTABLEKS                       R47 R46 K80 ["external"]
+      457 SETTABLE                         R46 R44 R45
+      458 GETTABLEKS                       R45 R39 K136 ["ListPluginGuis"]
+      460 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      461 GETTABLEKS                       R47 R5 K110 ["FFlagAssistantListPluginGuisTool"]
+      463 SETTABLEKS                       R47 R46 K79 ["internal"]
+      465 GETTABLEKS                       R47 R5 K110 ["FFlagAssistantListPluginGuisTool"]
+      467 SETTABLEKS                       R47 R46 K80 ["external"]
+      469 SETTABLE                         R46 R44 R45
+      470 GETTABLEKS                       R45 R39 K137 ["ListRobloxStudios"]
+      472 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      473 GETTABLEKS                       R47 R5 K138 ["FFlagAssistantMcpListStudiosTool"]
+      475 SETTABLEKS                       R47 R46 K80 ["external"]
+      477 SETTABLE                         R46 R44 R45
+      478 GETTABLEKS                       R45 R39 K139 ["ListSkills"]
+      480 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      481 GETTABLEKS                       R47 R5 K117 ["FFlagAssistantMcpListSkillsTool"]
+      483 SETTABLEKS                       R47 R46 K80 ["external"]
+      485 SETTABLE                         R46 R44 R45
+      486 GETTABLEKS                       R45 R39 K140 ["MaterialGen"]
+      488 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      489 SETTABLE                         R46 R44 R45
+      490 GETTABLEKS                       R45 R39 K141 ["MeshGen"]
+      492 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      493 SETTABLE                         R46 R44 R45
+      494 GETTABLEKS                       R45 R39 K142 ["MultiEdit"]
+      496 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      497 SETTABLE                         R46 R44 R45
+      498 GETTABLEKS                       R45 R39 K143 ["MultiPlayerAgentsCommunication"]
+      500 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      501 SETTABLE                         R46 R44 R45
+      502 GETTABLEKS                       R45 R39 K144 ["OpenCloudInvoke"]
+      504 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      505 GETTABLEKS                       R47 R5 K145 ["FFlagAssistantOpenCloudInvokeTool"]
+      507 JUMPIFNOT                        R47 ; [+2]
+      508 GETTABLEKS                       R47 R5 K146 ["EngineFeatureAssistantExecuteLuauArguments"]
+      510 SETTABLEKS                       R47 R46 K80 ["external"]
+      512 SETTABLE                         R46 R44 R45
+      513 GETTABLEKS                       R45 R39 K147 ["OpenPlace"]
+      515 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      516 GETTABLEKS                       R47 R5 K114 ["FFlagAssistantMcpOpenPlaceTool"]
+      518 SETTABLEKS                       R47 R46 K80 ["external"]
+      520 SETTABLE                         R46 R44 R45
+      521 GETTABLEKS                       R45 R39 K148 ["PlaytestLook"]
+      523 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
+      524 SETTABLE                         R46 R44 R45
+      525 GETTABLEKS                       R45 R39 K149 ["PrimitiveGen"]
+      527 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      528 SETTABLE                         R46 R44 R45
+      529 GETTABLEKS                       R45 R39 K150 ["QuestionAnswer"]
+      531 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
+      532 SETTABLE                         R46 R44 R45
+      533 GETTABLEKS                       R45 R39 K151 ["ReadFile"]
+      535 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      536 SETTABLE                         R46 R44 R45
+      537 GETTABLEKS                       R45 R39 K152 ["RequestPermissionChange"]
+      539 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      540 GETTABLEKS                       R47 R5 K128 ["FFlagAssistantMcpPermissionTools"]
+      542 SETTABLEKS                       R47 R46 K80 ["external"]
+      544 SETTABLE                         R46 R44 R45
+      545 GETTABLEKS                       R45 R39 K153 ["SavePlace"]
+      547 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      548 GETTABLEKS                       R47 R5 K154 ["FFlagAssistantSavePlaceTool"]
+      550 SETTABLEKS                       R47 R46 K79 ["internal"]
+      552 GETTABLEKS                       R47 R5 K154 ["FFlagAssistantSavePlaceTool"]
+      554 SETTABLEKS                       R47 R46 K80 ["external"]
+      556 SETTABLE                         R46 R44 R45
+      557 GETTABLEKS                       R45 R39 K155 ["ScreenCapture"]
+      559 DUPTABLE                         R46 K156 [{["internal"] = False, ["external"] = True}]
+      560 SETTABLE                         R46 R44 R45
+      561 GETTABLEKS                       R45 R39 K157 ["SegmentMesh"]
+      563 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      564 GETTABLEKS                       R47 R5 K158 ["FFlagAssistantSegmentMeshTool"]
+      566 SETTABLEKS                       R47 R46 K79 ["internal"]
+      568 GETTABLEKS                       R47 R5 K158 ["FFlagAssistantSegmentMeshTool"]
+      570 SETTABLEKS                       R47 R46 K80 ["external"]
+      572 SETTABLE                         R46 R44 R45
+      573 GETTABLEKS                       R45 R39 K159 ["Skill"]
+      575 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      576 SETTABLE                         R46 R44 R45
+      577 GETTABLEKS                       R45 R39 K160 ["StartMultiPlayerAgents"]
+      579 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      580 SETTABLE                         R46 R44 R45
+      581 GETTABLEKS                       R45 R39 K161 ["StartStopPlay"]
+      583 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      584 SETTABLE                         R46 R44 R45
+      585 GETTABLEKS                       R45 R39 K162 ["StopMultiPlayerAgents"]
+      587 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      588 SETTABLE                         R46 R44 R45
+      589 GETTABLEKS                       R45 R39 K163 ["StoreImage"]
+      591 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      592 SETTABLE                         R46 R44 R45
+      593 GETTABLEKS                       R45 R39 K164 ["Subagent"]
+      595 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      596 SETTABLE                         R46 R44 R45
+      597 GETTABLEKS                       R45 R39 K165 ["SubmitFeedback"]
+      599 DUPTABLE                         R46 K109 [{["internal"] = False, ["external"]}]
+      600 GETTABLEKS                       R47 R5 K166 ["FFlagAssistantMcpSubmitFeedbackTool"]
+      602 SETTABLEKS                       R47 R46 K80 ["external"]
+      604 SETTABLE                         R46 R44 R45
+      605 GETTABLEKS                       R45 R39 K167 ["TextureGen"]
+      607 DUPTABLE                         R46 K81 [{"internal", "external"}]
+      608 GETTABLEKS                       R47 R5 K168 ["FFlagAssistantTextureGenTool"]
+      610 SETTABLEKS                       R47 R46 K79 ["internal"]
+      612 GETTABLEKS                       R47 R5 K168 ["FFlagAssistantTextureGenTool"]
+      614 SETTABLEKS                       R47 R46 K80 ["external"]
       616 SETTABLE                         R46 R44 R45
-      617 GETIMPORT                        R45 K77 [table.freeze]
-      619 MOVE                             R46 R44
-      620 CALL                             R45 1 0
-      621 NEWTABLE                         R45 0 0
-      623 LOADN                            R46 0
-      624 LOADNIL                          R47
-      625 LOADNIL                          R48
-      626 LOADN                            R49 0
-      627 DUPCLOSURE                       R50 K166 [PROTO_1]
-      628 CAPTURE                          VAL R5
-      629 CAPTURE                          VAL R33
-      630 DUPCLOSURE                       R51 K167 [PROTO_2]
-      631 CAPTURE                          VAL R39
-      632 NEWCLOSURE                       R52 P3
-      633 CAPTURE                          VAL R5
-      634 CAPTURE                          VAL R33
-      635 CAPTURE                          VAL R39
-      636 CAPTURE                          REF R46
-      637 CAPTURE                          REF R49
-      638 CAPTURE                          VAL R45
-      639 CAPTURE                          REF R47
-      640 CAPTURE                          REF R48
-      641 NEWCLOSURE                       R53 P4
-      642 CAPTURE                          REF R49
-      643 CAPTURE                          VAL R45
-      644 CAPTURE                          REF R47
-      645 CAPTURE                          REF R48
-      646 NEWCLOSURE                       R54 P5
-      647 CAPTURE                          REF R47
-      648 CAPTURE                          REF R48
-      649 CAPTURE                          VAL R45
-      650 NEWTABLE                         R55 4 0
-      652 GETTABLEKS                       R56 R39 K96 ["BestPractices"]
-      654 LOADB                            R57 1
-      655 SETTABLE                         R57 R55 R56
-      656 GETTABLEKS                       R56 R39 K126 ["ListPlace"]
-      658 LOADB                            R57 1
-      659 SETTABLE                         R57 R55 R56
-      660 GETTABLEKS                       R56 R39 K129 ["ListRobloxStudios"]
-      662 LOADB                            R57 1
-      663 SETTABLE                         R57 R55 R56
-      664 GETTABLEKS                       R56 R39 K156 ["SubmitFeedback"]
-      666 LOADB                            R57 1
-      667 SETTABLE                         R57 R55 R56
-      668 GETTABLEKS                       R56 R5 K108 ["FFlagAssistantMcpOpenPlaceTool"]
-      670 JUMPIFNOT                        R56 ; [+8]
-      671 GETTABLEKS                       R56 R39 K139 ["OpenPlace"]
-      673 LOADB                            R57 1
-      674 SETTABLE                         R57 R55 R56
-      675 GETTABLEKS                       R56 R39 K107 ["ClosePlace"]
-      677 LOADB                            R57 1
-      678 SETTABLE                         R57 R55 R56
-      679 GETIMPORT                        R56 K77 [table.freeze]
-      681 MOVE                             R57 R55
-      682 CALL                             R56 1 0
-      683 GETIMPORT                        R56 K77 [table.freeze]
-      685 NEWTABLE                         R57 4 0
-      687 GETTABLEKS                       R58 R39 K96 ["BestPractices"]
-      689 LOADB                            R59 1
-      690 SETTABLE                         R59 R57 R58
-      691 GETTABLEKS                       R58 R39 K129 ["ListRobloxStudios"]
-      693 LOADB                            R59 1
-      694 SETTABLE                         R59 R57 R58
-      695 GETTABLEKS                       R58 R39 K156 ["SubmitFeedback"]
-      697 LOADB                            R59 1
-      698 SETTABLE                         R59 R57 R58
-      699 CALL                             R56 1 1
-      700 DUPCLOSURE                       R57 K168 [PROTO_9]
-      701 CAPTURE                          VAL R5
-      702 CAPTURE                          VAL R56
-      703 LOADNIL                          R58
-      704 NEWCLOSURE                       R59 P7
-      705 CAPTURE                          REF R58
-      706 DUPCLOSURE                       R60 K169 [PROTO_11]
-      707 DUPCLOSURE                       R61 K170 [PROTO_12]
-      708 DUPCLOSURE                       R62 K171 [PROTO_13]
-      709 DUPCLOSURE                       R63 K172 [PROTO_14]
-      710 DUPCLOSURE                       R64 K173 [PROTO_15]
-      711 CAPTURE                          VAL R60
-      712 DUPCLOSURE                       R65 K174 [PROTO_16]
-      713 CAPTURE                          VAL R31
-      714 CAPTURE                          VAL R43
-      715 DUPCLOSURE                       R66 K175 [PROTO_17]
-      716 CAPTURE                          VAL R31
-      717 CAPTURE                          VAL R43
-      718 DUPCLOSURE                       R67 K176 [PROTO_20]
-      719 CAPTURE                          VAL R44
-      720 CAPTURE                          VAL R16
-      721 CAPTURE                          VAL R5
-      722 CAPTURE                          VAL R55
-      723 CAPTURE                          VAL R10
-      724 CAPTURE                          VAL R17
-      725 CAPTURE                          VAL R31
-      726 CAPTURE                          VAL R39
-      727 CAPTURE                          VAL R19
-      728 CAPTURE                          VAL R36
-      729 CAPTURE                          VAL R40
-      730 CAPTURE                          VAL R67
-      731 CAPTURE                          VAL R14
-      732 DUPCLOSURE                       R68 K177 [PROTO_21]
-      733 CAPTURE                          VAL R19
-      734 CAPTURE                          VAL R33
-      735 CAPTURE                          VAL R17
-      736 CAPTURE                          VAL R15
-      737 CAPTURE                          VAL R39
-      738 DUPCLOSURE                       R69 K178 [PROTO_22]
-      739 CAPTURE                          VAL R39
-      740 CAPTURE                          VAL R15
-      741 DUPCLOSURE                       R70 K179 [PROTO_23]
-      742 CAPTURE                          VAL R27
-      743 CAPTURE                          VAL R23
-      744 DUPCLOSURE                       R71 K180 [PROTO_24]
-      745 CAPTURE                          VAL R5
-      746 CAPTURE                          VAL R33
-      747 DUPCLOSURE                       R72 K181 [PROTO_25]
-      748 CAPTURE                          VAL R19
-      749 CAPTURE                          VAL R38
-      750 DUPCLOSURE                       R73 K182 [PROTO_26]
-      751 NEWCLOSURE                       R74 P22
-      752 CAPTURE                          VAL R28
-      753 CAPTURE                          VAL R42
-      754 CAPTURE                          VAL R66
-      755 CAPTURE                          VAL R31
-      756 CAPTURE                          VAL R5
-      757 CAPTURE                          VAL R18
-      758 CAPTURE                          VAL R61
-      759 CAPTURE                          REF R58
-      760 CAPTURE                          VAL R11
-      761 CAPTURE                          VAL R60
-      762 CAPTURE                          VAL R64
-      763 CAPTURE                          VAL R39
-      764 CAPTURE                          VAL R68
-      765 CAPTURE                          VAL R14
-      766 CAPTURE                          VAL R72
-      767 CAPTURE                          VAL R67
-      768 CAPTURE                          VAL R21
-      769 SETGLOBAL                        R74 K183 ["getBuiltinServer"]
-      771 DUPCLOSURE                       R74 K184 [PROTO_32]
-      772 CAPTURE                          VAL R29
-      773 SETGLOBAL                        R74 K185 ["startLocalServer"]
-      775 NEWCLOSURE                       R74 P24
-      776 CAPTURE                          VAL R28
-      777 CAPTURE                          VAL R42
-      778 CAPTURE                          VAL R25
-      779 CAPTURE                          VAL R33
-      780 CAPTURE                          VAL R5
-      781 CAPTURE                          VAL R7
-      782 CAPTURE                          VAL R65
-      783 CAPTURE                          VAL R72
-      784 CAPTURE                          VAL R68
-      785 CAPTURE                          VAL R14
-      786 CAPTURE                          VAL R69
-      787 CAPTURE                          VAL R8
-      788 CAPTURE                          VAL R70
-      789 CAPTURE                          VAL R1
-      790 CAPTURE                          VAL R37
-      791 CAPTURE                          VAL R56
-      792 CAPTURE                          VAL R67
-      793 CAPTURE                          VAL R71
-      794 CAPTURE                          VAL R38
-      795 CAPTURE                          VAL R73
-      796 CAPTURE                          VAL R39
-      797 CAPTURE                          REF R46
-      798 CAPTURE                          REF R49
-      799 CAPTURE                          VAL R45
-      800 CAPTURE                          REF R47
-      801 CAPTURE                          REF R48
-      802 CAPTURE                          VAL R23
-      803 CAPTURE                          VAL R29
-      804 CAPTURE                          VAL R27
-      805 SETGLOBAL                        R74 K186 ["startExternalServer"]
-      807 DUPCLOSURE                       R74 K187 [PROTO_48]
-      808 CAPTURE                          VAL R26
-      809 DUPCLOSURE                       R75 K188 [PROTO_50]
-      810 CAPTURE                          VAL R22
-      811 CAPTURE                          VAL R5
-      812 CAPTURE                          VAL R34
-      813 CAPTURE                          VAL R1
-      814 DUPCLOSURE                       R76 K189 [PROTO_53]
-      815 CAPTURE                          VAL R26
-      816 CAPTURE                          VAL R27
-      817 CAPTURE                          VAL R24
-      818 CAPTURE                          VAL R12
-      819 CAPTURE                          VAL R23
-      820 CAPTURE                          VAL R20
-      821 CAPTURE                          VAL R13
-      822 CAPTURE                          VAL R5
-      823 CAPTURE                          VAL R41
-      824 CAPTURE                          VAL R33
-      825 CAPTURE                          VAL R32
-      826 CAPTURE                          VAL R35
-      827 CAPTURE                          VAL R30
-      828 CAPTURE                          VAL R4
-      829 DUPTABLE                         R77 K204 [{["promiseMcpHost"], ["configureModelContextProtocol"], ["startLocalServer"], ["startExternalServer"], ["waitForExternalToolCallsAsync"], ["clearExternalToolCalls"], ["setToolEnabledStates"], ["TOOL_AVAILABILITY"], ["trackExternalToolCalls"], ["callTool"], ["isBlockedInPlayMode"], ["patchToolDefinitionWithStudioId"], ["resolveStudioIdToolCall"], ["reportMcpToolCall"], ["STUDIO_SESSION_MISMATCH_CODE"] = -32010}]
-      830 SETTABLEKS                       R76 R77 K190 ["promiseMcpHost"]
-      832 SETTABLEKS                       R75 R77 K191 ["configureModelContextProtocol"]
-      834 GETGLOBAL                        R78 K185 ["startLocalServer"]
-      836 SETTABLEKS                       R78 R77 K185 ["startLocalServer"]
-      838 GETGLOBAL                        R78 K186 ["startExternalServer"]
-      840 SETTABLEKS                       R78 R77 K186 ["startExternalServer"]
-      842 SETTABLEKS                       R54 R77 K192 ["waitForExternalToolCallsAsync"]
-      844 SETTABLEKS                       R53 R77 K193 ["clearExternalToolCalls"]
-      846 SETTABLEKS                       R59 R77 K194 ["setToolEnabledStates"]
-      848 SETTABLEKS                       R43 R77 K195 ["TOOL_AVAILABILITY"]
-      850 SETTABLEKS                       R52 R77 K196 ["trackExternalToolCalls"]
-      852 SETTABLEKS                       R67 R77 K197 ["callTool"]
-      854 SETTABLEKS                       R57 R77 K198 ["isBlockedInPlayMode"]
-      856 SETTABLEKS                       R69 R77 K199 ["patchToolDefinitionWithStudioId"]
-      858 SETTABLEKS                       R70 R77 K200 ["resolveStudioIdToolCall"]
-      860 SETTABLEKS                       R71 R77 K201 ["reportMcpToolCall"]
-      862 CLOSEUPVALS                      R46
-      863 RETURN                           R77 1
+      617 GETTABLEKS                       R45 R39 K169 ["UpdatePlan"]
+      619 DUPTABLE                         R46 K92 [{["internal"] = True, ["external"] = False}]
+      620 SETTABLE                         R46 R44 R45
+      621 GETTABLEKS                       R45 R39 K170 ["UploadImage"]
+      623 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      624 SETTABLE                         R46 R44 R45
+      625 GETTABLEKS                       R45 R39 K171 ["UserKeyboardInput"]
+      627 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      628 SETTABLE                         R46 R44 R45
+      629 GETTABLEKS                       R45 R39 K172 ["UserMouseInput"]
+      631 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      632 SETTABLE                         R46 R44 R45
+      633 GETTABLEKS                       R45 R39 K173 ["VideoCapture"]
+      635 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      636 SETTABLE                         R46 R44 R45
+      637 GETTABLEKS                       R45 R39 K174 ["WaitForMultiPlayerAgentsCommunication"]
+      639 DUPTABLE                         R46 K94 [{["internal"] = True, ["external"] = True}]
+      640 SETTABLE                         R46 R44 R45
+      641 CALL                             R43 1 1
+      642 NEWTABLE                         R44 4 0
+      644 GETTABLEKS                       R45 R39 K127 ["GetPermissions"]
+      646 LOADB                            R46 1
+      647 SETTABLE                         R46 R44 R45
+      648 GETTABLEKS                       R45 R39 K144 ["OpenCloudInvoke"]
+      650 LOADB                            R46 1
+      651 SETTABLE                         R46 R44 R45
+      652 GETTABLEKS                       R45 R39 K152 ["RequestPermissionChange"]
+      654 LOADB                            R46 1
+      655 SETTABLE                         R46 R44 R45
+      656 GETTABLEKS                       R45 R39 K165 ["SubmitFeedback"]
+      658 LOADB                            R46 1
+      659 SETTABLE                         R46 R44 R45
+      660 GETTABLEKS                       R45 R5 K114 ["FFlagAssistantMcpOpenPlaceTool"]
+      662 JUMPIFNOT                        R45 ; [+8]
+      663 GETTABLEKS                       R45 R39 K147 ["OpenPlace"]
+      665 LOADB                            R46 1
+      666 SETTABLE                         R46 R44 R45
+      667 GETTABLEKS                       R45 R39 K113 ["ClosePlace"]
+      669 LOADB                            R46 1
+      670 SETTABLE                         R46 R44 R45
+      671 GETIMPORT                        R45 K77 [table.freeze]
+      673 MOVE                             R46 R44
+      674 CALL                             R45 1 0
+      675 NEWTABLE                         R45 0 0
+      677 LOADN                            R46 0
+      678 LOADNIL                          R47
+      679 LOADNIL                          R48
+      680 LOADN                            R49 0
+      681 DUPCLOSURE                       R50 K175 [PROTO_1]
+      682 CAPTURE                          VAL R5
+      683 CAPTURE                          VAL R33
+      684 DUPCLOSURE                       R51 K176 [PROTO_2]
+      685 CAPTURE                          VAL R39
+      686 NEWCLOSURE                       R52 P3
+      687 CAPTURE                          VAL R5
+      688 CAPTURE                          VAL R33
+      689 CAPTURE                          VAL R39
+      690 CAPTURE                          REF R46
+      691 CAPTURE                          REF R49
+      692 CAPTURE                          VAL R45
+      693 CAPTURE                          REF R47
+      694 CAPTURE                          REF R48
+      695 NEWCLOSURE                       R53 P4
+      696 CAPTURE                          REF R49
+      697 CAPTURE                          VAL R45
+      698 CAPTURE                          REF R47
+      699 CAPTURE                          REF R48
+      700 NEWCLOSURE                       R54 P5
+      701 CAPTURE                          REF R47
+      702 CAPTURE                          REF R48
+      703 CAPTURE                          VAL R45
+      704 NEWTABLE                         R55 8 0
+      706 GETTABLEKS                       R56 R39 K99 ["BestPractices"]
+      708 LOADB                            R57 1
+      709 SETTABLE                         R57 R55 R56
+      710 GETTABLEKS                       R56 R39 K127 ["GetPermissions"]
+      712 LOADB                            R57 1
+      713 SETTABLE                         R57 R55 R56
+      714 GETTABLEKS                       R56 R39 K134 ["ListPlace"]
+      716 LOADB                            R57 1
+      717 SETTABLE                         R57 R55 R56
+      718 GETTABLEKS                       R56 R39 K137 ["ListRobloxStudios"]
+      720 LOADB                            R57 1
+      721 SETTABLE                         R57 R55 R56
+      722 GETTABLEKS                       R56 R39 K152 ["RequestPermissionChange"]
+      724 LOADB                            R57 1
+      725 SETTABLE                         R57 R55 R56
+      726 GETTABLEKS                       R56 R39 K165 ["SubmitFeedback"]
+      728 LOADB                            R57 1
+      729 SETTABLE                         R57 R55 R56
+      730 GETTABLEKS                       R56 R5 K114 ["FFlagAssistantMcpOpenPlaceTool"]
+      732 JUMPIFNOT                        R56 ; [+8]
+      733 GETTABLEKS                       R56 R39 K147 ["OpenPlace"]
+      735 LOADB                            R57 1
+      736 SETTABLE                         R57 R55 R56
+      737 GETTABLEKS                       R56 R39 K113 ["ClosePlace"]
+      739 LOADB                            R57 1
+      740 SETTABLE                         R57 R55 R56
+      741 GETIMPORT                        R56 K77 [table.freeze]
+      743 MOVE                             R57 R55
+      744 CALL                             R56 1 0
+      745 GETIMPORT                        R56 K77 [table.freeze]
+      747 NEWTABLE                         R57 8 0
+      749 GETTABLEKS                       R58 R39 K99 ["BestPractices"]
+      751 LOADB                            R59 1
+      752 SETTABLE                         R59 R57 R58
+      753 GETTABLEKS                       R58 R39 K127 ["GetPermissions"]
+      755 LOADB                            R59 1
+      756 SETTABLE                         R59 R57 R58
+      757 GETTABLEKS                       R58 R39 K137 ["ListRobloxStudios"]
+      759 LOADB                            R59 1
+      760 SETTABLE                         R59 R57 R58
+      761 GETTABLEKS                       R58 R39 K152 ["RequestPermissionChange"]
+      763 LOADB                            R59 1
+      764 SETTABLE                         R59 R57 R58
+      765 GETTABLEKS                       R58 R39 K165 ["SubmitFeedback"]
+      767 LOADB                            R59 1
+      768 SETTABLE                         R59 R57 R58
+      769 CALL                             R56 1 1
+      770 DUPCLOSURE                       R57 K177 [PROTO_9]
+      771 CAPTURE                          VAL R5
+      772 CAPTURE                          VAL R56
+      773 DUPCLOSURE                       R58 K178 [PROTO_10]
+      774 CAPTURE                          VAL R5
+      775 LOADNIL                          R59
+      776 NEWCLOSURE                       R60 P8
+      777 CAPTURE                          REF R59
+      778 DUPCLOSURE                       R61 K179 [PROTO_12]
+      779 DUPCLOSURE                       R62 K180 [PROTO_13]
+      780 DUPCLOSURE                       R63 K181 [PROTO_14]
+      781 DUPCLOSURE                       R64 K182 [PROTO_15]
+      782 DUPCLOSURE                       R65 K183 [PROTO_16]
+      783 CAPTURE                          VAL R61
+      784 DUPCLOSURE                       R66 K184 [PROTO_17]
+      785 CAPTURE                          VAL R31
+      786 CAPTURE                          VAL R43
+      787 DUPCLOSURE                       R67 K185 [PROTO_18]
+      788 CAPTURE                          VAL R31
+      789 CAPTURE                          VAL R43
+      790 DUPCLOSURE                       R68 K186 [PROTO_21]
+      791 CAPTURE                          VAL R44
+      792 CAPTURE                          VAL R16
+      793 CAPTURE                          VAL R5
+      794 CAPTURE                          VAL R55
+      795 CAPTURE                          VAL R10
+      796 CAPTURE                          VAL R17
+      797 CAPTURE                          VAL R31
+      798 CAPTURE                          VAL R39
+      799 CAPTURE                          VAL R19
+      800 CAPTURE                          VAL R36
+      801 CAPTURE                          VAL R40
+      802 CAPTURE                          VAL R68
+      803 CAPTURE                          VAL R14
+      804 DUPCLOSURE                       R69 K187 [PROTO_22]
+      805 CAPTURE                          VAL R19
+      806 CAPTURE                          VAL R33
+      807 CAPTURE                          VAL R17
+      808 CAPTURE                          VAL R36
+      809 CAPTURE                          VAL R15
+      810 CAPTURE                          VAL R39
+      811 DUPCLOSURE                       R70 K188 [PROTO_23]
+      812 CAPTURE                          VAL R39
+      813 CAPTURE                          VAL R15
+      814 DUPCLOSURE                       R71 K189 [PROTO_24]
+      815 CAPTURE                          VAL R27
+      816 CAPTURE                          VAL R23
+      817 DUPCLOSURE                       R72 K190 [PROTO_25]
+      818 CAPTURE                          VAL R5
+      819 CAPTURE                          VAL R33
+      820 DUPCLOSURE                       R73 K191 [PROTO_26]
+      821 CAPTURE                          VAL R19
+      822 CAPTURE                          VAL R38
+      823 DUPCLOSURE                       R74 K192 [PROTO_27]
+      824 NEWCLOSURE                       R75 P23
+      825 CAPTURE                          VAL R28
+      826 CAPTURE                          VAL R42
+      827 CAPTURE                          VAL R67
+      828 CAPTURE                          VAL R31
+      829 CAPTURE                          VAL R5
+      830 CAPTURE                          VAL R18
+      831 CAPTURE                          VAL R62
+      832 CAPTURE                          REF R59
+      833 CAPTURE                          VAL R11
+      834 CAPTURE                          VAL R61
+      835 CAPTURE                          VAL R65
+      836 CAPTURE                          VAL R39
+      837 CAPTURE                          VAL R69
+      838 CAPTURE                          VAL R14
+      839 CAPTURE                          VAL R73
+      840 CAPTURE                          VAL R68
+      841 CAPTURE                          VAL R21
+      842 SETGLOBAL                        R75 K193 ["getBuiltinServer"]
+      844 DUPCLOSURE                       R75 K194 [PROTO_33]
+      845 CAPTURE                          VAL R29
+      846 SETGLOBAL                        R75 K195 ["startLocalServer"]
+      848 NEWCLOSURE                       R75 P25
+      849 CAPTURE                          VAL R28
+      850 CAPTURE                          VAL R42
+      851 CAPTURE                          VAL R25
+      852 CAPTURE                          VAL R33
+      853 CAPTURE                          VAL R5
+      854 CAPTURE                          VAL R7
+      855 CAPTURE                          VAL R66
+      856 CAPTURE                          VAL R73
+      857 CAPTURE                          VAL R69
+      858 CAPTURE                          VAL R14
+      859 CAPTURE                          VAL R70
+      860 CAPTURE                          VAL R8
+      861 CAPTURE                          VAL R71
+      862 CAPTURE                          VAL R1
+      863 CAPTURE                          VAL R37
+      864 CAPTURE                          VAL R56
+      865 CAPTURE                          VAL R68
+      866 CAPTURE                          VAL R72
+      867 CAPTURE                          VAL R38
+      868 CAPTURE                          VAL R74
+      869 CAPTURE                          VAL R39
+      870 CAPTURE                          REF R46
+      871 CAPTURE                          REF R49
+      872 CAPTURE                          VAL R45
+      873 CAPTURE                          REF R47
+      874 CAPTURE                          REF R48
+      875 CAPTURE                          VAL R23
+      876 CAPTURE                          VAL R29
+      877 CAPTURE                          VAL R27
+      878 SETGLOBAL                        R75 K196 ["startExternalServer"]
+      880 DUPCLOSURE                       R75 K197 [PROTO_49]
+      881 CAPTURE                          VAL R26
+      882 DUPCLOSURE                       R76 K198 [PROTO_51]
+      883 CAPTURE                          VAL R22
+      884 CAPTURE                          VAL R5
+      885 CAPTURE                          VAL R34
+      886 CAPTURE                          VAL R1
+      887 DUPCLOSURE                       R77 K199 [PROTO_54]
+      888 CAPTURE                          VAL R26
+      889 CAPTURE                          VAL R27
+      890 CAPTURE                          VAL R24
+      891 CAPTURE                          VAL R12
+      892 CAPTURE                          VAL R23
+      893 CAPTURE                          VAL R20
+      894 CAPTURE                          VAL R13
+      895 CAPTURE                          VAL R5
+      896 CAPTURE                          VAL R41
+      897 CAPTURE                          VAL R33
+      898 CAPTURE                          VAL R32
+      899 CAPTURE                          VAL R35
+      900 CAPTURE                          VAL R30
+      901 CAPTURE                          VAL R4
+      902 DUPTABLE                         R78 K215 [{["promiseMcpHost"], ["configureModelContextProtocol"], ["startLocalServer"], ["startExternalServer"], ["waitForExternalToolCallsAsync"], ["clearExternalToolCalls"], ["setToolEnabledStates"], ["TOOL_AVAILABILITY"], ["trackExternalToolCalls"], ["callTool"], ["copyInputRequiredRetryFields"], ["isBlockedInPlayMode"], ["patchToolDefinitionWithStudioId"], ["resolveStudioIdToolCall"], ["reportMcpToolCall"], ["STUDIO_SESSION_MISMATCH_CODE"] = -32010}]
+      903 SETTABLEKS                       R77 R78 K200 ["promiseMcpHost"]
+      905 SETTABLEKS                       R76 R78 K201 ["configureModelContextProtocol"]
+      907 GETGLOBAL                        R79 K195 ["startLocalServer"]
+      909 SETTABLEKS                       R79 R78 K195 ["startLocalServer"]
+      911 GETGLOBAL                        R79 K196 ["startExternalServer"]
+      913 SETTABLEKS                       R79 R78 K196 ["startExternalServer"]
+      915 SETTABLEKS                       R54 R78 K202 ["waitForExternalToolCallsAsync"]
+      917 SETTABLEKS                       R53 R78 K203 ["clearExternalToolCalls"]
+      919 SETTABLEKS                       R60 R78 K204 ["setToolEnabledStates"]
+      921 SETTABLEKS                       R43 R78 K205 ["TOOL_AVAILABILITY"]
+      923 SETTABLEKS                       R52 R78 K206 ["trackExternalToolCalls"]
+      925 SETTABLEKS                       R68 R78 K207 ["callTool"]
+      927 SETTABLEKS                       R58 R78 K208 ["copyInputRequiredRetryFields"]
+      929 SETTABLEKS                       R57 R78 K209 ["isBlockedInPlayMode"]
+      931 SETTABLEKS                       R70 R78 K210 ["patchToolDefinitionWithStudioId"]
+      933 SETTABLEKS                       R71 R78 K211 ["resolveStudioIdToolCall"]
+      935 SETTABLEKS                       R72 R78 K212 ["reportMcpToolCall"]
+      937 CLOSEUPVALS                      R46
+      938 RETURN                           R78 1

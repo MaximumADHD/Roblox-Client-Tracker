@@ -426,38 +426,45 @@ MAIN:
       193 GETTABLEKS                       R20 R14 K57 ["UserMouseInput"]
       195 LOADK                            R21 K57 ["UserMouseInput"]
       196 SETTABLE                         R21 R19 R20
-      197 GETTABLEKS                       R20 R10 K58 ["FFlagAssistantMultiPlayerAgents"]
-      199 JUMPIFNOT                        R20 ; [+16]
-      200 GETTABLEKS                       R20 R14 K59 ["StartMultiPlayerAgents"]
-      202 LOADK                            R21 K59 ["StartMultiPlayerAgents"]
-      203 SETTABLE                         R21 R19 R20
-      204 GETTABLEKS                       R20 R14 K60 ["StopMultiPlayerAgents"]
-      206 LOADK                            R21 K60 ["StopMultiPlayerAgents"]
-      207 SETTABLE                         R21 R19 R20
-      208 GETTABLEKS                       R20 R14 K61 ["MultiPlayerAgentsCommunication"]
-      210 LOADK                            R21 K61 ["MultiPlayerAgentsCommunication"]
-      211 SETTABLE                         R21 R19 R20
-      212 GETTABLEKS                       R20 R14 K62 ["WaitForMultiPlayerAgentsCommunication"]
-      214 LOADK                            R21 K62 ["WaitForMultiPlayerAgentsCommunication"]
-      215 SETTABLE                         R21 R19 R20
-      216 DUPCLOSURE                       R20 K63 [PROTO_2]
-      217 CAPTURE                          VAL R19
-      218 CAPTURE                          VAL R13
-      219 CAPTURE                          VAL R10
-      220 CAPTURE                          VAL R12
-      221 DUPCLOSURE                       R21 K64 [PROTO_10]
-      222 CAPTURE                          VAL R11
-      223 CAPTURE                          VAL R3
-      224 CAPTURE                          VAL R8
-      225 CAPTURE                          VAL R6
-      226 CAPTURE                          VAL R16
-      227 CAPTURE                          VAL R10
-      228 CAPTURE                          VAL R7
-      229 CAPTURE                          VAL R4
-      230 CAPTURE                          VAL R9
-      231 CAPTURE                          VAL R17
-      232 CAPTURE                          VAL R5
-      233 CAPTURE                          VAL R20
-      234 CAPTURE                          VAL R18
-      235 CAPTURE                          VAL R1
-      236 RETURN                           R21 1
+      197 GETTABLEKS                       R20 R10 K58 ["FFlagAssistantBranchServiceTool"]
+      199 JUMPIFNOT                        R20 ; [+7]
+      200 GETTABLEKS                       R20 R10 K59 ["EngineFeatureBranchServiceTeamCreateMergeLuau"]
+      202 JUMPIFNOT                        R20 ; [+4]
+      203 GETTABLEKS                       R20 R14 K60 ["BranchService"]
+      205 LOADK                            R21 K60 ["BranchService"]
+      206 SETTABLE                         R21 R19 R20
+      207 GETTABLEKS                       R20 R10 K61 ["FFlagAssistantMultiPlayerAgents"]
+      209 JUMPIFNOT                        R20 ; [+16]
+      210 GETTABLEKS                       R20 R14 K62 ["StartMultiPlayerAgents"]
+      212 LOADK                            R21 K62 ["StartMultiPlayerAgents"]
+      213 SETTABLE                         R21 R19 R20
+      214 GETTABLEKS                       R20 R14 K63 ["StopMultiPlayerAgents"]
+      216 LOADK                            R21 K63 ["StopMultiPlayerAgents"]
+      217 SETTABLE                         R21 R19 R20
+      218 GETTABLEKS                       R20 R14 K64 ["MultiPlayerAgentsCommunication"]
+      220 LOADK                            R21 K64 ["MultiPlayerAgentsCommunication"]
+      221 SETTABLE                         R21 R19 R20
+      222 GETTABLEKS                       R20 R14 K65 ["WaitForMultiPlayerAgentsCommunication"]
+      224 LOADK                            R21 K65 ["WaitForMultiPlayerAgentsCommunication"]
+      225 SETTABLE                         R21 R19 R20
+      226 DUPCLOSURE                       R20 K66 [PROTO_2]
+      227 CAPTURE                          VAL R19
+      228 CAPTURE                          VAL R13
+      229 CAPTURE                          VAL R10
+      230 CAPTURE                          VAL R12
+      231 DUPCLOSURE                       R21 K67 [PROTO_10]
+      232 CAPTURE                          VAL R11
+      233 CAPTURE                          VAL R3
+      234 CAPTURE                          VAL R8
+      235 CAPTURE                          VAL R6
+      236 CAPTURE                          VAL R16
+      237 CAPTURE                          VAL R10
+      238 CAPTURE                          VAL R7
+      239 CAPTURE                          VAL R4
+      240 CAPTURE                          VAL R9
+      241 CAPTURE                          VAL R17
+      242 CAPTURE                          VAL R5
+      243 CAPTURE                          VAL R20
+      244 CAPTURE                          VAL R18
+      245 CAPTURE                          VAL R1
+      246 RETURN                           R21 1

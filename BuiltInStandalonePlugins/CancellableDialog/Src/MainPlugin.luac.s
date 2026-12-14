@@ -155,11 +155,21 @@ PROTO_9:
       121 NAMECALL                         R2 R2 K30 ["Connect"]
       123 CALL                             R2 2 1
       124 SETTABLEKS                       R2 R0 K43 ["updateImageConnection"]
-      126 GETIMPORT                        R2 K46 [task.spawn]
-      128 NEWCLOSURE                       R3 P8
-      129 CAPTURE                          VAL R0
-      130 CALL                             R2 1 0
-      131 RETURN                           R0 0
+      126 GETUPVAL                         R2 5
+      127 CALL                             R2 0 1
+      128 JUMPIFNOT                        R2 ; [+9]
+      129 GETUPVAL                         R2 6
+      130 CALL                             R2 0 1
+      131 JUMPIFNOT                        R2 ; [+6]
+      132 GETUPVAL                         R2 7
+      133 GETTABLEKS                       R3 R1 K24 ["Plugin"]
+      135 GETTABLEKS                       R4 R0 K11 ["state"]
+      137 CALL                             R2 2 0
+      138 GETIMPORT                        R2 K46 [task.spawn]
+      140 NEWCLOSURE                       R3 P8
+      141 CAPTURE                          VAL R0
+      142 CALL                             R2 1 0
+      143 RETURN                           R0 0
 
 PROTO_10:
         0 GETUPVAL                         R0 0
@@ -288,23 +298,41 @@ MAIN:
        59 GETIMPORT                        R12 K5 [require]
        61 GETTABLEKS                       R13 R11 K24 ["DialogContainer"]
        63 CALL                             R12 1 1
-       64 GETTABLEKS                       R13 R1 K25 ["PureComponent"]
-       66 LOADK                            R15 K26 ["MainPlugin"]
-       67 NAMECALL                         R13 R13 K27 ["extend"]
-       69 CALL                             R13 2 1
-       70 DUPCLOSURE                       R14 K28 [PROTO_9]
-       71 CAPTURE                          VAL R3
-       72 CAPTURE                          VAL R9
-       73 CAPTURE                          VAL R10
-       74 CAPTURE                          VAL R7
-       75 CAPTURE                          VAL R8
-       76 SETTABLEKS                       R14 R13 K29 ["init"]
-       78 DUPCLOSURE                       R14 K30 [PROTO_14]
-       79 CAPTURE                          VAL R3
-       80 CAPTURE                          VAL R5
-       81 CAPTURE                          VAL R6
-       82 CAPTURE                          VAL R4
-       83 CAPTURE                          VAL R1
-       84 CAPTURE                          VAL R12
-       85 SETTABLEKS                       R14 R13 K31 ["render"]
-       87 RETURN                           R13 1
+       64 GETIMPORT                        R13 K5 [require]
+       66 GETTABLEKS                       R14 R0 K18 ["Src"]
+       68 GETTABLEKS                       R14 R14 K25 ["Util"]
+       70 GETTABLEKS                       R14 R14 K26 ["showPreinitDialog"]
+       72 CALL                             R13 1 1
+       73 GETIMPORT                        R14 K5 [require]
+       75 GETTABLEKS                       R15 R0 K18 ["Src"]
+       77 GETTABLEKS                       R15 R15 K27 ["Flags"]
+       79 GETTABLEKS                       R15 R15 K28 ["getEngineFeatureStudioPreinitPayloadHandoff"]
+       81 CALL                             R14 1 1
+       82 GETIMPORT                        R15 K5 [require]
+       84 GETTABLEKS                       R16 R0 K18 ["Src"]
+       86 GETTABLEKS                       R16 R16 K27 ["Flags"]
+       88 GETTABLEKS                       R16 R16 K29 ["getFFlagCancellableDialogStandaloneLazyLoad"]
+       90 CALL                             R15 1 1
+       91 GETTABLEKS                       R16 R1 K30 ["PureComponent"]
+       93 LOADK                            R18 K31 ["MainPlugin"]
+       94 NAMECALL                         R16 R16 K32 ["extend"]
+       96 CALL                             R16 2 1
+       97 DUPCLOSURE                       R17 K33 [PROTO_9]
+       98 CAPTURE                          VAL R3
+       99 CAPTURE                          VAL R9
+      100 CAPTURE                          VAL R10
+      101 CAPTURE                          VAL R7
+      102 CAPTURE                          VAL R8
+      103 CAPTURE                          VAL R15
+      104 CAPTURE                          VAL R14
+      105 CAPTURE                          VAL R13
+      106 SETTABLEKS                       R17 R16 K34 ["init"]
+      108 DUPCLOSURE                       R17 K35 [PROTO_14]
+      109 CAPTURE                          VAL R3
+      110 CAPTURE                          VAL R5
+      111 CAPTURE                          VAL R6
+      112 CAPTURE                          VAL R4
+      113 CAPTURE                          VAL R1
+      114 CAPTURE                          VAL R12
+      115 SETTABLEKS                       R17 R16 K36 ["render"]
+      117 RETURN                           R16 1

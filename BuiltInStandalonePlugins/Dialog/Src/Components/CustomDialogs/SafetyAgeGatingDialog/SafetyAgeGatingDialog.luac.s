@@ -779,62 +779,52 @@ MAIN:
        70 GETIMPORT                        R14 K5 [require]
        72 GETTABLEKS                       R15 R0 K11 ["Src"]
        74 GETTABLEKS                       R15 R15 K24 ["Flags"]
-       76 GETTABLEKS                       R15 R15 K25 ["getFFlagStudioSafetyCustomDialog"]
+       76 GETTABLEKS                       R15 R15 K25 ["getFFlagStudioSafetyNonBlockingDialogs"]
        78 CALL                             R14 1 1
        79 GETIMPORT                        R15 K5 [require]
        81 GETTABLEKS                       R16 R0 K11 ["Src"]
        83 GETTABLEKS                       R16 R16 K24 ["Flags"]
-       85 GETTABLEKS                       R16 R16 K26 ["getFFlagStudioSafetyNonBlockingDialogs"]
+       85 GETTABLEKS                       R16 R16 K26 ["getFStringParentalControlsStudioCollabSettingUrlPath"]
        87 CALL                             R15 1 1
        88 GETIMPORT                        R16 K5 [require]
        90 GETTABLEKS                       R17 R0 K11 ["Src"]
        92 GETTABLEKS                       R17 R17 K24 ["Flags"]
-       94 GETTABLEKS                       R17 R17 K27 ["getFStringParentalControlsStudioCollabSettingUrlPath"]
+       94 GETTABLEKS                       R17 R17 K27 ["getFStringStudioRestrictedCountryDetailsLink"]
        96 CALL                             R16 1 1
        97 GETIMPORT                        R17 K5 [require]
        99 GETTABLEKS                       R18 R0 K11 ["Src"]
       101 GETTABLEKS                       R18 R18 K24 ["Flags"]
-      103 GETTABLEKS                       R18 R18 K28 ["getFStringStudioRestrictedCountryDetailsLink"]
+      103 GETTABLEKS                       R18 R18 K28 ["getFStringStudioSafetyVerifyAgeUrlPath"]
       105 CALL                             R17 1 1
-      106 GETIMPORT                        R18 K5 [require]
-      108 GETTABLEKS                       R19 R0 K11 ["Src"]
-      110 GETTABLEKS                       R19 R19 K24 ["Flags"]
-      112 GETTABLEKS                       R19 R19 K29 ["getFStringStudioSafetyVerifyAgeUrlPath"]
-      114 CALL                             R18 1 1
-      115 DUPTABLE                         R19 K60 [{["INVALID"] = "Invalid", ["NOTAGEVERIFIED"] = "NotAgeVerified", ["OUTSIDEAGEBUCKET"] = "OutsideAgeBucket", ["PCBLOCK"] = "PcBlock", ["OUTSIDEOWNERAGEBUCKET"] = "OutsideOwnerAgeBucket", ["TOOMANYCOLLABORATORS"] = "TooManyCollaborators", ["OCCRETRIESEXHAUSTED"] = "OccRetriesExhausted", ["PARENTALCONSENTBLOCK"] = "ParentalConsentBlock", ["ERROR"] = "Error", ["OWNERNOTAGEVERIFIED"] = "OwnerNotAgeVerified", ["OUTSIDEAGEBUCKETTCPC"] = "OutsideAgeBucketTcPc", ["OTHERCOLLABORATORSETTINGSPREVENTTRUST"] = "OtherCollaboratorSettingsPreventTrust", ["AGEVERIFICATIONCOUNTRYBLOCKED"] = "AgeVerificationCountryBlocked", ["OTHERUSERCANNOTCOLLABORATE"] = "OtherUserCannotCollaborate", ["OWNERCOUNTRYBLOCKED"] = "OwnerCountryBlocked"}]
-      116 DUPCLOSURE                       R20 K61 [PROTO_5]
-      117 CAPTURE                          VAL R9
-      118 CAPTURE                          VAL R18
-      119 CAPTURE                          VAL R16
-      120 CAPTURE                          VAL R17
-      121 CAPTURE                          VAL R15
-      122 DUPCLOSURE                       R21 K62 [PROTO_13]
-      123 CAPTURE                          VAL R7
-      124 CAPTURE                          VAL R8
-      125 CAPTURE                          VAL R10
-      126 CAPTURE                          VAL R3
-      127 CAPTURE                          VAL R20
-      128 CAPTURE                          VAL R11
-      129 CAPTURE                          VAL R6
-      130 CAPTURE                          VAL R9
-      131 CAPTURE                          VAL R15
-      132 CAPTURE                          VAL R12
-      133 CAPTURE                          VAL R13
-      134 MOVE                             R23 R14
-      135 CALL                             R23 0 1
-      136 JUMPIFNOT                        R23 ; [+18]
-      137 GETIMPORT                        R22 K65 [table.freeze]
-      139 DUPTABLE                         R23 K68 [{"uri", "component"}]
-      140 GETTABLEKS                       R24 R9 K69 ["fromWidget"]
-      142 LOADK                            R25 K70 ["Safety"]
-      143 LOADK                            R26 K71 ["AgeGatingDialog"]
-      144 CALL                             R24 2 1
-      145 SETTABLEKS                       R24 R23 K66 ["uri"]
-      147 GETTABLEKS                       R24 R3 K72 ["memo"]
-      149 MOVE                             R25 R21
-      150 CALL                             R24 1 1
-      151 SETTABLEKS                       R24 R23 K67 ["component"]
-      153 CALL                             R22 1 1
-      154 RETURN                           R22 1
-      155 LOADNIL                          R22
-      156 RETURN                           R22 1
+      106 DUPTABLE                         R18 K59 [{["INVALID"] = "Invalid", ["NOTAGEVERIFIED"] = "NotAgeVerified", ["OUTSIDEAGEBUCKET"] = "OutsideAgeBucket", ["PCBLOCK"] = "PcBlock", ["OUTSIDEOWNERAGEBUCKET"] = "OutsideOwnerAgeBucket", ["TOOMANYCOLLABORATORS"] = "TooManyCollaborators", ["OCCRETRIESEXHAUSTED"] = "OccRetriesExhausted", ["PARENTALCONSENTBLOCK"] = "ParentalConsentBlock", ["ERROR"] = "Error", ["OWNERNOTAGEVERIFIED"] = "OwnerNotAgeVerified", ["OUTSIDEAGEBUCKETTCPC"] = "OutsideAgeBucketTcPc", ["OTHERCOLLABORATORSETTINGSPREVENTTRUST"] = "OtherCollaboratorSettingsPreventTrust", ["AGEVERIFICATIONCOUNTRYBLOCKED"] = "AgeVerificationCountryBlocked", ["OTHERUSERCANNOTCOLLABORATE"] = "OtherUserCannotCollaborate", ["OWNERCOUNTRYBLOCKED"] = "OwnerCountryBlocked"}]
+      107 DUPCLOSURE                       R19 K60 [PROTO_5]
+      108 CAPTURE                          VAL R9
+      109 CAPTURE                          VAL R17
+      110 CAPTURE                          VAL R15
+      111 CAPTURE                          VAL R16
+      112 CAPTURE                          VAL R14
+      113 DUPCLOSURE                       R20 K61 [PROTO_13]
+      114 CAPTURE                          VAL R7
+      115 CAPTURE                          VAL R8
+      116 CAPTURE                          VAL R10
+      117 CAPTURE                          VAL R3
+      118 CAPTURE                          VAL R19
+      119 CAPTURE                          VAL R11
+      120 CAPTURE                          VAL R6
+      121 CAPTURE                          VAL R9
+      122 CAPTURE                          VAL R14
+      123 CAPTURE                          VAL R12
+      124 CAPTURE                          VAL R13
+      125 GETIMPORT                        R21 K64 [table.freeze]
+      127 DUPTABLE                         R22 K67 [{"uri", "component"}]
+      128 GETTABLEKS                       R23 R9 K68 ["fromWidget"]
+      130 LOADK                            R24 K69 ["Safety"]
+      131 LOADK                            R25 K70 ["AgeGatingDialog"]
+      132 CALL                             R23 2 1
+      133 SETTABLEKS                       R23 R22 K65 ["uri"]
+      135 GETTABLEKS                       R23 R3 K71 ["memo"]
+      137 MOVE                             R24 R20
+      138 CALL                             R23 1 1
+      139 SETTABLEKS                       R23 R22 K66 ["component"]
+      141 CALL                             R21 1 -1
+      142 RETURN                           R21 -1

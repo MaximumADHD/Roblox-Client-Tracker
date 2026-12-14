@@ -194,6 +194,143 @@ PROTO_6:
        70 RETURN                           R4 1
 
 PROTO_7:
+        0 NEWTABLE                         R1 0 0
+        2 LOADK                            R4 K0 ["Model"]
+        3 NAMECALL                         R2 R0 K1 ["IsA"]
+        5 CALL                             R2 2 1
+        6 JUMPIF                           R2 ; [+1]
+        7 RETURN                           R1 1
+        8 NAMECALL                         R2 R0 K2 ["Clone"]
+       10 CALL                             R2 1 1
+       11 GETUPVAL                         R3 0
+       12 MOVE                             R4 R2
+       13 CALL                             R3 1 0
+       14 NEWTABLE                         R3 0 0
+       16 GETUPVAL                         R4 1
+       17 GETTABLEKS                       R4 R4 K3 ["UGC_BODY_PARTS"]
+       19 LOADNIL                          R5
+       20 LOADNIL                          R6
+       21 FORGPREP                         R4
+       22 MOVE                             R11 R8
+       23 NAMECALL                         R9 R2 K4 ["FindFirstChild"]
+       25 CALL                             R9 2 1
+       26 GETUPVAL                         R11 1
+       27 GETTABLEKS                       R11 R11 K5 ["UGC_BODY_PART_NAMES_TO_ASSET_TYPE"]
+       29 GETTABLE                         R10 R11 R8
+       30 JUMPIFEQKNIL                     R9 ; [+16]
+       32 JUMPIFEQKNIL                     R10 ; [+14]
+       34 GETTABLE                         R11 R3 R10
+       35 JUMPIFNOTEQKNIL                  R11 ; [+4]
+       37 NEWTABLE                         R11 0 0
+       39 SETTABLE                         R11 R3 R10
+       40 FASTCALL2                        TABLE_INSERT R11 R9 ; [+5]
+       42 MOVE                             R13 R11
+       43 MOVE                             R14 R9
+       44 GETIMPORT                        R12 K8 [table.insert]
+       46 CALL                             R12 2 0
+       47 FORGLOOP                         R4 2 ; [-26]
+       49 MOVE                             R4 R3
+       50 LOADNIL                          R5
+       51 LOADNIL                          R6
+       52 FORGPREP                         R4
+       53 GETUPVAL                         R9 2
+       54 GETTABLEKS                       R9 R9 K9 ["AssetTypeRequiresFolderForUpload"]
+       56 MOVE                             R10 R7
+       57 CALL                             R9 1 1
+       58 JUMPIFNOT                        R9 ; [+17]
+       59 GETIMPORT                        R9 K12 [Instance.new]
+       61 LOADK                            R10 K13 ["Folder"]
+       62 CALL                             R9 1 1
+       63 LOADK                            R10 K14 ["R15ArtistIntent"]
+       64 SETTABLEKS                       R10 R9 K15 ["Name"]
+       66 MOVE                             R10 R8
+       67 LOADNIL                          R11
+       68 LOADNIL                          R12
+       69 FORGPREP                         R10
+       70 SETTABLEKS                       R9 R14 K16 ["Parent"]
+       72 FORGLOOP                         R10 2 ; [-3]
+       74 SETTABLE                         R9 R1 R7
+       75 JUMP                             ; [+2]
+       76 GETTABLEN                        R9 R8 1
+       77 SETTABLE                         R9 R1 R7
+       78 FORGLOOP                         R4 2 ; [-26]
+       80 RETURN                           R1 1
+
+PROTO_8:
+        0 NEWTABLE                         R1 0 0
+        2 GETUPVAL                         R2 0
+        3 GETTABLEKS                       R2 R2 K0 ["UGC_BUNDLE_PARTS"]
+        5 LOADNIL                          R3
+        6 LOADNIL                          R4
+        7 FORGPREP                         R2
+        8 MOVE                             R9 R6
+        9 NAMECALL                         R7 R0 K1 ["FindFirstChild"]
+       11 CALL                             R7 2 1
+       12 GETIMPORT                        R9 K4 [Enum.AssetType]
+       14 GETTABLE                         R8 R9 R6
+       15 JUMPIFEQKNIL                     R7 ; [+26]
+       17 JUMPIFEQKNIL                     R8 ; [+24]
+       19 NAMECALL                         R9 R7 K5 ["Clone"]
+       21 CALL                             R9 1 1
+       22 JUMPIFEQKNIL                     R9 ; [+19]
+       24 NAMECALL                         R11 R9 K6 ["GetChildren"]
+       26 CALL                             R11 1 1
+       27 LENGTH                           R10 R11
+       28 LOADN                            R11 0
+       29 JUMPIFNOTLT                      R11 R10 ; [+12]
+       31 GETUPVAL                         R10 1
+       32 MOVE                             R11 R9
+       33 CALL                             R10 1 0
+       34 NAMECALL                         R11 R9 K6 ["GetChildren"]
+       36 CALL                             R11 1 1
+       37 LENGTH                           R10 R11
+       38 LOADN                            R11 0
+       39 JUMPIFNOTLT                      R11 R10 ; [+2]
+       41 SETTABLE                         R9 R1 R8
+       42 FORGLOOP                         R2 2 ; [-35]
+       44 RETURN                           R1 1
+
+PROTO_9:
+        0 JUMPIFNOTEQKS                    R1 K0 ["Shoes"] ; [+5]
+        2 GETUPVAL                         R2 0
+        3 MOVE                             R3 R0
+        4 CALL                             R2 1 1
+        5 RETURN                           R2 1
+        6 JUMPIFEQKS                       R1 K1 ["Body"] ; [+3]
+        8 JUMPIFNOTEQKS                    R1 K2 ["DynamicHead"] ; [+5]
+       10 GETUPVAL                         R2 1
+       11 MOVE                             R3 R0
+       12 CALL                             R2 1 1
+       13 RETURN                           R2 1
+       14 NEWTABLE                         R2 0 0
+       16 RETURN                           R2 1
+
+PROTO_10:
+        0 JUMPIFNOTEQKS                    R2 K0 ["Shoes"] ; [+5]
+        2 GETUPVAL                         R3 0
+        3 MOVE                             R4 R1
+        4 CALL                             R3 1 1
+        5 JUMP                             ; [+10]
+        6 JUMPIFEQKS                       R2 K1 ["Body"] ; [+3]
+        8 JUMPIFNOTEQKS                    R2 K2 ["DynamicHead"] ; [+5]
+       10 GETUPVAL                         R3 1
+       11 MOVE                             R4 R1
+       12 CALL                             R3 1 1
+       13 JUMP                             ; [+2]
+       14 NEWTABLE                         R3 0 0
+       16 GETTABLEKS                       R4 R0 K3 ["pieces"]
+       18 LOADNIL                          R5
+       19 LOADNIL                          R6
+       20 FORGPREP                         R4
+       21 GETTABLEKS                       R9 R8 K4 ["assetType"]
+       23 JUMPIFEQKNIL                     R9 ; [+6]
+       25 GETTABLEKS                       R10 R8 K4 ["assetType"]
+       27 GETTABLE                         R9 R3 R10
+       28 SETTABLEKS                       R9 R8 K5 ["instance"]
+       30 FORGLOOP                         R4 2 ; [-10]
+       32 RETURN                           R0 1
+
+PROTO_11:
         0 JUMPIFNOT                        R1 ; [+4]
         1 GETTABLEKS                       R3 R0 K0 ["Name"]
         3 GETTABLE                         R2 R1 R3
@@ -207,7 +344,7 @@ PROTO_7:
        12 SETTABLEKS                       R4 R3 K4 ["settings"]
        14 RETURN                           R3 1
 
-PROTO_8:
+PROTO_12:
         0 GETUPVAL                         R4 0
         1 NEWTABLE                         R5 0 1
         3 MOVE                             R6 R0
@@ -250,7 +387,7 @@ PROTO_8:
        53 SETTABLEKS                       R6 R7 K12 ["pieces"]
        55 RETURN                           R7 1
 
-PROTO_9:
+PROTO_13:
         0 GETUPVAL                         R2 0
         1 GETTABLE                         R1 R2 R0
         2 JUMPIFNOT                        R1 ; [+1]
@@ -311,7 +448,7 @@ PROTO_9:
        73 CALL                             R4 2 0
        74 RETURN                           R0 0
 
-PROTO_10:
+PROTO_14:
         0 NEWTABLE                         R4 0 0
         2 GETUPVAL                         R5 0
         3 MOVE                             R6 R4
@@ -361,7 +498,7 @@ PROTO_10:
        56 SETTABLEKS                       R6 R9 K5 ["pieces"]
        58 RETURN                           R9 1
 
-PROTO_11:
+PROTO_15:
         0 LOADK                            R3 K0 ["LeftShoeAccessory"]
         1 NAMECALL                         R1 R0 K1 ["FindFirstChild"]
         3 CALL                             R1 2 1
@@ -386,7 +523,7 @@ PROTO_11:
        31 SETLIST                          R3 R4 2 [1]
        33 RETURN                           R3 1
 
-PROTO_12:
+PROTO_16:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 LOADNIL                          R2
@@ -404,7 +541,7 @@ PROTO_12:
        19 FORGLOOP                         R0 2 ; [-16]
        21 RETURN                           R0 0
 
-PROTO_13:
+PROTO_17:
         0 NEWTABLE                         R1 0 0
         2 NEWCLOSURE                       R3 P0
         3 CAPTURE                          VAL R0
@@ -428,7 +565,7 @@ PROTO_13:
        26 CALL                             R4 2 0
        27 RETURN                           R1 1
 
-PROTO_14:
+PROTO_18:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["AssetQualityValidationClient"]
         3 GETTABLEKS                       R1 R1 K1 ["fetch"]
@@ -463,7 +600,7 @@ PROTO_14:
        41 CALL                             R2 1 0
        42 RETURN                           R0 0
 
-PROTO_15:
+PROTO_19:
         0 NEWTABLE                         R4 0 0
         2 NEWTABLE                         R5 0 0
         4 GETUPVAL                         R6 0
@@ -558,7 +695,7 @@ PROTO_15:
       116 CLOSEUPVALS                      R8
       117 RETURN                           R12 2
 
-PROTO_16:
+PROTO_20:
         0 JUMPIFEQKNIL                     R1 ; [+10]
         2 GETTABLEKS                       R3 R1 K0 ["Value"]
         4 LOADN                            R4 0
@@ -679,7 +816,7 @@ PROTO_16:
       150 NEWTABLE                         R9 0 0
       152 RETURN                           R8 2
 
-PROTO_17:
+PROTO_21:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 JUMPIFNOT                        R0 ; [+28]
@@ -786,7 +923,7 @@ PROTO_17:
       127 CALL                             R1 2 0
       128 RETURN                           R0 0
 
-PROTO_18:
+PROTO_22:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -809,17 +946,37 @@ PROTO_18:
        20 GETUPVAL                         R2 15
        21 JUMPIFNOT                        R2 ; [+1]
        22 RETURN                           R0 0
-       23 JUMPIFNOT                        R0 ; [+4]
+       23 JUMPIFNOT                        R0 ; [+28]
        24 GETUPVAL                         R2 16
-       25 MOVE                             R3 R1
-       26 CALL                             R2 1 0
-       27 RETURN                           R0 0
-       28 GETUPVAL                         R2 17
-       29 MOVE                             R3 R1
-       30 CALL                             R2 1 0
-       31 RETURN                           R0 0
+       25 JUMPIFNOT                        R2 ; [+22]
+       26 GETUPVAL                         R2 17
+       27 JUMPIFEQKNIL                     R2 ; [+20]
+       29 MOVE                             R4 R2
+       30 MOVE                             R5 R1
+       31 GETUPVAL                         R6 4
+       32 GETUPVAL                         R7 1
+       33 FASTPCALL                        pcall 4 ; [+2]
+       34 GETIMPORT                        R3 K1 [pcall]
+       36 CALL                             R3 4 2
+       37 JUMPIF                           R3 ; [+10]
+       38 GETIMPORT                        R5 K3 [warn]
+       40 LOADK                            R7 K4 ["[Toolbox] Failed to build bundle validation thumbnails: "]
+       41 FASTCALL1                        TOSTRING R4 ; [+3]
+       42 MOVE                             R9 R4
+       43 GETIMPORT                        R8 K6 [tostring]
+       45 CALL                             R8 1 1
+       46 CONCAT                           R6 R7 R8
+       47 CALL                             R5 1 0
+       48 GETUPVAL                         R2 18
+       49 MOVE                             R3 R1
+       50 CALL                             R2 1 0
+       51 RETURN                           R0 0
+       52 GETUPVAL                         R2 19
+       53 MOVE                             R3 R1
+       54 CALL                             R2 1 0
+       55 RETURN                           R0 0
 
-PROTO_19:
+PROTO_23:
         0 GETIMPORT                        R2 K2 [task.spawn]
         2 NEWCLOSURE                       R3 P0
         3 CAPTURE                          UPVAL U0
@@ -838,17 +995,19 @@ PROTO_19:
        16 CAPTURE                          UPVAL U13
        17 CAPTURE                          UPVAL U14
        18 CAPTURE                          UPVAL U15
-       19 CAPTURE                          VAL R0
-       20 CAPTURE                          VAL R1
-       21 CALL                             R2 1 0
-       22 RETURN                           R0 0
+       19 CAPTURE                          UPVAL U16
+       20 CAPTURE                          UPVAL U17
+       21 CAPTURE                          VAL R0
+       22 CAPTURE                          VAL R1
+       23 CALL                             R2 1 0
+       24 RETURN                           R0 0
 
-PROTO_20:
+PROTO_24:
         0 LOADB                            R0 1
         1 SETUPVAL                         R0 0
         2 RETURN                           R0 0
 
-PROTO_21:
+PROTO_25:
         0 MOVE                             R4 R2
         1 JUMPIFNOT                        R4 ; [+1]
         2 GETTABLE                         R4 R1 R2
@@ -875,14 +1034,16 @@ PROTO_21:
        25 CAPTURE                          UPVAL U9
        26 CAPTURE                          UPVAL U10
        27 CAPTURE                          REF R6
-       28 CALL                             R7 1 1
-       29 NEWCLOSURE                       R8 P1
-       30 CAPTURE                          REF R6
-       31 SETTABLEKS                       R8 R7 K2 ["cancel"]
-       33 CLOSEUPVALS                      R6
-       34 RETURN                           R7 1
+       28 CAPTURE                          UPVAL U11
+       29 CAPTURE                          UPVAL U12
+       30 CALL                             R7 1 1
+       31 NEWCLOSURE                       R8 P1
+       32 CAPTURE                          REF R6
+       33 SETTABLEKS                       R8 R7 K2 ["cancel"]
+       35 CLOSEUPVALS                      R6
+       36 RETURN                           R7 1
 
-PROTO_22:
+PROTO_26:
         0 GETUPVAL                         R1 0
         1 LENGTH                           R0 R1
         2 JUMPIFNOTEQKN                    R0 K0 [0] ; [+6]
@@ -948,7 +1109,7 @@ PROTO_22:
        78 SETTABLEKS                       R2 R3 K30 ["pieces"]
        80 RETURN                           R3 1
 
-PROTO_23:
+PROTO_27:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -976,7 +1137,7 @@ PROTO_23:
        25 CALL                             R2 1 0
        26 RETURN                           R0 0
 
-PROTO_24:
+PROTO_28:
         0 GETIMPORT                        R2 K2 [task.spawn]
         2 NEWCLOSURE                       R3 P0
         3 CAPTURE                          UPVAL U0
@@ -995,12 +1156,12 @@ PROTO_24:
        16 CALL                             R2 1 0
        17 RETURN                           R0 0
 
-PROTO_25:
+PROTO_29:
         0 LOADB                            R0 1
         1 SETUPVAL                         R0 0
         2 RETURN                           R0 0
 
-PROTO_26:
+PROTO_30:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIFNOT                        R3 ; [+9]
@@ -1129,108 +1290,139 @@ MAIN:
       102 GETTABLEKS                       R15 R15 K21 ["Flags"]
       104 GETTABLEKS                       R15 R15 K24 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
       106 CALL                             R14 1 1
-      107 MOVE                             R15 R12
-      108 CALL                             R15 0 1
-      109 MOVE                             R16 R13
-      110 CALL                             R16 0 1
-      111 GETTABLEKS                       R17 R5 K25 ["GetService"]
-      113 LOADK                            R18 K26 ["StudioService"]
-      114 CALL                             R17 1 1
-      115 DUPTABLE                         R18 K33 [{["minimumQuantity"] = 0, ["maximumQuantity"] = 1, ["isEligibleForUpload"] = True}]
-      116 GETTABLEKS                       R19 R7 K34 ["VAAS_SORTED_ASSET_TYPES"]
-      118 GETTABLEKS                       R20 R7 K35 ["ANIMATION_ASSET_TYPES_IN_DISPLAY_ORDER"]
-      120 DUPTABLE                         R21 K39 [{"Body", "Shoes", "AvatarAnimations"}]
-      121 GETIMPORT                        R22 K43 [Enum.BundleType.BodyParts]
-      123 SETTABLEKS                       R22 R21 K36 ["Body"]
-      125 GETIMPORT                        R22 K44 [Enum.BundleType.Shoes]
-      127 SETTABLEKS                       R22 R21 K37 ["Shoes"]
-      129 GETIMPORT                        R22 K46 [Enum.BundleType.Animations]
-      131 SETTABLEKS                       R22 R21 K38 ["AvatarAnimations"]
-      133 NEWTABLE                         R22 8 0
-      135 GETTABLEKS                       R23 R3 K47 ["AssetQualityValidationClient"]
-      137 SETTABLEKS                       R23 R22 K47 ["AssetQualityValidationClient"]
-      139 GETTABLEKS                       R23 R3 K48 ["combineResultsIntoLegacy"]
-      141 SETTABLEKS                       R23 R22 K48 ["combineResultsIntoLegacy"]
-      143 GETTABLEKS                       R23 R5 K25 ["GetService"]
-      145 LOADK                            R24 K49 ["AssetQualityService"]
-      146 CALL                             R23 1 1
-      147 SETTABLEKS                       R23 R22 K49 ["AssetQualityService"]
-      149 DUPCLOSURE                       R23 K50 [PROTO_0]
-      150 CAPTURE                          VAL R17
-      151 CAPTURE                          VAL R9
-      152 DUPCLOSURE                       R24 K51 [PROTO_1]
-      153 CAPTURE                          VAL R23
-      154 CAPTURE                          VAL R16
-      155 CAPTURE                          VAL R10
-      156 DUPCLOSURE                       R25 K52 [PROTO_2]
-      157 CAPTURE                          VAL R15
-      158 CAPTURE                          VAL R11
-      159 DUPCLOSURE                       R26 K53 [PROTO_3]
-      160 CAPTURE                          VAL R21
-      161 CAPTURE                          VAL R25
-      162 DUPCLOSURE                       R27 K54 [PROTO_4]
-      163 CAPTURE                          VAL R14
-      164 CAPTURE                          VAL R8
-      165 CAPTURE                          VAL R22
-      166 DUPCLOSURE                       R28 K55 [PROTO_5]
-      167 CAPTURE                          VAL R14
-      168 CAPTURE                          VAL R8
-      169 CAPTURE                          VAL R22
-      170 DUPCLOSURE                       R29 K56 [PROTO_6]
-      171 CAPTURE                          VAL R22
-      172 DUPCLOSURE                       R30 K57 [PROTO_7]
-      173 CAPTURE                          VAL R18
-      174 DUPCLOSURE                       R31 K58 [PROTO_8]
-      175 CAPTURE                          VAL R29
-      176 CAPTURE                          VAL R28
-      177 CAPTURE                          VAL R18
-      178 DUPCLOSURE                       R32 K59 [PROTO_10]
-      179 CAPTURE                          VAL R28
-      180 CAPTURE                          VAL R18
-      181 CAPTURE                          VAL R19
-      182 DUPCLOSURE                       R33 K60 [PROTO_11]
-      183 DUPCLOSURE                       R34 K61 [PROTO_13]
-      184 CAPTURE                          VAL R22
-      185 DUPCLOSURE                       R35 K62 [PROTO_15]
-      186 CAPTURE                          VAL R34
-      187 CAPTURE                          VAL R25
-      188 CAPTURE                          VAL R18
-      189 CAPTURE                          VAL R22
-      190 CAPTURE                          VAL R28
-      191 DUPCLOSURE                       R36 K63 [PROTO_16]
-      192 CAPTURE                          VAL R14
-      193 CAPTURE                          VAL R29
-      194 CAPTURE                          VAL R8
-      195 CAPTURE                          VAL R22
+      107 GETIMPORT                        R15 K6 [require]
+      109 GETTABLEKS                       R16 R0 K11 ["Src"]
+      111 GETTABLEKS                       R16 R16 K21 ["Flags"]
+      113 GETTABLEKS                       R16 R16 K25 ["getFFlagToolboxBundleValidationThumbnails"]
+      115 CALL                             R15 1 1
+      116 MOVE                             R16 R12
+      117 CALL                             R16 0 1
+      118 MOVE                             R17 R13
+      119 CALL                             R17 0 1
+      120 MOVE                             R18 R15
+      121 CALL                             R18 0 1
+      122 GETTABLEKS                       R19 R5 K26 ["GetService"]
+      124 LOADK                            R20 K27 ["StudioService"]
+      125 CALL                             R19 1 1
+      126 DUPTABLE                         R20 K34 [{["minimumQuantity"] = 0, ["maximumQuantity"] = 1, ["isEligibleForUpload"] = True}]
+      127 GETTABLEKS                       R21 R7 K35 ["VAAS_SORTED_ASSET_TYPES"]
+      129 GETTABLEKS                       R22 R7 K36 ["ANIMATION_ASSET_TYPES_IN_DISPLAY_ORDER"]
+      131 DUPTABLE                         R23 K40 [{"Body", "Shoes", "AvatarAnimations"}]
+      132 GETIMPORT                        R24 K44 [Enum.BundleType.BodyParts]
+      134 SETTABLEKS                       R24 R23 K37 ["Body"]
+      136 GETIMPORT                        R24 K45 [Enum.BundleType.Shoes]
+      138 SETTABLEKS                       R24 R23 K38 ["Shoes"]
+      140 GETIMPORT                        R24 K47 [Enum.BundleType.Animations]
+      142 SETTABLEKS                       R24 R23 K39 ["AvatarAnimations"]
+      144 NEWTABLE                         R24 8 0
+      146 GETTABLEKS                       R25 R3 K48 ["AssetQualityValidationClient"]
+      148 SETTABLEKS                       R25 R24 K48 ["AssetQualityValidationClient"]
+      150 GETTABLEKS                       R25 R3 K49 ["combineResultsIntoLegacy"]
+      152 SETTABLEKS                       R25 R24 K49 ["combineResultsIntoLegacy"]
+      154 GETTABLEKS                       R25 R5 K26 ["GetService"]
+      156 LOADK                            R26 K50 ["AssetQualityService"]
+      157 CALL                             R25 1 1
+      158 SETTABLEKS                       R25 R24 K50 ["AssetQualityService"]
+      160 DUPCLOSURE                       R25 K51 [PROTO_0]
+      161 CAPTURE                          VAL R19
+      162 CAPTURE                          VAL R9
+      163 DUPCLOSURE                       R26 K52 [PROTO_1]
+      164 CAPTURE                          VAL R25
+      165 CAPTURE                          VAL R17
+      166 CAPTURE                          VAL R10
+      167 DUPCLOSURE                       R27 K53 [PROTO_2]
+      168 CAPTURE                          VAL R16
+      169 CAPTURE                          VAL R11
+      170 DUPCLOSURE                       R28 K54 [PROTO_3]
+      171 CAPTURE                          VAL R23
+      172 CAPTURE                          VAL R27
+      173 DUPCLOSURE                       R29 K55 [PROTO_4]
+      174 CAPTURE                          VAL R14
+      175 CAPTURE                          VAL R8
+      176 CAPTURE                          VAL R24
+      177 DUPCLOSURE                       R30 K56 [PROTO_5]
+      178 CAPTURE                          VAL R14
+      179 CAPTURE                          VAL R8
+      180 CAPTURE                          VAL R24
+      181 DUPCLOSURE                       R31 K57 [PROTO_6]
+      182 CAPTURE                          VAL R24
+      183 LOADNIL                          R32
+      184 JUMPIFNOT                        R18 ; [+23]
+      185 GETIMPORT                        R33 K6 [require]
+      187 GETTABLEKS                       R34 R4 K58 ["AssetConfigUtil"]
+      189 CALL                             R33 1 1
+      190 GETIMPORT                        R34 K6 [require]
+      192 GETTABLEKS                       R35 R4 K59 ["fixUpPreValidation"]
+      194 CALL                             R34 1 1
+      195 DUPCLOSURE                       R35 K60 [PROTO_7]
       196 CAPTURE                          VAL R34
-      197 CAPTURE                          VAL R24
-      198 CAPTURE                          VAL R25
-      199 SETTABLEKS                       R36 R22 K64 ["validateSingleAsset"]
-      201 DUPCLOSURE                       R36 K65 [PROTO_21]
-      202 CAPTURE                          VAL R2
-      203 CAPTURE                          VAL R14
-      204 CAPTURE                          VAL R7
-      205 CAPTURE                          VAL R31
-      206 CAPTURE                          VAL R24
-      207 CAPTURE                          VAL R33
-      208 CAPTURE                          VAL R35
-      209 CAPTURE                          VAL R22
-      210 CAPTURE                          VAL R21
-      211 CAPTURE                          VAL R25
-      212 CAPTURE                          VAL R32
-      213 SETTABLEKS                       R36 R22 K66 ["validateBundle"]
-      215 DUPCLOSURE                       R36 K67 [PROTO_26]
-      216 CAPTURE                          VAL R14
-      217 CAPTURE                          VAL R22
-      218 CAPTURE                          VAL R6
-      219 CAPTURE                          VAL R7
-      220 CAPTURE                          VAL R20
-      221 CAPTURE                          VAL R2
-      222 CAPTURE                          VAL R24
-      223 CAPTURE                          VAL R35
-      224 CAPTURE                          VAL R34
-      225 CAPTURE                          VAL R21
-      226 CAPTURE                          VAL R25
-      227 CAPTURE                          VAL R28
-      228 SETTABLEKS                       R36 R22 K68 ["validateAnimationBundle"]
-      230 RETURN                           R22 1
+      197 CAPTURE                          VAL R7
+      198 CAPTURE                          VAL R33
+      199 DUPCLOSURE                       R36 K61 [PROTO_8]
+      200 CAPTURE                          VAL R7
+      201 CAPTURE                          VAL R34
+      202 DUPCLOSURE                       R37 K62 [PROTO_9]
+      203 CAPTURE                          VAL R36
+      204 CAPTURE                          VAL R35
+      205 DUPCLOSURE                       R32 K63 [PROTO_10]
+      206 CAPTURE                          VAL R36
+      207 CAPTURE                          VAL R35
+      208 DUPCLOSURE                       R33 K64 [PROTO_11]
+      209 CAPTURE                          VAL R20
+      210 DUPCLOSURE                       R34 K65 [PROTO_12]
+      211 CAPTURE                          VAL R31
+      212 CAPTURE                          VAL R30
+      213 CAPTURE                          VAL R20
+      214 DUPCLOSURE                       R35 K66 [PROTO_14]
+      215 CAPTURE                          VAL R30
+      216 CAPTURE                          VAL R20
+      217 CAPTURE                          VAL R21
+      218 DUPCLOSURE                       R36 K67 [PROTO_15]
+      219 DUPCLOSURE                       R37 K68 [PROTO_17]
+      220 CAPTURE                          VAL R24
+      221 DUPCLOSURE                       R38 K69 [PROTO_19]
+      222 CAPTURE                          VAL R37
+      223 CAPTURE                          VAL R27
+      224 CAPTURE                          VAL R20
+      225 CAPTURE                          VAL R24
+      226 CAPTURE                          VAL R30
+      227 DUPCLOSURE                       R39 K70 [PROTO_20]
+      228 CAPTURE                          VAL R14
+      229 CAPTURE                          VAL R31
+      230 CAPTURE                          VAL R8
+      231 CAPTURE                          VAL R24
+      232 CAPTURE                          VAL R37
+      233 CAPTURE                          VAL R26
+      234 CAPTURE                          VAL R27
+      235 SETTABLEKS                       R39 R24 K71 ["validateSingleAsset"]
+      237 NEWCLOSURE                       R39 P18
+      238 CAPTURE                          VAL R2
+      239 CAPTURE                          VAL R14
+      240 CAPTURE                          VAL R7
+      241 CAPTURE                          VAL R34
+      242 CAPTURE                          VAL R26
+      243 CAPTURE                          VAL R36
+      244 CAPTURE                          VAL R38
+      245 CAPTURE                          VAL R24
+      246 CAPTURE                          VAL R23
+      247 CAPTURE                          VAL R27
+      248 CAPTURE                          VAL R35
+      249 CAPTURE                          VAL R18
+      250 CAPTURE                          REF R32
+      251 SETTABLEKS                       R39 R24 K72 ["validateBundle"]
+      253 DUPCLOSURE                       R39 K73 [PROTO_30]
+      254 CAPTURE                          VAL R14
+      255 CAPTURE                          VAL R24
+      256 CAPTURE                          VAL R6
+      257 CAPTURE                          VAL R7
+      258 CAPTURE                          VAL R22
+      259 CAPTURE                          VAL R2
+      260 CAPTURE                          VAL R26
+      261 CAPTURE                          VAL R38
+      262 CAPTURE                          VAL R37
+      263 CAPTURE                          VAL R23
+      264 CAPTURE                          VAL R27
+      265 CAPTURE                          VAL R30
+      266 SETTABLEKS                       R39 R24 K74 ["validateAnimationBundle"]
+      268 CLOSEUPVALS                      R32
+      269 RETURN                           R24 1

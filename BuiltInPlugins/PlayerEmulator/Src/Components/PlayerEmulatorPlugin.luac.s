@@ -95,45 +95,51 @@ PROTO_6:
        16 GETTABLEKS                       R3 R3 K8 ["localization"]
        18 GETUPVAL                         R4 1
        19 GETTABLEKS                       R4 R4 K9 ["theme"]
-       21 GETUPVAL                         R5 1
-       22 GETTABLEKS                       R5 R5 K10 ["networking"]
-       24 GETUPVAL                         R6 1
-       25 GETTABLEKS                       R6 R6 K11 ["store"]
-       27 GETUPVAL                         R7 0
-       28 GETTABLEKS                       R7 R7 K12 ["Mouse"]
-       30 GETTABLEKS                       R7 R7 K5 ["new"]
-       32 GETTABLEKS                       R8 R0 K6 ["props"]
-       34 GETTABLEKS                       R8 R8 K7 ["plugin"]
-       36 NAMECALL                         R8 R8 K13 ["GetMouse"]
-       38 CALL                             R8 1 -1
-       39 CALL                             R7 -1 -1
-       40 SETLIST                          R1 R2 -1 [1]
-       42 SETTABLEKS                       R1 R0 K14 ["contextItems"]
-       44 NEWCLOSURE                       R1 P0
-       45 CAPTURE                          VAL R0
-       46 CAPTURE                          UPVAL U2
-       47 SETTABLEKS                       R1 R0 K15 ["toggleActive"]
-       49 NEWCLOSURE                       R1 P1
-       50 CAPTURE                          VAL R0
-       51 CAPTURE                          UPVAL U2
-       52 SETTABLEKS                       R1 R0 K16 ["onClose"]
-       54 NEWCLOSURE                       R1 P2
+       21 GETTABLEKS                       R5 R0 K6 ["props"]
+       23 GETTABLEKS                       R5 R5 K10 ["networking"]
+       25 JUMPIF                           R5 ; [+3]
+       26 GETUPVAL                         R5 1
+       27 GETTABLEKS                       R5 R5 K10 ["networking"]
+       29 GETTABLEKS                       R6 R0 K6 ["props"]
+       31 GETTABLEKS                       R6 R6 K11 ["store"]
+       33 JUMPIF                           R6 ; [+3]
+       34 GETUPVAL                         R6 1
+       35 GETTABLEKS                       R6 R6 K11 ["store"]
+       37 GETUPVAL                         R7 0
+       38 GETTABLEKS                       R7 R7 K12 ["Mouse"]
+       40 GETTABLEKS                       R7 R7 K5 ["new"]
+       42 GETTABLEKS                       R8 R0 K6 ["props"]
+       44 GETTABLEKS                       R8 R8 K7 ["plugin"]
+       46 NAMECALL                         R8 R8 K13 ["GetMouse"]
+       48 CALL                             R8 1 -1
+       49 CALL                             R7 -1 -1
+       50 SETLIST                          R1 R2 -1 [1]
+       52 SETTABLEKS                       R1 R0 K14 ["contextItems"]
+       54 NEWCLOSURE                       R1 P0
        55 CAPTURE                          VAL R0
-       56 SETTABLEKS                       R1 R0 K17 ["onWidgetEnabledChanged"]
-       58 NEWCLOSURE                       R1 P3
-       59 CAPTURE                          VAL R0
-       60 SETTABLEKS                       R1 R0 K18 ["onAncestryChanged"]
-       62 GETTABLEKS                       R1 R0 K6 ["props"]
-       64 GETTABLEKS                       R1 R1 K19 ["pluginLoaderContext"]
-       66 GETTABLEKS                       R1 R1 K20 ["mainButton"]
-       68 SETTABLEKS                       R1 R0 K21 ["button"]
-       70 GETTABLEKS                       R1 R0 K6 ["props"]
-       72 GETTABLEKS                       R1 R1 K19 ["pluginLoaderContext"]
-       74 GETTABLEKS                       R1 R1 K22 ["mainButtonClickedSignal"]
-       76 GETTABLEKS                       R3 R0 K15 ["toggleActive"]
-       78 NAMECALL                         R1 R1 K23 ["Connect"]
-       80 CALL                             R1 2 0
-       81 RETURN                           R0 0
+       56 CAPTURE                          UPVAL U2
+       57 SETTABLEKS                       R1 R0 K15 ["toggleActive"]
+       59 NEWCLOSURE                       R1 P1
+       60 CAPTURE                          VAL R0
+       61 CAPTURE                          UPVAL U2
+       62 SETTABLEKS                       R1 R0 K16 ["onClose"]
+       64 NEWCLOSURE                       R1 P2
+       65 CAPTURE                          VAL R0
+       66 SETTABLEKS                       R1 R0 K17 ["onWidgetEnabledChanged"]
+       68 NEWCLOSURE                       R1 P3
+       69 CAPTURE                          VAL R0
+       70 SETTABLEKS                       R1 R0 K18 ["onAncestryChanged"]
+       72 GETTABLEKS                       R1 R0 K6 ["props"]
+       74 GETTABLEKS                       R1 R1 K19 ["pluginLoaderContext"]
+       76 GETTABLEKS                       R1 R1 K20 ["mainButton"]
+       78 SETTABLEKS                       R1 R0 K21 ["button"]
+       80 GETTABLEKS                       R1 R0 K6 ["props"]
+       82 GETTABLEKS                       R1 R1 K19 ["pluginLoaderContext"]
+       84 GETTABLEKS                       R1 R1 K22 ["mainButtonClickedSignal"]
+       86 GETTABLEKS                       R3 R0 K15 ["toggleActive"]
+       88 NAMECALL                         R1 R1 K23 ["Connect"]
+       90 CALL                             R1 2 0
+       91 RETURN                           R0 0
 
 PROTO_7:
         0 NAMECALL                         R1 R0 K0 ["initPluginWidgetStatus"]

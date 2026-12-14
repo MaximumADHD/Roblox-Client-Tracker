@@ -462,6 +462,74 @@ PROTO_5:
        22 RETURN                           R0 0
 
 PROTO_6:
+        0 NAMECALL                         R1 R0 K0 ["GetChildren"]
+        2 CALL                             R1 1 3
+        3 FORGPREP                         R1
+        4 LOADK                            R8 K1 ["Model"]
+        5 NAMECALL                         R6 R5 K2 ["IsA"]
+        7 CALL                             R6 2 1
+        8 JUMPIFNOT                        R6 ; [+12]
+        9 GETUPVAL                         R6 0
+       10 MOVE                             R7 R5
+       11 CALL                             R6 1 0
+       12 NAMECALL                         R7 R5 K0 ["GetChildren"]
+       14 CALL                             R7 1 1
+       15 LENGTH                           R6 R7
+       16 JUMPIFNOTEQKN                    R6 K3 [0] ; [+4]
+       18 NAMECALL                         R6 R5 K4 ["Destroy"]
+       20 CALL                             R6 1 0
+       21 FORGLOOP                         R1 2 ; [-18]
+       23 RETURN                           R0 0
+
+PROTO_7:
+        0 NAMECALL                         R1 R0 K0 ["GetChildren"]
+        2 CALL                             R1 1 3
+        3 FORGPREP                         R1
+        4 LOADK                            R8 K1 ["Model"]
+        5 NAMECALL                         R6 R5 K2 ["IsA"]
+        7 CALL                             R6 2 1
+        8 JUMPIFNOT                        R6 ; [+25]
+        9 GETUPVAL                         R6 0
+       10 MOVE                             R7 R5
+       11 CALL                             R6 1 0
+       12 NAMECALL                         R6 R5 K0 ["GetChildren"]
+       14 CALL                             R6 1 1
+       15 LENGTH                           R7 R6
+       16 JUMPIFNOTEQKN                    R7 K3 [1] ; [+17]
+       18 GETTABLEN                        R7 R6 1
+       19 LOADK                            R10 K1 ["Model"]
+       20 NAMECALL                         R8 R7 K2 ["IsA"]
+       22 CALL                             R8 2 1
+       23 JUMPIF                           R8 ; [+4]
+       24 LOADK                            R10 K4 ["BasePart"]
+       25 NAMECALL                         R8 R7 K2 ["IsA"]
+       27 CALL                             R8 2 1
+       28 JUMPIFNOT                        R8 ; [+5]
+       29 SETTABLEKS                       R0 R7 K5 ["Parent"]
+       31 NAMECALL                         R9 R5 K6 ["Destroy"]
+       33 CALL                             R9 1 0
+       34 FORGLOOP                         R1 2 ; [-31]
+       36 RETURN                           R0 0
+
+PROTO_8:
+        0 GETUPVAL                         R1 0
+        1 MOVE                             R2 R0
+        2 CALL                             R1 1 0
+        3 GETUPVAL                         R1 1
+        4 MOVE                             R2 R0
+        5 CALL                             R1 1 0
+        6 NAMECALL                         R1 R0 K0 ["GetDescendants"]
+        8 CALL                             R1 1 3
+        9 FORGPREP                         R1
+       10 GETUPVAL                         R6 2
+       11 GETTABLEKS                       R6 R6 K1 ["getInstanceNameWithoutClassification"]
+       13 GETTABLEKS                       R7 R5 K2 ["Name"]
+       15 CALL                             R6 1 1
+       16 SETTABLEKS                       R6 R5 K2 ["Name"]
+       18 FORGLOOP                         R1 2 ; [-9]
+       20 RETURN                           R0 0
+
+PROTO_9:
         0 GETTABLEKS                       R3 R0 K0 ["model"]
         2 JUMPIFNOTEQKNIL                  R3 ; [+2]
         4 LOADB                            R2 0 +1
@@ -488,7 +556,7 @@ PROTO_6:
        34 FORGLOOP                         R1 2 ; [-17]
        36 RETURN                           R0 0
 
-PROTO_7:
+PROTO_10:
         0 GETTABLEKS                       R2 R1 K0 ["model"]
         2 JUMPIFNOTEQKNIL                  R2 ; [+2]
         4 RETURN                           R0 0
@@ -527,7 +595,7 @@ PROTO_7:
        49 SETTABLEKS                       R3 R0 K2 ["Name"]
        51 RETURN                           R0 0
 
-PROTO_8:
+PROTO_11:
         0 NAMECALL                         R1 R0 K0 ["GetBoundingBox"]
         2 CALL                             R1 1 2
         3 GETIMPORT                        R5 K3 [CFrame.new]
@@ -548,7 +616,7 @@ PROTO_8:
        25 SETTABLEKS                       R5 R4 K9 ["PivotOffset"]
        27 RETURN                           R0 0
 
-PROTO_9:
+PROTO_12:
         0 LOADK                            R3 K0 ["BasePart"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 1
@@ -573,7 +641,7 @@ PROTO_9:
        28 FORGLOOP                         R1 2 ; [-13]
        30 RETURN                           R0 0
 
-PROTO_10:
+PROTO_13:
         0 GETTABLEKS                       R1 R0 K0 ["model"]
         2 JUMPIFNOTEQKNIL                  R1 ; [+4]
         4 LOADNIL                          R1
@@ -641,7 +709,7 @@ PROTO_10:
        89 CALL                             R3 1 -1
        90 RETURN                           R3 -1
 
-PROTO_11:
+PROTO_14:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K1 ["Y"]
         3 DIVK                             R2 R3 K0 [2]
@@ -683,7 +751,7 @@ PROTO_11:
        49 CALL                             R4 3 -1
        50 RETURN                           R4 -1
 
-PROTO_12:
+PROTO_15:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 GETUPVAL                         R4 1
@@ -699,7 +767,7 @@ PROTO_12:
        14 LOADB                            R2 1
        15 RETURN                           R2 1
 
-PROTO_13:
+PROTO_16:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K1 ["X"]
         3 DIVK                             R2 R3 K0 [2]
@@ -742,7 +810,7 @@ PROTO_13:
        47 CALL                             R3 1 -1
        48 RETURN                           R3 -1
 
-PROTO_14:
+PROTO_17:
         0 LOADN                            R2 1
         1 LOADN                            R0 10
         2 LOADN                            R1 1
@@ -789,7 +857,7 @@ PROTO_14:
        47 CALL                             R0 1 -1
        48 RETURN                           R0 -1
 
-PROTO_15:
+PROTO_18:
         0 GETTABLEKS                       R2 R1 K0 ["model"]
         2 JUMPIFNOTEQKNIL                  R2 ; [+2]
         4 RETURN                           R0 0
@@ -877,20 +945,31 @@ PROTO_15:
       111 CALL                             R19 0 1
       112 JUMPIFNOTEQKNIL                  R19 ; [+2]
       114 RETURN                           R0 0
-      115 GETTABLEKS                       R20 R0 K21 ["PrimaryPart"]
-      117 GETTABLEKS                       R20 R20 K22 ["CFrame"]
-      119 MOVE                             R23 R20
-      120 NAMECALL                         R21 R7 K23 ["ToObjectSpace"]
-      122 CALL                             R21 2 1
-      123 MOVE                             R24 R21
-      124 NAMECALL                         R22 R19 K24 ["ToWorldSpace"]
-      126 CALL                             R22 2 1
-      127 MOVE                             R25 R22
-      128 NAMECALL                         R23 R0 K25 ["SetPrimaryPartCFrame"]
-      130 CALL                             R23 2 0
-      131 RETURN                           R0 0
+      115 GETTABLEKS                       R21 R0 K21 ["PrimaryPart"]
+      117 JUMPIFEQKNIL                     R21 ; [+6]
+      119 GETTABLEKS                       R20 R0 K21 ["PrimaryPart"]
+      121 GETTABLEKS                       R20 R20 K22 ["CFrame"]
+      123 JUMP                             ; [+3]
+      124 NAMECALL                         R20 R0 K23 ["GetPivot"]
+      126 CALL                             R20 1 1
+      127 MOVE                             R23 R20
+      128 NAMECALL                         R21 R7 K24 ["ToObjectSpace"]
+      130 CALL                             R21 2 1
+      131 MOVE                             R24 R21
+      132 NAMECALL                         R22 R19 K25 ["ToWorldSpace"]
+      134 CALL                             R22 2 1
+      135 GETTABLEKS                       R23 R0 K21 ["PrimaryPart"]
+      137 JUMPIFEQKNIL                     R23 ; [+6]
+      139 MOVE                             R25 R22
+      140 NAMECALL                         R23 R0 K26 ["SetPrimaryPartCFrame"]
+      142 CALL                             R23 2 0
+      143 RETURN                           R0 0
+      144 MOVE                             R25 R22
+      145 NAMECALL                         R23 R0 K27 ["PivotTo"]
+      147 CALL                             R23 2 0
+      148 RETURN                           R0 0
 
-PROTO_16:
+PROTO_19:
         0 GETUPVAL                         R3 0
         1 LOADK                            R5 K0 ["AvatarCreation"]
         2 LOADK                            R6 K1 ["Avatar Creation"]
@@ -976,7 +1055,7 @@ PROTO_16:
       106 CALL                             R6 3 0
       107 RETURN                           R0 0
 
-PROTO_17:
+PROTO_20:
         0 LOADK                            R4 K0 ["Humanoid"]
         1 NAMECALL                         R2 R0 K1 ["FindFirstChild"]
         3 CALL                             R2 2 1
@@ -1001,7 +1080,7 @@ PROTO_17:
        28 FORGLOOP                         R2 2 ; [-18]
        30 RETURN                           R0 0
 
-PROTO_18:
+PROTO_21:
         0 NAMECALL                         R1 R0 K0 ["GetDescendants"]
         2 CALL                             R1 1 3
         3 FORGPREP                         R1
@@ -1048,7 +1127,7 @@ PROTO_18:
        63 FORGLOOP                         R1 2 ; [-60]
        65 RETURN                           R0 0
 
-PROTO_19:
+PROTO_22:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getAssetClassificationFromName"]
         3 GETTABLEKS                       R2 R0 K1 ["Name"]
@@ -1067,7 +1146,7 @@ PROTO_19:
        21 LOADB                            R3 1
        22 RETURN                           R3 1
 
-PROTO_20:
+PROTO_23:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["isPreSetupAutoSetupClothes"]
         3 MOVE                             R2 R0
@@ -1096,7 +1175,7 @@ PROTO_20:
        37 SETTABLEKS                       R2 R0 K2 ["Name"]
        39 RETURN                           R0 0
 
-PROTO_21:
+PROTO_24:
         0 NAMECALL                         R2 R0 K0 ["GetChildren"]
         2 CALL                             R2 1 3
         3 FORGPREP                         R2
@@ -1117,7 +1196,7 @@ PROTO_21:
        21 FORGLOOP                         R2 2 ; [-18]
        23 RETURN                           R0 0
 
-PROTO_22:
+PROTO_25:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["types"]
         3 GETTABLE                         R2 R3 R1
@@ -1151,7 +1230,7 @@ PROTO_22:
        42 CALL                             R3 2 0
        43 RETURN                           R0 0
 
-PROTO_23:
+PROTO_26:
         0 GETUPVAL                         R4 0
         1 GETTABLE                         R3 R4 R0
         2 GETUPVAL                         R5 0
@@ -1161,7 +1240,7 @@ PROTO_23:
         7 LOADB                            R2 1
         8 RETURN                           R2 1
 
-PROTO_24:
+PROTO_27:
         0 NEWTABLE                         R1 0 0
         2 NEWTABLE                         R2 0 0
         4 MOVE                             R3 R0
@@ -1200,7 +1279,7 @@ PROTO_24:
        49 FORGLOOP                         R3 2 ; [-3]
        51 RETURN                           R0 0
 
-PROTO_25:
+PROTO_28:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 NAMECALL                         R2 R2 K0 ["FindFirstChild"]
@@ -1215,7 +1294,7 @@ PROTO_25:
        14 GETTABLEKS                       R3 R2 K3 ["Color"]
        16 RETURN                           R3 1
 
-PROTO_26:
+PROTO_29:
         0 LOADK                            R3 K0 ["BodyColors"]
         1 NAMECALL                         R1 R0 K1 ["FindFirstAncestorWhichIsA"]
         3 CALL                             R1 2 1
@@ -1319,7 +1398,7 @@ PROTO_26:
       138 SETTABLEKS                       R0 R3 K21 ["Parent"]
       140 RETURN                           R0 0
 
-PROTO_27:
+PROTO_30:
         0 NAMECALL                         R1 R0 K0 ["GetChildren"]
         2 CALL                             R1 1 3
         3 FORGPREP                         R1
@@ -1337,7 +1416,7 @@ PROTO_27:
        19 FORGLOOP                         R1 2 ; [-16]
        21 RETURN                           R0 0
 
-PROTO_28:
+PROTO_31:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 2
         2 NEWTABLE                         R3 0 0
@@ -1407,7 +1486,7 @@ PROTO_28:
        90 CALL                             R5 1 0
        91 RETURN                           R0 0
 
-PROTO_29:
+PROTO_32:
         0 LOADK                            R3 K0 ["LowerTorso"]
         1 NAMECALL                         R1 R0 K1 ["FindFirstChild"]
         3 CALL                             R1 2 1
@@ -1444,7 +1523,7 @@ PROTO_29:
        47 SUB                              R5 R6 R7
        48 RETURN                           R5 1
 
-PROTO_30:
+PROTO_33:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["computeTranslationUponParent"]
         3 MOVE                             R2 R0
@@ -1470,7 +1549,7 @@ PROTO_30:
        29 FORGLOOP                         R2 2 ; [-17]
        31 RETURN                           R0 0
 
-PROTO_31:
+PROTO_34:
         0 JUMPIFNOTEQKNIL                  R0 ; [+3]
         2 LOADNIL                          R1
         3 RETURN                           R1 1
@@ -1515,7 +1594,7 @@ PROTO_31:
        58 LOADNIL                          R3
        59 RETURN                           R3 1
 
-PROTO_32:
+PROTO_35:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["LIMBS"]
         3 LOADNIL                          R3
@@ -1538,8 +1617,8 @@ PROTO_32:
        26 LOADNIL                          R2
        27 RETURN                           R2 1
 
-PROTO_33:
-        0 DUPCLOSURE                       R1 K0 [PROTO_32]
+PROTO_36:
+        0 DUPCLOSURE                       R1 K0 [PROTO_35]
         1 CAPTURE                          UPVAL U0
         2 NAMECALL                         R2 R0 K1 ["GetChildren"]
         4 CALL                             R2 1 3
@@ -1574,7 +1653,7 @@ PROTO_33:
        47 FORGLOOP                         R2 2 ; [-42]
        49 RETURN                           R0 0
 
-PROTO_34:
+PROTO_37:
         0 JUMPIFNOTEQKNIL                  R3 ; [+2]
         2 LOADB                            R8 0 +1
         3 LOADB                            R8 1
@@ -1591,202 +1670,283 @@ PROTO_34:
        19 GETIMPORT                        R7 K2 [assert]
        21 CALL                             R7 2 0
        22 GETTABLEKS                       R7 R2 K5 ["PrimaryPart"]
-       24 JUMPIFNOTEQKNIL                  R7 ; [+7]
-       26 LOADK                            R9 K6 ["BasePart"]
-       27 NAMECALL                         R7 R2 K7 ["FindFirstChildWhichIsA"]
-       29 CALL                             R7 2 1
-       30 SETTABLEKS                       R7 R2 K5 ["PrimaryPart"]
-       32 GETTABLEKS                       R9 R2 K5 ["PrimaryPart"]
-       34 JUMPIFNOTEQKNIL                  R9 ; [+2]
-       36 LOADB                            R8 0 +1
-       37 LOADB                            R8 1
-       38 FASTCALL2K                       ASSERT R8 K8 ; [+4]
-       40 LOADK                            R9 K8 ["Auto setup returned model with no primary part"]
-       41 GETIMPORT                        R7 K2 [assert]
-       43 CALL                             R7 2 0
-       44 GETUPVAL                         R7 0
-       45 LOADK                            R9 K9 ["AvatarAutoSetup"]
-       46 LOADK                            R10 K10 ["Avatar Auto Setup"]
-       47 NAMECALL                         R7 R7 K11 ["TryBeginRecording"]
-       49 CALL                             R7 3 1
-       50 NAMECALL                         R8 R2 K12 ["Clone"]
-       52 CALL                             R8 1 1
-       53 GETUPVAL                         R11 1
-       54 GETTABLEKS                       R11 R11 K13 ["ATTRIBUTE_CREATED_BY_AUTO_SETUP"]
-       56 LOADB                            R12 1
-       57 NAMECALL                         R9 R8 K14 ["SetAttribute"]
-       59 CALL                             R9 3 0
-       60 GETUPVAL                         R11 1
-       61 GETTABLEKS                       R11 R11 K15 ["ATTRIBUTE_AUTO_SETUP_INPUT_ASSET"]
-       63 MOVE                             R12 R4
-       64 NAMECALL                         R9 R8 K14 ["SetAttribute"]
-       66 CALL                             R9 3 0
-       67 GETUPVAL                         R11 1
-       68 GETTABLEKS                       R11 R11 K16 ["ATTRIBUTE_ORIGINAL_MODEL_HASH"]
-       70 MOVE                             R12 R5
-       71 NAMECALL                         R9 R8 K14 ["SetAttribute"]
-       73 CALL                             R9 3 0
-       74 GETUPVAL                         R11 1
-       75 GETTABLEKS                       R11 R11 K17 ["ATTRIBUTE_IMPORT_METHOD"]
-       77 LOADN                            R12 0
-       78 NAMECALL                         R9 R8 K14 ["SetAttribute"]
-       80 CALL                             R9 3 0
-       81 GETUPVAL                         R9 2
-       82 CALL                             R9 0 1
-       83 JUMPIFNOT                        R9 ; [+21]
-       84 JUMPIFEQKNIL                     R6 ; [+20]
-       86 GETTABLEKS                       R9 R6 K18 ["settings"]
-       88 GETTABLEKS                       R9 R9 K19 ["SetupType"]
-       90 JUMPIFNOTEQKS                    R9 K20 ["Platform"] ; [+14]
-       92 GETUPVAL                         R9 3
-       93 GETTABLEKS                       R9 R9 K21 ["isClothingOnly"]
-       95 MOVE                             R10 R6
-       96 CALL                             R9 1 1
-       97 JUMPIF                           R9 ; [+7]
-       98 GETUPVAL                         R11 1
-       99 GETTABLEKS                       R11 R11 K22 ["ATTRIBUTE_PLATFORM"]
-      101 LOADB                            R12 1
-      102 NAMECALL                         R9 R8 K14 ["SetAttribute"]
-      104 CALL                             R9 3 0
-      105 LOADNIL                          R9
-      106 JUMPIFEQKNIL                     R0 ; [+17]
-      108 GETUPVAL                         R10 2
-      109 CALL                             R10 0 1
-      110 JUMPIFNOT                        R10 ; [+6]
-      111 GETUPVAL                         R10 3
-      112 GETTABLEKS                       R10 R10 K23 ["isDevelopmentSetup"]
-      114 MOVE                             R11 R6
-      115 CALL                             R10 1 1
-      116 JUMPIF                           R10 ; [+7]
-      117 GETUPVAL                         R10 3
-      118 GETTABLEKS                       R10 R10 K24 ["computeValidScaleAsync"]
-      120 MOVE                             R11 R0
-      121 MOVE                             R12 R8
-      122 CALL                             R10 2 1
-      123 MOVE                             R9 R10
-      124 GETUPVAL                         R10 3
-      125 GETTABLEKS                       R10 R10 K25 ["translateBodyPartsToFinalCFrame"]
-      127 MOVE                             R11 R8
-      128 CALL                             R10 1 0
-      129 JUMPIFEQKNIL                     R9 ; [+8]
-      131 GETUPVAL                         R10 3
-      132 GETTABLEKS                       R10 R10 K26 ["applyLayeredClothingProportions"]
-      134 MOVE                             R11 R2
-      135 GETTABLEKS                       R12 R9 K27 ["proportions"]
-      137 CALL                             R10 2 0
-      138 GETUPVAL                         R10 3
-      139 GETTABLEKS                       R10 R10 K28 ["moveRigidToAvatarAttachmentPoints"]
-      141 MOVE                             R11 R8
-      142 CALL                             R10 1 0
-      143 GETUPVAL                         R10 3
-      144 GETTABLEKS                       R10 R10 K29 ["assignLayeredClothing"]
-      146 MOVE                             R11 R8
-      147 CALL                             R10 1 0
-      148 GETUPVAL                         R10 3
-      149 GETTABLEKS                       R10 R10 K30 ["removeExtraAttachmentParts"]
-      151 MOVE                             R11 R8
-      152 CALL                             R10 1 0
-      153 JUMPIFEQKNIL                     R9 ; [+7]
-      155 GETUPVAL                         R10 3
-      156 GETTABLEKS                       R10 R10 K31 ["applyScale"]
-      158 MOVE                             R11 R8
-      159 MOVE                             R12 R9
-      160 CALL                             R10 2 0
-      161 GETUPVAL                         R10 3
-      162 GETTABLEKS                       R10 R10 K32 ["applyAnimationsScript"]
-      164 MOVE                             R11 R8
-      165 CALL                             R10 1 0
-      166 JUMPIFEQKNIL                     R9 ; [+8]
-      168 GETUPVAL                         R10 3
-      169 GETTABLEKS                       R10 R10 K33 ["applyProportions"]
-      171 MOVE                             R11 R8
-      172 GETTABLEKS                       R12 R9 K27 ["proportions"]
-      174 CALL                             R10 2 0
-      175 GETUPVAL                         R10 3
-      176 GETTABLEKS                       R10 R10 K34 ["renameModel"]
-      178 MOVE                             R11 R8
-      179 MOVE                             R12 R3
-      180 CALL                             R10 2 0
-      181 GETUPVAL                         R10 3
-      182 GETTABLEKS                       R10 R10 K35 ["wearAccessories"]
-      184 MOVE                             R11 R8
-      185 GETTABLEKS                       R12 R3 K36 ["accessories"]
-      187 CALL                             R10 2 0
-      188 GETUPVAL                         R10 3
-      189 GETTABLEKS                       R10 R10 K37 ["ensureSurfaceAppearances"]
-      191 MOVE                             R11 R8
-      192 CALL                             R10 1 0
-      193 GETUPVAL                         R10 3
-      194 GETTABLEKS                       R10 R10 K38 ["ensureBodyColors"]
-      196 MOVE                             R11 R8
-      197 CALL                             R10 1 0
-      198 GETUPVAL                         R10 4
-      199 SETTABLEKS                       R10 R8 K39 ["Parent"]
-      201 GETUPVAL                         R10 3
-      202 GETTABLEKS                       R10 R10 K40 ["setPivotOffset"]
-      204 MOVE                             R11 R8
-      205 CALL                             R10 1 0
-      206 GETUPVAL                         R10 3
-      207 GETTABLEKS                       R10 R10 K41 ["positionInWorkspace"]
-      209 MOVE                             R11 R8
-      210 MOVE                             R12 R3
-      211 CALL                             R10 2 0
-      212 GETUPVAL                         R10 4
-      213 GETTABLEKS                       R10 R10 K42 ["CurrentCamera"]
-      215 JUMPIFEQKNIL                     R10 ; [+24]
-      217 GETUPVAL                         R11 5
-      218 GETTABLEKS                       R11 R11 K43 ["zoomIsRequired"]
-      220 MOVE                             R12 R10
-      221 MOVE                             R13 R8
-      222 CALL                             R11 2 1
-      223 JUMPIFNOT                        R11 ; [+16]
-      224 GETTABLEKS                       R12 R10 K44 ["ViewportSize"]
-      226 GETTABLEKS                       R12 R12 K45 ["X"]
-      228 GETTABLEKS                       R13 R10 K44 ["ViewportSize"]
-      230 GETTABLEKS                       R13 R13 K46 ["Y"]
-      232 DIV                              R11 R12 R13
-      233 GETUPVAL                         R12 5
-      234 GETTABLEKS                       R12 R12 K47 ["zoomToExtents"]
-      236 MOVE                             R13 R10
-      237 MOVE                             R14 R8
-      238 MOVE                             R15 R11
-      239 CALL                             R12 3 0
-      240 JUMPIFNOT                        R6 ; [+29]
-      241 GETTABLEKS                       R11 R6 K18 ["settings"]
-      243 GETTABLEKS                       R11 R11 K19 ["SetupType"]
-      245 JUMPIFEQKS                       R11 K48 ["Unspecified"] ; [+24]
-      247 GETTABLEKS                       R11 R6 K18 ["settings"]
-      249 GETTABLEKS                       R11 R11 K49 ["R15Plus"]
-      251 JUMPIFNOT                        R11 ; [+18]
-      252 GETIMPORT                        R11 K52 [Instance.new]
-      254 LOADK                            R12 K53 ["HumanoidRigDescription"]
-      255 CALL                             R11 1 1
-      256 GETUPVAL                         R12 6
-      257 GETTABLEKS                       R12 R12 K54 ["autoAll"]
-      259 MOVE                             R13 R11
-      260 MOVE                             R14 R8
-      261 GETUPVAL                         R16 7
-      262 CALL                             R16 0 1
-      263 JUMPIFNOT                        R16 ; [+2]
-      264 LOADB                            R15 1
-      265 JUMP                             ; [+1]
-      266 LOADNIL                          R15
-      267 CALL                             R12 3 0
-      268 SETTABLEKS                       R8 R11 K39 ["Parent"]
-      270 NEWTABLE                         R13 0 1
-      272 MOVE                             R14 R8
-      273 SETLIST                          R13 R14 1 [1]
-      275 NAMECALL                         R11 R1 K55 ["Set"]
-      277 CALL                             R11 2 0
-      278 JUMPIFNOT                        R7 ; [+7]
-      279 GETUPVAL                         R11 0
-      280 MOVE                             R13 R7
-      281 GETIMPORT                        R14 K59 [Enum.FinishRecordingOperation.Commit]
-      283 NAMECALL                         R11 R11 K60 ["FinishRecording"]
-      285 CALL                             R11 3 0
-      286 RETURN                           R0 0
+       24 JUMPIFNOTEQKNIL                  R7 ; [+108]
+       26 GETUPVAL                         R7 0
+       27 GETTABLEKS                       R7 R7 K6 ["isModularAutoSetup"]
+       29 MOVE                             R8 R6
+       30 CALL                             R7 1 1
+       31 JUMPIFNOT                        R7 ; [+101]
+       32 GETUPVAL                         R7 1
+       33 LOADK                            R9 K7 ["AvatarAutoSetup"]
+       34 LOADK                            R10 K8 ["Avatar Auto Setup"]
+       35 NAMECALL                         R7 R7 K9 ["TryBeginRecording"]
+       37 CALL                             R7 3 1
+       38 NAMECALL                         R8 R2 K10 ["Clone"]
+       40 CALL                             R8 1 1
+       41 GETUPVAL                         R11 2
+       42 GETTABLEKS                       R11 R11 K11 ["ATTRIBUTE_CREATED_BY_AUTO_SETUP"]
+       44 LOADB                            R12 1
+       45 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+       47 CALL                             R9 3 0
+       48 GETUPVAL                         R11 2
+       49 GETTABLEKS                       R11 R11 K13 ["ATTRIBUTE_AUTO_SETUP_INPUT_ASSET"]
+       51 MOVE                             R12 R4
+       52 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+       54 CALL                             R9 3 0
+       55 GETUPVAL                         R11 2
+       56 GETTABLEKS                       R11 R11 K14 ["ATTRIBUTE_ORIGINAL_MODEL_HASH"]
+       58 MOVE                             R12 R5
+       59 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+       61 CALL                             R9 3 0
+       62 GETUPVAL                         R11 2
+       63 GETTABLEKS                       R11 R11 K15 ["ATTRIBUTE_IMPORT_METHOD"]
+       65 LOADN                            R12 0
+       66 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+       68 CALL                             R9 3 0
+       69 GETUPVAL                         R9 3
+       70 MOVE                             R10 R8
+       71 CALL                             R9 1 0
+       72 GETUPVAL                         R9 0
+       73 GETTABLEKS                       R9 R9 K16 ["renameModel"]
+       75 MOVE                             R10 R8
+       76 MOVE                             R11 R3
+       77 CALL                             R9 2 0
+       78 GETUPVAL                         R9 4
+       79 SETTABLEKS                       R9 R8 K17 ["Parent"]
+       81 GETUPVAL                         R9 0
+       82 GETTABLEKS                       R9 R9 K18 ["positionInWorkspace"]
+       84 MOVE                             R10 R8
+       85 MOVE                             R11 R3
+       86 CALL                             R9 2 0
+       87 GETUPVAL                         R9 4
+       88 GETTABLEKS                       R9 R9 K19 ["CurrentCamera"]
+       90 JUMPIFEQKNIL                     R9 ; [+24]
+       92 GETUPVAL                         R10 5
+       93 GETTABLEKS                       R10 R10 K20 ["zoomIsRequired"]
+       95 MOVE                             R11 R9
+       96 MOVE                             R12 R8
+       97 CALL                             R10 2 1
+       98 JUMPIFNOT                        R10 ; [+16]
+       99 GETTABLEKS                       R11 R9 K21 ["ViewportSize"]
+      101 GETTABLEKS                       R11 R11 K22 ["X"]
+      103 GETTABLEKS                       R12 R9 K21 ["ViewportSize"]
+      105 GETTABLEKS                       R12 R12 K23 ["Y"]
+      107 DIV                              R10 R11 R12
+      108 GETUPVAL                         R11 5
+      109 GETTABLEKS                       R11 R11 K24 ["zoomToExtents"]
+      111 MOVE                             R12 R9
+      112 MOVE                             R13 R8
+      113 MOVE                             R14 R10
+      114 CALL                             R11 3 0
+      115 NEWTABLE                         R12 0 1
+      117 MOVE                             R13 R8
+      118 SETLIST                          R12 R13 1 [1]
+      120 NAMECALL                         R10 R1 K25 ["Set"]
+      122 CALL                             R10 2 0
+      123 JUMPIFEQKNIL                     R7 ; [+8]
+      125 GETUPVAL                         R10 1
+      126 MOVE                             R12 R7
+      127 GETIMPORT                        R13 K29 [Enum.FinishRecordingOperation.Commit]
+      129 NAMECALL                         R10 R10 K30 ["FinishRecording"]
+      131 CALL                             R10 3 0
+      132 RETURN                           R0 0
+      133 GETTABLEKS                       R7 R2 K5 ["PrimaryPart"]
+      135 JUMPIFNOTEQKNIL                  R7 ; [+7]
+      137 LOADK                            R9 K31 ["BasePart"]
+      138 NAMECALL                         R7 R2 K32 ["FindFirstChildWhichIsA"]
+      140 CALL                             R7 2 1
+      141 SETTABLEKS                       R7 R2 K5 ["PrimaryPart"]
+      143 GETTABLEKS                       R9 R2 K5 ["PrimaryPart"]
+      145 JUMPIFNOTEQKNIL                  R9 ; [+2]
+      147 LOADB                            R8 0 +1
+      148 LOADB                            R8 1
+      149 FASTCALL2K                       ASSERT R8 K33 ; [+4]
+      151 LOADK                            R9 K33 ["Auto setup returned model with no primary part"]
+      152 GETIMPORT                        R7 K2 [assert]
+      154 CALL                             R7 2 0
+      155 GETUPVAL                         R7 1
+      156 LOADK                            R9 K7 ["AvatarAutoSetup"]
+      157 LOADK                            R10 K8 ["Avatar Auto Setup"]
+      158 NAMECALL                         R7 R7 K9 ["TryBeginRecording"]
+      160 CALL                             R7 3 1
+      161 NAMECALL                         R8 R2 K10 ["Clone"]
+      163 CALL                             R8 1 1
+      164 GETUPVAL                         R11 2
+      165 GETTABLEKS                       R11 R11 K11 ["ATTRIBUTE_CREATED_BY_AUTO_SETUP"]
+      167 LOADB                            R12 1
+      168 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+      170 CALL                             R9 3 0
+      171 GETUPVAL                         R11 2
+      172 GETTABLEKS                       R11 R11 K13 ["ATTRIBUTE_AUTO_SETUP_INPUT_ASSET"]
+      174 MOVE                             R12 R4
+      175 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+      177 CALL                             R9 3 0
+      178 GETUPVAL                         R11 2
+      179 GETTABLEKS                       R11 R11 K14 ["ATTRIBUTE_ORIGINAL_MODEL_HASH"]
+      181 MOVE                             R12 R5
+      182 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+      184 CALL                             R9 3 0
+      185 GETUPVAL                         R11 2
+      186 GETTABLEKS                       R11 R11 K15 ["ATTRIBUTE_IMPORT_METHOD"]
+      188 LOADN                            R12 0
+      189 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+      191 CALL                             R9 3 0
+      192 GETUPVAL                         R9 6
+      193 CALL                             R9 0 1
+      194 JUMPIFNOT                        R9 ; [+21]
+      195 JUMPIFEQKNIL                     R6 ; [+20]
+      197 GETTABLEKS                       R9 R6 K34 ["settings"]
+      199 GETTABLEKS                       R9 R9 K35 ["SetupType"]
+      201 JUMPIFNOTEQKS                    R9 K36 ["Platform"] ; [+14]
+      203 GETUPVAL                         R9 0
+      204 GETTABLEKS                       R9 R9 K37 ["isClothingOnly"]
+      206 MOVE                             R10 R6
+      207 CALL                             R9 1 1
+      208 JUMPIF                           R9 ; [+7]
+      209 GETUPVAL                         R11 2
+      210 GETTABLEKS                       R11 R11 K38 ["ATTRIBUTE_PLATFORM"]
+      212 LOADB                            R12 1
+      213 NAMECALL                         R9 R8 K12 ["SetAttribute"]
+      215 CALL                             R9 3 0
+      216 LOADNIL                          R9
+      217 JUMPIFEQKNIL                     R0 ; [+17]
+      219 GETUPVAL                         R10 6
+      220 CALL                             R10 0 1
+      221 JUMPIFNOT                        R10 ; [+6]
+      222 GETUPVAL                         R10 0
+      223 GETTABLEKS                       R10 R10 K39 ["isDevelopmentSetup"]
+      225 MOVE                             R11 R6
+      226 CALL                             R10 1 1
+      227 JUMPIF                           R10 ; [+7]
+      228 GETUPVAL                         R10 0
+      229 GETTABLEKS                       R10 R10 K40 ["computeValidScaleAsync"]
+      231 MOVE                             R11 R0
+      232 MOVE                             R12 R8
+      233 CALL                             R10 2 1
+      234 MOVE                             R9 R10
+      235 GETUPVAL                         R10 0
+      236 GETTABLEKS                       R10 R10 K41 ["translateBodyPartsToFinalCFrame"]
+      238 MOVE                             R11 R8
+      239 CALL                             R10 1 0
+      240 JUMPIFEQKNIL                     R9 ; [+8]
+      242 GETUPVAL                         R10 0
+      243 GETTABLEKS                       R10 R10 K42 ["applyLayeredClothingProportions"]
+      245 MOVE                             R11 R2
+      246 GETTABLEKS                       R12 R9 K43 ["proportions"]
+      248 CALL                             R10 2 0
+      249 GETUPVAL                         R10 0
+      250 GETTABLEKS                       R10 R10 K44 ["moveRigidToAvatarAttachmentPoints"]
+      252 MOVE                             R11 R8
+      253 CALL                             R10 1 0
+      254 GETUPVAL                         R10 0
+      255 GETTABLEKS                       R10 R10 K45 ["assignLayeredClothing"]
+      257 MOVE                             R11 R8
+      258 CALL                             R10 1 0
+      259 GETUPVAL                         R10 0
+      260 GETTABLEKS                       R10 R10 K46 ["removeExtraAttachmentParts"]
+      262 MOVE                             R11 R8
+      263 CALL                             R10 1 0
+      264 JUMPIFEQKNIL                     R9 ; [+7]
+      266 GETUPVAL                         R10 0
+      267 GETTABLEKS                       R10 R10 K47 ["applyScale"]
+      269 MOVE                             R11 R8
+      270 MOVE                             R12 R9
+      271 CALL                             R10 2 0
+      272 GETUPVAL                         R10 0
+      273 GETTABLEKS                       R10 R10 K48 ["applyAnimationsScript"]
+      275 MOVE                             R11 R8
+      276 CALL                             R10 1 0
+      277 JUMPIFEQKNIL                     R9 ; [+8]
+      279 GETUPVAL                         R10 0
+      280 GETTABLEKS                       R10 R10 K49 ["applyProportions"]
+      282 MOVE                             R11 R8
+      283 GETTABLEKS                       R12 R9 K43 ["proportions"]
+      285 CALL                             R10 2 0
+      286 GETUPVAL                         R10 0
+      287 GETTABLEKS                       R10 R10 K16 ["renameModel"]
+      289 MOVE                             R11 R8
+      290 MOVE                             R12 R3
+      291 CALL                             R10 2 0
+      292 GETUPVAL                         R10 0
+      293 GETTABLEKS                       R10 R10 K50 ["wearAccessories"]
+      295 MOVE                             R11 R8
+      296 GETTABLEKS                       R12 R3 K51 ["accessories"]
+      298 CALL                             R10 2 0
+      299 GETUPVAL                         R10 0
+      300 GETTABLEKS                       R10 R10 K52 ["ensureSurfaceAppearances"]
+      302 MOVE                             R11 R8
+      303 CALL                             R10 1 0
+      304 GETUPVAL                         R10 0
+      305 GETTABLEKS                       R10 R10 K53 ["ensureBodyColors"]
+      307 MOVE                             R11 R8
+      308 CALL                             R10 1 0
+      309 GETUPVAL                         R10 4
+      310 SETTABLEKS                       R10 R8 K17 ["Parent"]
+      312 GETUPVAL                         R10 0
+      313 GETTABLEKS                       R10 R10 K54 ["setPivotOffset"]
+      315 MOVE                             R11 R8
+      316 CALL                             R10 1 0
+      317 GETUPVAL                         R10 0
+      318 GETTABLEKS                       R10 R10 K18 ["positionInWorkspace"]
+      320 MOVE                             R11 R8
+      321 MOVE                             R12 R3
+      322 CALL                             R10 2 0
+      323 GETUPVAL                         R10 4
+      324 GETTABLEKS                       R10 R10 K19 ["CurrentCamera"]
+      326 JUMPIFEQKNIL                     R10 ; [+24]
+      328 GETUPVAL                         R11 5
+      329 GETTABLEKS                       R11 R11 K20 ["zoomIsRequired"]
+      331 MOVE                             R12 R10
+      332 MOVE                             R13 R8
+      333 CALL                             R11 2 1
+      334 JUMPIFNOT                        R11 ; [+16]
+      335 GETTABLEKS                       R12 R10 K21 ["ViewportSize"]
+      337 GETTABLEKS                       R12 R12 K22 ["X"]
+      339 GETTABLEKS                       R13 R10 K21 ["ViewportSize"]
+      341 GETTABLEKS                       R13 R13 K23 ["Y"]
+      343 DIV                              R11 R12 R13
+      344 GETUPVAL                         R12 5
+      345 GETTABLEKS                       R12 R12 K24 ["zoomToExtents"]
+      347 MOVE                             R13 R10
+      348 MOVE                             R14 R8
+      349 MOVE                             R15 R11
+      350 CALL                             R12 3 0
+      351 JUMPIFNOT                        R6 ; [+29]
+      352 GETTABLEKS                       R11 R6 K34 ["settings"]
+      354 GETTABLEKS                       R11 R11 K35 ["SetupType"]
+      356 JUMPIFEQKS                       R11 K55 ["Unspecified"] ; [+24]
+      358 GETTABLEKS                       R11 R6 K34 ["settings"]
+      360 GETTABLEKS                       R11 R11 K56 ["R15Plus"]
+      362 JUMPIFNOT                        R11 ; [+18]
+      363 GETIMPORT                        R11 K59 [Instance.new]
+      365 LOADK                            R12 K60 ["HumanoidRigDescription"]
+      366 CALL                             R11 1 1
+      367 GETUPVAL                         R12 7
+      368 GETTABLEKS                       R12 R12 K61 ["autoAll"]
+      370 MOVE                             R13 R11
+      371 MOVE                             R14 R8
+      372 GETUPVAL                         R16 8
+      373 CALL                             R16 0 1
+      374 JUMPIFNOT                        R16 ; [+2]
+      375 LOADB                            R15 1
+      376 JUMP                             ; [+1]
+      377 LOADNIL                          R15
+      378 CALL                             R12 3 0
+      379 SETTABLEKS                       R8 R11 K17 ["Parent"]
+      381 NEWTABLE                         R13 0 1
+      383 MOVE                             R14 R8
+      384 SETLIST                          R13 R14 1 [1]
+      386 NAMECALL                         R11 R1 K25 ["Set"]
+      388 CALL                             R11 2 0
+      389 JUMPIFNOT                        R7 ; [+7]
+      390 GETUPVAL                         R11 1
+      391 MOVE                             R13 R7
+      392 GETIMPORT                        R14 K29 [Enum.FinishRecordingOperation.Commit]
+      394 NAMECALL                         R11 R11 K30 ["FinishRecording"]
+      396 CALL                             R11 3 0
+      397 RETURN                           R0 0
 
-PROTO_35:
+PROTO_38:
         0 JUMPIFNOTEQKNIL                  R2 ; [+2]
         2 LOADB                            R6 0 +1
         3 LOADB                            R6 1
@@ -1985,21 +2145,51 @@ PROTO_35:
       272 CALL                             R10 3 0
       273 RETURN                           R0 0
 
-PROTO_36:
-        0 LOADB                            R1 0
-        1 JUMPIFEQKNIL                     R0 ; [+16]
+PROTO_39:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+18]
         3 LOADB                            R1 0
-        4 GETTABLEKS                       R2 R0 K0 ["settings"]
-        6 GETTABLEKS                       R2 R2 K1 ["SetupType"]
-        8 JUMPIFEQKS                       R2 K2 ["Unspecified"] ; [+9]
-       10 GETTABLEKS                       R2 R0 K0 ["settings"]
-       12 GETTABLEKS                       R2 R2 K3 ["ClothingOnly"]
-       14 JUMPIFEQKB                       R2 TRUE ; [+2]
-       16 LOADB                            R1 0 +1
-       17 LOADB                            R1 1
-       18 RETURN                           R1 1
+        4 JUMPIFEQKNIL                     R0 ; [+16]
+        6 LOADB                            R1 0
+        7 GETTABLEKS                       R2 R0 K0 ["settings"]
+        9 GETTABLEKS                       R2 R2 K1 ["SetupType"]
+       11 JUMPIFEQKS                       R2 K2 ["Unspecified"] ; [+9]
+       13 GETTABLEKS                       R2 R0 K0 ["settings"]
+       15 GETTABLEKS                       R2 R2 K3 ["PipelineStageSelect"]
+       17 JUMPIFNOTEQKNIL                  R2 ; [+2]
+       19 LOADB                            R1 0 +1
+       20 LOADB                            R1 1
+       21 RETURN                           R1 1
 
-PROTO_37:
+PROTO_40:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+17]
+        3 JUMPIFEQKNIL                     R0 ; [+16]
+        5 GETTABLEKS                       R1 R0 K0 ["settings"]
+        7 GETTABLEKS                       R1 R1 K1 ["SetupType"]
+        9 JUMPIFEQKS                       R1 K2 ["Unspecified"] ; [+10]
+       11 GETTABLEKS                       R2 R0 K3 ["info"]
+       13 GETTABLEKS                       R2 R2 K4 ["clothingOnly"]
+       15 JUMPIFEQKB                       R2 TRUE ; [+2]
+       17 LOADB                            R1 0 +1
+       18 LOADB                            R1 1
+       19 RETURN                           R1 1
+       20 LOADB                            R1 0
+       21 JUMPIFEQKNIL                     R0 ; [+16]
+       23 LOADB                            R1 0
+       24 GETTABLEKS                       R2 R0 K0 ["settings"]
+       26 GETTABLEKS                       R2 R2 K1 ["SetupType"]
+       28 JUMPIFEQKS                       R2 K2 ["Unspecified"] ; [+9]
+       30 GETTABLEKS                       R2 R0 K0 ["settings"]
+       32 GETTABLEKS                       R2 R2 K5 ["ClothingOnly"]
+       34 JUMPIFEQKB                       R2 TRUE ; [+2]
+       36 LOADB                            R1 0 +1
+       37 LOADB                            R1 1
+       38 RETURN                           R1 1
+
+PROTO_41:
         0 LOADB                            R1 0
         1 JUMPIFEQKNIL                     R0 ; [+9]
         3 GETTABLEKS                       R2 R0 K0 ["settings"]
@@ -2009,7 +2199,7 @@ PROTO_37:
        10 LOADB                            R1 1
        11 RETURN                           R1 1
 
-PROTO_38:
+PROTO_42:
         0 GETUPVAL                         R7 0
         1 GETTABLEKS                       R7 R7 K0 ["isClothingOnly"]
         3 MOVE                             R8 R6
@@ -2072,7 +2262,7 @@ PROTO_38:
        75 CALL                             R7 7 0
        76 RETURN                           R0 0
 
-PROTO_39:
+PROTO_43:
         0 DUPTABLE                         R1 K5 [{[1] = 0, ["Layered"] = 0, ["Rigid"] = 0, ["Unselected"] = 0}]
         1 NAMECALL                         R2 R0 K6 ["GetChildren"]
         3 CALL                             R2 1 3
@@ -2093,7 +2283,7 @@ PROTO_39:
        23 FORGLOOP                         R2 2 ; [-19]
        25 RETURN                           R1 1
 
-PROTO_40:
+PROTO_44:
         0 GETIMPORT                        R1 K2 [Color3.new]
         2 LOADK                            R2 K3 [0.5]
         3 LOADK                            R3 K3 [0.5]
@@ -2123,7 +2313,7 @@ PROTO_40:
        40 SETTABLEKS                       R2 R0 K17 ["WalkAnimation"]
        42 RETURN                           R0 0
 
-PROTO_41:
+PROTO_45:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["TEMPLATE_BODY_PARTS_ASSET_IDS"]
         3 GETTABLEKS                       R1 R1 K1 ["Head"]
@@ -2150,7 +2340,7 @@ PROTO_41:
        40 SETTABLEKS                       R1 R0 K6 ["RightLeg"]
        42 RETURN                           R0 0
 
-PROTO_42:
+PROTO_46:
         0 NAMECALL                         R1 R0 K0 ["GetDescendants"]
         2 CALL                             R1 1 3
         3 FORGPREP                         R1
@@ -2163,11 +2353,11 @@ PROTO_42:
        12 FORGLOOP                         R1 2 ; [-9]
        14 RETURN                           R0 0
 
-PROTO_43:
-        0 DUPCLOSURE                       R0 K0 [PROTO_40]
-        1 DUPCLOSURE                       R1 K1 [PROTO_41]
+PROTO_47:
+        0 DUPCLOSURE                       R0 K0 [PROTO_44]
+        1 DUPCLOSURE                       R1 K1 [PROTO_45]
         2 CAPTURE                          UPVAL U0
-        3 DUPCLOSURE                       R2 K2 [PROTO_42]
+        3 DUPCLOSURE                       R2 K2 [PROTO_46]
         4 GETIMPORT                        R4 K4 [game]
         6 LOADK                            R6 K5 ["AsyncRenamesUsedInLuaApps"]
         7 NAMECALL                         R4 R4 K6 ["GetEngineFeature"]
@@ -2275,7 +2465,7 @@ PROTO_43:
       160 JUMPBACK                         ; [-20]
       161 RETURN                           R4 1
 
-PROTO_44:
+PROTO_48:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["endsWith"]
         3 GETTABLEKS                       R2 R0 K1 ["Name"]
@@ -2290,7 +2480,7 @@ PROTO_44:
        16 LOADB                            R1 1
        17 RETURN                           R1 1
 
-PROTO_45:
+PROTO_49:
         0 GETIMPORT                        R1 K2 [string.find]
         2 GETTABLEKS                       R2 R0 K3 ["Name"]
         4 LOADK                            R3 K4 ["^%*_%%a+_Att$"]
@@ -2301,7 +2491,7 @@ PROTO_45:
        11 CALL                             R1 2 -1
        12 RETURN                           R1 -1
 
-PROTO_46:
+PROTO_50:
         0 LENGTH                           R2 R0
         1 JUMPIFNOTEQKN                    R2 K0 [1] ; [+3]
         3 GETTABLEN                        R2 R0 1
@@ -2314,7 +2504,7 @@ PROTO_46:
        11 CALL                             R2 2 -1
        12 RETURN                           R2 -1
 
-PROTO_47:
+PROTO_51:
         0 GETIMPORT                        R1 K2 [string.find]
         2 MOVE                             R2 R0
         3 LOADK                            R3 K3 ["%a+_Att$"]
@@ -2333,23 +2523,23 @@ PROTO_47:
        19 CONCAT                           R3 R4 R5
        20 RETURN                           R3 1
 
-PROTO_48:
+PROTO_52:
         0 LOADK                            R3 K0 ["BasePart"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 -1
         4 RETURN                           R1 -1
 
-PROTO_49:
-        0 DUPCLOSURE                       R1 K0 [PROTO_44]
+PROTO_53:
+        0 DUPCLOSURE                       R1 K0 [PROTO_48]
         1 CAPTURE                          UPVAL U0
-        2 DUPCLOSURE                       R2 K1 [PROTO_46]
+        2 DUPCLOSURE                       R2 K1 [PROTO_50]
         3 CAPTURE                          UPVAL U1
-        4 DUPCLOSURE                       R3 K2 [PROTO_47]
+        4 DUPCLOSURE                       R3 K2 [PROTO_51]
         5 GETUPVAL                         R4 1
         6 GETTABLEKS                       R4 R4 K3 ["filter"]
         8 NAMECALL                         R5 R0 K4 ["GetDescendants"]
        10 CALL                             R5 1 1
-       11 DUPCLOSURE                       R6 K5 [PROTO_48]
+       11 DUPCLOSURE                       R6 K5 [PROTO_52]
        12 CALL                             R4 2 1
        13 NEWTABLE                         R5 0 0
        15 NEWTABLE                         R6 0 0
@@ -2589,174 +2779,192 @@ MAIN:
       234 GETIMPORT                        R28 K12 [require]
       236 GETTABLEKS                       R29 R4 K15 ["Src"]
       238 GETTABLEKS                       R29 R29 K34 ["Flags"]
-      240 GETTABLEKS                       R29 R29 K43 ["getFFlagAvatarPreviewerNestedBoneOriginalPositionFix"]
+      240 GETTABLEKS                       R29 R29 K43 ["getFFlagAvatarPreviewerModularAutoSetup"]
       242 CALL                             R28 1 1
       243 GETIMPORT                        R29 K12 [require]
       245 GETTABLEKS                       R30 R4 K15 ["Src"]
       247 GETTABLEKS                       R30 R30 K34 ["Flags"]
-      249 GETTABLEKS                       R30 R30 K44 ["getFFlagAvatarCompatibilityPreviewerFixUnitTests"]
+      249 GETTABLEKS                       R30 R30 K44 ["getFFlagAvatarPreviewerNestedBoneOriginalPositionFix"]
       251 CALL                             R29 1 1
       252 GETIMPORT                        R30 K12 [require]
       254 GETTABLEKS                       R31 R4 K15 ["Src"]
-      256 GETTABLEKS                       R31 R31 K16 ["Util"]
-      258 GETTABLEKS                       R31 R31 K45 ["getRotationInXZPlane"]
+      256 GETTABLEKS                       R31 R31 K34 ["Flags"]
+      258 GETTABLEKS                       R31 R31 K45 ["getFFlagAvatarCompatibilityPreviewerFixUnitTests"]
       260 CALL                             R30 1 1
       261 GETIMPORT                        R31 K12 [require]
       263 GETTABLEKS                       R32 R4 K15 ["Src"]
-      265 GETTABLEKS                       R32 R32 K34 ["Flags"]
-      267 GETTABLEKS                       R32 R32 K46 ["getFFlagAvatarPreviewerCreateDRDs"]
+      265 GETTABLEKS                       R32 R32 K16 ["Util"]
+      267 GETTABLEKS                       R32 R32 K46 ["getRotationInXZPlane"]
       269 CALL                             R31 1 1
       270 GETIMPORT                        R32 K12 [require]
       272 GETTABLEKS                       R33 R4 K15 ["Src"]
-      274 GETTABLEKS                       R33 R33 K19 ["Components"]
-      276 GETTABLEKS                       R33 R33 K47 ["DisambiguationMenuContext"]
-      278 GETTABLEKS                       R33 R33 K48 ["inferLoneMeshPartAssignment"]
-      280 CALL                             R32 1 1
-      281 GETIMPORT                        R33 K12 [require]
-      283 GETTABLEKS                       R34 R4 K15 ["Src"]
-      285 GETTABLEKS                       R34 R34 K16 ["Util"]
-      287 GETTABLEKS                       R34 R34 K49 ["isAvatar"]
+      274 GETTABLEKS                       R33 R33 K34 ["Flags"]
+      276 GETTABLEKS                       R33 R33 K47 ["getFFlagAvatarPreviewerCreateDRDs"]
+      278 CALL                             R32 1 1
+      279 GETIMPORT                        R33 K12 [require]
+      281 GETTABLEKS                       R34 R4 K15 ["Src"]
+      283 GETTABLEKS                       R34 R34 K19 ["Components"]
+      285 GETTABLEKS                       R34 R34 K48 ["DisambiguationMenuContext"]
+      287 GETTABLEKS                       R34 R34 K49 ["inferLoneMeshPartAssignment"]
       289 CALL                             R33 1 1
       290 GETIMPORT                        R34 K12 [require]
       292 GETTABLEKS                       R35 R4 K15 ["Src"]
-      294 GETTABLEKS                       R35 R35 K19 ["Components"]
-      296 GETTABLEKS                       R35 R35 K47 ["DisambiguationMenuContext"]
-      298 GETTABLEKS                       R35 R35 K50 ["assignLoneMeshParts"]
-      300 CALL                             R34 1 1
-      301 NEWTABLE                         R35 32 0
-      303 DUPCLOSURE                       R36 K51 [PROTO_0]
-      304 CAPTURE                          VAL R8
-      305 CAPTURE                          VAL R12
-      306 CAPTURE                          VAL R11
-      307 SETTABLEKS                       R36 R35 K52 ["computeValidScaleAsync"]
-      309 DUPCLOSURE                       R36 K53 [PROTO_1]
-      310 CAPTURE                          VAL R13
-      311 CAPTURE                          VAL R28
-      312 CAPTURE                          VAL R11
-      313 CAPTURE                          VAL R1
-      314 CAPTURE                          VAL R20
-      315 SETTABLEKS                       R36 R35 K54 ["applyScale"]
-      317 DUPCLOSURE                       R36 K55 [PROTO_4]
-      318 CAPTURE                          VAL R14
-      319 CAPTURE                          VAL R29
-      320 SETTABLEKS                       R36 R35 K56 ["applyAnimationsScript"]
-      322 DUPCLOSURE                       R36 K57 [PROTO_5]
-      323 SETTABLEKS                       R36 R35 K58 ["collapseTopLevelFolders"]
-      325 DUPCLOSURE                       R36 K59 [PROTO_6]
-      326 CAPTURE                          VAL R6
-      327 SETTABLEKS                       R36 R35 K60 ["setModelIntendedName"]
-      329 DUPCLOSURE                       R36 K61 [PROTO_7]
-      330 CAPTURE                          VAL R11
-      331 SETTABLEKS                       R36 R35 K62 ["renameModel"]
-      333 DUPCLOSURE                       R36 K63 [PROTO_8]
-      334 SETTABLEKS                       R36 R35 K64 ["setPivotOffset"]
-      336 DUPCLOSURE                       R36 K65 [PROTO_10]
-      337 CAPTURE                          VAL R9
-      338 SETTABLEKS                       R36 R35 K66 ["getTargetBoundingBox"]
-      340 DUPCLOSURE                       R36 K67 [PROTO_15]
-      341 CAPTURE                          VAL R35
-      342 CAPTURE                          VAL R30
-      343 CAPTURE                          VAL R9
-      344 CAPTURE                          VAL R3
-      345 SETTABLEKS                       R36 R35 K68 ["positionInWorkspace"]
-      347 DUPCLOSURE                       R36 K69 [PROTO_16]
-      348 CAPTURE                          VAL R0
-      349 CAPTURE                          VAL R35
-      350 CAPTURE                          VAL R3
-      351 CAPTURE                          VAL R10
-      352 CAPTURE                          VAL R25
-      353 CAPTURE                          VAL R11
-      354 CAPTURE                          VAL R21
-      355 CAPTURE                          VAL R24
-      356 CAPTURE                          VAL R5
-      357 CAPTURE                          VAL R31
-      358 CAPTURE                          VAL R22
-      359 CAPTURE                          VAL R23
-      360 CAPTURE                          VAL R18
-      361 SETTABLEKS                       R36 R35 K70 ["placeGeneratedAvatar"]
-      363 DUPCLOSURE                       R36 K71 [PROTO_17]
-      364 SETTABLEKS                       R36 R35 K72 ["wearAccessories"]
-      366 DUPCLOSURE                       R36 K73 [PROTO_18]
-      367 CAPTURE                          VAL R26
-      368 CAPTURE                          VAL R27
-      369 CAPTURE                          VAL R11
-      370 SETTABLEKS                       R36 R35 K74 ["ensureSurfaceAppearances"]
-      372 DUPCLOSURE                       R36 K75 [PROTO_19]
-      373 CAPTURE                          VAL R6
-      374 SETTABLEKS                       R36 R35 K76 ["isPreSetupAutoSetupClothes"]
-      376 DUPCLOSURE                       R36 K77 [PROTO_20]
-      377 CAPTURE                          VAL R35
-      378 CAPTURE                          VAL R6
-      379 SETTABLEKS                       R36 R35 K78 ["removePreSetupAutoSetupClothesPrefix"]
-      381 DUPCLOSURE                       R36 K79 [PROTO_21]
-      382 CAPTURE                          VAL R35
-      383 CAPTURE                          VAL R13
-      384 SETTABLEKS                       R36 R35 K80 ["applyLayeredClothingProportions"]
-      386 DUPCLOSURE                       R36 K81 [PROTO_22]
-      387 CAPTURE                          VAL R7
-      388 CAPTURE                          VAL R13
-      389 SETTABLEKS                       R36 R35 K82 ["applyProportions"]
-      391 DUPCLOSURE                       R36 K83 [PROTO_24]
-      392 SETTABLEKS                       R36 R35 K84 ["assignWrapLayerOrder"]
-      394 DUPCLOSURE                       R36 K85 [PROTO_26]
-      395 SETTABLEKS                       R36 R35 K86 ["ensureBodyColors"]
-      397 DUPCLOSURE                       R36 K87 [PROTO_27]
-      398 SETTABLEKS                       R36 R35 K88 ["removeExtraAttachmentParts"]
-      400 DUPCLOSURE                       R36 K89 [PROTO_28]
-      401 CAPTURE                          VAL R19
-      402 CAPTURE                          VAL R6
-      403 CAPTURE                          VAL R35
-      404 CAPTURE                          VAL R11
-      405 CAPTURE                          VAL R32
-      406 CAPTURE                          VAL R34
-      407 SETTABLEKS                       R36 R35 K90 ["assignLayeredClothing"]
-      409 DUPCLOSURE                       R36 K91 [PROTO_29]
-      410 SETTABLEKS                       R36 R35 K92 ["computeTranslationUponParent"]
-      412 DUPCLOSURE                       R36 K93 [PROTO_30]
-      413 CAPTURE                          VAL R35
-      414 CAPTURE                          VAL R11
-      415 SETTABLEKS                       R36 R35 K94 ["translateBodyPartsToFinalCFrame"]
-      417 DUPCLOSURE                       R36 K95 [PROTO_31]
-      418 SETTABLEKS                       R36 R35 K96 ["findProportionsFromHumanoid"]
-      420 DUPCLOSURE                       R36 K97 [PROTO_33]
+      294 GETTABLEKS                       R35 R35 K16 ["Util"]
+      296 GETTABLEKS                       R35 R35 K50 ["isAvatar"]
+      298 CALL                             R34 1 1
+      299 GETIMPORT                        R35 K12 [require]
+      301 GETTABLEKS                       R36 R4 K15 ["Src"]
+      303 GETTABLEKS                       R36 R36 K19 ["Components"]
+      305 GETTABLEKS                       R36 R36 K48 ["DisambiguationMenuContext"]
+      307 GETTABLEKS                       R36 R36 K51 ["assignLoneMeshParts"]
+      309 CALL                             R35 1 1
+      310 NEWTABLE                         R36 64 0
+      312 DUPCLOSURE                       R37 K52 [PROTO_0]
+      313 CAPTURE                          VAL R8
+      314 CAPTURE                          VAL R12
+      315 CAPTURE                          VAL R11
+      316 SETTABLEKS                       R37 R36 K53 ["computeValidScaleAsync"]
+      318 DUPCLOSURE                       R37 K54 [PROTO_1]
+      319 CAPTURE                          VAL R13
+      320 CAPTURE                          VAL R29
+      321 CAPTURE                          VAL R11
+      322 CAPTURE                          VAL R1
+      323 CAPTURE                          VAL R20
+      324 SETTABLEKS                       R37 R36 K55 ["applyScale"]
+      326 DUPCLOSURE                       R37 K56 [PROTO_4]
+      327 CAPTURE                          VAL R14
+      328 CAPTURE                          VAL R30
+      329 SETTABLEKS                       R37 R36 K57 ["applyAnimationsScript"]
+      331 DUPCLOSURE                       R37 K58 [PROTO_5]
+      332 SETTABLEKS                       R37 R36 K59 ["collapseTopLevelFolders"]
+      334 DUPCLOSURE                       R37 K60 [PROTO_6]
+      335 CAPTURE                          VAL R37
+      336 DUPCLOSURE                       R38 K61 [PROTO_7]
+      337 CAPTURE                          VAL R38
+      338 DUPCLOSURE                       R39 K62 [PROTO_8]
+      339 CAPTURE                          VAL R37
+      340 CAPTURE                          VAL R38
+      341 CAPTURE                          VAL R6
+      342 DUPCLOSURE                       R40 K63 [PROTO_9]
+      343 CAPTURE                          VAL R6
+      344 SETTABLEKS                       R40 R36 K64 ["setModelIntendedName"]
+      346 DUPCLOSURE                       R40 K65 [PROTO_10]
+      347 CAPTURE                          VAL R11
+      348 SETTABLEKS                       R40 R36 K66 ["renameModel"]
+      350 DUPCLOSURE                       R40 K67 [PROTO_11]
+      351 SETTABLEKS                       R40 R36 K68 ["setPivotOffset"]
+      353 DUPCLOSURE                       R40 K69 [PROTO_13]
+      354 CAPTURE                          VAL R9
+      355 SETTABLEKS                       R40 R36 K70 ["getTargetBoundingBox"]
+      357 DUPCLOSURE                       R40 K71 [PROTO_18]
+      358 CAPTURE                          VAL R36
+      359 CAPTURE                          VAL R31
+      360 CAPTURE                          VAL R9
+      361 CAPTURE                          VAL R3
+      362 SETTABLEKS                       R40 R36 K72 ["positionInWorkspace"]
+      364 DUPCLOSURE                       R40 K73 [PROTO_19]
+      365 CAPTURE                          VAL R0
+      366 CAPTURE                          VAL R36
+      367 CAPTURE                          VAL R3
+      368 CAPTURE                          VAL R10
+      369 CAPTURE                          VAL R25
+      370 CAPTURE                          VAL R11
+      371 CAPTURE                          VAL R21
+      372 CAPTURE                          VAL R24
+      373 CAPTURE                          VAL R5
+      374 CAPTURE                          VAL R32
+      375 CAPTURE                          VAL R22
+      376 CAPTURE                          VAL R23
+      377 CAPTURE                          VAL R18
+      378 SETTABLEKS                       R40 R36 K74 ["placeGeneratedAvatar"]
+      380 DUPCLOSURE                       R40 K75 [PROTO_20]
+      381 SETTABLEKS                       R40 R36 K76 ["wearAccessories"]
+      383 DUPCLOSURE                       R40 K77 [PROTO_21]
+      384 CAPTURE                          VAL R26
+      385 CAPTURE                          VAL R27
+      386 CAPTURE                          VAL R11
+      387 SETTABLEKS                       R40 R36 K78 ["ensureSurfaceAppearances"]
+      389 DUPCLOSURE                       R40 K79 [PROTO_22]
+      390 CAPTURE                          VAL R6
+      391 SETTABLEKS                       R40 R36 K80 ["isPreSetupAutoSetupClothes"]
+      393 DUPCLOSURE                       R40 K81 [PROTO_23]
+      394 CAPTURE                          VAL R36
+      395 CAPTURE                          VAL R6
+      396 SETTABLEKS                       R40 R36 K82 ["removePreSetupAutoSetupClothesPrefix"]
+      398 DUPCLOSURE                       R40 K83 [PROTO_24]
+      399 CAPTURE                          VAL R36
+      400 CAPTURE                          VAL R13
+      401 SETTABLEKS                       R40 R36 K84 ["applyLayeredClothingProportions"]
+      403 DUPCLOSURE                       R40 K85 [PROTO_25]
+      404 CAPTURE                          VAL R7
+      405 CAPTURE                          VAL R13
+      406 SETTABLEKS                       R40 R36 K86 ["applyProportions"]
+      408 DUPCLOSURE                       R40 K87 [PROTO_27]
+      409 SETTABLEKS                       R40 R36 K88 ["assignWrapLayerOrder"]
+      411 DUPCLOSURE                       R40 K89 [PROTO_29]
+      412 SETTABLEKS                       R40 R36 K90 ["ensureBodyColors"]
+      414 DUPCLOSURE                       R40 K91 [PROTO_30]
+      415 SETTABLEKS                       R40 R36 K92 ["removeExtraAttachmentParts"]
+      417 DUPCLOSURE                       R40 K93 [PROTO_31]
+      418 CAPTURE                          VAL R19
+      419 CAPTURE                          VAL R6
+      420 CAPTURE                          VAL R36
       421 CAPTURE                          VAL R11
-      422 CAPTURE                          VAL R6
-      423 SETTABLEKS                       R36 R35 K98 ["moveRigidToAvatarAttachmentPoints"]
-      425 DUPCLOSURE                       R36 K99 [PROTO_34]
-      426 CAPTURE                          VAL R0
-      427 CAPTURE                          VAL R11
-      428 CAPTURE                          VAL R21
-      429 CAPTURE                          VAL R35
-      430 CAPTURE                          VAL R3
-      431 CAPTURE                          VAL R10
-      432 CAPTURE                          VAL R5
-      433 CAPTURE                          VAL R31
-      434 SETTABLEKS                       R36 R35 K100 ["insertBodyAsync"]
-      436 DUPCLOSURE                       R36 K101 [PROTO_35]
-      437 CAPTURE                          VAL R0
-      438 CAPTURE                          VAL R33
-      439 CAPTURE                          VAL R35
-      440 CAPTURE                          VAL R3
-      441 CAPTURE                          VAL R11
-      442 CAPTURE                          VAL R10
-      443 CAPTURE                          VAL R6
-      444 SETTABLEKS                       R36 R35 K102 ["insertClothingAsync"]
-      446 DUPCLOSURE                       R36 K103 [PROTO_36]
-      447 SETTABLEKS                       R36 R35 K104 ["isClothingOnly"]
-      449 DUPCLOSURE                       R36 K105 [PROTO_37]
-      450 SETTABLEKS                       R36 R35 K106 ["isDevelopmentSetup"]
-      452 DUPCLOSURE                       R36 K107 [PROTO_38]
-      453 CAPTURE                          VAL R35
-      454 SETTABLEKS                       R36 R35 K108 ["insertResultAsync"]
-      456 DUPCLOSURE                       R36 K109 [PROTO_39]
-      457 CAPTURE                          VAL R6
-      458 SETTABLEKS                       R36 R35 K110 ["getClothingCategoryCounts"]
-      460 DUPCLOSURE                       R36 K111 [PROTO_43]
-      461 CAPTURE                          VAL R11
-      462 CAPTURE                          VAL R2
-      463 SETTABLEKS                       R36 R35 K112 ["createTemplateBody"]
-      465 DUPCLOSURE                       R36 K113 [PROTO_49]
-      466 CAPTURE                          VAL R15
-      467 CAPTURE                          VAL R12
-      468 SETTABLEKS                       R36 R35 K114 ["processRigidAndAttachmentMeshes"]
-      470 RETURN                           R35 1
+      422 CAPTURE                          VAL R33
+      423 CAPTURE                          VAL R35
+      424 SETTABLEKS                       R40 R36 K94 ["assignLayeredClothing"]
+      426 DUPCLOSURE                       R40 K95 [PROTO_32]
+      427 SETTABLEKS                       R40 R36 K96 ["computeTranslationUponParent"]
+      429 DUPCLOSURE                       R40 K97 [PROTO_33]
+      430 CAPTURE                          VAL R36
+      431 CAPTURE                          VAL R11
+      432 SETTABLEKS                       R40 R36 K98 ["translateBodyPartsToFinalCFrame"]
+      434 DUPCLOSURE                       R40 K99 [PROTO_34]
+      435 SETTABLEKS                       R40 R36 K100 ["findProportionsFromHumanoid"]
+      437 DUPCLOSURE                       R40 K101 [PROTO_36]
+      438 CAPTURE                          VAL R11
+      439 CAPTURE                          VAL R6
+      440 SETTABLEKS                       R40 R36 K102 ["moveRigidToAvatarAttachmentPoints"]
+      442 DUPCLOSURE                       R40 K103 [PROTO_37]
+      443 CAPTURE                          VAL R36
+      444 CAPTURE                          VAL R0
+      445 CAPTURE                          VAL R11
+      446 CAPTURE                          VAL R39
+      447 CAPTURE                          VAL R3
+      448 CAPTURE                          VAL R10
+      449 CAPTURE                          VAL R21
+      450 CAPTURE                          VAL R5
+      451 CAPTURE                          VAL R32
+      452 SETTABLEKS                       R40 R36 K104 ["insertBodyAsync"]
+      454 DUPCLOSURE                       R40 K105 [PROTO_38]
+      455 CAPTURE                          VAL R0
+      456 CAPTURE                          VAL R34
+      457 CAPTURE                          VAL R36
+      458 CAPTURE                          VAL R3
+      459 CAPTURE                          VAL R11
+      460 CAPTURE                          VAL R10
+      461 CAPTURE                          VAL R6
+      462 SETTABLEKS                       R40 R36 K106 ["insertClothingAsync"]
+      464 DUPCLOSURE                       R40 K107 [PROTO_39]
+      465 CAPTURE                          VAL R28
+      466 SETTABLEKS                       R40 R36 K108 ["isModularAutoSetup"]
+      468 DUPCLOSURE                       R40 K109 [PROTO_40]
+      469 CAPTURE                          VAL R28
+      470 SETTABLEKS                       R40 R36 K110 ["isClothingOnly"]
+      472 DUPCLOSURE                       R40 K111 [PROTO_41]
+      473 SETTABLEKS                       R40 R36 K112 ["isDevelopmentSetup"]
+      475 DUPCLOSURE                       R40 K113 [PROTO_42]
+      476 CAPTURE                          VAL R36
+      477 SETTABLEKS                       R40 R36 K114 ["insertResultAsync"]
+      479 DUPCLOSURE                       R40 K115 [PROTO_43]
+      480 CAPTURE                          VAL R6
+      481 SETTABLEKS                       R40 R36 K116 ["getClothingCategoryCounts"]
+      483 DUPCLOSURE                       R40 K117 [PROTO_47]
+      484 CAPTURE                          VAL R11
+      485 CAPTURE                          VAL R2
+      486 SETTABLEKS                       R40 R36 K118 ["createTemplateBody"]
+      488 DUPCLOSURE                       R40 K119 [PROTO_53]
+      489 CAPTURE                          VAL R15
+      490 CAPTURE                          VAL R12
+      491 SETTABLEKS                       R40 R36 K120 ["processRigidAndAttachmentMeshes"]
+      493 RETURN                           R36 1

@@ -371,15 +371,15 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Framework"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K5 [require]
        37 GETTABLEKS                       R6 R0 K11 ["Src"]
@@ -390,9 +390,9 @@ MAIN:
        46 GETTABLEKS                       R7 R7 K13 ["Util"]
        48 GETTABLEKS                       R7 R7 K14 ["getLocalizedScopeName"]
        50 CALL                             R6 1 1
-       51 GETTABLEKS                       R7 R4 K15 ["ContextServices"]
+       51 GETTABLEKS                       R7 R3 K15 ["ContextServices"]
        53 GETTABLEKS                       R8 R7 K16 ["Localization"]
-       55 GETTABLEKS                       R9 R4 K13 ["Util"]
+       55 GETTABLEKS                       R9 R3 K13 ["Util"]
        57 GETTABLEKS                       R9 R9 K17 ["LayoutOrderIterator"]
        59 GETIMPORT                        R10 K5 [require]
        61 GETIMPORT                        R11 K1 [script]
@@ -409,100 +409,100 @@ MAIN:
        81 GETTABLEKS                       R13 R0 K11 ["Src"]
        83 GETTABLEKS                       R13 R13 K23 ["Networking"]
        85 CALL                             R12 1 1
-       86 GETTABLEKS                       R13 R2 K24 ["useState"]
+       86 GETTABLEKS                       R13 R4 K24 ["useState"]
        88 GETIMPORT                        R14 K5 [require]
        90 GETTABLEKS                       R15 R0 K11 ["Src"]
-       92 GETTABLEKS                       R15 R15 K25 ["Hooks"]
-       94 GETTABLEKS                       R15 R15 K26 ["useSearchInfo"]
+       92 GETTABLEKS                       R15 R15 K25 ["Flags"]
+       94 GETTABLEKS                       R15 R15 K26 ["getFFlagAmrFlexPaneSizing"]
        96 CALL                             R14 1 1
        97 GETIMPORT                        R15 K5 [require]
        99 GETTABLEKS                       R16 R0 K11 ["Src"]
-      101 GETTABLEKS                       R16 R16 K25 ["Hooks"]
-      103 GETTABLEKS                       R16 R16 K27 ["useCurrentScope"]
+      101 GETTABLEKS                       R16 R16 K25 ["Flags"]
+      103 GETTABLEKS                       R16 R16 K27 ["getFFlagAmrUseAssetManagementNetworking"]
       105 CALL                             R15 1 1
       106 GETIMPORT                        R16 K5 [require]
       108 GETTABLEKS                       R17 R0 K11 ["Src"]
-      110 GETTABLEKS                       R17 R17 K25 ["Hooks"]
-      112 GETTABLEKS                       R17 R17 K28 ["useShowSidebar"]
+      110 GETTABLEKS                       R17 R17 K28 ["Hooks"]
+      112 GETTABLEKS                       R17 R17 K29 ["useAppSizes"]
       114 CALL                             R16 1 1
       115 GETIMPORT                        R17 K5 [require]
       117 GETTABLEKS                       R18 R0 K11 ["Src"]
-      119 GETTABLEKS                       R18 R18 K25 ["Hooks"]
-      121 GETTABLEKS                       R18 R18 K29 ["useAppSizes"]
+      119 GETTABLEKS                       R18 R18 K28 ["Hooks"]
+      121 GETTABLEKS                       R18 R18 K30 ["useCurrentScope"]
       123 CALL                             R17 1 1
       124 GETIMPORT                        R18 K5 [require]
       126 GETTABLEKS                       R19 R0 K11 ["Src"]
-      128 GETTABLEKS                       R19 R19 K25 ["Hooks"]
-      130 GETTABLEKS                       R19 R19 K30 ["usePluginSize"]
+      128 GETTABLEKS                       R19 R19 K28 ["Hooks"]
+      130 GETTABLEKS                       R19 R19 K31 ["useIsMainViewNarrowerThan"]
       132 CALL                             R18 1 1
       133 GETIMPORT                        R19 K5 [require]
       135 GETTABLEKS                       R20 R0 K11 ["Src"]
-      137 GETTABLEKS                       R20 R20 K25 ["Hooks"]
-      139 GETTABLEKS                       R20 R20 K31 ["useIsMainViewNarrowerThan"]
+      137 GETTABLEKS                       R20 R20 K28 ["Hooks"]
+      139 GETTABLEKS                       R20 R20 K32 ["useIxpValue"]
       141 CALL                             R19 1 1
       142 GETIMPORT                        R20 K5 [require]
       144 GETTABLEKS                       R21 R0 K11 ["Src"]
-      146 GETTABLEKS                       R21 R21 K25 ["Hooks"]
-      148 GETTABLEKS                       R21 R21 K32 ["useIxpValue"]
+      146 GETTABLEKS                       R21 R21 K28 ["Hooks"]
+      148 GETTABLEKS                       R21 R21 K33 ["usePluginSize"]
       150 CALL                             R20 1 1
       151 GETIMPORT                        R21 K5 [require]
       153 GETTABLEKS                       R22 R0 K11 ["Src"]
-      155 GETTABLEKS                       R22 R22 K33 ["Flags"]
-      157 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrFlexPaneSizing"]
+      155 GETTABLEKS                       R22 R22 K28 ["Hooks"]
+      157 GETTABLEKS                       R22 R22 K34 ["useSearchInfo"]
       159 CALL                             R21 1 1
       160 GETIMPORT                        R22 K5 [require]
       162 GETTABLEKS                       R23 R0 K11 ["Src"]
-      164 GETTABLEKS                       R23 R23 K33 ["Flags"]
-      166 GETTABLEKS                       R23 R23 K35 ["getFFlagAmrUseAssetManagementNetworking"]
+      164 GETTABLEKS                       R23 R23 K28 ["Hooks"]
+      166 GETTABLEKS                       R23 R23 K35 ["useShowSidebar"]
       168 CALL                             R22 1 1
       169 NEWTABLE                         R23 4 0
       171 GETTABLEKS                       R24 R5 K36 ["ScopeType"]
       173 GETTABLEKS                       R24 R24 K37 ["User"]
-      175 GETTABLEKS                       R25 R3 K38 ["Enums"]
+      175 GETTABLEKS                       R25 R2 K38 ["Enums"]
       177 GETTABLEKS                       R25 R25 K39 ["IconName"]
       179 GETTABLEKS                       R25 R25 K40 ["Person"]
       181 SETTABLE                         R25 R23 R24
       182 GETTABLEKS                       R24 R5 K36 ["ScopeType"]
       184 GETTABLEKS                       R24 R24 K41 ["Group"]
-      186 GETTABLEKS                       R25 R3 K38 ["Enums"]
+      186 GETTABLEKS                       R25 R2 K38 ["Enums"]
       188 GETTABLEKS                       R25 R25 K39 ["IconName"]
       190 GETTABLEKS                       R25 R25 K42 ["ThreePeople"]
       192 SETTABLE                         R25 R23 R24
       193 GETTABLEKS                       R24 R5 K36 ["ScopeType"]
       195 GETTABLEKS                       R24 R24 K43 ["RecentUploads"]
-      197 GETTABLEKS                       R25 R3 K38 ["Enums"]
+      197 GETTABLEKS                       R25 R2 K38 ["Enums"]
       199 GETTABLEKS                       R25 R25 K39 ["IconName"]
       201 GETTABLEKS                       R25 R25 K44 ["ClockSpinReverse"]
       203 SETTABLE                         R25 R23 R24
       204 DUPCLOSURE                       R24 K45 [PROTO_0]
       205 CAPTURE                          VAL R9
-      206 CAPTURE                          VAL R3
-      207 CAPTURE                          VAL R2
+      206 CAPTURE                          VAL R2
+      207 CAPTURE                          VAL R4
       208 DUPCLOSURE                       R25 K46 [PROTO_1]
       209 CAPTURE                          VAL R9
-      210 CAPTURE                          VAL R2
-      211 CAPTURE                          VAL R3
+      210 CAPTURE                          VAL R4
+      211 CAPTURE                          VAL R2
       212 DUPCLOSURE                       R26 K47 [PROTO_3]
       213 CAPTURE                          VAL R8
       214 CAPTURE                          VAL R9
       215 CAPTURE                          VAL R12
       216 CAPTURE                          VAL R13
-      217 CAPTURE                          VAL R15
-      218 CAPTURE                          VAL R14
-      219 CAPTURE                          VAL R16
-      220 CAPTURE                          VAL R20
+      217 CAPTURE                          VAL R17
+      218 CAPTURE                          VAL R21
+      219 CAPTURE                          VAL R22
+      220 CAPTURE                          VAL R19
       221 CAPTURE                          VAL R5
-      222 CAPTURE                          VAL R19
-      223 CAPTURE                          VAL R18
-      224 CAPTURE                          VAL R17
-      225 CAPTURE                          VAL R21
-      226 CAPTURE                          VAL R2
+      222 CAPTURE                          VAL R18
+      223 CAPTURE                          VAL R20
+      224 CAPTURE                          VAL R16
+      225 CAPTURE                          VAL R14
+      226 CAPTURE                          VAL R4
       227 CAPTURE                          VAL R11
       228 CAPTURE                          VAL R6
       229 CAPTURE                          VAL R23
-      230 CAPTURE                          VAL R3
+      230 CAPTURE                          VAL R2
       231 CAPTURE                          VAL R24
-      232 CAPTURE                          VAL R22
+      232 CAPTURE                          VAL R15
       233 CAPTURE                          VAL R1
       234 CAPTURE                          VAL R25
       235 CAPTURE                          VAL R10

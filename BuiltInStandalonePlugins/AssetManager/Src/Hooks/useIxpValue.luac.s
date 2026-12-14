@@ -66,15 +66,15 @@ MAIN:
        16 GETTABLEKS                       R3 R1 K9 ["useEffect"]
        18 GETIMPORT                        R4 K5 [require]
        20 GETTABLEKS                       R5 R0 K10 ["Src"]
-       22 GETTABLEKS                       R5 R5 K11 ["Types"]
-       24 CALL                             R4 1 1
-       25 GETIMPORT                        R5 K5 [require]
-       27 GETTABLEKS                       R6 R0 K10 ["Src"]
-       29 GETTABLEKS                       R6 R6 K12 ["Controllers"]
-       31 GETTABLEKS                       R6 R6 K13 ["IxpController"]
+       22 GETTABLEKS                       R5 R5 K11 ["Controllers"]
+       24 GETTABLEKS                       R5 R5 K12 ["IxpController"]
+       26 CALL                             R4 1 1
+       27 GETIMPORT                        R5 K5 [require]
+       29 GETTABLEKS                       R6 R0 K10 ["Src"]
+       31 GETTABLEKS                       R6 R6 K13 ["Types"]
        33 CALL                             R5 1 1
        34 DUPCLOSURE                       R6 K14 [PROTO_3]
-       35 CAPTURE                          VAL R5
+       35 CAPTURE                          VAL R4
        36 CAPTURE                          VAL R2
        37 CAPTURE                          VAL R3
        38 RETURN                           R6 1

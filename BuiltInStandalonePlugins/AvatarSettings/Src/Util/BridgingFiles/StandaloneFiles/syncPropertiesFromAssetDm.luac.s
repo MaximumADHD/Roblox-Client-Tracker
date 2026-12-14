@@ -75,8 +75,8 @@ PROTO_2:
        31 GETTABLEKS                       R5 R1 K11 ["AppearanceMode"]
        33 LOADB                            R6 1
        34 CALL                             R4 2 0
-       35 GETTABLEKS                       R4 R3 K12 ["bodyAppearanceCustomPartsFace"]
-       37 GETTABLEKS                       R5 R1 K13 ["CustomFace"]
+       35 GETTABLEKS                       R4 R3 K12 ["bodyAppearanceCustomPartsHead"]
+       37 GETTABLEKS                       R5 R1 K13 ["CustomHead"]
        39 GETUPVAL                         R6 0
        40 CALL                             R6 0 1
        41 JUMPIFNOT                        R6 ; [+11]
@@ -97,8 +97,8 @@ PROTO_2:
        65 GETTABLEKS                       R7 R5 K16 ["Enabled"]
        67 LOADB                            R8 1
        68 CALL                             R6 2 0
-       69 GETTABLEKS                       R4 R3 K19 ["bodyAppearanceCustomPartsHead"]
-       71 GETTABLEKS                       R5 R1 K20 ["CustomHead"]
+       69 GETTABLEKS                       R4 R3 K19 ["bodyAppearanceCustomPartsMood"]
+       71 GETTABLEKS                       R5 R1 K20 ["CustomMood"]
        73 GETUPVAL                         R6 0
        74 CALL                             R6 0 1
        75 JUMPIFNOT                        R6 ; [+11]
@@ -119,8 +119,8 @@ PROTO_2:
        99 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       101 LOADB                            R8 1
       102 CALL                             R6 2 0
-      103 GETTABLEKS                       R4 R3 K21 ["bodyAppearanceCustomPartsMood"]
-      105 GETTABLEKS                       R5 R1 K22 ["CustomMood"]
+      103 GETTABLEKS                       R4 R3 K21 ["bodyAppearanceCustomPartsEyebrow"]
+      105 GETTABLEKS                       R5 R1 K22 ["CustomEyebrow"]
       107 GETUPVAL                         R6 0
       108 CALL                             R6 0 1
       109 JUMPIFNOT                        R6 ; [+11]
@@ -141,8 +141,8 @@ PROTO_2:
       133 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       135 LOADB                            R8 1
       136 CALL                             R6 2 0
-      137 GETTABLEKS                       R4 R3 K23 ["bodyAppearanceCustomPartsEyebrow"]
-      139 GETTABLEKS                       R5 R1 K24 ["CustomEyebrow"]
+      137 GETTABLEKS                       R4 R3 K23 ["bodyAppearanceCustomPartsEyelash"]
+      139 GETTABLEKS                       R5 R1 K24 ["CustomEyelash"]
       141 GETUPVAL                         R6 0
       142 CALL                             R6 0 1
       143 JUMPIFNOT                        R6 ; [+11]
@@ -163,8 +163,8 @@ PROTO_2:
       167 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       169 LOADB                            R8 1
       170 CALL                             R6 2 0
-      171 GETTABLEKS                       R4 R3 K25 ["bodyAppearanceCustomPartsEyelash"]
-      173 GETTABLEKS                       R5 R1 K26 ["CustomEyelash"]
+      171 GETTABLEKS                       R4 R3 K25 ["bodyAppearanceCustomPartsTorso"]
+      173 GETTABLEKS                       R5 R1 K26 ["CustomTorso"]
       175 GETUPVAL                         R6 0
       176 CALL                             R6 0 1
       177 JUMPIFNOT                        R6 ; [+11]
@@ -185,8 +185,8 @@ PROTO_2:
       201 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       203 LOADB                            R8 1
       204 CALL                             R6 2 0
-      205 GETTABLEKS                       R4 R3 K27 ["bodyAppearanceCustomPartsTorso"]
-      207 GETTABLEKS                       R5 R1 K28 ["CustomTorso"]
+      205 GETTABLEKS                       R4 R3 K27 ["bodyAppearanceCustomPartsLeftArm"]
+      207 GETTABLEKS                       R5 R1 K28 ["CustomLeftArm"]
       209 GETUPVAL                         R6 0
       210 CALL                             R6 0 1
       211 JUMPIFNOT                        R6 ; [+11]
@@ -207,8 +207,8 @@ PROTO_2:
       235 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       237 LOADB                            R8 1
       238 CALL                             R6 2 0
-      239 GETTABLEKS                       R4 R3 K29 ["bodyAppearanceCustomPartsLeftArm"]
-      241 GETTABLEKS                       R5 R1 K30 ["CustomLeftArm"]
+      239 GETTABLEKS                       R4 R3 K29 ["bodyAppearanceCustomPartsRightArm"]
+      241 GETTABLEKS                       R5 R1 K30 ["CustomRightArm"]
       243 GETUPVAL                         R6 0
       244 CALL                             R6 0 1
       245 JUMPIFNOT                        R6 ; [+11]
@@ -229,8 +229,8 @@ PROTO_2:
       269 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       271 LOADB                            R8 1
       272 CALL                             R6 2 0
-      273 GETTABLEKS                       R4 R3 K31 ["bodyAppearanceCustomPartsRightArm"]
-      275 GETTABLEKS                       R5 R1 K32 ["CustomRightArm"]
+      273 GETTABLEKS                       R4 R3 K31 ["bodyAppearanceCustomPartsLeftLeg"]
+      275 GETTABLEKS                       R5 R1 K32 ["CustomLeftLeg"]
       277 GETUPVAL                         R6 0
       278 CALL                             R6 0 1
       279 JUMPIFNOT                        R6 ; [+11]
@@ -251,8 +251,8 @@ PROTO_2:
       303 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       305 LOADB                            R8 1
       306 CALL                             R6 2 0
-      307 GETTABLEKS                       R4 R3 K33 ["bodyAppearanceCustomPartsLeftLeg"]
-      309 GETTABLEKS                       R5 R1 K34 ["CustomLeftLeg"]
+      307 GETTABLEKS                       R4 R3 K33 ["bodyAppearanceCustomPartsRightLeg"]
+      309 GETTABLEKS                       R5 R1 K34 ["CustomRightLeg"]
       311 GETUPVAL                         R6 0
       312 CALL                             R6 0 1
       313 JUMPIFNOT                        R6 ; [+11]
@@ -273,59 +273,37 @@ PROTO_2:
       337 GETTABLEKS                       R7 R5 K16 ["Enabled"]
       339 LOADB                            R8 1
       340 CALL                             R6 2 0
-      341 GETTABLEKS                       R4 R3 K35 ["bodyAppearanceCustomPartsRightLeg"]
-      343 GETTABLEKS                       R5 R1 K36 ["CustomRightLeg"]
-      345 GETUPVAL                         R6 0
-      346 CALL                             R6 0 1
-      347 JUMPIFNOT                        R6 ; [+11]
-      348 GETTABLEKS                       R6 R4 K14 ["syncFromAssetDm"]
-      350 JUMPIFNOT                        R6 ; [+8]
-      351 GETTABLEKS                       R6 R4 K14 ["syncFromAssetDm"]
-      353 GETTABLEKS                       R7 R5 K15 ["AssetId"]
-      355 GETTABLEKS                       R8 R5 K16 ["Enabled"]
-      357 CALL                             R6 2 0
-      358 JUMP                             ; [+16]
-      359 GETTABLEKS                       R6 R4 K17 ["assetId"]
-      361 GETTABLEKS                       R6 R6 K6 ["set"]
-      363 GETTABLEKS                       R7 R5 K15 ["AssetId"]
-      365 LOADB                            R8 1
-      366 CALL                             R6 2 0
-      367 GETTABLEKS                       R6 R4 K18 ["enabled"]
-      369 GETTABLEKS                       R6 R6 K6 ["set"]
-      371 GETTABLEKS                       R7 R5 K16 ["Enabled"]
-      373 LOADB                            R8 1
-      374 CALL                             R6 2 0
-      375 GETTABLEKS                       R4 R3 K37 ["bodyBuildSetting"]
-      377 GETTABLEKS                       R4 R4 K6 ["set"]
-      379 GETTABLEKS                       R5 R1 K38 ["BuildMode"]
-      381 LOADB                            R6 1
-      382 CALL                             R4 2 0
-      383 GETTABLEKS                       R4 R3 K39 ["bodyBuildCustomHeight"]
-      385 GETTABLEKS                       R4 R4 K6 ["set"]
-      387 GETTABLEKS                       R5 R1 K40 ["CustomHeightScale"]
-      389 LOADB                            R6 1
-      390 CALL                             R4 2 0
-      391 GETTABLEKS                       R4 R3 K41 ["bodyBuildCustomWidth"]
-      393 GETTABLEKS                       R4 R4 K6 ["set"]
-      395 GETTABLEKS                       R5 R1 K42 ["CustomWidthScale"]
-      397 LOADB                            R6 1
-      398 CALL                             R4 2 0
-      399 GETTABLEKS                       R4 R3 K43 ["bodyBuildCustomHead"]
-      401 GETTABLEKS                       R4 R4 K6 ["set"]
-      403 GETTABLEKS                       R5 R1 K44 ["CustomHeadScale"]
-      405 LOADB                            R6 1
-      406 CALL                             R4 2 0
-      407 GETTABLEKS                       R4 R3 K45 ["bodyBuildCustomBodyType"]
-      409 GETTABLEKS                       R4 R4 K6 ["set"]
-      411 GETTABLEKS                       R5 R1 K46 ["CustomBodyTypeScale"]
-      413 LOADB                            R6 1
-      414 CALL                             R4 2 0
-      415 GETTABLEKS                       R4 R3 K47 ["bodyBuildCustomProportions"]
-      417 GETTABLEKS                       R4 R4 K6 ["set"]
-      419 GETTABLEKS                       R5 R1 K48 ["CustomProportionsScale"]
-      421 LOADB                            R6 1
-      422 CALL                             R4 2 0
-      423 RETURN                           R0 0
+      341 GETTABLEKS                       R4 R3 K35 ["bodyBuildSetting"]
+      343 GETTABLEKS                       R4 R4 K6 ["set"]
+      345 GETTABLEKS                       R5 R1 K36 ["BuildMode"]
+      347 LOADB                            R6 1
+      348 CALL                             R4 2 0
+      349 GETTABLEKS                       R4 R3 K37 ["bodyBuildCustomHeight"]
+      351 GETTABLEKS                       R4 R4 K6 ["set"]
+      353 GETTABLEKS                       R5 R1 K38 ["CustomHeightScale"]
+      355 LOADB                            R6 1
+      356 CALL                             R4 2 0
+      357 GETTABLEKS                       R4 R3 K39 ["bodyBuildCustomWidth"]
+      359 GETTABLEKS                       R4 R4 K6 ["set"]
+      361 GETTABLEKS                       R5 R1 K40 ["CustomWidthScale"]
+      363 LOADB                            R6 1
+      364 CALL                             R4 2 0
+      365 GETTABLEKS                       R4 R3 K41 ["bodyBuildCustomHead"]
+      367 GETTABLEKS                       R4 R4 K6 ["set"]
+      369 GETTABLEKS                       R5 R1 K42 ["CustomHeadScale"]
+      371 LOADB                            R6 1
+      372 CALL                             R4 2 0
+      373 GETTABLEKS                       R4 R3 K43 ["bodyBuildCustomBodyType"]
+      375 GETTABLEKS                       R4 R4 K6 ["set"]
+      377 GETTABLEKS                       R5 R1 K44 ["CustomBodyTypeScale"]
+      379 LOADB                            R6 1
+      380 CALL                             R4 2 0
+      381 GETTABLEKS                       R4 R3 K45 ["bodyBuildCustomProportions"]
+      383 GETTABLEKS                       R4 R4 K6 ["set"]
+      385 GETTABLEKS                       R5 R1 K46 ["CustomProportionsScale"]
+      387 LOADB                            R6 1
+      388 CALL                             R4 2 0
+      389 RETURN                           R0 0
 
 PROTO_3:
         0 GETTABLEKS                       R2 R0 K0 ["settings"]
@@ -345,57 +323,52 @@ PROTO_3:
        23 GETTABLEKS                       R5 R1 K9 ["HitAndTouchDetectionMode"]
        25 LOADB                            R6 1
        26 CALL                             R4 2 0
-       27 GETTABLEKS                       R4 R3 K10 ["collisionMethodSetting"]
+       27 GETTABLEKS                       R4 R3 K10 ["collisionSizeSetting"]
        29 GETTABLEKS                       R4 R4 K6 ["set"]
-       31 GETTABLEKS                       R5 R1 K11 ["AvatarSettingsLegacyCollisionMode"]
+       31 GETTABLEKS                       R5 R1 K11 ["SingleColliderSize"]
        33 LOADB                            R6 1
        34 CALL                             R4 2 0
-       35 GETTABLEKS                       R4 R3 K12 ["collisionSizeSetting"]
-       37 GETTABLEKS                       R4 R4 K6 ["set"]
-       39 GETTABLEKS                       R5 R1 K13 ["SingleColliderSize"]
-       41 LOADB                            R6 1
-       42 CALL                             R4 2 0
-       43 GETUPVAL                         R4 0
-       44 CALL                             R4 0 1
-       45 JUMPIFNOT                        R4 ; [+25]
-       46 GETTABLEKS                       R5 R3 K14 ["collisionBodyPartsCollidableOnDeathSetting"]
-       48 FASTCALL2K                       ASSERT R5 K15 ; [+4]
-       50 LOADK                            R6 K15 ["Expected body parts collidable on death setting"]
-       51 GETIMPORT                        R4 K3 [assert]
-       53 CALL                             R4 2 1
-       54 GETTABLEKS                       R5 R1 K16 ["BodyPartsCollidableOnDeath"]
-       56 JUMPIFNOTEQKNIL                  R5 ; [+2]
-       58 LOADB                            R7 0 +1
-       59 LOADB                            R7 1
-       60 FASTCALL2K                       ASSERT R7 K17 ; [+4]
-       62 LOADK                            R8 K17 ["Expected body parts collidable on death property"]
-       63 GETIMPORT                        R6 K3 [assert]
-       65 CALL                             R6 2 0
-       66 GETTABLEKS                       R6 R4 K6 ["set"]
-       68 MOVE                             R7 R5
-       69 LOADB                            R8 1
-       70 CALL                             R6 2 0
-       71 GETUPVAL                         R4 1
-       72 CALL                             R4 0 1
-       73 JUMPIFNOT                        R4 ; [+25]
-       74 GETTABLEKS                       R5 R3 K18 ["collisionHitboxSizeSetting"]
-       76 FASTCALL2K                       ASSERT R5 K19 ; [+4]
-       78 LOADK                            R6 K19 ["Expected hitbox size setting"]
-       79 GETIMPORT                        R4 K3 [assert]
-       81 CALL                             R4 2 1
-       82 GETTABLEKS                       R5 R1 K20 ["HitboxSize"]
-       84 JUMPIFNOTEQKNIL                  R5 ; [+2]
-       86 LOADB                            R7 0 +1
-       87 LOADB                            R7 1
-       88 FASTCALL2K                       ASSERT R7 K21 ; [+4]
-       90 LOADK                            R8 K21 ["Expected hitbox size property"]
-       91 GETIMPORT                        R6 K3 [assert]
-       93 CALL                             R6 2 0
-       94 GETTABLEKS                       R6 R4 K6 ["set"]
-       96 MOVE                             R7 R5
-       97 LOADB                            R8 1
-       98 CALL                             R6 2 0
-       99 RETURN                           R0 0
+       35 GETUPVAL                         R4 0
+       36 CALL                             R4 0 1
+       37 JUMPIFNOT                        R4 ; [+25]
+       38 GETTABLEKS                       R5 R3 K12 ["collisionBodyPartsCollidableOnDeathSetting"]
+       40 FASTCALL2K                       ASSERT R5 K13 ; [+4]
+       42 LOADK                            R6 K13 ["Expected body parts collidable on death setting"]
+       43 GETIMPORT                        R4 K3 [assert]
+       45 CALL                             R4 2 1
+       46 GETTABLEKS                       R5 R1 K14 ["BodyPartsCollidableOnDeath"]
+       48 JUMPIFNOTEQKNIL                  R5 ; [+2]
+       50 LOADB                            R7 0 +1
+       51 LOADB                            R7 1
+       52 FASTCALL2K                       ASSERT R7 K15 ; [+4]
+       54 LOADK                            R8 K15 ["Expected body parts collidable on death property"]
+       55 GETIMPORT                        R6 K3 [assert]
+       57 CALL                             R6 2 0
+       58 GETTABLEKS                       R6 R4 K6 ["set"]
+       60 MOVE                             R7 R5
+       61 LOADB                            R8 1
+       62 CALL                             R6 2 0
+       63 GETUPVAL                         R4 1
+       64 CALL                             R4 0 1
+       65 JUMPIFNOT                        R4 ; [+25]
+       66 GETTABLEKS                       R5 R3 K16 ["collisionHitboxSizeSetting"]
+       68 FASTCALL2K                       ASSERT R5 K17 ; [+4]
+       70 LOADK                            R6 K17 ["Expected hitbox size setting"]
+       71 GETIMPORT                        R4 K3 [assert]
+       73 CALL                             R4 2 1
+       74 GETTABLEKS                       R5 R1 K18 ["HitboxSize"]
+       76 JUMPIFNOTEQKNIL                  R5 ; [+2]
+       78 LOADB                            R7 0 +1
+       79 LOADB                            R7 1
+       80 FASTCALL2K                       ASSERT R7 K19 ; [+4]
+       82 LOADK                            R8 K19 ["Expected hitbox size property"]
+       83 GETIMPORT                        R6 K3 [assert]
+       85 CALL                             R6 2 0
+       86 GETTABLEKS                       R6 R4 K6 ["set"]
+       88 MOVE                             R7 R5
+       89 LOADB                            R8 1
+       90 CALL                             R6 2 0
+       91 RETURN                           R0 0
 
 PROTO_4:
         0 GETTABLEKS                       R2 R0 K0 ["settings"]
@@ -547,8 +520,8 @@ PROTO_4:
       227 GETTABLEKS                       R7 R5 K14 ["Enabled"]
       229 LOADB                            R8 1
       230 CALL                             R6 2 0
-      231 GETTABLEKS                       R4 R3 K27 ["animationClipsIdleAlt2Setting"]
-      233 GETTABLEKS                       R5 R1 K28 ["CustomIdleAlt2Animation"]
+      231 GETTABLEKS                       R4 R3 K27 ["animationClipsSwimSetting"]
+      233 GETTABLEKS                       R5 R1 K28 ["CustomSwimAnimation"]
       235 GETUPVAL                         R6 0
       236 CALL                             R6 0 1
       237 JUMPIFNOT                        R6 ; [+11]
@@ -569,8 +542,8 @@ PROTO_4:
       261 GETTABLEKS                       R7 R5 K14 ["Enabled"]
       263 LOADB                            R8 1
       264 CALL                             R6 2 0
-      265 GETTABLEKS                       R4 R3 K29 ["animationClipsSwimSetting"]
-      267 GETTABLEKS                       R5 R1 K30 ["CustomSwimAnimation"]
+      265 GETTABLEKS                       R4 R3 K29 ["animationClipsSwimIdleSetting"]
+      267 GETTABLEKS                       R5 R1 K30 ["CustomSwimIdleAnimation"]
       269 GETUPVAL                         R6 0
       270 CALL                             R6 0 1
       271 JUMPIFNOT                        R6 ; [+11]
@@ -591,8 +564,8 @@ PROTO_4:
       295 GETTABLEKS                       R7 R5 K14 ["Enabled"]
       297 LOADB                            R8 1
       298 CALL                             R6 2 0
-      299 GETTABLEKS                       R4 R3 K31 ["animationClipsSwimIdleSetting"]
-      301 GETTABLEKS                       R5 R1 K32 ["CustomSwimIdleAnimation"]
+      299 GETTABLEKS                       R4 R3 K31 ["animationClipsClimbSetting"]
+      301 GETTABLEKS                       R5 R1 K32 ["CustomClimbAnimation"]
       303 GETUPVAL                         R6 0
       304 CALL                             R6 0 1
       305 JUMPIFNOT                        R6 ; [+11]
@@ -602,7 +575,7 @@ PROTO_4:
       311 GETTABLEKS                       R7 R5 K13 ["AssetId"]
       313 GETTABLEKS                       R8 R5 K14 ["Enabled"]
       315 CALL                             R6 2 0
-      316 JUMP                             ; [+16]
+      316 RETURN                           R0 0
       317 GETTABLEKS                       R6 R4 K15 ["assetId"]
       319 GETTABLEKS                       R6 R6 K6 ["set"]
       321 GETTABLEKS                       R7 R5 K13 ["AssetId"]
@@ -613,29 +586,7 @@ PROTO_4:
       329 GETTABLEKS                       R7 R5 K14 ["Enabled"]
       331 LOADB                            R8 1
       332 CALL                             R6 2 0
-      333 GETTABLEKS                       R4 R3 K33 ["animationClipsClimbSetting"]
-      335 GETTABLEKS                       R5 R1 K34 ["CustomClimbAnimation"]
-      337 GETUPVAL                         R6 0
-      338 CALL                             R6 0 1
-      339 JUMPIFNOT                        R6 ; [+11]
-      340 GETTABLEKS                       R6 R4 K12 ["syncFromAssetDm"]
-      342 JUMPIFNOT                        R6 ; [+8]
-      343 GETTABLEKS                       R6 R4 K12 ["syncFromAssetDm"]
-      345 GETTABLEKS                       R7 R5 K13 ["AssetId"]
-      347 GETTABLEKS                       R8 R5 K14 ["Enabled"]
-      349 CALL                             R6 2 0
-      350 RETURN                           R0 0
-      351 GETTABLEKS                       R6 R4 K15 ["assetId"]
-      353 GETTABLEKS                       R6 R6 K6 ["set"]
-      355 GETTABLEKS                       R7 R5 K13 ["AssetId"]
-      357 LOADB                            R8 1
-      358 CALL                             R6 2 0
-      359 GETTABLEKS                       R6 R4 K16 ["enabled"]
-      361 GETTABLEKS                       R6 R6 K6 ["set"]
-      363 GETTABLEKS                       R7 R5 K14 ["Enabled"]
-      365 LOADB                            R8 1
-      366 CALL                             R6 2 0
-      367 RETURN                           R0 0
+      333 RETURN                           R0 0
 
 PROTO_5:
         0 GETTABLEKS                       R2 R0 K0 ["settings"]

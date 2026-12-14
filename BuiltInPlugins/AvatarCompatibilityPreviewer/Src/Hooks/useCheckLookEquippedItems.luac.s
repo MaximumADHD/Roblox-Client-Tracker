@@ -51,25 +51,20 @@ PROTO_0:
 
 PROTO_1:
         0 GETUPVAL                         R0 0
-        1 CALL                             R0 0 1
-        2 JUMPIF                           R0 ; [+2]
-        3 LOADNIL                          R0
-        4 RETURN                           R0 1
-        5 GETUPVAL                         R0 1
-        6 GETTABLEKS                       R0 R0 K0 ["useContext"]
-        8 GETUPVAL                         R1 2
-        9 CALL                             R0 1 1
-       10 GETTABLEKS                       R1 R0 K1 ["equippedItems"]
-       12 GETUPVAL                         R2 1
-       13 GETTABLEKS                       R2 R2 K2 ["useMemo"]
-       15 NEWCLOSURE                       R3 P0
-       16 CAPTURE                          VAL R1
-       17 CAPTURE                          UPVAL U3
-       18 NEWTABLE                         R4 0 1
-       20 MOVE                             R5 R1
-       21 SETLIST                          R4 R5 1 [1]
-       23 CALL                             R2 2 -1
-       24 RETURN                           R2 -1
+        1 GETTABLEKS                       R0 R0 K0 ["useContext"]
+        3 GETUPVAL                         R1 1
+        4 CALL                             R0 1 1
+        5 GETTABLEKS                       R1 R0 K1 ["equippedItems"]
+        7 GETUPVAL                         R2 0
+        8 GETTABLEKS                       R2 R2 K2 ["useMemo"]
+       10 NEWCLOSURE                       R3 P0
+       11 CAPTURE                          VAL R1
+       12 CAPTURE                          UPVAL U2
+       13 NEWTABLE                         R4 0 1
+       15 MOVE                             R5 R1
+       16 SETLIST                          R4 R5 1 [1]
+       18 CALL                             R2 2 -1
+       19 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -95,14 +90,8 @@ MAIN:
        34 GETTABLEKS                       R5 R5 K9 ["Util"]
        36 GETTABLEKS                       R5 R5 K12 ["EquipmentStateContext"]
        38 CALL                             R4 1 1
-       39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K8 ["Src"]
-       43 GETTABLEKS                       R6 R6 K13 ["Flags"]
-       45 GETTABLEKS                       R6 R6 K14 ["getFFlagAvatarPreviewerLookComposer"]
-       47 CALL                             R5 1 1
-       48 DUPCLOSURE                       R6 K15 [PROTO_1]
-       49 CAPTURE                          VAL R5
-       50 CAPTURE                          VAL R1
-       51 CAPTURE                          VAL R4
-       52 CAPTURE                          VAL R2
-       53 RETURN                           R6 1
+       39 DUPCLOSURE                       R5 K13 [PROTO_1]
+       40 CAPTURE                          VAL R1
+       41 CAPTURE                          VAL R4
+       42 CAPTURE                          VAL R2
+       43 RETURN                           R5 1

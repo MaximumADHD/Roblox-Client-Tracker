@@ -612,6 +612,63 @@ PROTO_26:
 
 PROTO_27:
         0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["setEnabledAsync"]
+        3 GETUPVAL                         R1 1
+        4 GETUPVAL                         R2 2
+        5 CALL                             R0 2 1
+        6 GETUPVAL                         R1 2
+        7 JUMPIFNOT                        R1 ; [+12]
+        8 JUMPIF                           R0 ; [+11]
+        9 GETUPVAL                         R1 3
+       10 JUMPIFNOT                        R1 ; [+8]
+       11 GETUPVAL                         R1 3
+       12 GETTABLEKS                       R1 R1 K1 ["publish"]
+       14 GETUPVAL                         R2 0
+       15 GETTABLEKS                       R2 R2 K2 ["isEnabled"]
+       17 CALL                             R2 0 -1
+       18 CALL                             R1 -1 0
+       19 RETURN                           R0 0
+       20 GETUPVAL                         R1 2
+       21 JUMPIF                           R1 ; [+30]
+       22 GETUPVAL                         R2 4
+       23 GETTABLEKS                       R2 R2 K3 ["uninstallAsync"]
+       25 GETUPVAL                         R3 1
+       26 FASTPCALL                        pcall 2 ; [+2]
+       27 GETIMPORT                        R1 K5 [pcall]
+       29 CALL                             R1 2 2
+       30 JUMPIF                           R1 ; [+21]
+       31 LOADK                            R3 K6 ["Failed to remove MCP capture hooks: %*"]
+       32 FASTCALL1                        TOSTRING R2 ; [+3]
+       33 MOVE                             R6 R2
+       34 GETIMPORT                        R5 K8 [tostring]
+       36 CALL                             R5 1 1
+       37 NAMECALL                         R3 R3 K9 ["format"]
+       39 CALL                             R3 2 1
+       40 GETUPVAL                         R4 5
+       41 GETTABLEKS                       R4 R4 K10 ["FFlagDebugAssistantMcpCaptureLogging"]
+       43 JUMPIFNOT                        R4 ; [+8]
+       44 GETIMPORT                        R4 K12 [warn]
+       46 LOADK                            R5 K13 ["[McpCaptureController] %*"]
+       47 MOVE                             R7 R3
+       48 NAMECALL                         R5 R5 K9 ["format"]
+       50 CALL                             R5 2 1
+       51 CALL                             R4 1 0
+       52 RETURN                           R0 0
+
+PROTO_28:
+        0 GETIMPORT                        R1 K2 [task.spawn]
+        2 NEWCLOSURE                       R2 P0
+        3 CAPTURE                          UPVAL U0
+        4 CAPTURE                          UPVAL U1
+        5 CAPTURE                          VAL R0
+        6 CAPTURE                          UPVAL U2
+        7 CAPTURE                          UPVAL U3
+        8 CAPTURE                          UPVAL U4
+        9 CALL                             R1 1 0
+       10 RETURN                           R0 0
+
+PROTO_29:
+        0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["setupInstructionsObservable"]
         3 NAMECALL                         R0 R0 K1 ["get"]
         5 CALL                             R0 1 1
@@ -622,7 +679,7 @@ PROTO_27:
        13 RETURN                           R1 1
        14 RETURN                           R0 1
 
-PROTO_28:
+PROTO_30:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["serverStateObservable"]
         3 NAMECALL                         R1 R1 K1 ["get"]
@@ -632,7 +689,7 @@ PROTO_28:
         9 LOADB                            R0 1
        10 RETURN                           R0 1
 
-PROTO_29:
+PROTO_31:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getStatusAsync"]
         3 GETUPVAL                         R2 1
@@ -653,7 +710,7 @@ PROTO_29:
        21 LOADB                            R2 0
        22 RETURN                           R2 1
 
-PROTO_30:
+PROTO_32:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["findStudioServerNamesAsync"]
         3 GETUPVAL                         R3 1
@@ -670,7 +727,7 @@ PROTO_30:
        15 NOT                              R3 R4
        16 RETURN                           R3 1
 
-PROTO_31:
+PROTO_33:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["installAsync"]
         3 GETUPVAL                         R1 1
@@ -729,7 +786,7 @@ PROTO_31:
        69 SETUPVAL                         R2 5
        70 RETURN                           R0 0
 
-PROTO_32:
+PROTO_34:
         0 GETUPVAL                         R1 0
         1 JUMPIF                           R1 ; [+2]
         2 GETUPVAL                         R1 1
@@ -848,7 +905,7 @@ PROTO_32:
       140 CALL                             R6 1 0
       141 RETURN                           R0 0
 
-PROTO_33:
+PROTO_35:
         0 DUPTABLE                         R1 K2 [{"enabled", "changed"}]
         1 GETUPVAL                         R3 0
         2 NOT                              R2 R3
@@ -892,7 +949,7 @@ PROTO_33:
        49 CALL                             R6 1 0
        50 RETURN                           R0 0
 
-PROTO_34:
+PROTO_36:
         0 DUPTABLE                         R0 K3 [{[1], ["changed"] = }]
         1 GETUPVAL                         R2 0
         2 NOT                              R1 R2
@@ -940,7 +997,7 @@ PROTO_34:
        54 CALL                             R0 2 0
        55 RETURN                           R0 0
 
-PROTO_35:
+PROTO_37:
         0 FASTCALL1                        TYPEOF R0 ; [+3]
         1 MOVE                             R2 R0
         2 GETIMPORT                        R1 K1 [typeof]
@@ -960,7 +1017,7 @@ PROTO_35:
        24 CALL                             R1 3 0
        25 RETURN                           R0 0
 
-PROTO_36:
+PROTO_38:
         0 GETTABLEKS                       R1 R0 K0 ["callId"]
         2 JUMPIFNOT                        R1 ; [+5]
         3 GETUPVAL                         R2 0
@@ -1006,7 +1063,7 @@ PROTO_36:
        50 CALL                             R9 1 0
        51 RETURN                           R0 0
 
-PROTO_37:
+PROTO_39:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["isEnabled"]
         3 CALL                             R1 0 1
@@ -1022,7 +1079,7 @@ PROTO_37:
        14 CALL                             R2 1 0
        15 RETURN                           R0 0
 
-PROTO_38:
+PROTO_40:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["isEnabled"]
         3 CALL                             R1 0 1
@@ -1071,7 +1128,7 @@ PROTO_38:
        64 CALL                             R2 2 0
        65 RETURN                           R0 0
 
-PROTO_39:
+PROTO_41:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
         2 GETUPVAL                         R2 1
@@ -1097,7 +1154,7 @@ PROTO_39:
        26 CALL                             R0 0 0
        27 RETURN                           R0 0
 
-PROTO_40:
+PROTO_42:
         0 JUMPIFNOT                        R0 ; [+5]
         1 GETIMPORT                        R1 K2 [task.spawn]
         3 GETUPVAL                         R2 0
@@ -1110,45 +1167,51 @@ PROTO_40:
        10 GETUPVAL                         R1 3
        11 GETTABLEKS                       R1 R1 K3 ["clear"]
        13 CALL                             R1 0 0
-       14 DUPTABLE                         R1 K7 [{["enabled"], ["changed"] = }]
-       15 GETUPVAL                         R3 4
-       16 NOT                              R2 R3
-       17 JUMPIFNOT                        R2 ; [+4]
-       18 GETUPVAL                         R2 5
-       19 GETTABLEKS                       R2 R2 K8 ["isEnabled"]
-       21 CALL                             R2 0 1
-       22 SETTABLEKS                       R2 R1 K4 ["enabled"]
-       24 GETUPVAL                         R2 6
-       25 JUMPIF                           R2 ; [+1]
-       26 RETURN                           R0 0
-       27 LOADK                            R5 K9 ["notifications/roblox/captureState"]
-       28 NEWCLOSURE                       R4 P0
-       29 CAPTURE                          VAL R2
-       30 CAPTURE                          VAL R5
-       31 CAPTURE                          VAL R1
-       32 FASTPCALL                        pcall 1 ; [+2]
-       33 GETIMPORT                        R3 K11 [pcall]
-       35 CALL                             R3 1 2
-       36 JUMPIF                           R3 ; [+21]
-       37 LOADK                            R5 K12 ["Failed to send notifications/roblox/captureState: %*"]
-       38 FASTCALL1                        TOSTRING R4 ; [+3]
-       39 MOVE                             R8 R4
-       40 GETIMPORT                        R7 K14 [tostring]
-       42 CALL                             R7 1 1
-       43 NAMECALL                         R5 R5 K15 ["format"]
-       45 CALL                             R5 2 1
-       46 GETUPVAL                         R6 7
-       47 GETTABLEKS                       R6 R6 K16 ["FFlagDebugAssistantMcpCaptureLogging"]
-       49 JUMPIFNOT                        R6 ; [+8]
-       50 GETIMPORT                        R6 K18 [warn]
-       52 LOADK                            R7 K19 ["[McpCaptureController] %*"]
-       53 MOVE                             R9 R5
-       54 NAMECALL                         R7 R7 K15 ["format"]
-       56 CALL                             R7 2 1
-       57 CALL                             R6 1 0
-       58 RETURN                           R0 0
+       14 GETUPVAL                         R1 4
+       15 JUMPIFNOT                        R1 ; [+5]
+       16 GETUPVAL                         R1 4
+       17 GETTABLEKS                       R1 R1 K4 ["publish"]
+       19 MOVE                             R2 R0
+       20 CALL                             R1 1 0
+       21 DUPTABLE                         R1 K8 [{["enabled"], ["changed"] = }]
+       22 GETUPVAL                         R3 5
+       23 NOT                              R2 R3
+       24 JUMPIFNOT                        R2 ; [+4]
+       25 GETUPVAL                         R2 6
+       26 GETTABLEKS                       R2 R2 K9 ["isEnabled"]
+       28 CALL                             R2 0 1
+       29 SETTABLEKS                       R2 R1 K5 ["enabled"]
+       31 GETUPVAL                         R2 7
+       32 JUMPIF                           R2 ; [+1]
+       33 RETURN                           R0 0
+       34 LOADK                            R5 K10 ["notifications/roblox/captureState"]
+       35 NEWCLOSURE                       R4 P0
+       36 CAPTURE                          VAL R2
+       37 CAPTURE                          VAL R5
+       38 CAPTURE                          VAL R1
+       39 FASTPCALL                        pcall 1 ; [+2]
+       40 GETIMPORT                        R3 K12 [pcall]
+       42 CALL                             R3 1 2
+       43 JUMPIF                           R3 ; [+21]
+       44 LOADK                            R5 K13 ["Failed to send notifications/roblox/captureState: %*"]
+       45 FASTCALL1                        TOSTRING R4 ; [+3]
+       46 MOVE                             R8 R4
+       47 GETIMPORT                        R7 K15 [tostring]
+       49 CALL                             R7 1 1
+       50 NAMECALL                         R5 R5 K16 ["format"]
+       52 CALL                             R5 2 1
+       53 GETUPVAL                         R6 8
+       54 GETTABLEKS                       R6 R6 K17 ["FFlagDebugAssistantMcpCaptureLogging"]
+       56 JUMPIFNOT                        R6 ; [+8]
+       57 GETIMPORT                        R6 K19 [warn]
+       59 LOADK                            R7 K20 ["[McpCaptureController] %*"]
+       60 MOVE                             R9 R5
+       61 NAMECALL                         R7 R7 K16 ["format"]
+       63 CALL                             R7 2 1
+       64 CALL                             R6 1 0
+       65 RETURN                           R0 0
 
-PROTO_41:
+PROTO_43:
         0 DUPTABLE                         R0 K3 [{[1], ["changed"] = True}]
         1 GETUPVAL                         R2 0
         2 NOT                              R1 R2
@@ -1187,13 +1250,13 @@ PROTO_41:
        43 CALL                             R5 1 0
        44 RETURN                           R0 0
 
-PROTO_42:
+PROTO_44:
         0 GETIMPORT                        R0 K2 [task.spawn]
         2 GETUPVAL                         R1 0
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_43:
+PROTO_45:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["serverStateObservable"]
         3 NAMECALL                         R1 R1 K1 ["get"]
@@ -1207,7 +1270,7 @@ PROTO_43:
        14 CALL                             R0 1 0
        15 RETURN                           R0 0
 
-PROTO_44:
+PROTO_46:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["readSavedAsync"]
         3 GETUPVAL                         R1 1
@@ -1233,134 +1296,149 @@ PROTO_44:
        27 GETTABLEKS                       R2 R2 K3 ["loadAsync"]
        29 GETUPVAL                         R3 1
        30 CALL                             R2 1 2
-       31 JUMPIFNOT                        R3 ; [+6]
-       32 JUMPIF                           R2 ; [+5]
-       33 GETUPVAL                         R4 4
-       34 GETTABLEKS                       R4 R4 K4 ["cleanUpIfInstalledAsync"]
-       36 GETUPVAL                         R5 1
-       37 CALL                             R4 1 0
-       38 DUPTABLE                         R4 K8 [{["enabled"], ["changed"] = }]
-       39 GETUPVAL                         R6 3
-       40 NOT                              R5 R6
-       41 JUMPIFNOT                        R5 ; [+4]
-       42 GETUPVAL                         R5 0
-       43 GETTABLEKS                       R5 R5 K9 ["isEnabled"]
-       45 CALL                             R5 0 1
-       46 SETTABLEKS                       R5 R4 K5 ["enabled"]
-       48 GETUPVAL                         R5 5
-       49 JUMPIF                           R5 ; [+1]
-       50 JUMP                             ; [+31]
-       51 LOADK                            R8 K10 ["notifications/roblox/captureState"]
-       52 NEWCLOSURE                       R7 P0
-       53 CAPTURE                          VAL R5
-       54 CAPTURE                          VAL R8
-       55 CAPTURE                          VAL R4
-       56 FASTPCALL                        pcall 1 ; [+2]
-       57 GETIMPORT                        R6 K12 [pcall]
-       59 CALL                             R6 1 2
-       60 JUMPIF                           R6 ; [+21]
-       61 LOADK                            R8 K13 ["Failed to send notifications/roblox/captureState: %*"]
-       62 FASTCALL1                        TOSTRING R7 ; [+3]
-       63 MOVE                             R11 R7
-       64 GETIMPORT                        R10 K15 [tostring]
-       66 CALL                             R10 1 1
-       67 NAMECALL                         R8 R8 K16 ["format"]
-       69 CALL                             R8 2 1
-       70 GETUPVAL                         R9 6
-       71 GETTABLEKS                       R9 R9 K17 ["FFlagDebugAssistantMcpCaptureLogging"]
-       73 JUMPIFNOT                        R9 ; [+8]
-       74 GETIMPORT                        R9 K19 [warn]
-       76 LOADK                            R10 K20 ["[McpCaptureController] %*"]
-       77 MOVE                             R12 R8
-       78 NAMECALL                         R10 R10 K16 ["format"]
-       80 CALL                             R10 2 1
-       81 CALL                             R9 1 0
-       82 GETUPVAL                         R5 7
-       83 GETUPVAL                         R6 0
-       84 GETTABLEKS                       R6 R6 K21 ["enabledObservable"]
-       86 NEWCLOSURE                       R8 P1
-       87 CAPTURE                          UPVAL U8
-       88 CAPTURE                          UPVAL U9
-       89 CAPTURE                          UPVAL U10
-       90 CAPTURE                          UPVAL U11
-       91 CAPTURE                          UPVAL U3
-       92 CAPTURE                          UPVAL U0
-       93 CAPTURE                          UPVAL U5
-       94 CAPTURE                          UPVAL U6
-       95 NAMECALL                         R6 R6 K22 ["connect"]
-       97 CALL                             R6 2 -1
-       98 FASTCALL                         TABLE_INSERT ; [+2]
-       99 GETIMPORT                        R4 K25 [table.insert]
-      101 CALL                             R4 -1 0
-      102 GETUPVAL                         R5 7
-      103 GETUPVAL                         R6 0
-      104 GETTABLEKS                       R6 R6 K26 ["changedHere"]
-      106 NEWCLOSURE                       R8 P2
-      107 CAPTURE                          UPVAL U3
-      108 CAPTURE                          UPVAL U0
-      109 CAPTURE                          UPVAL U5
-      110 CAPTURE                          UPVAL U6
-      111 NAMECALL                         R6 R6 K27 ["Connect"]
-      113 CALL                             R6 2 -1
-      114 FASTCALL                         TABLE_INSERT ; [+2]
-      115 GETIMPORT                        R4 K25 [table.insert]
-      117 CALL                             R4 -1 0
-      118 GETUPVAL                         R5 7
-      119 GETUPVAL                         R6 2
-      120 GETTABLEKS                       R6 R6 K28 ["setupInstructionsObservable"]
-      122 NEWCLOSURE                       R8 P3
-      123 CAPTURE                          UPVAL U8
-      124 LOADB                            R9 1
-      125 NAMECALL                         R6 R6 K22 ["connect"]
-      127 CALL                             R6 3 -1
-      128 FASTCALL                         TABLE_INSERT ; [+2]
-      129 GETIMPORT                        R4 K25 [table.insert]
-      131 CALL                             R4 -1 0
-      132 GETUPVAL                         R5 7
-      133 GETUPVAL                         R6 2
-      134 GETTABLEKS                       R6 R6 K29 ["serverStateObservable"]
-      136 NEWCLOSURE                       R8 P4
-      137 CAPTURE                          UPVAL U2
-      138 CAPTURE                          UPVAL U8
-      139 NAMECALL                         R6 R6 K22 ["connect"]
-      141 CALL                             R6 2 -1
-      142 FASTCALL                         TABLE_INSERT ; [+2]
-      143 GETIMPORT                        R4 K25 [table.insert]
-      145 CALL                             R4 -1 0
-      146 GETUPVAL                         R4 3
-      147 JUMPIF                           R4 ; [+34]
-      148 GETIMPORT                        R4 K32 [task.wait]
-      150 GETUPVAL                         R5 12
-      151 CALL                             R4 1 0
-      152 GETUPVAL                         R4 3
-      153 JUMPIF                           R4 ; [+27]
-      154 GETUPVAL                         R5 13
-      155 CALL                             R5 0 1
-      156 GETUPVAL                         R6 14
-      157 SUB                              R4 R5 R6
-      158 LOADN                            R5 600
-      159 JUMPIFNOTLE                      R5 R4 ; [+7]
-      161 GETUPVAL                         R4 13
-      162 CALL                             R4 0 1
-      163 SETUPVAL                         R4 14
-      164 GETUPVAL                         R4 8
-      165 LOADB                            R5 1
-      166 CALL                             R4 1 0
-      167 GETUPVAL                         R4 0
-      168 GETTABLEKS                       R4 R4 K9 ["isEnabled"]
-      170 CALL                             R4 0 1
-      171 JUMPIFNOT                        R4 ; [+5]
-      172 GETUPVAL                         R4 11
-      173 GETTABLEKS                       R4 R4 K33 ["flushExpired"]
-      175 CALL                             R4 0 0
-      176 JUMP                             ; [+4]
-      177 GETUPVAL                         R4 11
-      178 GETTABLEKS                       R4 R4 K34 ["clear"]
-      180 CALL                             R4 0 0
-      181 JUMPBACK                         ; [-36]
-      182 RETURN                           R0 0
+       31 GETUPVAL                         R4 3
+       32 JUMPIFNOT                        R4 ; [+1]
+       33 RETURN                           R0 0
+       34 JUMPIFNOT                        R3 ; [+6]
+       35 JUMPIF                           R2 ; [+5]
+       36 GETUPVAL                         R4 4
+       37 GETTABLEKS                       R4 R4 K4 ["cleanUpIfInstalledAsync"]
+       39 GETUPVAL                         R5 1
+       40 CALL                             R4 1 0
+       41 GETUPVAL                         R4 3
+       42 JUMPIFNOT                        R4 ; [+1]
+       43 RETURN                           R0 0
+       44 DUPTABLE                         R4 K8 [{["enabled"], ["changed"] = }]
+       45 GETUPVAL                         R6 3
+       46 NOT                              R5 R6
+       47 JUMPIFNOT                        R5 ; [+4]
+       48 GETUPVAL                         R5 0
+       49 GETTABLEKS                       R5 R5 K9 ["isEnabled"]
+       51 CALL                             R5 0 1
+       52 SETTABLEKS                       R5 R4 K5 ["enabled"]
+       54 GETUPVAL                         R5 5
+       55 JUMPIF                           R5 ; [+1]
+       56 JUMP                             ; [+31]
+       57 LOADK                            R8 K10 ["notifications/roblox/captureState"]
+       58 NEWCLOSURE                       R7 P0
+       59 CAPTURE                          VAL R5
+       60 CAPTURE                          VAL R8
+       61 CAPTURE                          VAL R4
+       62 FASTPCALL                        pcall 1 ; [+2]
+       63 GETIMPORT                        R6 K12 [pcall]
+       65 CALL                             R6 1 2
+       66 JUMPIF                           R6 ; [+21]
+       67 LOADK                            R8 K13 ["Failed to send notifications/roblox/captureState: %*"]
+       68 FASTCALL1                        TOSTRING R7 ; [+3]
+       69 MOVE                             R11 R7
+       70 GETIMPORT                        R10 K15 [tostring]
+       72 CALL                             R10 1 1
+       73 NAMECALL                         R8 R8 K16 ["format"]
+       75 CALL                             R8 2 1
+       76 GETUPVAL                         R9 6
+       77 GETTABLEKS                       R9 R9 K17 ["FFlagDebugAssistantMcpCaptureLogging"]
+       79 JUMPIFNOT                        R9 ; [+8]
+       80 GETIMPORT                        R9 K19 [warn]
+       82 LOADK                            R10 K20 ["[McpCaptureController] %*"]
+       83 MOVE                             R12 R8
+       84 NAMECALL                         R10 R10 K16 ["format"]
+       86 CALL                             R10 2 1
+       87 CALL                             R9 1 0
+       88 GETUPVAL                         R4 7
+       89 JUMPIFNOT                        R4 ; [+8]
+       90 GETUPVAL                         R4 7
+       91 GETTABLEKS                       R4 R4 K21 ["publish"]
+       93 GETUPVAL                         R5 0
+       94 GETTABLEKS                       R5 R5 K9 ["isEnabled"]
+       96 CALL                             R5 0 -1
+       97 CALL                             R4 -1 0
+       98 GETUPVAL                         R5 8
+       99 GETUPVAL                         R6 0
+      100 GETTABLEKS                       R6 R6 K22 ["enabledObservable"]
+      102 NEWCLOSURE                       R8 P1
+      103 CAPTURE                          UPVAL U9
+      104 CAPTURE                          UPVAL U10
+      105 CAPTURE                          UPVAL U11
+      106 CAPTURE                          UPVAL U12
+      107 CAPTURE                          UPVAL U7
+      108 CAPTURE                          UPVAL U3
+      109 CAPTURE                          UPVAL U0
+      110 CAPTURE                          UPVAL U5
+      111 CAPTURE                          UPVAL U6
+      112 NAMECALL                         R6 R6 K23 ["connect"]
+      114 CALL                             R6 2 -1
+      115 FASTCALL                         TABLE_INSERT ; [+2]
+      116 GETIMPORT                        R4 K26 [table.insert]
+      118 CALL                             R4 -1 0
+      119 GETUPVAL                         R5 8
+      120 GETUPVAL                         R6 0
+      121 GETTABLEKS                       R6 R6 K27 ["changedHere"]
+      123 NEWCLOSURE                       R8 P2
+      124 CAPTURE                          UPVAL U3
+      125 CAPTURE                          UPVAL U0
+      126 CAPTURE                          UPVAL U5
+      127 CAPTURE                          UPVAL U6
+      128 NAMECALL                         R6 R6 K28 ["Connect"]
+      130 CALL                             R6 2 -1
+      131 FASTCALL                         TABLE_INSERT ; [+2]
+      132 GETIMPORT                        R4 K26 [table.insert]
+      134 CALL                             R4 -1 0
+      135 GETUPVAL                         R5 8
+      136 GETUPVAL                         R6 2
+      137 GETTABLEKS                       R6 R6 K29 ["setupInstructionsObservable"]
+      139 NEWCLOSURE                       R8 P3
+      140 CAPTURE                          UPVAL U9
+      141 LOADB                            R9 1
+      142 NAMECALL                         R6 R6 K23 ["connect"]
+      144 CALL                             R6 3 -1
+      145 FASTCALL                         TABLE_INSERT ; [+2]
+      146 GETIMPORT                        R4 K26 [table.insert]
+      148 CALL                             R4 -1 0
+      149 GETUPVAL                         R5 8
+      150 GETUPVAL                         R6 2
+      151 GETTABLEKS                       R6 R6 K30 ["serverStateObservable"]
+      153 NEWCLOSURE                       R8 P4
+      154 CAPTURE                          UPVAL U2
+      155 CAPTURE                          UPVAL U9
+      156 NAMECALL                         R6 R6 K23 ["connect"]
+      158 CALL                             R6 2 -1
+      159 FASTCALL                         TABLE_INSERT ; [+2]
+      160 GETIMPORT                        R4 K26 [table.insert]
+      162 CALL                             R4 -1 0
+      163 GETUPVAL                         R4 3
+      164 JUMPIF                           R4 ; [+34]
+      165 GETIMPORT                        R4 K33 [task.wait]
+      167 GETUPVAL                         R5 13
+      168 CALL                             R4 1 0
+      169 GETUPVAL                         R4 3
+      170 JUMPIF                           R4 ; [+27]
+      171 GETUPVAL                         R5 14
+      172 CALL                             R5 0 1
+      173 GETUPVAL                         R6 15
+      174 SUB                              R4 R5 R6
+      175 LOADN                            R5 600
+      176 JUMPIFNOTLE                      R5 R4 ; [+7]
+      178 GETUPVAL                         R4 14
+      179 CALL                             R4 0 1
+      180 SETUPVAL                         R4 15
+      181 GETUPVAL                         R4 9
+      182 LOADB                            R5 1
+      183 CALL                             R4 1 0
+      184 GETUPVAL                         R4 0
+      185 GETTABLEKS                       R4 R4 K9 ["isEnabled"]
+      187 CALL                             R4 0 1
+      188 JUMPIFNOT                        R4 ; [+5]
+      189 GETUPVAL                         R4 12
+      190 GETTABLEKS                       R4 R4 K34 ["flushExpired"]
+      192 CALL                             R4 0 0
+      193 JUMP                             ; [+4]
+      194 GETUPVAL                         R4 12
+      195 GETTABLEKS                       R4 R4 K35 ["clear"]
+      197 CALL                             R4 0 0
+      198 JUMPBACK                         ; [-36]
+      199 RETURN                           R0 0
 
-PROTO_45:
+PROTO_47:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+2]
         2 GETUPVAL                         R0 1
@@ -1397,11 +1475,12 @@ PROTO_45:
        39 CAPTURE                          UPVAL U20
        40 CAPTURE                          UPVAL U21
        41 CAPTURE                          UPVAL U22
-       42 CALL                             R0 1 1
-       43 SETUPVAL                         R0 0
-       44 RETURN                           R0 0
+       42 CAPTURE                          UPVAL U23
+       43 CALL                             R0 1 1
+       44 SETUPVAL                         R0 0
+       45 RETURN                           R0 0
 
-PROTO_46:
+PROTO_48:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+46]
         2 LOADB                            R0 1
@@ -1443,35 +1522,40 @@ PROTO_46:
        46 CALL                             R6 2 1
        47 CALL                             R5 1 0
        48 GETUPVAL                         R0 4
-       49 GETUPVAL                         R1 5
-       50 LOADNIL                          R2
-       51 SETTABLE                         R2 R0 R1
-       52 GETUPVAL                         R0 6
-       53 LOADNIL                          R1
-       54 LOADNIL                          R2
-       55 FORGPREP                         R0
-       56 NAMECALL                         R5 R4 K16 ["Disconnect"]
-       58 CALL                             R5 1 0
-       59 FORGLOOP                         R0 2 ; [-4]
-       61 GETIMPORT                        R0 K19 [table.clear]
-       63 GETUPVAL                         R1 6
-       64 CALL                             R0 1 0
-       65 GETUPVAL                         R0 7
-       66 JUMPIFNOT                        R0 ; [+13]
-       67 GETIMPORT                        R0 K22 [coroutine.running]
-       69 CALL                             R0 0 1
-       70 GETUPVAL                         R1 7
-       71 JUMPIFEQ                         R0 R1 ; [+8]
-       73 GETIMPORT                        R1 K25 [task.cancel]
-       75 GETUPVAL                         R2 7
-       76 FASTPCALL                        pcall 2 ; [+2]
-       77 GETIMPORT                        R0 K7 [pcall]
-       79 CALL                             R0 2 0
-       80 LOADNIL                          R0
-       81 SETUPVAL                         R0 7
-       82 RETURN                           R0 0
+       49 JUMPIFNOT                        R0 ; [+4]
+       50 GETUPVAL                         R0 4
+       51 GETTABLEKS                       R0 R0 K16 ["destroy"]
+       53 CALL                             R0 0 0
+       54 GETUPVAL                         R0 5
+       55 GETUPVAL                         R1 6
+       56 LOADNIL                          R2
+       57 SETTABLE                         R2 R0 R1
+       58 GETUPVAL                         R0 7
+       59 LOADNIL                          R1
+       60 LOADNIL                          R2
+       61 FORGPREP                         R0
+       62 NAMECALL                         R5 R4 K17 ["Disconnect"]
+       64 CALL                             R5 1 0
+       65 FORGLOOP                         R0 2 ; [-4]
+       67 GETIMPORT                        R0 K20 [table.clear]
+       69 GETUPVAL                         R1 7
+       70 CALL                             R0 1 0
+       71 GETUPVAL                         R0 8
+       72 JUMPIFNOT                        R0 ; [+13]
+       73 GETIMPORT                        R0 K23 [coroutine.running]
+       75 CALL                             R0 0 1
+       76 GETUPVAL                         R1 8
+       77 JUMPIFEQ                         R0 R1 ; [+8]
+       79 GETIMPORT                        R1 K26 [task.cancel]
+       81 GETUPVAL                         R2 8
+       82 FASTPCALL                        pcall 2 ; [+2]
+       83 GETIMPORT                        R0 K7 [pcall]
+       85 CALL                             R0 2 0
+       86 LOADNIL                          R0
+       87 SETUPVAL                         R0 8
+       88 RETURN                           R0 0
 
-PROTO_47:
+PROTO_49:
         0 GETTABLEKS                       R1 R0 K0 ["environment"]
         2 JUMPIF                           R1 ; [+4]
         3 GETUPVAL                         R1 0
@@ -1503,108 +1587,131 @@ PROTO_47:
        38 LOADNIL                          R11
        39 LOADNIL                          R12
        40 NEWTABLE                         R13 0 0
-       42 NEWCLOSURE                       R14 P1
-       43 CAPTURE                          VAL R0
-       44 NEWCLOSURE                       R15 P2
-       45 CAPTURE                          VAL R0
-       46 NEWCLOSURE                       R16 P3
-       47 CAPTURE                          UPVAL U4
-       48 CAPTURE                          VAL R1
-       49 NEWCLOSURE                       R17 P4
-       50 CAPTURE                          UPVAL U4
-       51 CAPTURE                          VAL R1
-       52 CAPTURE                          UPVAL U5
-       53 CAPTURE                          REF R12
-       54 NEWCLOSURE                       R18 P5
-       55 CAPTURE                          REF R9
-       56 CAPTURE                          REF R10
-       57 CAPTURE                          UPVAL U6
-       58 CAPTURE                          VAL R0
-       59 CAPTURE                          UPVAL U4
-       60 CAPTURE                          REF R11
-       61 CAPTURE                          VAL R1
-       62 CAPTURE                          UPVAL U5
-       63 CAPTURE                          REF R12
-       64 CAPTURE                          UPVAL U2
-       65 NEWCLOSURE                       R19 P6
-       66 CAPTURE                          REF R9
-       67 CAPTURE                          UPVAL U6
-       68 CAPTURE                          UPVAL U7
-       69 CAPTURE                          UPVAL U2
-       70 NEWCLOSURE                       R20 P7
-       71 CAPTURE                          REF R9
-       72 CAPTURE                          UPVAL U6
+       42 LOADNIL                          R14
+       43 GETUPVAL                         R15 2
+       44 GETTABLEKS                       R15 R15 K11 ["FFlagAssistantMcpEnabledSetting"]
+       46 JUMPIFNOT                        R15 ; [+21]
+       47 GETUPVAL                         R15 2
+       48 GETTABLEKS                       R15 R15 K12 ["FFlagAssistantMcpCapturePerTurn"]
+       50 JUMPIFNOT                        R15 ; [+17]
+       51 GETTABLEKS                       R15 R0 K13 ["plugin"]
+       53 JUMPIFNOT                        R15 ; [+14]
+       54 GETUPVAL                         R15 4
+       55 GETTABLEKS                       R15 R15 K14 ["newDataAccess"]
+       57 GETTABLEKS                       R16 R0 K13 ["plugin"]
+       59 GETUPVAL                         R17 5
+       60 NEWCLOSURE                       R18 P1
+       61 CAPTURE                          UPVAL U6
+       62 CAPTURE                          VAL R1
+       63 CAPTURE                          REF R14
+       64 CAPTURE                          UPVAL U7
+       65 CAPTURE                          UPVAL U2
+       66 CALL                             R15 3 1
+       67 MOVE                             R14 R15
+       68 NEWCLOSURE                       R15 P2
+       69 CAPTURE                          VAL R0
+       70 NEWCLOSURE                       R16 P3
+       71 CAPTURE                          VAL R0
+       72 NEWCLOSURE                       R17 P4
        73 CAPTURE                          UPVAL U7
-       74 CAPTURE                          UPVAL U2
-       75 CAPTURE                          VAL R1
-       76 NEWCLOSURE                       R21 P8
-       77 CAPTURE                          UPVAL U6
-       78 CAPTURE                          VAL R1
-       79 NEWCLOSURE                       R22 P9
-       80 CAPTURE                          UPVAL U6
-       81 CAPTURE                          VAL R5
-       82 CAPTURE                          UPVAL U8
-       83 CAPTURE                          UPVAL U7
-       84 CAPTURE                          UPVAL U2
-       85 NEWCLOSURE                       R23 P10
-       86 CAPTURE                          UPVAL U6
-       87 CAPTURE                          UPVAL U9
-       88 CAPTURE                          VAL R2
-       89 NEWCLOSURE                       R24 P11
-       90 CAPTURE                          UPVAL U6
-       91 CAPTURE                          VAL R2
-       92 CAPTURE                          UPVAL U2
-       93 CAPTURE                          REF R12
-       94 NEWCLOSURE                       R25 P12
-       95 CAPTURE                          VAL R4
-       96 CAPTURE                          REF R6
-       97 CAPTURE                          VAL R18
+       74 CAPTURE                          VAL R1
+       75 NEWCLOSURE                       R18 P5
+       76 CAPTURE                          UPVAL U7
+       77 CAPTURE                          VAL R1
+       78 CAPTURE                          UPVAL U8
+       79 CAPTURE                          REF R12
+       80 NEWCLOSURE                       R19 P6
+       81 CAPTURE                          REF R9
+       82 CAPTURE                          REF R10
+       83 CAPTURE                          UPVAL U6
+       84 CAPTURE                          VAL R0
+       85 CAPTURE                          UPVAL U7
+       86 CAPTURE                          REF R11
+       87 CAPTURE                          VAL R1
+       88 CAPTURE                          UPVAL U8
+       89 CAPTURE                          REF R12
+       90 CAPTURE                          UPVAL U2
+       91 NEWCLOSURE                       R20 P7
+       92 CAPTURE                          REF R9
+       93 CAPTURE                          UPVAL U6
+       94 CAPTURE                          UPVAL U9
+       95 CAPTURE                          UPVAL U2
+       96 NEWCLOSURE                       R21 P8
+       97 CAPTURE                          REF R9
        98 CAPTURE                          UPVAL U6
-       99 CAPTURE                          VAL R2
-      100 NEWCLOSURE                       R26 P13
-      101 CAPTURE                          REF R8
-      102 CAPTURE                          REF R9
-      103 CAPTURE                          UPVAL U10
-      104 CAPTURE                          VAL R13
-      105 CAPTURE                          VAL R22
-      106 CAPTURE                          VAL R24
-      107 CAPTURE                          VAL R23
-      108 CAPTURE                          VAL R21
-      109 CAPTURE                          VAL R20
-      110 CAPTURE                          UPVAL U6
-      111 CAPTURE                          VAL R1
-      112 CAPTURE                          VAL R0
-      113 CAPTURE                          UPVAL U4
-      114 CAPTURE                          UPVAL U7
-      115 CAPTURE                          UPVAL U2
-      116 CAPTURE                          VAL R7
-      117 CAPTURE                          VAL R18
-      118 CAPTURE                          REF R11
+       99 CAPTURE                          UPVAL U9
+      100 CAPTURE                          UPVAL U2
+      101 CAPTURE                          VAL R1
+      102 NEWCLOSURE                       R22 P9
+      103 CAPTURE                          UPVAL U6
+      104 CAPTURE                          VAL R1
+      105 NEWCLOSURE                       R23 P10
+      106 CAPTURE                          UPVAL U6
+      107 CAPTURE                          VAL R5
+      108 CAPTURE                          UPVAL U10
+      109 CAPTURE                          UPVAL U9
+      110 CAPTURE                          UPVAL U2
+      111 NEWCLOSURE                       R24 P11
+      112 CAPTURE                          UPVAL U6
+      113 CAPTURE                          UPVAL U11
+      114 CAPTURE                          VAL R2
+      115 NEWCLOSURE                       R25 P12
+      116 CAPTURE                          UPVAL U6
+      117 CAPTURE                          VAL R2
+      118 CAPTURE                          UPVAL U2
       119 CAPTURE                          REF R12
-      120 CAPTURE                          VAL R2
-      121 CAPTURE                          VAL R3
-      122 CAPTURE                          VAL R4
-      123 CAPTURE                          REF R6
-      124 NEWCLOSURE                       R27 P14
-      125 CAPTURE                          REF R9
-      126 CAPTURE                          UPVAL U6
-      127 CAPTURE                          UPVAL U7
-      128 CAPTURE                          UPVAL U2
-      129 CAPTURE                          UPVAL U10
+      120 NEWCLOSURE                       R26 P13
+      121 CAPTURE                          VAL R4
+      122 CAPTURE                          REF R6
+      123 CAPTURE                          VAL R19
+      124 CAPTURE                          UPVAL U6
+      125 CAPTURE                          VAL R2
+      126 NEWCLOSURE                       R27 P14
+      127 CAPTURE                          REF R8
+      128 CAPTURE                          REF R9
+      129 CAPTURE                          UPVAL U12
       130 CAPTURE                          VAL R13
-      131 CAPTURE                          VAL R7
-      132 CAPTURE                          REF R8
-      133 DUPTABLE                         R28 K19 [{"init", "destroy", "pollAsync", "recordStudioToolExecutionAsync", "receiveRecord", "receiveExecution", "receiveSharingChange", "sendState"}]
-      134 SETTABLEKS                       R26 R28 K11 ["init"]
-      136 SETTABLEKS                       R27 R28 K12 ["destroy"]
-      138 SETTABLEKS                       R25 R28 K13 ["pollAsync"]
-      140 SETTABLEKS                       R22 R28 K14 ["recordStudioToolExecutionAsync"]
-      142 SETTABLEKS                       R24 R28 K15 ["receiveRecord"]
-      144 SETTABLEKS                       R23 R28 K16 ["receiveExecution"]
-      146 SETTABLEKS                       R21 R28 K17 ["receiveSharingChange"]
-      148 SETTABLEKS                       R19 R28 K18 ["sendState"]
-      150 CLOSEUPVALS                      R6
-      151 RETURN                           R28 1
+      131 CAPTURE                          VAL R23
+      132 CAPTURE                          VAL R25
+      133 CAPTURE                          VAL R24
+      134 CAPTURE                          VAL R22
+      135 CAPTURE                          VAL R21
+      136 CAPTURE                          UPVAL U6
+      137 CAPTURE                          VAL R1
+      138 CAPTURE                          VAL R0
+      139 CAPTURE                          UPVAL U7
+      140 CAPTURE                          UPVAL U9
+      141 CAPTURE                          UPVAL U2
+      142 CAPTURE                          REF R14
+      143 CAPTURE                          VAL R7
+      144 CAPTURE                          VAL R19
+      145 CAPTURE                          REF R11
+      146 CAPTURE                          REF R12
+      147 CAPTURE                          VAL R2
+      148 CAPTURE                          VAL R3
+      149 CAPTURE                          VAL R4
+      150 CAPTURE                          REF R6
+      151 NEWCLOSURE                       R28 P15
+      152 CAPTURE                          REF R9
+      153 CAPTURE                          UPVAL U6
+      154 CAPTURE                          UPVAL U9
+      155 CAPTURE                          UPVAL U2
+      156 CAPTURE                          REF R14
+      157 CAPTURE                          UPVAL U12
+      158 CAPTURE                          VAL R13
+      159 CAPTURE                          VAL R7
+      160 CAPTURE                          REF R8
+      161 DUPTABLE                         R29 K23 [{"init", "destroy", "pollAsync", "recordStudioToolExecutionAsync", "receiveRecord", "receiveExecution", "receiveSharingChange", "sendState"}]
+      162 SETTABLEKS                       R27 R29 K15 ["init"]
+      164 SETTABLEKS                       R28 R29 K16 ["destroy"]
+      166 SETTABLEKS                       R26 R29 K17 ["pollAsync"]
+      168 SETTABLEKS                       R23 R29 K18 ["recordStudioToolExecutionAsync"]
+      170 SETTABLEKS                       R25 R29 K19 ["receiveRecord"]
+      172 SETTABLEKS                       R24 R29 K20 ["receiveExecution"]
+      174 SETTABLEKS                       R22 R29 K21 ["receiveSharingChange"]
+      176 SETTABLEKS                       R20 R29 K22 ["sendState"]
+      178 CLOSEUPVALS                      R6
+      179 RETURN                           R29 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1633,96 +1740,109 @@ MAIN:
        38 GETTABLEKS                       R6 R6 K15 ["Flags"]
        40 CALL                             R5 1 1
        41 GETIMPORT                        R6 K9 [require]
-       43 GETIMPORT                        R7 K1 [script]
-       45 GETTABLEKS                       R7 R7 K16 ["Parent"]
-       47 GETTABLEKS                       R7 R7 K17 ["McpCaptureRedactor"]
-       49 CALL                             R6 1 1
-       50 GETIMPORT                        R7 K9 [require]
-       52 GETIMPORT                        R8 K1 [script]
-       54 GETTABLEKS                       R8 R8 K16 ["Parent"]
-       56 GETTABLEKS                       R8 R8 K18 ["McpCaptureStore"]
-       58 CALL                             R7 1 1
-       59 GETTABLEKS                       R8 R2 K19 ["Guest"]
-       61 GETTABLEKS                       R8 R8 K20 ["Environment"]
-       63 GETTABLEKS                       R9 R2 K21 ["IntegrationManagement"]
-       65 GETTABLEKS                       R9 R9 K22 ["McpCaptureConsent"]
-       67 GETTABLEKS                       R10 R2 K21 ["IntegrationManagement"]
-       69 GETTABLEKS                       R10 R10 K23 ["McpCaptureHooks"]
-       71 GETTABLEKS                       R11 R2 K24 ["Tools"]
-       73 GETTABLEKS                       R11 R11 K25 ["ToolTypes"]
-       75 GETTABLEKS                       R11 R11 K26 ["ToolNames"]
-       77 GETTABLEKS                       R12 R2 K27 ["Utils"]
-       79 GETTABLEKS                       R12 R12 K28 ["truncateUtf8Safe"]
-       81 NEWTABLE                         R13 0 0
-       83 LOADNIL                          R14
-       84 NEWTABLE                         R15 0 0
-       86 LOADB                            R16 0
-       87 DUPCLOSURE                       R17 K29 [PROTO_0]
-       88 CAPTURE                          VAL R5
-       89 DUPCLOSURE                       R18 K30 [PROTO_2]
-       90 CAPTURE                          VAL R13
-       91 CAPTURE                          VAL R5
-       92 NEWCLOSURE                       R19 P2
-       93 CAPTURE                          REF R14
-       94 CAPTURE                          VAL R5
-       95 NEWCLOSURE                       R20 P3
-       96 CAPTURE                          REF R14
-       97 CAPTURE                          VAL R18
-       98 NEWCLOSURE                       R21 P4
-       99 CAPTURE                          REF R14
-      100 CAPTURE                          VAL R18
-      101 NEWCLOSURE                       R22 P5
-      102 CAPTURE                          VAL R15
-      103 CAPTURE                          VAL R18
-      104 CAPTURE                          REF R16
-      105 NEWCLOSURE                       R23 P6
-      106 CAPTURE                          VAL R15
-      107 CAPTURE                          REF R16
-      108 CAPTURE                          VAL R22
-      109 DUPCLOSURE                       R24 K31 [PROTO_12]
-      110 CAPTURE                          VAL R18
-      111 DUPCLOSURE                       R25 K32 [PROTO_14]
-      112 CAPTURE                          VAL R18
-      113 DUPCLOSURE                       R26 K33 [PROTO_16]
-      114 CAPTURE                          VAL R18
-      115 DUPCLOSURE                       R27 K34 [PROTO_17]
-      116 CAPTURE                          VAL R1
-      117 DUPCLOSURE                       R28 K35 [PROTO_18]
-      118 CAPTURE                          VAL R12
-      119 DUPCLOSURE                       R29 K36 [PROTO_19]
-      120 CAPTURE                          VAL R6
-      121 CAPTURE                          VAL R1
-      122 DUPCLOSURE                       R30 K37 [PROTO_20]
-      123 DUPCLOSURE                       R31 K38 [PROTO_22]
-      124 DUPCLOSURE                       R32 K39 [PROTO_23]
-      125 CAPTURE                          VAL R5
-      126 CAPTURE                          VAL R11
-      127 CAPTURE                          VAL R29
-      128 CAPTURE                          VAL R12
-      129 CAPTURE                          VAL R6
-      130 CAPTURE                          VAL R30
-      131 DUPCLOSURE                       R33 K40 [PROTO_24]
-      132 DUPCLOSURE                       R34 K41 [PROTO_25]
-      133 NEWCLOSURE                       R35 P18
-      134 CAPTURE                          VAL R8
-      135 CAPTURE                          VAL R7
-      136 CAPTURE                          VAL R5
-      137 CAPTURE                          VAL R31
-      138 CAPTURE                          VAL R10
-      139 CAPTURE                          VAL R34
-      140 CAPTURE                          VAL R9
-      141 CAPTURE                          REF R14
-      142 CAPTURE                          VAL R32
-      143 CAPTURE                          VAL R33
-      144 CAPTURE                          VAL R13
-      145 DUPTABLE                         R36 K58 [{["new"], ["buildExecution"], ["setNotifier"], ["clearNotifier"], ["recordStudioToolExecution"], ["receiveRecord"], ["receiveExecution"], ["receiveSharingChange"], ["CAPTURE_RECORD_METHOD"] = "notifications/roblox/captureRecord", ["CAPTURE_EXECUTION_METHOD"] = "notifications/roblox/captureExecution", ["CAPTURE_STATE_METHOD"] = "notifications/roblox/captureState", ["CAPTURE_SHARING_METHOD"] = "notifications/roblox/captureSharingChanged"}]
-      146 SETTABLEKS                       R35 R36 K42 ["new"]
-      148 SETTABLEKS                       R32 R36 K43 ["buildExecution"]
-      150 SETTABLEKS                       R20 R36 K44 ["setNotifier"]
-      152 SETTABLEKS                       R21 R36 K45 ["clearNotifier"]
-      154 SETTABLEKS                       R23 R36 K46 ["recordStudioToolExecution"]
-      156 SETTABLEKS                       R24 R36 K47 ["receiveRecord"]
-      158 SETTABLEKS                       R25 R36 K48 ["receiveExecution"]
-      160 SETTABLEKS                       R26 R36 K49 ["receiveSharingChange"]
-      162 CLOSEUPVALS                      R14
-      163 RETURN                           R36 1
+       43 GETTABLEKS                       R7 R0 K14 ["Src"]
+       45 GETTABLEKS                       R7 R7 K16 ["Resources"]
+       47 GETTABLEKS                       R7 R7 K17 ["Localization"]
+       49 GETTABLEKS                       R7 R7 K17 ["Localization"]
+       51 CALL                             R6 1 1
+       52 GETIMPORT                        R7 K9 [require]
+       54 GETIMPORT                        R8 K1 [script]
+       56 GETTABLEKS                       R8 R8 K18 ["Parent"]
+       58 GETTABLEKS                       R8 R8 K19 ["McpCaptureRedactor"]
+       60 CALL                             R7 1 1
+       61 GETIMPORT                        R8 K9 [require]
+       63 GETIMPORT                        R9 K1 [script]
+       65 GETTABLEKS                       R9 R9 K18 ["Parent"]
+       67 GETTABLEKS                       R9 R9 K20 ["McpCaptureStore"]
+       69 CALL                             R8 1 1
+       70 GETIMPORT                        R9 K9 [require]
+       72 GETTABLEKS                       R10 R0 K14 ["Src"]
+       74 GETTABLEKS                       R10 R10 K21 ["Host"]
+       76 GETTABLEKS                       R10 R10 K22 ["McpEnabledSetting"]
+       78 CALL                             R9 1 1
+       79 GETTABLEKS                       R10 R2 K23 ["Guest"]
+       81 GETTABLEKS                       R10 R10 K24 ["Environment"]
+       83 GETTABLEKS                       R11 R2 K25 ["IntegrationManagement"]
+       85 GETTABLEKS                       R11 R11 K26 ["McpCaptureConsent"]
+       87 GETTABLEKS                       R12 R2 K25 ["IntegrationManagement"]
+       89 GETTABLEKS                       R12 R12 K27 ["McpCaptureHooks"]
+       91 GETTABLEKS                       R13 R2 K28 ["Tools"]
+       93 GETTABLEKS                       R13 R13 K29 ["ToolTypes"]
+       95 GETTABLEKS                       R13 R13 K30 ["ToolNames"]
+       97 GETTABLEKS                       R14 R2 K31 ["Utils"]
+       99 GETTABLEKS                       R14 R14 K32 ["truncateUtf8Safe"]
+      101 NEWTABLE                         R15 0 0
+      103 LOADNIL                          R16
+      104 NEWTABLE                         R17 0 0
+      106 LOADB                            R18 0
+      107 DUPCLOSURE                       R19 K33 [PROTO_0]
+      108 CAPTURE                          VAL R5
+      109 DUPCLOSURE                       R20 K34 [PROTO_2]
+      110 CAPTURE                          VAL R15
+      111 CAPTURE                          VAL R5
+      112 NEWCLOSURE                       R21 P2
+      113 CAPTURE                          REF R16
+      114 CAPTURE                          VAL R5
+      115 NEWCLOSURE                       R22 P3
+      116 CAPTURE                          REF R16
+      117 CAPTURE                          VAL R20
+      118 NEWCLOSURE                       R23 P4
+      119 CAPTURE                          REF R16
+      120 CAPTURE                          VAL R20
+      121 NEWCLOSURE                       R24 P5
+      122 CAPTURE                          VAL R17
+      123 CAPTURE                          VAL R20
+      124 CAPTURE                          REF R18
+      125 NEWCLOSURE                       R25 P6
+      126 CAPTURE                          VAL R17
+      127 CAPTURE                          REF R18
+      128 CAPTURE                          VAL R24
+      129 DUPCLOSURE                       R26 K35 [PROTO_12]
+      130 CAPTURE                          VAL R20
+      131 DUPCLOSURE                       R27 K36 [PROTO_14]
+      132 CAPTURE                          VAL R20
+      133 DUPCLOSURE                       R28 K37 [PROTO_16]
+      134 CAPTURE                          VAL R20
+      135 DUPCLOSURE                       R29 K38 [PROTO_17]
+      136 CAPTURE                          VAL R1
+      137 DUPCLOSURE                       R30 K39 [PROTO_18]
+      138 CAPTURE                          VAL R14
+      139 DUPCLOSURE                       R31 K40 [PROTO_19]
+      140 CAPTURE                          VAL R7
+      141 CAPTURE                          VAL R1
+      142 DUPCLOSURE                       R32 K41 [PROTO_20]
+      143 DUPCLOSURE                       R33 K42 [PROTO_22]
+      144 DUPCLOSURE                       R34 K43 [PROTO_23]
+      145 CAPTURE                          VAL R5
+      146 CAPTURE                          VAL R13
+      147 CAPTURE                          VAL R31
+      148 CAPTURE                          VAL R14
+      149 CAPTURE                          VAL R7
+      150 CAPTURE                          VAL R32
+      151 DUPCLOSURE                       R35 K44 [PROTO_24]
+      152 DUPCLOSURE                       R36 K45 [PROTO_25]
+      153 NEWCLOSURE                       R37 P18
+      154 CAPTURE                          VAL R10
+      155 CAPTURE                          VAL R8
+      156 CAPTURE                          VAL R5
+      157 CAPTURE                          VAL R33
+      158 CAPTURE                          VAL R9
+      159 CAPTURE                          VAL R6
+      160 CAPTURE                          VAL R11
+      161 CAPTURE                          VAL R12
+      162 CAPTURE                          VAL R36
+      163 CAPTURE                          REF R16
+      164 CAPTURE                          VAL R34
+      165 CAPTURE                          VAL R35
+      166 CAPTURE                          VAL R15
+      167 DUPTABLE                         R38 K62 [{["new"], ["buildExecution"], ["setNotifier"], ["clearNotifier"], ["recordStudioToolExecution"], ["receiveRecord"], ["receiveExecution"], ["receiveSharingChange"], ["CAPTURE_RECORD_METHOD"] = "notifications/roblox/captureRecord", ["CAPTURE_EXECUTION_METHOD"] = "notifications/roblox/captureExecution", ["CAPTURE_STATE_METHOD"] = "notifications/roblox/captureState", ["CAPTURE_SHARING_METHOD"] = "notifications/roblox/captureSharingChanged"}]
+      168 SETTABLEKS                       R37 R38 K46 ["new"]
+      170 SETTABLEKS                       R34 R38 K47 ["buildExecution"]
+      172 SETTABLEKS                       R22 R38 K48 ["setNotifier"]
+      174 SETTABLEKS                       R23 R38 K49 ["clearNotifier"]
+      176 SETTABLEKS                       R25 R38 K50 ["recordStudioToolExecution"]
+      178 SETTABLEKS                       R26 R38 K51 ["receiveRecord"]
+      180 SETTABLEKS                       R27 R38 K52 ["receiveExecution"]
+      182 SETTABLEKS                       R28 R38 K53 ["receiveSharingChange"]
+      184 CLOSEUPVALS                      R16
+      185 RETURN                           R38 1

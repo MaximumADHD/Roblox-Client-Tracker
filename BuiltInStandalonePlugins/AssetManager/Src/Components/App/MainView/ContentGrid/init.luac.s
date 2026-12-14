@@ -202,29 +202,29 @@ MAIN:
        44 GETTABLEKS                       R6 R2 K14 ["UI"]
        46 GETTABLEKS                       R7 R6 K15 ["Grid"]
        48 GETIMPORT                        R8 K5 [require]
-       50 GETIMPORT                        R9 K1 [script]
-       52 GETTABLEKS                       R9 R9 K16 ["ItemCell"]
-       54 CALL                             R8 1 1
-       55 GETIMPORT                        R9 K5 [require]
-       57 GETTABLEKS                       R10 R0 K10 ["Src"]
-       59 GETTABLEKS                       R10 R10 K17 ["Components"]
-       61 GETTABLEKS                       R10 R10 K18 ["Shared"]
-       63 GETTABLEKS                       R10 R10 K19 ["SearchSectionHeader"]
-       65 CALL                             R9 1 1
-       66 GETIMPORT                        R10 K5 [require]
-       68 GETTABLEKS                       R11 R0 K10 ["Src"]
-       70 GETTABLEKS                       R11 R11 K20 ["Controllers"]
-       72 GETTABLEKS                       R11 R11 K21 ["Input"]
-       74 CALL                             R10 1 1
-       75 GETIMPORT                        R11 K5 [require]
-       77 GETTABLEKS                       R12 R0 K10 ["Src"]
-       79 GETTABLEKS                       R12 R12 K20 ["Controllers"]
-       81 GETTABLEKS                       R12 R12 K22 ["ItemsController"]
-       83 CALL                             R11 1 1
-       84 GETIMPORT                        R12 K5 [require]
-       86 GETTABLEKS                       R13 R0 K10 ["Src"]
-       88 GETTABLEKS                       R13 R13 K20 ["Controllers"]
-       90 GETTABLEKS                       R13 R13 K23 ["LayoutController"]
+       50 GETTABLEKS                       R9 R0 K10 ["Src"]
+       52 GETTABLEKS                       R9 R9 K16 ["Controllers"]
+       54 GETTABLEKS                       R9 R9 K17 ["Input"]
+       56 CALL                             R8 1 1
+       57 GETIMPORT                        R9 K5 [require]
+       59 GETIMPORT                        R10 K1 [script]
+       61 GETTABLEKS                       R10 R10 K18 ["ItemCell"]
+       63 CALL                             R9 1 1
+       64 GETIMPORT                        R10 K5 [require]
+       66 GETTABLEKS                       R11 R0 K10 ["Src"]
+       68 GETTABLEKS                       R11 R11 K16 ["Controllers"]
+       70 GETTABLEKS                       R11 R11 K19 ["ItemsController"]
+       72 CALL                             R10 1 1
+       73 GETIMPORT                        R11 K5 [require]
+       75 GETTABLEKS                       R12 R0 K10 ["Src"]
+       77 GETTABLEKS                       R12 R12 K16 ["Controllers"]
+       79 GETTABLEKS                       R12 R12 K20 ["LayoutController"]
+       81 CALL                             R11 1 1
+       82 GETIMPORT                        R12 K5 [require]
+       84 GETTABLEKS                       R13 R0 K10 ["Src"]
+       86 GETTABLEKS                       R13 R13 K21 ["Components"]
+       88 GETTABLEKS                       R13 R13 K22 ["Shared"]
+       90 GETTABLEKS                       R13 R13 K23 ["SearchSectionHeader"]
        92 CALL                             R12 1 1
        93 GETTABLEKS                       R13 R3 K24 ["useEffect"]
        95 GETTABLEKS                       R14 R3 K25 ["useRef"]
@@ -259,9 +259,9 @@ MAIN:
       148 GETTABLEKS                       R21 R21 K32 ["useSearchSections"]
       150 CALL                             R20 1 1
       151 DUPCLOSURE                       R21 K33 [PROTO_6]
-      152 CAPTURE                          VAL R10
-      153 CAPTURE                          VAL R11
-      154 CAPTURE                          VAL R12
+      152 CAPTURE                          VAL R8
+      153 CAPTURE                          VAL R10
+      154 CAPTURE                          VAL R11
       155 CAPTURE                          VAL R16
       156 CAPTURE                          VAL R18
       157 CAPTURE                          VAL R19
@@ -274,7 +274,7 @@ MAIN:
       164 CAPTURE                          VAL R20
       165 CAPTURE                          VAL R3
       166 CAPTURE                          VAL R7
-      167 CAPTURE                          VAL R9
-      168 CAPTURE                          VAL R8
+      167 CAPTURE                          VAL R12
+      168 CAPTURE                          VAL R9
       169 CAPTURE                          VAL R1
       170 RETURN                           R21 1

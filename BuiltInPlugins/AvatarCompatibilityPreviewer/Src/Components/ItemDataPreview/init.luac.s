@@ -21,58 +21,55 @@ PROTO_0:
        35 SETTABLEKS                       R4 R3 K9 ["Transparency"]
        37 CALL                             R1 2 -1
        38 RETURN                           R1 -1
-       39 GETUPVAL                         R1 2
-       40 CALL                             R1 0 1
-       41 JUMPIFNOT                        R1 ; [+39]
-       42 GETTABLEKS                       R1 R0 K0 ["ItemData"]
-       44 GETTABLEKS                       R1 R1 K1 ["item"]
-       46 GETTABLEKS                       R1 R1 K2 ["source"]
-       48 GETUPVAL                         R2 0
-       49 GETTABLEKS                       R2 R2 K12 ["SOURCE_MARKETPLACE"]
-       51 JUMPIFNOTEQ                      R1 R2 ; [+29]
-       53 GETUPVAL                         R1 1
-       54 GETTABLEKS                       R1 R1 K4 ["createElement"]
-       56 GETTABLEKS                       R2 R0 K0 ["ItemData"]
-       58 GETTABLEKS                       R2 R2 K5 ["palette"]
-       60 GETTABLEKS                       R2 R2 K6 ["PreviewComponent"]
-       62 DUPTABLE                         R3 K10 [{"Item", "Selected", "Transparency"}]
-       63 GETTABLEKS                       R4 R0 K0 ["ItemData"]
-       65 GETTABLEKS                       R4 R4 K1 ["item"]
-       67 GETTABLEKS                       R4 R4 K13 ["marketplaceItem"]
-       69 SETTABLEKS                       R4 R3 K7 ["Item"]
-       71 GETTABLEKS                       R4 R0 K8 ["Selected"]
-       73 SETTABLEKS                       R4 R3 K8 ["Selected"]
-       75 GETTABLEKS                       R4 R0 K9 ["Transparency"]
-       77 SETTABLEKS                       R4 R3 K9 ["Transparency"]
-       79 CALL                             R1 2 -1
-       80 RETURN                           R1 -1
-       81 GETTABLEKS                       R1 R0 K0 ["ItemData"]
-       83 GETTABLEKS                       R1 R1 K1 ["item"]
-       85 GETTABLEKS                       R1 R1 K2 ["source"]
-       87 GETUPVAL                         R2 0
-       88 GETTABLEKS                       R2 R2 K14 ["SOURCE_INSTANCE"]
-       90 JUMPIFNOTEQ                      R1 R2 ; [+20]
-       92 GETUPVAL                         R1 1
-       93 GETTABLEKS                       R1 R1 K4 ["createElement"]
-       95 GETUPVAL                         R2 3
-       96 DUPTABLE                         R3 K16 [{"Instance", "Transparency"}]
-       97 GETTABLEKS                       R4 R0 K0 ["ItemData"]
-       99 GETTABLEKS                       R4 R4 K1 ["item"]
-      101 GETTABLEKS                       R4 R4 K17 ["instance"]
-      103 SETTABLEKS                       R4 R3 K15 ["Instance"]
-      105 GETTABLEKS                       R4 R0 K9 ["Transparency"]
-      107 SETTABLEKS                       R4 R3 K9 ["Transparency"]
-      109 CALL                             R1 2 -1
-      110 RETURN                           R1 -1
-      111 GETIMPORT                        R1 K19 [error]
-      113 LOADK                            R2 K20 ["Unknown item source: %*"]
-      114 GETTABLEKS                       R4 R0 K0 ["ItemData"]
-      116 GETTABLEKS                       R4 R4 K1 ["item"]
-      118 GETTABLEKS                       R4 R4 K2 ["source"]
-      120 NAMECALL                         R2 R2 K21 ["format"]
-      122 CALL                             R2 2 1
-      123 CALL                             R1 1 0
-      124 RETURN                           R0 0
+       39 GETTABLEKS                       R1 R0 K0 ["ItemData"]
+       41 GETTABLEKS                       R1 R1 K1 ["item"]
+       43 GETTABLEKS                       R1 R1 K2 ["source"]
+       45 GETUPVAL                         R2 0
+       46 GETTABLEKS                       R2 R2 K12 ["SOURCE_MARKETPLACE"]
+       48 JUMPIFNOTEQ                      R1 R2 ; [+29]
+       50 GETUPVAL                         R1 1
+       51 GETTABLEKS                       R1 R1 K4 ["createElement"]
+       53 GETTABLEKS                       R2 R0 K0 ["ItemData"]
+       55 GETTABLEKS                       R2 R2 K5 ["palette"]
+       57 GETTABLEKS                       R2 R2 K6 ["PreviewComponent"]
+       59 DUPTABLE                         R3 K10 [{"Item", "Selected", "Transparency"}]
+       60 GETTABLEKS                       R4 R0 K0 ["ItemData"]
+       62 GETTABLEKS                       R4 R4 K1 ["item"]
+       64 GETTABLEKS                       R4 R4 K13 ["marketplaceItem"]
+       66 SETTABLEKS                       R4 R3 K7 ["Item"]
+       68 GETTABLEKS                       R4 R0 K8 ["Selected"]
+       70 SETTABLEKS                       R4 R3 K8 ["Selected"]
+       72 GETTABLEKS                       R4 R0 K9 ["Transparency"]
+       74 SETTABLEKS                       R4 R3 K9 ["Transparency"]
+       76 CALL                             R1 2 -1
+       77 RETURN                           R1 -1
+       78 GETTABLEKS                       R1 R0 K0 ["ItemData"]
+       80 GETTABLEKS                       R1 R1 K1 ["item"]
+       82 GETTABLEKS                       R1 R1 K2 ["source"]
+       84 GETUPVAL                         R2 0
+       85 GETTABLEKS                       R2 R2 K14 ["SOURCE_INSTANCE"]
+       87 JUMPIFNOTEQ                      R1 R2 ; [+20]
+       89 GETUPVAL                         R1 1
+       90 GETTABLEKS                       R1 R1 K4 ["createElement"]
+       92 GETUPVAL                         R2 2
+       93 DUPTABLE                         R3 K16 [{"Instance", "Transparency"}]
+       94 GETTABLEKS                       R4 R0 K0 ["ItemData"]
+       96 GETTABLEKS                       R4 R4 K1 ["item"]
+       98 GETTABLEKS                       R4 R4 K17 ["instance"]
+      100 SETTABLEKS                       R4 R3 K15 ["Instance"]
+      102 GETTABLEKS                       R4 R0 K9 ["Transparency"]
+      104 SETTABLEKS                       R4 R3 K9 ["Transparency"]
+      106 CALL                             R1 2 -1
+      107 RETURN                           R1 -1
+      108 GETIMPORT                        R1 K19 [error]
+      110 LOADK                            R2 K20 ["Unknown item source: %*"]
+      111 GETTABLEKS                       R4 R0 K0 ["ItemData"]
+      113 GETTABLEKS                       R4 R4 K1 ["item"]
+      115 GETTABLEKS                       R4 R4 K2 ["source"]
+      117 NAMECALL                         R2 R2 K21 ["format"]
+      119 CALL                             R2 2 1
+      120 CALL                             R1 1 0
+      121 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -95,16 +92,10 @@ MAIN:
        29 CALL                             R3 1 1
        30 GETIMPORT                        R4 K5 [require]
        32 GETTABLEKS                       R5 R0 K6 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Flags"]
-       36 GETTABLEKS                       R5 R5 K13 ["getFFlagAvatarPreviewerLookComposer"]
-       38 CALL                             R4 1 1
-       39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K6 ["Src"]
-       43 GETTABLEKS                       R6 R6 K14 ["Types"]
-       45 CALL                             R5 1 1
-       46 DUPCLOSURE                       R6 K15 [PROTO_0]
-       47 CAPTURE                          VAL R1
-       48 CAPTURE                          VAL R2
-       49 CAPTURE                          VAL R4
-       50 CAPTURE                          VAL R3
-       51 RETURN                           R6 1
+       34 GETTABLEKS                       R5 R5 K12 ["Types"]
+       36 CALL                             R4 1 1
+       37 DUPCLOSURE                       R5 K13 [PROTO_0]
+       38 CAPTURE                          VAL R1
+       39 CAPTURE                          VAL R2
+       40 CAPTURE                          VAL R3
+       41 RETURN                           R5 1

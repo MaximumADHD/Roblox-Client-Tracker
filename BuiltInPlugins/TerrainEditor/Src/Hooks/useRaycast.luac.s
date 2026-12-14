@@ -204,303 +204,315 @@ PROTO_6:
         6 GETTABLEKS                       R2 R2 K2 ["UnitRay"]
         8 GETTABLEKS                       R2 R2 K3 ["Direction"]
        10 NOT                              R3 R0
-       11 GETIMPORT                        R4 K6 [RaycastParams.new]
-       13 CALL                             R4 0 1
-       14 GETUPVAL                         R7 1
-       15 GETUPVAL                         R8 2
-       16 GETTABLEKS                       R8 R8 K7 ["BrushSettings"]
-       18 GETTABLE                         R6 R7 R8
-       19 GETUPVAL                         R7 3
-       20 GETTABLEKS                       R7 R7 K8 ["IgnoreParts"]
-       22 GETTABLE                         R5 R6 R7
-       23 JUMPIFNOT                        R5 ; [+21]
-       24 NEWTABLE                         R5 0 1
-       26 GETUPVAL                         R6 4
-       27 SETLIST                          R5 R6 1 [1]
-       29 GETUPVAL                         R6 5
-       30 LOADK                            R8 K9 ["Baseplate"]
-       31 NAMECALL                         R6 R6 K10 ["FindFirstChild"]
-       33 CALL                             R6 2 1
-       34 JUMPIFNOT                        R6 ; [+7]
-       35 FASTCALL2                        TABLE_INSERT R5 R6 ; [+5]
-       37 MOVE                             R8 R5
-       38 MOVE                             R9 R6
-       39 GETIMPORT                        R7 K13 [table.insert]
-       41 CALL                             R7 2 0
-       42 SETTABLEKS                       R5 R4 K14 ["IncludeInstances"]
-       44 JUMP                             ; [+36]
-       45 NEWTABLE                         R5 0 0
-       47 GETUPVAL                         R6 6
-       48 GETTABLEKS                       R6 R6 K15 ["LocalPlayer"]
-       50 JUMPIFNOT                        R6 ; [+17]
-       51 GETUPVAL                         R6 6
-       52 GETTABLEKS                       R6 R6 K15 ["LocalPlayer"]
-       54 GETTABLEKS                       R6 R6 K16 ["Character"]
-       56 JUMPIFNOT                        R6 ; [+11]
-       57 GETUPVAL                         R8 6
-       58 GETTABLEKS                       R8 R8 K15 ["LocalPlayer"]
-       60 GETTABLEKS                       R8 R8 K16 ["Character"]
-       62 FASTCALL2                        TABLE_INSERT R5 R8 ; [+4]
-       64 MOVE                             R7 R5
-       65 GETIMPORT                        R6 K13 [table.insert]
-       67 CALL                             R6 2 0
-       68 JUMPIF                           R3 ; [+10]
-       69 GETUPVAL                         R6 7
-       70 CALL                             R6 0 1
-       71 JUMPIFNOT                        R6 ; [+7]
-       72 GETUPVAL                         R8 4
-       73 FASTCALL2                        TABLE_INSERT R5 R8 ; [+4]
-       75 MOVE                             R7 R5
-       76 GETIMPORT                        R6 K13 [table.insert]
-       78 CALL                             R6 2 0
-       79 SETTABLEKS                       R5 R4 K17 ["ExcludeInstances"]
-       81 GETUPVAL                         R7 1
-       82 GETUPVAL                         R8 2
-       83 GETTABLEKS                       R8 R8 K7 ["BrushSettings"]
-       85 GETTABLE                         R6 R7 R8
-       86 GETUPVAL                         R7 3
-       87 GETTABLEKS                       R7 R7 K18 ["IgnoreWater"]
-       89 GETTABLE                         R5 R6 R7
-       90 SETTABLEKS                       R5 R4 K18 ["IgnoreWater"]
-       92 LOADB                            R5 1
-       93 SETTABLEKS                       R5 R4 K19 ["BruteForceAllSlow"]
-       95 GETUPVAL                         R5 5
-       96 MOVE                             R7 R1
-       97 GETUPVAL                         R9 8
-       98 GETTABLEKS                       R9 R9 K20 ["RayLength"]
-      100 MUL                              R8 R2 R9
-      101 MOVE                             R9 R4
-      102 NAMECALL                         R5 R5 K21 ["Raycast"]
-      104 CALL                             R5 4 1
-      105 GETUPVAL                         R6 9
-      106 NAMECALL                         R6 R6 K22 ["IsMouseDown"]
-      108 CALL                             R6 1 1
-      109 JUMPIFNOT                        R6 ; [+106]
-      110 GETUPVAL                         R6 7
-      111 CALL                             R6 0 1
-      112 JUMPIFNOT                        R6 ; [+103]
-      113 JUMPIFNOT                        R5 ; [+3]
-      114 GETTABLEKS                       R6 R5 K1 ["Position"]
-      116 JUMP                             ; [+3]
-      117 GETUPVAL                         R6 10
-      118 GETTABLEKS                       R6 R6 K1 ["Position"]
-      120 GETUPVAL                         R9 1
-      121 GETUPVAL                         R10 2
-      122 GETTABLEKS                       R10 R10 K7 ["BrushSettings"]
-      124 GETTABLE                         R8 R9 R10
-      125 GETUPVAL                         R9 3
-      126 GETTABLEKS                       R9 R9 K8 ["IgnoreParts"]
-      128 GETTABLE                         R7 R8 R9
-      129 JUMPIF                           R7 ; [+3]
-      130 GETUPVAL                         R7 11
-      131 GETTABLEKS                       R6 R7 K23 ["current"]
-      133 GETUPVAL                         R8 12
-      134 GETTABLEKS                       R8 R8 K24 ["CachePoint"]
-      136 SUB                              R7 R6 R8
-      137 GETTABLEKS                       R8 R7 K25 ["magnitude"]
-      139 GETUPVAL                         R9 12
-      140 GETTABLEKS                       R9 R9 K26 ["CacheID"]
-      142 GETUPVAL                         R11 13
-      143 CALL                             R11 0 1
-      144 GETUPVAL                         R12 8
-      145 GETTABLEKS                       R12 R12 K27 ["TerrainCacheUpdateThreshold"]
-      147 MUL                              R10 R11 R12
-      148 JUMPIFLT                         R10 R8 ; [+2]
-      150 JUMPIF                           R9 ; [+18]
-      151 GETUPVAL                         R10 5
-      152 GETUPVAL                         R13 12
-      153 GETTABLEKS                       R13 R13 K26 ["CacheID"]
-      155 ORK                              R12 R13 K28 [""]
-      156 MOVE                             R13 R6
-      157 GETUPVAL                         R14 13
-      158 CALL                             R14 0 -1
-      159 NAMECALL                         R10 R10 K29 ["CacheCurrentTerrain"]
-      161 CALL                             R10 -1 1
-      162 MOVE                             R9 R10
-      163 GETUPVAL                         R10 14
-      164 NEWCLOSURE                       R11 P0
-      165 CAPTURE                          UPVAL U15
-      166 CAPTURE                          REF R9
-      167 CAPTURE                          REF R6
-      168 CALL                             R10 1 0
-      169 GETUPVAL                         R12 1
-      170 GETUPVAL                         R13 2
-      171 GETTABLEKS                       R13 R13 K7 ["BrushSettings"]
-      173 GETTABLE                         R11 R12 R13
-      174 GETUPVAL                         R12 3
-      175 GETTABLEKS                       R12 R12 K8 ["IgnoreParts"]
-      177 GETTABLE                         R10 R11 R12
-      178 JUMPIF                           R10 ; [+24]
-      179 GETUPVAL                         R10 5
-      180 MOVE                             R12 R9
-      181 MOVE                             R13 R1
-      182 GETUPVAL                         R15 8
-      183 GETTABLEKS                       R15 R15 K20 ["RayLength"]
-      185 MUL                              R14 R2 R15
-      186 LOADB                            R15 1
-      187 NAMECALL                         R10 R10 K30 ["RaycastCachedTerrain"]
-      189 CALL                             R10 5 1
-      190 JUMPIFNOT                        R5 ; [+9]
-      191 JUMPIFNOT                        R10 ; [+8]
-      192 GETTABLEKS                       R11 R10 K31 ["Distance"]
-      194 GETTABLEKS                       R12 R5 K31 ["Distance"]
-      196 JUMPIFNOTLT                      R11 R12 ; [+18]
-      198 MOVE                             R5 R10
-      199 JUMP                             ; [+15]
-      200 JUMPIFNOT                        R10 ; [+14]
-      201 MOVE                             R5 R10
-      202 JUMP                             ; [+12]
-      203 GETUPVAL                         R10 5
-      204 MOVE                             R12 R9
-      205 MOVE                             R13 R1
-      206 GETUPVAL                         R15 8
-      207 GETTABLEKS                       R15 R15 K20 ["RayLength"]
-      209 MUL                              R14 R2 R15
-      210 LOADB                            R15 1
-      211 NAMECALL                         R10 R10 K30 ["RaycastCachedTerrain"]
-      213 CALL                             R10 5 1
+       11 LOADNIL                          R4
+       12 GETUPVAL                         R7 1
+       13 GETUPVAL                         R8 2
+       14 GETTABLEKS                       R8 R8 K4 ["BrushSettings"]
+       16 GETTABLE                         R6 R7 R8
+       17 GETUPVAL                         R7 3
+       18 GETTABLEKS                       R7 R7 K5 ["IgnoreParts"]
+       20 GETTABLE                         R5 R6 R7
+       21 JUMPIFNOT                        R5 ; [+32]
+       22 GETUPVAL                         R5 4
+       23 CALL                             R5 0 1
+       24 JUMPIFNOT                        R5 ; [+4]
+       25 GETUPVAL                         R5 5
+       26 CALL                             R5 0 1
+       27 MOVE                             R4 R5
+       28 JUMP                             ; [+65]
+       29 GETIMPORT                        R5 K8 [RaycastParams.new]
+       31 CALL                             R5 0 1
+       32 MOVE                             R4 R5
+       33 NEWTABLE                         R5 0 1
+       35 GETUPVAL                         R6 6
+       36 SETLIST                          R5 R6 1 [1]
+       38 GETUPVAL                         R6 7
+       39 LOADK                            R8 K9 ["Baseplate"]
+       40 NAMECALL                         R6 R6 K10 ["FindFirstChild"]
+       42 CALL                             R6 2 1
+       43 JUMPIFNOT                        R6 ; [+7]
+       44 FASTCALL2                        TABLE_INSERT R5 R6 ; [+5]
+       46 MOVE                             R8 R5
+       47 MOVE                             R9 R6
+       48 GETIMPORT                        R7 K13 [table.insert]
+       50 CALL                             R7 2 0
+       51 SETTABLEKS                       R5 R4 K14 ["IncludeInstances"]
+       53 JUMP                             ; [+40]
+       54 GETIMPORT                        R5 K8 [RaycastParams.new]
+       56 CALL                             R5 0 1
+       57 MOVE                             R4 R5
+       58 NEWTABLE                         R5 0 0
+       60 GETUPVAL                         R6 8
+       61 GETTABLEKS                       R6 R6 K15 ["LocalPlayer"]
+       63 JUMPIFNOT                        R6 ; [+17]
+       64 GETUPVAL                         R6 8
+       65 GETTABLEKS                       R6 R6 K15 ["LocalPlayer"]
+       67 GETTABLEKS                       R6 R6 K16 ["Character"]
+       69 JUMPIFNOT                        R6 ; [+11]
+       70 GETUPVAL                         R8 8
+       71 GETTABLEKS                       R8 R8 K15 ["LocalPlayer"]
+       73 GETTABLEKS                       R8 R8 K16 ["Character"]
+       75 FASTCALL2                        TABLE_INSERT R5 R8 ; [+4]
+       77 MOVE                             R7 R5
+       78 GETIMPORT                        R6 K13 [table.insert]
+       80 CALL                             R6 2 0
+       81 JUMPIF                           R3 ; [+10]
+       82 GETUPVAL                         R6 9
+       83 CALL                             R6 0 1
+       84 JUMPIFNOT                        R6 ; [+7]
+       85 GETUPVAL                         R8 6
+       86 FASTCALL2                        TABLE_INSERT R5 R8 ; [+4]
+       88 MOVE                             R7 R5
+       89 GETIMPORT                        R6 K13 [table.insert]
+       91 CALL                             R6 2 0
+       92 SETTABLEKS                       R5 R4 K17 ["ExcludeInstances"]
+       94 GETUPVAL                         R7 1
+       95 GETUPVAL                         R8 2
+       96 GETTABLEKS                       R8 R8 K4 ["BrushSettings"]
+       98 GETTABLE                         R6 R7 R8
+       99 GETUPVAL                         R7 3
+      100 GETTABLEKS                       R7 R7 K18 ["IgnoreWater"]
+      102 GETTABLE                         R5 R6 R7
+      103 SETTABLEKS                       R5 R4 K18 ["IgnoreWater"]
+      105 LOADB                            R5 1
+      106 SETTABLEKS                       R5 R4 K19 ["BruteForceAllSlow"]
+      108 GETUPVAL                         R5 7
+      109 MOVE                             R7 R1
+      110 GETUPVAL                         R9 10
+      111 GETTABLEKS                       R9 R9 K20 ["RayLength"]
+      113 MUL                              R8 R2 R9
+      114 MOVE                             R9 R4
+      115 NAMECALL                         R5 R5 K21 ["Raycast"]
+      117 CALL                             R5 4 1
+      118 GETUPVAL                         R6 11
+      119 NAMECALL                         R6 R6 K22 ["IsMouseDown"]
+      121 CALL                             R6 1 1
+      122 JUMPIFNOT                        R6 ; [+106]
+      123 GETUPVAL                         R6 9
+      124 CALL                             R6 0 1
+      125 JUMPIFNOT                        R6 ; [+103]
+      126 JUMPIFNOT                        R5 ; [+3]
+      127 GETTABLEKS                       R6 R5 K1 ["Position"]
+      129 JUMP                             ; [+3]
+      130 GETUPVAL                         R6 12
+      131 GETTABLEKS                       R6 R6 K1 ["Position"]
+      133 GETUPVAL                         R9 1
+      134 GETUPVAL                         R10 2
+      135 GETTABLEKS                       R10 R10 K4 ["BrushSettings"]
+      137 GETTABLE                         R8 R9 R10
+      138 GETUPVAL                         R9 3
+      139 GETTABLEKS                       R9 R9 K5 ["IgnoreParts"]
+      141 GETTABLE                         R7 R8 R9
+      142 JUMPIF                           R7 ; [+3]
+      143 GETUPVAL                         R7 13
+      144 GETTABLEKS                       R6 R7 K23 ["current"]
+      146 GETUPVAL                         R8 14
+      147 GETTABLEKS                       R8 R8 K24 ["CachePoint"]
+      149 SUB                              R7 R6 R8
+      150 GETTABLEKS                       R8 R7 K25 ["magnitude"]
+      152 GETUPVAL                         R9 14
+      153 GETTABLEKS                       R9 R9 K26 ["CacheID"]
+      155 GETUPVAL                         R11 15
+      156 CALL                             R11 0 1
+      157 GETUPVAL                         R12 10
+      158 GETTABLEKS                       R12 R12 K27 ["TerrainCacheUpdateThreshold"]
+      160 MUL                              R10 R11 R12
+      161 JUMPIFLT                         R10 R8 ; [+2]
+      163 JUMPIF                           R9 ; [+18]
+      164 GETUPVAL                         R10 7
+      165 GETUPVAL                         R13 14
+      166 GETTABLEKS                       R13 R13 K26 ["CacheID"]
+      168 ORK                              R12 R13 K28 [""]
+      169 MOVE                             R13 R6
+      170 GETUPVAL                         R14 15
+      171 CALL                             R14 0 -1
+      172 NAMECALL                         R10 R10 K29 ["CacheCurrentTerrain"]
+      174 CALL                             R10 -1 1
+      175 MOVE                             R9 R10
+      176 GETUPVAL                         R10 16
+      177 NEWCLOSURE                       R11 P0
+      178 CAPTURE                          UPVAL U17
+      179 CAPTURE                          REF R9
+      180 CAPTURE                          REF R6
+      181 CALL                             R10 1 0
+      182 GETUPVAL                         R12 1
+      183 GETUPVAL                         R13 2
+      184 GETTABLEKS                       R13 R13 K4 ["BrushSettings"]
+      186 GETTABLE                         R11 R12 R13
+      187 GETUPVAL                         R12 3
+      188 GETTABLEKS                       R12 R12 K5 ["IgnoreParts"]
+      190 GETTABLE                         R10 R11 R12
+      191 JUMPIF                           R10 ; [+24]
+      192 GETUPVAL                         R10 7
+      193 MOVE                             R12 R9
+      194 MOVE                             R13 R1
+      195 GETUPVAL                         R15 10
+      196 GETTABLEKS                       R15 R15 K20 ["RayLength"]
+      198 MUL                              R14 R2 R15
+      199 LOADB                            R15 1
+      200 NAMECALL                         R10 R10 K30 ["RaycastCachedTerrain"]
+      202 CALL                             R10 5 1
+      203 JUMPIFNOT                        R5 ; [+9]
+      204 JUMPIFNOT                        R10 ; [+8]
+      205 GETTABLEKS                       R11 R10 K31 ["Distance"]
+      207 GETTABLEKS                       R12 R5 K31 ["Distance"]
+      209 JUMPIFNOTLT                      R11 R12 ; [+18]
+      211 MOVE                             R5 R10
+      212 JUMP                             ; [+15]
+      213 JUMPIFNOT                        R10 ; [+14]
       214 MOVE                             R5 R10
-      215 CLOSEUPVALS                      R6
-      216 JUMPIFNOT                        R5 ; [+40]
-      217 DUPTABLE                         R6 K35 [{"Distance", "Instance", "Material", "Normal", "Position"}]
-      218 GETTABLEKS                       R8 R5 K1 ["Position"]
-      220 SUB                              R7 R8 R1
-      221 GETTABLEKS                       R7 R7 K36 ["Magnitude"]
-      223 SETTABLEKS                       R7 R6 K31 ["Distance"]
-      225 GETTABLEKS                       R7 R5 K32 ["Instance"]
-      227 SETTABLEKS                       R7 R6 K32 ["Instance"]
-      229 GETTABLEKS                       R7 R5 K33 ["Material"]
-      231 SETTABLEKS                       R7 R6 K33 ["Material"]
-      233 GETTABLEKS                       R7 R5 K34 ["Normal"]
-      235 SETTABLEKS                       R7 R6 K34 ["Normal"]
-      237 GETTABLEKS                       R7 R5 K1 ["Position"]
-      239 SETTABLEKS                       R7 R6 K1 ["Position"]
-      241 MOVE                             R5 R6
-      242 GETUPVAL                         R6 16
-      243 GETTABLEKS                       R6 R6 K23 ["current"]
-      245 GETUPVAL                         R7 17
-      246 GETTABLEKS                       R7 R7 K37 ["Pending"]
-      248 JUMPIFNOTEQ                      R6 R7 ; [+74]
-      250 GETUPVAL                         R6 16
-      251 GETUPVAL                         R7 17
-      252 GETTABLEKS                       R7 R7 K38 ["Active"]
-      254 SETTABLEKS                       R7 R6 K23 ["current"]
-      256 JUMP                             ; [+66]
-      257 GETUPVAL                         R6 16
-      258 GETTABLEKS                       R6 R6 K23 ["current"]
-      260 JUMPIFNOTEQKS                    R6 K38 ["Active"] ; [+7]
-      262 DUPTABLE                         R6 K43 [{["Distance"] = -1, ["Instance"] = , ["Material"], ["Normal"] = {0, 1, 0}, ["Position"] = {0, 0, 0}}]
-      263 GETIMPORT                        R7 K46 [Enum.Material.Air]
-      265 SETTABLEKS                       R7 R6 K33 ["Material"]
-      267 RETURN                           R6 1
-      268 GETUPVAL                         R6 18
-      269 CALL                             R6 0 1
-      270 GETUPVAL                         R7 19
-      271 MOVE                             R8 R1
-      272 MOVE                             R9 R2
-      273 LOADK                            R10 K42 [{0, 0, 0}]
-      274 LOADK                            R11 K41 [{0, 1, 0}]
-      275 CALL                             R7 4 2
-      276 JUMPIFNOT                        R7 ; [+16]
-      277 JUMPIFNOT                        R8 ; [+15]
-      278 LOADN                            R9 0
-      279 JUMPIFNOTLE                      R9 R8 ; [+13]
-      281 DUPTABLE                         R9 K47 [{"Distance", "Normal", "Position"}]
-      282 SUB                              R10 R7 R1
-      283 GETTABLEKS                       R10 R10 K36 ["Magnitude"]
-      285 SETTABLEKS                       R10 R9 K31 ["Distance"]
-      287 SETTABLEKS                       R6 R9 K34 ["Normal"]
-      289 SETTABLEKS                       R7 R9 K1 ["Position"]
-      291 MOVE                             R5 R9
-      292 JUMP                             ; [+16]
-      293 GETUPVAL                         R11 8
-      294 GETTABLEKS                       R11 R11 K20 ["RayLength"]
-      296 MUL                              R10 R2 R11
-      297 ADD                              R9 R1 R10
-      298 DUPTABLE                         R10 K47 [{"Distance", "Normal", "Position"}]
-      299 SUB                              R11 R9 R1
-      300 GETTABLEKS                       R11 R11 K36 ["Magnitude"]
-      302 SETTABLEKS                       R11 R10 K31 ["Distance"]
-      304 SETTABLEKS                       R6 R10 K34 ["Normal"]
-      306 SETTABLEKS                       R9 R10 K1 ["Position"]
-      308 MOVE                             R5 R10
-      309 GETUPVAL                         R9 16
-      310 GETTABLEKS                       R9 R9 K23 ["current"]
-      312 GETUPVAL                         R10 17
-      313 GETTABLEKS                       R10 R10 K37 ["Pending"]
-      315 JUMPIFNOTEQ                      R9 R10 ; [+7]
-      317 GETUPVAL                         R9 16
-      318 GETUPVAL                         R10 17
-      319 GETTABLEKS                       R10 R10 K48 ["Inactive"]
-      321 SETTABLEKS                       R10 R9 K23 ["current"]
-      323 GETUPVAL                         R6 20
-      324 GETUPVAL                         R7 1
-      325 GETUPVAL                         R9 9
-      326 NAMECALL                         R9 R9 K22 ["IsMouseDown"]
-      328 CALL                             R9 1 1
-      329 JUMPIFNOT                        R9 ; [+2]
-      330 GETUPVAL                         R8 21
-      331 JUMP                             ; [+10]
-      332 GETIMPORT                        R8 K51 [CFrame.lookAt]
-      334 GETTABLEKS                       R9 R5 K1 ["Position"]
-      336 GETTABLEKS                       R11 R5 K1 ["Position"]
-      338 GETUPVAL                         R12 18
-      339 CALL                             R12 0 1
-      340 ADD                              R10 R11 R12
-      341 CALL                             R8 2 1
-      342 GETUPVAL                         R9 0
-      343 GETUPVAL                         R10 22
-      344 CALL                             R6 4 1
-      345 JUMPIFNOT                        R6 ; [+1]
-      346 MOVE                             R5 R6
-      347 GETUPVAL                         R9 1
-      348 GETUPVAL                         R10 2
-      349 GETTABLEKS                       R10 R10 K7 ["BrushSettings"]
-      351 GETTABLE                         R8 R9 R10
-      352 GETUPVAL                         R9 3
-      353 GETTABLEKS                       R9 R9 K52 ["Snapping"]
-      355 GETTABLE                         R7 R8 R9
-      356 GETUPVAL                         R8 23
-      357 GETIMPORT                        R9 K54 [table.clone]
-      359 MOVE                             R10 R5
-      360 CALL                             R9 1 -1
-      361 CALL                             R8 -1 0
-      362 JUMPIFEQKNIL                     R7 ; [+45]
-      364 GETUPVAL                         R8 24
-      365 GETTABLEKS                       R8 R8 K55 ["Off"]
-      367 JUMPIFEQ                         R7 R8 ; [+40]
+      215 JUMP                             ; [+12]
+      216 GETUPVAL                         R10 7
+      217 MOVE                             R12 R9
+      218 MOVE                             R13 R1
+      219 GETUPVAL                         R15 10
+      220 GETTABLEKS                       R15 R15 K20 ["RayLength"]
+      222 MUL                              R14 R2 R15
+      223 LOADB                            R15 1
+      224 NAMECALL                         R10 R10 K30 ["RaycastCachedTerrain"]
+      226 CALL                             R10 5 1
+      227 MOVE                             R5 R10
+      228 CLOSEUPVALS                      R6
+      229 JUMPIFNOT                        R5 ; [+40]
+      230 DUPTABLE                         R6 K35 [{"Distance", "Instance", "Material", "Normal", "Position"}]
+      231 GETTABLEKS                       R8 R5 K1 ["Position"]
+      233 SUB                              R7 R8 R1
+      234 GETTABLEKS                       R7 R7 K36 ["Magnitude"]
+      236 SETTABLEKS                       R7 R6 K31 ["Distance"]
+      238 GETTABLEKS                       R7 R5 K32 ["Instance"]
+      240 SETTABLEKS                       R7 R6 K32 ["Instance"]
+      242 GETTABLEKS                       R7 R5 K33 ["Material"]
+      244 SETTABLEKS                       R7 R6 K33 ["Material"]
+      246 GETTABLEKS                       R7 R5 K34 ["Normal"]
+      248 SETTABLEKS                       R7 R6 K34 ["Normal"]
+      250 GETTABLEKS                       R7 R5 K1 ["Position"]
+      252 SETTABLEKS                       R7 R6 K1 ["Position"]
+      254 MOVE                             R5 R6
+      255 GETUPVAL                         R6 18
+      256 GETTABLEKS                       R6 R6 K23 ["current"]
+      258 GETUPVAL                         R7 19
+      259 GETTABLEKS                       R7 R7 K37 ["Pending"]
+      261 JUMPIFNOTEQ                      R6 R7 ; [+74]
+      263 GETUPVAL                         R6 18
+      264 GETUPVAL                         R7 19
+      265 GETTABLEKS                       R7 R7 K38 ["Active"]
+      267 SETTABLEKS                       R7 R6 K23 ["current"]
+      269 JUMP                             ; [+66]
+      270 GETUPVAL                         R6 18
+      271 GETTABLEKS                       R6 R6 K23 ["current"]
+      273 JUMPIFNOTEQKS                    R6 K38 ["Active"] ; [+7]
+      275 DUPTABLE                         R6 K43 [{["Distance"] = -1, ["Instance"] = , ["Material"], ["Normal"] = {0, 1, 0}, ["Position"] = {0, 0, 0}}]
+      276 GETIMPORT                        R7 K46 [Enum.Material.Air]
+      278 SETTABLEKS                       R7 R6 K33 ["Material"]
+      280 RETURN                           R6 1
+      281 GETUPVAL                         R6 20
+      282 CALL                             R6 0 1
+      283 GETUPVAL                         R7 21
+      284 MOVE                             R8 R1
+      285 MOVE                             R9 R2
+      286 LOADK                            R10 K42 [{0, 0, 0}]
+      287 LOADK                            R11 K41 [{0, 1, 0}]
+      288 CALL                             R7 4 2
+      289 JUMPIFNOT                        R7 ; [+16]
+      290 JUMPIFNOT                        R8 ; [+15]
+      291 LOADN                            R9 0
+      292 JUMPIFNOTLE                      R9 R8 ; [+13]
+      294 DUPTABLE                         R9 K47 [{"Distance", "Normal", "Position"}]
+      295 SUB                              R10 R7 R1
+      296 GETTABLEKS                       R10 R10 K36 ["Magnitude"]
+      298 SETTABLEKS                       R10 R9 K31 ["Distance"]
+      300 SETTABLEKS                       R6 R9 K34 ["Normal"]
+      302 SETTABLEKS                       R7 R9 K1 ["Position"]
+      304 MOVE                             R5 R9
+      305 JUMP                             ; [+16]
+      306 GETUPVAL                         R11 10
+      307 GETTABLEKS                       R11 R11 K20 ["RayLength"]
+      309 MUL                              R10 R2 R11
+      310 ADD                              R9 R1 R10
+      311 DUPTABLE                         R10 K47 [{"Distance", "Normal", "Position"}]
+      312 SUB                              R11 R9 R1
+      313 GETTABLEKS                       R11 R11 K36 ["Magnitude"]
+      315 SETTABLEKS                       R11 R10 K31 ["Distance"]
+      317 SETTABLEKS                       R6 R10 K34 ["Normal"]
+      319 SETTABLEKS                       R9 R10 K1 ["Position"]
+      321 MOVE                             R5 R10
+      322 GETUPVAL                         R9 18
+      323 GETTABLEKS                       R9 R9 K23 ["current"]
+      325 GETUPVAL                         R10 19
+      326 GETTABLEKS                       R10 R10 K37 ["Pending"]
+      328 JUMPIFNOTEQ                      R9 R10 ; [+7]
+      330 GETUPVAL                         R9 18
+      331 GETUPVAL                         R10 19
+      332 GETTABLEKS                       R10 R10 K48 ["Inactive"]
+      334 SETTABLEKS                       R10 R9 K23 ["current"]
+      336 GETUPVAL                         R6 22
+      337 GETUPVAL                         R7 1
+      338 GETUPVAL                         R9 11
+      339 NAMECALL                         R9 R9 K22 ["IsMouseDown"]
+      341 CALL                             R9 1 1
+      342 JUMPIFNOT                        R9 ; [+2]
+      343 GETUPVAL                         R8 23
+      344 JUMP                             ; [+10]
+      345 GETIMPORT                        R8 K51 [CFrame.lookAt]
+      347 GETTABLEKS                       R9 R5 K1 ["Position"]
+      349 GETTABLEKS                       R11 R5 K1 ["Position"]
+      351 GETUPVAL                         R12 20
+      352 CALL                             R12 0 1
+      353 ADD                              R10 R11 R12
+      354 CALL                             R8 2 1
+      355 GETUPVAL                         R9 0
+      356 GETUPVAL                         R10 24
+      357 CALL                             R6 4 1
+      358 JUMPIFNOT                        R6 ; [+1]
+      359 MOVE                             R5 R6
+      360 GETUPVAL                         R9 1
+      361 GETUPVAL                         R10 2
+      362 GETTABLEKS                       R10 R10 K4 ["BrushSettings"]
+      364 GETTABLE                         R8 R9 R10
+      365 GETUPVAL                         R9 3
+      366 GETTABLEKS                       R9 R9 K52 ["Snapping"]
+      368 GETTABLE                         R7 R8 R9
       369 GETUPVAL                         R8 25
-      370 GETTABLEKS                       R9 R5 K1 ["Position"]
-      372 CALL                             R8 1 1
-      373 GETUPVAL                         R11 1
-      374 GETUPVAL                         R12 2
-      375 GETTABLEKS                       R12 R12 K7 ["BrushSettings"]
-      377 GETTABLE                         R10 R11 R12
-      378 GETUPVAL                         R11 3
-      379 GETTABLEKS                       R11 R11 K56 ["FixedYPlane"]
-      381 GETTABLE                         R9 R10 R11
-      382 JUMPIFNOT                        R9 ; [+18]
-      383 GETTABLEKS                       R10 R8 K57 ["X"]
-      385 GETUPVAL                         R13 1
-      386 GETUPVAL                         R14 2
-      387 GETTABLEKS                       R14 R14 K7 ["BrushSettings"]
-      389 GETTABLE                         R12 R13 R14
-      390 GETUPVAL                         R13 3
-      391 GETTABLEKS                       R13 R13 K58 ["FixedYPlanePosition"]
-      393 GETTABLE                         R11 R12 R13
-      394 GETTABLEKS                       R12 R8 K59 ["Z"]
-      396 FASTCALL                         VECTOR ; [+2]
-      397 GETIMPORT                        R9 K61 [Vector3.new]
-      399 CALL                             R9 3 1
-      400 MOVE                             R8 R9
-      401 SUB                              R9 R8 R1
-      402 GETTABLEKS                       R9 R9 K36 ["Magnitude"]
-      404 SETTABLEKS                       R9 R5 K31 ["Distance"]
-      406 SETTABLEKS                       R8 R5 K1 ["Position"]
-      408 GETUPVAL                         R8 11
-      409 GETTABLEKS                       R9 R5 K1 ["Position"]
-      411 SETTABLEKS                       R9 R8 K23 ["current"]
-      413 RETURN                           R5 1
+      370 GETIMPORT                        R9 K54 [table.clone]
+      372 MOVE                             R10 R5
+      373 CALL                             R9 1 -1
+      374 CALL                             R8 -1 0
+      375 JUMPIFEQKNIL                     R7 ; [+45]
+      377 GETUPVAL                         R8 26
+      378 GETTABLEKS                       R8 R8 K55 ["Off"]
+      380 JUMPIFEQ                         R7 R8 ; [+40]
+      382 GETUPVAL                         R8 27
+      383 GETTABLEKS                       R9 R5 K1 ["Position"]
+      385 CALL                             R8 1 1
+      386 GETUPVAL                         R11 1
+      387 GETUPVAL                         R12 2
+      388 GETTABLEKS                       R12 R12 K4 ["BrushSettings"]
+      390 GETTABLE                         R10 R11 R12
+      391 GETUPVAL                         R11 3
+      392 GETTABLEKS                       R11 R11 K56 ["FixedYPlane"]
+      394 GETTABLE                         R9 R10 R11
+      395 JUMPIFNOT                        R9 ; [+18]
+      396 GETTABLEKS                       R10 R8 K57 ["X"]
+      398 GETUPVAL                         R13 1
+      399 GETUPVAL                         R14 2
+      400 GETTABLEKS                       R14 R14 K4 ["BrushSettings"]
+      402 GETTABLE                         R12 R13 R14
+      403 GETUPVAL                         R13 3
+      404 GETTABLEKS                       R13 R13 K58 ["FixedYPlanePosition"]
+      406 GETTABLE                         R11 R12 R13
+      407 GETTABLEKS                       R12 R8 K59 ["Z"]
+      409 FASTCALL                         VECTOR ; [+2]
+      410 GETIMPORT                        R9 K61 [Vector3.new]
+      412 CALL                             R9 3 1
+      413 MOVE                             R8 R9
+      414 SUB                              R9 R8 R1
+      415 GETTABLEKS                       R9 R9 K36 ["Magnitude"]
+      417 SETTABLEKS                       R9 R5 K31 ["Distance"]
+      419 SETTABLEKS                       R8 R5 K1 ["Position"]
+      421 GETUPVAL                         R8 13
+      422 GETTABLEKS                       R9 R5 K1 ["Position"]
+      424 SETTABLEKS                       R9 R8 K23 ["current"]
+      426 RETURN                           R5 1
 
 PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["CacheID"]
@@ -666,218 +678,224 @@ PROTO_14:
        66 CALL                             R16 1 1
        67 GETUPVAL                         R17 5
        68 CALL                             R17 0 1
-       69 GETUPVAL                         R19 6
-       70 GETTABLEKS                       R19 R19 K18 ["MaterialSettings"]
-       72 GETTABLE                         R18 R1 R19
-       73 GETUPVAL                         R19 7
-       74 NEWCLOSURE                       R20 P1
-       75 CAPTURE                          VAL R1
-       76 CAPTURE                          UPVAL U6
-       77 CAPTURE                          UPVAL U8
-       78 CAPTURE                          UPVAL U9
-       79 NEWTABLE                         R21 0 1
-       81 GETUPVAL                         R24 6
-       82 GETTABLEKS                       R24 R24 K19 ["BrushSettings"]
-       84 GETTABLE                         R23 R1 R24
-       85 GETUPVAL                         R24 8
-       86 GETTABLEKS                       R24 R24 K20 ["BrushSize"]
-       88 GETTABLE                         R22 R23 R24
-       89 SETLIST                          R21 R22 1 [1]
-       91 CALL                             R19 2 1
-       92 GETUPVAL                         R20 7
-       93 NEWCLOSURE                       R21 P2
-       94 CAPTURE                          VAL R0
-       95 CAPTURE                          UPVAL U10
-       96 CAPTURE                          VAL R1
-       97 CAPTURE                          UPVAL U6
-       98 CAPTURE                          UPVAL U8
-       99 CAPTURE                          VAL R18
-      100 CAPTURE                          UPVAL U11
-      101 CAPTURE                          UPVAL U12
-      102 NEWTABLE                         R22 0 4
-      104 GETUPVAL                         R25 6
-      105 GETTABLEKS                       R25 R25 K19 ["BrushSettings"]
-      107 GETTABLE                         R24 R1 R25
-      108 GETUPVAL                         R25 8
-      109 GETTABLEKS                       R25 R25 K21 ["TemporarySmooth"]
-      111 GETTABLE                         R23 R24 R25
-      112 GETUPVAL                         R26 6
-      113 GETTABLEKS                       R26 R26 K19 ["BrushSettings"]
-      115 GETTABLE                         R25 R1 R26
-      116 GETUPVAL                         R26 8
-      117 GETTABLEKS                       R26 R26 K22 ["PlaneLock"]
-      119 GETTABLE                         R24 R25 R26
-      120 JUMPIFNOT                        R18 ; [+5]
-      121 GETUPVAL                         R26 11
-      122 GETTABLEKS                       R26 R26 K23 ["TargetMaterial"]
-      124 GETTABLE                         R25 R18 R26
-      125 JUMP                             ; [+1]
-      126 LOADB                            R25 1
-      127 MOVE                             R26 R0
-      128 SETLIST                          R22 R23 4 [1]
-      130 CALL                             R20 2 1
-      131 GETUPVAL                         R21 7
-      132 NEWCLOSURE                       R22 P3
-      133 CAPTURE                          VAL R1
-      134 CAPTURE                          UPVAL U6
-      135 CAPTURE                          UPVAL U8
-      136 CAPTURE                          UPVAL U9
-      137 CAPTURE                          UPVAL U13
-      138 CAPTURE                          UPVAL U14
-      139 CAPTURE                          VAL R16
-      140 CAPTURE                          UPVAL U15
-      141 NEWTABLE                         R23 0 1
-      143 MOVE                             R24 R1
-      144 SETLIST                          R23 R24 1 [1]
-      146 CALL                             R21 2 1
-      147 GETUPVAL                         R22 7
-      148 NEWCLOSURE                       R23 P4
-      149 CAPTURE                          UPVAL U6
-      150 CAPTURE                          UPVAL U8
-      151 CAPTURE                          VAL R21
-      152 CAPTURE                          VAL R6
-      153 CAPTURE                          VAL R2
-      154 NEWTABLE                         R24 0 2
-      156 MOVE                             R25 R2
-      157 MOVE                             R26 R21
-      158 SETLIST                          R24 R25 2 [1]
-      160 CALL                             R22 2 1
-      161 GETUPVAL                         R23 7
-      162 NEWCLOSURE                       R24 P5
-      163 CAPTURE                          VAL R4
-      164 CAPTURE                          VAL R1
-      165 CAPTURE                          UPVAL U6
-      166 CAPTURE                          UPVAL U8
-      167 CAPTURE                          VAL R17
-      168 CAPTURE                          UPVAL U16
-      169 CAPTURE                          UPVAL U17
-      170 CAPTURE                          VAL R20
-      171 CAPTURE                          UPVAL U9
-      172 CAPTURE                          VAL R3
-      173 CAPTURE                          VAL R5
-      174 CAPTURE                          VAL R16
-      175 CAPTURE                          VAL R11
-      176 CAPTURE                          VAL R19
-      177 CAPTURE                          VAL R12
-      178 CAPTURE                          UPVAL U18
-      179 CAPTURE                          VAL R15
-      180 CAPTURE                          UPVAL U19
-      181 CAPTURE                          UPVAL U3
-      182 CAPTURE                          UPVAL U20
-      183 CAPTURE                          UPVAL U21
-      184 CAPTURE                          VAL R9
-      185 CAPTURE                          VAL R0
-      186 CAPTURE                          VAL R8
+       69 GETUPVAL                         R18 6
+       70 MOVE                             R19 R17
+       71 CALL                             R18 1 1
+       72 GETUPVAL                         R20 7
+       73 GETTABLEKS                       R20 R20 K18 ["MaterialSettings"]
+       75 GETTABLE                         R19 R1 R20
+       76 GETUPVAL                         R20 8
+       77 NEWCLOSURE                       R21 P1
+       78 CAPTURE                          VAL R1
+       79 CAPTURE                          UPVAL U7
+       80 CAPTURE                          UPVAL U9
+       81 CAPTURE                          UPVAL U10
+       82 NEWTABLE                         R22 0 1
+       84 GETUPVAL                         R25 7
+       85 GETTABLEKS                       R25 R25 K19 ["BrushSettings"]
+       87 GETTABLE                         R24 R1 R25
+       88 GETUPVAL                         R25 9
+       89 GETTABLEKS                       R25 R25 K20 ["BrushSize"]
+       91 GETTABLE                         R23 R24 R25
+       92 SETLIST                          R22 R23 1 [1]
+       94 CALL                             R20 2 1
+       95 GETUPVAL                         R21 8
+       96 NEWCLOSURE                       R22 P2
+       97 CAPTURE                          VAL R0
+       98 CAPTURE                          UPVAL U11
+       99 CAPTURE                          VAL R1
+      100 CAPTURE                          UPVAL U7
+      101 CAPTURE                          UPVAL U9
+      102 CAPTURE                          VAL R19
+      103 CAPTURE                          UPVAL U12
+      104 CAPTURE                          UPVAL U13
+      105 NEWTABLE                         R23 0 4
+      107 GETUPVAL                         R26 7
+      108 GETTABLEKS                       R26 R26 K19 ["BrushSettings"]
+      110 GETTABLE                         R25 R1 R26
+      111 GETUPVAL                         R26 9
+      112 GETTABLEKS                       R26 R26 K21 ["TemporarySmooth"]
+      114 GETTABLE                         R24 R25 R26
+      115 GETUPVAL                         R27 7
+      116 GETTABLEKS                       R27 R27 K19 ["BrushSettings"]
+      118 GETTABLE                         R26 R1 R27
+      119 GETUPVAL                         R27 9
+      120 GETTABLEKS                       R27 R27 K22 ["PlaneLock"]
+      122 GETTABLE                         R25 R26 R27
+      123 JUMPIFNOT                        R19 ; [+5]
+      124 GETUPVAL                         R27 12
+      125 GETTABLEKS                       R27 R27 K23 ["TargetMaterial"]
+      127 GETTABLE                         R26 R19 R27
+      128 JUMP                             ; [+1]
+      129 LOADB                            R26 1
+      130 MOVE                             R27 R0
+      131 SETLIST                          R23 R24 4 [1]
+      133 CALL                             R21 2 1
+      134 GETUPVAL                         R22 8
+      135 NEWCLOSURE                       R23 P3
+      136 CAPTURE                          VAL R1
+      137 CAPTURE                          UPVAL U7
+      138 CAPTURE                          UPVAL U9
+      139 CAPTURE                          UPVAL U10
+      140 CAPTURE                          UPVAL U14
+      141 CAPTURE                          UPVAL U15
+      142 CAPTURE                          VAL R16
+      143 CAPTURE                          UPVAL U16
+      144 NEWTABLE                         R24 0 1
+      146 MOVE                             R25 R1
+      147 SETLIST                          R24 R25 1 [1]
+      149 CALL                             R22 2 1
+      150 GETUPVAL                         R23 8
+      151 NEWCLOSURE                       R24 P4
+      152 CAPTURE                          UPVAL U7
+      153 CAPTURE                          UPVAL U9
+      154 CAPTURE                          VAL R22
+      155 CAPTURE                          VAL R6
+      156 CAPTURE                          VAL R2
+      157 NEWTABLE                         R25 0 2
+      159 MOVE                             R26 R2
+      160 MOVE                             R27 R22
+      161 SETLIST                          R25 R26 2 [1]
+      163 CALL                             R23 2 1
+      164 GETUPVAL                         R24 8
+      165 NEWCLOSURE                       R25 P5
+      166 CAPTURE                          VAL R4
+      167 CAPTURE                          VAL R1
+      168 CAPTURE                          UPVAL U7
+      169 CAPTURE                          UPVAL U9
+      170 CAPTURE                          UPVAL U17
+      171 CAPTURE                          VAL R18
+      172 CAPTURE                          VAL R17
+      173 CAPTURE                          UPVAL U18
+      174 CAPTURE                          UPVAL U19
+      175 CAPTURE                          VAL R21
+      176 CAPTURE                          UPVAL U10
+      177 CAPTURE                          VAL R3
+      178 CAPTURE                          VAL R5
+      179 CAPTURE                          VAL R16
+      180 CAPTURE                          VAL R11
+      181 CAPTURE                          VAL R20
+      182 CAPTURE                          VAL R12
+      183 CAPTURE                          UPVAL U20
+      184 CAPTURE                          VAL R15
+      185 CAPTURE                          UPVAL U21
+      186 CAPTURE                          UPVAL U3
       187 CAPTURE                          UPVAL U22
       188 CAPTURE                          UPVAL U23
-      189 NEWTABLE                         R25 0 12
-      191 NAMECALL                         R27 R3 K24 ["IsMouseDown"]
-      193 CALL                             R27 1 1
-      194 JUMPIFNOT                        R27 ; [+2]
-      195 MOVE                             R26 R9
-      196 JUMP                             ; [+1]
-      197 LOADB                            R26 1
-      198 MOVE                             R27 R11
-      199 MOVE                             R28 R19
-      200 MOVE                             R29 R20
-      201 GETUPVAL                         R32 6
-      202 GETTABLEKS                       R32 R32 K19 ["BrushSettings"]
-      204 GETTABLE                         R31 R1 R32
-      205 GETUPVAL                         R32 8
-      206 GETTABLEKS                       R32 R32 K25 ["IgnoreParts"]
-      208 GETTABLE                         R30 R31 R32
-      209 GETUPVAL                         R33 6
-      210 GETTABLEKS                       R33 R33 K19 ["BrushSettings"]
-      212 GETTABLE                         R32 R1 R33
-      213 GETUPVAL                         R33 8
-      214 GETTABLEKS                       R33 R33 K26 ["IgnoreWater"]
-      216 GETTABLE                         R31 R32 R33
-      217 GETUPVAL                         R34 6
-      218 GETTABLEKS                       R34 R34 K19 ["BrushSettings"]
-      220 GETTABLE                         R33 R1 R34
-      221 GETUPVAL                         R34 8
-      222 GETTABLEKS                       R34 R34 K27 ["Snapping"]
-      224 GETTABLE                         R32 R33 R34
-      225 GETUPVAL                         R35 6
-      226 GETTABLEKS                       R35 R35 K19 ["BrushSettings"]
-      228 GETTABLE                         R34 R1 R35
-      229 GETUPVAL                         R35 8
-      230 GETTABLEKS                       R35 R35 K28 ["FixedYPlane"]
-      232 GETTABLE                         R33 R34 R35
-      233 GETUPVAL                         R36 6
-      234 GETTABLEKS                       R36 R36 K19 ["BrushSettings"]
-      236 GETTABLE                         R35 R1 R36
-      237 GETUPVAL                         R36 8
-      238 GETTABLEKS                       R36 R36 K29 ["FixedYPlanePosition"]
-      240 GETTABLE                         R34 R35 R36
-      241 GETUPVAL                         R37 6
-      242 GETTABLEKS                       R37 R37 K19 ["BrushSettings"]
-      244 GETTABLE                         R36 R1 R37
-      245 GETUPVAL                         R37 8
-      246 GETTABLEKS                       R37 R37 K30 ["PlaneTransform"]
-      248 GETTABLE                         R35 R36 R37
-      249 GETUPVAL                         R38 6
-      250 GETTABLEKS                       R38 R38 K19 ["BrushSettings"]
-      252 GETTABLE                         R37 R1 R38
-      253 GETUPVAL                         R38 8
-      254 GETTABLEKS                       R38 R38 K22 ["PlaneLock"]
-      256 GETTABLE                         R36 R37 R38
-      257 MOVE                             R37 R0
-      258 SETLIST                          R25 R26 12 [1]
-      260 CALL                             R23 2 1
-      261 GETUPVAL                         R24 24
-      262 GETTABLEKS                       R25 R4 K31 ["Button1Down"]
-      264 NEWCLOSURE                       R26 P6
-      265 CAPTURE                          VAL R20
-      266 CAPTURE                          VAL R12
-      267 CAPTURE                          UPVAL U16
-      268 CAPTURE                          VAL R5
-      269 CAPTURE                          VAL R19
-      270 CAPTURE                          VAL R15
-      271 CAPTURE                          UPVAL U19
-      272 NEWTABLE                         R27 0 1
-      274 MOVE                             R28 R5
-      275 SETLIST                          R27 R28 1 [1]
-      277 CALL                             R24 3 0
-      278 GETUPVAL                         R24 24
-      279 GETTABLEKS                       R25 R4 K32 ["Button1Up"]
-      281 NEWCLOSURE                       R26 P7
-      282 CAPTURE                          VAL R11
-      283 CAPTURE                          UPVAL U16
-      284 CAPTURE                          VAL R12
-      285 CAPTURE                          VAL R15
-      286 NEWTABLE                         R27 0 1
-      288 MOVE                             R28 R11
-      289 SETLIST                          R27 R28 1 [1]
-      291 CALL                             R24 3 0
-      292 GETUPVAL                         R24 24
-      293 GETTABLEKS                       R25 R3 K33 ["MouseMoveAction"]
-      295 NEWCLOSURE                       R26 P8
-      296 CAPTURE                          VAL R13
-      297 CAPTURE                          VAL R14
-      298 NEWTABLE                         R27 0 1
-      300 MOVE                             R28 R13
-      301 SETLIST                          R27 R28 1 [1]
-      303 CALL                             R24 3 0
-      304 GETUPVAL                         R24 2
-      305 NEWCLOSURE                       R25 P9
-      306 CAPTURE                          VAL R22
-      307 CAPTURE                          VAL R23
-      308 CAPTURE                          VAL R3
-      309 CAPTURE                          UPVAL U25
-      310 CAPTURE                          VAL R13
-      311 CAPTURE                          VAL R14
-      312 NEWTABLE                         R26 0 4
-      314 MOVE                             R27 R23
-      315 MOVE                             R28 R22
-      316 MOVE                             R29 R13
-      317 MOVE                             R30 R3
-      318 SETLIST                          R26 R27 4 [1]
-      320 CALL                             R24 2 0
-      321 MOVE                             R24 R5
-      322 MOVE                             R25 R7
-      323 GETTABLEKS                       R26 R16 K34 ["current"]
-      325 RETURN                           R24 3
+      189 CAPTURE                          VAL R9
+      190 CAPTURE                          VAL R0
+      191 CAPTURE                          VAL R8
+      192 CAPTURE                          UPVAL U24
+      193 CAPTURE                          UPVAL U25
+      194 NEWTABLE                         R26 0 13
+      196 NAMECALL                         R28 R3 K24 ["IsMouseDown"]
+      198 CALL                             R28 1 1
+      199 JUMPIFNOT                        R28 ; [+2]
+      200 MOVE                             R27 R9
+      201 JUMP                             ; [+1]
+      202 LOADB                            R27 1
+      203 MOVE                             R28 R11
+      204 MOVE                             R29 R20
+      205 MOVE                             R30 R21
+      206 MOVE                             R31 R18
+      207 GETUPVAL                         R34 7
+      208 GETTABLEKS                       R34 R34 K19 ["BrushSettings"]
+      210 GETTABLE                         R33 R1 R34
+      211 GETUPVAL                         R34 9
+      212 GETTABLEKS                       R34 R34 K25 ["IgnoreParts"]
+      214 GETTABLE                         R32 R33 R34
+      215 GETUPVAL                         R35 7
+      216 GETTABLEKS                       R35 R35 K19 ["BrushSettings"]
+      218 GETTABLE                         R34 R1 R35
+      219 GETUPVAL                         R35 9
+      220 GETTABLEKS                       R35 R35 K26 ["IgnoreWater"]
+      222 GETTABLE                         R33 R34 R35
+      223 GETUPVAL                         R36 7
+      224 GETTABLEKS                       R36 R36 K19 ["BrushSettings"]
+      226 GETTABLE                         R35 R1 R36
+      227 GETUPVAL                         R36 9
+      228 GETTABLEKS                       R36 R36 K27 ["Snapping"]
+      230 GETTABLE                         R34 R35 R36
+      231 GETUPVAL                         R37 7
+      232 GETTABLEKS                       R37 R37 K19 ["BrushSettings"]
+      234 GETTABLE                         R36 R1 R37
+      235 GETUPVAL                         R37 9
+      236 GETTABLEKS                       R37 R37 K28 ["FixedYPlane"]
+      238 GETTABLE                         R35 R36 R37
+      239 GETUPVAL                         R38 7
+      240 GETTABLEKS                       R38 R38 K19 ["BrushSettings"]
+      242 GETTABLE                         R37 R1 R38
+      243 GETUPVAL                         R38 9
+      244 GETTABLEKS                       R38 R38 K29 ["FixedYPlanePosition"]
+      246 GETTABLE                         R36 R37 R38
+      247 GETUPVAL                         R39 7
+      248 GETTABLEKS                       R39 R39 K19 ["BrushSettings"]
+      250 GETTABLE                         R38 R1 R39
+      251 GETUPVAL                         R39 9
+      252 GETTABLEKS                       R39 R39 K30 ["PlaneTransform"]
+      254 GETTABLE                         R37 R38 R39
+      255 GETUPVAL                         R40 7
+      256 GETTABLEKS                       R40 R40 K19 ["BrushSettings"]
+      258 GETTABLE                         R39 R1 R40
+      259 GETUPVAL                         R40 9
+      260 GETTABLEKS                       R40 R40 K22 ["PlaneLock"]
+      262 GETTABLE                         R38 R39 R40
+      263 MOVE                             R39 R0
+      264 SETLIST                          R26 R27 13 [1]
+      266 CALL                             R24 2 1
+      267 GETUPVAL                         R25 26
+      268 GETTABLEKS                       R26 R4 K31 ["Button1Down"]
+      270 NEWCLOSURE                       R27 P6
+      271 CAPTURE                          VAL R21
+      272 CAPTURE                          VAL R12
+      273 CAPTURE                          UPVAL U18
+      274 CAPTURE                          VAL R5
+      275 CAPTURE                          VAL R20
+      276 CAPTURE                          VAL R15
+      277 CAPTURE                          UPVAL U21
+      278 NEWTABLE                         R28 0 1
+      280 MOVE                             R29 R5
+      281 SETLIST                          R28 R29 1 [1]
+      283 CALL                             R25 3 0
+      284 GETUPVAL                         R25 26
+      285 GETTABLEKS                       R26 R4 K32 ["Button1Up"]
+      287 NEWCLOSURE                       R27 P7
+      288 CAPTURE                          VAL R11
+      289 CAPTURE                          UPVAL U18
+      290 CAPTURE                          VAL R12
+      291 CAPTURE                          VAL R15
+      292 NEWTABLE                         R28 0 1
+      294 MOVE                             R29 R11
+      295 SETLIST                          R28 R29 1 [1]
+      297 CALL                             R25 3 0
+      298 GETUPVAL                         R25 26
+      299 GETTABLEKS                       R26 R3 K33 ["MouseMoveAction"]
+      301 NEWCLOSURE                       R27 P8
+      302 CAPTURE                          VAL R13
+      303 CAPTURE                          VAL R14
+      304 NEWTABLE                         R28 0 1
+      306 MOVE                             R29 R13
+      307 SETLIST                          R28 R29 1 [1]
+      309 CALL                             R25 3 0
+      310 GETUPVAL                         R25 2
+      311 NEWCLOSURE                       R26 P9
+      312 CAPTURE                          VAL R23
+      313 CAPTURE                          VAL R24
+      314 CAPTURE                          VAL R3
+      315 CAPTURE                          UPVAL U27
+      316 CAPTURE                          VAL R13
+      317 CAPTURE                          VAL R14
+      318 NEWTABLE                         R27 0 4
+      320 MOVE                             R28 R24
+      321 MOVE                             R29 R23
+      322 MOVE                             R30 R13
+      323 MOVE                             R31 R3
+      324 SETLIST                          R27 R28 4 [1]
+      326 CALL                             R25 2 0
+      327 MOVE                             R25 R5
+      328 MOVE                             R26 R7
+      329 GETTABLEKS                       R27 R16 K34 ["current"]
+      331 RETURN                           R25 3
 
 MAIN:
         0 PREPVARARGS                      0
@@ -910,91 +928,103 @@ MAIN:
        47 GETIMPORT                        R9 K5 [require]
        49 GETTABLEKS                       R10 R0 K13 ["Src"]
        51 GETTABLEKS                       R10 R10 K16 ["Hooks"]
-       53 GETTABLEKS                       R10 R10 K18 ["useTerrain"]
+       53 GETTABLEKS                       R10 R10 K18 ["useIgnorePartsRaycastParams"]
        55 CALL                             R9 1 1
        56 GETIMPORT                        R10 K5 [require]
        58 GETTABLEKS                       R11 R0 K13 ["Src"]
-       60 GETTABLEKS                       R11 R11 K19 ["Resources"]
-       62 GETTABLEKS                       R11 R11 K20 ["Constants"]
+       60 GETTABLEKS                       R11 R11 K16 ["Hooks"]
+       62 GETTABLEKS                       R11 R11 K19 ["useTerrain"]
        64 CALL                             R10 1 1
        65 GETIMPORT                        R11 K5 [require]
        67 GETTABLEKS                       R12 R0 K13 ["Src"]
-       69 GETTABLEKS                       R12 R12 K21 ["Util"]
-       71 GETTABLEKS                       R12 R12 K22 ["ApplyPlaneLock"]
+       69 GETTABLEKS                       R12 R12 K20 ["Resources"]
+       71 GETTABLEKS                       R12 R12 K21 ["Constants"]
        73 CALL                             R11 1 1
        74 GETIMPORT                        R12 K5 [require]
        76 GETTABLEKS                       R13 R0 K13 ["Src"]
-       78 GETTABLEKS                       R13 R13 K21 ["Util"]
-       80 GETTABLEKS                       R13 R13 K23 ["ConvertForPivot"]
+       78 GETTABLEKS                       R13 R13 K22 ["Util"]
+       80 GETTABLEKS                       R13 R13 K23 ["ApplyPlaneLock"]
        82 CALL                             R12 1 1
        83 GETIMPORT                        R13 K5 [require]
        85 GETTABLEKS                       R14 R0 K13 ["Src"]
-       87 GETTABLEKS                       R14 R14 K21 ["Util"]
-       89 GETTABLEKS                       R14 R14 K24 ["getCameraLookPlane"]
+       87 GETTABLEKS                       R14 R14 K22 ["Util"]
+       89 GETTABLEKS                       R14 R14 K24 ["ConvertForPivot"]
        91 CALL                             R13 1 1
        92 GETIMPORT                        R14 K5 [require]
        94 GETTABLEKS                       R15 R0 K13 ["Src"]
-       96 GETTABLEKS                       R15 R15 K21 ["Util"]
-       98 GETTABLEKS                       R15 R15 K25 ["getPlaneIntersection"]
+       96 GETTABLEKS                       R15 R15 K22 ["Util"]
+       98 GETTABLEKS                       R15 R15 K25 ["getCameraLookPlane"]
       100 CALL                             R14 1 1
       101 GETIMPORT                        R15 K5 [require]
       103 GETTABLEKS                       R16 R0 K13 ["Src"]
-      105 GETTABLEKS                       R16 R16 K21 ["Util"]
-      107 GETTABLEKS                       R16 R16 K26 ["getSnappedToVoxel"]
+      105 GETTABLEKS                       R16 R16 K22 ["Util"]
+      107 GETTABLEKS                       R16 R16 K26 ["getPlaneIntersection"]
       109 CALL                             R15 1 1
-      110 GETIMPORT                        R16 K28 [game]
-      112 LOADK                            R18 K29 ["CoreGui"]
-      113 NAMECALL                         R16 R16 K30 ["GetService"]
-      115 CALL                             R16 2 1
-      116 GETIMPORT                        R17 K28 [game]
-      118 LOADK                            R19 K31 ["Players"]
-      119 NAMECALL                         R17 R17 K30 ["GetService"]
-      121 CALL                             R17 2 1
-      122 GETIMPORT                        R18 K28 [game]
-      124 LOADK                            R20 K32 ["RunService"]
-      125 NAMECALL                         R18 R18 K30 ["GetService"]
-      127 CALL                             R18 2 1
-      128 GETIMPORT                        R19 K28 [game]
-      130 LOADK                            R21 K33 ["Workspace"]
-      131 NAMECALL                         R19 R19 K30 ["GetService"]
-      133 CALL                             R19 2 1
-      134 GETIMPORT                        R20 K5 [require]
-      136 GETTABLEKS                       R21 R0 K13 ["Src"]
-      138 GETTABLEKS                       R21 R21 K34 ["Types"]
-      140 CALL                             R20 1 1
-      141 GETTABLEKS                       R21 R20 K35 ["BrushSettings"]
-      143 GETTABLEKS                       R22 R20 K36 ["BrushShape"]
-      145 GETTABLEKS                       R23 R20 K37 ["Category"]
-      147 GETTABLEKS                       R24 R20 K38 ["MaterialSettings"]
-      149 GETTABLEKS                       R25 R20 K39 ["PlaneLock"]
-      151 GETTABLEKS                       R26 R20 K40 ["RaycastType"]
-      153 GETTABLEKS                       R27 R20 K41 ["Snapping"]
-      155 GETTABLEKS                       R28 R20 K42 ["Tool"]
-      157 DUPCLOSURE                       R29 K43 [PROTO_14]
-      158 CAPTURE                          VAL R7
-      159 CAPTURE                          VAL R6
-      160 CAPTURE                          VAL R4
-      161 CAPTURE                          VAL R13
-      162 CAPTURE                          VAL R5
-      163 CAPTURE                          VAL R9
-      164 CAPTURE                          VAL R23
-      165 CAPTURE                          VAL R3
-      166 CAPTURE                          VAL R21
-      167 CAPTURE                          VAL R10
-      168 CAPTURE                          VAL R28
-      169 CAPTURE                          VAL R24
-      170 CAPTURE                          VAL R25
-      171 CAPTURE                          VAL R22
-      172 CAPTURE                          VAL R12
-      173 CAPTURE                          VAL R16
-      174 CAPTURE                          VAL R19
-      175 CAPTURE                          VAL R17
-      176 CAPTURE                          VAL R1
-      177 CAPTURE                          VAL R26
-      178 CAPTURE                          VAL R14
-      179 CAPTURE                          VAL R11
-      180 CAPTURE                          VAL R27
-      181 CAPTURE                          VAL R15
-      182 CAPTURE                          VAL R8
-      183 CAPTURE                          VAL R18
-      184 RETURN                           R29 1
+      110 GETIMPORT                        R16 K5 [require]
+      112 GETTABLEKS                       R17 R0 K13 ["Src"]
+      114 GETTABLEKS                       R17 R17 K22 ["Util"]
+      116 GETTABLEKS                       R17 R17 K27 ["getSnappedToVoxel"]
+      118 CALL                             R16 1 1
+      119 GETIMPORT                        R17 K29 [game]
+      121 LOADK                            R19 K30 ["CoreGui"]
+      122 NAMECALL                         R17 R17 K31 ["GetService"]
+      124 CALL                             R17 2 1
+      125 GETIMPORT                        R18 K29 [game]
+      127 LOADK                            R20 K32 ["Players"]
+      128 NAMECALL                         R18 R18 K31 ["GetService"]
+      130 CALL                             R18 2 1
+      131 GETIMPORT                        R19 K29 [game]
+      133 LOADK                            R21 K33 ["RunService"]
+      134 NAMECALL                         R19 R19 K31 ["GetService"]
+      136 CALL                             R19 2 1
+      137 GETIMPORT                        R20 K29 [game]
+      139 LOADK                            R22 K34 ["Workspace"]
+      140 NAMECALL                         R20 R20 K31 ["GetService"]
+      142 CALL                             R20 2 1
+      143 GETIMPORT                        R21 K5 [require]
+      145 GETTABLEKS                       R22 R0 K13 ["Src"]
+      147 GETTABLEKS                       R22 R22 K35 ["Types"]
+      149 CALL                             R21 1 1
+      150 GETTABLEKS                       R22 R21 K36 ["BrushSettings"]
+      152 GETTABLEKS                       R23 R21 K37 ["BrushShape"]
+      154 GETTABLEKS                       R24 R21 K38 ["Category"]
+      156 GETTABLEKS                       R25 R21 K39 ["MaterialSettings"]
+      158 GETTABLEKS                       R26 R21 K40 ["PlaneLock"]
+      160 GETTABLEKS                       R27 R21 K41 ["RaycastType"]
+      162 GETTABLEKS                       R28 R21 K42 ["Snapping"]
+      164 GETTABLEKS                       R29 R21 K43 ["Tool"]
+      166 GETIMPORT                        R30 K5 [require]
+      168 GETTABLEKS                       R31 R0 K13 ["Src"]
+      170 GETTABLEKS                       R31 R31 K44 ["Flags"]
+      172 GETTABLEKS                       R31 R31 K45 ["getFFlagTerrainEditorIgnorePartsUnderTerrain"]
+      174 CALL                             R30 1 1
+      175 DUPCLOSURE                       R31 K46 [PROTO_14]
+      176 CAPTURE                          VAL R7
+      177 CAPTURE                          VAL R6
+      178 CAPTURE                          VAL R4
+      179 CAPTURE                          VAL R14
+      180 CAPTURE                          VAL R5
+      181 CAPTURE                          VAL R10
+      182 CAPTURE                          VAL R9
+      183 CAPTURE                          VAL R24
+      184 CAPTURE                          VAL R3
+      185 CAPTURE                          VAL R22
+      186 CAPTURE                          VAL R11
+      187 CAPTURE                          VAL R29
+      188 CAPTURE                          VAL R25
+      189 CAPTURE                          VAL R26
+      190 CAPTURE                          VAL R23
+      191 CAPTURE                          VAL R13
+      192 CAPTURE                          VAL R17
+      193 CAPTURE                          VAL R30
+      194 CAPTURE                          VAL R20
+      195 CAPTURE                          VAL R18
+      196 CAPTURE                          VAL R1
+      197 CAPTURE                          VAL R27
+      198 CAPTURE                          VAL R15
+      199 CAPTURE                          VAL R12
+      200 CAPTURE                          VAL R28
+      201 CAPTURE                          VAL R16
+      202 CAPTURE                          VAL R8
+      203 CAPTURE                          VAL R19
+      204 RETURN                           R31 1

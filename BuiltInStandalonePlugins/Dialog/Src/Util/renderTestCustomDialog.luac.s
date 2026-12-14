@@ -20,29 +20,31 @@ PROTO_1:
        19 GETTABLEKS                       R7 R7 K9 ["TelemetryServiceContext"]
        21 GETTABLEKS                       R7 R7 K0 ["Provider"]
        23 DUPTABLE                         R8 K11 [{"value"}]
-       24 DUPTABLE                         R9 K13 [{"LogEvent"}]
-       25 DUPCLOSURE                       R10 K14 [PROTO_0]
-       26 SETTABLEKS                       R10 R9 K12 ["LogEvent"]
-       28 SETTABLEKS                       R9 R8 K10 ["value"]
-       30 DUPTABLE                         R9 K16 [{"Element"}]
-       31 GETUPVAL                         R10 5
-       32 GETUPVAL                         R11 7
-       33 GETTABLEKS                       R11 R11 K17 ["component"]
-       35 DUPTABLE                         R12 K21 [{"uri", "input", "onResolved"}]
-       36 GETUPVAL                         R13 7
-       37 GETTABLEKS                       R13 R13 K18 ["uri"]
-       39 SETTABLEKS                       R13 R12 K18 ["uri"]
-       41 SETTABLEKS                       R0 R12 K19 ["input"]
-       43 GETUPVAL                         R13 8
-       44 SETTABLEKS                       R13 R12 K20 ["onResolved"]
-       46 CALL                             R10 2 1
-       47 SETTABLEKS                       R10 R9 K15 ["Element"]
-       49 CALL                             R6 3 1
-       50 SETTABLEKS                       R6 R5 K6 ["TelemetryServiceProvider"]
-       52 CALL                             R3 2 1
-       53 SETTABLEKS                       R3 R2 K0 ["Provider"]
-       55 CALL                             R1 1 -1
-       56 RETURN                           R1 -1
+       24 GETUPVAL                         R9 7
+       25 JUMPIF                           R9 ; [+4]
+       26 DUPTABLE                         R9 K13 [{"LogEvent"}]
+       27 DUPCLOSURE                       R10 K14 [PROTO_0]
+       28 SETTABLEKS                       R10 R9 K12 ["LogEvent"]
+       30 SETTABLEKS                       R9 R8 K10 ["value"]
+       32 DUPTABLE                         R9 K16 [{"Element"}]
+       33 GETUPVAL                         R10 5
+       34 GETUPVAL                         R11 8
+       35 GETTABLEKS                       R11 R11 K17 ["component"]
+       37 DUPTABLE                         R12 K21 [{"uri", "input", "onResolved"}]
+       38 GETUPVAL                         R13 8
+       39 GETTABLEKS                       R13 R13 K18 ["uri"]
+       41 SETTABLEKS                       R13 R12 K18 ["uri"]
+       43 SETTABLEKS                       R0 R12 K19 ["input"]
+       45 GETUPVAL                         R13 9
+       46 SETTABLEKS                       R13 R12 K20 ["onResolved"]
+       48 CALL                             R10 2 1
+       49 SETTABLEKS                       R10 R9 K15 ["Element"]
+       51 CALL                             R6 3 1
+       52 SETTABLEKS                       R6 R5 K6 ["TelemetryServiceProvider"]
+       54 CALL                             R3 2 1
+       55 SETTABLEKS                       R3 R2 K0 ["Provider"]
+       57 CALL                             R1 1 -1
+       58 RETURN                           R1 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -85,67 +87,68 @@ PROTO_5:
 
 PROTO_6:
         0 JUMPIFNOT                        R2 ; [+2]
-        1 MOVE                             R3 R2
+        1 MOVE                             R4 R2
         2 JUMP                             ; [+4]
-        3 GETUPVAL                         R3 0
-        4 GETTABLEKS                       R3 R3 K0 ["new"]
-        6 CALL                             R3 0 1
-        7 GETUPVAL                         R4 1
-        8 GETTABLEKS                       R4 R4 K1 ["mock"]
-       10 CALL                             R4 0 1
-       11 GETUPVAL                         R5 2
-       12 GETTABLEKS                       R5 R5 K2 ["fn"]
-       14 CALL                             R5 0 2
-       15 NEWCLOSURE                       R7 P0
+        3 GETUPVAL                         R4 0
+        4 GETTABLEKS                       R4 R4 K0 ["new"]
+        6 CALL                             R4 0 1
+        7 GETUPVAL                         R5 1
+        8 GETTABLEKS                       R5 R5 K1 ["mock"]
+       10 CALL                             R5 0 1
+       11 GETUPVAL                         R6 2
+       12 GETTABLEKS                       R6 R6 K2 ["fn"]
+       14 CALL                             R6 0 2
+       15 NEWCLOSURE                       R8 P0
        16 CAPTURE                          UPVAL U3
        17 CAPTURE                          UPVAL U4
        18 CAPTURE                          UPVAL U5
-       19 CAPTURE                          VAL R3
-       20 CAPTURE                          VAL R4
+       19 CAPTURE                          VAL R4
+       20 CAPTURE                          VAL R5
        21 CAPTURE                          UPVAL U6
        22 CAPTURE                          UPVAL U7
-       23 CAPTURE                          VAL R0
-       24 CAPTURE                          VAL R6
-       25 GETUPVAL                         R8 8
-       26 MOVE                             R9 R7
-       27 MOVE                             R10 R1
-       28 CALL                             R9 1 -1
-       29 CALL                             R8 -1 1
-       30 GETUPVAL                         R9 9
-       31 GETTABLEKS                       R10 R3 K3 ["subWindows"]
-       33 CALL                             R9 1 1
-       34 GETTABLEKS                       R9 R9 K4 ["toHaveLength"]
-       36 LOADN                            R10 1
-       37 CALL                             R9 1 0
-       38 GETTABLEKS                       R10 R3 K3 ["subWindows"]
-       40 GETTABLEN                        R9 R10 1
-       41 GETUPVAL                         R10 10
-       42 MOVE                             R11 R9
-       43 CALL                             R10 1 1
-       44 GETUPVAL                         R11 11
-       45 GETTABLEKS                       R11 R11 K5 ["join"]
-       47 MOVE                             R12 R8
-       48 MOVE                             R13 R10
-       49 DUPTABLE                         R14 K11 [{"onResolvedSpy", "rerender", "clickPrimaryButton", "clickSecondaryButton", "clickTertiaryButton"}]
-       50 SETTABLEKS                       R5 R14 K6 ["onResolvedSpy"]
-       52 NEWCLOSURE                       R15 P1
-       53 CAPTURE                          VAL R8
-       54 CAPTURE                          VAL R7
-       55 SETTABLEKS                       R15 R14 K7 ["rerender"]
-       57 NEWCLOSURE                       R15 P2
-       58 CAPTURE                          UPVAL U12
-       59 CAPTURE                          VAL R10
-       60 SETTABLEKS                       R15 R14 K8 ["clickPrimaryButton"]
-       62 NEWCLOSURE                       R15 P3
-       63 CAPTURE                          UPVAL U12
-       64 CAPTURE                          VAL R10
-       65 SETTABLEKS                       R15 R14 K9 ["clickSecondaryButton"]
-       67 NEWCLOSURE                       R15 P4
-       68 CAPTURE                          UPVAL U12
-       69 CAPTURE                          VAL R10
-       70 SETTABLEKS                       R15 R14 K10 ["clickTertiaryButton"]
-       72 CALL                             R11 3 -1
-       73 RETURN                           R11 -1
+       23 CAPTURE                          VAL R3
+       24 CAPTURE                          VAL R0
+       25 CAPTURE                          VAL R7
+       26 GETUPVAL                         R9 8
+       27 MOVE                             R10 R8
+       28 MOVE                             R11 R1
+       29 CALL                             R10 1 -1
+       30 CALL                             R9 -1 1
+       31 GETUPVAL                         R10 9
+       32 GETTABLEKS                       R11 R4 K3 ["subWindows"]
+       34 CALL                             R10 1 1
+       35 GETTABLEKS                       R10 R10 K4 ["toHaveLength"]
+       37 LOADN                            R11 1
+       38 CALL                             R10 1 0
+       39 GETTABLEKS                       R11 R4 K3 ["subWindows"]
+       41 GETTABLEN                        R10 R11 1
+       42 GETUPVAL                         R11 10
+       43 MOVE                             R12 R10
+       44 CALL                             R11 1 1
+       45 GETUPVAL                         R12 11
+       46 GETTABLEKS                       R12 R12 K5 ["join"]
+       48 MOVE                             R13 R9
+       49 MOVE                             R14 R11
+       50 DUPTABLE                         R15 K11 [{"onResolvedSpy", "rerender", "clickPrimaryButton", "clickSecondaryButton", "clickTertiaryButton"}]
+       51 SETTABLEKS                       R6 R15 K6 ["onResolvedSpy"]
+       53 NEWCLOSURE                       R16 P1
+       54 CAPTURE                          VAL R9
+       55 CAPTURE                          VAL R8
+       56 SETTABLEKS                       R16 R15 K7 ["rerender"]
+       58 NEWCLOSURE                       R16 P2
+       59 CAPTURE                          UPVAL U12
+       60 CAPTURE                          VAL R11
+       61 SETTABLEKS                       R16 R15 K8 ["clickPrimaryButton"]
+       63 NEWCLOSURE                       R16 P3
+       64 CAPTURE                          UPVAL U12
+       65 CAPTURE                          VAL R11
+       66 SETTABLEKS                       R16 R15 K9 ["clickSecondaryButton"]
+       68 NEWCLOSURE                       R16 P4
+       69 CAPTURE                          UPVAL U12
+       70 CAPTURE                          VAL R11
+       71 SETTABLEKS                       R16 R15 K10 ["clickTertiaryButton"]
+       73 CALL                             R12 3 -1
+       74 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

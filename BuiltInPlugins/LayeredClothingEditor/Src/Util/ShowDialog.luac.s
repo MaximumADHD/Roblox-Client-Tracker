@@ -1,89 +1,203 @@
 PROTO_0:
         0 GETUPVAL                         R1 0
-        1 JUMPIFNOT                        R1 ; [+5]
+        1 JUMPIFNOT                        R1 ; [+7]
         2 GETUPVAL                         R1 1
         3 GETTABLEKS                       R1 R1 K0 ["unmount"]
         5 GETUPVAL                         R2 0
         6 CALL                             R1 1 0
-        7 GETTABLEKS                       R1 R0 K1 ["OnClose"]
-        9 JUMPIFNOT                        R1 ; [+3]
-       10 GETTABLEKS                       R1 R0 K1 ["OnClose"]
-       12 CALL                             R1 0 0
-       13 RETURN                           R0 0
+        7 LOADNIL                          R1
+        8 SETUPVAL                         R1 0
+        9 GETUPVAL                         R1 2
+       10 JUMPIFNOT                        R1 ; [+8]
+       11 GETUPVAL                         R1 3
+       12 JUMPIFNOT                        R1 ; [+6]
+       13 GETUPVAL                         R1 3
+       14 NAMECALL                         R1 R1 K1 ["destroy"]
+       16 CALL                             R1 1 0
+       17 LOADNIL                          R1
+       18 SETUPVAL                         R1 3
+       19 GETTABLEKS                       R1 R0 K2 ["OnClose"]
+       21 JUMPIFNOT                        R1 ; [+3]
+       22 GETTABLEKS                       R1 R0 K2 ["OnClose"]
+       24 CALL                             R1 0 0
+       25 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
-        2 JUMPIFNOT                        R1 ; [+5]
+        2 JUMPIFNOT                        R1 ; [+7]
         3 GETUPVAL                         R1 2
         4 GETTABLEKS                       R1 R1 K0 ["unmount"]
         6 GETUPVAL                         R2 1
         7 CALL                             R1 1 0
-        8 GETTABLEKS                       R1 R0 K1 ["OnClose"]
-       10 JUMPIFNOT                        R1 ; [+3]
-       11 GETTABLEKS                       R1 R0 K1 ["OnClose"]
-       13 CALL                             R1 0 0
-       14 RETURN                           R0 0
+        8 LOADNIL                          R1
+        9 SETUPVAL                         R1 1
+       10 GETUPVAL                         R1 3
+       11 JUMPIFNOT                        R1 ; [+8]
+       12 GETUPVAL                         R1 4
+       13 JUMPIFNOT                        R1 ; [+6]
+       14 GETUPVAL                         R1 4
+       15 NAMECALL                         R1 R1 K1 ["destroy"]
+       17 CALL                             R1 1 0
+       18 LOADNIL                          R1
+       19 SETUPVAL                         R1 4
+       20 GETTABLEKS                       R1 R0 K2 ["OnClose"]
+       22 JUMPIFNOT                        R1 ; [+3]
+       23 GETTABLEKS                       R1 R0 K2 ["OnClose"]
+       25 CALL                             R1 0 0
+       26 RETURN                           R0 0
 
 PROTO_2:
-        0 LOADNIL                          R4
-        1 NEWCLOSURE                       R5 P0
-        2 CAPTURE                          REF R4
-        3 CAPTURE                          UPVAL U0
-        4 GETUPVAL                         R6 1
-        5 GETTABLEKS                       R6 R6 K0 ["RunTests"]
-        7 CALL                             R6 0 1
-        8 LOADNIL                          R7
-        9 JUMPIFNOT                        R6 ; [+6]
-       10 GETUPVAL                         R8 2
-       11 GETTABLEKS                       R8 R8 K1 ["mock"]
-       13 CALL                             R8 0 1
-       14 MOVE                             R7 R8
-       15 JUMP                             ; [+5]
-       16 GETUPVAL                         R8 2
-       17 GETTABLEKS                       R8 R8 K2 ["makePluginTheme"]
-       19 CALL                             R8 0 1
-       20 MOVE                             R7 R8
-       21 GETUPVAL                         R8 3
-       22 GETTABLEKS                       R8 R8 K3 ["provide"]
-       24 NEWTABLE                         R9 0 4
-       26 MOVE                             R10 R1
-       27 MOVE                             R11 R7
-       28 MOVE                             R12 R0
-       29 GETUPVAL                         R13 4
-       30 GETTABLEKS                       R13 R13 K4 ["new"]
-       32 NAMECALL                         R14 R0 K5 ["get"]
-       34 CALL                             R14 1 1
-       35 NAMECALL                         R14 R14 K6 ["getMouse"]
-       37 CALL                             R14 1 -1
-       38 CALL                             R13 -1 -1
-       39 SETLIST                          R9 R10 -1 [1]
-       41 NEWTABLE                         R10 0 1
-       43 GETUPVAL                         R11 0
-       44 GETTABLEKS                       R11 R11 K7 ["createElement"]
-       46 MOVE                             R12 R2
-       47 GETUPVAL                         R13 5
-       48 GETTABLEKS                       R13 R13 K8 ["Dictionary"]
-       50 GETTABLEKS                       R13 R13 K9 ["join"]
-       52 MOVE                             R14 R3
-       53 DUPTABLE                         R15 K11 [{"OnClose"}]
-       54 NEWCLOSURE                       R16 P1
-       55 CAPTURE                          VAL R3
-       56 CAPTURE                          REF R4
-       57 CAPTURE                          UPVAL U0
-       58 SETTABLEKS                       R16 R15 K10 ["OnClose"]
-       60 CALL                             R13 2 -1
-       61 CALL                             R11 -1 -1
-       62 SETLIST                          R10 R11 -1 [1]
-       64 CALL                             R8 2 1
-       65 GETUPVAL                         R9 0
-       66 GETTABLEKS                       R9 R9 K12 ["mount"]
-       68 MOVE                             R10 R8
-       69 LOADNIL                          R11
-       70 CALL                             R9 2 1
-       71 MOVE                             R4 R9
-       72 CLOSEUPVALS                      R4
-       73 RETURN                           R5 1
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R1 1
+        2 JUMPIFNOT                        R1 ; [+7]
+        3 GETUPVAL                         R1 2
+        4 GETTABLEKS                       R1 R1 K0 ["unmount"]
+        6 GETUPVAL                         R2 1
+        7 CALL                             R1 1 0
+        8 LOADNIL                          R1
+        9 SETUPVAL                         R1 1
+       10 GETUPVAL                         R1 3
+       11 JUMPIFNOT                        R1 ; [+8]
+       12 GETUPVAL                         R1 4
+       13 JUMPIFNOT                        R1 ; [+6]
+       14 GETUPVAL                         R1 4
+       15 NAMECALL                         R1 R1 K1 ["destroy"]
+       17 CALL                             R1 1 0
+       18 LOADNIL                          R1
+       19 SETUPVAL                         R1 4
+       20 GETTABLEKS                       R1 R0 K2 ["OnClose"]
+       22 JUMPIFNOT                        R1 ; [+3]
+       23 GETTABLEKS                       R1 R0 K2 ["OnClose"]
+       25 CALL                             R1 0 0
+       26 RETURN                           R0 0
+
+PROTO_3:
+        0 LOADNIL                          R5
+        1 LOADNIL                          R6
+        2 LOADB                            R7 0
+        3 NEWCLOSURE                       R8 P0
+        4 CAPTURE                          REF R5
+        5 CAPTURE                          UPVAL U0
+        6 CAPTURE                          REF R7
+        7 CAPTURE                          REF R6
+        8 GETUPVAL                         R9 1
+        9 GETTABLEKS                       R9 R9 K0 ["RunTests"]
+       11 CALL                             R9 0 1
+       12 LOADNIL                          R10
+       13 JUMPIFNOT                        R9 ; [+6]
+       14 GETUPVAL                         R11 2
+       15 GETTABLEKS                       R11 R11 K1 ["mock"]
+       17 CALL                             R11 0 1
+       18 MOVE                             R10 R11
+       19 JUMP                             ; [+5]
+       20 GETUPVAL                         R11 2
+       21 GETTABLEKS                       R11 R11 K2 ["makePluginTheme"]
+       23 CALL                             R11 0 1
+       24 MOVE                             R10 R11
+       25 LOADNIL                          R11
+       26 GETUPVAL                         R12 3
+       27 CALL                             R12 0 1
+       28 JUMPIFNOT                        R12 ; [+67]
+       29 FASTCALL2K                       ASSERT R4 K3 ; [+5]
+       31 MOVE                             R13 R4
+       32 LOADK                            R14 K3 ["showDialog requires a dialogName for StudioFoundation dialogs"]
+       33 GETIMPORT                        R12 K5 [assert]
+       35 CALL                             R12 2 0
+       36 GETTABLEKS                       R12 R0 K6 ["getDesign"]
+       38 JUMPIFNOT                        R12 ; [+5]
+       39 NAMECALL                         R12 R0 K6 ["getDesign"]
+       41 CALL                             R12 1 1
+       42 MOVE                             R6 R12
+       43 JUMP                             ; [+1]
+       44 LOADNIL                          R6
+       45 JUMPIFNOTEQKNIL                  R6 ; [+15]
+       47 GETUPVAL                         R12 4
+       48 GETTABLEKS                       R12 R12 K7 ["Design"]
+       50 GETTABLEKS                       R12 R12 K8 ["new"]
+       52 GETUPVAL                         R13 5
+       53 NAMECALL                         R14 R0 K9 ["get"]
+       55 CALL                             R14 1 1
+       56 GETUPVAL                         R15 6
+       57 CALL                             R13 2 -1
+       58 CALL                             R12 -1 1
+       59 MOVE                             R6 R12
+       60 LOADB                            R7 1
+       61 GETUPVAL                         R12 7
+       62 GETTABLEKS                       R12 R12 K10 ["join"]
+       64 NAMECALL                         R13 R0 K9 ["get"]
+       66 CALL                             R13 1 1
+       67 NAMECALL                         R13 R13 K11 ["GetUri"]
+       69 CALL                             R13 1 1
+       70 DUPTABLE                         R14 K15 [{["Category"] = "Widget", ["ItemId"]}]
+       71 LOADK                            R16 K16 ["Dialog/"]
+       72 MOVE                             R17 R4
+       73 CONCAT                           R15 R16 R17
+       74 SETTABLEKS                       R15 R14 K14 ["ItemId"]
+       76 CALL                             R12 2 1
+       77 GETUPVAL                         R13 0
+       78 GETTABLEKS                       R13 R13 K17 ["createElement"]
+       80 GETUPVAL                         R14 8
+       81 GETUPVAL                         R15 9
+       82 MOVE                             R16 R1
+       83 MOVE                             R17 R2
+       84 MOVE                             R18 R3
+       85 MOVE                             R19 R12
+       86 NEWCLOSURE                       R20 P1
+       87 CAPTURE                          VAL R3
+       88 CAPTURE                          REF R5
+       89 CAPTURE                          UPVAL U0
+       90 CAPTURE                          REF R7
+       91 CAPTURE                          REF R6
+       92 CALL                             R15 5 -1
+       93 CALL                             R13 -1 1
+       94 MOVE                             R11 R13
+       95 JUMP                             ; [+22]
+       96 GETUPVAL                         R12 0
+       97 GETTABLEKS                       R12 R12 K17 ["createElement"]
+       99 MOVE                             R13 R2
+      100 GETUPVAL                         R14 10
+      101 GETTABLEKS                       R14 R14 K18 ["Dictionary"]
+      103 GETTABLEKS                       R14 R14 K10 ["join"]
+      105 MOVE                             R15 R3
+      106 DUPTABLE                         R16 K20 [{"OnClose"}]
+      107 NEWCLOSURE                       R17 P2
+      108 CAPTURE                          VAL R3
+      109 CAPTURE                          REF R5
+      110 CAPTURE                          UPVAL U0
+      111 CAPTURE                          REF R7
+      112 CAPTURE                          REF R6
+      113 SETTABLEKS                       R17 R16 K19 ["OnClose"]
+      115 CALL                             R14 2 -1
+      116 CALL                             R12 -1 1
+      117 MOVE                             R11 R12
+      118 GETUPVAL                         R12 4
+      119 GETTABLEKS                       R12 R12 K21 ["provide"]
+      121 NEWTABLE                         R13 0 5
+      123 MOVE                             R14 R1
+      124 MOVE                             R15 R10
+      125 MOVE                             R16 R0
+      126 GETUPVAL                         R17 11
+      127 GETTABLEKS                       R17 R17 K8 ["new"]
+      129 NAMECALL                         R18 R0 K9 ["get"]
+      131 CALL                             R18 1 1
+      132 NAMECALL                         R18 R18 K22 ["GetMouse"]
+      134 CALL                             R18 1 -1
+      135 CALL                             R17 -1 1
+      136 MOVE                             R18 R6
+      137 SETLIST                          R13 R14 5 [1]
+      139 NEWTABLE                         R14 0 1
+      141 MOVE                             R15 R11
+      142 SETLIST                          R14 R15 1 [1]
+      144 CALL                             R12 2 1
+      145 GETUPVAL                         R13 0
+      146 GETTABLEKS                       R13 R13 K23 ["mount"]
+      148 MOVE                             R14 R12
+      149 LOADNIL                          R15
+      150 CALL                             R13 2 1
+      151 MOVE                             R5 R13
+      152 CLOSEUPVALS                      R5
+      153 RETURN                           R8 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -101,30 +215,51 @@ MAIN:
        22 CALL                             R2 1 1
        23 GETIMPORT                        R3 K4 [require]
        25 GETTABLEKS                       R4 R0 K5 ["Packages"]
-       27 GETTABLEKS                       R4 R4 K8 ["AvatarToolsShared"]
+       27 GETTABLEKS                       R4 R4 K8 ["StudioFoundation"]
        29 CALL                             R3 1 1
-       30 GETTABLEKS                       R4 R2 K9 ["ContextServices"]
-       32 GETTABLEKS                       R5 R4 K10 ["Mouse"]
-       34 GETIMPORT                        R6 K4 [require]
-       36 GETTABLEKS                       R7 R0 K11 ["Src"]
-       38 GETTABLEKS                       R7 R7 K12 ["Resources"]
-       40 GETTABLEKS                       R7 R7 K13 ["PluginTheme"]
-       42 CALL                             R6 1 1
-       43 GETIMPORT                        R7 K4 [require]
-       45 GETTABLEKS                       R8 R0 K11 ["Src"]
-       47 GETTABLEKS                       R8 R8 K14 ["Util"]
-       49 GETTABLEKS                       R8 R8 K15 ["DebugFlags"]
-       51 CALL                             R7 1 1
-       52 GETIMPORT                        R8 K4 [require]
-       54 GETTABLEKS                       R9 R0 K5 ["Packages"]
-       56 GETTABLEKS                       R9 R9 K16 ["Cryo"]
-       58 CALL                             R8 1 1
-       59 GETTABLEKS                       R9 R2 K9 ["ContextServices"]
-       61 DUPCLOSURE                       R10 K17 [PROTO_2]
-       62 CAPTURE                          VAL R1
-       63 CAPTURE                          VAL R7
-       64 CAPTURE                          VAL R6
-       65 CAPTURE                          VAL R9
-       66 CAPTURE                          VAL R5
-       67 CAPTURE                          VAL R8
-       68 RETURN                           R10 1
+       30 GETTABLEKS                       R4 R3 K9 ["Components"]
+       32 GETTABLEKS                       R4 R4 K10 ["ConfirmDialog"]
+       34 GETTABLEKS                       R5 R3 K11 ["Util"]
+       36 GETTABLEKS                       R5 R5 K12 ["StudioUri"]
+       38 GETTABLEKS                       R6 R2 K13 ["ContextServices"]
+       40 GETTABLEKS                       R7 R6 K14 ["Mouse"]
+       42 GETTABLEKS                       R8 R2 K15 ["Styling"]
+       44 GETTABLEKS                       R8 R8 K16 ["registerPluginStyles"]
+       46 GETIMPORT                        R9 K4 [require]
+       48 GETTABLEKS                       R10 R0 K17 ["Src"]
+       50 GETTABLEKS                       R10 R10 K18 ["Flags"]
+       52 GETTABLEKS                       R10 R10 K19 ["getFFlagLayeredClothingEditorMigrateStyledDialog"]
+       54 CALL                             R9 1 1
+       55 GETIMPORT                        R10 K4 [require]
+       57 GETTABLEKS                       R11 R0 K17 ["Src"]
+       59 GETTABLEKS                       R11 R11 K20 ["Resources"]
+       61 GETTABLEKS                       R11 R11 K21 ["PluginTheme"]
+       63 CALL                             R10 1 1
+       64 GETIMPORT                        R11 K4 [require]
+       66 GETTABLEKS                       R12 R0 K17 ["Src"]
+       68 GETTABLEKS                       R12 R12 K11 ["Util"]
+       70 GETTABLEKS                       R12 R12 K22 ["DebugFlags"]
+       72 CALL                             R11 1 1
+       73 GETIMPORT                        R12 K4 [require]
+       75 GETTABLEKS                       R13 R0 K17 ["Src"]
+       77 GETTABLEKS                       R13 R13 K11 ["Util"]
+       79 GETTABLEKS                       R13 R13 K23 ["getFoundationConfirmDialogProps"]
+       81 CALL                             R12 1 1
+       82 GETIMPORT                        R13 K4 [require]
+       84 GETTABLEKS                       R14 R0 K5 ["Packages"]
+       86 GETTABLEKS                       R14 R14 K24 ["Cryo"]
+       88 CALL                             R13 1 1
+       89 DUPCLOSURE                       R14 K25 [PROTO_3]
+       90 CAPTURE                          VAL R1
+       91 CAPTURE                          VAL R11
+       92 CAPTURE                          VAL R10
+       93 CAPTURE                          VAL R9
+       94 CAPTURE                          VAL R6
+       95 CAPTURE                          VAL R8
+       96 CAPTURE                          VAL R0
+       97 CAPTURE                          VAL R5
+       98 CAPTURE                          VAL R4
+       99 CAPTURE                          VAL R12
+      100 CAPTURE                          VAL R13
+      101 CAPTURE                          VAL R7
+      102 RETURN                           R14 1

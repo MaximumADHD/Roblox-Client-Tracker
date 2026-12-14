@@ -21,186 +21,177 @@ PROTO_0:
        26 CALL                             R3 -1 1
        27 SETTABLEKS                       R3 R2 K6 ["collisionHitAndTouchDetectionSetting"]
        29 GETUPVAL                         R3 1
-       30 GETIMPORT                        R4 K9 [Enum.AvatarSettingsLegacyCollisionMode.InnerBoxColliders]
-       32 GETUPVAL                         R5 2
-       33 MOVE                             R6 R0
-       34 GETUPVAL                         R7 3
-       35 GETTABLEKS                       R7 R7 K10 ["collisionMethodSetting"]
-       37 CALL                             R5 2 -1
-       38 CALL                             R3 -1 1
-       39 SETTABLEKS                       R3 R2 K10 ["collisionMethodSetting"]
-       41 GETUPVAL                         R3 1
-       42 LOADK                            R4 K11 [{2, 4, 1}]
-       43 GETUPVAL                         R5 2
-       44 MOVE                             R6 R0
-       45 GETUPVAL                         R7 3
-       46 GETTABLEKS                       R7 R7 K12 ["collisionSizeSetting"]
-       48 CALL                             R5 2 -1
-       49 CALL                             R3 -1 1
-       50 SETTABLEKS                       R3 R2 K12 ["collisionSizeSetting"]
-       52 GETUPVAL                         R3 4
-       53 CALL                             R3 0 1
-       54 JUMPIFNOT                        R3 ; [+11]
-       55 GETUPVAL                         R3 1
-       56 LOADB                            R4 1
-       57 GETUPVAL                         R5 2
-       58 MOVE                             R6 R0
-       59 GETUPVAL                         R7 3
-       60 GETTABLEKS                       R7 R7 K13 ["collisionBodyPartsCollidableOnDeathSetting"]
-       62 CALL                             R5 2 -1
-       63 CALL                             R3 -1 1
-       64 SETTABLEKS                       R3 R2 K13 ["collisionBodyPartsCollidableOnDeathSetting"]
-       66 GETUPVAL                         R3 5
-       67 CALL                             R3 0 1
-       68 JUMPIFNOT                        R3 ; [+11]
-       69 GETUPVAL                         R3 1
-       70 LOADK                            R4 K14 [{2, 5.5, 1}]
+       30 LOADK                            R4 K7 [{2, 4, 1}]
+       31 GETUPVAL                         R5 2
+       32 MOVE                             R6 R0
+       33 GETUPVAL                         R7 3
+       34 GETTABLEKS                       R7 R7 K8 ["collisionSizeSetting"]
+       36 CALL                             R5 2 -1
+       37 CALL                             R3 -1 1
+       38 SETTABLEKS                       R3 R2 K8 ["collisionSizeSetting"]
+       40 GETUPVAL                         R3 4
+       41 CALL                             R3 0 1
+       42 JUMPIFNOT                        R3 ; [+11]
+       43 GETUPVAL                         R3 1
+       44 LOADB                            R4 1
+       45 GETUPVAL                         R5 2
+       46 MOVE                             R6 R0
+       47 GETUPVAL                         R7 3
+       48 GETTABLEKS                       R7 R7 K9 ["collisionBodyPartsCollidableOnDeathSetting"]
+       50 CALL                             R5 2 -1
+       51 CALL                             R3 -1 1
+       52 SETTABLEKS                       R3 R2 K9 ["collisionBodyPartsCollidableOnDeathSetting"]
+       54 GETUPVAL                         R3 5
+       55 CALL                             R3 0 1
+       56 JUMPIFNOT                        R3 ; [+11]
+       57 GETUPVAL                         R3 1
+       58 LOADK                            R4 K10 [{2, 5.5, 1}]
+       59 GETUPVAL                         R5 2
+       60 MOVE                             R6 R0
+       61 GETUPVAL                         R7 3
+       62 GETTABLEKS                       R7 R7 K11 ["collisionHitboxSizeSetting"]
+       64 CALL                             R5 2 -1
+       65 CALL                             R3 -1 1
+       66 SETTABLEKS                       R3 R2 K11 ["collisionHitboxSizeSetting"]
+       68 GETUPVAL                         R3 1
+       69 GETIMPORT                        R4 K14 [Enum.AvatarSettingsCharacterControllerMode.LegacyHumanoid]
        71 GETUPVAL                         R5 2
        72 MOVE                             R6 R0
        73 GETUPVAL                         R7 3
-       74 GETTABLEKS                       R7 R7 K15 ["collisionHitboxSizeSetting"]
+       74 GETTABLEKS                       R7 R7 K15 ["characterControllerModeSetting"]
        76 CALL                             R5 2 -1
        77 CALL                             R3 -1 1
-       78 SETTABLEKS                       R3 R2 K15 ["collisionHitboxSizeSetting"]
-       80 GETUPVAL                         R3 1
-       81 GETIMPORT                        R4 K18 [Enum.AvatarSettingsCharacterControllerMode.LegacyHumanoid]
-       83 GETUPVAL                         R5 2
-       84 MOVE                             R6 R0
-       85 GETUPVAL                         R7 3
-       86 GETTABLEKS                       R7 R7 K19 ["characterControllerModeSetting"]
-       88 CALL                             R5 2 -1
-       89 CALL                             R3 -1 1
-       90 SETTABLEKS                       R3 R2 K19 ["characterControllerModeSetting"]
-       92 GETUPVAL                         R3 6
-       93 CALL                             R3 0 1
-       94 JUMPIFNOT                        R3 ; [+11]
-       95 GETUPVAL                         R3 1
-       96 LOADB                            R4 0
-       97 GETUPVAL                         R5 2
-       98 MOVE                             R6 R0
-       99 GETUPVAL                         R7 3
-      100 GETTABLEKS                       R7 R7 K20 ["highFidelityMotionEnabledSetting"]
-      102 CALL                             R5 2 -1
-      103 CALL                             R3 -1 1
-      104 SETTABLEKS                       R3 R2 K20 ["highFidelityMotionEnabledSetting"]
-      106 GETUPVAL                         R3 1
-      107 LOADB                            R4 1
-      108 GETUPVAL                         R5 2
-      109 MOVE                             R6 R0
-      110 GETUPVAL                         R7 3
-      111 GETTABLEKS                       R7 R7 K21 ["defaultAbilitiesEnableRunningSetting"]
-      113 CALL                             R5 2 -1
-      114 CALL                             R3 -1 1
-      115 SETTABLEKS                       R3 R2 K21 ["defaultAbilitiesEnableRunningSetting"]
-      117 GETUPVAL                         R3 1
-      118 LOADB                            R4 1
-      119 GETUPVAL                         R5 2
-      120 MOVE                             R6 R0
-      121 GETUPVAL                         R7 3
-      122 GETTABLEKS                       R7 R7 K22 ["defaultAbilitiesEnableJumpingSetting"]
-      124 CALL                             R5 2 -1
-      125 CALL                             R3 -1 1
-      126 SETTABLEKS                       R3 R2 K22 ["defaultAbilitiesEnableJumpingSetting"]
-      128 GETUPVAL                         R3 1
-      129 LOADB                            R4 1
-      130 GETUPVAL                         R5 2
-      131 MOVE                             R6 R0
-      132 GETUPVAL                         R7 3
-      133 GETTABLEKS                       R7 R7 K23 ["defaultAbilitiesEnableSittingSetting"]
-      135 CALL                             R5 2 -1
-      136 CALL                             R3 -1 1
-      137 SETTABLEKS                       R3 R2 K23 ["defaultAbilitiesEnableSittingSetting"]
-      139 GETUPVAL                         R3 1
-      140 LOADB                            R4 1
-      141 GETUPVAL                         R5 2
-      142 MOVE                             R6 R0
-      143 GETUPVAL                         R7 3
-      144 GETTABLEKS                       R7 R7 K24 ["defaultAbilitiesEnableFallingDownSetting"]
-      146 CALL                             R5 2 -1
-      147 CALL                             R3 -1 1
-      148 SETTABLEKS                       R3 R2 K24 ["defaultAbilitiesEnableFallingDownSetting"]
-      150 GETUPVAL                         R3 1
-      151 LOADB                            R4 1
-      152 GETUPVAL                         R5 2
-      153 MOVE                             R6 R0
-      154 GETUPVAL                         R7 3
-      155 GETTABLEKS                       R7 R7 K25 ["defaultAbilitiesEnableGettingUpSetting"]
-      157 CALL                             R5 2 -1
-      158 CALL                             R3 -1 1
-      159 SETTABLEKS                       R3 R2 K25 ["defaultAbilitiesEnableGettingUpSetting"]
-      161 GETUPVAL                         R3 1
-      162 LOADB                            R4 1
-      163 GETUPVAL                         R5 2
-      164 MOVE                             R6 R0
-      165 GETUPVAL                         R7 3
-      166 GETTABLEKS                       R7 R7 K26 ["defaultAbilitiesEnableClimbingSetting"]
-      168 CALL                             R5 2 -1
-      169 CALL                             R3 -1 1
-      170 SETTABLEKS                       R3 R2 K26 ["defaultAbilitiesEnableClimbingSetting"]
-      172 GETUPVAL                         R3 1
-      173 LOADB                            R4 1
-      174 GETUPVAL                         R5 2
-      175 MOVE                             R6 R0
-      176 GETUPVAL                         R7 3
-      177 GETTABLEKS                       R7 R7 K27 ["defaultAbilitiesEnableSwimmingSetting"]
-      179 CALL                             R5 2 -1
-      180 CALL                             R3 -1 1
-      181 SETTABLEKS                       R3 R2 K27 ["defaultAbilitiesEnableSwimmingSetting"]
-      183 GETUPVAL                         R3 7
-      184 CALL                             R3 0 1
-      185 JUMPIFNOT                        R3 ; [+22]
-      186 GETUPVAL                         R3 1
-      187 LOADB                            R4 1
-      188 GETUPVAL                         R5 2
-      189 MOVE                             R6 R0
-      190 GETUPVAL                         R7 3
-      191 GETTABLEKS                       R7 R7 K28 ["defaultAbilitiesEnableCrouchingSetting"]
-      193 CALL                             R5 2 -1
-      194 CALL                             R3 -1 1
-      195 SETTABLEKS                       R3 R2 K28 ["defaultAbilitiesEnableCrouchingSetting"]
-      197 GETUPVAL                         R3 1
-      198 LOADB                            R4 1
-      199 GETUPVAL                         R5 2
-      200 MOVE                             R6 R0
-      201 GETUPVAL                         R7 3
-      202 GETTABLEKS                       R7 R7 K29 ["defaultAbilitiesEnableSprintingSetting"]
-      204 CALL                             R5 2 -1
-      205 CALL                             R3 -1 1
-      206 SETTABLEKS                       R3 R2 K29 ["defaultAbilitiesEnableSprintingSetting"]
-      208 GETUPVAL                         R3 8
-      209 CALL                             R3 0 1
-      210 JUMPIFNOT                        R3 ; [+11]
-      211 GETUPVAL                         R3 1
-      212 LOADB                            R4 1
-      213 GETUPVAL                         R5 2
-      214 MOVE                             R6 R0
-      215 GETUPVAL                         R7 3
-      216 GETTABLEKS                       R7 R7 K30 ["defaultAbilitiesEnableTurningSetting"]
-      218 CALL                             R5 2 -1
-      219 CALL                             R3 -1 1
-      220 SETTABLEKS                       R3 R2 K30 ["defaultAbilitiesEnableTurningSetting"]
-      222 GETUPVAL                         R3 9
-      223 CALL                             R3 0 1
-      224 JUMPIFNOT                        R3 ; [+22]
-      225 GETUPVAL                         R3 1
-      226 LOADB                            R4 1
-      227 GETUPVAL                         R5 2
-      228 MOVE                             R6 R0
-      229 GETUPVAL                         R7 3
-      230 GETTABLEKS                       R7 R7 K31 ["defaultAbilitiesEnableHoldingSetting"]
-      232 CALL                             R5 2 -1
-      233 CALL                             R3 -1 1
-      234 SETTABLEKS                       R3 R2 K31 ["defaultAbilitiesEnableHoldingSetting"]
-      236 GETUPVAL                         R3 1
-      237 LOADB                            R4 1
-      238 GETUPVAL                         R5 2
-      239 MOVE                             R6 R0
-      240 GETUPVAL                         R7 3
-      241 GETTABLEKS                       R7 R7 K32 ["defaultAbilitiesEnableReachingSetting"]
-      243 CALL                             R5 2 -1
-      244 CALL                             R3 -1 1
-      245 SETTABLEKS                       R3 R2 K32 ["defaultAbilitiesEnableReachingSetting"]
-      247 RETURN                           R2 1
+       78 SETTABLEKS                       R3 R2 K15 ["characterControllerModeSetting"]
+       80 GETUPVAL                         R3 6
+       81 CALL                             R3 0 1
+       82 JUMPIFNOT                        R3 ; [+11]
+       83 GETUPVAL                         R3 1
+       84 LOADB                            R4 0
+       85 GETUPVAL                         R5 2
+       86 MOVE                             R6 R0
+       87 GETUPVAL                         R7 3
+       88 GETTABLEKS                       R7 R7 K16 ["highFidelityMotionEnabledSetting"]
+       90 CALL                             R5 2 -1
+       91 CALL                             R3 -1 1
+       92 SETTABLEKS                       R3 R2 K16 ["highFidelityMotionEnabledSetting"]
+       94 GETUPVAL                         R3 1
+       95 LOADB                            R4 1
+       96 GETUPVAL                         R5 2
+       97 MOVE                             R6 R0
+       98 GETUPVAL                         R7 3
+       99 GETTABLEKS                       R7 R7 K17 ["defaultAbilitiesEnableRunningSetting"]
+      101 CALL                             R5 2 -1
+      102 CALL                             R3 -1 1
+      103 SETTABLEKS                       R3 R2 K17 ["defaultAbilitiesEnableRunningSetting"]
+      105 GETUPVAL                         R3 1
+      106 LOADB                            R4 1
+      107 GETUPVAL                         R5 2
+      108 MOVE                             R6 R0
+      109 GETUPVAL                         R7 3
+      110 GETTABLEKS                       R7 R7 K18 ["defaultAbilitiesEnableJumpingSetting"]
+      112 CALL                             R5 2 -1
+      113 CALL                             R3 -1 1
+      114 SETTABLEKS                       R3 R2 K18 ["defaultAbilitiesEnableJumpingSetting"]
+      116 GETUPVAL                         R3 1
+      117 LOADB                            R4 1
+      118 GETUPVAL                         R5 2
+      119 MOVE                             R6 R0
+      120 GETUPVAL                         R7 3
+      121 GETTABLEKS                       R7 R7 K19 ["defaultAbilitiesEnableSittingSetting"]
+      123 CALL                             R5 2 -1
+      124 CALL                             R3 -1 1
+      125 SETTABLEKS                       R3 R2 K19 ["defaultAbilitiesEnableSittingSetting"]
+      127 GETUPVAL                         R3 1
+      128 LOADB                            R4 1
+      129 GETUPVAL                         R5 2
+      130 MOVE                             R6 R0
+      131 GETUPVAL                         R7 3
+      132 GETTABLEKS                       R7 R7 K20 ["defaultAbilitiesEnableFallingDownSetting"]
+      134 CALL                             R5 2 -1
+      135 CALL                             R3 -1 1
+      136 SETTABLEKS                       R3 R2 K20 ["defaultAbilitiesEnableFallingDownSetting"]
+      138 GETUPVAL                         R3 1
+      139 LOADB                            R4 1
+      140 GETUPVAL                         R5 2
+      141 MOVE                             R6 R0
+      142 GETUPVAL                         R7 3
+      143 GETTABLEKS                       R7 R7 K21 ["defaultAbilitiesEnableGettingUpSetting"]
+      145 CALL                             R5 2 -1
+      146 CALL                             R3 -1 1
+      147 SETTABLEKS                       R3 R2 K21 ["defaultAbilitiesEnableGettingUpSetting"]
+      149 GETUPVAL                         R3 1
+      150 LOADB                            R4 1
+      151 GETUPVAL                         R5 2
+      152 MOVE                             R6 R0
+      153 GETUPVAL                         R7 3
+      154 GETTABLEKS                       R7 R7 K22 ["defaultAbilitiesEnableClimbingSetting"]
+      156 CALL                             R5 2 -1
+      157 CALL                             R3 -1 1
+      158 SETTABLEKS                       R3 R2 K22 ["defaultAbilitiesEnableClimbingSetting"]
+      160 GETUPVAL                         R3 1
+      161 LOADB                            R4 1
+      162 GETUPVAL                         R5 2
+      163 MOVE                             R6 R0
+      164 GETUPVAL                         R7 3
+      165 GETTABLEKS                       R7 R7 K23 ["defaultAbilitiesEnableSwimmingSetting"]
+      167 CALL                             R5 2 -1
+      168 CALL                             R3 -1 1
+      169 SETTABLEKS                       R3 R2 K23 ["defaultAbilitiesEnableSwimmingSetting"]
+      171 GETUPVAL                         R3 7
+      172 CALL                             R3 0 1
+      173 JUMPIFNOT                        R3 ; [+22]
+      174 GETUPVAL                         R3 1
+      175 LOADB                            R4 1
+      176 GETUPVAL                         R5 2
+      177 MOVE                             R6 R0
+      178 GETUPVAL                         R7 3
+      179 GETTABLEKS                       R7 R7 K24 ["defaultAbilitiesEnableCrouchingSetting"]
+      181 CALL                             R5 2 -1
+      182 CALL                             R3 -1 1
+      183 SETTABLEKS                       R3 R2 K24 ["defaultAbilitiesEnableCrouchingSetting"]
+      185 GETUPVAL                         R3 1
+      186 LOADB                            R4 1
+      187 GETUPVAL                         R5 2
+      188 MOVE                             R6 R0
+      189 GETUPVAL                         R7 3
+      190 GETTABLEKS                       R7 R7 K25 ["defaultAbilitiesEnableSprintingSetting"]
+      192 CALL                             R5 2 -1
+      193 CALL                             R3 -1 1
+      194 SETTABLEKS                       R3 R2 K25 ["defaultAbilitiesEnableSprintingSetting"]
+      196 GETUPVAL                         R3 8
+      197 CALL                             R3 0 1
+      198 JUMPIFNOT                        R3 ; [+11]
+      199 GETUPVAL                         R3 1
+      200 LOADB                            R4 1
+      201 GETUPVAL                         R5 2
+      202 MOVE                             R6 R0
+      203 GETUPVAL                         R7 3
+      204 GETTABLEKS                       R7 R7 K26 ["defaultAbilitiesEnableTurningSetting"]
+      206 CALL                             R5 2 -1
+      207 CALL                             R3 -1 1
+      208 SETTABLEKS                       R3 R2 K26 ["defaultAbilitiesEnableTurningSetting"]
+      210 GETUPVAL                         R3 9
+      211 CALL                             R3 0 1
+      212 JUMPIFNOT                        R3 ; [+22]
+      213 GETUPVAL                         R3 1
+      214 LOADB                            R4 1
+      215 GETUPVAL                         R5 2
+      216 MOVE                             R6 R0
+      217 GETUPVAL                         R7 3
+      218 GETTABLEKS                       R7 R7 K27 ["defaultAbilitiesEnableHoldingSetting"]
+      220 CALL                             R5 2 -1
+      221 CALL                             R3 -1 1
+      222 SETTABLEKS                       R3 R2 K27 ["defaultAbilitiesEnableHoldingSetting"]
+      224 GETUPVAL                         R3 1
+      225 LOADB                            R4 1
+      226 GETUPVAL                         R5 2
+      227 MOVE                             R6 R0
+      228 GETUPVAL                         R7 3
+      229 GETTABLEKS                       R7 R7 K28 ["defaultAbilitiesEnableReachingSetting"]
+      231 CALL                             R5 2 -1
+      232 CALL                             R3 -1 1
+      233 SETTABLEKS                       R3 R2 K28 ["defaultAbilitiesEnableReachingSetting"]
+      235 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0

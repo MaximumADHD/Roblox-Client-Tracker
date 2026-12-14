@@ -1,0 +1,181 @@
+†idtostringserializeIdentityGetPropertyNamespcalltryGetPropertyNames
+getPlaceId∏BranchService is unavailable here: the current place has no placeId. Branching requires a published Team Create place; templates, local files, and unpublished places are not supported.assertresolveCurrentPlaceIdgetBranchServiceGetBranchesAsynctypeoftableisBranchplaceIdbranchesbranchPlaceIdnameresolveBranchNameoffsetlimit%offset must be a non-negative integer%limit must be an integer from 1 to %*formatresolveChangePagingGetChangeTypeGetMergeChangesGetIdentitiesNameUnknownAdd
+AddPackageModifyRemove
+changeTypepropertyNamesinsertchangeCountaddedmodifiedremovedunknownhasMore
+nextOffsetchangescollectMergeChangesplace_idenvironmentarchivedgetBranches"name is required for create_branchsource_place_idsource_version_numberCreateBranchAsynccreateBranchbranch_place_id-branch_place_id is required for update_branchstatus$status is required for update_branchAinvalid status "%*" (expected Draft/ReadyToMerge/Merged/Archived)EnumBranchStatusDcould not resolve current name for branch %*; pass "name" explicitlyUpdateBranchAsyncupdateBranch.branch_place_id is required for archive_branchArchiveBranchAsyncarchiveBranch.branch_place_id is required for restore_branchRestoreBranchAsyncrestoredrestoreBranchawaitSettledMergingnoteØstart_merge was accepted, but the merge status is %*, not Merging, so its changes and conflicts were not read. Check merge_status, then call merge_changes and merge_conflicts.listconflictCount	conflictsconflictsHasMorevaluesUnavailabledescribeStartedMergeGetMergeStatus+branch_place_id is required for start_mergeancestor_version,ancestor_version is required for start_mergeStartMergeAsync|start_merge was accepted, but reading the merge failed: %*. Check merge_status, then call merge_changes and merge_conflicts.
+startMergevalueValueGetInstanceConflictsmergeStatusmergeChanges+branch_place_id is required for open_branchtoolsplaceSessionopenPlaceAsyncgetUniverseIdAsyncopenedInNewWindow
+openBranchclosePlaceAsync,branch_place_id is required for close_branch	isClosingCclose_branch is already closing this window. Wait for it to return.Éthis Studio has place %* open, not branch %*; call close_branch with the studio_id of the branch's window (see list_roblox_studios)Aclose_branch only closes branch windows; place %* is not a branchstringfindSaveDialogPendingclosingpending_usercloseBranch&place_id is required for replace_placereplacePlaceAsyncreplacedreplacePlace	savePlaceFailedsave_place failed: %*messagesavedversionSavedmerge_conflictsdetailsconflict_detailsresolveresolve_conflictscompletecomplete_mergecancelcancel_mergenewcreateContextunknown action "%*"actionrunBranchActionreplaceTokenstextForDestroyhelpÿ7manage_branches reference: every action with its arguments and results, and how to finish a merge.
+Actions:
+- help: this reference. No args.
+- get_branches: list branches for a place. Args: place_id (integer, optional; defaults to the current place), archived (boolean, optional; default false).
+- create_branch: create a new branch. Args: name (string), source_place_id (integer, optional; defaults to the current place), source_version_number (integer, optional). Omit source_version_number to branch from the latest content: for the current place in Team Create, the place is saved first, unsaved edits included, and the branch starts from that save; for any other place it is the latest published version. This is the usual choice. Pass source_version_number only to branch from a specific older version.
+- update_branch: set a branch's status, and optionally rename it. Args: branch_place_id (integer), status (Draft | ReadyToMerge | Merged | Archived; required, pass the current status to only rename), name (string, optional; omit to keep the current name).
+- archive_branch: archive a branch. Args: branch_place_id (integer).
+- restore_branch: restore a previously archived branch. Args: branch_place_id (integer).
+- start_merge: begin merging a branch into the current place. Args: branch_place_id (integer), ancestor_version (integer, from a branch's ancestorPlaceVersion), offset and limit (optional change-page controls). Waits for the merge to load, then returns the merge status, a bounded change page, and the first merge_conflicts page as conflictCount, conflicts, and conflictsHasMore. changeCount and the added/modified/removed/unknown counts cover the full merge; offset, limit, hasMore, and nextOffset describe the change page. Each change carries the identity, changeType (Add/Modify/Remove), and changed propertyNames when the merge diff exposes them.
+- merge_status: get the current merge status (None | Loading | Merging | Recovering), plus conflictCount while Merging.
+- merge_conflicts: page through the instances that still have undecided properties, ordered by id. Args: offset (optional, default 0), limit (optional, default 20, maximum 50). Returns status, conflictCount, offset, limit, hasMore, nextOffset, and conflicts. Each conflict is { id, path, className, changeType, conflicts, properties }; conflicts lists why the instance is in conflict as { type, property, attribute, related }, where type is DivergedProperty (both sides changed property, or attribute key of the attribute table), RemovedModifiedInstance (one side removed the instance and the other modified it), Cycle (the merged parents would form a loop), DanglingParent or DanglingReference (a parent or reference would point at an instance the merge removes), property is absent for the instance's own presence, and related lists the ids of the other instances in the same conflict; each property is { name, resolution, branch, main }, and resolution None means undecided. The attribute table (name "Attributes") lists its changed keys as attributes: [{ key, branch, main }] instead; a missing side means the attribute does not exist there. Each side is { text } capped at 200 characters; truncated = true with bytes (the full size) marks a value that was cut or omitted. valuesUnavailable, when present, says why values could not be read; names and resolutions are still listed.
+- conflict_details: one conflict in the same shape with values up to 16000 characters, e.g. a long script Source. Args: id.
+- resolve_conflicts: Args: resolutions (1 to 50 of { id, property, keep }; omit property to resolve every undecided property of that instance) or keep_all ("branch" | "main") to resolve every remaining conflict, at most 150 per call. keep "branch" takes the branch value, "main" keeps main's value, "manual" keeps whatever the place holds now (use after editing it by hand). A Team Create server that resolves whole instances refuses a resolution that names a property, with an error saying so: send it again without property, and the choice applies to every field of the instance. Each result's outcome is resolved, pending (sent, but the Team Create server has not confirmed it yet), or failed (with error). Returns the resolved, pending, and failed counts and remainingConflictCount; if the merge ended before the remaining conflicts could be read, remainingConflictCount is absent and note says why.
+- merge_changes: page through the current merge's changes, in the same shape as start_merge's change page, without changing the merge. Args: offset (optional, default 0), limit (optional, default and maximum 100).
+- complete_merge: finalize the merge. Refuses while conflicts remain. Waits for the server and returns completed and status.
+- cancel_merge: abandon the merge, restoring what it changed. Also ends a merge stuck Recovering after its recovery failed. Returns cancelled and status.
+- open_branch: open a branch in a NEW Studio window, leaving the current place open. Args: branch_place_id (integer). Each window is a separate Studio in list_roblox_studios; pass its studio_id to act on it.
+- close_branch: close the branch open in the targeted window and exit that Studio. Args: branch_place_id (integer; must be the place open in that window). Refuses a different or non-branch place, and fails with Studio's reason if Studio refuses. Call save_place first. Returns closing = true, after which that Studio disconnects from MCP, or closing = "pending_user" while a save dialog waits for the user.
+- replace_place: swap this window's place for another, saving the outgoing one in Team Create. Args: place_id (integer). Use to return to main after editing a branch, or when the user asks to switch places in this window.
+- save_place: save the current place without navigating away, as the save_place tool does. Returns saved, status, message, and version. No args.
+{WINDOW_ACTIONS_NOTE}
+In a conflict, branch is the incoming branch's value and main is the place's value when the merge applied. A conflict whose changeType is Add or Remove and whose properties are empty is a whole-instance choice, resolved by id without property: keep "branch" takes the branch's add or removal, and keep "main" leaves the place as it was.
+
+To finish a merge:
+1. Read the conflicts with merge_conflicts (or start_merge's first page). Use conflict_details for one conflict's full values.
+2. Decide. If the user's request already settles it ("take everything from my branch"), call resolve_conflicts with keep_all or resolutions directly. Otherwise {ASK} before resolving: one question per conflicting property (one question can cover conflicts that share a choice), with options like "Keep main: <main text>" and "Take branch: <branch text>" {OPTION_DETAIL}. For a whole-instance conflict, word the options like "Keep main: <path> stays" and "Take branch: remove <path>". Never guess.
+3. Call resolve_conflicts with the answers, then re-read merge_conflicts until conflictCount is 0.
+4. Call complete_merge, or cancel_merge to abandon the merge.
+
+Returns the branch/merge data as JSON. Requires Team Create / plugin permissions.isThirdPartyRequestaddTextsuccesssetStructuredContentbuildÀ%* opens, closes, or replaces a Studio place window, which is not supported in the Studio Assistant. Tell the user this action needs to be called from an external agent connected via MCP. That is the only alternative to offer: don't suggest opening, closing, or switching places another way (Studio UI, menus, or doing it by hand).unsupportedInAssistantsetErrorFOCUSEDInvokeAsyncBranchService %* failed: %*
+JSONEncode°BranchService %* ran, but its result could not be encoded as JSON: %*. Do not assume it failed: re-read the state (get_branches or merge_status) before retrying.EList Team Create branches for a place (defaults to the current place)getDescription	argumentsBranchService %sgsubget_branchestonumberrunToolChain=Show merge status, conflicts, or changes (defaults to status)merge_status	^%s*(%S*)match˙Manage Roblox place branches in Team Create via BranchService: fork a place, work on the branch in isolation, then merge it back. Call action "help" for every action's arguments and results and the full conflict-resolution workflow.
+
+Actions:
+- help: full reference for this tool.
+- get_branches: list a place's branches (defaults to the current place).
+- create_branch: create a branch. Omit source_version_number to save the current place and branch from that save.
+- update_branch: set a branch's status, and optionally rename it.
+- archive_branch / restore_branch: archive a branch, or bring an archived one back as Draft.
+- open_branch: open a branch in a NEW Studio window (a separate Studio in list_roblox_studios; pass its studio_id to act on it).
+- close_branch: close the targeted branch window and exit that Studio. Call save_place first.
+- replace_place: swap this window to another place, saving the outgoing one.
+- save_place: save the current place without navigating away.
+{WINDOW_ACTIONS_NOTE}
+- start_merge: merge a branch into the current place; returns the changes and the first conflicts.
+- merge_status / merge_changes / merge_conflicts / conflict_details: read the current merge.
+- resolve_conflicts: decide conflicts (keep branch, main, or manual).
+- complete_merge / cancel_merge: finish the merge (refuses while conflicts remain) or abandon it.
+
+Never guess a conflict: unless the user's request already settles it, {ASK} before resolve_conflicts. Returns JSON. Requires Team Create / plugin permissions.internalnet
+destroyinginvokeBranchServiceTool.rununreachableTimeout
+WithConfigGetIdentityIdentity
+StandaloneConnectOncedefinesetNamesetDescriptiontypeenumdescription\Which BranchService operation to perform. Call help for each action's arguments and results.create_branchupdate_brancharchive_branchrestore_branchstart_mergemerge_changesopen_branchclose_branchreplace_place
+save_placeaddArgumentintegerNget_branches: the placeId to list branches for. Omit to use the current place.addOptionalArgumentbooleanTget_branches: if true, list archived branches instead of active ones. Default false.Icreate_branch: the placeId to branch from. Omit to use the current place.ücreate_branch: a specific version of the source place to branch from. Omit to branch from the latest content (the current place is saved first in Team Create).Ëupdate_branch / archive_branch / restore_branch / start_merge / open_branch / close_branch: the placeId of the branch to operate on (for start_merge, the branch to merge in; for close_branch, the branch open in the targeted window).estart_merge: the branch's ancestor place version (a branch's ancestorPlaceVersion from get_branches).ostart_merge or merge_changes: zero-based change offset. merge_conflicts: zero-based conflict offset. Default 0.õstart_merge or merge_changes: number of changes to return, default and maximum 100. merge_conflicts: number of conflicts to return, default 20, maximum 50.5conflict_details: a conflict id from merge_conflicts.resolutionsarray<resolve_conflicts: 1 to 50 decisions. Pass this or keep_all.itemsobject
+propertiesrequiredpropertykeep#A conflict id from merge_conflicts.^The property name from the conflict. Omit to resolve every undecided property of the instance._branch takes the branch value, main keeps main's value, manual keeps the place's current value.branchmainmanualkeep_allsresolve_conflicts: resolve every remaining conflict with this side, at most 150 per call. Pass this or resolutions.ßcreate_branch (required): the new branch's display name. update_branch (optional): a new name to rename the branch; if omitted, the branch's current name is preserved.3update_branch: the new BranchStatus for the branch.DraftReadyToMergeMergedArchivedManage Place BranchessetTitletitlereadOnlyHintdestructiveHintidempotentHintopenWorldHintsetAnnotations
+setHandlercommandcontinueWithLLMmerge
+definitionslashCommands
+createToolscriptAssistantUIFindFirstAncestorgameHttpService
+GetServicerequireParentBinDMNetworkingGuestEnvironmentMergeConflictsModelContextProtocolActionsPlaceSaveActionsTools	ToolTypesRemoteUtilToolBuilder
+ToolResult	ToolNameswaitclocktaskosASKOPTION_DETAIL<whose clarificationText names the instance path and propertyWINDOW_ACTIONS_NOTEÁ
+open_branch, close_branch, and replace_place work only from external agents via MCP, not from the Studio Assistant: tell the user to run them from an external agent, and don't suggest another way to open, close, or switch places.
+ask with %*QuestionAnswerask the user(that name the instance path and property .L    	6 I?       @Ù         @ J         K     3    	   	   ◊          O       P     W      F   F  Y     @         @N           O     m     ‘    O   Ä  K       0@         	  0@ V
+         ˇ  W     ‰     S ˚     ‘   O   Ä  K       @@5        7       L6   	8   	I,		 
+   p@
+P
++ 	  Ä
+	
+   
+ 
+	Â   
+ 
+	Â   
+    	Â    
+8   
+	
+ I,		    p@P 	  Ä
+	}     
+  
+ 
+     L π       Z    :¯ˇ   :…ˇ              	  @@  p@ a  ı        ˇ                                                     ˛ ¯  W     ¶     - P   0  Í   0        +O       K       `@   
+      d     +O        d ç	   J      `@ 
+              Y@      ?	  `@ w                                     ˛  x     4    	   	   •          é       è     ∂     s5       -    ≤   4     	  
+  '!     L>   F  F  Y    0@  ∫      P    P   Ä' 	 P 	  Ä'  P 
+  Ä'		  '
+
+!        6 I?    –@Ù   y    F  F  Y    0@      d   J4       HÅ:¡ˇ   4 !      6 ù   f   §   	    
+˝   P   Í   {         ›   v          ?  0@ !"#  –@$%& HÅ'()*+,-.
+Ç/8                              Ø       S ±         M       Ì                    K     Ó    # I    M     O   Ä€   ‘    O   Ä  K       P@€   ˚     l	   08
+      0        1	  P@ 2 ∑3b     ú         ˇ  e            W     ù	     , Z    K        @ ]   M     O   Ä€   ‘    O   Ä  K        @€   ˚	     –
+    Z    ˚      4	   @5        167 ¿8j            ì         ˇ  o            W     ‘	   É%É)AL ’    K        @ Ã   K        @	   Ã     Ã   I?   p@ç	   J       @   †@˘    Ã    Z    	 €    ’      ’    ç	   J        @€   ˚    ’      n      9:	   @;<=  p@>  †@?1@A ÀB                             ˛                                       Ã     ∫    
+ ’    K        @€   ˚    ’       6
+  ’    π	    9C	   @1D2   	ˇˇˇˇ ÿE                      Ÿ     ∫    
+ ’    K        @€   ˚    ’    â   6
+  ’    π	    9F	   @1GH   	ˇˇˇˇ ﬁI                      ﬂ     ä	  	  V    P    6 Ã     ç       	         5      6 Ã   ù   ù   f	   f	   §
+   §
+           ˝   ˝   P   P   Í   Í   {   {   ›   ›   v   v   Ê   Ê   ˘   ˘   {   G   C   C    JK;LMN'()*+,-.OPQR	
+ ÂS                                                                Ê     H    
+	   	 	 ˘    	 	    P å               ;    	     ü       ∫     T í            †   @o ’    K        @    K        @ P   0 Í	   0        +
+O      K        @   
+      d     +
+O       
+d ç   J       @  €   ˚    ’        Ö     F  F  F  F  F  Y    A   F  Y    A6	  
+   
+ 
+	Ã   
+ I?    ÄA
+
+ç   
+
+	   	 9U	   @VW              Y@      ?1X  A;LY  ÄAÇZã              t                                    ˛   à                                        x     Œ    €    ˚   ü   6 ∫   Ã   Ï   Ã   ∫   P 	  Ä*
+   4     Ê    1T;[O\K] õ^                             Á   18 P   0  Í   0        +O       K       `@   
+      d     +O        
+d ç	   J      `@  	  €
+   ˚                    Y@      ?	  `@1 •_                                     ˛   ®         x     ‹    
+ ’    K        @€   l   â        ’        ’      6  ’    π    9`	   @1abcde	
+   ˇˇˇˇ ™f                           +    Q    	     l      â     «         abg ≈           F    Í     z ’    K        @   2 K        @€   ‘   O   Ä  K	   	     @ ’          
+  	 ’    ç   J       @˚      8     I,    ‡@P   Ä    	 ç   J       @      F  Y    0A        XPÅI?	    ÄA	 
+   6  ’    π    J    	     @6   ’    π    !9h	   @ij1        k  ‡@l  0Amn XPÅ  ÄAopq   ˇˇˇˇ   ˇˇˇˇ≤r‹                !        ˇ  ·             ˛                        ˛                                       W     ‹    
+ I    K        @€   l   â   ˝    I        I      6  I    Â    0s	   @1abtdu	
+   ˇˇˇˇ –v                           Q    ”   ,6	      €   5      Ã   P   Ä   ò   ç   J      p@6 Ã   P      õ	   Ã   Ã   ò   ò   €   ‘   Â
+   ⁄   ⁄    w1;xyz	  p@{|	
+} ÿw                                               Y    @    ˘            PN Ï~        m    A    ˘    4        P ÔÄ        p    B    ˘            PÅ ÚÇ        s    =    ˘          PÉ ˆÑ       w    =    ˘    Å      PÖ ˘Ü       z    u    	   M     Ä	    Ô    	 ˚   	     @ 
+   	     á   @ ÜP               á    p     6  €      F F  F   F ˘      1Pi  ˇˇˇˇˇˇˇˇ   Çà          É    ò    	    	 b   I?    @ç   J       P@ 	   	 	      âä   @	  P@ ì                      î    l   	   b      F  F   F  Y    @   ä  @ëã            í    Q    
+	  E       	   	    å Áç          Ë    -   	   	      ˜      ¯    0    	     P       é ¸     ˝    á   $≤ b    P   Ä	  	    M     á   N       k    6  b    b    2   o	      	  b      á    	  
+  b    ç   k   6  b    b    2    œ   o	      	 	 …     û   $ 	   	 b    I?	   0AI?
+ 	   0A	ç   k   6  b    b    2    œ   o	      	 û   	  Y    pA$ 	    b    I?
+   0A
+I?    0Aç   k   6 	 b    	b    2    œ   o	      	   k   6 	 b    	b    2   o	      äèêëíì ˇˇˇˇ   îïñ ó ˇˇˇˇ      òôöõ  0A ˇˇˇˇ   ú  pAù Ä                                            ˇ                                                                            ˇ                                    "          û üü  †    R   
+6 	  v   Z    	 ˘    † ° ´         ¨    ∑   0     Ã   6 I> 	   Ä@ I
+     F  F  5      7    ¢£§ä•2       ¶  Ä@0&¢ß                  §    "          ® ¿ü  ¡    y   6 	  v   Z    6 	 	 0b   ˘    † °ä© ∆           ˇ  «    o   0   Á   0   F  F F  5      7    ¢™´)√ß         	     ƒ    M   
+	      M       Ö   2    ¨≠ ’ü          ÷    Ç   † T     Ç   	       6 ≤   	 Ô   	   	 
+   W        €     6 €   	  F F F  F 	˘      F F  	«   	 _     F  =    F F F F  F F	 	
+ ´   		 		v   ∫   		 
+   	 œ    	 6
+ 5       ! " # $ % & ' ( ) * + , - . / 7   0 1 7   
+Ω   *2   	3 6
+6 7   	8 6
+; 7   	< 6
+> 7   	? 6
+A 7   	B 6
+D 7   	E 6
+G 7   	H 6
+J 7   	K 6
+M 7   	N 6
+P 7   	Q 6
+U 6Y 6\ 6^ ÙN   6` ≠Z   6b 5     c d e 7   Ω   ©[   %W   5     N [ 7   X   
+T   7   	f 6
+h 5     c d 7   
+Ω   7   	i 6
+k 7   	l 6
+n 5     o p q r 7   
+Ω   7   	s æt   6	{ Ú|   	 }   o~   6Ñ @	Ö 	€Ç   @	Ü F 	 É   5	     
+' 
+	 á   
+' 
+	Ãl   
+( 
+	˘   
++ 
+	và   6
+ä @ã 
+€Ç    F F 	 
+ É   6é uå   @è F €Ç   5      
+ 7   Òç    êÆØ∞±≤      ^@   ≥á¥µ∂1Pi ˇˇˇˇˇˇˇˇ   ∑ ∏π°∫¨ªäºmΩæø   ˇˇˇˇ   è•¿¡¬√ƒ©~ÄÇ≈ÑÜ∆«»… 0ÀÃ4   5   Õ2Œœ9   :   5–4   =   6—4   @   9“4   C   V”4   F   ‘4   I   ’4   L   ÷   O   ◊ÿŸ⁄R   S   Tˇˇˇˇ€‹›V   WˇˇˇˇXˇˇˇˇﬁﬂNZ[‡   ]   ·   _   ‚   ˇˇˇˇa   „‰ÂÊÁ   ˇˇˇˇg   Ë   j   ;È   ˇˇˇˇm   ÍÎÏÌÓÔÒÚÛÙus   v   wx   y   zx   ıˆï˜¯üßÄ   Åx   ÇˇˇˇˇÉˇˇˇˇ%'¢.˘â   Åx   ÇˇˇˇˇÉˇˇˇˇ(˙˚åÇç+	"#$%'(*+Î¸i                       ç        q                  +                    Ó ˛               1                                   ˛ ˜        Ô ˝          ˛                ˛                      ö                      É  œ   f     π
+*   ∑A        @   |       @@    	   Ä@ $
+   Ô   	   Ä@ $
+      	   Ä@    ˚   	   Ä@    @'   	   Ä@ $
+   =   	   Ä@ Ó   ﬁ   	   Ä@	 å   		ø   	ˆ   
+û   
+
+m   û      Ò   6 6" $  Ä0Çó    &  ÑPÇå!   @' @( @) @* @+ @, @- @. @/ F  F  @0 @1 @2 F  @3 F  @4 @5 F  @6 @7 @ 8 @!9 F  6"K "3:   "b;   "<   "s=   "Ã>   "?   "K@   @#L #"dA   @#M #"9B   @#N #"C   "AD   @#O #"VE   @#P #"òF   "fG   "CH    ",I   !"≈J   @#Q F  F  @$R F " 6%S 6&Y 'Z )ˆ[   ''ç\   ''&ÉT   6'` @(a F  F ' F & @)b F 	 F  F  F  F  F $ F  F ( F % F  F 
+ F  ) c˝   @˛ˇÄ  @@ÅÇÉ  Ä@ÑÖÜáàâäãåçéèêëíìÍÎÏÌ            îï !ñ Ä0Çó ÑPÇ 	
+•¿¡¬√ƒ©~ÄÇ≈ÑÜ∆«»…:;<=>?@ABCDEFGHIJ G   H   I   òôöõúTˇˇˇˇUV   WX   ùûü†¢T]   U^   W_   !, 	
+ !,                             ˘                          ˙       *        5	  7  
+           o               
+A   í                  Ò         œ   ë   n     -

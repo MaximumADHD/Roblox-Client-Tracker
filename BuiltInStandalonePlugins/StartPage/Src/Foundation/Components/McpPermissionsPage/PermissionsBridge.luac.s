@@ -368,12 +368,27 @@ PROTO_26:
 PROTO_27:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
+        2 NAMECALL                         R0 R0 K0 ["GetAcceptedPermissionsForAccountAsync"]
+        4 CALL                             R0 2 -1
+        5 RETURN                           R0 -1
+
+PROTO_28:
+        0 GETUPVAL                         R1 0
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 CALL                             R1 1 -1
+        5 RETURN                           R1 -1
+
+PROTO_29:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
         2 GETUPVAL                         R3 2
-        3 NAMECALL                         R0 R0 K0 ["GetAcceptedPermissionsForUniverseAsync"]
+        3 NAMECALL                         R0 R0 K0 ["SavePermissionsForAccountAsync"]
         5 CALL                             R0 3 -1
         6 RETURN                           R0 -1
 
-PROTO_28:
+PROTO_30:
         0 GETUPVAL                         R2 0
         1 NEWCLOSURE                       R3 P0
         2 CAPTURE                          UPVAL U1
@@ -382,59 +397,42 @@ PROTO_28:
         5 CALL                             R2 1 -1
         6 RETURN                           R2 -1
 
-PROTO_29:
+PROTO_31:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETUPVAL                         R3 2
+        3 NAMECALL                         R0 R0 K0 ["GetAcceptedPermissionsForUniverseAsync"]
+        5 CALL                             R0 3 -1
+        6 RETURN                           R0 -1
+
+PROTO_32:
+        0 GETUPVAL                         R2 0
+        1 NEWCLOSURE                       R3 P0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 CAPTURE                          VAL R1
+        5 CALL                             R2 1 -1
+        6 RETURN                           R2 -1
+
+PROTO_33:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 NAMECALL                         R0 R0 K0 ["GetAllowedHttpDomainsForUniverseAsync"]
         4 CALL                             R0 2 -1
         5 RETURN                           R0 -1
 
-PROTO_30:
-        0 GETUPVAL                         R1 0
-        1 NEWCLOSURE                       R2 P0
-        2 CAPTURE                          UPVAL U1
-        3 CAPTURE                          VAL R0
-        4 CALL                             R1 1 -1
-        5 RETURN                           R1 -1
-
-PROTO_31:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["GetSelectedPresetForUniverseAsync"]
-        4 CALL                             R0 2 -1
-        5 RETURN                           R0 -1
-
-PROTO_32:
-        0 GETUPVAL                         R1 0
-        1 NEWCLOSURE                       R2 P0
-        2 CAPTURE                          UPVAL U1
-        3 CAPTURE                          VAL R0
-        4 CALL                             R1 1 -1
-        5 RETURN                           R1 -1
-
-PROTO_33:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 GETUPVAL                         R3 2
-        3 GETUPVAL                         R4 3
-        4 NAMECALL                         R0 R0 K0 ["SavePermissionsForUniverseAsync"]
-        6 CALL                             R0 4 -1
-        7 RETURN                           R0 -1
-
 PROTO_34:
-        0 GETUPVAL                         R3 0
-        1 NEWCLOSURE                       R4 P0
+        0 GETUPVAL                         R1 0
+        1 NEWCLOSURE                       R2 P0
         2 CAPTURE                          UPVAL U1
         3 CAPTURE                          VAL R0
-        4 CAPTURE                          VAL R1
-        5 CAPTURE                          VAL R2
-        6 CALL                             R3 1 -1
-        7 RETURN                           R3 -1
+        4 CALL                             R1 1 -1
+        5 RETURN                           R1 -1
 
 PROTO_35:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["HasOwnPermissionsForUniverseAsync"]
+        2 NAMECALL                         R0 R0 K0 ["GetSelectedPresetForUniverseAsync"]
         4 CALL                             R0 2 -1
         5 RETURN                           R0 -1
 
@@ -449,22 +447,26 @@ PROTO_36:
 PROTO_37:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["ResetPermissionsForUniverseAsync"]
-        4 CALL                             R0 2 -1
-        5 RETURN                           R0 -1
+        2 GETUPVAL                         R3 2
+        3 GETUPVAL                         R4 3
+        4 NAMECALL                         R0 R0 K0 ["SavePermissionsForUniverseAsync"]
+        6 CALL                             R0 4 -1
+        7 RETURN                           R0 -1
 
 PROTO_38:
-        0 GETUPVAL                         R1 0
-        1 NEWCLOSURE                       R2 P0
+        0 GETUPVAL                         R3 0
+        1 NEWCLOSURE                       R4 P0
         2 CAPTURE                          UPVAL U1
         3 CAPTURE                          VAL R0
-        4 CALL                             R1 1 -1
-        5 RETURN                           R1 -1
+        4 CAPTURE                          VAL R1
+        5 CAPTURE                          VAL R2
+        6 CALL                             R3 1 -1
+        7 RETURN                           R3 -1
 
 PROTO_39:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["CanManageUniverseAsync"]
+        2 NAMECALL                         R0 R0 K0 ["HasOwnPermissionsForUniverseAsync"]
         4 CALL                             R0 2 -1
         5 RETURN                           R0 -1
 
@@ -477,10 +479,100 @@ PROTO_40:
         5 RETURN                           R1 -1
 
 PROTO_41:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 NAMECALL                         R0 R0 K0 ["ResetPermissionsForUniverseAsync"]
+        4 CALL                             R0 2 -1
+        5 RETURN                           R0 -1
+
+PROTO_42:
+        0 GETUPVAL                         R1 0
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 CALL                             R1 1 -1
+        5 RETURN                           R1 -1
+
+PROTO_43:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 NAMECALL                         R0 R0 K0 ["CanManageUniverseAsync"]
+        4 CALL                             R0 2 -1
+        5 RETURN                           R0 -1
+
+PROTO_44:
+        0 GETUPVAL                         R1 0
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 CALL                             R1 1 -1
+        5 RETURN                           R1 -1
+
+PROTO_45:
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["GetAllowPermissionRequestsAsync"]
+        3 CALL                             R0 1 -1
+        4 RETURN                           R0 -1
+
+PROTO_46:
+        0 GETUPVAL                         R0 0
+        1 NEWCLOSURE                       R1 P0
+        2 CAPTURE                          UPVAL U1
+        3 CALL                             R0 1 -1
+        4 RETURN                           R0 -1
+
+PROTO_47:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 NAMECALL                         R0 R0 K0 ["SetAllowPermissionRequestsAsync"]
+        4 CALL                             R0 2 -1
+        5 RETURN                           R0 -1
+
+PROTO_48:
+        0 GETUPVAL                         R1 0
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 CALL                             R1 1 -1
+        5 RETURN                           R1 -1
+
+PROTO_49:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["PermissionsChanged"]
+        3 GETUPVAL                         R2 1
+        4 NAMECALL                         R0 R0 K1 ["Connect"]
+        6 CALL                             R0 2 -1
+        7 RETURN                           R0 -1
+
+PROTO_50:
+        0 RETURN                           R0 0
+
+PROTO_51:
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["Disconnect"]
+        3 CALL                             R0 1 0
+        4 RETURN                           R0 0
+
+PROTO_52:
+        0 NEWCLOSURE                       R2 P0
+        1 CAPTURE                          UPVAL U0
+        2 CAPTURE                          VAL R0
+        3 FASTPCALL                        pcall 1 ; [+2]
+        4 GETIMPORT                        R1 K1 [pcall]
+        6 CALL                             R1 1 2
+        7 JUMPIFNOT                        R1 ; [+1]
+        8 JUMPIF                           R2 ; [+2]
+        9 DUPCLOSURE                       R3 K2 [PROTO_50]
+       10 RETURN                           R3 1
+       11 NEWCLOSURE                       R3 P2
+       12 CAPTURE                          VAL R2
+       13 RETURN                           R3 1
+
+PROTO_53:
         0 GETUPVAL                         R2 0
         1 ORK                              R3 R1 K0 [8]
         2 CALL                             R2 1 1
-        3 DUPTABLE                         R3 K14 [{"getAvailablePermissionsForDefault", "getAcceptedPermissionsForDefault", "getAllowedHttpDomainsForDefault", "getSelectedPresetForDefault", "getPresetPermissionsForDefault", "savePermissionsForDefault", "getAcceptedPermissionsForUniverse", "getAllowedHttpDomainsForUniverse", "getSelectedPresetForUniverse", "savePermissionsForUniverse", "hasOwnPermissionsForUniverse", "resetPermissionsForUniverse", "canManageUniverse"}]
+        3 DUPTABLE                         R3 K19 [{"getAvailablePermissionsForDefault", "getAcceptedPermissionsForDefault", "getAllowedHttpDomainsForDefault", "getSelectedPresetForDefault", "getPresetPermissionsForDefault", "savePermissionsForDefault", "getAcceptedPermissionsForAccount", "savePermissionsForAccount", "getAcceptedPermissionsForUniverse", "getAllowedHttpDomainsForUniverse", "getSelectedPresetForUniverse", "savePermissionsForUniverse", "hasOwnPermissionsForUniverse", "resetPermissionsForUniverse", "canManageUniverse", "getAllowPermissionRequests", "setAllowPermissionRequests", "onPermissionsChanged"}]
         4 NEWCLOSURE                       R4 P0
         5 CAPTURE                          VAL R2
         6 CAPTURE                          VAL R0
@@ -508,32 +600,51 @@ PROTO_41:
        34 NEWCLOSURE                       R4 P6
        35 CAPTURE                          VAL R2
        36 CAPTURE                          VAL R0
-       37 SETTABLEKS                       R4 R3 K7 ["getAcceptedPermissionsForUniverse"]
+       37 SETTABLEKS                       R4 R3 K7 ["getAcceptedPermissionsForAccount"]
        39 NEWCLOSURE                       R4 P7
        40 CAPTURE                          VAL R2
        41 CAPTURE                          VAL R0
-       42 SETTABLEKS                       R4 R3 K8 ["getAllowedHttpDomainsForUniverse"]
+       42 SETTABLEKS                       R4 R3 K8 ["savePermissionsForAccount"]
        44 NEWCLOSURE                       R4 P8
        45 CAPTURE                          VAL R2
        46 CAPTURE                          VAL R0
-       47 SETTABLEKS                       R4 R3 K9 ["getSelectedPresetForUniverse"]
+       47 SETTABLEKS                       R4 R3 K9 ["getAcceptedPermissionsForUniverse"]
        49 NEWCLOSURE                       R4 P9
        50 CAPTURE                          VAL R2
        51 CAPTURE                          VAL R0
-       52 SETTABLEKS                       R4 R3 K10 ["savePermissionsForUniverse"]
+       52 SETTABLEKS                       R4 R3 K10 ["getAllowedHttpDomainsForUniverse"]
        54 NEWCLOSURE                       R4 P10
        55 CAPTURE                          VAL R2
        56 CAPTURE                          VAL R0
-       57 SETTABLEKS                       R4 R3 K11 ["hasOwnPermissionsForUniverse"]
+       57 SETTABLEKS                       R4 R3 K11 ["getSelectedPresetForUniverse"]
        59 NEWCLOSURE                       R4 P11
        60 CAPTURE                          VAL R2
        61 CAPTURE                          VAL R0
-       62 SETTABLEKS                       R4 R3 K12 ["resetPermissionsForUniverse"]
+       62 SETTABLEKS                       R4 R3 K12 ["savePermissionsForUniverse"]
        64 NEWCLOSURE                       R4 P12
        65 CAPTURE                          VAL R2
        66 CAPTURE                          VAL R0
-       67 SETTABLEKS                       R4 R3 K13 ["canManageUniverse"]
-       69 RETURN                           R3 1
+       67 SETTABLEKS                       R4 R3 K13 ["hasOwnPermissionsForUniverse"]
+       69 NEWCLOSURE                       R4 P13
+       70 CAPTURE                          VAL R2
+       71 CAPTURE                          VAL R0
+       72 SETTABLEKS                       R4 R3 K14 ["resetPermissionsForUniverse"]
+       74 NEWCLOSURE                       R4 P14
+       75 CAPTURE                          VAL R2
+       76 CAPTURE                          VAL R0
+       77 SETTABLEKS                       R4 R3 K15 ["canManageUniverse"]
+       79 NEWCLOSURE                       R4 P15
+       80 CAPTURE                          VAL R2
+       81 CAPTURE                          VAL R0
+       82 SETTABLEKS                       R4 R3 K16 ["getAllowPermissionRequests"]
+       84 NEWCLOSURE                       R4 P16
+       85 CAPTURE                          VAL R2
+       86 CAPTURE                          VAL R0
+       87 SETTABLEKS                       R4 R3 K17 ["setAllowPermissionRequests"]
+       89 NEWCLOSURE                       R4 P17
+       90 CAPTURE                          VAL R0
+       91 SETTABLEKS                       R4 R3 K18 ["onPermissionsChanged"]
+       93 RETURN                           R3 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -557,7 +668,7 @@ MAIN:
        28 CAPTURE                          VAL R1
        29 DUPCLOSURE                       R5 K12 [PROTO_14]
        30 CAPTURE                          VAL R1
-       31 DUPCLOSURE                       R6 K13 [PROTO_41]
+       31 DUPCLOSURE                       R6 K13 [PROTO_53]
        32 CAPTURE                          VAL R3
        33 DUPTABLE                         R7 K17 [{"new", "all", "allSettled"}]
        34 SETTABLEKS                       R6 R7 K14 ["new"]

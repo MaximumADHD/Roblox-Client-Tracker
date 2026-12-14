@@ -308,13 +308,27 @@ MAIN:
        34 GETTABLEKS                       R5 R5 K12 ["Flags"]
        36 GETTABLEKS                       R5 R5 K13 ["getFFlagAmrAvoidCommitStateUpdates"]
        38 CALL                             R4 1 1
-       39 DUPCLOSURE                       R5 K14 [PROTO_0]
-       40 DUPCLOSURE                       R6 K15 [PROTO_6]
-       41 CAPTURE                          VAL R1
-       42 CAPTURE                          VAL R2
-       43 CAPTURE                          VAL R3
-       44 CAPTURE                          VAL R4
-       45 GETTABLEKS                       R7 R2 K16 ["forwardRef"]
-       47 MOVE                             R8 R6
-       48 CALL                             R7 1 -1
-       49 RETURN                           R7 -1
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K9 ["Src"]
+       43 GETTABLEKS                       R6 R6 K12 ["Flags"]
+       45 GETTABLEKS                       R6 R6 K14 ["getFFlagAmrMemoizeBrowserItems"]
+       47 CALL                             R5 1 1
+       48 DUPCLOSURE                       R6 K15 [PROTO_0]
+       49 DUPCLOSURE                       R7 K16 [PROTO_6]
+       50 CAPTURE                          VAL R1
+       51 CAPTURE                          VAL R2
+       52 CAPTURE                          VAL R3
+       53 CAPTURE                          VAL R4
+       54 MOVE                             R9 R5
+       55 CALL                             R9 0 1
+       56 JUMPIFNOT                        R9 ; [+8]
+       57 GETTABLEKS                       R8 R2 K17 ["memo"]
+       59 GETTABLEKS                       R9 R2 K18 ["forwardRef"]
+       61 MOVE                             R10 R7
+       62 CALL                             R9 1 -1
+       63 CALL                             R8 -1 1
+       64 RETURN                           R8 1
+       65 GETTABLEKS                       R8 R2 K18 ["forwardRef"]
+       67 MOVE                             R9 R7
+       68 CALL                             R8 1 1
+       69 RETURN                           R8 1

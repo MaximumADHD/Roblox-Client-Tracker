@@ -322,38 +322,38 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K9 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Controllers"]
-       27 GETTABLEKS                       R4 R4 K11 ["ItemsController"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Controllers"]
+       20 GETTABLEKS                       R3 R3 K10 ["ItemsController"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K11 ["React"]
        29 CALL                             R3 1 1
        30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K9 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Hooks"]
-       36 GETTABLEKS                       R5 R5 K13 ["useAudioPreview"]
+       32 GETIMPORT                        R5 K1 [script]
+       34 GETTABLEKS                       R5 R5 K12 ["Parent"]
+       36 GETTABLEKS                       R5 R5 K13 ["Rows"]
        38 CALL                             R4 1 1
        39 GETIMPORT                        R5 K5 [require]
-       41 GETIMPORT                        R6 K1 [script]
-       43 GETTABLEKS                       R6 R6 K14 ["Parent"]
-       45 GETTABLEKS                       R6 R6 K15 ["Rows"]
+       41 GETTABLEKS                       R6 R0 K8 ["Src"]
+       43 GETTABLEKS                       R6 R6 K14 ["Hooks"]
+       45 GETTABLEKS                       R6 R6 K15 ["useAudioPreview"]
        47 CALL                             R5 1 1
        48 GETIMPORT                        R6 K18 [NumberRange.new]
        50 LOADN                            R7 0
        51 LOADN                            R8 100
        52 CALL                             R6 2 1
        53 DUPCLOSURE                       R7 K19 [PROTO_0]
-       54 CAPTURE                          VAL R5
+       54 CAPTURE                          VAL R4
        55 DUPCLOSURE                       R8 K20 [PROTO_10]
-       56 CAPTURE                          VAL R3
-       57 CAPTURE                          VAL R4
-       58 CAPTURE                          VAL R1
-       59 CAPTURE                          VAL R5
-       60 CAPTURE                          VAL R2
+       56 CAPTURE                          VAL R2
+       57 CAPTURE                          VAL R5
+       58 CAPTURE                          VAL R3
+       59 CAPTURE                          VAL R4
+       60 CAPTURE                          VAL R1
        61 CAPTURE                          VAL R6
        62 RETURN                           R8 1

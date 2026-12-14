@@ -21,6 +21,9 @@ PROTO_1:
         6 RETURN                           R3 1
 
 PROTO_2:
+        0 RETURN                           R0 0
+
+PROTO_3:
         0 DUPCLOSURE                       R1 K0 [PROTO_0]
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -30,10 +33,12 @@ PROTO_2:
         7 CALL                             R0 1 2
         8 JUMPIFNOT                        R0 ; [+1]
         9 RETURN                           R1 1
-       10 DUPTABLE                         R2 K4 [{"getText"}]
-       11 DUPCLOSURE                       R3 K5 [PROTO_1]
+       10 DUPTABLE                         R2 K5 [{"getText", "destroy"}]
+       11 DUPCLOSURE                       R3 K6 [PROTO_1]
        12 SETTABLEKS                       R3 R2 K3 ["getText"]
-       14 RETURN                           R2 1
+       14 DUPCLOSURE                       R3 K7 [PROTO_2]
+       15 SETTABLEKS                       R3 R2 K4 ["destroy"]
+       17 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -53,7 +58,7 @@ MAIN:
        24 GETTABLEKS                       R3 R3 K9 ["Resources"]
        26 GETTABLEKS                       R3 R3 K10 ["Localization"]
        28 GETTABLEKS                       R3 R3 K12 ["LocalizedStrings"]
-       30 DUPCLOSURE                       R4 K13 [PROTO_2]
+       30 DUPCLOSURE                       R4 K13 [PROTO_3]
        31 CAPTURE                          VAL R1
        32 CAPTURE                          VAL R2
        33 CAPTURE                          VAL R3

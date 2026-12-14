@@ -71,19 +71,32 @@ PROTO_0:
       101 RETURN                           R6 1
 
 PROTO_1:
-        0 GETUPVAL                         R1 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R2 R2 K0 ["Get"]
-        4 CALL                             R2 1 -1
-        5 CALL                             R1 -1 1
-        6 LENGTH                           R0 R1
-        7 JUMPIFNOTEQKN                    R0 K1 [0] ; [+2]
-        9 RETURN                           R0 0
-       10 GETUPVAL                         R0 2
-       11 GETUPVAL                         R1 3
-       12 CALL                             R1 0 1
-       13 CALL                             R0 1 0
-       14 RETURN                           R0 0
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["Get"]
+        3 CALL                             R0 1 1
+        4 GETUPVAL                         R2 1
+        5 GETTABLEKS                       R2 R2 K1 ["getFFlagGen3dTextureGenKeepPopupOnInvalidSelection"]
+        7 CALL                             R2 0 1
+        8 JUMPIFNOT                        R2 ; [+6]
+        9 LENGTH                           R2 R0
+       10 JUMPIFEQKN                       R2 K2 [0] ; [+2]
+       12 LOADB                            R1 0 +1
+       13 LOADB                            R1 1
+       14 JUMP                             ; [+8]
+       15 GETUPVAL                         R3 2
+       16 MOVE                             R4 R0
+       17 CALL                             R3 1 1
+       18 LENGTH                           R2 R3
+       19 JUMPIFEQKN                       R2 K2 [0] ; [+2]
+       21 LOADB                            R1 0 +1
+       22 LOADB                            R1 1
+       23 JUMPIFNOT                        R1 ; [+1]
+       24 RETURN                           R0 0
+       25 GETUPVAL                         R2 3
+       26 GETUPVAL                         R3 4
+       27 CALL                             R3 0 1
+       28 CALL                             R2 1 0
+       29 RETURN                           R0 0
 
 PROTO_2:
         0 GETUPVAL                         R0 0
@@ -111,30 +124,31 @@ PROTO_4:
         4 GETUPVAL                         R0 2
         5 GETTABLEKS                       R0 R0 K0 ["SelectionChanged"]
         7 NEWCLOSURE                       R2 P0
-        8 CAPTURE                          UPVAL U3
-        9 CAPTURE                          UPVAL U2
-       10 CAPTURE                          UPVAL U0
-       11 CAPTURE                          UPVAL U1
-       12 NAMECALL                         R0 R0 K1 ["Connect"]
-       14 CALL                             R0 2 1
-       15 GETUPVAL                         R1 4
-       16 GETTABLEKS                       R1 R1 K2 ["get"]
-       18 CALL                             R1 0 1
-       19 JUMPIFNOT                        R1 ; [+11]
-       20 LOADK                            R4 K3 ["ViewportSize"]
-       21 NAMECALL                         R2 R1 K4 ["GetPropertyChangedSignal"]
-       23 CALL                             R2 2 1
-       24 NEWCLOSURE                       R4 P1
-       25 CAPTURE                          UPVAL U0
-       26 CAPTURE                          UPVAL U1
-       27 NAMECALL                         R2 R2 K1 ["Connect"]
-       29 CALL                             R2 2 1
-       30 JUMP                             ; [+1]
-       31 LOADNIL                          R2
-       32 NEWCLOSURE                       R3 P2
-       33 CAPTURE                          VAL R0
-       34 CAPTURE                          VAL R2
-       35 RETURN                           R3 1
+        8 CAPTURE                          UPVAL U2
+        9 CAPTURE                          UPVAL U3
+       10 CAPTURE                          UPVAL U4
+       11 CAPTURE                          UPVAL U0
+       12 CAPTURE                          UPVAL U1
+       13 NAMECALL                         R0 R0 K1 ["Connect"]
+       15 CALL                             R0 2 1
+       16 GETUPVAL                         R1 5
+       17 GETTABLEKS                       R1 R1 K2 ["get"]
+       19 CALL                             R1 0 1
+       20 JUMPIFNOT                        R1 ; [+11]
+       21 LOADK                            R4 K3 ["ViewportSize"]
+       22 NAMECALL                         R2 R1 K4 ["GetPropertyChangedSignal"]
+       24 CALL                             R2 2 1
+       25 NEWCLOSURE                       R4 P1
+       26 CAPTURE                          UPVAL U0
+       27 CAPTURE                          UPVAL U1
+       28 NAMECALL                         R2 R2 K1 ["Connect"]
+       30 CALL                             R2 2 1
+       31 JUMP                             ; [+1]
+       32 LOADNIL                          R2
+       33 NEWCLOSURE                       R3 P2
+       34 CAPTURE                          VAL R0
+       35 CAPTURE                          VAL R2
+       36 RETURN                           R3 1
 
 PROTO_5:
         0 DUPCLOSURE                       R0 K0 [PROTO_0]
@@ -151,11 +165,12 @@ PROTO_5:
        13 CAPTURE                          VAL R2
        14 CAPTURE                          VAL R0
        15 CAPTURE                          UPVAL U1
-       16 CAPTURE                          UPVAL U2
-       17 CAPTURE                          UPVAL U0
-       18 NEWTABLE                         R5 0 0
-       20 CALL                             R3 2 0
-       21 RETURN                           R1 1
+       16 CAPTURE                          UPVAL U4
+       17 CAPTURE                          UPVAL U2
+       18 CAPTURE                          UPVAL U0
+       19 NEWTABLE                         R5 0 0
+       21 CALL                             R3 2 0
+       22 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -181,9 +196,15 @@ MAIN:
        33 GETTABLEKS                       R5 R5 K13 ["Util"]
        35 GETTABLEKS                       R5 R5 K15 ["getSelectionWorldCorners"]
        37 CALL                             R4 1 1
-       38 DUPCLOSURE                       R5 K16 [PROTO_5]
-       39 CAPTURE                          VAL R3
-       40 CAPTURE                          VAL R0
-       41 CAPTURE                          VAL R4
-       42 CAPTURE                          VAL R2
-       43 RETURN                           R5 1
+       38 GETIMPORT                        R5 K9 [require]
+       40 GETTABLEKS                       R6 R1 K16 ["Bin"]
+       42 GETTABLEKS                       R6 R6 K17 ["Common"]
+       44 GETTABLEKS                       R6 R6 K18 ["defineLuaFlags"]
+       46 CALL                             R5 1 1
+       47 DUPCLOSURE                       R6 K19 [PROTO_5]
+       48 CAPTURE                          VAL R3
+       49 CAPTURE                          VAL R0
+       50 CAPTURE                          VAL R4
+       51 CAPTURE                          VAL R2
+       52 CAPTURE                          VAL R5
+       53 RETURN                           R6 1

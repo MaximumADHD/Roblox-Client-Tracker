@@ -127,14 +127,14 @@ MAIN:
        19 CALL                             R2 1 1
        20 GETIMPORT                        R3 K5 [require]
        22 GETTABLEKS                       R4 R0 K6 ["Src"]
-       24 GETTABLEKS                       R4 R4 K11 ["Types"]
-       26 CALL                             R3 1 1
-       27 GETIMPORT                        R4 K5 [require]
-       29 GETTABLEKS                       R5 R0 K6 ["Src"]
-       31 GETTABLEKS                       R5 R5 K12 ["Controllers"]
-       33 GETTABLEKS                       R5 R5 K13 ["ItemsCache"]
+       24 GETTABLEKS                       R4 R4 K11 ["Controllers"]
+       26 GETTABLEKS                       R4 R4 K12 ["ItemsCache"]
+       28 CALL                             R3 1 1
+       29 GETIMPORT                        R4 K5 [require]
+       31 GETTABLEKS                       R5 R0 K6 ["Src"]
+       33 GETTABLEKS                       R5 R5 K13 ["Types"]
        35 CALL                             R4 1 1
        36 DUPCLOSURE                       R5 K14 [PROTO_0]
-       37 CAPTURE                          VAL R3
+       37 CAPTURE                          VAL R4
        38 CAPTURE                          VAL R2
        39 RETURN                           R5 1

@@ -27,13 +27,10 @@ PROTO_1:
        27 CONCAT                           R7 R8 R9
        28 GETTABLEKS                       R8 R6 K4 ["Enabled"]
        30 SETTABLE                         R8 R0 R7
-       31 JUMP                             ; [+4]
-       32 GETUPVAL                         R9 0
-       33 GETTABLE                         R8 R9 R5
-       34 OR                               R7 R8 R5
-       35 SETTABLE                         R6 R0 R7
-       36 FORGLOOP                         R2 2 ; [-33]
-       38 RETURN                           R0 0
+       31 JUMP                             ; [+1]
+       32 SETTABLE                         R6 R0 R5
+       33 FORGLOOP                         R2 2 ; [-30]
+       35 RETURN                           R0 0
 
 PROTO_2:
         0 MOVE                             R2 R1
@@ -256,27 +253,25 @@ MAIN:
        77 GETTABLEKS                       R9 R9 K20 ["Flags"]
        79 GETTABLEKS                       R9 R9 K21 ["getFFlagAvatarSettingsWriteOverrides"]
        81 CALL                             R8 1 1
-       82 DUPTABLE                         R9 K24 [{["AvatarSettingsLegacyCollisionMode"] = "LegacyCollisionMode"}]
-       83 NEWTABLE                         R10 4 0
-       85 DUPCLOSURE                       R11 K25 [PROTO_0]
-       86 CAPTURE                          VAL R3
-       87 SETTABLEKS                       R11 R10 K26 ["findExisting"]
-       89 DUPCLOSURE                       R11 K27 [PROTO_1]
-       90 CAPTURE                          VAL R9
-       91 DUPCLOSURE                       R12 K28 [PROTO_2]
-       92 CAPTURE                          VAL R5
-       93 CAPTURE                          VAL R4
-       94 DUPCLOSURE                       R13 K29 [PROTO_3]
-       95 DUPCLOSURE                       R14 K30 [PROTO_4]
-       96 CAPTURE                          VAL R11
-       97 CAPTURE                          VAL R8
-       98 CAPTURE                          VAL R6
-       99 CAPTURE                          VAL R12
-      100 SETTABLEKS                       R14 R10 K31 ["buildSubtree"]
-      102 DUPCLOSURE                       R14 K32 [PROTO_5]
-      103 CAPTURE                          VAL R10
-      104 CAPTURE                          VAL R2
-      105 CAPTURE                          VAL R3
-      106 CAPTURE                          VAL R1
-      107 SETTABLEKS                       R14 R10 K33 ["create"]
-      109 RETURN                           R10 1
+       82 NEWTABLE                         R9 4 0
+       84 DUPCLOSURE                       R10 K22 [PROTO_0]
+       85 CAPTURE                          VAL R3
+       86 SETTABLEKS                       R10 R9 K23 ["findExisting"]
+       88 DUPCLOSURE                       R10 K24 [PROTO_1]
+       89 DUPCLOSURE                       R11 K25 [PROTO_2]
+       90 CAPTURE                          VAL R5
+       91 CAPTURE                          VAL R4
+       92 DUPCLOSURE                       R12 K26 [PROTO_3]
+       93 DUPCLOSURE                       R13 K27 [PROTO_4]
+       94 CAPTURE                          VAL R10
+       95 CAPTURE                          VAL R8
+       96 CAPTURE                          VAL R6
+       97 CAPTURE                          VAL R11
+       98 SETTABLEKS                       R13 R9 K28 ["buildSubtree"]
+      100 DUPCLOSURE                       R13 K29 [PROTO_5]
+      101 CAPTURE                          VAL R9
+      102 CAPTURE                          VAL R2
+      103 CAPTURE                          VAL R3
+      104 CAPTURE                          VAL R1
+      105 SETTABLEKS                       R13 R9 K30 ["create"]
+      107 RETURN                           R9 1

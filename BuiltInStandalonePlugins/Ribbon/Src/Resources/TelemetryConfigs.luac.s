@@ -81,6 +81,48 @@ MAIN:
       124 CALL                             R4 1 1
       125 SETTABLEKS                       R4 R3 K43 ["USE_CONTROLS_TIME_PER_ITEM_FETCHED_MS"]
       127 GETIMPORT                        R4 K14 [table.freeze]
-      129 MOVE                             R5 R3
-      130 CALL                             R4 1 -1
-      131 RETURN                           R4 -1
+      129 DUPTABLE                         R5 K46 [{["eventName"] = "TeamTestDropdownJoin", ["backends"], ["lastUpdated"], ["description"] = "Counter for Join presses on the Play button while a Team Test is selected. result: Scheduled or Refused"}]
+      130 NEWTABLE                         R6 0 1
+      132 LOADK                            R7 K47 ["RobloxTelemetryCounter"]
+      133 SETLIST                          R6 R7 1 [1]
+      135 SETTABLEKS                       R6 R5 K23 ["backends"]
+      137 NEWTABLE                         R6 0 3
+      139 LOADN                            R7 2026
+      140 LOADN                            R8 12
+      141 LOADN                            R9 3
+      142 SETLIST                          R6 R7 3 [1]
+      144 SETTABLEKS                       R6 R5 K25 ["lastUpdated"]
+      146 CALL                             R4 1 1
+      147 SETTABLEKS                       R4 R3 K48 ["TEAM_TEST_DROPDOWN_JOIN"]
+      149 GETIMPORT                        R4 K14 [table.freeze]
+      151 DUPTABLE                         R5 K51 [{["eventName"] = "TeamTestDropdownRunningTeamTests", ["backends"], ["lastUpdated"], ["description"] = "Stat for the number of Team Tests running in the place, from the list fetched when the playtest dropdown opens"}]
+      152 NEWTABLE                         R6 0 1
+      154 LOADK                            R7 K34 ["RobloxTelemetryStat"]
+      155 SETLIST                          R6 R7 1 [1]
+      157 SETTABLEKS                       R6 R5 K23 ["backends"]
+      159 NEWTABLE                         R6 0 3
+      161 LOADN                            R7 2026
+      162 LOADN                            R8 12
+      163 LOADN                            R9 3
+      164 SETLIST                          R6 R7 3 [1]
+      166 SETTABLEKS                       R6 R5 K25 ["lastUpdated"]
+      168 CALL                             R4 1 1
+      169 SETTABLEKS                       R4 R3 K52 ["TEAM_TEST_DROPDOWN_RUNNING_TEAM_TESTS"]
+      171 GETIMPORT                        R4 K14 [table.freeze]
+      173 DUPTABLE                         R5 K55 [{["eventName"] = "TeamTestDropdownTeamTestPlayers", ["backends"], ["lastUpdated"], ["description"] = "Stat for the number of players in each listed Team Test, from the list fetched when the playtest dropdown opens"}]
+      174 NEWTABLE                         R6 0 1
+      176 LOADK                            R7 K34 ["RobloxTelemetryStat"]
+      177 SETLIST                          R6 R7 1 [1]
+      179 SETTABLEKS                       R6 R5 K23 ["backends"]
+      181 NEWTABLE                         R6 0 3
+      183 LOADN                            R7 2026
+      184 LOADN                            R8 12
+      185 LOADN                            R9 3
+      186 SETLIST                          R6 R7 3 [1]
+      188 SETTABLEKS                       R6 R5 K25 ["lastUpdated"]
+      190 CALL                             R4 1 1
+      191 SETTABLEKS                       R4 R3 K56 ["TEAM_TEST_DROPDOWN_TEAM_TEST_PLAYERS"]
+      193 GETIMPORT                        R4 K14 [table.freeze]
+      195 MOVE                             R5 R3
+      196 CALL                             R4 1 -1
+      197 RETURN                           R4 -1

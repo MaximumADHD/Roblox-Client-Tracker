@@ -105,37 +105,32 @@ PROTO_2:
        87 RETURN                           R5 -1
 
 PROTO_3:
-        0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+2]
-        3 LOADNIL                          R1
-        4 RETURN                           R1 1
-        5 GETTABLEKS                       R1 R0 K0 ["worldModel"]
-        7 GETTABLEKS                       R2 R0 K1 ["camera"]
-        9 JUMPIFNOT                        R1 ; [+4]
-       10 JUMPIFNOT                        R2 ; [+3]
-       11 GETTABLEKS                       R3 R0 K2 ["isReady"]
-       13 JUMPIF                           R3 ; [+11]
-       14 GETUPVAL                         R3 1
-       15 GETTABLEKS                       R3 R3 K3 ["createElement"]
-       17 GETUPVAL                         R4 2
-       18 DUPTABLE                         R5 K5 [{"LayoutOrder"}]
-       19 GETTABLEKS                       R6 R0 K4 ["LayoutOrder"]
-       21 SETTABLEKS                       R6 R5 K4 ["LayoutOrder"]
-       23 CALL                             R3 2 -1
-       24 RETURN                           R3 -1
-       25 GETUPVAL                         R3 1
-       26 GETTABLEKS                       R3 R3 K3 ["createElement"]
-       28 GETUPVAL                         R4 3
-       29 DUPTABLE                         R5 K7 [{"worldModel", "camera", "lookType", "LayoutOrder"}]
-       30 SETTABLEKS                       R1 R5 K0 ["worldModel"]
-       32 SETTABLEKS                       R2 R5 K1 ["camera"]
-       34 GETTABLEKS                       R6 R0 K6 ["lookType"]
-       36 SETTABLEKS                       R6 R5 K6 ["lookType"]
-       38 GETTABLEKS                       R6 R0 K4 ["LayoutOrder"]
-       40 SETTABLEKS                       R6 R5 K4 ["LayoutOrder"]
-       42 CALL                             R3 2 -1
-       43 RETURN                           R3 -1
+        0 GETTABLEKS                       R1 R0 K0 ["worldModel"]
+        2 GETTABLEKS                       R2 R0 K1 ["camera"]
+        4 JUMPIFNOT                        R1 ; [+4]
+        5 JUMPIFNOT                        R2 ; [+3]
+        6 GETTABLEKS                       R3 R0 K2 ["isReady"]
+        8 JUMPIF                           R3 ; [+11]
+        9 GETUPVAL                         R3 0
+       10 GETTABLEKS                       R3 R3 K3 ["createElement"]
+       12 GETUPVAL                         R4 1
+       13 DUPTABLE                         R5 K5 [{"LayoutOrder"}]
+       14 GETTABLEKS                       R6 R0 K4 ["LayoutOrder"]
+       16 SETTABLEKS                       R6 R5 K4 ["LayoutOrder"]
+       18 CALL                             R3 2 -1
+       19 RETURN                           R3 -1
+       20 GETUPVAL                         R3 0
+       21 GETTABLEKS                       R3 R3 K3 ["createElement"]
+       23 GETUPVAL                         R4 2
+       24 DUPTABLE                         R5 K7 [{"worldModel", "camera", "lookType", "LayoutOrder"}]
+       25 SETTABLEKS                       R1 R5 K0 ["worldModel"]
+       27 SETTABLEKS                       R2 R5 K1 ["camera"]
+       29 GETTABLEKS                       R6 R0 K6 ["lookType"]
+       31 SETTABLEKS                       R6 R5 K6 ["lookType"]
+       33 GETTABLEKS                       R6 R0 K4 ["LayoutOrder"]
+       35 SETTABLEKS                       R6 R5 K4 ["LayoutOrder"]
+       37 CALL                             R3 2 -1
+       38 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -168,23 +163,17 @@ MAIN:
        47 CALL                             R6 1 1
        48 GETIMPORT                        R7 K5 [require]
        50 GETTABLEKS                       R8 R0 K10 ["Src"]
-       52 GETTABLEKS                       R8 R8 K15 ["Flags"]
-       54 GETTABLEKS                       R8 R8 K16 ["getFFlagAvatarPreviewerLookComposer"]
-       56 CALL                             R7 1 1
-       57 GETIMPORT                        R8 K5 [require]
-       59 GETTABLEKS                       R9 R0 K10 ["Src"]
-       61 GETTABLEKS                       R9 R9 K17 ["Components"]
-       63 GETTABLEKS                       R9 R9 K18 ["LookComposerDialog"]
-       65 GETTABLEKS                       R9 R9 K19 ["PreviewPlaceholder"]
-       67 CALL                             R8 1 1
-       68 DUPCLOSURE                       R9 K20 [PROTO_2]
-       69 CAPTURE                          VAL R1
-       70 CAPTURE                          VAL R6
-       71 CAPTURE                          VAL R3
-       72 CAPTURE                          VAL R5
-       73 DUPCLOSURE                       R10 K21 [PROTO_3]
-       74 CAPTURE                          VAL R7
-       75 CAPTURE                          VAL R1
-       76 CAPTURE                          VAL R8
-       77 CAPTURE                          VAL R9
-       78 RETURN                           R10 1
+       52 GETTABLEKS                       R8 R8 K15 ["Components"]
+       54 GETTABLEKS                       R8 R8 K16 ["LookComposerDialog"]
+       56 GETTABLEKS                       R8 R8 K17 ["PreviewPlaceholder"]
+       58 CALL                             R7 1 1
+       59 DUPCLOSURE                       R8 K18 [PROTO_2]
+       60 CAPTURE                          VAL R1
+       61 CAPTURE                          VAL R6
+       62 CAPTURE                          VAL R3
+       63 CAPTURE                          VAL R5
+       64 DUPCLOSURE                       R9 K19 [PROTO_3]
+       65 CAPTURE                          VAL R1
+       66 CAPTURE                          VAL R7
+       67 CAPTURE                          VAL R8
+       68 RETURN                           R9 1

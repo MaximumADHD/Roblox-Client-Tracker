@@ -210,7 +210,7 @@ PROTO_11:
        17 CAPTURE                          UPVAL U2
        18 SETTABLEKS                       R3 R2 K8 ["render"]
        20 GETUPVAL                         R3 3
-       21 DUPTABLE                         R4 K13 [{"Stylizer", "Localization", "Mouse", "API"}]
+       21 DUPTABLE                         R4 K14 [{"Stylizer", "Localization", "Mouse", "API", "Plugin"}]
        22 GETUPVAL                         R5 4
        23 GETTABLEKS                       R5 R5 K9 ["Stylizer"]
        25 SETTABLEKS                       R5 R4 K9 ["Stylizer"]
@@ -223,23 +223,26 @@ PROTO_11:
        37 GETUPVAL                         R5 4
        38 GETTABLEKS                       R5 R5 K12 ["API"]
        40 SETTABLEKS                       R5 R4 K12 ["API"]
-       42 CALL                             R3 1 1
-       43 MOVE                             R4 R2
-       44 CALL                             R3 1 1
-       45 MOVE                             R2 R3
-       46 NEWCLOSURE                       R3 P3
-       47 CAPTURE                          VAL R0
-       48 NEWCLOSURE                       R4 P4
-       49 CAPTURE                          VAL R1
-       50 CAPTURE                          UPVAL U5
-       51 GETUPVAL                         R5 6
-       52 GETTABLEKS                       R5 R5 K14 ["connect"]
-       54 MOVE                             R6 R3
-       55 MOVE                             R7 R4
-       56 CALL                             R5 2 1
-       57 MOVE                             R6 R2
-       58 CALL                             R5 1 -1
-       59 RETURN                           R5 -1
+       42 GETUPVAL                         R5 4
+       43 GETTABLEKS                       R5 R5 K13 ["Plugin"]
+       45 SETTABLEKS                       R5 R4 K13 ["Plugin"]
+       47 CALL                             R3 1 1
+       48 MOVE                             R4 R2
+       49 CALL                             R3 1 1
+       50 MOVE                             R2 R3
+       51 NEWCLOSURE                       R3 P3
+       52 CAPTURE                          VAL R0
+       53 NEWCLOSURE                       R4 P4
+       54 CAPTURE                          VAL R1
+       55 CAPTURE                          UPVAL U5
+       56 GETUPVAL                         R5 6
+       57 GETTABLEKS                       R5 R5 K15 ["connect"]
+       59 MOVE                             R6 R3
+       60 MOVE                             R7 R4
+       61 CALL                             R5 2 1
+       62 MOVE                             R6 R2
+       63 CALL                             R5 1 -1
+       64 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

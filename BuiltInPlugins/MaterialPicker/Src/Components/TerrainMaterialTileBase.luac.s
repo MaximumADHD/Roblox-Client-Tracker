@@ -58,35 +58,74 @@ PROTO_1:
        63 CALL                             R7 2 1
        64 SETTABLEKS                       R7 R6 K12 ["testId"]
        66 DUPTABLE                         R7 K25 [{"Material"}]
-       67 GETUPVAL                         R8 1
-       68 GETTABLEKS                       R8 R8 K7 ["createElement"]
-       70 GETUPVAL                         R9 3
-       71 DUPTABLE                         R10 K34 [{["CornerRadius"], ["InitialDistance"], ["Material"], ["MaterialPreviewGeometryType"], ["OverrideColor"], ["OverrideTransparency"], ["Size"], ["Static"] = True, ["Transparent"] = True}]
-       72 GETIMPORT                        R11 K37 [UDim.new]
-       74 LOADN                            R12 0
-       75 LOADN                            R13 2
-       76 CALL                             R11 2 1
-       77 SETTABLEKS                       R11 R10 K26 ["CornerRadius"]
-       79 GETTABLEKS                       R11 R0 K38 ["initialDistance"]
-       81 JUMPIF                           R11 ; [+3]
-       82 GETUPVAL                         R11 4
-       83 GETTABLEKS                       R11 R11 K39 ["MATERIAL_PREVIEW_CAMERA_DISTANCE"]
-       85 SETTABLEKS                       R11 R10 K27 ["InitialDistance"]
-       87 SETTABLEKS                       R1 R10 K24 ["Material"]
-       89 GETUPVAL                         R11 5
-       90 GETTABLEKS                       R11 R11 K40 ["CubeCornerOn"]
-       92 SETTABLEKS                       R11 R10 K28 ["MaterialPreviewGeometryType"]
-       94 SETTABLEKS                       R2 R10 K29 ["OverrideColor"]
-       96 SETTABLEKS                       R3 R10 K30 ["OverrideTransparency"]
-       98 GETIMPORT                        R11 K42 [UDim2.fromScale]
-      100 LOADN                            R12 1
-      101 LOADN                            R13 1
-      102 CALL                             R11 2 1
-      103 SETTABLEKS                       R11 R10 K10 ["Size"]
-      105 CALL                             R8 2 1
-      106 SETTABLEKS                       R8 R7 K24 ["Material"]
-      108 CALL                             R4 3 -1
-      109 RETURN                           R4 -1
+       67 GETUPVAL                         R9 3
+       68 CALL                             R9 0 1
+       69 JUMPIFNOT                        R9 ; [+57]
+       70 GETUPVAL                         R8 1
+       71 GETTABLEKS                       R8 R8 K7 ["createElement"]
+       73 GETUPVAL                         R9 4
+       74 DUPTABLE                         R10 K32 [{["material"], ["variant"], ["color"], ["previewOverride"], ["backgroundTransparency"] = 1, ["cornerRadius"], ["initialDistance"], ["Size"]}]
+       75 GETTABLEKS                       R11 R0 K0 ["entry"]
+       77 GETTABLEKS                       R11 R11 K2 ["baseMaterial"]
+       79 SETTABLEKS                       R11 R10 K3 ["material"]
+       81 GETTABLEKS                       R11 R0 K0 ["entry"]
+       83 GETTABLEKS                       R11 R11 K6 ["resolvedVariant"]
+       85 SETTABLEKS                       R11 R10 K26 ["variant"]
+       87 GETTABLEKS                       R11 R0 K0 ["entry"]
+       89 GETTABLEKS                       R11 R11 K4 ["color"]
+       91 SETTABLEKS                       R11 R10 K4 ["color"]
+       93 GETUPVAL                         R11 0
+       94 GETTABLEKS                       R11 R11 K1 ["getMaterialPreviewOverride"]
+       96 GETTABLEKS                       R12 R0 K0 ["entry"]
+       98 GETTABLEKS                       R12 R12 K2 ["baseMaterial"]
+      100 CALL                             R11 1 1
+      101 SETTABLEKS                       R11 R10 K27 ["previewOverride"]
+      103 GETIMPORT                        R11 K35 [UDim.new]
+      105 LOADN                            R12 0
+      106 LOADN                            R13 2
+      107 CALL                             R11 2 1
+      108 SETTABLEKS                       R11 R10 K30 ["cornerRadius"]
+      110 GETTABLEKS                       R11 R0 K31 ["initialDistance"]
+      112 JUMPIF                           R11 ; [+3]
+      113 GETUPVAL                         R11 5
+      114 GETTABLEKS                       R11 R11 K36 ["MATERIAL_PREVIEW_CAMERA_DISTANCE"]
+      116 SETTABLEKS                       R11 R10 K31 ["initialDistance"]
+      118 GETIMPORT                        R11 K38 [UDim2.fromScale]
+      120 LOADN                            R12 1
+      121 LOADN                            R13 1
+      122 CALL                             R11 2 1
+      123 SETTABLEKS                       R11 R10 K10 ["Size"]
+      125 CALL                             R8 2 1
+      126 JUMP                             ; [+39]
+      127 GETUPVAL                         R8 1
+      128 GETTABLEKS                       R8 R8 K7 ["createElement"]
+      130 GETUPVAL                         R9 6
+      131 DUPTABLE                         R10 K47 [{["CornerRadius"], ["InitialDistance"], ["Material"], ["MaterialPreviewGeometryType"], ["OverrideColor"], ["OverrideTransparency"], ["Size"], ["Static"] = True, ["Transparent"] = True}]
+      132 GETIMPORT                        R11 K35 [UDim.new]
+      134 LOADN                            R12 0
+      135 LOADN                            R13 2
+      136 CALL                             R11 2 1
+      137 SETTABLEKS                       R11 R10 K39 ["CornerRadius"]
+      139 GETTABLEKS                       R11 R0 K31 ["initialDistance"]
+      141 JUMPIF                           R11 ; [+3]
+      142 GETUPVAL                         R11 5
+      143 GETTABLEKS                       R11 R11 K36 ["MATERIAL_PREVIEW_CAMERA_DISTANCE"]
+      145 SETTABLEKS                       R11 R10 K40 ["InitialDistance"]
+      147 SETTABLEKS                       R1 R10 K24 ["Material"]
+      149 GETUPVAL                         R11 7
+      150 GETTABLEKS                       R11 R11 K48 ["CubeCornerOn"]
+      152 SETTABLEKS                       R11 R10 K41 ["MaterialPreviewGeometryType"]
+      154 SETTABLEKS                       R2 R10 K42 ["OverrideColor"]
+      156 SETTABLEKS                       R3 R10 K43 ["OverrideTransparency"]
+      158 GETIMPORT                        R11 K38 [UDim2.fromScale]
+      160 LOADN                            R12 1
+      161 LOADN                            R13 1
+      162 CALL                             R11 2 1
+      163 SETTABLEKS                       R11 R10 K10 ["Size"]
+      165 CALL                             R8 2 1
+      166 SETTABLEKS                       R8 R7 K24 ["Material"]
+      168 CALL                             R4 3 -1
+      169 RETURN                           R4 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -232,24 +271,30 @@ MAIN:
        46 GETTABLEKS                       R6 R6 K15 ["MaterialPreview"]
        48 GETTABLEKS                       R7 R2 K16 ["Enums"]
        50 GETTABLEKS                       R7 R7 K17 ["MaterialPreviewGeometryType"]
-       52 GETTABLEKS                       R8 R1 K16 ["Enums"]
-       54 GETTABLEKS                       R8 R8 K18 ["ControlState"]
-       56 GETTABLEKS                       R9 R1 K19 ["View"]
-       58 DUPCLOSURE                       R10 K20 [PROTO_0]
-       59 CAPTURE                          VAL R4
-       60 DUPCLOSURE                       R11 K21 [PROTO_1]
-       61 CAPTURE                          VAL R4
-       62 CAPTURE                          VAL R3
-       63 CAPTURE                          VAL R9
-       64 CAPTURE                          VAL R6
-       65 CAPTURE                          VAL R5
-       66 CAPTURE                          VAL R7
-       67 DUPCLOSURE                       R12 K22 [PROTO_3]
-       68 CAPTURE                          VAL R1
-       69 CAPTURE                          VAL R3
-       70 CAPTURE                          VAL R8
-       71 CAPTURE                          VAL R9
-       72 DUPTABLE                         R13 K25 [{"Container", "Preview"}]
-       73 SETTABLEKS                       R12 R13 K23 ["Container"]
-       75 SETTABLEKS                       R11 R13 K24 ["Preview"]
-       77 RETURN                           R13 1
+       52 GETTABLEKS                       R8 R4 K14 ["Components"]
+       54 GETTABLEKS                       R8 R8 K15 ["MaterialPreview"]
+       56 GETTABLEKS                       R9 R4 K18 ["Flags"]
+       58 GETTABLEKS                       R9 R9 K19 ["TerrainPaletteUseMaterialFrameworkPreview"]
+       60 GETTABLEKS                       R10 R1 K16 ["Enums"]
+       62 GETTABLEKS                       R10 R10 K20 ["ControlState"]
+       64 GETTABLEKS                       R11 R1 K21 ["View"]
+       66 DUPCLOSURE                       R12 K22 [PROTO_0]
+       67 CAPTURE                          VAL R4
+       68 DUPCLOSURE                       R13 K23 [PROTO_1]
+       69 CAPTURE                          VAL R4
+       70 CAPTURE                          VAL R3
+       71 CAPTURE                          VAL R11
+       72 CAPTURE                          VAL R9
+       73 CAPTURE                          VAL R8
+       74 CAPTURE                          VAL R5
+       75 CAPTURE                          VAL R6
+       76 CAPTURE                          VAL R7
+       77 DUPCLOSURE                       R14 K24 [PROTO_3]
+       78 CAPTURE                          VAL R1
+       79 CAPTURE                          VAL R3
+       80 CAPTURE                          VAL R10
+       81 CAPTURE                          VAL R11
+       82 DUPTABLE                         R15 K27 [{"Container", "Preview"}]
+       83 SETTABLEKS                       R14 R15 K25 ["Container"]
+       85 SETTABLEKS                       R13 R15 K26 ["Preview"]
+       87 RETURN                           R15 1

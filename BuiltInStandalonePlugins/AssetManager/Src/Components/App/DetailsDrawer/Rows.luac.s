@@ -555,15 +555,15 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Framework"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K5 [require]
        37 GETTABLEKS                       R6 R0 K11 ["Src"]
@@ -574,7 +574,7 @@ MAIN:
        46 GETTABLEKS                       R7 R0 K11 ["Src"]
        48 GETTABLEKS                       R7 R7 K14 ["Types"]
        50 CALL                             R6 1 1
-       51 GETTABLEKS                       R7 R4 K15 ["Util"]
+       51 GETTABLEKS                       R7 R3 K15 ["Util"]
        53 GETTABLEKS                       R7 R7 K16 ["LayoutOrderIterator"]
        55 NEWTABLE                         R8 16 0
        57 LOADN                            R11 164
@@ -589,38 +589,38 @@ MAIN:
        70 DUPCLOSURE                       R9 K24 [PROTO_1]
        71 SETTABLEKS                       R9 R8 K25 ["formatDuration"]
        73 DUPCLOSURE                       R9 K26 [PROTO_2]
-       74 CAPTURE                          VAL R2
-       75 CAPTURE                          VAL R3
+       74 CAPTURE                          VAL R4
+       75 CAPTURE                          VAL R2
        76 SETTABLEKS                       R9 R8 K27 ["ActionButton"]
        78 DUPCLOSURE                       R9 K28 [PROTO_3]
-       79 CAPTURE                          VAL R2
-       80 CAPTURE                          VAL R3
+       79 CAPTURE                          VAL R4
+       80 CAPTURE                          VAL R2
        81 DUPCLOSURE                       R10 K29 [PROTO_6]
-       82 CAPTURE                          VAL R2
-       83 CAPTURE                          VAL R3
+       82 CAPTURE                          VAL R4
+       83 CAPTURE                          VAL R2
        84 SETTABLEKS                       R10 R8 K30 ["Section"]
        86 DUPCLOSURE                       R10 K31 [PROTO_7]
-       87 CAPTURE                          VAL R2
-       88 CAPTURE                          VAL R3
+       87 CAPTURE                          VAL R4
+       88 CAPTURE                          VAL R2
        89 SETTABLEKS                       R10 R8 K32 ["ThumbnailSquare"]
        91 DUPCLOSURE                       R10 K33 [PROTO_8]
-       92 CAPTURE                          VAL R2
-       93 CAPTURE                          VAL R3
+       92 CAPTURE                          VAL R4
+       93 CAPTURE                          VAL R2
        94 SETTABLEKS                       R10 R8 K34 ["FontThumbnailStrip"]
        96 DUPCLOSURE                       R10 K35 [PROTO_9]
-       97 CAPTURE                          VAL R2
-       98 CAPTURE                          VAL R3
+       97 CAPTURE                          VAL R4
+       98 CAPTURE                          VAL R2
        99 SETTABLEKS                       R10 R8 K36 ["LoadingRows"]
       101 DUPCLOSURE                       R10 K37 [PROTO_12]
       102 CAPTURE                          VAL R7
-      103 CAPTURE                          VAL R2
-      104 CAPTURE                          VAL R3
+      103 CAPTURE                          VAL R4
+      104 CAPTURE                          VAL R2
       105 CAPTURE                          VAL R9
       106 SETTABLEKS                       R10 R8 K38 ["createRowList"]
       108 DUPCLOSURE                       R10 K39 [PROTO_15]
       109 CAPTURE                          VAL R7
-      110 CAPTURE                          VAL R2
+      110 CAPTURE                          VAL R4
       111 CAPTURE                          VAL R5
-      112 CAPTURE                          VAL R3
+      112 CAPTURE                          VAL R2
       113 SETTABLEKS                       R10 R8 K40 ["DrawerBody"]
       115 RETURN                           R8 1

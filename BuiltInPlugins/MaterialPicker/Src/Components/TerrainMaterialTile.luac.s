@@ -85,17 +85,13 @@ MAIN:
        41 GETTABLEKS                       R6 R6 K11 ["Components"]
        43 GETTABLEKS                       R6 R6 K13 ["TerrainMaterialListTile"]
        45 CALL                             R5 1 1
-       46 GETIMPORT                        R6 K5 [require]
-       48 GETTABLEKS                       R7 R0 K10 ["Src"]
-       50 GETTABLEKS                       R7 R7 K14 ["Types"]
-       52 CALL                             R6 1 1
-       53 GETTABLEKS                       R7 R2 K15 ["useEventCallback"]
-       55 DUPCLOSURE                       R8 K16 [PROTO_2]
-       56 CAPTURE                          VAL R7
-       57 CAPTURE                          VAL R1
-       58 CAPTURE                          VAL R4
-       59 CAPTURE                          VAL R5
-       60 GETTABLEKS                       R9 R1 K17 ["memo"]
-       62 MOVE                             R10 R8
-       63 CALL                             R9 1 -1
-       64 RETURN                           R9 -1
+       46 GETTABLEKS                       R6 R2 K14 ["useEventCallback"]
+       48 DUPCLOSURE                       R7 K15 [PROTO_2]
+       49 CAPTURE                          VAL R6
+       50 CAPTURE                          VAL R1
+       51 CAPTURE                          VAL R4
+       52 CAPTURE                          VAL R5
+       53 GETTABLEKS                       R8 R1 K16 ["memo"]
+       55 MOVE                             R9 R7
+       56 CALL                             R8 1 -1
+       57 RETURN                           R8 -1

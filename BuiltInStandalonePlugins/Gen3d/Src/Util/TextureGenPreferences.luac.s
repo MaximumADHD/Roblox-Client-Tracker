@@ -43,44 +43,36 @@ PROTO_3:
 
 PROTO_4:
         0 GETTABLEKS                       R2 R0 K0 ["model"]
-        2 JUMPIFNOTEQKS                    R2 K1 [""] ; [+12]
+        2 JUMPIFNOTEQKS                    R2 K1 [""] ; [+7]
         4 GETTABLEKS                       R3 R1 K0 ["model"]
-        6 JUMPIFEQKNIL                     R3 ; [+8]
-        8 GETUPVAL                         R3 0
-        9 GETTABLEKS                       R3 R3 K2 ["getFFlagTextureGenModelSelector"]
-       11 CALL                             R3 0 1
-       12 JUMPIFNOT                        R3 ; [+2]
-       13 GETTABLEKS                       R2 R1 K0 ["model"]
-       15 GETTABLEKS                       R3 R0 K3 ["autoSelectView"]
-       17 GETTABLEKS                       R4 R1 K3 ["autoSelectView"]
-       19 JUMPIFEQKNIL                     R4 ; [+8]
-       21 GETUPVAL                         R4 0
-       22 GETTABLEKS                       R4 R4 K4 ["getFFlagTextureGenAutoSelectView"]
-       24 CALL                             R4 0 1
-       25 JUMPIFNOT                        R4 ; [+2]
-       26 GETTABLEKS                       R3 R1 K3 ["autoSelectView"]
-       28 GETTABLEKS                       R4 R0 K5 ["keepExistingUv"]
-       30 GETTABLEKS                       R5 R1 K5 ["keepExistingUv"]
-       32 JUMPIFEQKNIL                     R5 ; [+8]
-       34 GETUPVAL                         R5 1
-       35 GETTABLEKS                       R5 R5 K6 ["getFFlagGen3dTextureGenKeepExistingUv"]
-       37 CALL                             R5 0 1
-       38 JUMPIFNOT                        R5 ; [+2]
-       39 GETTABLEKS                       R4 R1 K5 ["keepExistingUv"]
-       41 GETTABLEKS                       R5 R0 K0 ["model"]
-       43 JUMPIFNOTEQ                      R2 R5 ; [+10]
-       45 GETTABLEKS                       R5 R0 K3 ["autoSelectView"]
-       47 JUMPIFNOTEQ                      R3 R5 ; [+6]
-       49 GETTABLEKS                       R5 R0 K5 ["keepExistingUv"]
-       51 JUMPIFNOTEQ                      R4 R5 ; [+2]
-       53 RETURN                           R0 1
-       54 GETIMPORT                        R5 K9 [table.clone]
-       56 MOVE                             R6 R0
-       57 CALL                             R5 1 1
-       58 SETTABLEKS                       R2 R5 K0 ["model"]
-       60 SETTABLEKS                       R3 R5 K3 ["autoSelectView"]
-       62 SETTABLEKS                       R4 R5 K5 ["keepExistingUv"]
-       64 RETURN                           R5 1
+        6 JUMPIFEQKNIL                     R3 ; [+3]
+        8 GETTABLEKS                       R2 R1 K0 ["model"]
+       10 GETTABLEKS                       R3 R0 K2 ["autoSelectView"]
+       12 GETTABLEKS                       R4 R1 K2 ["autoSelectView"]
+       14 JUMPIFEQKNIL                     R4 ; [+3]
+       16 GETTABLEKS                       R3 R1 K2 ["autoSelectView"]
+       18 GETTABLEKS                       R4 R0 K3 ["keepExistingUv"]
+       20 GETTABLEKS                       R5 R1 K3 ["keepExistingUv"]
+       22 JUMPIFEQKNIL                     R5 ; [+8]
+       24 GETUPVAL                         R5 0
+       25 GETTABLEKS                       R5 R5 K4 ["getFFlagGen3dTextureGenKeepExistingUv"]
+       27 CALL                             R5 0 1
+       28 JUMPIFNOT                        R5 ; [+2]
+       29 GETTABLEKS                       R4 R1 K3 ["keepExistingUv"]
+       31 GETTABLEKS                       R5 R0 K0 ["model"]
+       33 JUMPIFNOTEQ                      R2 R5 ; [+10]
+       35 GETTABLEKS                       R5 R0 K2 ["autoSelectView"]
+       37 JUMPIFNOTEQ                      R3 R5 ; [+6]
+       39 GETTABLEKS                       R5 R0 K3 ["keepExistingUv"]
+       41 JUMPIFNOTEQ                      R4 R5 ; [+2]
+       43 RETURN                           R0 1
+       44 GETIMPORT                        R5 K7 [table.clone]
+       46 MOVE                             R6 R0
+       47 CALL                             R5 1 1
+       48 SETTABLEKS                       R2 R5 K0 ["model"]
+       50 SETTABLEKS                       R3 R5 K2 ["autoSelectView"]
+       52 SETTABLEKS                       R4 R5 K3 ["keepExistingUv"]
+       54 RETURN                           R5 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -96,27 +88,21 @@ MAIN:
        16 GETTABLEKS                       R3 R0 K8 ["Src"]
        18 GETTABLEKS                       R3 R3 K9 ["Types"]
        20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K10 ["Bin"]
-       25 GETTABLEKS                       R4 R4 K11 ["Common"]
-       27 GETTABLEKS                       R4 R4 K12 ["defineLuaFlags"]
-       29 CALL                             R3 1 1
-       30 GETTABLEKS                       R4 R1 K13 ["TextureGenPreferences"]
-       32 NEWTABLE                         R5 8 0
-       34 DUPCLOSURE                       R6 K14 [PROTO_0]
-       35 CAPTURE                          VAL R4
-       36 SETTABLEKS                       R6 R5 K15 ["read"]
-       38 DUPCLOSURE                       R6 K16 [PROTO_1]
-       39 CAPTURE                          VAL R4
-       40 SETTABLEKS                       R6 R5 K17 ["writeModel"]
-       42 DUPCLOSURE                       R6 K18 [PROTO_2]
-       43 CAPTURE                          VAL R4
-       44 SETTABLEKS                       R6 R5 K19 ["writeAutoSelectView"]
-       46 DUPCLOSURE                       R6 K20 [PROTO_3]
-       47 CAPTURE                          VAL R4
-       48 SETTABLEKS                       R6 R5 K21 ["writeKeepExistingUv"]
-       50 DUPCLOSURE                       R6 K22 [PROTO_4]
-       51 CAPTURE                          VAL R3
-       52 CAPTURE                          VAL R1
-       53 SETTABLEKS                       R6 R5 K23 ["apply"]
-       55 RETURN                           R5 1
+       21 GETTABLEKS                       R3 R1 K10 ["TextureGenPreferences"]
+       23 NEWTABLE                         R4 8 0
+       25 DUPCLOSURE                       R5 K11 [PROTO_0]
+       26 CAPTURE                          VAL R3
+       27 SETTABLEKS                       R5 R4 K12 ["read"]
+       29 DUPCLOSURE                       R5 K13 [PROTO_1]
+       30 CAPTURE                          VAL R3
+       31 SETTABLEKS                       R5 R4 K14 ["writeModel"]
+       33 DUPCLOSURE                       R5 K15 [PROTO_2]
+       34 CAPTURE                          VAL R3
+       35 SETTABLEKS                       R5 R4 K16 ["writeAutoSelectView"]
+       37 DUPCLOSURE                       R5 K17 [PROTO_3]
+       38 CAPTURE                          VAL R3
+       39 SETTABLEKS                       R5 R4 K18 ["writeKeepExistingUv"]
+       41 DUPCLOSURE                       R5 K19 [PROTO_4]
+       42 CAPTURE                          VAL R1
+       43 SETTABLEKS                       R5 R4 K20 ["apply"]
+       45 RETURN                           R4 1

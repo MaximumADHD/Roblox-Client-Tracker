@@ -111,33 +111,33 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Util"]
-       20 GETTABLEKS                       R3 R3 K10 ["cleanConnections"]
-       22 CALL                             R2 1 1
-       23 GETIMPORT                        R3 K5 [require]
-       25 GETTABLEKS                       R4 R0 K8 ["Src"]
-       27 GETTABLEKS                       R4 R4 K11 ["Controllers"]
-       29 GETTABLEKS                       R4 R4 K12 ["Input"]
+        9 GETTABLEKS                       R2 R0 K6 ["Src"]
+       11 GETTABLEKS                       R2 R2 K7 ["Controllers"]
+       13 GETTABLEKS                       R2 R2 K8 ["ExplorerController"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K6 ["Src"]
+       20 GETTABLEKS                       R3 R3 K7 ["Controllers"]
+       22 GETTABLEKS                       R3 R3 K9 ["Input"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K10 ["Packages"]
+       29 GETTABLEKS                       R4 R4 K11 ["React"]
        31 CALL                             R3 1 1
        32 GETIMPORT                        R4 K5 [require]
-       34 GETTABLEKS                       R5 R0 K8 ["Src"]
-       36 GETTABLEKS                       R5 R5 K11 ["Controllers"]
-       38 GETTABLEKS                       R5 R5 K13 ["ExplorerController"]
+       34 GETTABLEKS                       R5 R0 K6 ["Src"]
+       36 GETTABLEKS                       R5 R5 K12 ["Util"]
+       38 GETTABLEKS                       R5 R5 K13 ["cleanConnections"]
        40 CALL                             R4 1 1
        41 GETIMPORT                        R5 K5 [require]
-       43 GETTABLEKS                       R6 R0 K8 ["Src"]
-       45 GETTABLEKS                       R6 R6 K9 ["Util"]
+       43 GETTABLEKS                       R6 R0 K6 ["Src"]
+       45 GETTABLEKS                       R6 R6 K12 ["Util"]
        47 GETTABLEKS                       R6 R6 K14 ["isPositionInFrame"]
        49 CALL                             R5 1 1
        50 DUPCLOSURE                       R6 K15 [PROTO_4]
-       51 CAPTURE                          VAL R3
-       52 CAPTURE                          VAL R4
-       53 CAPTURE                          VAL R1
+       51 CAPTURE                          VAL R2
+       52 CAPTURE                          VAL R1
+       53 CAPTURE                          VAL R3
        54 CAPTURE                          VAL R5
-       55 CAPTURE                          VAL R2
+       55 CAPTURE                          VAL R4
        56 RETURN                           R6 1

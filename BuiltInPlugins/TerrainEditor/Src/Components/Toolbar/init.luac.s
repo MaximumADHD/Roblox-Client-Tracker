@@ -40,22 +40,24 @@ PROTO_2:
        39 JUMP                             ; [+3]
        40 GETUPVAL                         R6 0
        41 GETTABLEKS                       R6 R6 K8 ["TextSize"]
-       43 DUPTABLE                         R7 K23 [{"Icon", "Key", "Name", "OnClick", "Position", "Selected", "Size", "TextSize"}]
-       44 GETTABLEKS                       R8 R0 K24 ["icon"]
+       43 DUPTABLE                         R7 K24 [{"Icon", "Id", "Key", "Name", "OnClick", "Position", "Selected", "Size", "TextSize"}]
+       44 GETTABLEKS                       R8 R0 K25 ["icon"]
        46 SETTABLEKS                       R8 R7 K16 ["Icon"]
-       48 SETTABLEKS                       R1 R7 K17 ["Key"]
-       50 GETTABLEKS                       R8 R0 K7 ["name"]
-       52 SETTABLEKS                       R8 R7 K18 ["Name"]
-       54 NEWCLOSURE                       R8 P0
-       55 CAPTURE                          UPVAL U2
-       56 SETTABLEKS                       R8 R7 K19 ["OnClick"]
-       58 SETTABLEKS                       R2 R7 K20 ["Position"]
-       60 GETUPVAL                         R8 3
-       61 GETTABLEKS                       R8 R8 K25 ["ToolIndex"]
-       63 SETTABLEKS                       R8 R7 K21 ["Selected"]
-       65 SETTABLEKS                       R3 R7 K22 ["Size"]
-       67 SETTABLEKS                       R6 R7 K8 ["TextSize"]
-       69 RETURN                           R7 1
+       48 GETTABLEKS                       R8 R0 K26 ["id"]
+       50 SETTABLEKS                       R8 R7 K17 ["Id"]
+       52 SETTABLEKS                       R1 R7 K18 ["Key"]
+       54 GETTABLEKS                       R8 R0 K7 ["name"]
+       56 SETTABLEKS                       R8 R7 K19 ["Name"]
+       58 NEWCLOSURE                       R8 P0
+       59 CAPTURE                          UPVAL U2
+       60 SETTABLEKS                       R8 R7 K20 ["OnClick"]
+       62 SETTABLEKS                       R2 R7 K21 ["Position"]
+       64 GETUPVAL                         R8 3
+       65 GETTABLEKS                       R8 R8 K27 ["ToolIndex"]
+       67 SETTABLEKS                       R8 R7 K22 ["Selected"]
+       69 SETTABLEKS                       R3 R7 K23 ["Size"]
+       71 SETTABLEKS                       R6 R7 K8 ["TextSize"]
+       73 RETURN                           R7 1
 
 PROTO_3:
         0 GETUPVAL                         R1 0
@@ -83,124 +85,126 @@ PROTO_4:
        20 LOADNIL                          R7
        21 LOADNIL                          R8
        22 FORGPREP                         R6
-       23 DUPTABLE                         R11 K6 [{"icon", "name"}]
-       24 DUPTABLE                         R12 K9 [{"Image", "Size"}]
-       25 GETIMPORT                        R13 K12 [string.format]
+       23 DUPTABLE                         R11 K7 [{"icon", "name", "id"}]
+       24 DUPTABLE                         R12 K10 [{"Image", "Size"}]
+       25 GETIMPORT                        R13 K13 [string.format]
        27 GETTABLEKS                       R14 R10 K4 ["icon"]
-       29 GETTABLEKS                       R14 R14 K7 ["Image"]
-       31 GETTABLEKS                       R15 R1 K13 ["StudioTheme"]
+       29 GETTABLEKS                       R14 R14 K8 ["Image"]
+       31 GETTABLEKS                       R15 R1 K14 ["StudioTheme"]
        33 CALL                             R13 2 1
-       34 SETTABLEKS                       R13 R12 K7 ["Image"]
-       36 GETTABLEKS                       R13 R1 K14 ["IconSize"]
-       38 SETTABLEKS                       R13 R12 K8 ["Size"]
+       34 SETTABLEKS                       R13 R12 K8 ["Image"]
+       36 GETTABLEKS                       R13 R1 K15 ["IconSize"]
+       38 SETTABLEKS                       R13 R12 K9 ["Size"]
        40 SETTABLEKS                       R12 R11 K4 ["icon"]
        42 GETTABLEKS                       R12 R10 K5 ["name"]
        44 SETTABLEKS                       R12 R11 K5 ["name"]
-       46 SETTABLE                         R11 R5 R9
-       47 FORGLOOP                         R6 2 ; [-25]
-       49 NEWCLOSURE                       R6 P0
-       50 CAPTURE                          VAL R0
-       51 NEWCLOSURE                       R7 P1
-       52 CAPTURE                          VAL R1
-       53 CAPTURE                          UPVAL U4
-       54 CAPTURE                          VAL R3
-       55 CAPTURE                          VAL R4
-       56 NEWCLOSURE                       R8 P2
-       57 CAPTURE                          VAL R3
-       58 GETUPVAL                         R9 5
-       59 GETTABLEKS                       R9 R9 K15 ["createElement"]
-       61 GETUPVAL                         R10 6
-       62 NEWTABLE                         R11 8 0
-       64 GETIMPORT                        R12 K19 [Enum.AutomaticSize.Y]
-       66 SETTABLEKS                       R12 R11 K17 ["AutomaticSize"]
-       68 GETIMPORT                        R12 K22 [Enum.HorizontalAlignment.Left]
-       70 SETTABLEKS                       R12 R11 K20 ["HorizontalAlignment"]
-       72 GETIMPORT                        R12 K25 [Enum.FillDirection.Vertical]
-       74 SETTABLEKS                       R12 R11 K26 ["Layout"]
-       76 GETTABLEKS                       R12 R0 K27 ["LayoutOrder"]
-       78 SETTABLEKS                       R12 R11 K27 ["LayoutOrder"]
-       80 GETIMPORT                        R12 K30 [Enum.VerticalAlignment.Top]
-       82 SETTABLEKS                       R12 R11 K28 ["VerticalAlignment"]
-       84 GETUPVAL                         R12 5
-       85 GETTABLEKS                       R12 R12 K31 ["Change"]
-       87 GETTABLEKS                       R12 R12 K32 ["AbsoluteSize"]
-       89 SETTABLE                         R6 R11 R12
-       90 DUPTABLE                         R12 K34 [{"Category", "Tools"}]
-       91 GETUPVAL                         R13 5
-       92 GETTABLEKS                       R13 R13 K15 ["createElement"]
-       94 GETUPVAL                         R14 6
-       95 DUPTABLE                         R15 K36 [{"AutomaticSize", "BackgroundColor", "LayoutOrder", "Size"}]
-       96 GETIMPORT                        R16 K19 [Enum.AutomaticSize.Y]
-       98 SETTABLEKS                       R16 R15 K17 ["AutomaticSize"]
-      100 GETTABLEKS                       R16 R1 K37 ["TabBackgroundColor"]
-      102 SETTABLEKS                       R16 R15 K35 ["BackgroundColor"]
-      104 NAMECALL                         R16 R2 K38 ["getNextOrder"]
-      106 CALL                             R16 1 1
-      107 SETTABLEKS                       R16 R15 K27 ["LayoutOrder"]
-      109 GETIMPORT                        R16 K41 [UDim2.fromScale]
-      111 LOADN                            R17 1
-      112 LOADN                            R18 0
-      113 CALL                             R16 2 1
-      114 SETTABLEKS                       R16 R15 K8 ["Size"]
-      116 DUPTABLE                         R16 K43 [{"Tabs"}]
-      117 GETUPVAL                         R17 5
-      118 GETTABLEKS                       R17 R17 K15 ["createElement"]
-      120 GETUPVAL                         R18 7
-      121 DUPTABLE                         R19 K46 [{"LayoutOrder", "OnTabSelected", "SelectedTab", "Tabs"}]
-      122 NAMECALL                         R20 R2 K38 ["getNextOrder"]
-      124 CALL                             R20 1 1
-      125 SETTABLEKS                       R20 R19 K27 ["LayoutOrder"]
-      127 SETTABLEKS                       R8 R19 K44 ["OnTabSelected"]
-      129 GETTABLEKS                       R20 R4 K47 ["TabIndex"]
-      131 SETTABLEKS                       R20 R19 K45 ["SelectedTab"]
-      133 GETTABLEKS                       R20 R4 K42 ["Tabs"]
-      135 SETTABLEKS                       R20 R19 K42 ["Tabs"]
-      137 CALL                             R17 2 1
-      138 SETTABLEKS                       R17 R16 K42 ["Tabs"]
-      140 CALL                             R13 3 1
-      141 SETTABLEKS                       R13 R12 K33 ["Category"]
-      143 GETUPVAL                         R13 5
-      144 GETTABLEKS                       R13 R13 K15 ["createElement"]
-      146 GETUPVAL                         R14 6
-      147 DUPTABLE                         R15 K48 [{"AutomaticSize", "LayoutOrder", "Size"}]
-      148 GETIMPORT                        R16 K19 [Enum.AutomaticSize.Y]
-      150 SETTABLEKS                       R16 R15 K17 ["AutomaticSize"]
-      152 NAMECALL                         R16 R2 K38 ["getNextOrder"]
-      154 CALL                             R16 1 1
-      155 SETTABLEKS                       R16 R15 K27 ["LayoutOrder"]
-      157 GETIMPORT                        R16 K41 [UDim2.fromScale]
-      159 LOADN                            R17 1
-      160 LOADN                            R18 0
-      161 CALL                             R16 2 1
-      162 SETTABLEKS                       R16 R15 K8 ["Size"]
-      164 DUPTABLE                         R16 K50 [{"Grid"}]
-      165 GETUPVAL                         R17 5
-      166 GETTABLEKS                       R17 R17 K15 ["createElement"]
-      168 GETUPVAL                         R18 8
-      169 DUPTABLE                         R19 K57 [{"AutomaticSize", "Cells", "CellComponent", "CellPadding", "CellSize", "GetCellProps", "ScrollingDirection", "Size"}]
-      170 GETIMPORT                        R20 K19 [Enum.AutomaticSize.Y]
-      172 SETTABLEKS                       R20 R19 K17 ["AutomaticSize"]
-      174 SETTABLEKS                       R5 R19 K51 ["Cells"]
-      176 GETUPVAL                         R20 9
-      177 SETTABLEKS                       R20 R19 K52 ["CellComponent"]
-      179 GETTABLEKS                       R20 R1 K53 ["CellPadding"]
-      181 SETTABLEKS                       R20 R19 K53 ["CellPadding"]
-      183 GETTABLEKS                       R20 R1 K54 ["CellSize"]
-      185 SETTABLEKS                       R20 R19 K54 ["CellSize"]
-      187 SETTABLEKS                       R7 R19 K55 ["GetCellProps"]
-      189 GETIMPORT                        R20 K58 [Enum.ScrollingDirection.Y]
-      191 SETTABLEKS                       R20 R19 K56 ["ScrollingDirection"]
-      193 GETIMPORT                        R20 K41 [UDim2.fromScale]
-      195 LOADN                            R21 1
-      196 LOADN                            R22 0
-      197 CALL                             R20 2 1
-      198 SETTABLEKS                       R20 R19 K8 ["Size"]
-      200 CALL                             R17 2 1
-      201 SETTABLEKS                       R17 R16 K49 ["Grid"]
-      203 CALL                             R13 3 1
-      204 SETTABLEKS                       R13 R12 K3 ["Tools"]
-      206 CALL                             R9 3 -1
-      207 RETURN                           R9 -1
+       46 GETTABLEKS                       R12 R10 K6 ["id"]
+       48 SETTABLEKS                       R12 R11 K6 ["id"]
+       50 SETTABLE                         R11 R5 R9
+       51 FORGLOOP                         R6 2 ; [-29]
+       53 NEWCLOSURE                       R6 P0
+       54 CAPTURE                          VAL R0
+       55 NEWCLOSURE                       R7 P1
+       56 CAPTURE                          VAL R1
+       57 CAPTURE                          UPVAL U4
+       58 CAPTURE                          VAL R3
+       59 CAPTURE                          VAL R4
+       60 NEWCLOSURE                       R8 P2
+       61 CAPTURE                          VAL R3
+       62 GETUPVAL                         R9 5
+       63 GETTABLEKS                       R9 R9 K16 ["createElement"]
+       65 GETUPVAL                         R10 6
+       66 NEWTABLE                         R11 8 0
+       68 GETIMPORT                        R12 K20 [Enum.AutomaticSize.Y]
+       70 SETTABLEKS                       R12 R11 K18 ["AutomaticSize"]
+       72 GETIMPORT                        R12 K23 [Enum.HorizontalAlignment.Left]
+       74 SETTABLEKS                       R12 R11 K21 ["HorizontalAlignment"]
+       76 GETIMPORT                        R12 K26 [Enum.FillDirection.Vertical]
+       78 SETTABLEKS                       R12 R11 K27 ["Layout"]
+       80 GETTABLEKS                       R12 R0 K28 ["LayoutOrder"]
+       82 SETTABLEKS                       R12 R11 K28 ["LayoutOrder"]
+       84 GETIMPORT                        R12 K31 [Enum.VerticalAlignment.Top]
+       86 SETTABLEKS                       R12 R11 K29 ["VerticalAlignment"]
+       88 GETUPVAL                         R12 5
+       89 GETTABLEKS                       R12 R12 K32 ["Change"]
+       91 GETTABLEKS                       R12 R12 K33 ["AbsoluteSize"]
+       93 SETTABLE                         R6 R11 R12
+       94 DUPTABLE                         R12 K35 [{"Category", "Tools"}]
+       95 GETUPVAL                         R13 5
+       96 GETTABLEKS                       R13 R13 K16 ["createElement"]
+       98 GETUPVAL                         R14 6
+       99 DUPTABLE                         R15 K37 [{"AutomaticSize", "BackgroundColor", "LayoutOrder", "Size"}]
+      100 GETIMPORT                        R16 K20 [Enum.AutomaticSize.Y]
+      102 SETTABLEKS                       R16 R15 K18 ["AutomaticSize"]
+      104 GETTABLEKS                       R16 R1 K38 ["TabBackgroundColor"]
+      106 SETTABLEKS                       R16 R15 K36 ["BackgroundColor"]
+      108 NAMECALL                         R16 R2 K39 ["getNextOrder"]
+      110 CALL                             R16 1 1
+      111 SETTABLEKS                       R16 R15 K28 ["LayoutOrder"]
+      113 GETIMPORT                        R16 K42 [UDim2.fromScale]
+      115 LOADN                            R17 1
+      116 LOADN                            R18 0
+      117 CALL                             R16 2 1
+      118 SETTABLEKS                       R16 R15 K9 ["Size"]
+      120 DUPTABLE                         R16 K44 [{"Tabs"}]
+      121 GETUPVAL                         R17 5
+      122 GETTABLEKS                       R17 R17 K16 ["createElement"]
+      124 GETUPVAL                         R18 7
+      125 DUPTABLE                         R19 K47 [{"LayoutOrder", "OnTabSelected", "SelectedTab", "Tabs"}]
+      126 NAMECALL                         R20 R2 K39 ["getNextOrder"]
+      128 CALL                             R20 1 1
+      129 SETTABLEKS                       R20 R19 K28 ["LayoutOrder"]
+      131 SETTABLEKS                       R8 R19 K45 ["OnTabSelected"]
+      133 GETTABLEKS                       R20 R4 K48 ["TabIndex"]
+      135 SETTABLEKS                       R20 R19 K46 ["SelectedTab"]
+      137 GETTABLEKS                       R20 R4 K43 ["Tabs"]
+      139 SETTABLEKS                       R20 R19 K43 ["Tabs"]
+      141 CALL                             R17 2 1
+      142 SETTABLEKS                       R17 R16 K43 ["Tabs"]
+      144 CALL                             R13 3 1
+      145 SETTABLEKS                       R13 R12 K34 ["Category"]
+      147 GETUPVAL                         R13 5
+      148 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      150 GETUPVAL                         R14 6
+      151 DUPTABLE                         R15 K49 [{"AutomaticSize", "LayoutOrder", "Size"}]
+      152 GETIMPORT                        R16 K20 [Enum.AutomaticSize.Y]
+      154 SETTABLEKS                       R16 R15 K18 ["AutomaticSize"]
+      156 NAMECALL                         R16 R2 K39 ["getNextOrder"]
+      158 CALL                             R16 1 1
+      159 SETTABLEKS                       R16 R15 K28 ["LayoutOrder"]
+      161 GETIMPORT                        R16 K42 [UDim2.fromScale]
+      163 LOADN                            R17 1
+      164 LOADN                            R18 0
+      165 CALL                             R16 2 1
+      166 SETTABLEKS                       R16 R15 K9 ["Size"]
+      168 DUPTABLE                         R16 K51 [{"Grid"}]
+      169 GETUPVAL                         R17 5
+      170 GETTABLEKS                       R17 R17 K16 ["createElement"]
+      172 GETUPVAL                         R18 8
+      173 DUPTABLE                         R19 K58 [{"AutomaticSize", "Cells", "CellComponent", "CellPadding", "CellSize", "GetCellProps", "ScrollingDirection", "Size"}]
+      174 GETIMPORT                        R20 K20 [Enum.AutomaticSize.Y]
+      176 SETTABLEKS                       R20 R19 K18 ["AutomaticSize"]
+      178 SETTABLEKS                       R5 R19 K52 ["Cells"]
+      180 GETUPVAL                         R20 9
+      181 SETTABLEKS                       R20 R19 K53 ["CellComponent"]
+      183 GETTABLEKS                       R20 R1 K54 ["CellPadding"]
+      185 SETTABLEKS                       R20 R19 K54 ["CellPadding"]
+      187 GETTABLEKS                       R20 R1 K55 ["CellSize"]
+      189 SETTABLEKS                       R20 R19 K55 ["CellSize"]
+      191 SETTABLEKS                       R7 R19 K56 ["GetCellProps"]
+      193 GETIMPORT                        R20 K59 [Enum.ScrollingDirection.Y]
+      195 SETTABLEKS                       R20 R19 K57 ["ScrollingDirection"]
+      197 GETIMPORT                        R20 K42 [UDim2.fromScale]
+      199 LOADN                            R21 1
+      200 LOADN                            R22 0
+      201 CALL                             R20 2 1
+      202 SETTABLEKS                       R20 R19 K9 ["Size"]
+      204 CALL                             R17 2 1
+      205 SETTABLEKS                       R17 R16 K50 ["Grid"]
+      207 CALL                             R13 3 1
+      208 SETTABLEKS                       R13 R12 K3 ["Tools"]
+      210 CALL                             R9 3 -1
+      211 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

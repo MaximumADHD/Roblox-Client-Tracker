@@ -1,12 +1,8 @@
 PROTO_0:
-        0 DUPTABLE                         R0 K12 [{[1] = "Idle", ["requestId"] = "", ["prompt"] = "", ["model"] = "", ["autoSelectView"], ["slots"], ["pickedSlotIndex"] = , ["errorMessage"] = , ["failureReason"] = }]
-        1 GETUPVAL                         R1 0
-        2 GETTABLEKS                       R1 R1 K13 ["getFFlagTextureGenAutoSelectView"]
-        4 CALL                             R1 0 1
-        5 SETTABLEKS                       R1 R0 K6 ["autoSelectView"]
-        7 NEWTABLE                         R1 0 0
-        9 SETTABLEKS                       R1 R0 K7 ["slots"]
-       11 RETURN                           R0 1
+        0 DUPTABLE                         R0 K13 [{[1] = "Idle", ["requestId"] = "", ["prompt"] = "", ["model"] = "", ["autoSelectView"] = True, ["slots"], ["pickedSlotIndex"] = , ["errorMessage"] = , ["failureReason"] = }]
+        1 NEWTABLE                         R1 0 0
+        3 SETTABLEKS                       R1 R0 K8 ["slots"]
+        5 RETURN                           R0 1
 
 PROTO_1:
         0 GETUPVAL                         R1 0
@@ -116,21 +112,15 @@ MAIN:
        23 GETTABLEKS                       R4 R0 K9 ["Src"]
        25 GETTABLEKS                       R4 R4 K10 ["Types"]
        27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K11 ["Bin"]
-       32 GETTABLEKS                       R5 R5 K12 ["Common"]
-       34 GETTABLEKS                       R5 R5 K13 ["defineLuaFlags"]
-       36 CALL                             R4 1 1
-       37 DUPTABLE                         R5 K19 [{["GeneratingImages"] = True, ["PickingImage"] = True, ["GeneratingTexture"] = True, ["Inserting"] = True}]
-       38 GETIMPORT                        R6 K22 [table.freeze]
-       40 NEWTABLE                         R7 0 0
-       42 CALL                             R6 1 1
-       43 DUPCLOSURE                       R7 K23 [PROTO_0]
-       44 CAPTURE                          VAL R4
-       45 DUPCLOSURE                       R8 K24 [PROTO_4]
-       46 CAPTURE                          VAL R1
-       47 CAPTURE                          VAL R6
-       48 CAPTURE                          VAL R2
-       49 CAPTURE                          VAL R7
-       50 CAPTURE                          VAL R5
-       51 RETURN                           R8 1
+       28 DUPTABLE                         R4 K16 [{["GeneratingImages"] = True, ["PickingImage"] = True, ["GeneratingTexture"] = True, ["Inserting"] = True}]
+       29 GETIMPORT                        R5 K19 [table.freeze]
+       31 NEWTABLE                         R6 0 0
+       33 CALL                             R5 1 1
+       34 DUPCLOSURE                       R6 K20 [PROTO_0]
+       35 DUPCLOSURE                       R7 K21 [PROTO_4]
+       36 CAPTURE                          VAL R1
+       37 CAPTURE                          VAL R5
+       38 CAPTURE                          VAL R2
+       39 CAPTURE                          VAL R6
+       40 CAPTURE                          VAL R4
+       41 RETURN                           R7 1

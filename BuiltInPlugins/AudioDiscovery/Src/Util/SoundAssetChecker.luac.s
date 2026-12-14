@@ -1,7 +1,7 @@
 PROTO_0:
-        0 DUPTABLE                         R2 K24 [{[1], ["_soundAssets"], ["_nonSoundAssetIds"], ["_currentBatch"], ["_pendingAssetIds"], ["_batchesToSend"], ["_batchRequestsInFlight"] = 0, ["_maxAssetsPerRequest"], ["_perRequestCooldown"], ["_cooldownAfterHttp429"], ["_maxRecentRequests"], ["_lastSentRequests"], ["_hit429"] = 0, ["_started"] = False, ["_dead"] = False, ["_httpTask"] = , ["_renderSteppedConnection"] = , ["_goodAssets"] = 0, ["_badAssets"] = 0, ["_resolvedAssets"], ["_networking"]}]
+        0 DUPTABLE                         R2 K25 [{[1], ["_soundAssets"], ["_nonSoundAssetIds"], ["_currentBatch"], ["_pendingAssetIds"], ["_batchesToSend"], ["_batchRequestsInFlight"] = 0, ["_maxAssetsPerRequest"], ["_permissionCheckMaxAssetsPerRequest"], ["_perRequestCooldown"], ["_cooldownAfterHttp429"], ["_maxRecentRequests"], ["_lastSentRequests"], ["_hit429"] = 0, ["_started"] = False, ["_dead"] = False, ["_httpTask"] = , ["_renderSteppedConnection"] = , ["_goodAssets"] = 0, ["_badAssets"] = 0, ["_resolvedAssets"], ["_networking"]}]
         1 GETUPVAL                         R3 0
-        2 GETTABLEKS                       R3 R3 K25 ["new"]
+        2 GETTABLEKS                       R3 R3 K26 ["new"]
         4 CALL                             R3 0 1
         5 SETTABLEKS                       R3 R2 K0 ["soundsFound"]
         7 NEWTABLE                         R3 0 0
@@ -15,36 +15,40 @@ PROTO_0:
        23 NEWTABLE                         R3 0 0
        25 SETTABLEKS                       R3 R2 K5 ["_batchesToSend"]
        27 JUMPIFNOT                        R1 ; [+3]
-       28 GETTABLEKS                       R3 R1 K26 ["maxAssetsPerRequest"]
+       28 GETTABLEKS                       R3 R1 K27 ["maxAssetsPerRequest"]
        30 JUMPIF                           R3 ; [+1]
        31 GETUPVAL                         R3 1
        32 SETTABLEKS                       R3 R2 K8 ["_maxAssetsPerRequest"]
-       34 JUMPIFNOT                        R1 ; [+3]
-       35 GETTABLEKS                       R3 R1 K27 ["perRequestCooldown"]
-       37 JUMPIF                           R3 ; [+1]
-       38 GETUPVAL                         R3 2
-       39 SETTABLEKS                       R3 R2 K9 ["_perRequestCooldown"]
-       41 JUMPIFNOT                        R1 ; [+3]
-       42 GETTABLEKS                       R3 R1 K28 ["cooldownAfterHttp429"]
-       44 JUMPIF                           R3 ; [+1]
-       45 GETUPVAL                         R3 3
-       46 SETTABLEKS                       R3 R2 K10 ["_cooldownAfterHttp429"]
-       48 JUMPIFNOT                        R1 ; [+3]
-       49 GETTABLEKS                       R3 R1 K29 ["maxRecentRequests"]
-       51 JUMPIF                           R3 ; [+1]
-       52 GETUPVAL                         R3 4
-       53 SETTABLEKS                       R3 R2 K11 ["_maxRecentRequests"]
-       55 NEWTABLE                         R3 0 0
-       57 SETTABLEKS                       R3 R2 K12 ["_lastSentRequests"]
-       59 NEWTABLE                         R3 0 0
-       61 SETTABLEKS                       R3 R2 K22 ["_resolvedAssets"]
-       63 SETTABLEKS                       R0 R2 K23 ["_networking"]
-       65 GETUPVAL                         R5 5
-       66 FASTCALL2                        SETMETATABLE R2 R5 ; [+4]
-       68 MOVE                             R4 R2
-       69 GETIMPORT                        R3 K31 [setmetatable]
-       71 CALL                             R3 2 0
-       72 RETURN                           R2 1
+       34 MOVE                             R3 R1
+       35 JUMPIFNOT                        R3 ; [+2]
+       36 GETTABLEKS                       R3 R1 K28 ["permissionCheckMaxAssetsPerRequest"]
+       38 SETTABLEKS                       R3 R2 K9 ["_permissionCheckMaxAssetsPerRequest"]
+       40 JUMPIFNOT                        R1 ; [+3]
+       41 GETTABLEKS                       R3 R1 K29 ["perRequestCooldown"]
+       43 JUMPIF                           R3 ; [+1]
+       44 GETUPVAL                         R3 2
+       45 SETTABLEKS                       R3 R2 K10 ["_perRequestCooldown"]
+       47 JUMPIFNOT                        R1 ; [+3]
+       48 GETTABLEKS                       R3 R1 K30 ["cooldownAfterHttp429"]
+       50 JUMPIF                           R3 ; [+1]
+       51 GETUPVAL                         R3 3
+       52 SETTABLEKS                       R3 R2 K11 ["_cooldownAfterHttp429"]
+       54 JUMPIFNOT                        R1 ; [+3]
+       55 GETTABLEKS                       R3 R1 K31 ["maxRecentRequests"]
+       57 JUMPIF                           R3 ; [+1]
+       58 GETUPVAL                         R3 4
+       59 SETTABLEKS                       R3 R2 K12 ["_maxRecentRequests"]
+       61 NEWTABLE                         R3 0 0
+       63 SETTABLEKS                       R3 R2 K13 ["_lastSentRequests"]
+       65 NEWTABLE                         R3 0 0
+       67 SETTABLEKS                       R3 R2 K23 ["_resolvedAssets"]
+       69 SETTABLEKS                       R0 R2 K24 ["_networking"]
+       71 GETUPVAL                         R5 5
+       72 FASTCALL2                        SETMETATABLE R2 R5 ; [+4]
+       74 MOVE                             R4 R2
+       75 GETIMPORT                        R3 K33 [setmetatable]
+       77 CALL                             R3 2 0
+       78 RETURN                           R2 1
 
 PROTO_1:
         0 GETUPVAL                         R1 0
@@ -123,45 +127,60 @@ PROTO_5:
 
 PROTO_6:
         0 FASTCALL1                        TYPE R1 ; [+3]
-        1 MOVE                             R5 R1
-        2 GETIMPORT                        R4 K1 [type]
-        4 CALL                             R4 1 1
-        5 JUMPIFEQKS                       R4 K2 ["string"] ; [+2]
-        7 LOADB                            R3 0 +1
-        8 LOADB                            R3 1
-        9 FASTCALL1                        ASSERT R3 ; [+2]
-       10 GETIMPORT                        R2 K4 [assert]
-       12 CALL                             R2 1 0
+        1 MOVE                             R6 R1
+        2 GETIMPORT                        R5 K1 [type]
+        4 CALL                             R5 1 1
+        5 JUMPIFEQKS                       R5 K2 ["string"] ; [+2]
+        7 LOADB                            R4 0 +1
+        8 LOADB                            R4 1
+        9 FASTCALL1                        ASSERT R4 ; [+2]
+       10 GETIMPORT                        R3 K4 [assert]
+       12 CALL                             R3 1 0
        13 JUMPIFEQKS                       R1 K5 [""] ; [+3]
        15 JUMPIFNOTEQKS                    R1 K6 ["0"] ; [+2]
        17 RETURN                           R0 0
-       18 GETTABLEKS                       R3 R0 K7 ["_soundAssets"]
-       20 GETTABLE                         R2 R3 R1
-       21 JUMPIF                           R2 ; [+8]
-       22 GETTABLEKS                       R3 R0 K8 ["_nonSoundAssetIds"]
-       24 GETTABLE                         R2 R3 R1
-       25 JUMPIF                           R2 ; [+4]
-       26 GETTABLEKS                       R3 R0 K9 ["_pendingAssetIds"]
-       28 GETTABLE                         R2 R3 R1
-       29 JUMPIFNOT                        R2 ; [+1]
-       30 RETURN                           R0 0
-       31 GETTABLEKS                       R3 R0 K10 ["_currentBatch"]
-       33 FASTCALL2                        TABLE_INSERT R3 R1 ; [+4]
-       35 MOVE                             R4 R1
-       36 GETIMPORT                        R2 K13 [table.insert]
-       38 CALL                             R2 2 0
-       39 GETTABLEKS                       R2 R0 K9 ["_pendingAssetIds"]
-       41 LOADB                            R3 1
-       42 SETTABLE                         R3 R2 R1
-       43 GETTABLEKS                       R3 R0 K10 ["_currentBatch"]
-       45 LENGTH                           R2 R3
-       46 GETTABLEKS                       R3 R0 K14 ["_maxAssetsPerRequest"]
-       48 JUMPIFNOTLE                      R3 R2 ; [+4]
-       50 NAMECALL                         R2 R0 K15 ["flush"]
-       52 CALL                             R2 1 0
-       53 RETURN                           R0 0
+       18 JUMPIF                           R2 ; [+4]
+       19 GETTABLEKS                       R4 R0 K7 ["_soundAssets"]
+       21 GETTABLE                         R3 R4 R1
+       22 JUMPIF                           R3 ; [+8]
+       23 GETTABLEKS                       R4 R0 K8 ["_nonSoundAssetIds"]
+       25 GETTABLE                         R3 R4 R1
+       26 JUMPIF                           R3 ; [+4]
+       27 GETTABLEKS                       R4 R0 K9 ["_pendingAssetIds"]
+       29 GETTABLE                         R3 R4 R1
+       30 JUMPIFNOT                        R3 ; [+1]
+       31 RETURN                           R0 0
+       32 GETTABLEKS                       R4 R0 K10 ["_currentBatch"]
+       34 FASTCALL2                        TABLE_INSERT R4 R1 ; [+4]
+       36 MOVE                             R5 R1
+       37 GETIMPORT                        R3 K13 [table.insert]
+       39 CALL                             R3 2 0
+       40 GETTABLEKS                       R3 R0 K9 ["_pendingAssetIds"]
+       42 LOADB                            R4 1
+       43 SETTABLE                         R4 R3 R1
+       44 GETTABLEKS                       R4 R0 K10 ["_currentBatch"]
+       46 LENGTH                           R3 R4
+       47 GETTABLEKS                       R4 R0 K14 ["_maxAssetsPerRequest"]
+       49 JUMPIFNOTLE                      R4 R3 ; [+4]
+       51 NAMECALL                         R3 R0 K15 ["flush"]
+       53 CALL                             R3 1 0
+       54 RETURN                           R0 0
 
 PROTO_7:
+        0 MOVE                             R4 R1
+        1 LOADB                            R5 0
+        2 NAMECALL                         R2 R0 K0 ["_queueAssetId"]
+        4 CALL                             R2 3 0
+        5 RETURN                           R0 0
+
+PROTO_8:
+        0 MOVE                             R4 R1
+        1 LOADB                            R5 1
+        2 NAMECALL                         R2 R0 K0 ["_queueAssetId"]
+        4 CALL                             R2 3 0
+        5 RETURN                           R0 0
+
+PROTO_9:
         0 GETTABLEKS                       R1 R0 K0 ["_currentBatch"]
         2 NEWTABLE                         R2 0 0
         4 SETTABLEKS                       R2 R0 K0 ["_currentBatch"]
@@ -177,7 +196,7 @@ PROTO_7:
        20 CALL                             R2 1 0
        21 RETURN                           R0 0
 
-PROTO_8:
+PROTO_10:
         0 GETTABLEKS                       R3 R0 K0 ["_resolvedAssets"]
         2 GETTABLE                         R2 R3 R1
         3 JUMPIF                           R2 ; [+9]
@@ -189,7 +208,7 @@ PROTO_8:
        11 SETTABLEKS                       R2 R0 K1 ["_badAssets"]
        13 RETURN                           R0 0
 
-PROTO_9:
+PROTO_11:
         0 GETTABLEKS                       R3 R0 K0 ["_batchesToSend"]
         2 LENGTH                           R2 R3
         3 LOADN                            R3 0
@@ -198,7 +217,7 @@ PROTO_9:
         7 LOADB                            R1 1
         8 RETURN                           R1 1
 
-PROTO_10:
+PROTO_12:
         0 GETTABLEKS                       R1 R0 K0 ["_dead"]
         2 JUMPIFNOT                        R1 ; [+1]
         3 RETURN                           R0 0
@@ -227,7 +246,7 @@ PROTO_10:
        38 CALL                             R2 0 0
        39 RETURN                           R0 0
 
-PROTO_11:
+PROTO_13:
         0 GETTABLEKS                       R2 R0 K0 ["_dead"]
         2 JUMPIFNOT                        R2 ; [+1]
         3 RETURN                           R0 0
@@ -272,14 +291,14 @@ PROTO_11:
        61 CALL                             R3 1 0
        62 RETURN                           R0 0
 
-PROTO_12:
+PROTO_14:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R2 R1 K0 ["_batchRequestsInFlight"]
         3 SUBK                             R2 R2 K1 [1]
         4 SETTABLEKS                       R2 R1 K0 ["_batchRequestsInFlight"]
         6 RETURN                           R0 1
 
-PROTO_13:
+PROTO_15:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R3 1
         2 GETTABLEKS                       R4 R0 K0 ["responseBody"]
@@ -287,7 +306,7 @@ PROTO_13:
         6 CALL                             R1 3 0
         7 RETURN                           R0 0
 
-PROTO_14:
+PROTO_16:
         0 GETTABLEKS                       R1 R0 K0 ["responseCode"]
         2 JUMPIFNOTEQKN                    R1 K1 [429] ; [+17]
         4 GETUPVAL                         R1 0
@@ -314,17 +333,26 @@ PROTO_14:
        36 GETIMPORT                        R1 K7 [table.insert]
        38 CALL                             R1 2 0
        39 RETURN                           R0 0
-       40 GETIMPORT                        R1 K9 [warn]
-       42 LOADK                            R2 K10 ["Fetching sound asset details failed: %d %s"]
-       43 GETTABLEKS                       R4 R0 K0 ["responseCode"]
-       45 GETTABLEKS                       R5 R0 K11 ["responseBody"]
-       47 GETTABLEKS                       R5 R5 K12 ["message"]
-       49 NAMECALL                         R2 R2 K13 ["format"]
-       51 CALL                             R2 3 -1
-       52 CALL                             R1 -1 0
-       53 RETURN                           R0 0
+       40 GETUPVAL                         R1 1
+       41 LOADNIL                          R2
+       42 LOADNIL                          R3
+       43 FORGPREP                         R1
+       44 GETUPVAL                         R6 0
+       45 GETTABLEKS                       R6 R6 K8 ["_pendingAssetIds"]
+       47 LOADNIL                          R7
+       48 SETTABLE                         R7 R6 R5
+       49 FORGLOOP                         R1 2 ; [-6]
+       51 GETIMPORT                        R1 K10 [warn]
+       53 LOADK                            R2 K11 ["Fetching sound asset details failed: %d %s"]
+       54 GETTABLEKS                       R4 R0 K0 ["responseCode"]
+       56 GETTABLEKS                       R5 R0 K12 ["responseBody"]
+       58 GETTABLEKS                       R5 R5 K13 ["message"]
+       60 NAMECALL                         R2 R2 K14 ["format"]
+       62 CALL                             R2 3 -1
+       63 CALL                             R1 -1 0
+       64 RETURN                           R0 0
 
-PROTO_15:
+PROTO_17:
         0 GETIMPORT                        R2 K2 [table.concat]
         2 MOVE                             R3 R1
         3 LOADK                            R4 K3 [","]
@@ -369,7 +397,7 @@ PROTO_15:
        57 CALL                             R7 3 0
        58 RETURN                           R0 0
 
-PROTO_16:
+PROTO_18:
         0 GETIMPORT                        R4 K3 [Enum.CreatorType.User]
         2 JUMPIFNOTEQ                      R2 R4 ; [+7]
         4 LOADB                            R3 1
@@ -385,7 +413,7 @@ PROTO_16:
        18 LOADB                            R3 1
        19 RETURN                           R3 1
 
-PROTO_17:
+PROTO_19:
         0 GETUPVAL                         R4 0
         1 MOVE                             R6 R1
         2 NAMECALL                         R4 R4 K0 ["reportPermissionCheck"]
@@ -399,83 +427,71 @@ PROTO_17:
        15 FORGPREP_NEXT                    R6
        16 GETTABLE                         R11 R5 R9
        17 GETTABLEKS                       R11 R11 K5 ["value"]
-       19 GETTABLEKS                       R11 R11 K6 ["status"]
-       21 JUMPIFNOTEQKS                    R11 K7 ["HasPermission"] ; [+11]
-       23 GETTABLE                         R11 R2 R10
-       24 LOADK                            R12 K8 ["ok"]
-       25 SETTABLEKS                       R12 R11 K9 ["OK"]
-       27 GETTABLEKS                       R11 R0 K10 ["_goodAssets"]
-       29 ADDK                             R11 R11 K11 [1]
-       30 SETTABLEKS                       R11 R0 K10 ["_goodAssets"]
-       32 JUMP                             ; [+32]
-       33 GETTABLE                         R11 R5 R9
-       34 GETTABLEKS                       R11 R11 K12 ["error"]
-       36 GETTABLEKS                       R11 R11 K13 ["message"]
-       38 JUMPIFEQKNIL                     R11 ; [+21]
-       40 GETUPVAL                         R11 1
-       41 JUMPIFNOT                        R11 ; [+12]
-       42 GETIMPORT                        R11 K15 [warn]
-       44 LOADK                            R12 K16 ["Fetching sound asset universe permissions failed: %s"]
-       45 GETTABLE                         R14 R5 R9
-       46 GETTABLEKS                       R14 R14 K12 ["error"]
-       48 GETTABLEKS                       R14 R14 K17 ["code"]
-       50 NAMECALL                         R12 R12 K18 ["format"]
-       52 CALL                             R12 2 -1
-       53 CALL                             R11 -1 0
-       54 GETTABLEKS                       R11 R0 K19 ["_badAssets"]
-       56 ADDK                             R11 R11 K11 [1]
-       57 SETTABLEKS                       R11 R0 K19 ["_badAssets"]
-       59 JUMP                             ; [+5]
-       60 GETTABLEKS                       R11 R0 K19 ["_badAssets"]
-       62 ADDK                             R11 R11 K11 [1]
-       63 SETTABLEKS                       R11 R0 K19 ["_badAssets"]
-       65 GETTABLEKS                       R11 R0 K20 ["_soundAssets"]
-       67 GETTABLE                         R12 R2 R10
-       68 SETTABLE                         R12 R11 R10
-       69 GETTABLE                         R13 R2 R10
-       70 FASTCALL2                        TABLE_INSERT R4 R13 ; [+4]
-       72 MOVE                             R12 R4
-       73 GETIMPORT                        R11 K23 [table.insert]
-       75 CALL                             R11 2 0
-       76 FORGLOOP                         R6 2 ; [-61]
-       78 LENGTH                           R6 R4
-       79 LOADN                            R7 0
-       80 JUMPIFNOTLT                      R7 R6 ; [+7]
-       82 GETTABLEKS                       R6 R0 K24 ["soundsFound"]
-       84 MOVE                             R8 R4
-       85 NAMECALL                         R6 R6 K25 ["Fire"]
-       87 CALL                             R6 2 0
-       88 NAMECALL                         R6 R0 K26 ["_hasBatchesToSend"]
-       90 CALL                             R6 1 1
-       91 JUMPIF                           R6 ; [+12]
-       92 GETTABLEKS                       R6 R0 K27 ["_batchRequestsInFlight"]
-       94 JUMPIFNOTEQKN                    R6 K28 [0] ; [+9]
-       96 GETUPVAL                         R6 0
-       97 GETTABLEKS                       R8 R0 K10 ["_goodAssets"]
-       99 GETTABLEKS                       R9 R0 K19 ["_badAssets"]
-      101 NAMECALL                         R6 R6 K29 ["reportBreakdown"]
-      103 CALL                             R6 3 0
-      104 RETURN                           R0 0
-
-PROTO_18:
-        0 GETUPVAL                         R1 0
-        1 MOVE                             R3 R0
-        2 GETUPVAL                         R4 1
-        3 GETUPVAL                         R5 2
-        4 NAMECALL                         R1 R1 K0 ["_onBatchCheckUniversePermissionResponse"]
-        6 CALL                             R1 4 0
-        7 RETURN                           R0 0
-
-PROTO_19:
-        0 GETIMPORT                        R1 K1 [warn]
-        2 LOADK                            R2 K2 ["Fetching sound asset permissions failed: %d %s"]
-        3 GETTABLEKS                       R4 R0 K3 ["responseCode"]
-        5 GETTABLEKS                       R5 R0 K4 ["responseBody"]
-        7 GETTABLEKS                       R5 R5 K5 ["message"]
-        9 NAMECALL                         R2 R2 K6 ["format"]
-       11 CALL                             R2 3 -1
-       12 CALL                             R1 -1 0
-       13 RETURN                           R0 0
+       19 GETTABLE                         R12 R5 R9
+       20 GETTABLEKS                       R12 R12 K6 ["error"]
+       22 MOVE                             R13 R11
+       23 JUMPIFNOT                        R13 ; [+6]
+       24 GETTABLEKS                       R14 R11 K7 ["status"]
+       26 JUMPIFEQKS                       R14 K8 ["HasPermission"] ; [+2]
+       28 LOADB                            R13 0 +1
+       29 LOADB                            R13 1
+       30 JUMPIFNOT                        R13 ; [+5]
+       31 GETTABLE                         R14 R2 R10
+       32 LOADK                            R15 K9 ["ok"]
+       33 SETTABLEKS                       R15 R14 K10 ["OK"]
+       35 JUMP                             ; [+16]
+       36 JUMPIFNOT                        R12 ; [+15]
+       37 GETTABLEKS                       R14 R12 K11 ["message"]
+       39 JUMPIFEQKNIL                     R14 ; [+12]
+       41 GETUPVAL                         R14 1
+       42 JUMPIFNOT                        R14 ; [+9]
+       43 GETIMPORT                        R14 K13 [warn]
+       45 LOADK                            R15 K14 ["Fetching sound asset universe permissions failed: %s"]
+       46 GETTABLEKS                       R17 R12 K15 ["code"]
+       48 NAMECALL                         R15 R15 K16 ["format"]
+       50 CALL                             R15 2 -1
+       51 CALL                             R14 -1 0
+       52 GETTABLEKS                       R15 R0 K17 ["_soundAssets"]
+       54 GETTABLE                         R14 R15 R10
+       55 JUMPIF                           R14 ; [+12]
+       56 JUMPIFNOT                        R13 ; [+6]
+       57 GETTABLEKS                       R14 R0 K18 ["_goodAssets"]
+       59 ADDK                             R14 R14 K19 [1]
+       60 SETTABLEKS                       R14 R0 K18 ["_goodAssets"]
+       62 JUMP                             ; [+5]
+       63 GETTABLEKS                       R14 R0 K20 ["_badAssets"]
+       65 ADDK                             R14 R14 K19 [1]
+       66 SETTABLEKS                       R14 R0 K20 ["_badAssets"]
+       68 GETTABLEKS                       R14 R0 K21 ["_pendingAssetIds"]
+       70 LOADNIL                          R15
+       71 SETTABLE                         R15 R14 R10
+       72 GETTABLEKS                       R14 R0 K17 ["_soundAssets"]
+       74 GETTABLE                         R15 R2 R10
+       75 SETTABLE                         R15 R14 R10
+       76 GETTABLE                         R16 R2 R10
+       77 FASTCALL2                        TABLE_INSERT R4 R16 ; [+4]
+       79 MOVE                             R15 R4
+       80 GETIMPORT                        R14 K24 [table.insert]
+       82 CALL                             R14 2 0
+       83 FORGLOOP                         R6 2 ; [-68]
+       85 LENGTH                           R6 R4
+       86 LOADN                            R7 0
+       87 JUMPIFNOTLT                      R7 R6 ; [+7]
+       89 GETTABLEKS                       R6 R0 K25 ["soundsFound"]
+       91 MOVE                             R8 R4
+       92 NAMECALL                         R6 R6 K26 ["Fire"]
+       94 CALL                             R6 2 0
+       95 NAMECALL                         R6 R0 K27 ["_hasBatchesToSend"]
+       97 CALL                             R6 1 1
+       98 JUMPIF                           R6 ; [+12]
+       99 GETTABLEKS                       R6 R0 K28 ["_batchRequestsInFlight"]
+      101 JUMPIFNOTEQKN                    R6 K29 [0] ; [+9]
+      103 GETUPVAL                         R6 0
+      104 GETTABLEKS                       R8 R0 K18 ["_goodAssets"]
+      106 GETTABLEKS                       R9 R0 K20 ["_badAssets"]
+      108 NAMECALL                         R6 R6 K30 ["reportBreakdown"]
+      110 CALL                             R6 3 0
+      111 RETURN                           R0 0
 
 PROTO_20:
         0 GETUPVAL                         R1 0
@@ -487,17 +503,55 @@ PROTO_20:
         7 RETURN                           R0 0
 
 PROTO_21:
-        0 GETIMPORT                        R1 K1 [warn]
-        2 LOADK                            R2 K2 ["Fetching sound asset permissions failed: %d %s"]
-        3 GETTABLEKS                       R4 R0 K3 ["responseCode"]
-        5 GETTABLEKS                       R5 R0 K4 ["responseBody"]
-        7 GETTABLEKS                       R5 R5 K5 ["message"]
-        9 NAMECALL                         R2 R2 K6 ["format"]
-       11 CALL                             R2 3 -1
-       12 CALL                             R1 -1 0
-       13 RETURN                           R0 0
+        0 GETUPVAL                         R1 0
+        1 LOADNIL                          R2
+        2 LOADNIL                          R3
+        3 FORGPREP                         R1
+        4 GETUPVAL                         R6 1
+        5 GETTABLEKS                       R6 R6 K0 ["_pendingAssetIds"]
+        7 LOADNIL                          R7
+        8 SETTABLE                         R7 R6 R5
+        9 FORGLOOP                         R1 2 ; [-6]
+       11 GETIMPORT                        R1 K2 [warn]
+       13 LOADK                            R2 K3 ["Fetching sound asset permissions failed: %d %s"]
+       14 GETTABLEKS                       R4 R0 K4 ["responseCode"]
+       16 GETTABLEKS                       R5 R0 K5 ["responseBody"]
+       18 GETTABLEKS                       R5 R5 K6 ["message"]
+       20 NAMECALL                         R2 R2 K7 ["format"]
+       22 CALL                             R2 3 -1
+       23 CALL                             R1 -1 0
+       24 RETURN                           R0 0
 
 PROTO_22:
+        0 GETUPVAL                         R1 0
+        1 MOVE                             R3 R0
+        2 GETUPVAL                         R4 1
+        3 GETUPVAL                         R5 2
+        4 NAMECALL                         R1 R1 K0 ["_onBatchCheckUniversePermissionResponse"]
+        6 CALL                             R1 4 0
+        7 RETURN                           R0 0
+
+PROTO_23:
+        0 GETUPVAL                         R1 0
+        1 LOADNIL                          R2
+        2 LOADNIL                          R3
+        3 FORGPREP                         R1
+        4 GETUPVAL                         R6 1
+        5 GETTABLEKS                       R6 R6 K0 ["_pendingAssetIds"]
+        7 LOADNIL                          R7
+        8 SETTABLE                         R7 R6 R5
+        9 FORGLOOP                         R1 2 ; [-6]
+       11 GETIMPORT                        R1 K2 [warn]
+       13 LOADK                            R2 K3 ["Fetching sound asset permissions failed: %d %s"]
+       14 GETTABLEKS                       R4 R0 K4 ["responseCode"]
+       16 GETTABLEKS                       R5 R0 K5 ["responseBody"]
+       18 GETTABLEKS                       R5 R5 K6 ["message"]
+       20 NAMECALL                         R2 R2 K7 ["format"]
+       22 CALL                             R2 3 -1
+       23 CALL                             R1 -1 0
+       24 RETURN                           R0 0
+
+PROTO_24:
         0 NEWTABLE                         R2 1 0
         2 LOADK                            R3 K0 ["application/json"]
         3 SETTABLEKS                       R3 R2 K1 ["Content-Type"]
@@ -507,96 +561,102 @@ PROTO_22:
         9 GETTABLEKS                       R4 R4 K3 ["APIS_URL"]
        11 LOADK                            R5 K4 ["asset-permissions-api/v1/assets/check-permissions"]
        12 CALL                             R3 2 1
-       13 GETIMPORT                        R4 K6 [game]
-       15 LOADK                            R6 K7 ["AudioDiscoveryPermCheckMaxAssetIdsPerRequest"]
-       16 NAMECALL                         R4 R4 K8 ["GetFastInt"]
-       18 CALL                             R4 2 1
-       19 LOADN                            R5 0
-       20 NEWTABLE                         R6 0 0
-       22 NEWTABLE                         R7 0 0
-       24 GETIMPORT                        R8 K10 [pairs]
-       26 MOVE                             R9 R1
-       27 CALL                             R8 1 3
-       28 FORGPREP_NEXT                    R8
-       29 JUMPIFNOTEQ                      R5 R4 ; [+36]
-       31 GETUPVAL                         R13 1
-       32 DUPTABLE                         R15 K12 [{"requests"}]
-       33 SETTABLEKS                       R6 R15 K11 ["requests"]
-       35 NAMECALL                         R13 R13 K13 ["JSONEncode"]
-       37 CALL                             R13 2 1
-       38 GETTABLEKS                       R14 R0 K14 ["_networking"]
-       40 MOVE                             R16 R3
-       41 MOVE                             R17 R13
-       42 MOVE                             R18 R2
-       43 NAMECALL                         R14 R14 K15 ["post"]
-       45 CALL                             R14 4 1
-       46 GETTABLEKS                       R15 R0 K14 ["_networking"]
-       48 MOVE                             R17 R14
-       49 NAMECALL                         R15 R15 K16 ["parseJson"]
-       51 CALL                             R15 2 1
-       52 NEWCLOSURE                       R18 P0
-       53 CAPTURE                          VAL R0
-       54 CAPTURE                          VAL R1
-       55 CAPTURE                          REF R7
-       56 DUPCLOSURE                       R19 K17 [PROTO_19]
-       57 NAMECALL                         R16 R15 K18 ["andThen"]
-       59 CALL                             R16 3 0
-       60 NEWTABLE                         R6 0 0
-       62 NEWTABLE                         R7 0 0
-       64 LOADN                            R5 0
-       65 JUMP                             ; [+36]
-       66 DUPTABLE                         R13 K23 [{["subject"], ["action"] = "use", ["assetId"]}]
-       67 DUPTABLE                         R14 K27 [{["subjectType"] = "Universe", ["subjectId"]}]
-       68 GETIMPORT                        R16 K6 [game]
-       70 GETTABLEKS                       R16 R16 K28 ["GameId"]
-       72 FASTCALL1                        TOSTRING R16 ; [+2]
-       73 GETIMPORT                        R15 K30 [tostring]
-       75 CALL                             R15 1 1
-       76 SETTABLEKS                       R15 R14 K26 ["subjectId"]
-       78 SETTABLEKS                       R14 R13 K19 ["subject"]
-       80 FASTCALL1                        TOSTRING R11 ; [+3]
-       81 MOVE                             R15 R11
-       82 GETIMPORT                        R14 K30 [tostring]
-       84 CALL                             R14 1 1
-       85 SETTABLEKS                       R14 R13 K22 ["assetId"]
-       87 FASTCALL2                        TABLE_INSERT R6 R13 ; [+5]
-       89 MOVE                             R15 R6
-       90 MOVE                             R16 R13
-       91 GETIMPORT                        R14 K33 [table.insert]
-       93 CALL                             R14 2 0
-       94 FASTCALL2                        TABLE_INSERT R7 R11 ; [+5]
-       96 MOVE                             R15 R7
-       97 MOVE                             R16 R11
-       98 GETIMPORT                        R14 K33 [table.insert]
-      100 CALL                             R14 2 0
-      101 ADDK                             R5 R5 K34 [1]
-      102 FORGLOOP                         R8 2 ; [-74]
-      104 GETUPVAL                         R8 1
-      105 DUPTABLE                         R10 K12 [{"requests"}]
-      106 SETTABLEKS                       R6 R10 K11 ["requests"]
-      108 NAMECALL                         R8 R8 K13 ["JSONEncode"]
-      110 CALL                             R8 2 1
-      111 GETTABLEKS                       R9 R0 K14 ["_networking"]
-      113 MOVE                             R11 R3
-      114 MOVE                             R12 R8
-      115 MOVE                             R13 R2
-      116 NAMECALL                         R9 R9 K15 ["post"]
-      118 CALL                             R9 4 1
-      119 GETTABLEKS                       R10 R0 K14 ["_networking"]
-      121 MOVE                             R12 R9
-      122 NAMECALL                         R10 R10 K16 ["parseJson"]
-      124 CALL                             R10 2 1
-      125 NEWCLOSURE                       R13 P2
-      126 CAPTURE                          VAL R0
-      127 CAPTURE                          VAL R1
-      128 CAPTURE                          REF R7
-      129 DUPCLOSURE                       R14 K35 [PROTO_21]
-      130 NAMECALL                         R11 R10 K18 ["andThen"]
-      132 CALL                             R11 3 0
-      133 CLOSEUPVALS                      R7
-      134 RETURN                           R0 0
+       13 GETTABLEKS                       R4 R0 K5 ["_permissionCheckMaxAssetsPerRequest"]
+       15 JUMPIF                           R4 ; [+6]
+       16 GETIMPORT                        R4 K7 [game]
+       18 LOADK                            R6 K8 ["AudioDiscoveryPermCheckMaxAssetIdsPerRequest"]
+       19 NAMECALL                         R4 R4 K9 ["GetFastInt"]
+       21 CALL                             R4 2 1
+       22 LOADN                            R5 0
+       23 NEWTABLE                         R6 0 0
+       25 NEWTABLE                         R7 0 0
+       27 GETIMPORT                        R8 K11 [pairs]
+       29 MOVE                             R9 R1
+       30 CALL                             R8 1 3
+       31 FORGPREP_NEXT                    R8
+       32 JUMPIFNOTEQ                      R5 R4 ; [+38]
+       34 GETUPVAL                         R13 1
+       35 DUPTABLE                         R15 K13 [{"requests"}]
+       36 SETTABLEKS                       R6 R15 K12 ["requests"]
+       38 NAMECALL                         R13 R13 K14 ["JSONEncode"]
+       40 CALL                             R13 2 1
+       41 MOVE                             R14 R7
+       42 GETTABLEKS                       R15 R0 K15 ["_networking"]
+       44 MOVE                             R17 R3
+       45 MOVE                             R18 R13
+       46 MOVE                             R19 R2
+       47 NAMECALL                         R15 R15 K16 ["post"]
+       49 CALL                             R15 4 1
+       50 GETTABLEKS                       R16 R0 K15 ["_networking"]
+       52 MOVE                             R18 R15
+       53 NAMECALL                         R16 R16 K17 ["parseJson"]
+       55 CALL                             R16 2 1
+       56 NEWCLOSURE                       R19 P0
+       57 CAPTURE                          VAL R0
+       58 CAPTURE                          VAL R1
+       59 CAPTURE                          VAL R14
+       60 NEWCLOSURE                       R20 P1
+       61 CAPTURE                          VAL R14
+       62 CAPTURE                          VAL R0
+       63 NAMECALL                         R17 R16 K18 ["andThen"]
+       65 CALL                             R17 3 0
+       66 NEWTABLE                         R6 0 0
+       68 NEWTABLE                         R7 0 0
+       70 LOADN                            R5 0
+       71 DUPTABLE                         R13 K23 [{["subject"], ["action"] = "use", ["assetId"]}]
+       72 DUPTABLE                         R14 K27 [{["subjectType"] = "Universe", ["subjectId"]}]
+       73 GETIMPORT                        R16 K7 [game]
+       75 GETTABLEKS                       R16 R16 K28 ["GameId"]
+       77 FASTCALL1                        TOSTRING R16 ; [+2]
+       78 GETIMPORT                        R15 K30 [tostring]
+       80 CALL                             R15 1 1
+       81 SETTABLEKS                       R15 R14 K26 ["subjectId"]
+       83 SETTABLEKS                       R14 R13 K19 ["subject"]
+       85 FASTCALL1                        TOSTRING R11 ; [+3]
+       86 MOVE                             R15 R11
+       87 GETIMPORT                        R14 K30 [tostring]
+       89 CALL                             R14 1 1
+       90 SETTABLEKS                       R14 R13 K22 ["assetId"]
+       92 FASTCALL2                        TABLE_INSERT R6 R13 ; [+5]
+       94 MOVE                             R15 R6
+       95 MOVE                             R16 R13
+       96 GETIMPORT                        R14 K33 [table.insert]
+       98 CALL                             R14 2 0
+       99 FASTCALL2                        TABLE_INSERT R7 R11 ; [+5]
+      101 MOVE                             R15 R7
+      102 MOVE                             R16 R11
+      103 GETIMPORT                        R14 K33 [table.insert]
+      105 CALL                             R14 2 0
+      106 ADDK                             R5 R5 K34 [1]
+      107 FORGLOOP                         R8 2 ; [-76]
+      109 GETUPVAL                         R8 1
+      110 DUPTABLE                         R10 K13 [{"requests"}]
+      111 SETTABLEKS                       R6 R10 K12 ["requests"]
+      113 NAMECALL                         R8 R8 K14 ["JSONEncode"]
+      115 CALL                             R8 2 1
+      116 MOVE                             R9 R7
+      117 GETTABLEKS                       R10 R0 K15 ["_networking"]
+      119 MOVE                             R12 R3
+      120 MOVE                             R13 R8
+      121 MOVE                             R14 R2
+      122 NAMECALL                         R10 R10 K16 ["post"]
+      124 CALL                             R10 4 1
+      125 GETTABLEKS                       R11 R0 K15 ["_networking"]
+      127 MOVE                             R13 R10
+      128 NAMECALL                         R11 R11 K17 ["parseJson"]
+      130 CALL                             R11 2 1
+      131 NEWCLOSURE                       R14 P2
+      132 CAPTURE                          VAL R0
+      133 CAPTURE                          VAL R1
+      134 CAPTURE                          VAL R9
+      135 NEWCLOSURE                       R15 P3
+      136 CAPTURE                          VAL R9
+      137 CAPTURE                          VAL R0
+      138 NAMECALL                         R12 R11 K18 ["andThen"]
+      140 CALL                             R12 3 0
+      141 RETURN                           R0 0
 
-PROTO_23:
+PROTO_25:
         0 NEWTABLE                         R3 0 0
         2 GETIMPORT                        R4 K1 [ipairs]
         4 MOVE                             R5 R1
@@ -611,117 +671,129 @@ PROTO_23:
        17 GETTABLEKS                       R7 R2 K2 ["data"]
        19 CALL                             R6 1 3
        20 FORGPREP_INEXT                   R6
-       21 GETTABLEKS                       R11 R10 K3 ["asset"]
-       23 GETTABLEKS                       R11 R11 K4 ["id"]
-       25 GETTABLEKS                       R12 R0 K5 ["_pendingAssetIds"]
-       27 LOADNIL                          R13
-       28 SETTABLE                         R13 R12 R11
+       21 GETTABLEKS                       R12 R10 K3 ["asset"]
+       23 GETTABLEKS                       R12 R12 K4 ["id"]
+       25 FASTCALL1                        TOSTRING R12 ; [+2]
+       26 GETIMPORT                        R11 K6 [tostring]
+       28 CALL                             R11 1 1
        29 LOADNIL                          R12
        30 SETTABLE                         R12 R3 R11
        31 GETTABLEKS                       R12 R10 K3 ["asset"]
-       33 GETTABLEKS                       R12 R12 K6 ["typeId"]
-       35 JUMPIFEQKN                       R12 K7 [3] ; [+6]
-       37 GETTABLEKS                       R12 R0 K8 ["_nonSoundAssetIds"]
-       39 LOADB                            R13 1
+       33 GETTABLEKS                       R12 R12 K7 ["typeId"]
+       35 JUMPIFEQKN                       R12 K8 [3] ; [+10]
+       37 GETTABLEKS                       R12 R0 K9 ["_pendingAssetIds"]
+       39 LOADNIL                          R13
        40 SETTABLE                         R13 R12 R11
-       41 JUMP                             ; [+97]
-       42 GETTABLEKS                       R13 R10 K9 ["creator"]
-       44 GETTABLEKS                       R13 R13 K10 ["type"]
-       46 JUMPIFNOTEQKN                    R13 K11 [1] ; [+4]
-       48 GETIMPORT                        R12 K15 [Enum.CreatorType.User]
-       50 JUMP                             ; [+2]
-       51 GETIMPORT                        R12 K17 [Enum.CreatorType.Group]
-       53 GETTABLEKS                       R15 R10 K9 ["creator"]
-       55 GETTABLEKS                       R15 R15 K4 ["id"]
-       57 MOVE                             R16 R12
-       58 NAMECALL                         R13 R0 K18 ["_checkSound"]
-       60 CALL                             R13 3 1
-       61 JUMPIFNOT                        R13 ; [+2]
-       62 LOADK                            R14 K19 ["ok"]
-       63 JUMP                             ; [+1]
-       64 LOADK                            R14 K20 ["error"]
-       65 DUPTABLE                         R15 K27 [{"OK", "Id", "Name", "CreatorId", "CreatorType", "Creator", "Time"}]
-       66 SETTABLEKS                       R14 R15 K21 ["OK"]
-       68 FASTCALL1                        TOSTRING R11 ; [+3]
-       69 MOVE                             R17 R11
-       70 GETIMPORT                        R16 K29 [tostring]
-       72 CALL                             R16 1 1
-       73 SETTABLEKS                       R16 R15 K22 ["Id"]
-       75 GETTABLEKS                       R16 R10 K3 ["asset"]
-       77 GETTABLEKS                       R16 R16 K30 ["name"]
-       79 SETTABLEKS                       R16 R15 K23 ["Name"]
-       81 GETTABLEKS                       R16 R10 K9 ["creator"]
-       83 GETTABLEKS                       R16 R16 K4 ["id"]
-       85 SETTABLEKS                       R16 R15 K24 ["CreatorId"]
-       87 GETTABLEKS                       R17 R10 K9 ["creator"]
-       89 GETTABLEKS                       R17 R17 K10 ["type"]
-       91 JUMPIFNOTEQKN                    R17 K11 [1] ; [+3]
-       93 LOADK                            R16 K14 ["User"]
-       94 JUMP                             ; [+1]
-       95 LOADK                            R16 K16 ["Group"]
-       96 SETTABLEKS                       R16 R15 K13 ["CreatorType"]
-       98 GETTABLEKS                       R16 R10 K9 ["creator"]
-      100 GETTABLEKS                       R16 R16 K30 ["name"]
-      102 SETTABLEKS                       R16 R15 K25 ["Creator"]
-      104 GETTABLEKS                       R16 R10 K3 ["asset"]
-      106 GETTABLEKS                       R16 R16 K31 ["duration"]
-      108 SETTABLEKS                       R16 R15 K26 ["Time"]
-      110 SETTABLE                         R15 R5 R11
-      111 GETIMPORT                        R16 K33 [game]
-      113 GETTABLEKS                       R16 R16 K34 ["GameId"]
-      115 JUMPIFNOTEQKN                    R16 K35 [0] ; [+23]
-      117 JUMPIFNOT                        R13 ; [+6]
-      118 GETTABLEKS                       R16 R0 K36 ["_goodAssets"]
-      120 ADDK                             R16 R16 K11 [1]
-      121 SETTABLEKS                       R16 R0 K36 ["_goodAssets"]
-      123 JUMP                             ; [+5]
-      124 GETTABLEKS                       R16 R0 K37 ["_badAssets"]
-      126 ADDK                             R16 R16 K11 [1]
-      127 SETTABLEKS                       R16 R0 K37 ["_badAssets"]
-      129 GETTABLEKS                       R16 R0 K38 ["_soundAssets"]
-      131 SETTABLE                         R15 R16 R11
-      132 FASTCALL2                        TABLE_INSERT R4 R15 ; [+5]
-      134 MOVE                             R17 R4
-      135 MOVE                             R18 R15
-      136 GETIMPORT                        R16 K41 [table.insert]
-      138 CALL                             R16 2 0
-      139 FORGLOOP                         R6 2 [inext] ; [-119]
-      141 GETIMPORT                        R6 K43 [pairs]
-      143 MOVE                             R7 R3
-      144 CALL                             R6 1 3
-      145 FORGPREP_NEXT                    R6
-      146 GETTABLEKS                       R11 R0 K5 ["_pendingAssetIds"]
-      148 LOADNIL                          R12
-      149 SETTABLE                         R12 R11 R9
-      150 GETTABLEKS                       R11 R0 K8 ["_nonSoundAssetIds"]
-      152 LOADB                            R12 1
-      153 SETTABLE                         R12 R11 R9
-      154 FORGLOOP                         R6 1 ; [-9]
-      156 GETIMPORT                        R6 K33 [game]
-      158 GETTABLEKS                       R6 R6 K34 ["GameId"]
-      160 JUMPIFEQKN                       R6 K35 [0] ; [+6]
-      162 MOVE                             R8 R5
-      163 NAMECALL                         R6 R0 K44 ["_sendBatchCheckUniversePermission"]
-      165 CALL                             R6 2 0
-      166 RETURN                           R0 0
-      167 LENGTH                           R6 R4
-      168 LOADN                            R7 0
-      169 JUMPIFNOTLT                      R7 R6 ; [+7]
-      171 GETTABLEKS                       R6 R0 K45 ["soundsFound"]
-      173 MOVE                             R8 R4
-      174 NAMECALL                         R6 R6 K46 ["Fire"]
-      176 CALL                             R6 2 0
-      177 NAMECALL                         R6 R0 K47 ["_hasBatchesToSend"]
-      179 CALL                             R6 1 1
-      180 JUMPIF                           R6 ; [+12]
-      181 GETTABLEKS                       R6 R0 K48 ["_batchRequestsInFlight"]
-      183 JUMPIFNOTEQKN                    R6 K35 [0] ; [+9]
-      185 GETUPVAL                         R6 0
-      186 GETTABLEKS                       R8 R0 K36 ["_goodAssets"]
-      188 GETTABLEKS                       R9 R0 K37 ["_badAssets"]
-      190 NAMECALL                         R6 R6 K49 ["reportBreakdown"]
-      192 CALL                             R6 3 0
-      193 RETURN                           R0 0
+       41 GETTABLEKS                       R12 R0 K10 ["_nonSoundAssetIds"]
+       43 LOADB                            R13 1
+       44 SETTABLE                         R13 R12 R11
+       45 JUMP                             ; [+105]
+       46 GETTABLEKS                       R13 R10 K11 ["creator"]
+       48 GETTABLEKS                       R13 R13 K12 ["type"]
+       50 JUMPIFNOTEQKN                    R13 K13 [1] ; [+4]
+       52 GETIMPORT                        R12 K17 [Enum.CreatorType.User]
+       54 JUMP                             ; [+2]
+       55 GETIMPORT                        R12 K19 [Enum.CreatorType.Group]
+       57 GETTABLEKS                       R15 R10 K11 ["creator"]
+       59 GETTABLEKS                       R15 R15 K4 ["id"]
+       61 MOVE                             R16 R12
+       62 NAMECALL                         R13 R0 K20 ["_checkSound"]
+       64 CALL                             R13 3 1
+       65 JUMPIFNOT                        R13 ; [+2]
+       66 LOADK                            R14 K21 ["ok"]
+       67 JUMP                             ; [+1]
+       68 LOADK                            R14 K22 ["error"]
+       69 DUPTABLE                         R15 K29 [{"OK", "Id", "Name", "CreatorId", "CreatorType", "Creator", "Time"}]
+       70 SETTABLEKS                       R14 R15 K23 ["OK"]
+       72 FASTCALL1                        TOSTRING R11 ; [+3]
+       73 MOVE                             R17 R11
+       74 GETIMPORT                        R16 K6 [tostring]
+       76 CALL                             R16 1 1
+       77 SETTABLEKS                       R16 R15 K24 ["Id"]
+       79 GETTABLEKS                       R16 R10 K3 ["asset"]
+       81 GETTABLEKS                       R16 R16 K30 ["name"]
+       83 SETTABLEKS                       R16 R15 K25 ["Name"]
+       85 GETTABLEKS                       R16 R10 K11 ["creator"]
+       87 GETTABLEKS                       R16 R16 K4 ["id"]
+       89 SETTABLEKS                       R16 R15 K26 ["CreatorId"]
+       91 GETTABLEKS                       R17 R10 K11 ["creator"]
+       93 GETTABLEKS                       R17 R17 K12 ["type"]
+       95 JUMPIFNOTEQKN                    R17 K13 [1] ; [+3]
+       97 LOADK                            R16 K16 ["User"]
+       98 JUMP                             ; [+1]
+       99 LOADK                            R16 K18 ["Group"]
+      100 SETTABLEKS                       R16 R15 K15 ["CreatorType"]
+      102 GETTABLEKS                       R16 R10 K11 ["creator"]
+      104 GETTABLEKS                       R16 R16 K30 ["name"]
+      106 SETTABLEKS                       R16 R15 K27 ["Creator"]
+      108 GETTABLEKS                       R16 R10 K3 ["asset"]
+      110 GETTABLEKS                       R16 R16 K31 ["duration"]
+      112 SETTABLEKS                       R16 R15 K28 ["Time"]
+      114 SETTABLE                         R15 R5 R11
+      115 GETIMPORT                        R16 K33 [game]
+      117 GETTABLEKS                       R16 R16 K34 ["GameId"]
+      119 JUMPIFNOTEQKN                    R16 K35 [0] ; [+31]
+      121 GETTABLEKS                       R16 R0 K9 ["_pendingAssetIds"]
+      123 LOADNIL                          R17
+      124 SETTABLE                         R17 R16 R11
+      125 GETTABLEKS                       R17 R0 K36 ["_soundAssets"]
+      127 GETTABLE                         R16 R17 R11
+      128 JUMPIF                           R16 ; [+12]
+      129 JUMPIFNOT                        R13 ; [+6]
+      130 GETTABLEKS                       R16 R0 K37 ["_goodAssets"]
+      132 ADDK                             R16 R16 K13 [1]
+      133 SETTABLEKS                       R16 R0 K37 ["_goodAssets"]
+      135 JUMP                             ; [+5]
+      136 GETTABLEKS                       R16 R0 K38 ["_badAssets"]
+      138 ADDK                             R16 R16 K13 [1]
+      139 SETTABLEKS                       R16 R0 K38 ["_badAssets"]
+      141 GETTABLEKS                       R16 R0 K36 ["_soundAssets"]
+      143 SETTABLE                         R15 R16 R11
+      144 FASTCALL2                        TABLE_INSERT R4 R15 ; [+5]
+      146 MOVE                             R17 R4
+      147 MOVE                             R18 R15
+      148 GETIMPORT                        R16 K41 [table.insert]
+      150 CALL                             R16 2 0
+      151 FORGLOOP                         R6 2 [inext] ; [-131]
+      153 GETIMPORT                        R6 K43 [pairs]
+      155 MOVE                             R7 R3
+      156 CALL                             R6 1 3
+      157 FORGPREP_NEXT                    R6
+      158 GETTABLEKS                       R11 R0 K9 ["_pendingAssetIds"]
+      160 LOADNIL                          R12
+      161 SETTABLE                         R12 R11 R9
+      162 GETTABLEKS                       R12 R0 K36 ["_soundAssets"]
+      164 GETTABLE                         R11 R12 R9
+      165 JUMPIF                           R11 ; [+4]
+      166 GETTABLEKS                       R11 R0 K10 ["_nonSoundAssetIds"]
+      168 LOADB                            R12 1
+      169 SETTABLE                         R12 R11 R9
+      170 FORGLOOP                         R6 1 ; [-13]
+      172 GETIMPORT                        R6 K33 [game]
+      174 GETTABLEKS                       R6 R6 K34 ["GameId"]
+      176 JUMPIFEQKN                       R6 K35 [0] ; [+6]
+      178 MOVE                             R8 R5
+      179 NAMECALL                         R6 R0 K44 ["_sendBatchCheckUniversePermission"]
+      181 CALL                             R6 2 0
+      182 RETURN                           R0 0
+      183 LENGTH                           R6 R4
+      184 LOADN                            R7 0
+      185 JUMPIFNOTLT                      R7 R6 ; [+7]
+      187 GETTABLEKS                       R6 R0 K45 ["soundsFound"]
+      189 MOVE                             R8 R4
+      190 NAMECALL                         R6 R6 K46 ["Fire"]
+      192 CALL                             R6 2 0
+      193 NAMECALL                         R6 R0 K47 ["_hasBatchesToSend"]
+      195 CALL                             R6 1 1
+      196 JUMPIF                           R6 ; [+12]
+      197 GETTABLEKS                       R6 R0 K48 ["_batchRequestsInFlight"]
+      199 JUMPIFNOTEQKN                    R6 K35 [0] ; [+9]
+      201 GETUPVAL                         R6 0
+      202 GETTABLEKS                       R8 R0 K37 ["_goodAssets"]
+      204 GETTABLEKS                       R9 R0 K38 ["_badAssets"]
+      206 NAMECALL                         R6 R6 K49 ["reportBreakdown"]
+      208 CALL                             R6 3 0
+      209 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -776,7 +848,7 @@ MAIN:
        80 GETTABLEKS                       R14 R14 K19 ["Util"]
        82 GETTABLEKS                       R14 R14 K26 ["Analytics"]
        84 CALL                             R13 1 1
-       85 NEWTABLE                         R14 16 0
+       85 NEWTABLE                         R14 32 0
        87 SETTABLEKS                       R14 R14 K27 ["__index"]
        89 DUPCLOSURE                       R15 K28 [PROTO_0]
        90 CAPTURE                          VAL R9
@@ -794,37 +866,41 @@ MAIN:
       105 DUPCLOSURE                       R15 K33 [PROTO_5]
       106 SETTABLEKS                       R15 R14 K34 ["_wakeUpHttpTask"]
       108 DUPCLOSURE                       R15 K35 [PROTO_6]
-      109 SETTABLEKS                       R15 R14 K36 ["addAssetId"]
+      109 SETTABLEKS                       R15 R14 K36 ["_queueAssetId"]
       111 DUPCLOSURE                       R15 K37 [PROTO_7]
-      112 SETTABLEKS                       R15 R14 K38 ["flush"]
+      112 SETTABLEKS                       R15 R14 K38 ["addAssetId"]
       114 DUPCLOSURE                       R15 K39 [PROTO_8]
-      115 SETTABLEKS                       R15 R14 K40 ["resolved"]
+      115 SETTABLEKS                       R15 R14 K40 ["refreshAssetId"]
       117 DUPCLOSURE                       R15 K41 [PROTO_9]
-      118 SETTABLEKS                       R15 R14 K42 ["_hasBatchesToSend"]
+      118 SETTABLEKS                       R15 R14 K42 ["flush"]
       120 DUPCLOSURE                       R15 K43 [PROTO_10]
-      121 SETTABLEKS                       R15 R14 K44 ["_stepHttpTask"]
+      121 SETTABLEKS                       R15 R14 K44 ["resolved"]
       123 DUPCLOSURE                       R15 K45 [PROTO_11]
-      124 SETTABLEKS                       R15 R14 K46 ["_renderStepped"]
-      126 DUPCLOSURE                       R15 K47 [PROTO_15]
-      127 CAPTURE                          VAL R8
-      128 SETTABLEKS                       R15 R14 K48 ["_sendBatch"]
-      130 GETIMPORT                        R15 K1 [game]
-      132 GETTABLEKS                       R15 R15 K49 ["CreatorId"]
-      134 GETIMPORT                        R16 K1 [game]
-      136 GETTABLEKS                       R16 R16 K50 ["CreatorType"]
-      138 DUPCLOSURE                       R17 K51 [PROTO_16]
-      139 CAPTURE                          VAL R15
-      140 CAPTURE                          VAL R16
-      141 SETTABLEKS                       R17 R14 K52 ["_checkSound"]
-      143 DUPCLOSURE                       R17 K53 [PROTO_17]
-      144 CAPTURE                          VAL R13
-      145 CAPTURE                          VAL R4
-      146 SETTABLEKS                       R17 R14 K54 ["_onBatchCheckUniversePermissionResponse"]
-      148 DUPCLOSURE                       R17 K55 [PROTO_22]
-      149 CAPTURE                          VAL R8
-      150 CAPTURE                          VAL R12
-      151 SETTABLEKS                       R17 R14 K56 ["_sendBatchCheckUniversePermission"]
-      153 DUPCLOSURE                       R17 K57 [PROTO_23]
-      154 CAPTURE                          VAL R13
-      155 SETTABLEKS                       R17 R14 K58 ["_onBatchResponse"]
-      157 RETURN                           R14 1
+      124 SETTABLEKS                       R15 R14 K46 ["_hasBatchesToSend"]
+      126 DUPCLOSURE                       R15 K47 [PROTO_12]
+      127 SETTABLEKS                       R15 R14 K48 ["_stepHttpTask"]
+      129 DUPCLOSURE                       R15 K49 [PROTO_13]
+      130 SETTABLEKS                       R15 R14 K50 ["_renderStepped"]
+      132 DUPCLOSURE                       R15 K51 [PROTO_17]
+      133 CAPTURE                          VAL R8
+      134 SETTABLEKS                       R15 R14 K52 ["_sendBatch"]
+      136 GETIMPORT                        R15 K1 [game]
+      138 GETTABLEKS                       R15 R15 K53 ["CreatorId"]
+      140 GETIMPORT                        R16 K1 [game]
+      142 GETTABLEKS                       R16 R16 K54 ["CreatorType"]
+      144 DUPCLOSURE                       R17 K55 [PROTO_18]
+      145 CAPTURE                          VAL R15
+      146 CAPTURE                          VAL R16
+      147 SETTABLEKS                       R17 R14 K56 ["_checkSound"]
+      149 DUPCLOSURE                       R17 K57 [PROTO_19]
+      150 CAPTURE                          VAL R13
+      151 CAPTURE                          VAL R4
+      152 SETTABLEKS                       R17 R14 K58 ["_onBatchCheckUniversePermissionResponse"]
+      154 DUPCLOSURE                       R17 K59 [PROTO_24]
+      155 CAPTURE                          VAL R8
+      156 CAPTURE                          VAL R12
+      157 SETTABLEKS                       R17 R14 K60 ["_sendBatchCheckUniversePermission"]
+      159 DUPCLOSURE                       R17 K61 [PROTO_25]
+      160 CAPTURE                          VAL R13
+      161 SETTABLEKS                       R17 R14 K62 ["_onBatchResponse"]
+      163 RETURN                           R14 1

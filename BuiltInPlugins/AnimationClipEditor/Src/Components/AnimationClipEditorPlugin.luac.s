@@ -9,7 +9,7 @@ PROTO_1:
         0 GETUPVAL                         R2 0
         1 NAMECALL                         R2 R2 K0 ["IsRunning"]
         3 CALL                             R2 1 1
-        4 JUMPIFNOT                        R2 ; [+37]
+        4 JUMPIFNOT                        R2 ; [+40]
         5 GETUPVAL                         R2 1
         6 MOVE                             R3 R1
         7 LOADK                            R4 K1 ["Error"]
@@ -32,13 +32,15 @@ PROTO_1:
        33 SETTABLEKS                       R10 R9 K8 ["severity"]
        35 SETLIST                          R8 R9 1 [1]
        37 SETTABLEKS                       R8 R7 K4 ["ErrorList"]
-       39 CALL                             R5 2 -1
-       40 CALL                             R2 -1 0
-       41 RETURN                           R0 0
-       42 DUPCLOSURE                       R4 K13 [PROTO_0]
-       43 NAMECALL                         R2 R0 K14 ["setState"]
-       45 CALL                             R2 2 0
-       46 RETURN                           R0 0
+       39 CALL                             R5 2 1
+       40 LOADK                            R6 K11 ["OpenedWhileRunning"]
+       41 GETTABLEKS                       R7 R0 K13 ["design"]
+       43 CALL                             R2 5 0
+       44 RETURN                           R0 0
+       45 DUPCLOSURE                       R4 K14 [PROTO_0]
+       46 NAMECALL                         R2 R0 K15 ["setState"]
+       48 CALL                             R2 2 0
+       49 RETURN                           R0 0
 
 PROTO_2:
         0 GETTABLEKS                       R3 R0 K0 ["props"]
@@ -492,33 +494,46 @@ PROTO_15:
       255 NAMECALL                         R7 R7 K59 ["GetMouse"]
       257 CALL                             R7 1 1
       258 SETTABLEKS                       R7 R0 K60 ["mouse"]
-      260 GETUPVAL                         R7 20
-      261 CALL                             R7 0 1
-      262 SETTABLEKS                       R7 R0 K61 ["theme"]
-      264 NEWCLOSURE                       R7 P6
-      265 CAPTURE                          VAL R0
-      266 SETTABLEKS                       R7 R0 K62 ["closeWidget"]
-      268 GETUPVAL                         R7 21
-      269 CALL                             R7 0 1
-      270 JUMPIFNOT                        R7 ; [+21]
-      271 GETUPVAL                         R7 22
-      272 LOADK                            R9 K63 ["OpenAnimationInClipEditor"]
-      273 NEWCLOSURE                       R10 P7
-      274 CAPTURE                          UPVAL U23
-      275 CAPTURE                          VAL R0
-      276 NAMECALL                         R7 R7 K64 ["Bind"]
-      278 CALL                             R7 3 1
-      279 SETTABLEKS                       R7 R0 K65 ["animationGenOpenConnection"]
-      281 GETUPVAL                         R7 22
-      282 LOADK                            R9 K66 ["AnimationGenTookOverAnimator"]
-      283 NEWCLOSURE                       R10 P8
-      284 CAPTURE                          VAL R0
-      285 CAPTURE                          UPVAL U24
-      286 CAPTURE                          UPVAL U25
-      287 NAMECALL                         R7 R7 K64 ["Bind"]
-      289 CALL                             R7 3 1
-      290 SETTABLEKS                       R7 R0 K67 ["animationGenTookOverAnimatorConnection"]
-      292 RETURN                           R0 0
+      260 GETUPVAL                         R8 20
+      261 JUMPIFNOT                        R8 ; [+12]
+      262 GETUPVAL                         R7 11
+      263 GETTABLEKS                       R7 R7 K61 ["Design"]
+      265 GETTABLEKS                       R7 R7 K11 ["new"]
+      267 GETUPVAL                         R8 21
+      268 GETTABLEKS                       R9 R1 K0 ["plugin"]
+      270 GETUPVAL                         R10 22
+      271 CALL                             R8 2 -1
+      272 CALL                             R7 -1 1
+      273 JUMP                             ; [+1]
+      274 LOADNIL                          R7
+      275 SETTABLEKS                       R7 R0 K62 ["design"]
+      277 GETUPVAL                         R7 23
+      278 CALL                             R7 0 1
+      279 SETTABLEKS                       R7 R0 K63 ["theme"]
+      281 NEWCLOSURE                       R7 P6
+      282 CAPTURE                          VAL R0
+      283 SETTABLEKS                       R7 R0 K64 ["closeWidget"]
+      285 GETUPVAL                         R7 24
+      286 CALL                             R7 0 1
+      287 JUMPIFNOT                        R7 ; [+21]
+      288 GETUPVAL                         R7 25
+      289 LOADK                            R9 K65 ["OpenAnimationInClipEditor"]
+      290 NEWCLOSURE                       R10 P7
+      291 CAPTURE                          UPVAL U26
+      292 CAPTURE                          VAL R0
+      293 NAMECALL                         R7 R7 K66 ["Bind"]
+      295 CALL                             R7 3 1
+      296 SETTABLEKS                       R7 R0 K67 ["animationGenOpenConnection"]
+      298 GETUPVAL                         R7 25
+      299 LOADK                            R9 K68 ["AnimationGenTookOverAnimator"]
+      300 NEWCLOSURE                       R10 P8
+      301 CAPTURE                          VAL R0
+      302 CAPTURE                          UPVAL U27
+      303 CAPTURE                          UPVAL U28
+      304 NAMECALL                         R7 R7 K66 ["Bind"]
+      306 CALL                             R7 3 1
+      307 SETTABLEKS                       R7 R0 K69 ["animationGenTookOverAnimatorConnection"]
+      309 RETURN                           R0 0
 
 PROTO_16:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -812,7 +827,12 @@ PROTO_23:
        72 GETTABLEKS                       R2 R0 K15 ["theme"]
        74 NAMECALL                         R2 R2 K16 ["destroy"]
        76 CALL                             R2 1 0
-       77 RETURN                           R0 0
+       77 GETTABLEKS                       R2 R0 K17 ["design"]
+       79 JUMPIFNOT                        R2 ; [+5]
+       80 GETTABLEKS                       R2 R0 K17 ["design"]
+       82 NAMECALL                         R2 R2 K16 ["destroy"]
+       84 CALL                             R2 1 0
+       85 RETURN                           R0 0
 
 PROTO_24:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -862,13 +882,13 @@ PROTO_24:
        75 SETTABLEKS                       R15 R14 K31 ["OnClose"]
        77 DUPTABLE                         R15 K33 [{"MainProvider"}]
        78 MOVE                             R16 R10
-       79 JUMPIFNOT                        R16 ; [+47]
+       79 JUMPIFNOT                        R16 ; [+51]
        80 MOVE                             R16 R11
-       81 JUMPIFNOT                        R16 ; [+45]
+       81 JUMPIFNOT                        R16 ; [+49]
        82 GETUPVAL                         R16 0
        83 GETTABLEKS                       R16 R16 K13 ["createElement"]
        85 GETUPVAL                         R17 2
-       86 DUPTABLE                         R18 K38 [{"theme", "focusGui", "store", "plugin", "localization", "pluginActions", "mouse", "analytics", "signals", "calloutController"}]
+       86 DUPTABLE                         R18 K39 [{"theme", "focusGui", "store", "plugin", "localization", "pluginActions", "mouse", "analytics", "signals", "calloutController", "design"}]
        87 SETTABLEKS                       R8 R18 K7 ["theme"]
        89 SETTABLEKS                       R9 R18 K34 ["focusGui"]
        91 SETTABLEKS                       R2 R18 K1 ["store"]
@@ -881,21 +901,23 @@ PROTO_24:
       105 SETTABLEKS                       R19 R18 K36 ["signals"]
       107 GETTABLEKS                       R19 R0 K37 ["calloutController"]
       109 SETTABLEKS                       R19 R18 K37 ["calloutController"]
-      111 DUPTABLE                         R19 K40 [{"AnimationClipEditor", "Dragger"}]
-      112 GETUPVAL                         R20 0
-      113 GETTABLEKS                       R20 R20 K13 ["createElement"]
-      115 GETUPVAL                         R21 3
-      116 CALL                             R20 1 1
-      117 SETTABLEKS                       R20 R19 K14 ["AnimationClipEditor"]
-      119 GETUPVAL                         R20 0
-      120 GETTABLEKS                       R20 R20 K13 ["createElement"]
-      122 GETUPVAL                         R21 4
-      123 CALL                             R20 1 1
-      124 SETTABLEKS                       R20 R19 K39 ["Dragger"]
-      126 CALL                             R16 3 1
-      127 SETTABLEKS                       R16 R15 K32 ["MainProvider"]
-      129 CALL                             R12 3 -1
-      130 RETURN                           R12 -1
+      111 GETTABLEKS                       R19 R0 K38 ["design"]
+      113 SETTABLEKS                       R19 R18 K38 ["design"]
+      115 DUPTABLE                         R19 K41 [{"AnimationClipEditor", "Dragger"}]
+      116 GETUPVAL                         R20 0
+      117 GETTABLEKS                       R20 R20 K13 ["createElement"]
+      119 GETUPVAL                         R21 3
+      120 CALL                             R20 1 1
+      121 SETTABLEKS                       R20 R19 K14 ["AnimationClipEditor"]
+      123 GETUPVAL                         R20 0
+      124 GETTABLEKS                       R20 R20 K13 ["createElement"]
+      126 GETUPVAL                         R21 4
+      127 CALL                             R20 1 1
+      128 SETTABLEKS                       R20 R19 K40 ["Dragger"]
+      130 CALL                             R16 3 1
+      131 SETTABLEKS                       R16 R15 K32 ["MainProvider"]
+      133 CALL                             R12 3 -1
+      134 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -936,214 +958,225 @@ MAIN:
        55 GETTABLEKS                       R9 R9 K17 ["Framework"]
        57 CALL                             R8 1 1
        58 GETTABLEKS                       R9 R8 K18 ["ContextServices"]
-       60 GETTABLEKS                       R10 R5 K19 ["Src"]
-       62 GETTABLEKS                       R10 R10 K20 ["Actions"]
-       64 GETIMPORT                        R11 K13 [require]
-       66 GETTABLEKS                       R12 R10 K21 ["SetDefaultEulerAnglesOrder"]
-       68 CALL                             R11 1 1
-       69 GETIMPORT                        R12 K13 [require]
-       71 GETTABLEKS                       R13 R10 K22 ["SetDefaultRotationType"]
-       73 CALL                             R12 1 1
-       74 GETIMPORT                        R13 K13 [require]
-       76 GETTABLEKS                       R14 R10 K23 ["SetSnapMode"]
-       78 CALL                             R13 1 1
-       79 GETIMPORT                        R14 K13 [require]
-       81 GETTABLEKS                       R15 R10 K24 ["SetTimelineUnit"]
-       83 CALL                             R14 1 1
-       84 GETIMPORT                        R15 K13 [require]
-       86 GETTABLEKS                       R16 R10 K25 ["SetTool"]
-       88 CALL                             R15 1 1
-       89 GETTABLEKS                       R16 R5 K19 ["Src"]
-       91 GETTABLEKS                       R16 R16 K26 ["Components"]
-       93 GETIMPORT                        R17 K13 [require]
-       95 GETTABLEKS                       R18 R16 K10 ["AnimationClipEditor"]
-       97 CALL                             R17 1 1
-       98 GETIMPORT                        R18 K13 [require]
-      100 GETTABLEKS                       R19 R16 K27 ["PluginWidget"]
-      102 GETTABLEKS                       R19 R19 K28 ["DockWidget"]
-      104 CALL                             R18 1 1
-      105 GETIMPORT                        R19 K13 [require]
-      107 GETTABLEKS                       R20 R16 K29 ["Draggers"]
-      109 GETTABLEKS                       R20 R20 K30 ["DraggerWrapper"]
-      111 CALL                             R19 1 1
-      112 GETIMPORT                        R20 K13 [require]
-      114 GETTABLEKS                       R21 R16 K31 ["BlockingDialog"]
-      116 GETTABLEKS                       R21 R21 K32 ["ErrorList"]
-      118 CALL                             R20 1 1
-      119 GETTABLEKS                       R21 R5 K19 ["Src"]
-      121 GETTABLEKS                       R21 R21 K33 ["Context"]
-      123 GETIMPORT                        R22 K13 [require]
-      125 GETTABLEKS                       R23 R21 K34 ["MainProvider"]
-      127 CALL                             R22 1 1
-      128 GETIMPORT                        R23 K13 [require]
-      130 GETTABLEKS                       R24 R21 K35 ["Signals"]
-      132 CALL                             R23 1 1
-      133 GETIMPORT                        R24 K13 [require]
-      135 GETTABLEKS                       R25 R5 K19 ["Src"]
-      137 GETTABLEKS                       R25 R25 K36 ["Reducers"]
-      139 GETTABLEKS                       R25 R25 K37 ["MainReducer"]
-      141 CALL                             R24 1 1
-      142 GETTABLEKS                       R25 R9 K38 ["Localization"]
-      144 GETTABLEKS                       R26 R5 K19 ["Src"]
-      146 GETTABLEKS                       R26 R26 K39 ["Resources"]
-      148 GETTABLEKS                       R26 R26 K40 ["SourceStrings"]
-      150 GETTABLEKS                       R27 R5 K19 ["Src"]
-      152 GETTABLEKS                       R27 R27 K39 ["Resources"]
-      154 GETTABLEKS                       R27 R27 K41 ["LocalizedStrings"]
-      156 GETIMPORT                        R28 K13 [require]
-      158 GETTABLEKS                       R29 R10 K42 ["SetActive"]
-      160 CALL                             R28 1 1
-      161 GETTABLEKS                       R29 R5 K19 ["Src"]
-      163 GETTABLEKS                       R29 R29 K43 ["Thunks"]
-      165 GETIMPORT                        R30 K13 [require]
-      167 GETTABLEKS                       R31 R29 K44 ["ReleaseEditor"]
-      169 CALL                             R30 1 1
-      170 GETIMPORT                        R31 K13 [require]
-      172 GETTABLEKS                       R32 R29 K45 ["UpdateRootInstance"]
-      174 CALL                             R31 1 1
-      175 GETTABLEKS                       R32 R5 K19 ["Src"]
-      177 GETTABLEKS                       R32 R32 K46 ["Util"]
-      179 GETIMPORT                        R33 K13 [require]
-      181 GETTABLEKS                       R34 R32 K47 ["CalloutController"]
-      183 CALL                             R33 1 1
-      184 GETIMPORT                        R34 K13 [require]
-      186 GETTABLEKS                       R35 R32 K48 ["Constants"]
-      188 CALL                             R34 1 1
-      189 GETIMPORT                        R35 K13 [require]
-      191 GETTABLEKS                       R36 R32 K49 ["DebugFlags"]
-      193 CALL                             R35 1 1
-      194 GETIMPORT                        R36 K13 [require]
-      196 GETTABLEKS                       R37 R32 K50 ["MakePluginActions"]
-      198 CALL                             R36 1 1
-      199 GETIMPORT                        R37 K13 [require]
-      201 GETTABLEKS                       R38 R32 K51 ["RigVisualization"]
-      203 CALL                             R37 1 1
-      204 GETIMPORT                        R38 K13 [require]
-      206 GETTABLEKS                       R39 R32 K52 ["showBlockingDialog"]
-      208 CALL                             R38 1 1
-      209 GETIMPORT                        R39 K13 [require]
-      211 GETTABLEKS                       R40 R32 K53 ["Theme"]
-      213 CALL                             R39 1 1
-      214 GETIMPORT                        R40 K13 [require]
-      216 GETTABLEKS                       R41 R5 K19 ["Src"]
-      218 GETTABLEKS                       R41 R41 K39 ["Resources"]
-      220 GETTABLEKS                       R41 R41 K54 ["AnalyticsHandlers"]
-      222 CALL                             R40 1 1
-      223 GETTABLEKS                       R41 R6 K55 ["PureComponent"]
-      225 LOADK                            R43 K56 ["AnimationClipEditorPlugin"]
-      226 NAMECALL                         R41 R41 K57 ["extend"]
-      228 CALL                             R41 2 1
-      229 GETIMPORT                        R42 K1 [game]
-      231 LOADK                            R44 K58 ["FaceControlsEditorLink"]
-      232 NAMECALL                         R42 R42 K59 ["GetFastString"]
-      234 CALL                             R42 2 1
-      235 GETIMPORT                        R43 K1 [game]
-      237 LOADK                            R45 K60 ["ACEFaceRecorderLink"]
-      238 LOADK                            R46 K61 ["https://create.roblox.com/docs/building-and-visuals/animation/face-recorder"]
-      239 NAMECALL                         R43 R43 K62 ["DefineFastString"]
-      241 CALL                             R43 3 1
-      242 GETIMPORT                        R44 K1 [game]
-      244 LOADK                            R46 K63 ["ACETemporaryToolHack"]
-      245 LOADB                            R47 0
-      246 NAMECALL                         R44 R44 K64 ["DefineFastFlag"]
-      248 CALL                             R44 3 1
-      249 GETIMPORT                        R45 K13 [require]
-      251 GETTABLEKS                       R46 R5 K19 ["Src"]
-      253 GETTABLEKS                       R46 R46 K65 ["Flags"]
-      255 GETTABLEKS                       R46 R46 K66 ["getFFlagAnimationGenOpenACE"]
-      257 CALL                             R45 1 1
-      258 GETIMPORT                        R46 K13 [require]
-      260 GETTABLEKS                       R47 R5 K19 ["Src"]
-      262 GETTABLEKS                       R47 R47 K65 ["Flags"]
-      264 GETTABLEKS                       R47 R47 K67 ["getFFlagFacialAnimationRecordingInStudio"]
-      266 CALL                             R46 1 1
-      267 GETIMPORT                        R47 K13 [require]
-      269 GETTABLEKS                       R48 R5 K19 ["Src"]
-      271 GETTABLEKS                       R48 R48 K65 ["Flags"]
-      273 GETTABLEKS                       R48 R48 K68 ["getFFlagNotifyAnimationPublished"]
-      275 CALL                             R47 1 1
-      276 GETIMPORT                        R48 K13 [require]
-      278 GETTABLEKS                       R49 R5 K19 ["Src"]
-      280 GETTABLEKS                       R49 R49 K46 ["Util"]
-      282 GETTABLEKS                       R49 R49 K69 ["PendingAnimationPublishes"]
-      284 CALL                             R48 1 1
-      285 DUPCLOSURE                       R49 K70 [PROTO_1]
-      286 CAPTURE                          VAL R3
-      287 CAPTURE                          VAL R38
-      288 CAPTURE                          VAL R6
-      289 CAPTURE                          VAL R20
-      290 CAPTURE                          VAL R34
-      291 SETTABLEKS                       R49 R41 K71 ["handleButtonClick"]
-      293 DUPCLOSURE                       R49 K72 [PROTO_2]
-      294 SETTABLEKS                       R49 R41 K73 ["createPluginButton"]
-      296 DUPCLOSURE                       R49 K74 [PROTO_15]
-      297 CAPTURE                          VAL R7
-      298 CAPTURE                          VAL R35
-      299 CAPTURE                          VAL R24
-      300 CAPTURE                          VAL R25
-      301 CAPTURE                          VAL R34
-      302 CAPTURE                          VAL R26
-      303 CAPTURE                          VAL R27
-      304 CAPTURE                          VAL R33
-      305 CAPTURE                          VAL R42
-      306 CAPTURE                          VAL R46
-      307 CAPTURE                          VAL R43
-      308 CAPTURE                          VAL R9
-      309 CAPTURE                          VAL R36
-      310 CAPTURE                          VAL R23
-      311 CAPTURE                          VAL R40
-      312 CAPTURE                          VAL R3
-      313 CAPTURE                          VAL R15
-      314 CAPTURE                          VAL R37
-      315 CAPTURE                          VAL R30
-      316 CAPTURE                          VAL R44
-      317 CAPTURE                          VAL R39
-      318 CAPTURE                          VAL R45
-      319 CAPTURE                          VAL R2
-      320 CAPTURE                          VAL R1
-      321 CAPTURE                          VAL R4
-      322 CAPTURE                          VAL R28
-      323 SETTABLEKS                       R49 R41 K75 ["init"]
-      325 DUPCLOSURE                       R49 K76 [PROTO_16]
-      326 CAPTURE                          VAL R34
-      327 CAPTURE                          VAL R13
-      328 CAPTURE                          VAL R14
-      329 CAPTURE                          VAL R12
-      330 CAPTURE                          VAL R11
-      331 SETTABLEKS                       R49 R41 K77 ["getPluginSettings"]
-      333 DUPCLOSURE                       R49 K78 [PROTO_17]
-      334 CAPTURE                          VAL R34
-      335 SETTABLEKS                       R49 R41 K79 ["setPluginSettings"]
-      337 DUPCLOSURE                       R49 K80 [PROTO_18]
-      338 CAPTURE                          VAL R34
-      339 DUPCLOSURE                       R50 K81 [PROTO_19]
-      340 CAPTURE                          VAL R34
-      341 DUPCLOSURE                       R51 K82 [PROTO_20]
-      342 CAPTURE                          VAL R34
-      343 DUPCLOSURE                       R52 K83 [PROTO_21]
-      344 CAPTURE                          VAL R47
-      345 CAPTURE                          VAL R34
-      346 CAPTURE                          VAL R45
-      347 CAPTURE                          VAL R2
-      348 SETTABLEKS                       R52 R41 K84 ["didMount"]
-      350 DUPCLOSURE                       R52 K85 [PROTO_22]
-      351 CAPTURE                          VAL R4
-      352 CAPTURE                          VAL R0
-      353 CAPTURE                          VAL R31
-      354 SETTABLEKS                       R52 R41 K86 ["openAnimationGenAnimation"]
-      356 DUPCLOSURE                       R52 K87 [PROTO_23]
-      357 CAPTURE                          VAL R44
-      358 CAPTURE                          VAL R45
-      359 CAPTURE                          VAL R2
-      360 CAPTURE                          VAL R47
-      361 CAPTURE                          VAL R48
-      362 CAPTURE                          VAL R34
-      363 SETTABLEKS                       R52 R41 K88 ["willUnmount"]
-      365 DUPCLOSURE                       R52 K89 [PROTO_24]
-      366 CAPTURE                          VAL R6
-      367 CAPTURE                          VAL R18
-      368 CAPTURE                          VAL R22
-      369 CAPTURE                          VAL R17
-      370 CAPTURE                          VAL R19
-      371 SETTABLEKS                       R52 R41 K90 ["render"]
-      373 RETURN                           R41 1
+       60 GETTABLEKS                       R10 R8 K19 ["Styling"]
+       62 GETTABLEKS                       R10 R10 K20 ["registerPluginStyles"]
+       64 GETTABLEKS                       R11 R5 K21 ["Src"]
+       66 GETTABLEKS                       R11 R11 K22 ["Actions"]
+       68 GETIMPORT                        R12 K13 [require]
+       70 GETTABLEKS                       R13 R11 K23 ["SetDefaultEulerAnglesOrder"]
+       72 CALL                             R12 1 1
+       73 GETIMPORT                        R13 K13 [require]
+       75 GETTABLEKS                       R14 R11 K24 ["SetDefaultRotationType"]
+       77 CALL                             R13 1 1
+       78 GETIMPORT                        R14 K13 [require]
+       80 GETTABLEKS                       R15 R11 K25 ["SetSnapMode"]
+       82 CALL                             R14 1 1
+       83 GETIMPORT                        R15 K13 [require]
+       85 GETTABLEKS                       R16 R11 K26 ["SetTimelineUnit"]
+       87 CALL                             R15 1 1
+       88 GETIMPORT                        R16 K13 [require]
+       90 GETTABLEKS                       R17 R11 K27 ["SetTool"]
+       92 CALL                             R16 1 1
+       93 GETTABLEKS                       R17 R5 K21 ["Src"]
+       95 GETTABLEKS                       R17 R17 K28 ["Components"]
+       97 GETIMPORT                        R18 K13 [require]
+       99 GETTABLEKS                       R19 R17 K10 ["AnimationClipEditor"]
+      101 CALL                             R18 1 1
+      102 GETIMPORT                        R19 K13 [require]
+      104 GETTABLEKS                       R20 R17 K29 ["PluginWidget"]
+      106 GETTABLEKS                       R20 R20 K30 ["DockWidget"]
+      108 CALL                             R19 1 1
+      109 GETIMPORT                        R20 K13 [require]
+      111 GETTABLEKS                       R21 R17 K31 ["Draggers"]
+      113 GETTABLEKS                       R21 R21 K32 ["DraggerWrapper"]
+      115 CALL                             R20 1 1
+      116 GETIMPORT                        R21 K13 [require]
+      118 GETTABLEKS                       R22 R17 K33 ["BlockingDialog"]
+      120 GETTABLEKS                       R22 R22 K34 ["ErrorList"]
+      122 CALL                             R21 1 1
+      123 GETTABLEKS                       R22 R5 K21 ["Src"]
+      125 GETTABLEKS                       R22 R22 K35 ["Context"]
+      127 GETIMPORT                        R23 K13 [require]
+      129 GETTABLEKS                       R24 R22 K36 ["MainProvider"]
+      131 CALL                             R23 1 1
+      132 GETIMPORT                        R24 K13 [require]
+      134 GETTABLEKS                       R25 R22 K37 ["Signals"]
+      136 CALL                             R24 1 1
+      137 GETIMPORT                        R25 K13 [require]
+      139 GETTABLEKS                       R26 R5 K21 ["Src"]
+      141 GETTABLEKS                       R26 R26 K38 ["Reducers"]
+      143 GETTABLEKS                       R26 R26 K39 ["MainReducer"]
+      145 CALL                             R25 1 1
+      146 GETTABLEKS                       R26 R9 K40 ["Localization"]
+      148 GETTABLEKS                       R27 R5 K21 ["Src"]
+      150 GETTABLEKS                       R27 R27 K41 ["Resources"]
+      152 GETTABLEKS                       R27 R27 K42 ["SourceStrings"]
+      154 GETTABLEKS                       R28 R5 K21 ["Src"]
+      156 GETTABLEKS                       R28 R28 K41 ["Resources"]
+      158 GETTABLEKS                       R28 R28 K43 ["LocalizedStrings"]
+      160 GETIMPORT                        R29 K13 [require]
+      162 GETTABLEKS                       R30 R11 K44 ["SetActive"]
+      164 CALL                             R29 1 1
+      165 GETTABLEKS                       R30 R5 K21 ["Src"]
+      167 GETTABLEKS                       R30 R30 K45 ["Thunks"]
+      169 GETIMPORT                        R31 K13 [require]
+      171 GETTABLEKS                       R32 R30 K46 ["ReleaseEditor"]
+      173 CALL                             R31 1 1
+      174 GETIMPORT                        R32 K13 [require]
+      176 GETTABLEKS                       R33 R30 K47 ["UpdateRootInstance"]
+      178 CALL                             R32 1 1
+      179 GETTABLEKS                       R33 R5 K21 ["Src"]
+      181 GETTABLEKS                       R33 R33 K48 ["Util"]
+      183 GETIMPORT                        R34 K13 [require]
+      185 GETTABLEKS                       R35 R33 K49 ["CalloutController"]
+      187 CALL                             R34 1 1
+      188 GETIMPORT                        R35 K13 [require]
+      190 GETTABLEKS                       R36 R33 K50 ["Constants"]
+      192 CALL                             R35 1 1
+      193 GETIMPORT                        R36 K13 [require]
+      195 GETTABLEKS                       R37 R33 K51 ["DebugFlags"]
+      197 CALL                             R36 1 1
+      198 GETIMPORT                        R37 K13 [require]
+      200 GETTABLEKS                       R38 R33 K52 ["MakePluginActions"]
+      202 CALL                             R37 1 1
+      203 GETIMPORT                        R38 K13 [require]
+      205 GETTABLEKS                       R39 R33 K53 ["RigVisualization"]
+      207 CALL                             R38 1 1
+      208 GETIMPORT                        R39 K13 [require]
+      210 GETTABLEKS                       R40 R33 K54 ["showBlockingDialog"]
+      212 CALL                             R39 1 1
+      213 GETIMPORT                        R40 K13 [require]
+      215 GETTABLEKS                       R41 R33 K55 ["Theme"]
+      217 CALL                             R40 1 1
+      218 GETIMPORT                        R41 K13 [require]
+      220 GETTABLEKS                       R42 R5 K21 ["Src"]
+      222 GETTABLEKS                       R42 R42 K41 ["Resources"]
+      224 GETTABLEKS                       R42 R42 K56 ["AnalyticsHandlers"]
+      226 CALL                             R41 1 1
+      227 GETTABLEKS                       R42 R6 K57 ["PureComponent"]
+      229 LOADK                            R44 K58 ["AnimationClipEditorPlugin"]
+      230 NAMECALL                         R42 R42 K59 ["extend"]
+      232 CALL                             R42 2 1
+      233 GETIMPORT                        R43 K1 [game]
+      235 LOADK                            R45 K60 ["FaceControlsEditorLink"]
+      236 NAMECALL                         R43 R43 K61 ["GetFastString"]
+      238 CALL                             R43 2 1
+      239 GETIMPORT                        R44 K1 [game]
+      241 LOADK                            R46 K62 ["ACEFaceRecorderLink"]
+      242 LOADK                            R47 K63 ["https://create.roblox.com/docs/building-and-visuals/animation/face-recorder"]
+      243 NAMECALL                         R44 R44 K64 ["DefineFastString"]
+      245 CALL                             R44 3 1
+      246 GETIMPORT                        R45 K1 [game]
+      248 LOADK                            R47 K65 ["ACETemporaryToolHack"]
+      249 LOADB                            R48 0
+      250 NAMECALL                         R45 R45 K66 ["DefineFastFlag"]
+      252 CALL                             R45 3 1
+      253 GETIMPORT                        R46 K13 [require]
+      255 GETTABLEKS                       R47 R5 K21 ["Src"]
+      257 GETTABLEKS                       R47 R47 K67 ["Flags"]
+      259 GETTABLEKS                       R47 R47 K68 ["getFFlagAnimationGenOpenACE"]
+      261 CALL                             R46 1 1
+      262 GETIMPORT                        R47 K13 [require]
+      264 GETTABLEKS                       R48 R5 K21 ["Src"]
+      266 GETTABLEKS                       R48 R48 K67 ["Flags"]
+      268 GETTABLEKS                       R48 R48 K69 ["getFFlagAnimationClipEditorMigrateStyledDialog"]
+      270 CALL                             R47 1 1
+      271 CALL                             R47 0 1
+      272 GETIMPORT                        R48 K13 [require]
+      274 GETTABLEKS                       R49 R5 K21 ["Src"]
+      276 GETTABLEKS                       R49 R49 K67 ["Flags"]
+      278 GETTABLEKS                       R49 R49 K70 ["getFFlagFacialAnimationRecordingInStudio"]
+      280 CALL                             R48 1 1
+      281 GETIMPORT                        R49 K13 [require]
+      283 GETTABLEKS                       R50 R5 K21 ["Src"]
+      285 GETTABLEKS                       R50 R50 K67 ["Flags"]
+      287 GETTABLEKS                       R50 R50 K71 ["getFFlagNotifyAnimationPublished"]
+      289 CALL                             R49 1 1
+      290 GETIMPORT                        R50 K13 [require]
+      292 GETTABLEKS                       R51 R5 K21 ["Src"]
+      294 GETTABLEKS                       R51 R51 K48 ["Util"]
+      296 GETTABLEKS                       R51 R51 K72 ["PendingAnimationPublishes"]
+      298 CALL                             R50 1 1
+      299 DUPCLOSURE                       R51 K73 [PROTO_1]
+      300 CAPTURE                          VAL R3
+      301 CAPTURE                          VAL R39
+      302 CAPTURE                          VAL R6
+      303 CAPTURE                          VAL R21
+      304 CAPTURE                          VAL R35
+      305 SETTABLEKS                       R51 R42 K74 ["handleButtonClick"]
+      307 DUPCLOSURE                       R51 K75 [PROTO_2]
+      308 SETTABLEKS                       R51 R42 K76 ["createPluginButton"]
+      310 DUPCLOSURE                       R51 K77 [PROTO_15]
+      311 CAPTURE                          VAL R7
+      312 CAPTURE                          VAL R36
+      313 CAPTURE                          VAL R25
+      314 CAPTURE                          VAL R26
+      315 CAPTURE                          VAL R35
+      316 CAPTURE                          VAL R27
+      317 CAPTURE                          VAL R28
+      318 CAPTURE                          VAL R34
+      319 CAPTURE                          VAL R43
+      320 CAPTURE                          VAL R48
+      321 CAPTURE                          VAL R44
+      322 CAPTURE                          VAL R9
+      323 CAPTURE                          VAL R37
+      324 CAPTURE                          VAL R24
+      325 CAPTURE                          VAL R41
+      326 CAPTURE                          VAL R3
+      327 CAPTURE                          VAL R16
+      328 CAPTURE                          VAL R38
+      329 CAPTURE                          VAL R31
+      330 CAPTURE                          VAL R45
+      331 CAPTURE                          VAL R47
+      332 CAPTURE                          VAL R10
+      333 CAPTURE                          VAL R5
+      334 CAPTURE                          VAL R40
+      335 CAPTURE                          VAL R46
+      336 CAPTURE                          VAL R2
+      337 CAPTURE                          VAL R1
+      338 CAPTURE                          VAL R4
+      339 CAPTURE                          VAL R29
+      340 SETTABLEKS                       R51 R42 K78 ["init"]
+      342 DUPCLOSURE                       R51 K79 [PROTO_16]
+      343 CAPTURE                          VAL R35
+      344 CAPTURE                          VAL R14
+      345 CAPTURE                          VAL R15
+      346 CAPTURE                          VAL R13
+      347 CAPTURE                          VAL R12
+      348 SETTABLEKS                       R51 R42 K80 ["getPluginSettings"]
+      350 DUPCLOSURE                       R51 K81 [PROTO_17]
+      351 CAPTURE                          VAL R35
+      352 SETTABLEKS                       R51 R42 K82 ["setPluginSettings"]
+      354 DUPCLOSURE                       R51 K83 [PROTO_18]
+      355 CAPTURE                          VAL R35
+      356 DUPCLOSURE                       R52 K84 [PROTO_19]
+      357 CAPTURE                          VAL R35
+      358 DUPCLOSURE                       R53 K85 [PROTO_20]
+      359 CAPTURE                          VAL R35
+      360 DUPCLOSURE                       R54 K86 [PROTO_21]
+      361 CAPTURE                          VAL R49
+      362 CAPTURE                          VAL R35
+      363 CAPTURE                          VAL R46
+      364 CAPTURE                          VAL R2
+      365 SETTABLEKS                       R54 R42 K87 ["didMount"]
+      367 DUPCLOSURE                       R54 K88 [PROTO_22]
+      368 CAPTURE                          VAL R4
+      369 CAPTURE                          VAL R0
+      370 CAPTURE                          VAL R32
+      371 SETTABLEKS                       R54 R42 K89 ["openAnimationGenAnimation"]
+      373 DUPCLOSURE                       R54 K90 [PROTO_23]
+      374 CAPTURE                          VAL R45
+      375 CAPTURE                          VAL R46
+      376 CAPTURE                          VAL R2
+      377 CAPTURE                          VAL R49
+      378 CAPTURE                          VAL R50
+      379 CAPTURE                          VAL R35
+      380 SETTABLEKS                       R54 R42 K91 ["willUnmount"]
+      382 DUPCLOSURE                       R54 K92 [PROTO_24]
+      383 CAPTURE                          VAL R6
+      384 CAPTURE                          VAL R19
+      385 CAPTURE                          VAL R23
+      386 CAPTURE                          VAL R18
+      387 CAPTURE                          VAL R20
+      388 SETTABLEKS                       R54 R42 K93 ["render"]
+      390 RETURN                           R42 1

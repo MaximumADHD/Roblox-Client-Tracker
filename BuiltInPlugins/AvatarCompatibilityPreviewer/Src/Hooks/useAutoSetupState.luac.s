@@ -267,114 +267,108 @@ PROTO_15:
        22 GETUPVAL                         R6 12
        23 GETUPVAL                         R7 13
        24 CALL                             R0 7 0
-       25 JUMP                             ; [+96]
+       25 JUMP                             ; [+86]
        26 GETUPVAL                         R0 5
        27 CALL                             R0 0 0
-       28 GETUPVAL                         R0 13
-       29 JUMPIFNOT                        R0 ; [+81]
+       28 GETUPVAL                         R0 1
+       29 JUMPIFNOT                        R0 ; [+71]
        30 GETUPVAL                         R0 13
-       31 GETTABLEKS                       R0 R0 K3 ["settings"]
-       33 GETTABLEKS                       R0 R0 K4 ["SetupType"]
-       35 JUMPIFEQKS                       R0 K5 ["Unspecified"] ; [+75]
-       37 GETUPVAL                         R0 13
-       38 GETTABLEKS                       R0 R0 K3 ["settings"]
-       40 GETTABLEKS                       R0 R0 K6 ["ClothingOnly"]
-       42 JUMPIFNOT                        R0 ; [+68]
-       43 GETUPVAL                         R0 2
-       44 LOADK                            R2 K0 ["autoSetupClothingOnlyFinish"]
-       45 GETUPVAL                         R3 3
-       46 GETUPVAL                         R4 4
-       47 NAMECALL                         R0 R0 K1 ["report"]
-       49 CALL                             R0 4 0
-       50 GETUPVAL                         R0 13
-       51 GETTABLEKS                       R0 R0 K7 ["info"]
-       53 GETTABLEKS                       R0 R0 K8 ["shouldProcessAttachmentPoint"]
-       55 JUMPIFNOT                        R0 ; [+5]
-       56 GETUPVAL                         R0 6
-       57 GETTABLEKS                       R0 R0 K9 ["processRigidAndAttachmentMeshes"]
-       59 GETUPVAL                         R1 9
-       60 CALL                             R0 1 0
-       61 GETUPVAL                         R0 13
-       62 GETTABLEKS                       R0 R0 K7 ["info"]
-       64 GETTABLEKS                       R0 R0 K10 ["shouldCreateTemplateBody"]
-       66 JUMPIFNOT                        R0 ; [+34]
-       67 GETUPVAL                         R0 6
-       68 GETTABLEKS                       R0 R0 K11 ["createTemplateBody"]
-       70 CALL                             R0 0 1
-       71 GETUPVAL                         R1 9
-       72 NAMECALL                         R1 R1 K12 ["Clone"]
-       74 CALL                             R1 1 1
-       75 NAMECALL                         R2 R1 K13 ["GetDescendants"]
-       77 CALL                             R2 1 3
-       78 FORGPREP                         R2
-       79 LOADK                            R9 K14 ["BasePart"]
-       80 NAMECALL                         R7 R6 K15 ["IsA"]
-       82 CALL                             R7 2 1
-       83 JUMPIFNOT                        R7 ; [+2]
-       84 SETTABLEKS                       R0 R6 K16 ["Parent"]
-       86 FORGLOOP                         R2 2 ; [-8]
-       88 SETUPVAL                         R0 9
-       89 GETUPVAL                         R2 6
-       90 GETTABLEKS                       R2 R2 K17 ["insertBodyAsync"]
-       92 LOADNIL                          R3
-       93 GETUPVAL                         R4 8
-       94 GETUPVAL                         R5 9
-       95 GETUPVAL                         R6 10
-       96 GETUPVAL                         R7 11
-       97 GETUPVAL                         R8 12
-       98 GETUPVAL                         R9 13
-       99 CALL                             R2 7 0
-      100 JUMP                             ; [+21]
+       31 JUMPIFEQKNIL                     R0 ; [+69]
+       33 GETUPVAL                         R0 2
+       34 LOADK                            R2 K0 ["autoSetupClothingOnlyFinish"]
+       35 GETUPVAL                         R3 3
+       36 GETUPVAL                         R4 4
+       37 NAMECALL                         R0 R0 K1 ["report"]
+       39 CALL                             R0 4 0
+       40 GETUPVAL                         R0 13
+       41 GETTABLEKS                       R0 R0 K3 ["info"]
+       43 GETTABLEKS                       R0 R0 K4 ["shouldProcessAttachmentPoint"]
+       45 JUMPIFNOT                        R0 ; [+5]
+       46 GETUPVAL                         R0 6
+       47 GETTABLEKS                       R0 R0 K5 ["processRigidAndAttachmentMeshes"]
+       49 GETUPVAL                         R1 9
+       50 CALL                             R0 1 0
+       51 GETUPVAL                         R0 13
+       52 GETTABLEKS                       R0 R0 K3 ["info"]
+       54 GETTABLEKS                       R0 R0 K6 ["shouldCreateTemplateBody"]
+       56 JUMPIFNOT                        R0 ; [+34]
+       57 GETUPVAL                         R0 6
+       58 GETTABLEKS                       R0 R0 K7 ["createTemplateBody"]
+       60 CALL                             R0 0 1
+       61 GETUPVAL                         R1 9
+       62 NAMECALL                         R1 R1 K8 ["Clone"]
+       64 CALL                             R1 1 1
+       65 NAMECALL                         R2 R1 K9 ["GetDescendants"]
+       67 CALL                             R2 1 3
+       68 FORGPREP                         R2
+       69 LOADK                            R9 K10 ["BasePart"]
+       70 NAMECALL                         R7 R6 K11 ["IsA"]
+       72 CALL                             R7 2 1
+       73 JUMPIFNOT                        R7 ; [+2]
+       74 SETTABLEKS                       R0 R6 K12 ["Parent"]
+       76 FORGLOOP                         R2 2 ; [-8]
+       78 SETUPVAL                         R0 9
+       79 GETUPVAL                         R2 6
+       80 GETTABLEKS                       R2 R2 K13 ["insertBodyAsync"]
+       82 LOADNIL                          R3
+       83 GETUPVAL                         R4 8
+       84 GETUPVAL                         R5 9
+       85 GETUPVAL                         R6 10
+       86 GETUPVAL                         R7 11
+       87 GETUPVAL                         R8 12
+       88 GETUPVAL                         R9 13
+       89 CALL                             R2 7 0
+       90 JUMP                             ; [+21]
+       91 GETUPVAL                         R0 6
+       92 GETTABLEKS                       R0 R0 K14 ["insertClothingAsync"]
+       94 GETUPVAL                         R1 8
+       95 GETUPVAL                         R2 9
+       96 GETUPVAL                         R3 10
+       97 GETUPVAL                         R4 11
+       98 GETUPVAL                         R5 12
+       99 CALL                             R0 5 0
+      100 JUMP                             ; [+11]
       101 GETUPVAL                         R0 6
-      102 GETTABLEKS                       R0 R0 K18 ["insertClothingAsync"]
-      104 GETUPVAL                         R1 8
-      105 GETUPVAL                         R2 9
-      106 GETUPVAL                         R3 10
-      107 GETUPVAL                         R4 11
-      108 GETUPVAL                         R5 12
-      109 CALL                             R0 5 0
-      110 JUMP                             ; [+11]
-      111 GETUPVAL                         R0 6
-      112 GETTABLEKS                       R0 R0 K17 ["insertBodyAsync"]
-      114 GETUPVAL                         R1 7
-      115 GETUPVAL                         R2 8
-      116 GETUPVAL                         R3 9
-      117 GETUPVAL                         R4 10
-      118 GETUPVAL                         R5 11
-      119 GETUPVAL                         R6 12
-      120 GETUPVAL                         R7 13
-      121 CALL                             R0 7 0
-      122 GETUPVAL                         R0 14
-      123 LOADNIL                          R1
-      124 CALL                             R0 1 0
-      125 GETUPVAL                         R0 2
-      126 LOADK                            R2 K19 ["autoSetupFinish"]
-      127 GETIMPORT                        R4 K22 [os.clock]
-      129 CALL                             R4 0 1
-      130 GETUPVAL                         R5 15
-      131 SUB                              R3 R4 R5
-      132 GETUPVAL                         R4 11
-      133 GETUPVAL                         R5 12
-      134 NAMECALL                         R0 R0 K1 ["report"]
-      136 CALL                             R0 5 0
-      137 GETUPVAL                         R0 2
-      138 LOADK                            R2 K23 ["autoSetupAssetsGenerated"]
-      139 GETUPVAL                         R3 16
-      140 GETUPVAL                         R4 11
-      141 CALL                             R3 1 1
-      142 GETUPVAL                         R4 17
-      143 GETUPVAL                         R5 9
-      144 CALL                             R4 1 1
-      145 GETUPVAL                         R6 18
-      146 CALL                             R6 0 1
-      147 JUMPIFNOT                        R6 ; [+4]
-      148 GETUPVAL                         R5 19
-      149 GETTABLEKS                       R5 R5 K24 ["current"]
-      151 JUMP                             ; [+1]
-      152 LOADNIL                          R5
-      153 NAMECALL                         R0 R0 K1 ["report"]
-      155 CALL                             R0 5 0
-      156 RETURN                           R0 0
+      102 GETTABLEKS                       R0 R0 K13 ["insertBodyAsync"]
+      104 GETUPVAL                         R1 7
+      105 GETUPVAL                         R2 8
+      106 GETUPVAL                         R3 9
+      107 GETUPVAL                         R4 10
+      108 GETUPVAL                         R5 11
+      109 GETUPVAL                         R6 12
+      110 GETUPVAL                         R7 13
+      111 CALL                             R0 7 0
+      112 GETUPVAL                         R0 14
+      113 LOADNIL                          R1
+      114 CALL                             R0 1 0
+      115 GETUPVAL                         R0 2
+      116 LOADK                            R2 K15 ["autoSetupFinish"]
+      117 GETIMPORT                        R4 K18 [os.clock]
+      119 CALL                             R4 0 1
+      120 GETUPVAL                         R5 15
+      121 SUB                              R3 R4 R5
+      122 GETUPVAL                         R4 11
+      123 GETUPVAL                         R5 12
+      124 NAMECALL                         R0 R0 K1 ["report"]
+      126 CALL                             R0 5 0
+      127 GETUPVAL                         R0 2
+      128 LOADK                            R2 K19 ["autoSetupAssetsGenerated"]
+      129 GETUPVAL                         R3 16
+      130 GETUPVAL                         R4 11
+      131 CALL                             R3 1 1
+      132 GETUPVAL                         R4 17
+      133 GETUPVAL                         R5 9
+      134 CALL                             R4 1 1
+      135 GETUPVAL                         R6 18
+      136 CALL                             R6 0 1
+      137 JUMPIFNOT                        R6 ; [+4]
+      138 GETUPVAL                         R5 19
+      139 GETTABLEKS                       R5 R5 K20 ["current"]
+      141 JUMP                             ; [+1]
+      142 LOADNIL                          R5
+      143 NAMECALL                         R0 R0 K1 ["report"]
+      145 CALL                             R0 5 0
+      146 RETURN                           R0 0
 
 PROTO_16:
         0 GETUPVAL                         R1 0
@@ -649,104 +643,109 @@ PROTO_17:
       101 GETUPVAL                         R10 11
       102 GETTABLEKS                       R10 R10 K12 ["current"]
       104 GETTABLE                         R9 R10 R8
-      105 JUMPIFEQKNIL                     R9 ; [+34]
+      105 JUMPIFEQKNIL                     R9 ; [+40]
       107 GETTABLEKS                       R10 R9 K36 ["PrimaryPart"]
-      109 JUMPIFNOTEQKNIL                  R10 ; [+5]
+      109 JUMPIFNOTEQKNIL                  R10 ; [+11]
       111 GETUPVAL                         R10 9
       112 CALL                             R10 0 1
-      113 JUMPIFNOT                        R10 ; [+26]
-      114 JUMPIFNOT                        R7 ; [+25]
-      115 GETUPVAL                         R13 12
-      116 GETTABLEKS                       R13 R13 K37 ["ATTRIBUTE_AUTO_SETUP_INPUT_ASSET"]
-      118 NAMECALL                         R11 R9 K38 ["GetAttribute"]
-      120 CALL                             R11 2 1
-      121 ORK                              R10 R11 K10 [""]
-      122 GETIMPORT                        R11 K41 [task.spawn]
-      124 NEWCLOSURE                       R12 P0
-      125 CAPTURE                          UPVAL U13
-      126 CAPTURE                          UPVAL U9
-      127 CAPTURE                          UPVAL U6
-      128 CAPTURE                          UPVAL U14
-      129 CAPTURE                          UPVAL U15
-      130 CAPTURE                          VAL R9
-      131 CAPTURE                          VAL R0
-      132 CAPTURE                          VAL R10
-      133 CAPTURE                          VAL R6
-      134 CAPTURE                          VAL R1
-      135 CAPTURE                          UPVAL U10
-      136 CAPTURE                          UPVAL U16
-      137 CALL                             R11 1 0
-      138 CLOSEUPVALS                      R8
-      139 RETURN                           R0 0
-      140 GETUPVAL                         R10 17
-      141 LOADK                            R12 K42 ["autoSetupRequested"]
-      142 JUMPIFEQKNIL                     R1 ; [+6]
-      144 GETTABLEKS                       R13 R1 K43 ["info"]
-      146 GETTABLEKS                       R13 R13 K44 ["assetClassification"]
-      148 JUMP                             ; [+1]
-      149 LOADNIL                          R13
-      150 MOVE                             R14 R2
-      151 MOVE                             R15 R6
-      152 NAMECALL                         R10 R10 K45 ["report"]
-      154 CALL                             R10 5 0
-      155 GETUPVAL                         R10 17
-      156 LOADK                            R12 K46 ["autoSetupOptions"]
-      157 MOVE                             R13 R3
-      158 MOVE                             R14 R2
-      159 NAMECALL                         R10 R10 K45 ["report"]
-      161 CALL                             R10 4 0
-      162 LOADNIL                          R10
-      163 GETIMPORT                        R11 K41 [task.spawn]
-      165 NEWCLOSURE                       R12 P1
-      166 CAPTURE                          UPVAL U16
-      167 CAPTURE                          VAL R0
-      168 CAPTURE                          UPVAL U18
-      169 CAPTURE                          UPVAL U17
-      170 CAPTURE                          VAL R4
-      171 CAPTURE                          VAL R6
-      172 CAPTURE                          UPVAL U19
-      173 CAPTURE                          UPVAL U20
-      174 CAPTURE                          UPVAL U21
-      175 CAPTURE                          UPVAL U22
-      176 CAPTURE                          UPVAL U23
-      177 CAPTURE                          UPVAL U4
-      178 CAPTURE                          UPVAL U3
-      179 CAPTURE                          UPVAL U12
-      180 CAPTURE                          VAL R2
-      181 CAPTURE                          UPVAL U24
-      182 CAPTURE                          VAL R3
-      183 CAPTURE                          UPVAL U11
-      184 CAPTURE                          REF R8
-      185 CAPTURE                          UPVAL U9
-      186 CAPTURE                          VAL R7
-      187 CAPTURE                          UPVAL U13
-      188 CAPTURE                          UPVAL U6
-      189 CAPTURE                          UPVAL U14
-      190 CAPTURE                          UPVAL U15
-      191 CAPTURE                          VAL R1
-      192 CAPTURE                          UPVAL U10
-      193 CAPTURE                          UPVAL U25
-      194 CAPTURE                          UPVAL U26
-      195 CAPTURE                          UPVAL U27
-      196 CALL                             R11 1 1
-      197 MOVE                             R10 R11
-      198 GETUPVAL                         R11 21
-      199 DUPTABLE                         R12 K51 [{["timeStart"], ["assetId"] = "no model uploaded", ["modelHash"]}]
-      200 SETTABLEKS                       R4 R12 K47 ["timeStart"]
-      202 SETTABLEKS                       R6 R12 K50 ["modelHash"]
-      204 SETTABLEKS                       R12 R11 K12 ["current"]
-      206 GETUPVAL                         R11 1
-      207 MOVE                             R12 R10
-      208 CALL                             R11 1 0
-      209 GETUPVAL                         R11 16
-      210 GETTABLEKS                       R11 R11 K52 ["autoSetupClickedSignal"]
-      212 JUMPIFEQKNIL                     R11 ; [+7]
-      214 GETUPVAL                         R11 16
-      215 GETTABLEKS                       R11 R11 K52 ["autoSetupClickedSignal"]
-      217 NAMECALL                         R11 R11 K53 ["Fire"]
-      219 CALL                             R11 1 0
-      220 CLOSEUPVALS                      R8
-      221 RETURN                           R0 0
+      113 JUMPIFNOT                        R10 ; [+32]
+      114 JUMPIF                           R7 ; [+6]
+      115 GETUPVAL                         R10 6
+      116 GETTABLEKS                       R10 R10 K37 ["isModularAutoSetup"]
+      118 MOVE                             R11 R1
+      119 CALL                             R10 1 1
+      120 JUMPIFNOT                        R10 ; [+25]
+      121 GETUPVAL                         R13 12
+      122 GETTABLEKS                       R13 R13 K38 ["ATTRIBUTE_AUTO_SETUP_INPUT_ASSET"]
+      124 NAMECALL                         R11 R9 K39 ["GetAttribute"]
+      126 CALL                             R11 2 1
+      127 ORK                              R10 R11 K10 [""]
+      128 GETIMPORT                        R11 K42 [task.spawn]
+      130 NEWCLOSURE                       R12 P0
+      131 CAPTURE                          UPVAL U13
+      132 CAPTURE                          UPVAL U9
+      133 CAPTURE                          UPVAL U6
+      134 CAPTURE                          UPVAL U14
+      135 CAPTURE                          UPVAL U15
+      136 CAPTURE                          VAL R9
+      137 CAPTURE                          VAL R0
+      138 CAPTURE                          VAL R10
+      139 CAPTURE                          VAL R6
+      140 CAPTURE                          VAL R1
+      141 CAPTURE                          UPVAL U10
+      142 CAPTURE                          UPVAL U16
+      143 CALL                             R11 1 0
+      144 CLOSEUPVALS                      R8
+      145 RETURN                           R0 0
+      146 GETUPVAL                         R10 17
+      147 LOADK                            R12 K43 ["autoSetupRequested"]
+      148 JUMPIFEQKNIL                     R1 ; [+6]
+      150 GETTABLEKS                       R13 R1 K44 ["info"]
+      152 GETTABLEKS                       R13 R13 K45 ["assetClassification"]
+      154 JUMP                             ; [+1]
+      155 LOADNIL                          R13
+      156 MOVE                             R14 R2
+      157 MOVE                             R15 R6
+      158 NAMECALL                         R10 R10 K46 ["report"]
+      160 CALL                             R10 5 0
+      161 GETUPVAL                         R10 17
+      162 LOADK                            R12 K47 ["autoSetupOptions"]
+      163 MOVE                             R13 R3
+      164 MOVE                             R14 R2
+      165 NAMECALL                         R10 R10 K46 ["report"]
+      167 CALL                             R10 4 0
+      168 LOADNIL                          R10
+      169 GETIMPORT                        R11 K42 [task.spawn]
+      171 NEWCLOSURE                       R12 P1
+      172 CAPTURE                          UPVAL U16
+      173 CAPTURE                          VAL R0
+      174 CAPTURE                          UPVAL U18
+      175 CAPTURE                          UPVAL U17
+      176 CAPTURE                          VAL R4
+      177 CAPTURE                          VAL R6
+      178 CAPTURE                          UPVAL U19
+      179 CAPTURE                          UPVAL U20
+      180 CAPTURE                          UPVAL U21
+      181 CAPTURE                          UPVAL U22
+      182 CAPTURE                          UPVAL U23
+      183 CAPTURE                          UPVAL U4
+      184 CAPTURE                          UPVAL U3
+      185 CAPTURE                          UPVAL U12
+      186 CAPTURE                          VAL R2
+      187 CAPTURE                          UPVAL U24
+      188 CAPTURE                          VAL R3
+      189 CAPTURE                          UPVAL U11
+      190 CAPTURE                          REF R8
+      191 CAPTURE                          UPVAL U9
+      192 CAPTURE                          VAL R7
+      193 CAPTURE                          UPVAL U13
+      194 CAPTURE                          UPVAL U6
+      195 CAPTURE                          UPVAL U14
+      196 CAPTURE                          UPVAL U15
+      197 CAPTURE                          VAL R1
+      198 CAPTURE                          UPVAL U10
+      199 CAPTURE                          UPVAL U25
+      200 CAPTURE                          UPVAL U26
+      201 CAPTURE                          UPVAL U27
+      202 CALL                             R11 1 1
+      203 MOVE                             R10 R11
+      204 GETUPVAL                         R11 21
+      205 DUPTABLE                         R12 K52 [{["timeStart"], ["assetId"] = "no model uploaded", ["modelHash"]}]
+      206 SETTABLEKS                       R4 R12 K48 ["timeStart"]
+      208 SETTABLEKS                       R6 R12 K51 ["modelHash"]
+      210 SETTABLEKS                       R12 R11 K12 ["current"]
+      212 GETUPVAL                         R11 1
+      213 MOVE                             R12 R10
+      214 CALL                             R11 1 0
+      215 GETUPVAL                         R11 16
+      216 GETTABLEKS                       R11 R11 K53 ["autoSetupClickedSignal"]
+      218 JUMPIFEQKNIL                     R11 ; [+7]
+      220 GETUPVAL                         R11 16
+      221 GETTABLEKS                       R11 R11 K53 ["autoSetupClickedSignal"]
+      223 NAMECALL                         R11 R11 K54 ["Fire"]
+      225 CALL                             R11 1 0
+      226 CLOSEUPVALS                      R8
+      227 RETURN                           R0 0
 
 PROTO_18:
         0 GETUPVAL                         R0 0

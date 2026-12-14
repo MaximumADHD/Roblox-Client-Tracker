@@ -292,6 +292,67 @@ PROTO_11:
        39 CALL                             R2 1 0
        40 RETURN                           R1 1
 
+PROTO_12:
+        0 GETUPVAL                         R0 0
+        1 NEWTABLE                         R2 0 3
+        3 LOADK                            R3 K0 ["png"]
+        4 LOADK                            R4 K1 ["jpg"]
+        5 LOADK                            R5 K2 ["jpeg"]
+        6 SETLIST                          R2 R3 3 [1]
+        8 NAMECALL                         R0 R0 K3 ["PromptImportFileAsync"]
+       10 CALL                             R0 2 1
+       11 JUMPIFNOTEQKNIL                  R0 ; [+3]
+       13 LOADNIL                          R1
+       14 RETURN                           R1 1
+       15 LOADK                            R4 K4 ["File"]
+       16 NAMECALL                         R2 R0 K5 ["IsA"]
+       18 CALL                             R2 2 1
+       19 FASTCALL2K                       ASSERT R2 K6 ; [+4]
+       21 LOADK                            R3 K6 ["PromptImportFileAsync gave non-file"]
+       22 GETIMPORT                        R1 K8 [assert]
+       24 CALL                             R1 2 0
+       25 GETIMPORT                        R1 K11 [Content.fromUri]
+       27 NAMECALL                         R2 R0 K12 ["GetTemporaryId"]
+       29 CALL                             R2 1 -1
+       30 CALL                             R1 -1 -1
+       31 RETURN                           R1 -1
+
+PROTO_13:
+        0 GETUPVAL                         R1 0
+        1 NAMECALL                         R1 R1 K0 ["GetUserId"]
+        3 CALL                             R1 1 1
+        4 GETUPVAL                         R2 1
+        5 MOVE                             R4 R0
+        6 NAMECALL                         R2 R2 K1 ["CreateEditableImageAsync"]
+        8 CALL                             R2 2 1
+        9 GETUPVAL                         R3 1
+       10 MOVE                             R5 R2
+       11 GETIMPORT                        R6 K5 [Enum.AssetType.Image]
+       13 DUPTABLE                         R7 K11 [{["Name"], ["Description"] = "Reference image for avatar creation", ["CreatorId"], ["CreatorType"]}]
+       14 LOADK                            R8 K12 ["AvatarCreationReferenceImage_%*_%*"]
+       15 MOVE                             R10 R1
+       16 GETIMPORT                        R11 K15 [os.time]
+       18 CALL                             R11 0 1
+       19 NAMECALL                         R8 R8 K16 ["format"]
+       21 CALL                             R8 3 1
+       22 SETTABLEKS                       R8 R7 K6 ["Name"]
+       24 SETTABLEKS                       R1 R7 K9 ["CreatorId"]
+       26 GETIMPORT                        R8 K19 [Enum.AssetCreatorType.User]
+       28 SETTABLEKS                       R8 R7 K10 ["CreatorType"]
+       30 NAMECALL                         R3 R3 K20 ["CreateAssetAsync"]
+       32 CALL                             R3 4 2
+       33 NAMECALL                         R5 R2 K21 ["Destroy"]
+       35 CALL                             R5 1 0
+       36 GETIMPORT                        R5 K24 [Enum.CreateAssetResult.Success]
+       38 JUMPIFEQ                         R3 R5 ; [+9]
+       40 GETIMPORT                        R5 K26 [error]
+       42 LOADK                            R6 K27 ["Reference image upload failed: %*"]
+       43 MOVE                             R8 R3
+       44 NAMECALL                         R6 R6 K16 ["format"]
+       46 CALL                             R6 2 1
+       47 CALL                             R5 1 0
+       48 RETURN                           R4 1
+
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [game]
@@ -306,72 +367,83 @@ MAIN:
        15 LOADK                            R4 K5 ["Players"]
        16 NAMECALL                         R2 R2 K3 ["GetService"]
        18 CALL                             R2 2 1
-       19 GETIMPORT                        R3 K7 [script]
-       21 LOADK                            R5 K8 ["AvatarCompatibilityPreviewer"]
-       22 NAMECALL                         R3 R3 K9 ["FindFirstAncestor"]
+       19 GETIMPORT                        R3 K1 [game]
+       21 LOADK                            R5 K6 ["StudioService"]
+       22 NAMECALL                         R3 R3 K3 ["GetService"]
        24 CALL                             R3 2 1
-       25 GETIMPORT                        R4 K11 [require]
-       27 GETTABLEKS                       R5 R3 K12 ["Packages"]
-       29 GETTABLEKS                       R5 R5 K13 ["Dash"]
-       31 CALL                             R4 1 1
-       32 GETIMPORT                        R5 K11 [require]
-       34 GETTABLEKS                       R6 R3 K12 ["Packages"]
-       36 GETTABLEKS                       R6 R6 K14 ["React"]
-       38 CALL                             R5 1 1
-       39 GETIMPORT                        R6 K11 [require]
-       41 GETTABLEKS                       R7 R3 K15 ["Src"]
-       43 GETTABLEKS                       R7 R7 K16 ["Util"]
-       45 GETTABLEKS                       R7 R7 K17 ["AutoSetupUtils"]
-       47 CALL                             R6 1 1
-       48 GETIMPORT                        R7 K11 [require]
-       50 GETTABLEKS                       R8 R3 K15 ["Src"]
-       52 GETTABLEKS                       R8 R8 K18 ["Types"]
-       54 CALL                             R7 1 1
-       55 GETIMPORT                        R8 K11 [require]
-       57 GETTABLEKS                       R9 R3 K15 ["Src"]
-       59 GETTABLEKS                       R9 R9 K19 ["Flags"]
-       61 GETTABLEKS                       R9 R9 K20 ["getFFlagDebugAvatarPreviewerJobIdToConsole"]
-       63 CALL                             R8 1 1
-       64 GETIMPORT                        R9 K11 [require]
-       66 GETTABLEKS                       R10 R3 K15 ["Src"]
-       68 GETTABLEKS                       R10 R10 K19 ["Flags"]
-       70 GETTABLEKS                       R10 R10 K21 ["getFFlagDebugAvatarPreviewerMockAvatarCreation"]
-       72 CALL                             R9 1 1
-       73 DUPCLOSURE                       R10 K22 [PROTO_1]
-       74 CAPTURE                          VAL R9
-       75 CAPTURE                          VAL R8
-       76 CAPTURE                          VAL R1
-       77 DUPCLOSURE                       R11 K23 [PROTO_2]
-       78 CAPTURE                          VAL R0
-       79 DUPCLOSURE                       R12 K24 [PROTO_3]
-       80 CAPTURE                          VAL R9
-       81 CAPTURE                          VAL R11
+       25 GETIMPORT                        R4 K8 [script]
+       27 LOADK                            R6 K9 ["AvatarCompatibilityPreviewer"]
+       28 NAMECALL                         R4 R4 K10 ["FindFirstAncestor"]
+       30 CALL                             R4 2 1
+       31 GETIMPORT                        R5 K12 [require]
+       33 GETTABLEKS                       R6 R4 K13 ["Packages"]
+       35 GETTABLEKS                       R6 R6 K14 ["Dash"]
+       37 CALL                             R5 1 1
+       38 GETIMPORT                        R6 K12 [require]
+       40 GETTABLEKS                       R7 R4 K13 ["Packages"]
+       42 GETTABLEKS                       R7 R7 K15 ["React"]
+       44 CALL                             R6 1 1
+       45 GETIMPORT                        R7 K12 [require]
+       47 GETTABLEKS                       R8 R4 K16 ["Src"]
+       49 GETTABLEKS                       R8 R8 K17 ["Util"]
+       51 GETTABLEKS                       R8 R8 K18 ["AutoSetupUtils"]
+       53 CALL                             R7 1 1
+       54 GETIMPORT                        R8 K12 [require]
+       56 GETTABLEKS                       R9 R4 K16 ["Src"]
+       58 GETTABLEKS                       R9 R9 K19 ["Types"]
+       60 CALL                             R8 1 1
+       61 GETIMPORT                        R9 K12 [require]
+       63 GETTABLEKS                       R10 R4 K16 ["Src"]
+       65 GETTABLEKS                       R10 R10 K20 ["Flags"]
+       67 GETTABLEKS                       R10 R10 K21 ["getFFlagDebugAvatarPreviewerJobIdToConsole"]
+       69 CALL                             R9 1 1
+       70 GETIMPORT                        R10 K12 [require]
+       72 GETTABLEKS                       R11 R4 K16 ["Src"]
+       74 GETTABLEKS                       R11 R11 K20 ["Flags"]
+       76 GETTABLEKS                       R11 R11 K22 ["getFFlagDebugAvatarPreviewerMockAvatarCreation"]
+       78 CALL                             R10 1 1
+       79 DUPCLOSURE                       R11 K23 [PROTO_1]
+       80 CAPTURE                          VAL R10
+       81 CAPTURE                          VAL R9
        82 CAPTURE                          VAL R1
-       83 DUPCLOSURE                       R13 K25 [PROTO_6]
-       84 CAPTURE                          VAL R4
-       85 DUPCLOSURE                       R14 K26 [PROTO_8]
-       86 CAPTURE                          VAL R9
-       87 CAPTURE                          VAL R3
-       88 CAPTURE                          VAL R6
-       89 CAPTURE                          VAL R8
-       90 CAPTURE                          VAL R13
-       91 CAPTURE                          VAL R1
-       92 DUPCLOSURE                       R15 K27 [PROTO_9]
-       93 CAPTURE                          VAL R9
-       94 CAPTURE                          VAL R1
-       95 DUPCLOSURE                       R16 K28 [PROTO_10]
-       96 DUPCLOSURE                       R17 K29 [PROTO_11]
-       97 CAPTURE                          VAL R9
-       98 CAPTURE                          VAL R6
-       99 CAPTURE                          VAL R2
-      100 CAPTURE                          VAL R16
-      101 DUPTABLE                         R18 K35 [{"generate2DPreviewAsync", "load2DPreviewAsync", "generate3DAvatarAsync", "load3DAvatarAsync", "createGeneratedAvatarModelAsync"}]
-      102 SETTABLEKS                       R10 R18 K30 ["generate2DPreviewAsync"]
-      104 SETTABLEKS                       R12 R18 K31 ["load2DPreviewAsync"]
-      106 SETTABLEKS                       R14 R18 K32 ["generate3DAvatarAsync"]
-      108 SETTABLEKS                       R15 R18 K33 ["load3DAvatarAsync"]
-      110 SETTABLEKS                       R17 R18 K34 ["createGeneratedAvatarModelAsync"]
-      112 GETTABLEKS                       R19 R5 K36 ["createContext"]
-      114 MOVE                             R20 R18
-      115 CALL                             R19 1 1
-      116 RETURN                           R19 1
+       83 DUPCLOSURE                       R12 K24 [PROTO_2]
+       84 CAPTURE                          VAL R0
+       85 DUPCLOSURE                       R13 K25 [PROTO_3]
+       86 CAPTURE                          VAL R10
+       87 CAPTURE                          VAL R12
+       88 CAPTURE                          VAL R1
+       89 DUPCLOSURE                       R14 K26 [PROTO_6]
+       90 CAPTURE                          VAL R5
+       91 DUPCLOSURE                       R15 K27 [PROTO_8]
+       92 CAPTURE                          VAL R10
+       93 CAPTURE                          VAL R4
+       94 CAPTURE                          VAL R7
+       95 CAPTURE                          VAL R9
+       96 CAPTURE                          VAL R14
+       97 CAPTURE                          VAL R1
+       98 DUPCLOSURE                       R16 K28 [PROTO_9]
+       99 CAPTURE                          VAL R10
+      100 CAPTURE                          VAL R1
+      101 DUPCLOSURE                       R17 K29 [PROTO_10]
+      102 DUPCLOSURE                       R18 K30 [PROTO_11]
+      103 CAPTURE                          VAL R10
+      104 CAPTURE                          VAL R7
+      105 CAPTURE                          VAL R2
+      106 CAPTURE                          VAL R17
+      107 DUPCLOSURE                       R19 K31 [PROTO_12]
+      108 CAPTURE                          VAL R3
+      109 DUPCLOSURE                       R20 K32 [PROTO_13]
+      110 CAPTURE                          VAL R3
+      111 CAPTURE                          VAL R0
+      112 DUPTABLE                         R21 K40 [{"generate2DPreviewAsync", "load2DPreviewAsync", "generate3DAvatarAsync", "load3DAvatarAsync", "createGeneratedAvatarModelAsync", "pickReferenceImageAsync", "uploadReferenceImageAsync"}]
+      113 SETTABLEKS                       R11 R21 K33 ["generate2DPreviewAsync"]
+      115 SETTABLEKS                       R13 R21 K34 ["load2DPreviewAsync"]
+      117 SETTABLEKS                       R15 R21 K35 ["generate3DAvatarAsync"]
+      119 SETTABLEKS                       R16 R21 K36 ["load3DAvatarAsync"]
+      121 SETTABLEKS                       R18 R21 K37 ["createGeneratedAvatarModelAsync"]
+      123 SETTABLEKS                       R19 R21 K38 ["pickReferenceImageAsync"]
+      125 SETTABLEKS                       R20 R21 K39 ["uploadReferenceImageAsync"]
+      127 GETTABLEKS                       R22 R6 K41 ["createContext"]
+      129 MOVE                             R23 R21
+      130 CALL                             R22 1 1
+      131 RETURN                           R22 1

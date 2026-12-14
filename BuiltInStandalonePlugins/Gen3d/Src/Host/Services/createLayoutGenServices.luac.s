@@ -113,34 +113,36 @@ PROTO_9:
         1 CAPTURE                          VAL R0
         2 DUPTABLE                         R2 K6 [{"sceneGeneration", "http", "executeLuau", "applyScriptSourceDirectly", "capabilities", "eventLogger"}]
         3 GETUPVAL                         R3 0
-        4 CALL                             R3 0 1
-        5 SETTABLEKS                       R3 R2 K0 ["sceneGeneration"]
-        7 DUPTABLE                         R3 K8 [{"requestAsync"}]
-        8 GETUPVAL                         R4 1
-        9 SETTABLEKS                       R4 R3 K7 ["requestAsync"]
-       11 SETTABLEKS                       R3 R2 K1 ["http"]
-       13 DUPTABLE                         R3 K11 [{"loadCode", "stopCode"}]
-       14 NEWCLOSURE                       R4 P1
-       15 CAPTURE                          VAL R0
-       16 CAPTURE                          UPVAL U2
-       17 SETTABLEKS                       R4 R3 K9 ["loadCode"]
-       19 NEWCLOSURE                       R4 P2
-       20 CAPTURE                          VAL R0
-       21 SETTABLEKS                       R4 R3 K10 ["stopCode"]
-       23 SETTABLEKS                       R3 R2 K2 ["executeLuau"]
-       25 DUPCLOSURE                       R3 K12 [PROTO_8]
-       26 CAPTURE                          UPVAL U3
-       27 SETTABLEKS                       R3 R2 K3 ["applyScriptSourceDirectly"]
-       29 DUPTABLE                         R3 K14 [{"debugLog"}]
-       30 GETUPVAL                         R4 2
-       31 GETTABLEKS                       R4 R4 K15 ["getFFlagDebugLogAssistantUI"]
-       33 CALL                             R4 0 1
-       34 SETTABLEKS                       R4 R3 K13 ["debugLog"]
-       36 SETTABLEKS                       R3 R2 K4 ["capabilities"]
-       38 GETUPVAL                         R3 4
-       39 CALL                             R3 0 1
-       40 SETTABLEKS                       R3 R2 K5 ["eventLogger"]
-       42 RETURN                           R2 1
+        4 GETUPVAL                         R4 1
+        5 CALL                             R4 0 -1
+        6 CALL                             R3 -1 1
+        7 SETTABLEKS                       R3 R2 K0 ["sceneGeneration"]
+        9 DUPTABLE                         R3 K8 [{"requestAsync"}]
+       10 GETUPVAL                         R4 2
+       11 SETTABLEKS                       R4 R3 K7 ["requestAsync"]
+       13 SETTABLEKS                       R3 R2 K1 ["http"]
+       15 DUPTABLE                         R3 K11 [{"loadCode", "stopCode"}]
+       16 NEWCLOSURE                       R4 P1
+       17 CAPTURE                          VAL R0
+       18 CAPTURE                          UPVAL U3
+       19 SETTABLEKS                       R4 R3 K9 ["loadCode"]
+       21 NEWCLOSURE                       R4 P2
+       22 CAPTURE                          VAL R0
+       23 SETTABLEKS                       R4 R3 K10 ["stopCode"]
+       25 SETTABLEKS                       R3 R2 K2 ["executeLuau"]
+       27 DUPCLOSURE                       R3 K12 [PROTO_8]
+       28 CAPTURE                          UPVAL U4
+       29 SETTABLEKS                       R3 R2 K3 ["applyScriptSourceDirectly"]
+       31 DUPTABLE                         R3 K14 [{"debugLog"}]
+       32 GETUPVAL                         R4 3
+       33 GETTABLEKS                       R4 R4 K15 ["getFFlagDebugLogAssistantUI"]
+       35 CALL                             R4 0 1
+       36 SETTABLEKS                       R4 R3 K13 ["debugLog"]
+       38 SETTABLEKS                       R3 R2 K4 ["capabilities"]
+       40 GETUPVAL                         R3 5
+       41 CALL                             R3 0 1
+       42 SETTABLEKS                       R3 R2 K5 ["eventLogger"]
+       44 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -181,13 +183,20 @@ MAIN:
        59 GETTABLEKS                       R8 R8 K20 ["Common"]
        61 GETTABLEKS                       R8 R8 K21 ["defineLuaFlags"]
        63 CALL                             R7 1 1
-       64 DUPCLOSURE                       R8 K22 [PROTO_2]
-       65 CAPTURE                          VAL R0
-       66 CAPTURE                          VAL R4
-       67 DUPCLOSURE                       R9 K23 [PROTO_9]
-       68 CAPTURE                          VAL R6
-       69 CAPTURE                          VAL R8
-       70 CAPTURE                          VAL R7
-       71 CAPTURE                          VAL R1
-       72 CAPTURE                          VAL R5
-       73 RETURN                           R9 1
+       64 GETIMPORT                        R8 K10 [require]
+       66 GETTABLEKS                       R9 R2 K14 ["Src"]
+       68 GETTABLEKS                       R9 R9 K15 ["Host"]
+       70 GETTABLEKS                       R9 R9 K16 ["Services"]
+       72 GETTABLEKS                       R9 R9 K22 ["withSceneAssetUpload"]
+       74 CALL                             R8 1 1
+       75 DUPCLOSURE                       R9 K23 [PROTO_2]
+       76 CAPTURE                          VAL R0
+       77 CAPTURE                          VAL R4
+       78 DUPCLOSURE                       R10 K24 [PROTO_9]
+       79 CAPTURE                          VAL R8
+       80 CAPTURE                          VAL R6
+       81 CAPTURE                          VAL R9
+       82 CAPTURE                          VAL R7
+       83 CAPTURE                          VAL R1
+       84 CAPTURE                          VAL R5
+       85 RETURN                           R10 1

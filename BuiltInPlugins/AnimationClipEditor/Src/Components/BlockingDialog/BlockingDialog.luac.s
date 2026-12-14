@@ -22,7 +22,14 @@ PROTO_0:
        29 SETTABLEKS                       R4 R3 K8 ["translationResourceTable"]
        31 CALL                             R2 1 1
        32 SETTABLEKS                       R2 R0 K11 ["localization"]
-       34 RETURN                           R0 0
+       34 GETUPVAL                         R3 5
+       35 CALL                             R3 0 1
+       36 JUMPIFNOT                        R3 ; [+3]
+       37 GETTABLEKS                       R2 R1 K12 ["design"]
+       39 JUMP                             ; [+1]
+       40 LOADNIL                          R2
+       41 SETTABLEKS                       R2 R0 K12 ["design"]
+       43 RETURN                           R0 0
 
 PROTO_1:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -76,22 +83,84 @@ PROTO_1:
        78 SETTABLEKS                       R9 R8 K34 ["Text"]
        80 SETLIST                          R7 R8 1 [1]
        82 SETTABLEKS                       R7 R6 K31 ["Buttons"]
-       84 GETUPVAL                         R7 3
-       85 GETTABLEKS                       R7 R7 K40 ["createElement"]
-       87 GETUPVAL                         R8 4
-       88 DUPTABLE                         R9 K41 [{"theme", "plugin", "localization"}]
-       89 SETTABLEKS                       R2 R9 K1 ["theme"]
-       91 SETTABLEKS                       R4 R9 K3 ["plugin"]
-       93 SETTABLEKS                       R3 R9 K2 ["localization"]
-       95 DUPTABLE                         R10 K42 [{"Dialog"}]
-       96 GETUPVAL                         R11 3
-       97 GETTABLEKS                       R11 R11 K40 ["createElement"]
-       99 GETUPVAL                         R12 5
-      100 MOVE                             R13 R6
-      101 CALL                             R11 2 1
-      102 SETTABLEKS                       R11 R10 K38 ["Dialog"]
-      104 CALL                             R7 3 -1
-      105 RETURN                           R7 -1
+       84 LOADNIL                          R7
+       85 GETUPVAL                         R8 3
+       86 CALL                             R8 0 1
+       87 JUMPIFNOT                        R8 ; [+79]
+       88 GETTABLEKS                       R8 R1 K40 ["DialogUri"]
+       90 JUMPIF                           R8 ; [+1]
+       91 GETUPVAL                         R8 4
+       92 GETUPVAL                         R9 5
+       93 MOVE                             R10 R8
+       94 GETTABLEKS                       R11 R6 K31 ["Buttons"]
+       96 GETTABLEKS                       R12 R6 K18 ["OnButtonPressed"]
+       98 CALL                             R9 3 1
+       99 GETUPVAL                         R10 6
+      100 GETTABLEKS                       R10 R10 K41 ["createElement"]
+      102 GETUPVAL                         R11 7
+      103 GETUPVAL                         R12 0
+      104 GETTABLEKS                       R12 R12 K6 ["Dictionary"]
+      106 GETTABLEKS                       R12 R12 K7 ["join"]
+      108 MOVE                             R13 R9
+      109 DUPTABLE                         R14 K52 [{["uri"], ["type"] = "Default", ["title"] = , ["windowTitle"], ["modal"] = False, ["resizable"] = False, ["width"], ["escapeAction"]}]
+      110 SETTABLEKS                       R8 R14 K42 ["uri"]
+      112 GETTABLEKS                       R15 R6 K16 ["Title"]
+      114 SETTABLEKS                       R15 R14 K47 ["windowTitle"]
+      116 GETTABLEKS                       R16 R6 K30 ["MinContentSize"]
+      118 GETTABLEKS                       R16 R16 K23 ["X"]
+      120 ADDK                             R15 R16 K53 [40]
+      121 SETTABLEKS                       R15 R14 K50 ["width"]
+      123 DUPTABLE                         R15 K55 [{"uri", "onClose"}]
+      124 GETUPVAL                         R16 8
+      125 GETTABLEKS                       R16 R16 K56 ["child"]
+      127 MOVE                             R17 R8
+      128 LOADK                            R18 K57 ["Escape"]
+      129 CALL                             R16 2 1
+      130 SETTABLEKS                       R16 R15 K42 ["uri"]
+      132 GETTABLEKS                       R16 R6 K17 ["OnClose"]
+      134 SETTABLEKS                       R16 R15 K54 ["onClose"]
+      136 SETTABLEKS                       R15 R14 K51 ["escapeAction"]
+      138 CALL                             R12 2 1
+      139 DUPTABLE                         R13 K59 [{"Contents"}]
+      140 GETUPVAL                         R14 6
+      141 GETTABLEKS                       R14 R14 K41 ["createElement"]
+      143 LOADK                            R15 K60 ["Frame"]
+      144 DUPTABLE                         R16 K63 [{["BackgroundTransparency"] = 1, ["Size"]}]
+      145 GETIMPORT                        R17 K66 [UDim2.new]
+      147 LOADN                            R18 1
+      148 LOADN                            R19 0
+      149 LOADN                            R20 0
+      150 GETTABLEKS                       R21 R6 K30 ["MinContentSize"]
+      152 GETTABLEKS                       R21 R21 K22 ["Y"]
+      154 CALL                             R17 4 1
+      155 SETTABLEKS                       R17 R16 K29 ["Size"]
+      157 GETUPVAL                         R18 6
+      158 GETTABLEKS                       R18 R18 K67 ["Children"]
+      160 GETTABLE                         R17 R1 R18
+      161 CALL                             R14 3 1
+      162 SETTABLEKS                       R14 R13 K58 ["Contents"]
+      164 CALL                             R10 3 1
+      165 MOVE                             R7 R10
+      166 JUMP                             ; [+7]
+      167 GETUPVAL                         R8 6
+      168 GETTABLEKS                       R8 R8 K41 ["createElement"]
+      170 GETUPVAL                         R9 9
+      171 MOVE                             R10 R6
+      172 CALL                             R8 2 1
+      173 MOVE                             R7 R8
+      174 GETUPVAL                         R8 6
+      175 GETTABLEKS                       R8 R8 K41 ["createElement"]
+      177 GETUPVAL                         R9 10
+      178 DUPTABLE                         R10 K69 [{"theme", "plugin", "localization", "design"}]
+      179 SETTABLEKS                       R2 R10 K1 ["theme"]
+      181 SETTABLEKS                       R4 R10 K3 ["plugin"]
+      183 SETTABLEKS                       R3 R10 K2 ["localization"]
+      185 GETTABLEKS                       R11 R0 K68 ["design"]
+      187 SETTABLEKS                       R11 R10 K68 ["design"]
+      189 DUPTABLE                         R11 K70 [{"Dialog"}]
+      190 SETTABLEKS                       R7 R11 K38 ["Dialog"]
+      192 CALL                             R8 3 -1
+      193 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -118,45 +187,73 @@ MAIN:
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K8 [require]
        37 GETTABLEKS                       R6 R1 K9 ["Packages"]
-       39 GETTABLEKS                       R6 R6 K15 ["Framework"]
+       39 GETTABLEKS                       R6 R6 K15 ["StudioFoundation"]
        41 CALL                             R5 1 1
-       42 GETTABLEKS                       R6 R5 K16 ["UI"]
-       44 GETTABLEKS                       R7 R6 K17 ["StyledDialog"]
-       46 GETIMPORT                        R8 K8 [require]
-       48 GETTABLEKS                       R9 R1 K12 ["Src"]
-       50 GETTABLEKS                       R9 R9 K18 ["Context"]
-       52 GETTABLEKS                       R9 R9 K19 ["MainProvider"]
-       54 CALL                             R8 1 1
-       55 GETIMPORT                        R9 K8 [require]
-       57 GETTABLEKS                       R10 R1 K12 ["Src"]
-       59 GETTABLEKS                       R10 R10 K13 ["Util"]
-       61 GETTABLEKS                       R10 R10 K20 ["Theme"]
-       63 CALL                             R9 1 1
-       64 GETTABLEKS                       R10 R5 K21 ["ContextServices"]
-       66 GETTABLEKS                       R11 R10 K22 ["Localization"]
-       68 GETTABLEKS                       R12 R1 K12 ["Src"]
-       70 GETTABLEKS                       R12 R12 K23 ["Resources"]
-       72 GETTABLEKS                       R12 R12 K24 ["SourceStrings"]
-       74 GETTABLEKS                       R13 R1 K12 ["Src"]
-       76 GETTABLEKS                       R13 R13 K23 ["Resources"]
-       78 GETTABLEKS                       R13 R13 K25 ["LocalizedStrings"]
-       80 GETTABLEKS                       R14 R2 K26 ["PureComponent"]
-       82 LOADK                            R16 K27 ["BlockingDialog"]
-       83 NAMECALL                         R14 R14 K28 ["extend"]
-       85 CALL                             R14 2 1
-       86 DUPCLOSURE                       R15 K29 [PROTO_0]
-       87 CAPTURE                          VAL R9
-       88 CAPTURE                          VAL R11
-       89 CAPTURE                          VAL R4
-       90 CAPTURE                          VAL R12
-       91 CAPTURE                          VAL R13
-       92 SETTABLEKS                       R15 R14 K30 ["init"]
-       94 DUPCLOSURE                       R15 K31 [PROTO_1]
-       95 CAPTURE                          VAL R3
-       96 CAPTURE                          VAL R4
-       97 CAPTURE                          VAL R0
-       98 CAPTURE                          VAL R2
-       99 CAPTURE                          VAL R8
-      100 CAPTURE                          VAL R7
-      101 SETTABLEKS                       R15 R14 K32 ["render"]
-      103 RETURN                           R14 1
+       42 GETIMPORT                        R6 K8 [require]
+       44 GETTABLEKS                       R7 R1 K9 ["Packages"]
+       46 GETTABLEKS                       R7 R7 K16 ["Framework"]
+       48 CALL                             R6 1 1
+       49 GETTABLEKS                       R7 R6 K17 ["UI"]
+       51 GETTABLEKS                       R8 R7 K18 ["StyledDialog"]
+       53 GETTABLEKS                       R9 R5 K19 ["Components"]
+       55 GETTABLEKS                       R9 R9 K20 ["Dialog"]
+       57 GETTABLEKS                       R10 R5 K13 ["Util"]
+       59 GETTABLEKS                       R10 R10 K21 ["StudioUri"]
+       61 GETTABLEKS                       R11 R10 K22 ["fromWidget"]
+       63 LOADK                            R12 K5 ["AnimationClipEditor"]
+       64 LOADK                            R13 K23 ["BlockingDialog"]
+       65 CALL                             R11 2 1
+       66 GETIMPORT                        R12 K8 [require]
+       68 GETTABLEKS                       R13 R1 K12 ["Src"]
+       70 GETTABLEKS                       R13 R13 K24 ["Context"]
+       72 GETTABLEKS                       R13 R13 K25 ["MainProvider"]
+       74 CALL                             R12 1 1
+       75 GETIMPORT                        R13 K8 [require]
+       77 GETTABLEKS                       R14 R1 K12 ["Src"]
+       79 GETTABLEKS                       R14 R14 K13 ["Util"]
+       81 GETTABLEKS                       R14 R14 K26 ["getFoundationDialogActions"]
+       83 CALL                             R13 1 1
+       84 GETIMPORT                        R14 K8 [require]
+       86 GETTABLEKS                       R15 R1 K12 ["Src"]
+       88 GETTABLEKS                       R15 R15 K13 ["Util"]
+       90 GETTABLEKS                       R15 R15 K27 ["Theme"]
+       92 CALL                             R14 1 1
+       93 GETTABLEKS                       R15 R6 K28 ["ContextServices"]
+       95 GETTABLEKS                       R16 R15 K29 ["Localization"]
+       97 GETTABLEKS                       R17 R1 K12 ["Src"]
+       99 GETTABLEKS                       R17 R17 K30 ["Resources"]
+      101 GETTABLEKS                       R17 R17 K31 ["SourceStrings"]
+      103 GETTABLEKS                       R18 R1 K12 ["Src"]
+      105 GETTABLEKS                       R18 R18 K30 ["Resources"]
+      107 GETTABLEKS                       R18 R18 K32 ["LocalizedStrings"]
+      109 GETIMPORT                        R19 K8 [require]
+      111 GETTABLEKS                       R20 R1 K12 ["Src"]
+      113 GETTABLEKS                       R20 R20 K33 ["Flags"]
+      115 GETTABLEKS                       R20 R20 K34 ["getFFlagAnimationClipEditorMigrateStyledDialog"]
+      117 CALL                             R19 1 1
+      118 GETTABLEKS                       R20 R2 K35 ["PureComponent"]
+      120 LOADK                            R22 K23 ["BlockingDialog"]
+      121 NAMECALL                         R20 R20 K36 ["extend"]
+      123 CALL                             R20 2 1
+      124 DUPCLOSURE                       R21 K37 [PROTO_0]
+      125 CAPTURE                          VAL R14
+      126 CAPTURE                          VAL R16
+      127 CAPTURE                          VAL R4
+      128 CAPTURE                          VAL R17
+      129 CAPTURE                          VAL R18
+      130 CAPTURE                          VAL R19
+      131 SETTABLEKS                       R21 R20 K38 ["init"]
+      133 DUPCLOSURE                       R21 K39 [PROTO_1]
+      134 CAPTURE                          VAL R3
+      135 CAPTURE                          VAL R4
+      136 CAPTURE                          VAL R0
+      137 CAPTURE                          VAL R19
+      138 CAPTURE                          VAL R11
+      139 CAPTURE                          VAL R13
+      140 CAPTURE                          VAL R2
+      141 CAPTURE                          VAL R9
+      142 CAPTURE                          VAL R10
+      143 CAPTURE                          VAL R8
+      144 CAPTURE                          VAL R12
+      145 SETTABLEKS                       R21 R20 K40 ["render"]
+      147 RETURN                           R20 1

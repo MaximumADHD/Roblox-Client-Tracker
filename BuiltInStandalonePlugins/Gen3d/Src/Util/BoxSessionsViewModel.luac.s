@@ -1,17 +1,48 @@
 PROTO_0:
+        0 GETIMPORT                        R2 K2 [table.freeze]
+        2 NEWTABLE                         R3 0 2
+        4 GETIMPORT                        R4 K2 [table.freeze]
+        6 DUPTABLE                         R5 K6 [{"id", "icon", "tooltip"}]
+        7 GETUPVAL                         R6 0
+        8 GETTABLEKS                       R6 R6 K7 ["Revert"]
+       10 SETTABLEKS                       R6 R5 K3 ["id"]
+       12 GETUPVAL                         R6 1
+       13 GETTABLEKS                       R6 R6 K8 ["Enums"]
+       15 GETTABLEKS                       R6 R6 K9 ["IconName"]
+       17 GETTABLEKS                       R6 R6 K10 ["ArrowCurlToLeft"]
+       19 SETTABLEKS                       R6 R5 K4 ["icon"]
+       21 SETTABLEKS                       R0 R5 K5 ["tooltip"]
+       23 CALL                             R4 1 1
+       24 GETIMPORT                        R5 K2 [table.freeze]
+       26 DUPTABLE                         R6 K6 [{"id", "icon", "tooltip"}]
+       27 GETUPVAL                         R7 0
+       28 GETTABLEKS                       R7 R7 K11 ["Accept"]
+       30 SETTABLEKS                       R7 R6 K3 ["id"]
+       32 GETUPVAL                         R7 1
+       33 GETTABLEKS                       R7 R7 K8 ["Enums"]
+       35 GETTABLEKS                       R7 R7 K9 ["IconName"]
+       37 GETTABLEKS                       R7 R7 K12 ["CheckLarge"]
+       39 SETTABLEKS                       R7 R6 K4 ["icon"]
+       41 SETTABLEKS                       R1 R6 K5 ["tooltip"]
+       43 CALL                             R5 1 -1
+       44 SETLIST                          R3 R4 -1 [1]
+       46 CALL                             R2 1 -1
+       47 RETURN                           R2 -1
+
+PROTO_1:
         0 GETUPVAL                         R4 0
         1 MOVE                             R5 R1
         2 NAMECALL                         R2 R0 K0 ["SetItem"]
         4 CALL                             R2 3 0
         5 RETURN                           R0 0
 
-PROTO_1:
+PROTO_2:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["Disconnect"]
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_2:
+PROTO_3:
         0 GETUPVAL                         R4 0
         1 NAMECALL                         R2 R0 K0 ["GetItem"]
         3 CALL                             R2 2 1
@@ -27,20 +58,20 @@ PROTO_2:
        15 CAPTURE                          VAL R3
        16 RETURN                           R4 1
 
-PROTO_3:
+PROTO_4:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          VAL R0
         2 NEWCLOSURE                       R2 P1
         3 CAPTURE                          VAL R0
         4 RETURN                           R1 2
 
-PROTO_4:
+PROTO_5:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["Disconnect"]
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_5:
+PROTO_6:
         0 GETUPVAL                         R6 0
         1 MOVE                             R7 R1
         2 CONCAT                           R5 R6 R7
@@ -51,7 +82,7 @@ PROTO_5:
         8 CAPTURE                          VAL R3
         9 RETURN                           R4 1
 
-PROTO_6:
+PROTO_7:
         0 PREPVARARGS                      2
         1 GETUPVAL                         R5 0
         2 MOVE                             R6 R1
@@ -61,14 +92,14 @@ PROTO_6:
         7 CALL                             R2 -1 0
         8 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          VAL R0
         2 NEWCLOSURE                       R2 P1
         3 CAPTURE                          VAL R0
         4 RETURN                           R1 2
 
-PROTO_8:
+PROTO_9:
         0 LOADK                            R3 K0 ["Gen3d%*BoxSessions"]
         1 MOVE                             R5 R0
         2 NAMECALL                         R3 R3 K1 ["format"]
@@ -124,7 +155,7 @@ PROTO_8:
        65 SETTABLEKS                       R10 R9 K6 ["Edit"]
        67 RETURN                           R9 1
 
-PROTO_9:
+PROTO_10:
         0 JUMPIFNOTEQKNIL                  R1 ; [+3]
         2 LOADNIL                          R2
         3 RETURN                           R2 1
@@ -153,40 +184,21 @@ MAIN:
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
        18 GETTABLEKS                       R3 R3 K8 ["LoadingSkeleton3D"]
        20 CALL                             R2 1 1
-       21 DUPTABLE                         R3 K15 [{["Focus"] = "focus", ["Close"] = "close", ["Action"] = "action"}]
-       22 DUPTABLE                         R4 K20 [{["Spawn"] = "spawn", ["Remove"] = "remove"}]
-       23 DUPTABLE                         R5 K25 [{["Revert"] = "revert", ["Accept"] = "accept"}]
-       24 GETIMPORT                        R6 K28 [table.freeze]
-       26 NEWTABLE                         R7 0 2
-       28 GETIMPORT                        R8 K28 [table.freeze]
-       30 DUPTABLE                         R9 K33 [{["id"], ["icon"], ["tooltip"] = "Undo"}]
-       31 GETTABLEKS                       R10 R5 K21 ["Revert"]
-       33 SETTABLEKS                       R10 R9 K29 ["id"]
-       35 GETTABLEKS                       R10 R1 K34 ["Enums"]
-       37 GETTABLEKS                       R10 R10 K35 ["IconName"]
-       39 GETTABLEKS                       R10 R10 K36 ["ArrowCurlToLeft"]
-       41 SETTABLEKS                       R10 R9 K30 ["icon"]
-       43 CALL                             R8 1 1
-       44 GETIMPORT                        R9 K28 [table.freeze]
-       46 DUPTABLE                         R10 K38 [{["id"], ["icon"], ["tooltip"] = "Keep"}]
-       47 GETTABLEKS                       R11 R5 K23 ["Accept"]
-       49 SETTABLEKS                       R11 R10 K29 ["id"]
-       51 GETTABLEKS                       R11 R1 K34 ["Enums"]
-       53 GETTABLEKS                       R11 R11 K35 ["IconName"]
-       55 GETTABLEKS                       R11 R11 K39 ["Check"]
-       57 SETTABLEKS                       R11 R10 K30 ["icon"]
-       59 CALL                             R9 1 -1
-       60 SETLIST                          R7 R8 -1 [1]
-       62 CALL                             R6 1 1
-       63 DUPCLOSURE                       R7 K40 [PROTO_3]
-       64 DUPCLOSURE                       R8 K41 [PROTO_7]
-       65 DUPCLOSURE                       R9 K42 [PROTO_8]
-       66 DUPCLOSURE                       R10 K43 [PROTO_9]
-       67 DUPTABLE                         R11 K50 [{"create", "findSession", "Intents", "Commands", "ResultActions", "RESULT_BOX_ACTIONS"}]
-       68 SETTABLEKS                       R9 R11 K44 ["create"]
-       70 SETTABLEKS                       R10 R11 K45 ["findSession"]
-       72 SETTABLEKS                       R3 R11 K46 ["Intents"]
-       74 SETTABLEKS                       R4 R11 K47 ["Commands"]
-       76 SETTABLEKS                       R5 R11 K48 ["ResultActions"]
-       78 SETTABLEKS                       R6 R11 K49 ["RESULT_BOX_ACTIONS"]
-       80 RETURN                           R11 1
+       21 DUPTABLE                         R3 K19 [{["Focus"] = "focus", ["Close"] = "close", ["Action"] = "action", ["Unspawned"] = "unspawned", ["Restore"] = "restore"}]
+       22 DUPTABLE                         R4 K24 [{["Spawn"] = "spawn", ["Remove"] = "remove"}]
+       23 DUPTABLE                         R5 K31 [{["Revert"] = "revert", ["Accept"] = "accept", ["Upgrade"] = "upgrade"}]
+       24 DUPCLOSURE                       R6 K32 [PROTO_0]
+       25 CAPTURE                          VAL R5
+       26 CAPTURE                          VAL R1
+       27 DUPCLOSURE                       R7 K33 [PROTO_4]
+       28 DUPCLOSURE                       R8 K34 [PROTO_8]
+       29 DUPCLOSURE                       R9 K35 [PROTO_9]
+       30 DUPCLOSURE                       R10 K36 [PROTO_10]
+       31 DUPTABLE                         R11 K45 [{["STEP_ATTRIBUTE"] = "RBX_Gen3dStep", ["create"], ["findSession"], ["Intents"], ["Commands"], ["ResultActions"], ["createResultBoxActions"]}]
+       32 SETTABLEKS                       R9 R11 K39 ["create"]
+       34 SETTABLEKS                       R10 R11 K40 ["findSession"]
+       36 SETTABLEKS                       R3 R11 K41 ["Intents"]
+       38 SETTABLEKS                       R4 R11 K42 ["Commands"]
+       40 SETTABLEKS                       R5 R11 K43 ["ResultActions"]
+       42 SETTABLEKS                       R6 R11 K44 ["createResultBoxActions"]
+       44 RETURN                           R11 1

@@ -189,33 +189,24 @@ MAIN:
        49 GETIMPORT                        R9 K5 [require]
        51 GETTABLEKS                       R10 R0 K10 ["Src"]
        53 GETTABLEKS                       R10 R10 K18 ["Flags"]
-       55 GETTABLEKS                       R10 R10 K19 ["getFFlagStudioBuildSealedDialog"]
+       55 GETTABLEKS                       R10 R10 K19 ["getFStringBuildSealLearnMoreLink"]
        57 CALL                             R9 1 1
-       58 CALL                             R9 0 1
-       59 GETIMPORT                        R10 K5 [require]
-       61 GETTABLEKS                       R11 R0 K10 ["Src"]
-       63 GETTABLEKS                       R11 R11 K18 ["Flags"]
-       65 GETTABLEKS                       R11 R11 K20 ["getFStringBuildSealLearnMoreLink"]
-       67 CALL                             R10 1 1
-       68 DUPCLOSURE                       R11 K21 [PROTO_4]
-       69 CAPTURE                          VAL R6
-       70 CAPTURE                          VAL R8
-       71 CAPTURE                          VAL R5
-       72 CAPTURE                          VAL R7
-       73 CAPTURE                          VAL R10
-       74 JUMPIFNOT                        R9 ; [+18]
-       75 GETIMPORT                        R12 K24 [table.freeze]
-       77 DUPTABLE                         R13 K27 [{"uri", "component"}]
-       78 GETTABLEKS                       R14 R7 K28 ["fromWidget"]
-       80 LOADK                            R15 K29 ["Safety"]
-       81 LOADK                            R16 K30 ["BuildSealedDialog"]
-       82 CALL                             R14 2 1
-       83 SETTABLEKS                       R14 R13 K25 ["uri"]
-       85 GETTABLEKS                       R14 R2 K31 ["memo"]
-       87 MOVE                             R15 R11
-       88 CALL                             R14 1 1
-       89 SETTABLEKS                       R14 R13 K26 ["component"]
-       91 CALL                             R12 1 1
-       92 RETURN                           R12 1
-       93 LOADNIL                          R12
-       94 RETURN                           R12 1
+       58 DUPCLOSURE                       R10 K20 [PROTO_4]
+       59 CAPTURE                          VAL R6
+       60 CAPTURE                          VAL R8
+       61 CAPTURE                          VAL R5
+       62 CAPTURE                          VAL R7
+       63 CAPTURE                          VAL R9
+       64 GETIMPORT                        R11 K23 [table.freeze]
+       66 DUPTABLE                         R12 K26 [{"uri", "component"}]
+       67 GETTABLEKS                       R13 R7 K27 ["fromWidget"]
+       69 LOADK                            R14 K28 ["Safety"]
+       70 LOADK                            R15 K29 ["BuildSealedDialog"]
+       71 CALL                             R13 2 1
+       72 SETTABLEKS                       R13 R12 K24 ["uri"]
+       74 GETTABLEKS                       R13 R2 K30 ["memo"]
+       76 MOVE                             R14 R10
+       77 CALL                             R13 1 1
+       78 SETTABLEKS                       R13 R12 K25 ["component"]
+       80 CALL                             R11 1 -1
+       81 RETURN                           R11 -1

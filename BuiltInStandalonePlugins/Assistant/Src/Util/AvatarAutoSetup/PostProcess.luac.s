@@ -13,6 +13,65 @@ PROTO_0:
        18 RETURN                           R0 0
 
 PROTO_1:
+        0 NAMECALL                         R1 R0 K0 ["GetChildren"]
+        2 CALL                             R1 1 3
+        3 FORGPREP                         R1
+        4 LOADK                            R8 K1 ["Model"]
+        5 NAMECALL                         R6 R5 K2 ["IsA"]
+        7 CALL                             R6 2 1
+        8 JUMPIFNOT                        R6 ; [+12]
+        9 GETUPVAL                         R6 0
+       10 MOVE                             R7 R5
+       11 CALL                             R6 1 0
+       12 NAMECALL                         R7 R5 K0 ["GetChildren"]
+       14 CALL                             R7 1 1
+       15 LENGTH                           R6 R7
+       16 JUMPIFNOTEQKN                    R6 K3 [0] ; [+4]
+       18 NAMECALL                         R6 R5 K4 ["Destroy"]
+       20 CALL                             R6 1 0
+       21 FORGLOOP                         R1 2 ; [-18]
+       23 RETURN                           R0 0
+
+PROTO_2:
+        0 NAMECALL                         R1 R0 K0 ["GetChildren"]
+        2 CALL                             R1 1 3
+        3 FORGPREP                         R1
+        4 LOADK                            R8 K1 ["Model"]
+        5 NAMECALL                         R6 R5 K2 ["IsA"]
+        7 CALL                             R6 2 1
+        8 JUMPIFNOT                        R6 ; [+25]
+        9 GETUPVAL                         R6 0
+       10 MOVE                             R7 R5
+       11 CALL                             R6 1 0
+       12 NAMECALL                         R6 R5 K0 ["GetChildren"]
+       14 CALL                             R6 1 1
+       15 LENGTH                           R7 R6
+       16 JUMPIFNOTEQKN                    R7 K3 [1] ; [+17]
+       18 GETTABLEN                        R7 R6 1
+       19 LOADK                            R10 K1 ["Model"]
+       20 NAMECALL                         R8 R7 K2 ["IsA"]
+       22 CALL                             R8 2 1
+       23 JUMPIF                           R8 ; [+4]
+       24 LOADK                            R10 K4 ["BasePart"]
+       25 NAMECALL                         R8 R7 K2 ["IsA"]
+       27 CALL                             R8 2 1
+       28 JUMPIFNOT                        R8 ; [+5]
+       29 SETTABLEKS                       R0 R7 K5 ["Parent"]
+       31 NAMECALL                         R9 R5 K6 ["Destroy"]
+       33 CALL                             R9 1 0
+       34 FORGLOOP                         R1 2 ; [-31]
+       36 RETURN                           R0 0
+
+PROTO_3:
+        0 GETUPVAL                         R1 0
+        1 MOVE                             R2 R0
+        2 CALL                             R1 1 0
+        3 GETUPVAL                         R1 1
+        4 MOVE                             R2 R0
+        5 CALL                             R1 1 0
+        6 RETURN                           R0 0
+
+PROTO_4:
         0 GETUPVAL                         R3 0
         1 MOVE                             R5 R0
         2 NAMECALL                         R3 R3 K0 ["FindFirstChild"]
@@ -39,7 +98,7 @@ PROTO_1:
        30 SETTABLEKS                       R2 R4 K7 ["AnimationId"]
        32 RETURN                           R0 0
 
-PROTO_2:
+PROTO_5:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["HumanoidDescription"]
         3 CALL                             R1 1 1
@@ -208,7 +267,7 @@ PROTO_2:
       224 SETTABLEKS                       R0 R4 K52 ["Parent"]
       226 RETURN                           R0 0
 
-PROTO_3:
+PROTO_6:
         0 NAMECALL                         R1 R0 K0 ["GetBoundingBox"]
         2 CALL                             R1 1 2
         3 GETIMPORT                        R5 K3 [CFrame.new]
@@ -221,15 +280,17 @@ PROTO_3:
        12 NAMECALL                         R3 R1 K6 ["ToWorldSpace"]
        14 CALL                             R3 -1 1
        15 GETTABLEKS                       R4 R0 K7 ["PrimaryPart"]
-       17 GETTABLEKS                       R5 R0 K7 ["PrimaryPart"]
-       19 GETTABLEKS                       R5 R5 K1 ["CFrame"]
+       17 JUMPIFEQKNIL                     R4 ; [+10]
+       19 GETTABLEKS                       R5 R4 K1 ["CFrame"]
        21 MOVE                             R7 R3
        22 NAMECALL                         R5 R5 K8 ["ToObjectSpace"]
        24 CALL                             R5 2 1
        25 SETTABLEKS                       R5 R4 K9 ["PivotOffset"]
        27 RETURN                           R0 0
+       28 SETTABLEKS                       R3 R0 K10 ["WorldPivot"]
+       30 RETURN                           R0 0
 
-PROTO_4:
+PROTO_7:
         0 NAMECALL                         R2 R1 K0 ["GetBoundingBox"]
         2 CALL                             R2 1 2
         3 NAMECALL                         R4 R0 K0 ["GetBoundingBox"]
@@ -276,21 +337,23 @@ MAIN:
        19 GETTABLEKS                       R3 R3 K12 ["AvatarAutoSetup"]
        21 GETTABLEKS                       R3 R3 K13 ["AssetClassificationUtils"]
        23 CALL                             R2 1 1
-       24 GETIMPORT                        R3 K9 [require]
-       26 GETTABLEKS                       R4 R0 K10 ["Src"]
-       28 GETTABLEKS                       R4 R4 K11 ["Util"]
-       30 GETTABLEKS                       R4 R4 K12 ["AvatarAutoSetup"]
-       32 GETTABLEKS                       R4 R4 K14 ["Types"]
-       34 CALL                             R3 1 1
-       35 NEWTABLE                         R4 4 0
-       37 DUPCLOSURE                       R5 K15 [PROTO_0]
-       38 CAPTURE                          VAL R2
-       39 SETTABLEKS                       R5 R4 K16 ["removeClassificationPrefixes"]
-       41 DUPCLOSURE                       R5 K17 [PROTO_2]
-       42 CAPTURE                          VAL R1
-       43 SETTABLEKS                       R5 R4 K18 ["addAnimateScript"]
-       45 DUPCLOSURE                       R5 K19 [PROTO_3]
-       46 SETTABLEKS                       R5 R4 K20 ["setPivotOffset"]
-       48 DUPCLOSURE                       R5 K21 [PROTO_4]
-       49 SETTABLEKS                       R5 R4 K22 ["positionInWorkspace"]
-       51 RETURN                           R4 1
+       24 NEWTABLE                         R3 8 0
+       26 DUPCLOSURE                       R4 K14 [PROTO_0]
+       27 CAPTURE                          VAL R2
+       28 SETTABLEKS                       R4 R3 K15 ["removeClassificationPrefixes"]
+       30 DUPCLOSURE                       R4 K16 [PROTO_1]
+       31 CAPTURE                          VAL R4
+       32 DUPCLOSURE                       R5 K17 [PROTO_2]
+       33 CAPTURE                          VAL R5
+       34 DUPCLOSURE                       R6 K18 [PROTO_3]
+       35 CAPTURE                          VAL R4
+       36 CAPTURE                          VAL R5
+       37 SETTABLEKS                       R6 R3 K19 ["cleanStageSelectionResult"]
+       39 DUPCLOSURE                       R6 K20 [PROTO_5]
+       40 CAPTURE                          VAL R1
+       41 SETTABLEKS                       R6 R3 K21 ["addAnimateScript"]
+       43 DUPCLOSURE                       R6 K22 [PROTO_6]
+       44 SETTABLEKS                       R6 R3 K23 ["setPivotOffset"]
+       46 DUPCLOSURE                       R6 K24 [PROTO_7]
+       47 SETTABLEKS                       R6 R3 K25 ["positionInWorkspace"]
+       49 RETURN                           R3 1

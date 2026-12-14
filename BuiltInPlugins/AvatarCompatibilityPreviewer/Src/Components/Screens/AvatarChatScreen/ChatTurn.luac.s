@@ -12,36 +12,45 @@ PROTO_0:
        14 GETUPVAL                         R6 1
        15 GETTABLEKS                       R6 R6 K1 ["createElement"]
        17 GETUPVAL                         R7 3
-       18 DUPTABLE                         R8 K12 [{"LayoutOrder", "promptText"}]
+       18 DUPTABLE                         R8 K13 [{"LayoutOrder", "promptText", "referenceImage"}]
        19 MOVE                             R9 R1
        20 CALL                             R9 0 1
        21 SETTABLEKS                       R9 R8 K4 ["LayoutOrder"]
-       23 GETTABLEKS                       R9 R0 K13 ["turn"]
+       23 GETTABLEKS                       R9 R0 K14 ["turn"]
        25 GETTABLEKS                       R9 R9 K11 ["promptText"]
        27 SETTABLEKS                       R9 R8 K11 ["promptText"]
-       29 CALL                             R6 2 1
-       30 SETTABLEKS                       R6 R5 K8 ["User"]
-       32 GETUPVAL                         R6 1
-       33 GETTABLEKS                       R6 R6 K1 ["createElement"]
-       35 GETUPVAL                         R7 4
-       36 DUPTABLE                         R8 K18 [{"LayoutOrder", "turn", "isHead", "onRegenerate", "onConfirm", "onCancel"}]
-       37 MOVE                             R9 R1
-       38 CALL                             R9 0 1
-       39 SETTABLEKS                       R9 R8 K4 ["LayoutOrder"]
-       41 GETTABLEKS                       R9 R0 K13 ["turn"]
-       43 SETTABLEKS                       R9 R8 K13 ["turn"]
-       45 GETTABLEKS                       R9 R0 K14 ["isHead"]
-       47 SETTABLEKS                       R9 R8 K14 ["isHead"]
-       49 GETTABLEKS                       R9 R0 K15 ["onRegenerate"]
-       51 SETTABLEKS                       R9 R8 K15 ["onRegenerate"]
-       53 GETTABLEKS                       R9 R0 K16 ["onConfirm"]
-       55 SETTABLEKS                       R9 R8 K16 ["onConfirm"]
-       57 GETTABLEKS                       R9 R0 K17 ["onCancel"]
-       59 SETTABLEKS                       R9 R8 K17 ["onCancel"]
-       61 CALL                             R6 2 1
-       62 SETTABLEKS                       R6 R5 K9 ["Assistant"]
-       64 CALL                             R2 3 -1
-       65 RETURN                           R2 -1
+       29 GETTABLEKS                       R10 R0 K14 ["turn"]
+       31 GETTABLEKS                       R10 R10 K12 ["referenceImage"]
+       33 JUMPIFEQKNIL                     R10 ; [+8]
+       35 GETTABLEKS                       R9 R0 K14 ["turn"]
+       37 GETTABLEKS                       R9 R9 K12 ["referenceImage"]
+       39 GETTABLEKS                       R9 R9 K15 ["content"]
+       41 JUMP                             ; [+1]
+       42 LOADNIL                          R9
+       43 SETTABLEKS                       R9 R8 K12 ["referenceImage"]
+       45 CALL                             R6 2 1
+       46 SETTABLEKS                       R6 R5 K8 ["User"]
+       48 GETUPVAL                         R6 1
+       49 GETTABLEKS                       R6 R6 K1 ["createElement"]
+       51 GETUPVAL                         R7 4
+       52 DUPTABLE                         R8 K20 [{"LayoutOrder", "turn", "isHead", "onRegenerate", "onConfirm", "onCancel"}]
+       53 MOVE                             R9 R1
+       54 CALL                             R9 0 1
+       55 SETTABLEKS                       R9 R8 K4 ["LayoutOrder"]
+       57 GETTABLEKS                       R9 R0 K14 ["turn"]
+       59 SETTABLEKS                       R9 R8 K14 ["turn"]
+       61 GETTABLEKS                       R9 R0 K16 ["isHead"]
+       63 SETTABLEKS                       R9 R8 K16 ["isHead"]
+       65 GETTABLEKS                       R9 R0 K17 ["onRegenerate"]
+       67 SETTABLEKS                       R9 R8 K17 ["onRegenerate"]
+       69 GETTABLEKS                       R9 R0 K18 ["onConfirm"]
+       71 SETTABLEKS                       R9 R8 K18 ["onConfirm"]
+       73 GETTABLEKS                       R9 R0 K19 ["onCancel"]
+       75 SETTABLEKS                       R9 R8 K19 ["onCancel"]
+       77 CALL                             R6 2 1
+       78 SETTABLEKS                       R6 R5 K9 ["Assistant"]
+       80 CALL                             R2 3 -1
+       81 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

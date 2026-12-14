@@ -90,24 +90,24 @@ PROTO_0:
       117 SETTABLEKS                       R13 R12 K18 ["Label"]
       119 GETIMPORT                        R13 K28 [Enum.FillDirection.Vertical]
       121 SETTABLEKS                       R13 R12 K19 ["Layout"]
-      123 DUPTABLE                         R13 K33 [{["AllowAir"] = True, ["InvalidSourceLabel"], ["InvalidSourceSelected"], ["Type"] = "Material"}]
+      123 DUPTABLE                         R13 K35 [{["AllowAir"] = True, ["TestId"] = "terrain-source-material", ["InvalidSourceLabel"], ["InvalidSourceSelected"], ["Type"] = "Material"}]
       124 GETUPVAL                         R16 8
       125 GETUPVAL                         R17 0
-      126 GETTABLEKS                       R17 R17 K34 ["InvalidSourceMode"]
+      126 GETTABLEKS                       R17 R17 K36 ["InvalidSourceMode"]
       128 NAMECALL                         R14 R4 K22 ["getText"]
       130 CALL                             R14 3 1
-      131 SETTABLEKS                       R14 R13 K31 ["InvalidSourceLabel"]
+      131 SETTABLEKS                       R14 R13 K33 ["InvalidSourceLabel"]
       133 MOVE                             R14 R5
       134 JUMPIFNOT                        R14 ; [+8]
       135 GETUPVAL                         R16 0
-      136 GETTABLEKS                       R16 R16 K34 ["InvalidSourceMode"]
+      136 GETTABLEKS                       R16 R16 K36 ["InvalidSourceMode"]
       138 GETTABLE                         R15 R1 R16
       139 JUMPIFEQKB                       R15 TRUE ; [+2]
       141 LOADB                            R14 0 +1
       142 LOADB                            R14 1
-      143 SETTABLEKS                       R14 R13 K32 ["InvalidSourceSelected"]
+      143 SETTABLEKS                       R14 R13 K34 ["InvalidSourceSelected"]
       145 SETTABLEKS                       R13 R12 K5 ["Schema"]
-      147 DUPTABLE                         R13 K35 [{"Hidden", "Id", "Label", "Layout", "Schema"}]
+      147 DUPTABLE                         R13 K37 [{"Hidden", "Id", "Label", "Layout", "Schema"}]
       148 GETUPVAL                         R16 0
       149 GETTABLEKS                       R16 R16 K1 ["MaterialMode"]
       151 GETTABLE                         R15 R1 R16
@@ -117,7 +117,7 @@ PROTO_0:
       156 GETTABLEKS                       R16 R16 K1 ["MaterialMode"]
       158 GETTABLE                         R15 R1 R16
       159 GETUPVAL                         R16 1
-      160 GETTABLEKS                       R16 R16 K36 ["Paint"]
+      160 GETTABLEKS                       R16 R16 K38 ["Paint"]
       162 JUMPIFNOTEQ                      R15 R16 ; [+19]
       164 LOADB                            R14 1
       165 GETUPVAL                         R16 0
@@ -128,19 +128,19 @@ PROTO_0:
       172 GETTABLEKS                       R16 R16 K3 ["FillMode"]
       174 GETTABLE                         R15 R1 R16
       175 GETUPVAL                         R16 2
-      176 GETTABLEKS                       R16 R16 K37 ["Fill"]
+      176 GETTABLEKS                       R16 R16 K39 ["Fill"]
       178 JUMPIFEQ                         R15 R16 ; [+2]
       180 LOADB                            R14 0 +1
       181 LOADB                            R14 1
       182 SETTABLEKS                       R14 R13 K17 ["Hidden"]
       184 GETUPVAL                         R14 0
-      185 GETTABLEKS                       R14 R14 K38 ["TargetMaterial"]
+      185 GETTABLEKS                       R14 R14 K40 ["TargetMaterial"]
       187 SETTABLEKS                       R14 R13 K4 ["Id"]
       189 GETUPVAL                         R15 7
       190 CALL                             R15 0 1
       191 JUMPIFNOT                        R15 ; [+6]
       192 GETUPVAL                         R16 8
-      193 LOADK                            R17 K39 ["With"]
+      193 LOADK                            R17 K41 ["With"]
       194 NAMECALL                         R14 R4 K22 ["getText"]
       196 CALL                             R14 3 1
       197 JUMP                             ; [+1]
@@ -148,17 +148,17 @@ PROTO_0:
       199 SETTABLEKS                       R14 R13 K18 ["Label"]
       201 GETIMPORT                        R14 K28 [Enum.FillDirection.Vertical]
       203 SETTABLEKS                       R14 R13 K19 ["Layout"]
-      205 DUPTABLE                         R14 K40 [{["AllowAir"] = True, ["Type"] = "Material"}]
+      205 DUPTABLE                         R14 K42 [{["AllowAir"] = True, ["Type"] = "Material"}]
       206 SETTABLEKS                       R14 R13 K5 ["Schema"]
-      208 DUPTABLE                         R14 K41 [{"Hidden", "Id", "Layout", "Label", "Schema"}]
+      208 DUPTABLE                         R14 K43 [{"Hidden", "Id", "Layout", "Label", "Schema"}]
       209 GETUPVAL                         R16 9
-      210 GETTABLEKS                       R16 R16 K36 ["Paint"]
+      210 GETTABLEKS                       R16 R16 K38 ["Paint"]
       212 JUMPIFNOTEQ                      R2 R16 ; [+2]
       214 LOADB                            R15 0 +1
       215 LOADB                            R15 1
       216 SETTABLEKS                       R15 R14 K17 ["Hidden"]
       218 GETUPVAL                         R15 0
-      219 GETTABLEKS                       R15 R15 K42 ["Apply"]
+      219 GETTABLEKS                       R15 R15 K44 ["Apply"]
       221 SETTABLEKS                       R15 R14 K4 ["Id"]
       223 GETIMPORT                        R15 K28 [Enum.FillDirection.Vertical]
       225 SETTABLEKS                       R15 R14 K19 ["Layout"]
@@ -183,7 +183,7 @@ PROTO_0:
       250 JUMP                             ; [+1]
       251 LOADNIL                          R15
       252 SETTABLEKS                       R15 R14 K18 ["Label"]
-      254 DUPTABLE                         R15 K44 [{["Label"], ["Type"] = "Button"}]
+      254 DUPTABLE                         R15 K46 [{["Label"], ["Type"] = "Button"}]
       255 GETUPVAL                         R18 0
       256 GETTABLEKS                       R18 R18 K1 ["MaterialMode"]
       258 GETTABLE                         R17 R1 R18
@@ -207,11 +207,11 @@ PROTO_0:
       280 SETTABLEKS                       R16 R15 K18 ["Label"]
       282 SETTABLEKS                       R15 R14 K5 ["Schema"]
       284 SETLIST                          R8 R9 6 [1]
-      286 DUPTABLE                         R9 K48 [{"Category", "Data", "Overrides"}]
+      286 DUPTABLE                         R9 K50 [{"Category", "Data", "Overrides"}]
       287 GETUPVAL                         R10 8
-      288 SETTABLEKS                       R10 R9 K45 ["Category"]
-      290 SETTABLEKS                       R1 R9 K46 ["Data"]
-      292 SETTABLEKS                       R3 R9 K47 ["Overrides"]
+      288 SETTABLEKS                       R10 R9 K47 ["Category"]
+      290 SETTABLEKS                       R1 R9 K48 ["Data"]
+      292 SETTABLEKS                       R3 R9 K49 ["Overrides"]
       294 CALL                             R6 3 -1
       295 RETURN                           R6 -1
 

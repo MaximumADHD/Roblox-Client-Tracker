@@ -1,3 +1,13 @@
+PROTO_0:
+        0 GETUPVAL                         R0 0
+        1 LOADNIL                          R1
+        2 LOADNIL                          R2
+        3 FORGPREP                         R0
+        4 NAMECALL                         R5 R4 K0 ["Disconnect"]
+        6 CALL                             R5 1 0
+        7 FORGLOOP                         R0 2 ; [-4]
+        9 RETURN                           R0 0
+
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [plugin]
@@ -19,34 +29,47 @@ MAIN:
        26 CALL                             R2 0 1
        27 JUMPIFNOT                        R2 ; [+1]
        28 RETURN                           R0 0
-       29 GETIMPORT                        R2 K1 [plugin]
-       31 LOADK                            R4 K13 ["UniverseId"]
-       32 GETIMPORT                        R5 K15 [game]
-       34 GETTABLEKS                       R5 R5 K16 ["GameId"]
-       36 NAMECALL                         R2 R2 K17 ["SetItem"]
-       38 CALL                             R2 3 0
-       39 GETIMPORT                        R2 K1 [plugin]
-       41 LOADK                            R4 K18 ["PlaceId"]
-       42 GETIMPORT                        R5 K15 [game]
-       44 GETTABLEKS                       R5 R5 K18 ["PlaceId"]
-       46 NAMECALL                         R2 R2 K17 ["SetItem"]
-       48 CALL                             R2 3 0
-       49 GETIMPORT                        R2 K7 [require]
-       51 GETTABLEKS                       R3 R0 K19 ["Bin"]
-       53 GETTABLEKS                       R3 R3 K20 ["Common"]
-       55 GETTABLEKS                       R3 R3 K21 ["pluginType"]
-       57 CALL                             R2 1 1
-       58 GETTABLEKS                       R3 R2 K22 ["get"]
-       60 CALL                             R3 0 1
-       61 GETTABLEKS                       R4 R2 K23 ["Asset"]
-       63 JUMPIFEQ                         R3 R4 ; [+2]
-       65 RETURN                           R0 0
-       66 GETIMPORT                        R3 K7 [require]
-       68 GETTABLEKS                       R4 R0 K19 ["Bin"]
-       70 GETTABLEKS                       R4 R4 K20 ["Common"]
-       72 GETTABLEKS                       R4 R4 K24 ["setup"]
-       74 CALL                             R3 1 1
-       75 MOVE                             R4 R3
-       76 GETIMPORT                        R5 K1 [plugin]
-       78 CALL                             R4 1 0
-       79 RETURN                           R0 0
+       29 GETIMPORT                        R2 K7 [require]
+       31 GETTABLEKS                       R3 R0 K11 ["Src"]
+       33 GETTABLEKS                       R3 R3 K13 ["Flags"]
+       35 GETTABLEKS                       R3 R3 K14 ["getEngineFeatureStudioPlaceVersionHistoryAfterFirstPublish"]
+       37 CALL                             R2 1 1
+       38 GETIMPORT                        R3 K7 [require]
+       40 GETTABLEKS                       R4 R0 K11 ["Src"]
+       42 GETTABLEKS                       R4 R4 K15 ["Util"]
+       44 GETTABLEKS                       R4 R4 K16 ["recordSessionIds"]
+       46 CALL                             R3 1 1
+       47 MOVE                             R4 R3
+       48 GETIMPORT                        R5 K1 [plugin]
+       50 GETIMPORT                        R6 K18 [game]
+       52 MOVE                             R8 R2
+       53 CALL                             R8 0 1
+       54 JUMPIFEQKB                       R8 TRUE ; [+2]
+       56 LOADB                            R7 0 +1
+       57 LOADB                            R7 1
+       58 CALL                             R4 3 1
+       59 GETIMPORT                        R5 K1 [plugin]
+       61 GETTABLEKS                       R5 R5 K19 ["Unloading"]
+       63 DUPCLOSURE                       R7 K20 [PROTO_0]
+       64 CAPTURE                          VAL R4
+       65 NAMECALL                         R5 R5 K21 ["Connect"]
+       67 CALL                             R5 2 0
+       68 GETIMPORT                        R5 K7 [require]
+       70 GETTABLEKS                       R6 R0 K22 ["Bin"]
+       72 GETTABLEKS                       R6 R6 K23 ["Common"]
+       74 GETTABLEKS                       R6 R6 K24 ["pluginType"]
+       76 CALL                             R5 1 1
+       77 GETTABLEKS                       R6 R5 K25 ["get"]
+       79 CALL                             R6 0 1
+       80 GETTABLEKS                       R7 R5 K26 ["Asset"]
+       82 JUMPIFEQ                         R6 R7 ; [+2]
+       84 RETURN                           R0 0
+       85 GETIMPORT                        R6 K7 [require]
+       87 GETTABLEKS                       R7 R0 K22 ["Bin"]
+       89 GETTABLEKS                       R7 R7 K23 ["Common"]
+       91 GETTABLEKS                       R7 R7 K27 ["setup"]
+       93 CALL                             R6 1 1
+       94 MOVE                             R7 R6
+       95 GETIMPORT                        R8 K1 [plugin]
+       97 CALL                             R7 1 0
+       98 RETURN                           R0 0

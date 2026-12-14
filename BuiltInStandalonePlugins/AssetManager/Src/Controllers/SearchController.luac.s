@@ -890,24 +890,24 @@ MAIN:
        12 CALL                             R1 2 1
        13 GETIMPORT                        R2 K9 [require]
        15 GETTABLEKS                       R3 R1 K10 ["Packages"]
-       17 GETTABLEKS                       R3 R3 K11 ["Framework"]
+       17 GETTABLEKS                       R3 R3 K11 ["Dash"]
        19 CALL                             R2 1 1
        20 GETIMPORT                        R3 K9 [require]
        22 GETTABLEKS                       R4 R1 K10 ["Packages"]
-       24 GETTABLEKS                       R4 R4 K12 ["Dash"]
+       24 GETTABLEKS                       R4 R4 K12 ["Framework"]
        26 CALL                             R3 1 1
-       27 GETTABLEKS                       R4 R2 K13 ["ContextServices"]
+       27 GETTABLEKS                       R4 R3 K13 ["ContextServices"]
        29 GETTABLEKS                       R5 R4 K14 ["ContextItem"]
-       31 GETTABLEKS                       R6 R2 K15 ["Util"]
+       31 GETTABLEKS                       R6 R3 K15 ["Util"]
        33 GETTABLEKS                       R6 R6 K16 ["Signal"]
        35 GETIMPORT                        R7 K9 [require]
        37 GETTABLEKS                       R8 R1 K17 ["Src"]
-       39 GETTABLEKS                       R8 R8 K15 ["Util"]
-       41 GETTABLEKS                       R8 R8 K18 ["cleanConnections"]
-       43 CALL                             R7 1 1
-       44 GETIMPORT                        R8 K9 [require]
-       46 GETTABLEKS                       R9 R1 K17 ["Src"]
-       48 GETTABLEKS                       R9 R9 K19 ["Types"]
+       39 GETTABLEKS                       R8 R8 K18 ["Types"]
+       41 CALL                             R7 1 1
+       42 GETIMPORT                        R8 K9 [require]
+       44 GETTABLEKS                       R9 R1 K17 ["Src"]
+       46 GETTABLEKS                       R9 R9 K15 ["Util"]
+       48 GETTABLEKS                       R9 R9 K19 ["cleanConnections"]
        50 CALL                             R8 1 1
        51 GETIMPORT                        R9 K9 [require]
        53 GETTABLEKS                       R10 R1 K17 ["Src"]
@@ -918,38 +918,38 @@ MAIN:
        61 NAMECALL                         R10 R5 K22 ["extend"]
        63 CALL                             R10 2 1
        64 NEWTABLE                         R11 4 0
-       66 GETTABLEKS                       R12 R8 K23 ["ScopeType"]
+       66 GETTABLEKS                       R12 R7 K23 ["ScopeType"]
        68 GETTABLEKS                       R12 R12 K24 ["User"]
        70 LOADB                            R13 1
        71 SETTABLE                         R13 R11 R12
-       72 GETTABLEKS                       R12 R8 K23 ["ScopeType"]
+       72 GETTABLEKS                       R12 R7 K23 ["ScopeType"]
        74 GETTABLEKS                       R12 R12 K25 ["Group"]
        76 LOADB                            R13 1
        77 SETTABLE                         R13 R11 R12
-       78 GETTABLEKS                       R12 R8 K23 ["ScopeType"]
+       78 GETTABLEKS                       R12 R7 K23 ["ScopeType"]
        80 GETTABLEKS                       R12 R12 K26 ["Universe"]
        82 LOADB                            R13 1
        83 SETTABLE                         R13 R11 R12
-       84 GETTABLEKS                       R12 R8 K23 ["ScopeType"]
+       84 GETTABLEKS                       R12 R7 K23 ["ScopeType"]
        86 GETTABLEKS                       R12 R12 K27 ["ProjectPlaces"]
        88 LOADB                            R13 1
        89 SETTABLE                         R13 R11 R12
        90 DUPCLOSURE                       R12 K28 [PROTO_0]
-       91 CAPTURE                          VAL R8
+       91 CAPTURE                          VAL R7
        92 DUPCLOSURE                       R13 K29 [PROTO_6]
-       93 CAPTURE                          VAL R8
+       93 CAPTURE                          VAL R7
        94 CAPTURE                          VAL R6
        95 CAPTURE                          VAL R10
-       96 CAPTURE                          VAL R3
+       96 CAPTURE                          VAL R2
        97 SETTABLEKS                       R13 R10 K30 ["new"]
        99 DUPCLOSURE                       R13 K31 [PROTO_7]
       100 CAPTURE                          VAL R10
       101 SETTABLEKS                       R13 R10 K32 ["mock"]
       103 DUPCLOSURE                       R13 K33 [PROTO_8]
-      104 CAPTURE                          VAL R7
+      104 CAPTURE                          VAL R8
       105 SETTABLEKS                       R13 R10 K34 ["destroy"]
       107 DUPCLOSURE                       R13 K35 [PROTO_9]
-      108 CAPTURE                          VAL R8
+      108 CAPTURE                          VAL R7
       109 SETTABLEKS                       R13 R10 K36 ["_isOmnisearchEnabled"]
       111 DUPCLOSURE                       R13 K37 [PROTO_10]
       112 SETTABLEKS                       R13 R10 K38 ["_restoreSearchState"]
@@ -971,15 +971,15 @@ MAIN:
       136 CAPTURE                          VAL R11
       137 SETTABLEKS                       R13 R10 K54 ["rootScopeTypeIsSearchable"]
       139 DUPCLOSURE                       R13 K55 [PROTO_19]
-      140 CAPTURE                          VAL R8
+      140 CAPTURE                          VAL R7
       141 SETTABLEKS                       R13 R10 K56 ["rootScopeIsBackfilledForSearch"]
       143 DUPCLOSURE                       R13 K57 [PROTO_20]
       144 SETTABLEKS                       R13 R10 K58 ["canSearchInScope"]
       146 DUPCLOSURE                       R13 K59 [PROTO_21]
-      147 CAPTURE                          VAL R8
+      147 CAPTURE                          VAL R7
       148 SETTABLEKS                       R13 R10 K60 ["setScope"]
       150 DUPCLOSURE                       R13 K61 [PROTO_22]
-      151 CAPTURE                          VAL R8
+      151 CAPTURE                          VAL R7
       152 SETTABLEKS                       R13 R10 K62 ["_getValidScope"]
       154 DUPCLOSURE                       R13 K63 [PROTO_23]
       155 SETTABLEKS                       R13 R10 K64 ["_getSearchScopeForRequest"]
@@ -999,7 +999,7 @@ MAIN:
       176 DUPCLOSURE                       R13 K77 [PROTO_30]
       177 SETTABLEKS                       R13 R10 K78 ["initiateSearch"]
       179 DUPCLOSURE                       R13 K79 [PROTO_31]
-      180 CAPTURE                          VAL R8
+      180 CAPTURE                          VAL R7
       181 CAPTURE                          VAL R9
       182 SETTABLEKS                       R13 R10 K80 ["endSearchSession"]
       184 DUPCLOSURE                       R13 K81 [PROTO_32]
@@ -1007,7 +1007,7 @@ MAIN:
       187 DUPCLOSURE                       R13 K83 [PROTO_33]
       188 SETTABLEKS                       R13 R10 K84 ["_getSearchState"]
       190 DUPCLOSURE                       R13 K85 [PROTO_35]
-      191 CAPTURE                          VAL R3
+      191 CAPTURE                          VAL R2
       192 SETTABLEKS                       R13 R10 K86 ["_pushSearchHistoryItem"]
       194 DUPCLOSURE                       R13 K87 [PROTO_36]
       195 SETTABLEKS                       R13 R10 K88 ["getSearchHistory"]

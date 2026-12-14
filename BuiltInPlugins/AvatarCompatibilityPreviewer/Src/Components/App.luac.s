@@ -122,7 +122,7 @@ PROTO_2:
       145 MOVE                             R6 R7
       146 RETURN                           R6 1
       147 GETTABLEKS                       R7 R2 K5 ["avatar"]
-      149 JUMPIFNOT                        R7 ; [+177]
+      149 JUMPIFNOT                        R7 ; [+165]
       150 NEWTABLE                         R7 0 0
       152 MOVE                             R9 R7
       153 GETUPVAL                         R10 0
@@ -133,133 +133,121 @@ PROTO_2:
       160 FASTCALL                         TABLE_INSERT ; [+2]
       161 GETIMPORT                        R8 K27 [table.insert]
       163 CALL                             R8 -1 0
-      164 GETUPVAL                         R8 14
-      165 CALL                             R8 0 1
-      166 JUMPIFNOT                        R8 ; [+12]
-      167 MOVE                             R9 R7
-      168 GETUPVAL                         R10 0
-      169 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      171 GETUPVAL                         R11 15
-      172 GETTABLEKS                       R11 R11 K16 ["Provider"]
-      174 CALL                             R10 1 -1
-      175 FASTCALL                         TABLE_INSERT ; [+2]
-      176 GETIMPORT                        R8 K27 [table.insert]
-      178 CALL                             R8 -1 0
-      179 MOVE                             R9 R7
-      180 GETUPVAL                         R10 0
-      181 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      183 GETUPVAL                         R11 16
-      184 DUPTABLE                         R12 K29 [{"root"}]
-      185 GETTABLEKS                       R13 R2 K5 ["avatar"]
-      187 GETTABLEKS                       R13 R13 K30 ["WorldModel"]
-      189 SETTABLEKS                       R13 R12 K28 ["root"]
-      191 CALL                             R10 2 -1
-      192 FASTCALL                         TABLE_INSERT ; [+2]
-      193 GETIMPORT                        R8 K27 [table.insert]
-      195 CALL                             R8 -1 0
-      196 MOVE                             R9 R7
-      197 GETUPVAL                         R10 0
-      198 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      200 GETUPVAL                         R11 17
-      201 DUPTABLE                         R12 K29 [{"root"}]
-      202 GETTABLEKS                       R13 R2 K5 ["avatar"]
-      204 GETTABLEKS                       R13 R13 K30 ["WorldModel"]
-      206 SETTABLEKS                       R13 R12 K28 ["root"]
-      208 CALL                             R10 2 -1
-      209 FASTCALL                         TABLE_INSERT ; [+2]
-      210 GETIMPORT                        R8 K27 [table.insert]
-      212 CALL                             R8 -1 0
-      213 MOVE                             R9 R7
-      214 GETUPVAL                         R10 0
-      215 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      217 GETUPVAL                         R11 18
-      218 CALL                             R10 1 -1
-      219 FASTCALL                         TABLE_INSERT ; [+2]
-      220 GETIMPORT                        R8 K27 [table.insert]
-      222 CALL                             R8 -1 0
-      223 MOVE                             R9 R7
-      224 GETUPVAL                         R10 0
-      225 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      227 GETUPVAL                         R11 19
-      228 CALL                             R10 1 -1
-      229 FASTCALL                         TABLE_INSERT ; [+2]
-      230 GETIMPORT                        R8 K27 [table.insert]
-      232 CALL                             R8 -1 0
-      233 GETUPVAL                         R8 14
-      234 CALL                             R8 0 1
-      235 JUMPIFNOT                        R8 ; [+10]
-      236 MOVE                             R9 R7
-      237 GETUPVAL                         R10 0
-      238 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      240 GETUPVAL                         R11 20
-      241 CALL                             R10 1 -1
-      242 FASTCALL                         TABLE_INSERT ; [+2]
-      243 GETIMPORT                        R8 K27 [table.insert]
-      245 CALL                             R8 -1 0
-      246 GETUPVAL                         R8 14
-      247 CALL                             R8 0 1
-      248 JUMPIFNOT                        R8 ; [+15]
-      249 GETUPVAL                         R8 21
-      250 CALL                             R8 0 1
-      251 JUMPIF                           R8 ; [+12]
-      252 MOVE                             R9 R7
-      253 GETUPVAL                         R10 0
-      254 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      256 GETUPVAL                         R11 22
-      257 GETTABLEKS                       R11 R11 K16 ["Provider"]
-      259 CALL                             R10 1 -1
-      260 FASTCALL                         TABLE_INSERT ; [+2]
-      261 GETIMPORT                        R8 K27 [table.insert]
-      263 CALL                             R8 -1 0
-      264 GETUPVAL                         R8 14
-      265 CALL                             R8 0 1
-      266 JUMPIFNOT                        R8 ; [+28]
-      267 GETUPVAL                         R8 23
-      268 CALL                             R8 0 1
-      269 JUMPIFNOT                        R8 ; [+13]
-      270 MOVE                             R9 R7
-      271 GETUPVAL                         R10 0
-      272 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      274 GETUPVAL                         R11 24
-      275 GETTABLEKS                       R11 R11 K16 ["Provider"]
-      277 CALL                             R10 1 -1
-      278 FASTCALL                         TABLE_INSERT ; [+2]
-      279 GETIMPORT                        R8 K27 [table.insert]
-      281 CALL                             R8 -1 0
-      282 JUMP                             ; [+12]
-      283 MOVE                             R9 R7
-      284 GETUPVAL                         R10 0
-      285 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      287 GETUPVAL                         R11 25
-      288 GETTABLEKS                       R11 R11 K16 ["Provider"]
-      290 CALL                             R10 1 -1
-      291 FASTCALL                         TABLE_INSERT ; [+2]
-      292 GETIMPORT                        R8 K27 [table.insert]
-      294 CALL                             R8 -1 0
-      295 GETUPVAL                         R8 0
-      296 GETTABLEKS                       R8 R8 K7 ["createElement"]
-      298 GETUPVAL                         R9 9
-      299 DUPTABLE                         R10 K15 [{"providers"}]
-      300 SETTABLEKS                       R7 R10 K14 ["providers"]
-      302 GETUPVAL                         R11 0
-      303 GETTABLEKS                       R11 R11 K7 ["createElement"]
-      305 GETUPVAL                         R12 26
-      306 DUPTABLE                         R13 K34 [{"Avatar", "IsSelected", "onBack"}]
-      307 GETTABLEKS                       R14 R2 K5 ["avatar"]
-      309 SETTABLEKS                       R14 R13 K31 ["Avatar"]
-      311 GETTABLEKS                       R14 R2 K35 ["isSelected"]
-      313 SETTABLEKS                       R14 R13 K32 ["IsSelected"]
-      315 GETUPVAL                         R15 27
-      316 CALL                             R15 0 1
-      317 JUMPIFNOT                        R15 ; [+3]
-      318 GETTABLEKS                       R14 R1 K36 ["clearAvatar"]
-      320 JUMP                             ; [+1]
-      321 LOADNIL                          R14
-      322 SETTABLEKS                       R14 R13 K33 ["onBack"]
-      324 CALL                             R11 2 -1
-      325 CALL                             R8 -1 1
-      326 MOVE                             R6 R8
-      327 RETURN                           R6 1
+      164 MOVE                             R9 R7
+      165 GETUPVAL                         R10 0
+      166 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      168 GETUPVAL                         R11 14
+      169 GETTABLEKS                       R11 R11 K16 ["Provider"]
+      171 CALL                             R10 1 -1
+      172 FASTCALL                         TABLE_INSERT ; [+2]
+      173 GETIMPORT                        R8 K27 [table.insert]
+      175 CALL                             R8 -1 0
+      176 MOVE                             R9 R7
+      177 GETUPVAL                         R10 0
+      178 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      180 GETUPVAL                         R11 15
+      181 DUPTABLE                         R12 K29 [{"root"}]
+      182 GETTABLEKS                       R13 R2 K5 ["avatar"]
+      184 GETTABLEKS                       R13 R13 K30 ["WorldModel"]
+      186 SETTABLEKS                       R13 R12 K28 ["root"]
+      188 CALL                             R10 2 -1
+      189 FASTCALL                         TABLE_INSERT ; [+2]
+      190 GETIMPORT                        R8 K27 [table.insert]
+      192 CALL                             R8 -1 0
+      193 MOVE                             R9 R7
+      194 GETUPVAL                         R10 0
+      195 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      197 GETUPVAL                         R11 16
+      198 DUPTABLE                         R12 K29 [{"root"}]
+      199 GETTABLEKS                       R13 R2 K5 ["avatar"]
+      201 GETTABLEKS                       R13 R13 K30 ["WorldModel"]
+      203 SETTABLEKS                       R13 R12 K28 ["root"]
+      205 CALL                             R10 2 -1
+      206 FASTCALL                         TABLE_INSERT ; [+2]
+      207 GETIMPORT                        R8 K27 [table.insert]
+      209 CALL                             R8 -1 0
+      210 MOVE                             R9 R7
+      211 GETUPVAL                         R10 0
+      212 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      214 GETUPVAL                         R11 17
+      215 CALL                             R10 1 -1
+      216 FASTCALL                         TABLE_INSERT ; [+2]
+      217 GETIMPORT                        R8 K27 [table.insert]
+      219 CALL                             R8 -1 0
+      220 MOVE                             R9 R7
+      221 GETUPVAL                         R10 0
+      222 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      224 GETUPVAL                         R11 18
+      225 CALL                             R10 1 -1
+      226 FASTCALL                         TABLE_INSERT ; [+2]
+      227 GETIMPORT                        R8 K27 [table.insert]
+      229 CALL                             R8 -1 0
+      230 MOVE                             R9 R7
+      231 GETUPVAL                         R10 0
+      232 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      234 GETUPVAL                         R11 19
+      235 CALL                             R10 1 -1
+      236 FASTCALL                         TABLE_INSERT ; [+2]
+      237 GETIMPORT                        R8 K27 [table.insert]
+      239 CALL                             R8 -1 0
+      240 GETUPVAL                         R8 20
+      241 CALL                             R8 0 1
+      242 JUMPIF                           R8 ; [+12]
+      243 MOVE                             R9 R7
+      244 GETUPVAL                         R10 0
+      245 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      247 GETUPVAL                         R11 21
+      248 GETTABLEKS                       R11 R11 K16 ["Provider"]
+      250 CALL                             R10 1 -1
+      251 FASTCALL                         TABLE_INSERT ; [+2]
+      252 GETIMPORT                        R8 K27 [table.insert]
+      254 CALL                             R8 -1 0
+      255 GETUPVAL                         R8 22
+      256 CALL                             R8 0 1
+      257 JUMPIFNOT                        R8 ; [+13]
+      258 MOVE                             R9 R7
+      259 GETUPVAL                         R10 0
+      260 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      262 GETUPVAL                         R11 23
+      263 GETTABLEKS                       R11 R11 K16 ["Provider"]
+      265 CALL                             R10 1 -1
+      266 FASTCALL                         TABLE_INSERT ; [+2]
+      267 GETIMPORT                        R8 K27 [table.insert]
+      269 CALL                             R8 -1 0
+      270 JUMP                             ; [+12]
+      271 MOVE                             R9 R7
+      272 GETUPVAL                         R10 0
+      273 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      275 GETUPVAL                         R11 24
+      276 GETTABLEKS                       R11 R11 K16 ["Provider"]
+      278 CALL                             R10 1 -1
+      279 FASTCALL                         TABLE_INSERT ; [+2]
+      280 GETIMPORT                        R8 K27 [table.insert]
+      282 CALL                             R8 -1 0
+      283 GETUPVAL                         R8 0
+      284 GETTABLEKS                       R8 R8 K7 ["createElement"]
+      286 GETUPVAL                         R9 9
+      287 DUPTABLE                         R10 K15 [{"providers"}]
+      288 SETTABLEKS                       R7 R10 K14 ["providers"]
+      290 GETUPVAL                         R11 0
+      291 GETTABLEKS                       R11 R11 K7 ["createElement"]
+      293 GETUPVAL                         R12 25
+      294 DUPTABLE                         R13 K34 [{"Avatar", "IsSelected", "onBack"}]
+      295 GETTABLEKS                       R14 R2 K5 ["avatar"]
+      297 SETTABLEKS                       R14 R13 K31 ["Avatar"]
+      299 GETTABLEKS                       R14 R2 K35 ["isSelected"]
+      301 SETTABLEKS                       R14 R13 K32 ["IsSelected"]
+      303 GETUPVAL                         R15 26
+      304 CALL                             R15 0 1
+      305 JUMPIFNOT                        R15 ; [+3]
+      306 GETTABLEKS                       R14 R1 K36 ["clearAvatar"]
+      308 JUMP                             ; [+1]
+      309 LOADNIL                          R14
+      310 SETTABLEKS                       R14 R13 K33 ["onBack"]
+      312 CALL                             R11 2 -1
+      313 CALL                             R8 -1 1
+      314 MOVE                             R6 R8
+      315 RETURN                           R6 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -383,62 +371,56 @@ MAIN:
       211 GETIMPORT                        R23 K5 [require]
       213 GETTABLEKS                       R24 R0 K9 ["Src"]
       215 GETTABLEKS                       R24 R24 K30 ["Flags"]
-      217 GETTABLEKS                       R24 R24 K33 ["getFFlagAvatarPreviewerLookComposer"]
+      217 GETTABLEKS                       R24 R24 K33 ["getFFlagAvatarPreviewerStartFromAssetId"]
       219 CALL                             R23 1 1
       220 GETIMPORT                        R24 K5 [require]
       222 GETTABLEKS                       R25 R0 K9 ["Src"]
       224 GETTABLEKS                       R25 R25 K30 ["Flags"]
-      226 GETTABLEKS                       R25 R25 K34 ["getFFlagAvatarPreviewerStartFromAssetId"]
+      226 GETTABLEKS                       R25 R25 K34 ["getFFlagAvatarPreviewerAvatarLooksEnabled"]
       228 CALL                             R24 1 1
       229 GETIMPORT                        R25 K5 [require]
       231 GETTABLEKS                       R26 R0 K9 ["Src"]
-      233 GETTABLEKS                       R26 R26 K30 ["Flags"]
-      235 GETTABLEKS                       R26 R26 K35 ["getFFlagAvatarPreviewerAvatarLooksEnabled"]
+      233 GETTABLEKS                       R26 R26 K35 ["Hooks"]
+      235 GETTABLEKS                       R26 R26 K36 ["useAutoSetupState"]
       237 CALL                             R25 1 1
       238 GETIMPORT                        R26 K5 [require]
       240 GETTABLEKS                       R27 R0 K9 ["Src"]
-      242 GETTABLEKS                       R27 R27 K36 ["Hooks"]
-      244 GETTABLEKS                       R27 R27 K37 ["useAutoSetupState"]
+      242 GETTABLEKS                       R27 R27 K35 ["Hooks"]
+      244 GETTABLEKS                       R27 R27 K37 ["useAvatarCreationState"]
       246 CALL                             R26 1 1
       247 GETIMPORT                        R27 K5 [require]
       249 GETTABLEKS                       R28 R0 K9 ["Src"]
-      251 GETTABLEKS                       R28 R28 K36 ["Hooks"]
-      253 GETTABLEKS                       R28 R28 K38 ["useAvatarCreationState"]
+      251 GETTABLEKS                       R28 R28 K35 ["Hooks"]
+      253 GETTABLEKS                       R28 R28 K38 ["useMostRecentSelected"]
       255 CALL                             R27 1 1
-      256 GETIMPORT                        R28 K5 [require]
-      258 GETTABLEKS                       R29 R0 K9 ["Src"]
-      260 GETTABLEKS                       R29 R29 K36 ["Hooks"]
-      262 GETTABLEKS                       R29 R29 K39 ["useMostRecentSelected"]
-      264 CALL                             R28 1 1
-      265 GETTABLEKS                       R29 R1 K40 ["ContextServices"]
-      267 GETTABLEKS                       R29 R29 K41 ["Analytics"]
-      269 DUPCLOSURE                       R30 K42 [PROTO_2]
-      270 CAPTURE                          VAL R2
-      271 CAPTURE                          VAL R11
-      272 CAPTURE                          VAL R28
-      273 CAPTURE                          VAL R26
-      274 CAPTURE                          VAL R27
-      275 CAPTURE                          VAL R29
-      276 CAPTURE                          VAL R7
-      277 CAPTURE                          VAL R21
-      278 CAPTURE                          VAL R3
-      279 CAPTURE                          VAL R20
-      280 CAPTURE                          VAL R8
-      281 CAPTURE                          VAL R5
-      282 CAPTURE                          VAL R6
-      283 CAPTURE                          VAL R13
-      284 CAPTURE                          VAL R23
-      285 CAPTURE                          VAL R14
-      286 CAPTURE                          VAL R12
-      287 CAPTURE                          VAL R9
-      288 CAPTURE                          VAL R15
-      289 CAPTURE                          VAL R10
-      290 CAPTURE                          VAL R16
-      291 CAPTURE                          VAL R24
-      292 CAPTURE                          VAL R17
-      293 CAPTURE                          VAL R25
-      294 CAPTURE                          VAL R18
-      295 CAPTURE                          VAL R19
-      296 CAPTURE                          VAL R4
-      297 CAPTURE                          VAL R22
-      298 RETURN                           R30 1
+      256 GETTABLEKS                       R28 R1 K39 ["ContextServices"]
+      258 GETTABLEKS                       R28 R28 K40 ["Analytics"]
+      260 DUPCLOSURE                       R29 K41 [PROTO_2]
+      261 CAPTURE                          VAL R2
+      262 CAPTURE                          VAL R11
+      263 CAPTURE                          VAL R27
+      264 CAPTURE                          VAL R25
+      265 CAPTURE                          VAL R26
+      266 CAPTURE                          VAL R28
+      267 CAPTURE                          VAL R7
+      268 CAPTURE                          VAL R21
+      269 CAPTURE                          VAL R3
+      270 CAPTURE                          VAL R20
+      271 CAPTURE                          VAL R8
+      272 CAPTURE                          VAL R5
+      273 CAPTURE                          VAL R6
+      274 CAPTURE                          VAL R13
+      275 CAPTURE                          VAL R14
+      276 CAPTURE                          VAL R12
+      277 CAPTURE                          VAL R9
+      278 CAPTURE                          VAL R15
+      279 CAPTURE                          VAL R10
+      280 CAPTURE                          VAL R16
+      281 CAPTURE                          VAL R23
+      282 CAPTURE                          VAL R17
+      283 CAPTURE                          VAL R24
+      284 CAPTURE                          VAL R18
+      285 CAPTURE                          VAL R19
+      286 CAPTURE                          VAL R4
+      287 CAPTURE                          VAL R22
+      288 RETURN                           R29 1

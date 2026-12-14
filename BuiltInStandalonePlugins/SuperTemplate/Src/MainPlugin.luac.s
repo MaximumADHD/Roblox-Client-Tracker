@@ -72,39 +72,45 @@ PROTO_4:
        33 GETTABLEKS                       R5 R5 K6 ["createElement"]
        35 GETUPVAL                         R6 6
        36 DUPTABLE                         R7 K8 [{"providers"}]
-       37 NEWTABLE                         R8 0 3
+       37 NEWTABLE                         R8 0 4
        39 GETUPVAL                         R9 2
        40 GETTABLEKS                       R9 R9 K6 ["createElement"]
        42 GETUPVAL                         R10 7
-       43 CALL                             R9 1 1
-       44 GETUPVAL                         R10 2
-       45 GETTABLEKS                       R10 R10 K6 ["createElement"]
-       47 GETUPVAL                         R11 8
-       48 DUPTABLE                         R12 K11 [{"plugin", "overlayGui"}]
-       49 SETTABLEKS                       R1 R12 K9 ["plugin"]
-       51 SETTABLEKS                       R2 R12 K10 ["overlayGui"]
-       53 CALL                             R10 2 1
+       43 GETTABLEKS                       R10 R10 K9 ["Provider"]
+       45 DUPTABLE                         R11 K11 [{"value"}]
+       46 SETTABLEKS                       R1 R11 K10 ["value"]
+       48 CALL                             R9 2 1
+       49 GETUPVAL                         R10 2
+       50 GETTABLEKS                       R10 R10 K6 ["createElement"]
+       52 GETUPVAL                         R11 8
+       53 CALL                             R10 1 1
        54 GETUPVAL                         R11 2
        55 GETTABLEKS                       R11 R11 K6 ["createElement"]
-       57 GETUPVAL                         R12 3
-       58 GETTABLEKS                       R12 R12 K12 ["Provider"]
-       60 DUPTABLE                         R13 K14 [{"localization"}]
-       61 SETTABLEKS                       R4 R13 K13 ["localization"]
-       63 CALL                             R11 2 -1
-       64 SETLIST                          R8 R9 -1 [1]
-       66 SETTABLEKS                       R8 R7 K7 ["providers"]
-       68 DUPTABLE                         R8 K16 [{"BasicExample"}]
-       69 JUMPIFNOT                        R3 ; [+7]
-       70 GETUPVAL                         R9 2
-       71 GETTABLEKS                       R9 R9 K6 ["createElement"]
-       73 GETUPVAL                         R10 9
-       74 DUPTABLE                         R11 K19 [{["showContent"] = True}]
-       75 CALL                             R9 2 1
-       76 JUMP                             ; [+1]
-       77 LOADNIL                          R9
-       78 SETTABLEKS                       R9 R8 K15 ["BasicExample"]
-       80 CALL                             R5 3 -1
-       81 RETURN                           R5 -1
+       57 GETUPVAL                         R12 9
+       58 DUPTABLE                         R13 K14 [{"plugin", "overlayGui"}]
+       59 SETTABLEKS                       R1 R13 K12 ["plugin"]
+       61 SETTABLEKS                       R2 R13 K13 ["overlayGui"]
+       63 CALL                             R11 2 1
+       64 GETUPVAL                         R12 2
+       65 GETTABLEKS                       R12 R12 K6 ["createElement"]
+       67 GETUPVAL                         R13 3
+       68 GETTABLEKS                       R13 R13 K9 ["Provider"]
+       70 DUPTABLE                         R14 K16 [{"localization"}]
+       71 SETTABLEKS                       R4 R14 K15 ["localization"]
+       73 CALL                             R12 2 -1
+       74 SETLIST                          R8 R9 -1 [1]
+       76 SETTABLEKS                       R8 R7 K7 ["providers"]
+       78 DUPTABLE                         R8 K18 [{"Content"}]
+       79 JUMPIFNOT                        R3 ; [+6]
+       80 GETUPVAL                         R9 2
+       81 GETTABLEKS                       R9 R9 K6 ["createElement"]
+       83 GETUPVAL                         R10 10
+       84 CALL                             R9 1 1
+       85 JUMP                             ; [+1]
+       86 LOADNIL                          R9
+       87 SETTABLEKS                       R9 R8 K17 ["Content"]
+       89 CALL                             R5 3 -1
+       90 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -146,40 +152,46 @@ MAIN:
        64 GETTABLEKS                       R12 R12 K21 ["StudioUri"]
        66 GETIMPORT                        R13 K5 [require]
        68 GETTABLEKS                       R14 R0 K22 ["Src"]
-       70 GETTABLEKS                       R14 R14 K23 ["Hooks"]
-       72 GETTABLEKS                       R14 R14 K24 ["useToggleAction"]
+       70 GETTABLEKS                       R14 R14 K16 ["Contexts"]
+       72 GETTABLEKS                       R14 R14 K23 ["PluginContext"]
        74 CALL                             R13 1 1
        75 GETIMPORT                        R14 K5 [require]
        77 GETTABLEKS                       R15 R0 K22 ["Src"]
-       79 GETTABLEKS                       R15 R15 K25 ["Components"]
-       81 GETTABLEKS                       R15 R15 K26 ["BasicExample_Foundation"]
+       79 GETTABLEKS                       R15 R15 K24 ["Hooks"]
+       81 GETTABLEKS                       R15 R15 K25 ["useToggleAction"]
        83 CALL                             R14 1 1
-       84 GETTABLEKS                       R15 R0 K22 ["Src"]
-       86 GETTABLEKS                       R15 R15 K27 ["Resources"]
-       88 GETTABLEKS                       R15 R15 K17 ["Localization"]
-       90 GETTABLEKS                       R15 R15 K28 ["SourceStrings"]
-       92 GETTABLEKS                       R16 R0 K22 ["Src"]
-       94 GETTABLEKS                       R16 R16 K27 ["Resources"]
-       96 GETTABLEKS                       R16 R16 K17 ["Localization"]
-       98 GETTABLEKS                       R16 R16 K29 ["LocalizedStrings"]
-      100 GETTABLEKS                       R17 R12 K30 ["fromAction"]
-      102 LOADK                            R18 K2 ["SuperTemplate"]
-      103 LOADK                            R19 K31 ["Toggle"]
-      104 CALL                             R17 2 1
-      105 DUPCLOSURE                       R18 K32 [PROTO_0]
-      106 CAPTURE                          VAL R1
-      107 CAPTURE                          VAL R11
-      108 CAPTURE                          VAL R7
-      109 CAPTURE                          VAL R8
-      110 DUPCLOSURE                       R19 K33 [PROTO_4]
-      111 CAPTURE                          VAL R13
-      112 CAPTURE                          VAL R17
-      113 CAPTURE                          VAL R1
-      114 CAPTURE                          VAL R9
-      115 CAPTURE                          VAL R15
-      116 CAPTURE                          VAL R16
-      117 CAPTURE                          VAL R6
-      118 CAPTURE                          VAL R10
-      119 CAPTURE                          VAL R18
+       84 GETIMPORT                        R15 K5 [require]
+       86 GETTABLEKS                       R16 R0 K22 ["Src"]
+       88 GETTABLEKS                       R16 R16 K26 ["Components"]
+       90 GETTABLEKS                       R16 R16 K27 ["ExampleGallery"]
+       92 CALL                             R15 1 1
+       93 GETTABLEKS                       R16 R0 K22 ["Src"]
+       95 GETTABLEKS                       R16 R16 K28 ["Resources"]
+       97 GETTABLEKS                       R16 R16 K17 ["Localization"]
+       99 GETTABLEKS                       R16 R16 K29 ["SourceStrings"]
+      101 GETTABLEKS                       R17 R0 K22 ["Src"]
+      103 GETTABLEKS                       R17 R17 K28 ["Resources"]
+      105 GETTABLEKS                       R17 R17 K17 ["Localization"]
+      107 GETTABLEKS                       R17 R17 K30 ["LocalizedStrings"]
+      109 GETTABLEKS                       R18 R12 K31 ["fromAction"]
+      111 LOADK                            R19 K2 ["SuperTemplate"]
+      112 LOADK                            R20 K32 ["Toggle"]
+      113 CALL                             R18 2 1
+      114 DUPCLOSURE                       R19 K33 [PROTO_0]
+      115 CAPTURE                          VAL R1
+      116 CAPTURE                          VAL R11
+      117 CAPTURE                          VAL R7
+      118 CAPTURE                          VAL R8
+      119 DUPCLOSURE                       R20 K34 [PROTO_4]
       120 CAPTURE                          VAL R14
-      121 RETURN                           R19 1
+      121 CAPTURE                          VAL R18
+      122 CAPTURE                          VAL R1
+      123 CAPTURE                          VAL R9
+      124 CAPTURE                          VAL R16
+      125 CAPTURE                          VAL R17
+      126 CAPTURE                          VAL R6
+      127 CAPTURE                          VAL R13
+      128 CAPTURE                          VAL R10
+      129 CAPTURE                          VAL R19
+      130 CAPTURE                          VAL R15
+      131 RETURN                           R20 1

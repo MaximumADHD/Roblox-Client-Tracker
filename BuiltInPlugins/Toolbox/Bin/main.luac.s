@@ -289,7 +289,7 @@ PROTO_8:
       249 GETUPVAL                         R29 18
       250 GETTABLEKS                       R29 R29 K48 ["createElement"]
       252 GETUPVAL                         R30 23
-      253 DUPTABLE                         R31 K59 [{"ixp", "localization", "plugin", "theme", "store", "settings"}]
+      253 DUPTABLE                         R31 K60 [{"ixp", "localization", "plugin", "design", "theme", "store", "settings"}]
       254 GETUPVAL                         R33 11
       255 JUMPIFNOT                        R33 ; [+2]
       256 MOVE                             R32 R27
@@ -300,20 +300,22 @@ PROTO_8:
       262 SETTABLEKS                       R32 R31 K57 ["localization"]
       264 GETUPVAL                         R32 22
       265 SETTABLEKS                       R32 R31 K50 ["plugin"]
-      267 SETTABLEKS                       R24 R31 K52 ["theme"]
-      269 SETTABLEKS                       R23 R31 K51 ["store"]
-      271 GETIMPORT                        R32 K60 [settings]
-      273 SETTABLEKS                       R32 R31 K58 ["settings"]
-      275 NEWTABLE                         R32 0 1
-      277 MOVE                             R33 R28
-      278 SETLIST                          R32 R33 1 [1]
-      280 CALL                             R29 3 1
-      281 GETUPVAL                         R30 18
-      282 GETTABLEKS                       R30 R30 K61 ["mount"]
-      284 MOVE                             R31 R29
-      285 CALL                             R30 1 1
-      286 SETUPVAL                         R30 0
-      287 RETURN                           R23 1
+      267 GETUPVAL                         R32 25
+      268 SETTABLEKS                       R32 R31 K58 ["design"]
+      270 SETTABLEKS                       R24 R31 K52 ["theme"]
+      272 SETTABLEKS                       R23 R31 K51 ["store"]
+      274 GETIMPORT                        R32 K61 [settings]
+      276 SETTABLEKS                       R32 R31 K59 ["settings"]
+      278 NEWTABLE                         R32 0 1
+      280 MOVE                             R33 R28
+      281 SETLIST                          R32 R33 1 [1]
+      283 CALL                             R29 3 1
+      284 GETUPVAL                         R30 18
+      285 GETTABLEKS                       R30 R30 K62 ["mount"]
+      287 MOVE                             R31 R29
+      288 CALL                             R30 1 1
+      289 SETUPVAL                         R30 0
+      290 RETURN                           R23 1
 
 PROTO_9:
         0 GETUPVAL                         R0 0
@@ -935,7 +937,7 @@ PROTO_24:
        65 CALL                             R10 3 0
        66 GETUPVAL                         R10 12
        67 CALL                             R10 0 1
-       68 JUMPIF                           R10 ; [+85]
+       68 JUMPIF                           R10 ; [+88]
        69 GETUPVAL                         R10 14
        70 GETTABLEKS                       R10 R10 K8 ["createElement"]
        72 GETUPVAL                         R11 19
@@ -968,119 +970,121 @@ PROTO_24:
       110 GETUPVAL                         R13 14
       111 GETTABLEKS                       R13 R13 K8 ["createElement"]
       113 GETUPVAL                         R14 25
-      114 DUPTABLE                         R15 K24 [{"localization", "plugin", "theme", "store", "settings", "assetAnalytics", "analytics", "ixp"}]
+      114 DUPTABLE                         R15 K25 [{"localization", "plugin", "design", "theme", "store", "settings", "assetAnalytics", "analytics", "ixp"}]
       115 GETUPVAL                         R16 26
       116 SETTABLEKS                       R16 R15 K20 ["localization"]
       118 GETUPVAL                         R16 6
       119 SETTABLEKS                       R16 R15 K9 ["plugin"]
-      121 SETTABLEKS                       R3 R15 K12 ["theme"]
-      123 GETUPVAL                         R16 0
-      124 SETTABLEKS                       R16 R15 K10 ["store"]
-      126 SETTABLEKS                       R2 R15 K11 ["settings"]
-      128 SETTABLEKS                       R0 R15 K21 ["assetAnalytics"]
-      130 SETTABLEKS                       R1 R15 K22 ["analytics"]
-      132 SETTABLEKS                       R11 R15 K23 ["ixp"]
-      134 NEWTABLE                         R16 0 1
-      136 MOVE                             R17 R10
-      137 SETLIST                          R16 R17 1 [1]
-      139 CALL                             R13 3 1
-      140 MOVE                             R12 R13
-      141 GETUPVAL                         R13 14
-      142 GETTABLEKS                       R13 R13 K25 ["mount"]
-      144 MOVE                             R14 R12
-      145 CALL                             R13 1 1
-      146 MOVE                             R7 R13
-      147 JUMPIFNOT                        R8 ; [+6]
-      148 LOADK                            R15 K26 ["Roact tree"]
-      149 MOVE                             R16 R7
-      150 GETUPVAL                         R17 14
-      151 NAMECALL                         R13 R8 K27 ["addRoactTree"]
-      153 CALL                             R13 4 0
-      154 GETUPVAL                         R11 20
-      155 GETTABLEKS                       R11 R11 K29 ["signals"]
-      157 GETTABLEKS                       R10 R11 K28 ["StudioAssetService.OnPromptSaveInstanceToRobloxAsync"]
-      159 NEWCLOSURE                       R12 P3
-      160 CAPTURE                          UPVAL U27
-      161 CAPTURE                          UPVAL U17
-      162 CAPTURE                          UPVAL U28
-      163 CAPTURE                          UPVAL U29
-      164 CAPTURE                          UPVAL U16
-      165 CAPTURE                          UPVAL U30
-      166 CAPTURE                          UPVAL U31
-      167 CAPTURE                          UPVAL U21
-      168 CAPTURE                          UPVAL U0
-      169 CAPTURE                          UPVAL U22
-      170 CAPTURE                          VAL R4
-      171 CAPTURE                          UPVAL U23
-      172 NAMECALL                         R10 R10 K30 ["Connect"]
-      174 CALL                             R10 2 0
-      175 GETUPVAL                         R11 20
-      176 GETTABLEKS                       R11 R11 K29 ["signals"]
-      178 GETTABLEKS                       R10 R11 K31 ["StudioAssetService.OnSaveToRoblox"]
-      180 NEWCLOSURE                       R12 P4
-      181 CAPTURE                          UPVAL U27
-      182 CAPTURE                          UPVAL U32
-      183 CAPTURE                          UPVAL U33
-      184 CAPTURE                          UPVAL U16
-      185 CAPTURE                          UPVAL U17
-      186 CAPTURE                          UPVAL U21
-      187 CAPTURE                          UPVAL U0
-      188 CAPTURE                          UPVAL U22
-      189 CAPTURE                          VAL R4
-      190 CAPTURE                          UPVAL U23
-      191 NAMECALL                         R10 R10 K30 ["Connect"]
-      193 CALL                             R10 2 0
-      194 GETUPVAL                         R11 20
-      195 GETTABLEKS                       R11 R11 K29 ["signals"]
-      197 GETTABLEKS                       R10 R11 K32 ["StudioService.OnImportFromRoblox"]
-      199 NEWCLOSURE                       R12 P5
-      200 CAPTURE                          UPVAL U16
-      201 CAPTURE                          UPVAL U17
-      202 NAMECALL                         R10 R10 K30 ["Connect"]
-      204 CALL                             R10 2 0
-      205 GETUPVAL                         R11 20
-      206 GETTABLEKS                       R11 R11 K29 ["signals"]
-      208 GETTABLEKS                       R10 R11 K33 ["StudioService.OnOpenManagePackagePlugin"]
-      210 NEWCLOSURE                       R12 P6
-      211 CAPTURE                          UPVAL U16
-      212 CAPTURE                          UPVAL U17
-      213 NAMECALL                         R10 R10 K30 ["Connect"]
-      215 CALL                             R10 2 0
-      216 GETUPVAL                         R11 20
-      217 GETTABLEKS                       R11 R11 K29 ["signals"]
-      219 GETTABLEKS                       R10 R11 K34 ["StudioService.OnPublishAsPlugin"]
-      221 NEWCLOSURE                       R12 P7
-      222 CAPTURE                          UPVAL U16
-      223 CAPTURE                          UPVAL U17
-      224 CAPTURE                          UPVAL U27
-      225 CAPTURE                          UPVAL U21
-      226 CAPTURE                          UPVAL U0
-      227 CAPTURE                          UPVAL U22
-      228 CAPTURE                          VAL R4
-      229 CAPTURE                          UPVAL U23
-      230 NAMECALL                         R10 R10 K30 ["Connect"]
-      232 CALL                             R10 2 0
-      233 GETUPVAL                         R11 20
-      234 GETTABLEKS                       R11 R11 K29 ["signals"]
-      236 GETTABLEKS                       R10 R11 K35 ["MemStorageService.OpenAssetConfiguration"]
-      238 NEWCLOSURE                       R12 P8
-      239 CAPTURE                          UPVAL U34
-      240 CAPTURE                          UPVAL U35
-      241 CAPTURE                          UPVAL U36
-      242 CAPTURE                          UPVAL U16
-      243 CAPTURE                          UPVAL U17
-      244 NAMECALL                         R10 R10 K30 ["Connect"]
-      246 CALL                             R10 2 0
-      247 GETUPVAL                         R10 33
-      248 GETTABLEKS                       R10 R10 K36 ["registerLocalization"]
-      250 GETUPVAL                         R11 26
-      251 CALL                             R10 1 0
-      252 GETUPVAL                         R10 33
-      253 GETTABLEKS                       R10 R10 K37 ["registerProcessDragHandler"]
-      255 GETUPVAL                         R11 6
-      256 CALL                             R10 1 0
-      257 CLOSEUPVALS                      R7
-      258 RETURN                           R0 0
+      121 GETUPVAL                         R16 27
+      122 SETTABLEKS                       R16 R15 K21 ["design"]
+      124 SETTABLEKS                       R3 R15 K12 ["theme"]
+      126 GETUPVAL                         R16 0
+      127 SETTABLEKS                       R16 R15 K10 ["store"]
+      129 SETTABLEKS                       R2 R15 K11 ["settings"]
+      131 SETTABLEKS                       R0 R15 K22 ["assetAnalytics"]
+      133 SETTABLEKS                       R1 R15 K23 ["analytics"]
+      135 SETTABLEKS                       R11 R15 K24 ["ixp"]
+      137 NEWTABLE                         R16 0 1
+      139 MOVE                             R17 R10
+      140 SETLIST                          R16 R17 1 [1]
+      142 CALL                             R13 3 1
+      143 MOVE                             R12 R13
+      144 GETUPVAL                         R13 14
+      145 GETTABLEKS                       R13 R13 K26 ["mount"]
+      147 MOVE                             R14 R12
+      148 CALL                             R13 1 1
+      149 MOVE                             R7 R13
+      150 JUMPIFNOT                        R8 ; [+6]
+      151 LOADK                            R15 K27 ["Roact tree"]
+      152 MOVE                             R16 R7
+      153 GETUPVAL                         R17 14
+      154 NAMECALL                         R13 R8 K28 ["addRoactTree"]
+      156 CALL                             R13 4 0
+      157 GETUPVAL                         R11 20
+      158 GETTABLEKS                       R11 R11 K30 ["signals"]
+      160 GETTABLEKS                       R10 R11 K29 ["StudioAssetService.OnPromptSaveInstanceToRobloxAsync"]
+      162 NEWCLOSURE                       R12 P3
+      163 CAPTURE                          UPVAL U28
+      164 CAPTURE                          UPVAL U17
+      165 CAPTURE                          UPVAL U29
+      166 CAPTURE                          UPVAL U30
+      167 CAPTURE                          UPVAL U16
+      168 CAPTURE                          UPVAL U31
+      169 CAPTURE                          UPVAL U32
+      170 CAPTURE                          UPVAL U21
+      171 CAPTURE                          UPVAL U0
+      172 CAPTURE                          UPVAL U22
+      173 CAPTURE                          VAL R4
+      174 CAPTURE                          UPVAL U23
+      175 NAMECALL                         R10 R10 K31 ["Connect"]
+      177 CALL                             R10 2 0
+      178 GETUPVAL                         R11 20
+      179 GETTABLEKS                       R11 R11 K30 ["signals"]
+      181 GETTABLEKS                       R10 R11 K32 ["StudioAssetService.OnSaveToRoblox"]
+      183 NEWCLOSURE                       R12 P4
+      184 CAPTURE                          UPVAL U28
+      185 CAPTURE                          UPVAL U33
+      186 CAPTURE                          UPVAL U34
+      187 CAPTURE                          UPVAL U16
+      188 CAPTURE                          UPVAL U17
+      189 CAPTURE                          UPVAL U21
+      190 CAPTURE                          UPVAL U0
+      191 CAPTURE                          UPVAL U22
+      192 CAPTURE                          VAL R4
+      193 CAPTURE                          UPVAL U23
+      194 NAMECALL                         R10 R10 K31 ["Connect"]
+      196 CALL                             R10 2 0
+      197 GETUPVAL                         R11 20
+      198 GETTABLEKS                       R11 R11 K30 ["signals"]
+      200 GETTABLEKS                       R10 R11 K33 ["StudioService.OnImportFromRoblox"]
+      202 NEWCLOSURE                       R12 P5
+      203 CAPTURE                          UPVAL U16
+      204 CAPTURE                          UPVAL U17
+      205 NAMECALL                         R10 R10 K31 ["Connect"]
+      207 CALL                             R10 2 0
+      208 GETUPVAL                         R11 20
+      209 GETTABLEKS                       R11 R11 K30 ["signals"]
+      211 GETTABLEKS                       R10 R11 K34 ["StudioService.OnOpenManagePackagePlugin"]
+      213 NEWCLOSURE                       R12 P6
+      214 CAPTURE                          UPVAL U16
+      215 CAPTURE                          UPVAL U17
+      216 NAMECALL                         R10 R10 K31 ["Connect"]
+      218 CALL                             R10 2 0
+      219 GETUPVAL                         R11 20
+      220 GETTABLEKS                       R11 R11 K30 ["signals"]
+      222 GETTABLEKS                       R10 R11 K35 ["StudioService.OnPublishAsPlugin"]
+      224 NEWCLOSURE                       R12 P7
+      225 CAPTURE                          UPVAL U16
+      226 CAPTURE                          UPVAL U17
+      227 CAPTURE                          UPVAL U28
+      228 CAPTURE                          UPVAL U21
+      229 CAPTURE                          UPVAL U0
+      230 CAPTURE                          UPVAL U22
+      231 CAPTURE                          VAL R4
+      232 CAPTURE                          UPVAL U23
+      233 NAMECALL                         R10 R10 K31 ["Connect"]
+      235 CALL                             R10 2 0
+      236 GETUPVAL                         R11 20
+      237 GETTABLEKS                       R11 R11 K30 ["signals"]
+      239 GETTABLEKS                       R10 R11 K36 ["MemStorageService.OpenAssetConfiguration"]
+      241 NEWCLOSURE                       R12 P8
+      242 CAPTURE                          UPVAL U35
+      243 CAPTURE                          UPVAL U36
+      244 CAPTURE                          UPVAL U37
+      245 CAPTURE                          UPVAL U16
+      246 CAPTURE                          UPVAL U17
+      247 NAMECALL                         R10 R10 K31 ["Connect"]
+      249 CALL                             R10 2 0
+      250 GETUPVAL                         R10 34
+      251 GETTABLEKS                       R10 R10 K37 ["registerLocalization"]
+      253 GETUPVAL                         R11 26
+      254 CALL                             R10 1 0
+      255 GETUPVAL                         R10 34
+      256 GETTABLEKS                       R10 R10 K38 ["registerProcessDragHandler"]
+      258 GETUPVAL                         R11 6
+      259 CALL                             R10 1 0
+      260 CLOSEUPVALS                      R7
+      261 RETURN                           R0 0
 
 PROTO_25:
         0 JUMPIF                           R0 ; [+1]
@@ -1176,247 +1180,269 @@ PROTO_25:
       151 GETTABLEKS                       R24 R20 K32 ["Dev"]
       153 GETTABLEKS                       R24 R24 K33 ["DeveloperTools"]
       155 CALL                             R23 1 1
-      156 JUMPIFNOT                        R4 ; [+4]
-      157 GETTABLEKS                       R24 R21 K34 ["setGlobalConfig"]
-      159 DUPTABLE                         R25 K39 [{["elementTracing"] = True, ["propValidation"] = True, ["typeChecks"] = True}]
-      160 CALL                             R24 1 0
-      161 GETIMPORT                        R24 K13 [require]
-      163 GETTABLEKS                       R25 R20 K40 ["Rodux"]
-      165 CALL                             R24 1 1
-      166 GETIMPORT                        R25 K13 [require]
-      168 GETTABLEKS                       R26 R3 K41 ["InsertAsset"]
-      170 CALL                             R25 1 1
-      171 GETIMPORT                        R26 K13 [require]
-      173 GETTABLEKS                       R27 R3 K42 ["Analytics"]
-      175 GETTABLEKS                       R27 R27 K43 ["AssetAnalyticsContextItem"]
-      177 CALL                             R26 1 1
-      178 GETIMPORT                        R27 K13 [require]
-      180 GETTABLEKS                       R28 R3 K44 ["DebugFlags"]
-      182 CALL                             R27 1 1
-      183 GETIMPORT                        R28 K13 [require]
-      185 GETTABLEKS                       R29 R3 K45 ["Settings"]
-      187 CALL                             R28 1 1
-      188 GETIMPORT                        R29 K13 [require]
-      190 GETTABLEKS                       R30 R3 K46 ["ToolboxTheme"]
-      192 CALL                             R29 1 1
-      193 GETIMPORT                        R30 K13 [require]
-      195 GETTABLEKS                       R31 R3 K47 ["AssetConfigTheme"]
-      197 CALL                             R30 1 1
-      198 GETIMPORT                        R31 K13 [require]
-      200 GETTABLEKS                       R32 R3 K48 ["AssetConfigConstants"]
-      202 CALL                             R31 1 1
-      203 GETIMPORT                        R32 K13 [require]
-      205 GETTABLEKS                       R33 R3 K49 ["AssetConfigUtil"]
-      207 CALL                             R32 1 1
-      208 GETIMPORT                        R33 K13 [require]
-      210 GETTABLEKS                       R34 R3 K42 ["Analytics"]
-      212 GETTABLEKS                       R34 R34 K50 ["makeToolboxAnalyticsContext"]
-      214 CALL                             R33 1 1
-      215 GETIMPORT                        R34 K13 [require]
-      217 GETTABLEKS                       R35 R2 K3 ["Src"]
-      219 GETTABLEKS                       R35 R35 K51 ["ContextServices"]
-      221 GETTABLEKS                       R35 R35 K52 ["IXPContext"]
-      223 CALL                             R34 1 1
-      224 GETTABLEKS                       R35 R27 K53 ["shouldDebugWarnings"]
-      226 CALL                             R35 0 1
-      227 JUMPIFNOT                        R35 ; [+13]
-      228 GETIMPORT                        R35 K13 [require]
-      230 GETTABLEKS                       R36 R20 K31 ["Framework"]
-      232 CALL                             R35 1 1
-      233 GETTABLEKS                       R35 R35 K4 ["Util"]
-      235 GETTABLEKS                       R35 R35 K54 ["Promise"]
-      237 GETIMPORT                        R36 K56 [warn]
-      239 SETTABLEKS                       R36 R35 K57 ["onUnhandledRejection"]
-      241 GETIMPORT                        R35 K13 [require]
-      243 GETTABLEKS                       R36 R2 K3 ["Src"]
-      245 GETTABLEKS                       R36 R36 K58 ["Types"]
-      247 GETTABLEKS                       R36 R36 K59 ["Background"]
-      249 CALL                             R35 1 1
-      250 GETIMPORT                        R36 K13 [require]
-      252 GETTABLEKS                       R37 R2 K3 ["Src"]
-      254 GETTABLEKS                       R37 R37 K58 ["Types"]
-      256 GETTABLEKS                       R37 R37 K60 ["Suggestion"]
-      258 CALL                             R36 1 1
-      259 GETIMPORT                        R37 K13 [require]
-      261 GETTABLEKS                       R38 R2 K3 ["Src"]
-      263 GETTABLEKS                       R38 R38 K58 ["Types"]
-      265 GETTABLEKS                       R38 R38 K61 ["ConfigTypes"]
-      267 CALL                             R37 1 1
-      268 GETIMPORT                        R38 K13 [require]
-      270 GETTABLEKS                       R39 R2 K3 ["Src"]
-      272 GETTABLEKS                       R39 R39 K62 ["Components"]
-      274 GETTABLEKS                       R39 R39 K63 ["ToolboxPlugin"]
-      276 CALL                             R38 1 1
-      277 GETIMPORT                        R39 K13 [require]
-      279 GETTABLEKS                       R40 R2 K3 ["Src"]
-      281 GETTABLEKS                       R40 R40 K4 ["Util"]
-      283 GETTABLEKS                       R40 R40 K64 ["ToolboxUtilities"]
-      285 CALL                             R39 1 1
-      286 GETTABLEKS                       R39 R39 K65 ["getToolboxEnabled"]
-      288 GETIMPORT                        R40 K13 [require]
-      290 GETTABLEKS                       R41 R2 K3 ["Src"]
-      292 GETTABLEKS                       R41 R41 K4 ["Util"]
-      294 GETTABLEKS                       R41 R41 K66 ["ToolboxCommunication"]
-      296 CALL                             R40 1 1
-      297 GETIMPORT                        R41 K13 [require]
-      299 GETTABLEKS                       R42 R2 K3 ["Src"]
-      301 GETTABLEKS                       R42 R42 K67 ["Reducers"]
-      303 GETTABLEKS                       R42 R42 K68 ["ToolboxReducer"]
-      305 CALL                             R41 1 1
+      156 GETTABLEKS                       R24 R22 K34 ["Styling"]
+      158 GETTABLEKS                       R24 R24 K35 ["registerPluginStyles"]
+      160 GETIMPORT                        R25 K13 [require]
+      162 GETTABLEKS                       R26 R2 K3 ["Src"]
+      164 GETTABLEKS                       R26 R26 K14 ["Flags"]
+      166 GETTABLEKS                       R26 R26 K36 ["getFFlagToolboxMigrateStyledDialog"]
+      168 CALL                             R25 1 1
+      169 JUMPIFNOT                        R4 ; [+4]
+      170 GETTABLEKS                       R26 R21 K37 ["setGlobalConfig"]
+      172 DUPTABLE                         R27 K42 [{["elementTracing"] = True, ["propValidation"] = True, ["typeChecks"] = True}]
+      173 CALL                             R26 1 0
+      174 GETIMPORT                        R26 K13 [require]
+      176 GETTABLEKS                       R27 R20 K43 ["Rodux"]
+      178 CALL                             R26 1 1
+      179 GETIMPORT                        R27 K13 [require]
+      181 GETTABLEKS                       R28 R3 K44 ["InsertAsset"]
+      183 CALL                             R27 1 1
+      184 GETIMPORT                        R28 K13 [require]
+      186 GETTABLEKS                       R29 R3 K45 ["Analytics"]
+      188 GETTABLEKS                       R29 R29 K46 ["AssetAnalyticsContextItem"]
+      190 CALL                             R28 1 1
+      191 GETIMPORT                        R29 K13 [require]
+      193 GETTABLEKS                       R30 R3 K47 ["DebugFlags"]
+      195 CALL                             R29 1 1
+      196 GETIMPORT                        R30 K13 [require]
+      198 GETTABLEKS                       R31 R3 K48 ["Settings"]
+      200 CALL                             R30 1 1
+      201 GETIMPORT                        R31 K13 [require]
+      203 GETTABLEKS                       R32 R3 K49 ["ToolboxTheme"]
+      205 CALL                             R31 1 1
+      206 GETIMPORT                        R32 K13 [require]
+      208 GETTABLEKS                       R33 R3 K50 ["AssetConfigTheme"]
+      210 CALL                             R32 1 1
+      211 GETIMPORT                        R33 K13 [require]
+      213 GETTABLEKS                       R34 R3 K51 ["AssetConfigConstants"]
+      215 CALL                             R33 1 1
+      216 GETIMPORT                        R34 K13 [require]
+      218 GETTABLEKS                       R35 R3 K52 ["AssetConfigUtil"]
+      220 CALL                             R34 1 1
+      221 GETIMPORT                        R35 K13 [require]
+      223 GETTABLEKS                       R36 R3 K45 ["Analytics"]
+      225 GETTABLEKS                       R36 R36 K53 ["makeToolboxAnalyticsContext"]
+      227 CALL                             R35 1 1
+      228 GETIMPORT                        R36 K13 [require]
+      230 GETTABLEKS                       R37 R2 K3 ["Src"]
+      232 GETTABLEKS                       R37 R37 K54 ["ContextServices"]
+      234 GETTABLEKS                       R37 R37 K55 ["IXPContext"]
+      236 CALL                             R36 1 1
+      237 GETTABLEKS                       R37 R29 K56 ["shouldDebugWarnings"]
+      239 CALL                             R37 0 1
+      240 JUMPIFNOT                        R37 ; [+13]
+      241 GETIMPORT                        R37 K13 [require]
+      243 GETTABLEKS                       R38 R20 K31 ["Framework"]
+      245 CALL                             R37 1 1
+      246 GETTABLEKS                       R37 R37 K4 ["Util"]
+      248 GETTABLEKS                       R37 R37 K57 ["Promise"]
+      250 GETIMPORT                        R38 K59 [warn]
+      252 SETTABLEKS                       R38 R37 K60 ["onUnhandledRejection"]
+      254 GETIMPORT                        R37 K13 [require]
+      256 GETTABLEKS                       R38 R2 K3 ["Src"]
+      258 GETTABLEKS                       R38 R38 K61 ["Types"]
+      260 GETTABLEKS                       R38 R38 K62 ["Background"]
+      262 CALL                             R37 1 1
+      263 GETIMPORT                        R38 K13 [require]
+      265 GETTABLEKS                       R39 R2 K3 ["Src"]
+      267 GETTABLEKS                       R39 R39 K61 ["Types"]
+      269 GETTABLEKS                       R39 R39 K63 ["Suggestion"]
+      271 CALL                             R38 1 1
+      272 GETIMPORT                        R39 K13 [require]
+      274 GETTABLEKS                       R40 R2 K3 ["Src"]
+      276 GETTABLEKS                       R40 R40 K61 ["Types"]
+      278 GETTABLEKS                       R40 R40 K64 ["ConfigTypes"]
+      280 CALL                             R39 1 1
+      281 GETIMPORT                        R40 K13 [require]
+      283 GETTABLEKS                       R41 R2 K3 ["Src"]
+      285 GETTABLEKS                       R41 R41 K65 ["Components"]
+      287 GETTABLEKS                       R41 R41 K66 ["ToolboxPlugin"]
+      289 CALL                             R40 1 1
+      290 MOVE                             R42 R25
+      291 CALL                             R42 0 1
+      292 JUMPIFNOT                        R42 ; [+12]
+      293 GETTABLEKS                       R41 R22 K54 ["ContextServices"]
+      295 GETTABLEKS                       R41 R41 K67 ["Design"]
+      297 GETTABLEKS                       R41 R41 K68 ["new"]
+      299 MOVE                             R42 R24
+      300 MOVE                             R43 R0
+      301 MOVE                             R44 R2
+      302 CALL                             R42 2 -1
+      303 CALL                             R41 -1 1
+      304 JUMP                             ; [+1]
+      305 LOADNIL                          R41
       306 GETIMPORT                        R42 K13 [require]
       308 GETTABLEKS                       R43 R2 K3 ["Src"]
-      310 GETTABLEKS                       R43 R43 K67 ["Reducers"]
-      312 GETTABLEKS                       R43 R43 K69 ["AssetConfigReducer"]
+      310 GETTABLEKS                       R43 R43 K4 ["Util"]
+      312 GETTABLEKS                       R43 R43 K69 ["ToolboxUtilities"]
       314 CALL                             R42 1 1
-      315 GETIMPORT                        R43 K13 [require]
-      317 GETTABLEKS                       R44 R2 K3 ["Src"]
-      319 GETTABLEKS                       R44 R44 K70 ["Networking"]
-      321 GETTABLEKS                       R44 R44 K71 ["NetworkInterface"]
-      323 CALL                             R43 1 1
-      324 GETIMPORT                        R44 K13 [require]
-      326 GETTABLEKS                       R45 R2 K3 ["Src"]
-      328 GETTABLEKS                       R45 R45 K62 ["Components"]
-      330 GETTABLEKS                       R45 R45 K72 ["AssetConfiguration"]
-      332 GETTABLEKS                       R45 R45 K73 ["AssetConfigWrapper"]
+      315 GETTABLEKS                       R42 R42 K70 ["getToolboxEnabled"]
+      317 GETIMPORT                        R43 K13 [require]
+      319 GETTABLEKS                       R44 R2 K3 ["Src"]
+      321 GETTABLEKS                       R44 R44 K4 ["Util"]
+      323 GETTABLEKS                       R44 R44 K71 ["ToolboxCommunication"]
+      325 CALL                             R43 1 1
+      326 GETIMPORT                        R44 K13 [require]
+      328 GETTABLEKS                       R45 R2 K3 ["Src"]
+      330 GETTABLEKS                       R45 R45 K72 ["Reducers"]
+      332 GETTABLEKS                       R45 R45 K73 ["ToolboxReducer"]
       334 CALL                             R44 1 1
       335 GETIMPORT                        R45 K13 [require]
       337 GETTABLEKS                       R46 R2 K3 ["Src"]
-      339 GETTABLEKS                       R46 R46 K62 ["Components"]
-      341 GETTABLEKS                       R46 R46 K74 ["ToolboxServiceWrapper"]
+      339 GETTABLEKS                       R46 R46 K72 ["Reducers"]
+      341 GETTABLEKS                       R46 R46 K74 ["AssetConfigReducer"]
       343 CALL                             R45 1 1
       344 GETIMPORT                        R46 K13 [require]
       346 GETTABLEKS                       R47 R2 K3 ["Src"]
-      348 GETTABLEKS                       R47 R47 K70 ["Networking"]
-      350 GETTABLEKS                       R47 R47 K75 ["Requests"]
-      352 GETTABLEKS                       R47 R47 K76 ["GetRolesRequest"]
-      354 CALL                             R46 1 1
-      355 GETIMPORT                        R47 K13 [require]
-      357 GETTABLEKS                       R48 R2 K3 ["Src"]
-      359 GETTABLEKS                       R48 R48 K70 ["Networking"]
-      361 GETTABLEKS                       R48 R48 K75 ["Requests"]
-      363 GETTABLEKS                       R48 R48 K77 ["GetRolesDebugRequest"]
-      365 CALL                             R47 1 1
-      366 GETTABLEKS                       R48 R22 K51 ["ContextServices"]
-      368 GETTABLEKS                       R49 R22 K4 ["Util"]
-      370 GETTABLEKS                       R49 R49 K78 ["ThunkWithArgsMiddleware"]
-      372 GETIMPORT                        R50 K13 [require]
-      374 GETTABLEKS                       R51 R20 K79 ["Dash"]
-      376 CALL                             R50 1 1
-      377 GETTABLEKS                       R51 R50 K80 ["find"]
-      379 GETTABLEKS                       R52 R2 K81 ["Resources"]
-      381 GETTABLEKS                       R52 R52 K82 ["Localization"]
-      383 GETTABLEKS                       R52 R52 K83 ["SourceStrings"]
-      385 GETTABLEKS                       R53 R2 K81 ["Resources"]
-      387 GETTABLEKS                       R53 R53 K82 ["Localization"]
-      389 GETTABLEKS                       R53 R53 K84 ["LocalizedStrings"]
-      391 GETIMPORT                        R54 K6 [game]
-      393 LOADK                            R56 K85 ["HttpService"]
-      394 NAMECALL                         R54 R54 K27 ["GetService"]
-      396 CALL                             R54 2 1
-      397 GETIMPORT                        R55 K6 [game]
-      399 LOADK                            R57 K86 ["RobloxPluginGuiService"]
-      400 NAMECALL                         R55 R55 K27 ["GetService"]
-      402 CALL                             R55 2 1
-      403 GETIMPORT                        R56 K6 [game]
-      405 LOADK                            R58 K87 ["StudioAssetService"]
-      406 NAMECALL                         R56 R56 K27 ["GetService"]
-      408 CALL                             R56 2 1
-      409 MOVE                             R57 R39
-      410 CALL                             R57 0 1
-      411 JUMPIF                           R57 ; [+1]
-      412 RETURN                           R0 0
-      413 GETTABLEKS                       R57 R48 K82 ["Localization"]
-      415 GETTABLEKS                       R57 R57 K88 ["new"]
-      417 DUPTABLE                         R58 K94 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "Toolbox", ["libraries"]}]
-      418 SETTABLEKS                       R52 R58 K89 ["stringResourceTable"]
-      420 SETTABLEKS                       R53 R58 K90 ["translationResourceTable"]
-      422 NEWTABLE                         R59 1 0
-      424 GETTABLEKS                       R60 R22 K81 ["Resources"]
-      426 GETTABLEKS                       R60 R60 K95 ["LOCALIZATION_PROJECT_NAME"]
-      428 DUPTABLE                         R61 K96 [{"stringResourceTable", "translationResourceTable"}]
-      429 GETTABLEKS                       R62 R22 K81 ["Resources"]
-      431 GETTABLEKS                       R62 R62 K83 ["SourceStrings"]
-      433 SETTABLEKS                       R62 R61 K89 ["stringResourceTable"]
-      435 GETTABLEKS                       R62 R22 K81 ["Resources"]
-      437 GETTABLEKS                       R62 R62 K84 ["LocalizedStrings"]
-      439 SETTABLEKS                       R62 R61 K90 ["translationResourceTable"]
-      441 SETTABLE                         R61 R59 R60
-      442 SETTABLEKS                       R59 R58 K93 ["libraries"]
-      444 CALL                             R57 1 1
-      445 NEWCLOSURE                       R58 P0
-      446 CAPTURE                          VAL R29
-      447 NEWCLOSURE                       R59 P1
-      448 CAPTURE                          VAL R30
-      449 LOADNIL                          R60
-      450 LOADNIL                          R61
-      451 NEWCLOSURE                       R62 P2
-      452 CAPTURE                          REF R61
-      453 CAPTURE                          REF R60
-      454 CAPTURE                          VAL R51
-      455 CAPTURE                          VAL R32
-      456 CAPTURE                          VAL R37
-      457 CAPTURE                          VAL R31
-      458 CAPTURE                          VAL R49
-      459 CAPTURE                          VAL R56
-      460 CAPTURE                          VAL R24
-      461 CAPTURE                          VAL R42
-      462 CAPTURE                          VAL R6
-      463 CAPTURE                          VAL R7
-      464 CAPTURE                          VAL R10
-      465 CAPTURE                          VAL R8
-      466 CAPTURE                          VAL R9
-      467 CAPTURE                          VAL R59
-      468 CAPTURE                          VAL R43
-      469 CAPTURE                          VAL R55
-      470 CAPTURE                          VAL R21
-      471 CAPTURE                          VAL R18
-      472 CAPTURE                          VAL R34
-      473 CAPTURE                          VAL R44
-      474 CAPTURE                          VAL R0
-      475 CAPTURE                          VAL R45
-      476 CAPTURE                          VAL R57
-      477 NEWCLOSURE                       R63 P3
-      478 CAPTURE                          REF R60
-      479 CAPTURE                          VAL R24
-      480 CAPTURE                          VAL R41
-      481 CAPTURE                          VAL R26
-      482 CAPTURE                          VAL R33
-      483 CAPTURE                          VAL R28
-      484 CAPTURE                          VAL R0
-      485 CAPTURE                          VAL R58
-      486 CAPTURE                          VAL R43
-      487 CAPTURE                          VAL R35
-      488 CAPTURE                          VAL R36
-      489 CAPTURE                          VAL R19
-      490 CAPTURE                          VAL R11
-      491 CAPTURE                          VAL R23
-      492 CAPTURE                          VAL R21
-      493 CAPTURE                          VAL R40
-      494 CAPTURE                          VAL R62
-      495 CAPTURE                          VAL R31
-      496 CAPTURE                          VAL R37
-      497 CAPTURE                          VAL R38
-      498 CAPTURE                          VAL R1
-      499 CAPTURE                          VAL R5
-      500 CAPTURE                          VAL R47
-      501 CAPTURE                          VAL R46
-      502 CAPTURE                          VAL R34
-      503 CAPTURE                          VAL R45
-      504 CAPTURE                          VAL R57
-      505 CAPTURE                          VAL R32
-      506 CAPTURE                          VAL R16
-      507 CAPTURE                          VAL R56
-      508 CAPTURE                          VAL R14
-      509 CAPTURE                          VAL R15
-      510 CAPTURE                          VAL R9
-      511 CAPTURE                          VAL R25
-      512 CAPTURE                          VAL R12
-      513 CAPTURE                          VAL R13
-      514 CAPTURE                          VAL R54
-      515 MOVE                             R64 R63
-      516 CALL                             R64 0 0
-      517 CLOSEUPVALS                      R60
-      518 RETURN                           R0 0
+      348 GETTABLEKS                       R47 R47 K75 ["Networking"]
+      350 GETTABLEKS                       R47 R47 K76 ["NetworkInterface"]
+      352 CALL                             R46 1 1
+      353 GETIMPORT                        R47 K13 [require]
+      355 GETTABLEKS                       R48 R2 K3 ["Src"]
+      357 GETTABLEKS                       R48 R48 K65 ["Components"]
+      359 GETTABLEKS                       R48 R48 K77 ["AssetConfiguration"]
+      361 GETTABLEKS                       R48 R48 K78 ["AssetConfigWrapper"]
+      363 CALL                             R47 1 1
+      364 GETIMPORT                        R48 K13 [require]
+      366 GETTABLEKS                       R49 R2 K3 ["Src"]
+      368 GETTABLEKS                       R49 R49 K65 ["Components"]
+      370 GETTABLEKS                       R49 R49 K79 ["ToolboxServiceWrapper"]
+      372 CALL                             R48 1 1
+      373 GETIMPORT                        R49 K13 [require]
+      375 GETTABLEKS                       R50 R2 K3 ["Src"]
+      377 GETTABLEKS                       R50 R50 K75 ["Networking"]
+      379 GETTABLEKS                       R50 R50 K80 ["Requests"]
+      381 GETTABLEKS                       R50 R50 K81 ["GetRolesRequest"]
+      383 CALL                             R49 1 1
+      384 GETIMPORT                        R50 K13 [require]
+      386 GETTABLEKS                       R51 R2 K3 ["Src"]
+      388 GETTABLEKS                       R51 R51 K75 ["Networking"]
+      390 GETTABLEKS                       R51 R51 K80 ["Requests"]
+      392 GETTABLEKS                       R51 R51 K82 ["GetRolesDebugRequest"]
+      394 CALL                             R50 1 1
+      395 GETTABLEKS                       R51 R22 K54 ["ContextServices"]
+      397 GETTABLEKS                       R52 R22 K4 ["Util"]
+      399 GETTABLEKS                       R52 R52 K83 ["ThunkWithArgsMiddleware"]
+      401 GETIMPORT                        R53 K13 [require]
+      403 GETTABLEKS                       R54 R20 K84 ["Dash"]
+      405 CALL                             R53 1 1
+      406 GETTABLEKS                       R54 R53 K85 ["find"]
+      408 GETTABLEKS                       R55 R2 K86 ["Resources"]
+      410 GETTABLEKS                       R55 R55 K87 ["Localization"]
+      412 GETTABLEKS                       R55 R55 K88 ["SourceStrings"]
+      414 GETTABLEKS                       R56 R2 K86 ["Resources"]
+      416 GETTABLEKS                       R56 R56 K87 ["Localization"]
+      418 GETTABLEKS                       R56 R56 K89 ["LocalizedStrings"]
+      420 GETIMPORT                        R57 K6 [game]
+      422 LOADK                            R59 K90 ["HttpService"]
+      423 NAMECALL                         R57 R57 K27 ["GetService"]
+      425 CALL                             R57 2 1
+      426 GETIMPORT                        R58 K6 [game]
+      428 LOADK                            R60 K91 ["RobloxPluginGuiService"]
+      429 NAMECALL                         R58 R58 K27 ["GetService"]
+      431 CALL                             R58 2 1
+      432 GETIMPORT                        R59 K6 [game]
+      434 LOADK                            R61 K92 ["StudioAssetService"]
+      435 NAMECALL                         R59 R59 K27 ["GetService"]
+      437 CALL                             R59 2 1
+      438 MOVE                             R60 R42
+      439 CALL                             R60 0 1
+      440 JUMPIF                           R60 ; [+1]
+      441 RETURN                           R0 0
+      442 GETTABLEKS                       R60 R51 K87 ["Localization"]
+      444 GETTABLEKS                       R60 R60 K68 ["new"]
+      446 DUPTABLE                         R61 K98 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "Toolbox", ["libraries"]}]
+      447 SETTABLEKS                       R55 R61 K93 ["stringResourceTable"]
+      449 SETTABLEKS                       R56 R61 K94 ["translationResourceTable"]
+      451 NEWTABLE                         R62 1 0
+      453 GETTABLEKS                       R63 R22 K86 ["Resources"]
+      455 GETTABLEKS                       R63 R63 K99 ["LOCALIZATION_PROJECT_NAME"]
+      457 DUPTABLE                         R64 K100 [{"stringResourceTable", "translationResourceTable"}]
+      458 GETTABLEKS                       R65 R22 K86 ["Resources"]
+      460 GETTABLEKS                       R65 R65 K88 ["SourceStrings"]
+      462 SETTABLEKS                       R65 R64 K93 ["stringResourceTable"]
+      464 GETTABLEKS                       R65 R22 K86 ["Resources"]
+      466 GETTABLEKS                       R65 R65 K89 ["LocalizedStrings"]
+      468 SETTABLEKS                       R65 R64 K94 ["translationResourceTable"]
+      470 SETTABLE                         R64 R62 R63
+      471 SETTABLEKS                       R62 R61 K97 ["libraries"]
+      473 CALL                             R60 1 1
+      474 NEWCLOSURE                       R61 P0
+      475 CAPTURE                          VAL R31
+      476 NEWCLOSURE                       R62 P1
+      477 CAPTURE                          VAL R32
+      478 LOADNIL                          R63
+      479 LOADNIL                          R64
+      480 NEWCLOSURE                       R65 P2
+      481 CAPTURE                          REF R64
+      482 CAPTURE                          REF R63
+      483 CAPTURE                          VAL R54
+      484 CAPTURE                          VAL R34
+      485 CAPTURE                          VAL R39
+      486 CAPTURE                          VAL R33
+      487 CAPTURE                          VAL R52
+      488 CAPTURE                          VAL R59
+      489 CAPTURE                          VAL R26
+      490 CAPTURE                          VAL R45
+      491 CAPTURE                          VAL R6
+      492 CAPTURE                          VAL R7
+      493 CAPTURE                          VAL R10
+      494 CAPTURE                          VAL R8
+      495 CAPTURE                          VAL R9
+      496 CAPTURE                          VAL R62
+      497 CAPTURE                          VAL R46
+      498 CAPTURE                          VAL R58
+      499 CAPTURE                          VAL R21
+      500 CAPTURE                          VAL R18
+      501 CAPTURE                          VAL R36
+      502 CAPTURE                          VAL R47
+      503 CAPTURE                          VAL R0
+      504 CAPTURE                          VAL R48
+      505 CAPTURE                          VAL R60
+      506 CAPTURE                          VAL R41
+      507 NEWCLOSURE                       R66 P3
+      508 CAPTURE                          REF R63
+      509 CAPTURE                          VAL R26
+      510 CAPTURE                          VAL R44
+      511 CAPTURE                          VAL R28
+      512 CAPTURE                          VAL R35
+      513 CAPTURE                          VAL R30
+      514 CAPTURE                          VAL R0
+      515 CAPTURE                          VAL R61
+      516 CAPTURE                          VAL R46
+      517 CAPTURE                          VAL R37
+      518 CAPTURE                          VAL R38
+      519 CAPTURE                          VAL R19
+      520 CAPTURE                          VAL R11
+      521 CAPTURE                          VAL R23
+      522 CAPTURE                          VAL R21
+      523 CAPTURE                          VAL R43
+      524 CAPTURE                          VAL R65
+      525 CAPTURE                          VAL R33
+      526 CAPTURE                          VAL R39
+      527 CAPTURE                          VAL R40
+      528 CAPTURE                          VAL R1
+      529 CAPTURE                          VAL R5
+      530 CAPTURE                          VAL R50
+      531 CAPTURE                          VAL R49
+      532 CAPTURE                          VAL R36
+      533 CAPTURE                          VAL R48
+      534 CAPTURE                          VAL R60
+      535 CAPTURE                          VAL R41
+      536 CAPTURE                          VAL R34
+      537 CAPTURE                          VAL R16
+      538 CAPTURE                          VAL R59
+      539 CAPTURE                          VAL R14
+      540 CAPTURE                          VAL R15
+      541 CAPTURE                          VAL R9
+      542 CAPTURE                          VAL R27
+      543 CAPTURE                          VAL R12
+      544 CAPTURE                          VAL R13
+      545 CAPTURE                          VAL R57
+      546 MOVE                             R67 R66
+      547 CALL                             R67 0 0
+      548 CLOSEUPVALS                      R63
+      549 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

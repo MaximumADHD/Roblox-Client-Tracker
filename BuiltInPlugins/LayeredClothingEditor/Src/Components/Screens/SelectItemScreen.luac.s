@@ -88,8 +88,9 @@ PROTO_3:
        23 CAPTURE                          UPVAL U0
        24 CAPTURE                          VAL R0
        25 SETTABLEKS                       R7 R6 K4 ["OnConfirm"]
-       27 CALL                             R2 4 0
-       28 RETURN                           R0 0
+       27 LOADK                            R7 K9 ["SelectItemScreenConfirmCancel"]
+       28 CALL                             R2 5 0
+       29 RETURN                           R0 0
 
 PROTO_4:
         0 RETURN                           R0 0
@@ -104,7 +105,7 @@ PROTO_5:
         9 GETTABLEKS                       R3 R3 K3 ["isSelectedInstanceValid"]
        11 MOVE                             R4 R2
        12 CALL                             R3 1 1
-       13 JUMPIF                           R3 ; [+63]
+       13 JUMPIF                           R3 ; [+64]
        14 GETUPVAL                         R5 1
        15 CALL                             R5 0 1
        16 JUMPIFNOT                        R5 ; [+6]
@@ -150,24 +151,25 @@ PROTO_5:
        70 SETTABLEKS                       R10 R9 K13 ["Text"]
        72 DUPCLOSURE                       R10 K19 [PROTO_4]
        73 SETTABLEKS                       R10 R9 K14 ["OnClose"]
-       75 CALL                             R5 4 0
-       76 RETURN                           R0 0
-       77 JUMPIFNOT                        R2 ; [+19]
-       78 GETTABLEKS                       R4 R1 K20 ["EditingItemContext"]
-       80 NAMECALL                         R4 R4 K21 ["getSourceItem"]
-       82 CALL                             R4 1 1
-       83 JUMPIFNOT                        R4 ; [+2]
-       84 JUMPIFNOTEQ                      R4 R2 ; [+7]
-       86 GETUPVAL                         R5 0
-       87 GETTABLEKS                       R5 R5 K22 ["setSourceItem"]
-       89 MOVE                             R6 R2
-       90 CALL                             R5 1 0
-       91 RETURN                           R0 0
-       92 GETUPVAL                         R5 0
-       93 GETTABLEKS                       R5 R5 K23 ["onSelectNewItem"]
-       95 MOVE                             R6 R2
-       96 CALL                             R5 1 0
-       97 RETURN                           R0 0
+       75 LOADK                            R10 K20 ["SelectItemScreenConfirm"]
+       76 CALL                             R5 5 0
+       77 RETURN                           R0 0
+       78 JUMPIFNOT                        R2 ; [+19]
+       79 GETTABLEKS                       R4 R1 K21 ["EditingItemContext"]
+       81 NAMECALL                         R4 R4 K22 ["getSourceItem"]
+       83 CALL                             R4 1 1
+       84 JUMPIFNOT                        R4 ; [+2]
+       85 JUMPIFNOTEQ                      R4 R2 ; [+7]
+       87 GETUPVAL                         R5 0
+       88 GETTABLEKS                       R5 R5 K23 ["setSourceItem"]
+       90 MOVE                             R6 R2
+       91 CALL                             R5 1 0
+       92 RETURN                           R0 0
+       93 GETUPVAL                         R5 0
+       94 GETTABLEKS                       R5 R5 K24 ["onSelectNewItem"]
+       96 MOVE                             R6 R2
+       97 CALL                             R5 1 0
+       98 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R1 0

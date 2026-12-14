@@ -38,37 +38,49 @@ MAIN:
        66 GETTABLEKS                       R10 R10 K16 ["Reducers"]
        68 GETTABLEKS                       R10 R10 K17 ["createMainReducer"]
        70 CALL                             R9 1 1
-       71 GETTABLEKS                       R10 R3 K18 ["Localization"]
-       73 GETTABLEKS                       R10 R10 K19 ["new"]
-       75 DUPTABLE                         R11 K24 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "PlayerEmulator"}]
-       76 SETTABLEKS                       R7 R11 K20 ["stringResourceTable"]
-       78 SETTABLEKS                       R8 R11 K21 ["translationResourceTable"]
-       80 CALL                             R10 1 1
-       81 GETTABLEKS                       R11 R1 K25 ["Store"]
-       83 GETTABLEKS                       R11 R11 K19 ["new"]
-       85 MOVE                             R12 R9
-       86 CALL                             R12 0 1
-       87 LOADNIL                          R13
-       88 NEWTABLE                         R14 0 1
-       90 GETTABLEKS                       R15 R1 K26 ["thunkMiddleware"]
-       92 SETLIST                          R14 R15 1 [1]
-       94 CALL                             R11 3 1
-       95 GETTABLEKS                       R12 R4 K27 ["Networking"]
-       97 GETTABLEKS                       R12 R12 K19 ["new"]
-       99 DUPTABLE                         R13 K32 [{["isInternal"] = True, ["loggingLevel"] = 0}]
-      100 CALL                             R12 1 1
-      101 DUPTABLE                         R13 K37 [{"theme", "localization", "store", "networking"}]
-      102 MOVE                             R14 R6
-      103 CALL                             R14 0 1
-      104 SETTABLEKS                       R14 R13 K33 ["theme"]
-      106 SETTABLEKS                       R10 R13 K34 ["localization"]
-      108 GETTABLEKS                       R14 R3 K25 ["Store"]
-      110 GETTABLEKS                       R14 R14 K19 ["new"]
-      112 MOVE                             R15 R11
-      113 CALL                             R14 1 1
-      114 SETTABLEKS                       R14 R13 K35 ["store"]
-      116 GETTABLEKS                       R14 R5 K19 ["new"]
-      118 MOVE                             R15 R12
-      119 CALL                             R14 1 1
-      120 SETTABLEKS                       R14 R13 K36 ["networking"]
-      122 RETURN                           R13 1
+       71 GETIMPORT                        R10 K4 [require]
+       73 GETTABLEKS                       R11 R0 K10 ["Src"]
+       75 GETTABLEKS                       R11 R11 K18 ["Util"]
+       77 GETTABLEKS                       R11 R11 K19 ["DebugFlags"]
+       79 CALL                             R10 1 1
+       80 GETTABLEKS                       R11 R3 K20 ["Localization"]
+       82 GETTABLEKS                       R11 R11 K21 ["new"]
+       84 DUPTABLE                         R12 K27 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "PlayerEmulator", ["overrideLocaleId"]}]
+       85 SETTABLEKS                       R7 R12 K22 ["stringResourceTable"]
+       87 SETTABLEKS                       R8 R12 K23 ["translationResourceTable"]
+       89 GETTABLEKS                       R14 R10 K28 ["RunningUnderCLI"]
+       91 CALL                             R14 0 1
+       92 JUMPIFNOT                        R14 ; [+2]
+       93 LOADK                            R13 K29 ["en-us"]
+       94 JUMP                             ; [+1]
+       95 LOADNIL                          R13
+       96 SETTABLEKS                       R13 R12 K26 ["overrideLocaleId"]
+       98 CALL                             R11 1 1
+       99 GETTABLEKS                       R12 R1 K30 ["Store"]
+      101 GETTABLEKS                       R12 R12 K21 ["new"]
+      103 MOVE                             R13 R9
+      104 CALL                             R13 0 1
+      105 LOADNIL                          R14
+      106 NEWTABLE                         R15 0 1
+      108 GETTABLEKS                       R16 R1 K31 ["thunkMiddleware"]
+      110 SETLIST                          R15 R16 1 [1]
+      112 CALL                             R12 3 1
+      113 GETTABLEKS                       R13 R4 K32 ["Networking"]
+      115 GETTABLEKS                       R13 R13 K21 ["new"]
+      117 DUPTABLE                         R14 K37 [{["isInternal"] = True, ["loggingLevel"] = 0}]
+      118 CALL                             R13 1 1
+      119 DUPTABLE                         R14 K42 [{"theme", "localization", "store", "networking"}]
+      120 MOVE                             R15 R6
+      121 CALL                             R15 0 1
+      122 SETTABLEKS                       R15 R14 K38 ["theme"]
+      124 SETTABLEKS                       R11 R14 K39 ["localization"]
+      126 GETTABLEKS                       R15 R3 K30 ["Store"]
+      128 GETTABLEKS                       R15 R15 K21 ["new"]
+      130 MOVE                             R16 R12
+      131 CALL                             R15 1 1
+      132 SETTABLEKS                       R15 R14 K40 ["store"]
+      134 GETTABLEKS                       R15 R5 K21 ["new"]
+      136 MOVE                             R16 R13
+      137 CALL                             R15 1 1
+      138 SETTABLEKS                       R15 R14 K41 ["networking"]
+      140 RETURN                           R14 1

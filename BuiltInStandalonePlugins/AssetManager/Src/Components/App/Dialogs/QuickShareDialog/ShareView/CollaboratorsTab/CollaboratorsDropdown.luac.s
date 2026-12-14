@@ -307,47 +307,47 @@ MAIN:
        24 CALL                             R3 1 1
        25 GETIMPORT                        R4 K5 [require]
        27 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       29 GETTABLEKS                       R5 R5 K11 ["React"]
+       29 GETTABLEKS                       R5 R5 K11 ["Foundation"]
        31 CALL                             R4 1 1
        32 GETIMPORT                        R5 K5 [require]
        34 GETTABLEKS                       R6 R0 K6 ["Packages"]
-       36 GETTABLEKS                       R6 R6 K12 ["Foundation"]
+       36 GETTABLEKS                       R6 R6 K12 ["Framework"]
        38 CALL                             R5 1 1
        39 GETIMPORT                        R6 K5 [require]
        41 GETTABLEKS                       R7 R0 K6 ["Packages"]
-       43 GETTABLEKS                       R7 R7 K13 ["Framework"]
+       43 GETTABLEKS                       R7 R7 K13 ["React"]
        45 CALL                             R6 1 1
-       46 GETTABLEKS                       R7 R6 K14 ["ContextServices"]
+       46 GETTABLEKS                       R7 R5 K14 ["ContextServices"]
        48 GETTABLEKS                       R8 R7 K15 ["Localization"]
        50 GETIMPORT                        R9 K5 [require]
        52 GETTABLEKS                       R10 R0 K16 ["Src"]
-       54 GETTABLEKS                       R10 R10 K17 ["Types"]
-       56 CALL                             R9 1 1
-       57 GETIMPORT                        R10 K5 [require]
-       59 GETTABLEKS                       R11 R0 K16 ["Src"]
-       61 GETTABLEKS                       R11 R11 K18 ["Resources"]
-       63 GETTABLEKS                       R11 R11 K19 ["StyleConstants"]
-       65 CALL                             R10 1 1
-       66 GETIMPORT                        R11 K5 [require]
-       68 GETTABLEKS                       R12 R0 K16 ["Src"]
-       70 GETTABLEKS                       R12 R12 K20 ["Components"]
-       72 GETTABLEKS                       R12 R12 K21 ["App"]
-       74 GETTABLEKS                       R12 R12 K22 ["Dialogs"]
-       76 GETTABLEKS                       R12 R12 K23 ["QuickShareDialog"]
-       78 GETTABLEKS                       R12 R12 K24 ["ShareView"]
-       80 GETTABLEKS                       R12 R12 K25 ["EntryRow"]
+       54 GETTABLEKS                       R10 R10 K17 ["Components"]
+       56 GETTABLEKS                       R10 R10 K18 ["App"]
+       58 GETTABLEKS                       R10 R10 K19 ["Dialogs"]
+       60 GETTABLEKS                       R10 R10 K20 ["QuickShareDialog"]
+       62 GETTABLEKS                       R10 R10 K21 ["ShareView"]
+       64 GETTABLEKS                       R10 R10 K22 ["EntryRow"]
+       66 CALL                             R9 1 1
+       67 GETIMPORT                        R10 K5 [require]
+       69 GETTABLEKS                       R11 R0 K16 ["Src"]
+       71 GETTABLEKS                       R11 R11 K23 ["Resources"]
+       73 GETTABLEKS                       R11 R11 K24 ["StyleConstants"]
+       75 CALL                             R10 1 1
+       76 GETIMPORT                        R11 K5 [require]
+       78 GETTABLEKS                       R12 R0 K16 ["Src"]
+       80 GETTABLEKS                       R12 R12 K25 ["Types"]
        82 CALL                             R11 1 1
        83 DUPCLOSURE                       R12 K26 [PROTO_1]
-       84 CAPTURE                          VAL R4
-       85 CAPTURE                          VAL R5
-       86 CAPTURE                          VAL R11
+       84 CAPTURE                          VAL R6
+       85 CAPTURE                          VAL R4
+       86 CAPTURE                          VAL R9
        87 DUPCLOSURE                       R13 K27 [PROTO_2]
        88 CAPTURE                          VAL R2
        89 DUPCLOSURE                       R14 K28 [PROTO_10]
        90 CAPTURE                          VAL R8
-       91 CAPTURE                          VAL R4
+       91 CAPTURE                          VAL R6
        92 CAPTURE                          VAL R13
-       93 CAPTURE                          VAL R5
+       93 CAPTURE                          VAL R4
        94 CAPTURE                          VAL R10
        95 CAPTURE                          VAL R3
        96 CAPTURE                          VAL R12

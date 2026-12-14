@@ -224,17 +224,17 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
+       18 GETTABLEKS                       R3 R3 K8 ["Framework"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
+       25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R3 K10 ["ContextServices"]
+       28 GETTABLEKS                       R4 R2 K10 ["ContextServices"]
        30 GETTABLEKS                       R5 R4 K11 ["Localization"]
        32 GETIMPORT                        R6 K5 [require]
        34 GETTABLEKS                       R7 R0 K12 ["Src"]
@@ -263,40 +263,40 @@ MAIN:
        75 GETIMPORT                        R11 K5 [require]
        77 GETTABLEKS                       R12 R0 K12 ["Src"]
        79 GETTABLEKS                       R12 R12 K22 ["Hooks"]
-       81 GETTABLEKS                       R12 R12 K23 ["useIxpValue"]
+       81 GETTABLEKS                       R12 R12 K23 ["useCurrentScope"]
        83 CALL                             R11 1 1
        84 GETIMPORT                        R12 K5 [require]
        86 GETTABLEKS                       R13 R0 K12 ["Src"]
        88 GETTABLEKS                       R13 R13 K22 ["Hooks"]
-       90 GETTABLEKS                       R13 R13 K24 ["useLayoutInfo"]
+       90 GETTABLEKS                       R13 R13 K24 ["useIxpValue"]
        92 CALL                             R12 1 1
        93 GETIMPORT                        R13 K5 [require]
        95 GETTABLEKS                       R14 R0 K12 ["Src"]
        97 GETTABLEKS                       R14 R14 K22 ["Hooks"]
-       99 GETTABLEKS                       R14 R14 K25 ["useSearchInfo"]
+       99 GETTABLEKS                       R14 R14 K25 ["useLayoutInfo"]
       101 CALL                             R13 1 1
       102 GETIMPORT                        R14 K5 [require]
       104 GETTABLEKS                       R15 R0 K12 ["Src"]
       106 GETTABLEKS                       R15 R15 K22 ["Hooks"]
-      108 GETTABLEKS                       R15 R15 K26 ["useCurrentScope"]
+      108 GETTABLEKS                       R15 R15 K26 ["useSearchInfo"]
       110 CALL                             R14 1 1
       111 GETIMPORT                        R15 K5 [require]
       113 GETTABLEKS                       R16 R0 K12 ["Src"]
       115 GETTABLEKS                       R16 R16 K27 ["Types"]
       117 CALL                             R15 1 1
-      118 GETTABLEKS                       R16 R3 K28 ["Util"]
+      118 GETTABLEKS                       R16 R2 K28 ["Util"]
       120 GETTABLEKS                       R16 R16 K29 ["LayoutOrderIterator"]
       122 DUPCLOSURE                       R17 K30 [PROTO_2]
       123 CAPTURE                          VAL R16
       124 CAPTURE                          VAL R5
       125 CAPTURE                          VAL R10
-      126 CAPTURE                          VAL R14
-      127 CAPTURE                          VAL R12
-      128 CAPTURE                          VAL R13
-      129 CAPTURE                          VAL R11
+      126 CAPTURE                          VAL R11
+      127 CAPTURE                          VAL R13
+      128 CAPTURE                          VAL R14
+      129 CAPTURE                          VAL R12
       130 CAPTURE                          VAL R15
-      131 CAPTURE                          VAL R1
-      132 CAPTURE                          VAL R2
+      131 CAPTURE                          VAL R3
+      132 CAPTURE                          VAL R1
       133 CAPTURE                          VAL R8
       134 CAPTURE                          VAL R7
       135 CAPTURE                          VAL R9

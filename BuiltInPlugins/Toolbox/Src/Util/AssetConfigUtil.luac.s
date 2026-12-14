@@ -1036,82 +1036,76 @@ PROTO_43:
         6 MOVE                             R2 R0
         7 CALL                             R1 1 -1
         8 RETURN                           R1 -1
-        9 GETUPVAL                         R2 2
-       10 CALL                             R2 0 1
-       11 FASTCALL2K                       ASSERT R2 K1 ; [+4]
-       13 LOADK                            R3 K1 ["FFlagEnableUGCBundleUploadBodyScale is not enabled"]
-       14 GETIMPORT                        R1 K3 [assert]
-       16 CALL                             R1 2 0
-       17 LOADK                            R3 K4 ["Humanoid"]
-       18 NAMECALL                         R1 R0 K5 ["FindFirstChild"]
-       20 CALL                             R1 2 1
-       21 JUMPIFNOTEQKNIL                  R1 ; [+3]
-       23 LOADNIL                          R2
-       24 RETURN                           R2 1
-       25 NEWCLOSURE                       R2 P0
-       26 CAPTURE                          VAL R1
-       27 DUPTABLE                         R3 K11 [{"height", "width", "head", "bodyType", "proportion"}]
-       28 LOADK                            R7 K12 ["BodyHeightScale"]
-       29 NAMECALL                         R5 R1 K5 ["FindFirstChild"]
-       31 CALL                             R5 2 1
-       32 JUMPIFEQKNIL                     R5 ; [+9]
-       34 LOADK                            R8 K13 ["NumberValue"]
-       35 NAMECALL                         R6 R5 K14 ["IsA"]
-       37 CALL                             R6 2 1
-       38 JUMPIFNOT                        R6 ; [+3]
-       39 GETTABLEKS                       R4 R5 K15 ["Value"]
-       41 JUMP                             ; [+1]
-       42 LOADNIL                          R4
-       43 SETTABLEKS                       R4 R3 K6 ["height"]
-       45 LOADK                            R7 K16 ["BodyWidthScale"]
-       46 NAMECALL                         R5 R1 K5 ["FindFirstChild"]
-       48 CALL                             R5 2 1
-       49 JUMPIFEQKNIL                     R5 ; [+9]
-       51 LOADK                            R8 K13 ["NumberValue"]
-       52 NAMECALL                         R6 R5 K14 ["IsA"]
-       54 CALL                             R6 2 1
-       55 JUMPIFNOT                        R6 ; [+3]
-       56 GETTABLEKS                       R4 R5 K15 ["Value"]
-       58 JUMP                             ; [+1]
-       59 LOADNIL                          R4
-       60 SETTABLEKS                       R4 R3 K7 ["width"]
-       62 LOADK                            R7 K17 ["HeadScale"]
-       63 NAMECALL                         R5 R1 K5 ["FindFirstChild"]
-       65 CALL                             R5 2 1
-       66 JUMPIFEQKNIL                     R5 ; [+9]
-       68 LOADK                            R8 K13 ["NumberValue"]
-       69 NAMECALL                         R6 R5 K14 ["IsA"]
-       71 CALL                             R6 2 1
-       72 JUMPIFNOT                        R6 ; [+3]
-       73 GETTABLEKS                       R4 R5 K15 ["Value"]
-       75 JUMP                             ; [+1]
-       76 LOADNIL                          R4
-       77 SETTABLEKS                       R4 R3 K8 ["head"]
-       79 LOADK                            R7 K18 ["BodyTypeScale"]
-       80 NAMECALL                         R5 R1 K5 ["FindFirstChild"]
-       82 CALL                             R5 2 1
-       83 JUMPIFEQKNIL                     R5 ; [+9]
-       85 LOADK                            R8 K13 ["NumberValue"]
-       86 NAMECALL                         R6 R5 K14 ["IsA"]
-       88 CALL                             R6 2 1
-       89 JUMPIFNOT                        R6 ; [+3]
-       90 GETTABLEKS                       R4 R5 K15 ["Value"]
-       92 JUMP                             ; [+1]
-       93 LOADNIL                          R4
-       94 SETTABLEKS                       R4 R3 K9 ["bodyType"]
-       96 LOADK                            R7 K19 ["BodyProportionScale"]
-       97 NAMECALL                         R5 R1 K5 ["FindFirstChild"]
-       99 CALL                             R5 2 1
-      100 JUMPIFEQKNIL                     R5 ; [+9]
-      102 LOADK                            R8 K13 ["NumberValue"]
-      103 NAMECALL                         R6 R5 K14 ["IsA"]
-      105 CALL                             R6 2 1
-      106 JUMPIFNOT                        R6 ; [+3]
-      107 GETTABLEKS                       R4 R5 K15 ["Value"]
-      109 JUMP                             ; [+1]
-      110 LOADNIL                          R4
-      111 SETTABLEKS                       R4 R3 K10 ["proportion"]
-      113 RETURN                           R3 1
+        9 LOADK                            R3 K1 ["Humanoid"]
+       10 NAMECALL                         R1 R0 K2 ["FindFirstChild"]
+       12 CALL                             R1 2 1
+       13 JUMPIFNOTEQKNIL                  R1 ; [+3]
+       15 LOADNIL                          R2
+       16 RETURN                           R2 1
+       17 NEWCLOSURE                       R2 P0
+       18 CAPTURE                          VAL R1
+       19 DUPTABLE                         R3 K8 [{"height", "width", "head", "bodyType", "proportion"}]
+       20 LOADK                            R7 K9 ["BodyHeightScale"]
+       21 NAMECALL                         R5 R1 K2 ["FindFirstChild"]
+       23 CALL                             R5 2 1
+       24 JUMPIFEQKNIL                     R5 ; [+9]
+       26 LOADK                            R8 K10 ["NumberValue"]
+       27 NAMECALL                         R6 R5 K11 ["IsA"]
+       29 CALL                             R6 2 1
+       30 JUMPIFNOT                        R6 ; [+3]
+       31 GETTABLEKS                       R4 R5 K12 ["Value"]
+       33 JUMP                             ; [+1]
+       34 LOADNIL                          R4
+       35 SETTABLEKS                       R4 R3 K3 ["height"]
+       37 LOADK                            R7 K13 ["BodyWidthScale"]
+       38 NAMECALL                         R5 R1 K2 ["FindFirstChild"]
+       40 CALL                             R5 2 1
+       41 JUMPIFEQKNIL                     R5 ; [+9]
+       43 LOADK                            R8 K10 ["NumberValue"]
+       44 NAMECALL                         R6 R5 K11 ["IsA"]
+       46 CALL                             R6 2 1
+       47 JUMPIFNOT                        R6 ; [+3]
+       48 GETTABLEKS                       R4 R5 K12 ["Value"]
+       50 JUMP                             ; [+1]
+       51 LOADNIL                          R4
+       52 SETTABLEKS                       R4 R3 K4 ["width"]
+       54 LOADK                            R7 K14 ["HeadScale"]
+       55 NAMECALL                         R5 R1 K2 ["FindFirstChild"]
+       57 CALL                             R5 2 1
+       58 JUMPIFEQKNIL                     R5 ; [+9]
+       60 LOADK                            R8 K10 ["NumberValue"]
+       61 NAMECALL                         R6 R5 K11 ["IsA"]
+       63 CALL                             R6 2 1
+       64 JUMPIFNOT                        R6 ; [+3]
+       65 GETTABLEKS                       R4 R5 K12 ["Value"]
+       67 JUMP                             ; [+1]
+       68 LOADNIL                          R4
+       69 SETTABLEKS                       R4 R3 K5 ["head"]
+       71 LOADK                            R7 K15 ["BodyTypeScale"]
+       72 NAMECALL                         R5 R1 K2 ["FindFirstChild"]
+       74 CALL                             R5 2 1
+       75 JUMPIFEQKNIL                     R5 ; [+9]
+       77 LOADK                            R8 K10 ["NumberValue"]
+       78 NAMECALL                         R6 R5 K11 ["IsA"]
+       80 CALL                             R6 2 1
+       81 JUMPIFNOT                        R6 ; [+3]
+       82 GETTABLEKS                       R4 R5 K12 ["Value"]
+       84 JUMP                             ; [+1]
+       85 LOADNIL                          R4
+       86 SETTABLEKS                       R4 R3 K6 ["bodyType"]
+       88 LOADK                            R7 K16 ["BodyProportionScale"]
+       89 NAMECALL                         R5 R1 K2 ["FindFirstChild"]
+       91 CALL                             R5 2 1
+       92 JUMPIFEQKNIL                     R5 ; [+9]
+       94 LOADK                            R8 K10 ["NumberValue"]
+       95 NAMECALL                         R6 R5 K11 ["IsA"]
+       97 CALL                             R6 2 1
+       98 JUMPIFNOT                        R6 ; [+3]
+       99 GETTABLEKS                       R4 R5 K12 ["Value"]
+      101 JUMP                             ; [+1]
+      102 LOADNIL                          R4
+      103 SETTABLEKS                       R4 R3 K7 ["proportion"]
+      105 RETURN                           R3 1
 
 PROTO_44:
         0 GETUPVAL                         R1 0
@@ -1320,39 +1314,36 @@ PROTO_48:
         9 RETURN                           R2 -1
        10 NEWTABLE                         R2 0 0
        12 GETUPVAL                         R3 2
-       13 CALL                             R3 0 1
-       14 JUMPIFNOT                        R3 ; [+19]
-       15 GETUPVAL                         R3 3
-       16 GETTABLEKS                       R3 R3 K1 ["ValidateScaleSettings"]
-       18 MOVE                             R4 R0
-       19 MOVE                             R5 R1
-       20 CALL                             R3 2 1
-       21 MOVE                             R4 R3
-       22 LOADNIL                          R5
-       23 LOADNIL                          R6
-       24 FORGPREP                         R4
-       25 FASTCALL2                        TABLE_INSERT R2 R8 ; [+5]
-       27 MOVE                             R10 R2
-       28 MOVE                             R11 R8
-       29 GETIMPORT                        R9 K4 [table.insert]
-       31 CALL                             R9 2 0
-       32 FORGLOOP                         R4 2 ; [-8]
-       34 GETUPVAL                         R3 3
-       35 GETTABLEKS                       R3 R3 K5 ["ValidateBodyColors"]
-       37 MOVE                             R4 R0
-       38 MOVE                             R5 R1
-       39 CALL                             R3 2 1
-       40 MOVE                             R4 R3
-       41 LOADNIL                          R5
-       42 LOADNIL                          R6
-       43 FORGPREP                         R4
-       44 FASTCALL2                        TABLE_INSERT R2 R8 ; [+5]
-       46 MOVE                             R10 R2
-       47 MOVE                             R11 R8
-       48 GETIMPORT                        R9 K4 [table.insert]
-       50 CALL                             R9 2 0
-       51 FORGLOOP                         R4 2 ; [-8]
-       53 RETURN                           R2 1
+       13 GETTABLEKS                       R3 R3 K1 ["ValidateScaleSettings"]
+       15 MOVE                             R4 R0
+       16 MOVE                             R5 R1
+       17 CALL                             R3 2 1
+       18 MOVE                             R4 R3
+       19 LOADNIL                          R5
+       20 LOADNIL                          R6
+       21 FORGPREP                         R4
+       22 FASTCALL2                        TABLE_INSERT R2 R8 ; [+5]
+       24 MOVE                             R10 R2
+       25 MOVE                             R11 R8
+       26 GETIMPORT                        R9 K4 [table.insert]
+       28 CALL                             R9 2 0
+       29 FORGLOOP                         R4 2 ; [-8]
+       31 GETUPVAL                         R4 2
+       32 GETTABLEKS                       R4 R4 K5 ["ValidateBodyColors"]
+       34 MOVE                             R5 R0
+       35 MOVE                             R6 R1
+       36 CALL                             R4 2 1
+       37 MOVE                             R5 R4
+       38 LOADNIL                          R6
+       39 LOADNIL                          R7
+       40 FORGPREP                         R5
+       41 FASTCALL2                        TABLE_INSERT R2 R9 ; [+5]
+       43 MOVE                             R11 R2
+       44 MOVE                             R12 R9
+       45 GETIMPORT                        R10 K4 [table.insert]
+       47 CALL                             R10 2 0
+       48 FORGLOOP                         R5 2 ; [-8]
+       50 RETURN                           R2 1
 
 PROTO_49:
         0 GETUPVAL                         R1 0
@@ -2277,348 +2268,339 @@ MAIN:
       107 GETTABLEKS                       R19 R19 K33 ["getFFlagEnableUGCUploadFlowAnalytics"]
       109 CALL                             R18 1 1
       110 GETIMPORT                        R19 K6 [require]
-      112 GETTABLEKS                       R20 R1 K32 ["SharedFlags"]
-      114 GETTABLEKS                       R20 R20 K34 ["getFFlagEnableUGCBundleUploadBodyScale"]
-      116 CALL                             R19 1 1
-      117 GETIMPORT                        R20 K6 [require]
-      119 GETTABLEKS                       R21 R0 K3 ["Src"]
-      121 GETTABLEKS                       R21 R21 K35 ["Flags"]
-      123 GETTABLEKS                       R21 R21 K36 ["getFStringAllowedAssetTypesPrivacyCheck"]
-      125 CALL                             R20 1 1
-      126 GETIMPORT                        R21 K6 [require]
-      128 GETTABLEKS                       R22 R1 K37 ["AvatarAnimationBundleUtil"]
-      130 CALL                             R21 1 1
-      131 GETIMPORT                        R22 K6 [require]
-      133 GETTABLEKS                       R23 R0 K3 ["Src"]
-      135 GETTABLEKS                       R23 R23 K35 ["Flags"]
-      137 GETTABLEKS                       R23 R23 K38 ["getFFlagUsePublishMarketplaceActionType"]
-      139 CALL                             R22 1 1
-      140 GETIMPORT                        R23 K6 [require]
-      142 GETTABLEKS                       R24 R0 K3 ["Src"]
-      144 GETTABLEKS                       R24 R24 K35 ["Flags"]
-      146 GETTABLEKS                       R24 R24 K39 ["getFFlagToolboxPublishOnApproval"]
-      148 CALL                             R23 1 1
-      149 GETIMPORT                        R24 K6 [require]
-      151 GETTABLEKS                       R25 R0 K3 ["Src"]
-      153 GETTABLEKS                       R25 R25 K35 ["Flags"]
-      155 GETTABLEKS                       R25 R25 K40 ["getFFlagEnableUpdateAvatarItem"]
-      157 CALL                             R24 1 1
-      158 GETIMPORT                        R25 K6 [require]
-      160 GETTABLEKS                       R26 R0 K3 ["Src"]
-      162 GETTABLEKS                       R26 R26 K35 ["Flags"]
-      164 GETTABLEKS                       R26 R26 K41 ["getEngineFeatureStudioTextDocumentUploadAsset"]
-      166 CALL                             R25 1 1
-      167 GETIMPORT                        R26 K6 [require]
-      169 GETTABLEKS                       R27 R0 K3 ["Src"]
-      171 GETTABLEKS                       R27 R27 K35 ["Flags"]
-      173 GETTABLEKS                       R27 R27 K42 ["getFFlagToolboxSplitAssetConfigUtil"]
-      175 CALL                             R26 1 1
-      176 GETIMPORT                        R27 K6 [require]
-      178 GETTABLEKS                       R28 R1 K43 ["AssetPublishFeeUtil"]
-      180 CALL                             R27 1 1
-      181 GETIMPORT                        R28 K6 [require]
-      183 GETTABLEKS                       R29 R1 K44 ["UGCBundleConfigUtil"]
-      185 CALL                             R28 1 1
-      186 GETIMPORT                        R29 K24 [game]
-      188 LOADK                            R31 K45 ["HttpService"]
-      189 NAMECALL                         R29 R29 K46 ["GetService"]
-      191 CALL                             R29 2 1
-      192 GETIMPORT                        R30 K24 [game]
-      194 LOADK                            R32 K47 ["StudioService"]
-      195 NAMECALL                         R30 R30 K46 ["GetService"]
-      197 CALL                             R30 2 1
-      198 DUPCLOSURE                       R31 K48 [PROTO_0]
-      199 NEWTABLE                         R32 128 0
-      201 DUPCLOSURE                       R33 K49 [PROTO_1]
-      202 CAPTURE                          VAL R3
-      203 SETTABLEKS                       R33 R32 K50 ["isUGCBundleType"]
-      205 DUPCLOSURE                       R33 K51 [PROTO_2]
-      206 CAPTURE                          VAL R3
-      207 SETTABLEKS                       R33 R32 K52 ["isUGCBodyBundleType"]
-      209 DUPCLOSURE                       R33 K53 [PROTO_3]
-      210 CAPTURE                          VAL R3
-      211 SETTABLEKS                       R33 R32 K54 ["isAnimationBundleType"]
-      213 DUPCLOSURE                       R33 K55 [PROTO_4]
-      214 CAPTURE                          VAL R3
-      215 SETTABLEKS                       R33 R32 K56 ["isReadyForSale"]
-      217 DUPCLOSURE                       R33 K57 [PROTO_5]
-      218 CAPTURE                          VAL R3
-      219 SETTABLEKS                       R33 R32 K58 ["isOnSale"]
-      221 DUPCLOSURE                       R33 K59 [PROTO_6]
-      222 CAPTURE                          VAL R3
-      223 SETTABLEKS                       R33 R32 K60 ["isBuyableMarketplaceAsset"]
-      225 DUPCLOSURE                       R33 K61 [PROTO_8]
-      226 CAPTURE                          VAL R22
-      227 CAPTURE                          VAL R3
-      228 SETTABLEKS                       R33 R32 K62 ["filterAllowedAssetTypesForRelease"]
-      230 DUPCLOSURE                       R33 K63 [PROTO_9]
-      231 CAPTURE                          VAL R11
-      232 SETTABLEKS                       R33 R32 K64 ["hasAllowedAssetTypesForRelease"]
-      234 DUPCLOSURE                       R33 K65 [PROTO_10]
-      235 CAPTURE                          VAL R30
-      236 CAPTURE                          VAL R3
-      237 CAPTURE                          VAL R12
-      238 SETTABLEKS                       R33 R32 K66 ["promptImagePicker"]
-      240 DUPCLOSURE                       R33 K67 [PROTO_11]
-      241 CAPTURE                          VAL R3
-      242 SETTABLEKS                       R33 R32 K68 ["isCatalogAsset"]
-      244 GETIMPORT                        R33 K71 [utf8.char]
-      246 LOADK                            R34 K72 [57346]
-      247 CALL                             R33 1 1
-      248 DUPTABLE                         R34 K78 [{["TShirt"] = True, ["Shirt"] = True, ["Pants"] = True, ["AvatarBackground"] = True}]
-      249 DUPCLOSURE                       R35 K79 [PROTO_12]
-      250 CAPTURE                          VAL R23
-      251 CAPTURE                          VAL R32
-      252 CAPTURE                          VAL R34
-      253 SETTABLEKS                       R35 R32 K80 ["canAutoPublishAvatarAssetType"]
-      255 LOADK                            R35 K81 ["EncryptedCreationContext"]
-      256 SETTABLEKS                       R35 R32 K82 ["ENCRYPTED_CREATION_CONTEXT_KEY"]
-      258 DUPCLOSURE                       R35 K83 [PROTO_13]
+      112 GETTABLEKS                       R20 R0 K3 ["Src"]
+      114 GETTABLEKS                       R20 R20 K34 ["Flags"]
+      116 GETTABLEKS                       R20 R20 K35 ["getFStringAllowedAssetTypesPrivacyCheck"]
+      118 CALL                             R19 1 1
+      119 GETIMPORT                        R20 K6 [require]
+      121 GETTABLEKS                       R21 R1 K36 ["AvatarAnimationBundleUtil"]
+      123 CALL                             R20 1 1
+      124 GETIMPORT                        R21 K6 [require]
+      126 GETTABLEKS                       R22 R0 K3 ["Src"]
+      128 GETTABLEKS                       R22 R22 K34 ["Flags"]
+      130 GETTABLEKS                       R22 R22 K37 ["getFFlagUsePublishMarketplaceActionType"]
+      132 CALL                             R21 1 1
+      133 GETIMPORT                        R22 K6 [require]
+      135 GETTABLEKS                       R23 R0 K3 ["Src"]
+      137 GETTABLEKS                       R23 R23 K34 ["Flags"]
+      139 GETTABLEKS                       R23 R23 K38 ["getFFlagToolboxPublishOnApproval"]
+      141 CALL                             R22 1 1
+      142 GETIMPORT                        R23 K6 [require]
+      144 GETTABLEKS                       R24 R0 K3 ["Src"]
+      146 GETTABLEKS                       R24 R24 K34 ["Flags"]
+      148 GETTABLEKS                       R24 R24 K39 ["getFFlagEnableUpdateAvatarItem"]
+      150 CALL                             R23 1 1
+      151 GETIMPORT                        R24 K6 [require]
+      153 GETTABLEKS                       R25 R0 K3 ["Src"]
+      155 GETTABLEKS                       R25 R25 K34 ["Flags"]
+      157 GETTABLEKS                       R25 R25 K40 ["getEngineFeatureStudioTextDocumentUploadAsset"]
+      159 CALL                             R24 1 1
+      160 GETIMPORT                        R25 K6 [require]
+      162 GETTABLEKS                       R26 R0 K3 ["Src"]
+      164 GETTABLEKS                       R26 R26 K34 ["Flags"]
+      166 GETTABLEKS                       R26 R26 K41 ["getFFlagToolboxSplitAssetConfigUtil"]
+      168 CALL                             R25 1 1
+      169 GETIMPORT                        R26 K6 [require]
+      171 GETTABLEKS                       R27 R1 K42 ["AssetPublishFeeUtil"]
+      173 CALL                             R26 1 1
+      174 GETIMPORT                        R27 K6 [require]
+      176 GETTABLEKS                       R28 R1 K43 ["UGCBundleConfigUtil"]
+      178 CALL                             R27 1 1
+      179 GETIMPORT                        R28 K24 [game]
+      181 LOADK                            R30 K44 ["HttpService"]
+      182 NAMECALL                         R28 R28 K45 ["GetService"]
+      184 CALL                             R28 2 1
+      185 GETIMPORT                        R29 K24 [game]
+      187 LOADK                            R31 K46 ["StudioService"]
+      188 NAMECALL                         R29 R29 K45 ["GetService"]
+      190 CALL                             R29 2 1
+      191 DUPCLOSURE                       R30 K47 [PROTO_0]
+      192 NEWTABLE                         R31 128 0
+      194 DUPCLOSURE                       R32 K48 [PROTO_1]
+      195 CAPTURE                          VAL R3
+      196 SETTABLEKS                       R32 R31 K49 ["isUGCBundleType"]
+      198 DUPCLOSURE                       R32 K50 [PROTO_2]
+      199 CAPTURE                          VAL R3
+      200 SETTABLEKS                       R32 R31 K51 ["isUGCBodyBundleType"]
+      202 DUPCLOSURE                       R32 K52 [PROTO_3]
+      203 CAPTURE                          VAL R3
+      204 SETTABLEKS                       R32 R31 K53 ["isAnimationBundleType"]
+      206 DUPCLOSURE                       R32 K54 [PROTO_4]
+      207 CAPTURE                          VAL R3
+      208 SETTABLEKS                       R32 R31 K55 ["isReadyForSale"]
+      210 DUPCLOSURE                       R32 K56 [PROTO_5]
+      211 CAPTURE                          VAL R3
+      212 SETTABLEKS                       R32 R31 K57 ["isOnSale"]
+      214 DUPCLOSURE                       R32 K58 [PROTO_6]
+      215 CAPTURE                          VAL R3
+      216 SETTABLEKS                       R32 R31 K59 ["isBuyableMarketplaceAsset"]
+      218 DUPCLOSURE                       R32 K60 [PROTO_8]
+      219 CAPTURE                          VAL R21
+      220 CAPTURE                          VAL R3
+      221 SETTABLEKS                       R32 R31 K61 ["filterAllowedAssetTypesForRelease"]
+      223 DUPCLOSURE                       R32 K62 [PROTO_9]
+      224 CAPTURE                          VAL R11
+      225 SETTABLEKS                       R32 R31 K63 ["hasAllowedAssetTypesForRelease"]
+      227 DUPCLOSURE                       R32 K64 [PROTO_10]
+      228 CAPTURE                          VAL R29
+      229 CAPTURE                          VAL R3
+      230 CAPTURE                          VAL R12
+      231 SETTABLEKS                       R32 R31 K65 ["promptImagePicker"]
+      233 DUPCLOSURE                       R32 K66 [PROTO_11]
+      234 CAPTURE                          VAL R3
+      235 SETTABLEKS                       R32 R31 K67 ["isCatalogAsset"]
+      237 GETIMPORT                        R32 K70 [utf8.char]
+      239 LOADK                            R33 K71 [57346]
+      240 CALL                             R32 1 1
+      241 DUPTABLE                         R33 K77 [{["TShirt"] = True, ["Shirt"] = True, ["Pants"] = True, ["AvatarBackground"] = True}]
+      242 DUPCLOSURE                       R34 K78 [PROTO_12]
+      243 CAPTURE                          VAL R22
+      244 CAPTURE                          VAL R31
+      245 CAPTURE                          VAL R33
+      246 SETTABLEKS                       R34 R31 K79 ["canAutoPublishAvatarAssetType"]
+      248 LOADK                            R34 K80 ["EncryptedCreationContext"]
+      249 SETTABLEKS                       R34 R31 K81 ["ENCRYPTED_CREATION_CONTEXT_KEY"]
+      251 DUPCLOSURE                       R34 K82 [PROTO_13]
+      252 CAPTURE                          VAL R25
+      253 CAPTURE                          VAL R26
+      254 CAPTURE                          VAL R22
+      255 SETTABLEKS                       R34 R31 K83 ["isUsablePublishingFee"]
+      257 DUPCLOSURE                       R34 K84 [PROTO_14]
+      258 CAPTURE                          VAL R25
       259 CAPTURE                          VAL R26
-      260 CAPTURE                          VAL R27
-      261 CAPTURE                          VAL R23
-      262 SETTABLEKS                       R35 R32 K84 ["isUsablePublishingFee"]
-      264 DUPCLOSURE                       R35 K85 [PROTO_14]
-      265 CAPTURE                          VAL R26
-      266 CAPTURE                          VAL R27
-      267 CAPTURE                          VAL R23
-      268 CAPTURE                          VAL R32
-      269 CAPTURE                          VAL R16
-      270 CAPTURE                          VAL R29
-      271 SETTABLEKS                       R35 R32 K86 ["getPublishOnApprovalCreationContext"]
-      273 DUPCLOSURE                       R35 K87 [PROTO_15]
-      274 CAPTURE                          VAL R26
-      275 CAPTURE                          VAL R27
-      276 CAPTURE                          VAL R23
-      277 CAPTURE                          VAL R32
-      278 SETTABLEKS                       R35 R32 K88 ["getPublishOnApprovalFee"]
-      280 DUPCLOSURE                       R35 K89 [PROTO_16]
+      260 CAPTURE                          VAL R22
+      261 CAPTURE                          VAL R31
+      262 CAPTURE                          VAL R16
+      263 CAPTURE                          VAL R28
+      264 SETTABLEKS                       R34 R31 K85 ["getPublishOnApprovalCreationContext"]
+      266 DUPCLOSURE                       R34 K86 [PROTO_15]
+      267 CAPTURE                          VAL R25
+      268 CAPTURE                          VAL R26
+      269 CAPTURE                          VAL R22
+      270 CAPTURE                          VAL R31
+      271 SETTABLEKS                       R34 R31 K87 ["getPublishOnApprovalFee"]
+      273 DUPCLOSURE                       R34 K88 [PROTO_16]
+      274 CAPTURE                          VAL R25
+      275 CAPTURE                          VAL R26
+      276 CAPTURE                          VAL R22
+      277 SETTABLEKS                       R34 R31 K89 ["getSubmitTotal"]
+      279 DUPCLOSURE                       R34 K90 [PROTO_18]
+      280 CAPTURE                          VAL R25
       281 CAPTURE                          VAL R26
-      282 CAPTURE                          VAL R27
-      283 CAPTURE                          VAL R23
-      284 SETTABLEKS                       R35 R32 K90 ["getSubmitTotal"]
-      286 DUPCLOSURE                       R35 K91 [PROTO_18]
-      287 CAPTURE                          VAL R26
-      288 CAPTURE                          VAL R27
-      289 CAPTURE                          VAL R23
-      290 CAPTURE                          VAL R33
-      291 CAPTURE                          VAL R32
-      292 SETTABLEKS                       R35 R32 K92 ["getItemizedFeeDescription"]
-      294 DUPCLOSURE                       R35 K93 [PROTO_19]
-      295 CAPTURE                          VAL R26
-      296 CAPTURE                          VAL R27
-      297 CAPTURE                          VAL R23
-      298 SETTABLEKS                       R35 R32 K94 ["getCreatorQueryParam"]
-      300 DUPCLOSURE                       R35 K95 [PROTO_20]
-      301 CAPTURE                          VAL R3
-      302 SETTABLEKS                       R35 R32 K96 ["isMarketplaceAsset"]
-      304 DUPCLOSURE                       R35 K97 [PROTO_21]
-      305 SETTABLEKS                       R35 R32 K98 ["isTextDocumentAsset"]
-      307 DUPCLOSURE                       R35 K99 [PROTO_22]
-      308 CAPTURE                          VAL R32
-      309 CAPTURE                          VAL R25
-      310 SETTABLEKS                       R35 R32 K100 ["isEditedAsMarketplaceAsset"]
-      312 DUPCLOSURE                       R35 K101 [PROTO_23]
-      313 CAPTURE                          VAL R3
-      314 SETTABLEKS                       R35 R32 K102 ["isMakeupAsset"]
-      316 DUPCLOSURE                       R35 K103 [PROTO_24]
-      317 CAPTURE                          VAL R24
-      318 CAPTURE                          VAL R3
-      319 SETTABLEKS                       R35 R32 K104 ["isAvatarItemUpdateSupported"]
-      321 DUPCLOSURE                       R35 K105 [PROTO_26]
-      322 CAPTURE                          VAL R29
-      323 SETTABLEKS                       R35 R32 K106 ["getThumbnailSkinColor"]
-      325 DUPCLOSURE                       R35 K107 [PROTO_27]
-      326 CAPTURE                          VAL R29
-      327 SETTABLEKS                       R35 R32 K108 ["setThumbnailSkinColor"]
-      329 DUPCLOSURE                       R35 K109 [PROTO_28]
-      330 SETTABLEKS                       R35 R32 K110 ["addMakeupThumbnailConfiguration"]
-      332 DUPCLOSURE                       R35 K111 [PROTO_29]
-      333 CAPTURE                          VAL R32
-      334 SETTABLEKS                       R35 R32 K112 ["isCreatorStoreAssetNotIncludingAnimation"]
-      336 DUPCLOSURE                       R35 K113 [PROTO_30]
-      337 CAPTURE                          VAL R3
-      338 CAPTURE                          VAL R32
-      339 SETTABLEKS                       R35 R32 K114 ["getFlowStartScreen"]
-      341 DUPCLOSURE                       R35 K115 [PROTO_31]
-      342 CAPTURE                          VAL R3
-      343 SETTABLEKS                       R35 R32 K116 ["getGenreTypes"]
-      345 DUPCLOSURE                       R35 K117 [PROTO_32]
-      346 CAPTURE                          VAL R3
-      347 SETTABLEKS                       R35 R32 K118 ["getGenreIndex"]
-      349 DUPCLOSURE                       R35 K119 [PROTO_33]
-      350 CAPTURE                          VAL R3
-      351 SETTABLEKS                       R35 R32 K120 ["getGenreName"]
-      353 DUPCLOSURE                       R35 K121 [PROTO_34]
-      354 CAPTURE                          VAL R5
-      355 SETTABLEKS                       R35 R32 K122 ["getOwnerDropDownContent"]
-      357 DUPCLOSURE                       R35 K123 [PROTO_36]
-      358 SETTABLEKS                       R35 R32 K124 ["getClonedInstances"]
-      360 DUPCLOSURE                       R35 K125 [PROTO_37]
+      282 CAPTURE                          VAL R22
+      283 CAPTURE                          VAL R32
+      284 CAPTURE                          VAL R31
+      285 SETTABLEKS                       R34 R31 K91 ["getItemizedFeeDescription"]
+      287 DUPCLOSURE                       R34 K92 [PROTO_19]
+      288 CAPTURE                          VAL R25
+      289 CAPTURE                          VAL R26
+      290 CAPTURE                          VAL R22
+      291 SETTABLEKS                       R34 R31 K93 ["getCreatorQueryParam"]
+      293 DUPCLOSURE                       R34 K94 [PROTO_20]
+      294 CAPTURE                          VAL R3
+      295 SETTABLEKS                       R34 R31 K95 ["isMarketplaceAsset"]
+      297 DUPCLOSURE                       R34 K96 [PROTO_21]
+      298 SETTABLEKS                       R34 R31 K97 ["isTextDocumentAsset"]
+      300 DUPCLOSURE                       R34 K98 [PROTO_22]
+      301 CAPTURE                          VAL R31
+      302 CAPTURE                          VAL R24
+      303 SETTABLEKS                       R34 R31 K99 ["isEditedAsMarketplaceAsset"]
+      305 DUPCLOSURE                       R34 K100 [PROTO_23]
+      306 CAPTURE                          VAL R3
+      307 SETTABLEKS                       R34 R31 K101 ["isMakeupAsset"]
+      309 DUPCLOSURE                       R34 K102 [PROTO_24]
+      310 CAPTURE                          VAL R23
+      311 CAPTURE                          VAL R3
+      312 SETTABLEKS                       R34 R31 K103 ["isAvatarItemUpdateSupported"]
+      314 DUPCLOSURE                       R34 K104 [PROTO_26]
+      315 CAPTURE                          VAL R28
+      316 SETTABLEKS                       R34 R31 K105 ["getThumbnailSkinColor"]
+      318 DUPCLOSURE                       R34 K106 [PROTO_27]
+      319 CAPTURE                          VAL R28
+      320 SETTABLEKS                       R34 R31 K107 ["setThumbnailSkinColor"]
+      322 DUPCLOSURE                       R34 K108 [PROTO_28]
+      323 SETTABLEKS                       R34 R31 K109 ["addMakeupThumbnailConfiguration"]
+      325 DUPCLOSURE                       R34 K110 [PROTO_29]
+      326 CAPTURE                          VAL R31
+      327 SETTABLEKS                       R34 R31 K111 ["isCreatorStoreAssetNotIncludingAnimation"]
+      329 DUPCLOSURE                       R34 K112 [PROTO_30]
+      330 CAPTURE                          VAL R3
+      331 CAPTURE                          VAL R31
+      332 SETTABLEKS                       R34 R31 K113 ["getFlowStartScreen"]
+      334 DUPCLOSURE                       R34 K114 [PROTO_31]
+      335 CAPTURE                          VAL R3
+      336 SETTABLEKS                       R34 R31 K115 ["getGenreTypes"]
+      338 DUPCLOSURE                       R34 K116 [PROTO_32]
+      339 CAPTURE                          VAL R3
+      340 SETTABLEKS                       R34 R31 K117 ["getGenreIndex"]
+      342 DUPCLOSURE                       R34 K118 [PROTO_33]
+      343 CAPTURE                          VAL R3
+      344 SETTABLEKS                       R34 R31 K119 ["getGenreName"]
+      346 DUPCLOSURE                       R34 K120 [PROTO_34]
+      347 CAPTURE                          VAL R5
+      348 SETTABLEKS                       R34 R31 K121 ["getOwnerDropDownContent"]
+      350 DUPCLOSURE                       R34 K122 [PROTO_36]
+      351 SETTABLEKS                       R34 R31 K123 ["getClonedInstances"]
+      353 DUPCLOSURE                       R34 K124 [PROTO_37]
+      354 CAPTURE                          VAL R3
+      355 CAPTURE                          VAL R31
+      356 CAPTURE                          VAL R13
+      357 SETTABLEKS                       R34 R31 K125 ["getPreviewType"]
+      359 DUPCLOSURE                       R34 K126 [PROTO_38]
+      360 CAPTURE                          VAL R6
       361 CAPTURE                          VAL R3
-      362 CAPTURE                          VAL R32
-      363 CAPTURE                          VAL R13
-      364 SETTABLEKS                       R35 R32 K126 ["getPreviewType"]
-      366 DUPCLOSURE                       R35 K127 [PROTO_38]
-      367 CAPTURE                          VAL R6
-      368 CAPTURE                          VAL R3
-      369 SETTABLEKS                       R35 R32 K128 ["getResultThumbnail"]
-      371 DUPCLOSURE                       R35 K129 [PROTO_39]
-      372 CAPTURE                          VAL R14
-      373 CAPTURE                          VAL R15
-      374 CAPTURE                          VAL R32
-      375 SETTABLEKS                       R35 R32 K130 ["isPackagePublishAllowed"]
-      377 DUPCLOSURE                       R35 K131 [PROTO_40]
-      378 SETTABLEKS                       R35 R32 K132 ["isPackage"]
-      380 DUPCLOSURE                       R35 K133 [PROTO_41]
-      381 CAPTURE                          VAL R26
-      382 CAPTURE                          VAL R28
-      383 CAPTURE                          VAL R32
-      384 SETTABLEKS                       R35 R32 K134 ["getUGCBodyBundleAssetQuantities"]
-      386 DUPCLOSURE                       R35 K135 [PROTO_43]
-      387 CAPTURE                          VAL R26
-      388 CAPTURE                          VAL R28
-      389 CAPTURE                          VAL R19
-      390 SETTABLEKS                       R35 R32 K136 ["getBodyScaleValues"]
-      392 MOVE                             R35 R19
-      393 CALL                             R35 0 1
-      394 JUMPIFNOT                        R35 ; [+13]
-      395 DUPCLOSURE                       R35 K137 [PROTO_44]
-      396 CAPTURE                          VAL R26
-      397 CAPTURE                          VAL R28
-      398 CAPTURE                          VAL R3
-      399 SETTABLEKS                       R35 R32 K138 ["getBodyScaleType"]
-      401 DUPCLOSURE                       R35 K139 [PROTO_45]
-      402 CAPTURE                          VAL R26
-      403 CAPTURE                          VAL R28
-      404 CAPTURE                          VAL R32
-      405 CAPTURE                          VAL R3
-      406 SETTABLEKS                       R35 R32 K140 ["ValidateScaleSettings"]
-      408 DUPCLOSURE                       R35 K141 [PROTO_46]
-      409 CAPTURE                          VAL R26
-      410 CAPTURE                          VAL R28
-      411 SETTABLEKS                       R35 R32 K142 ["getBodyColorSet"]
-      413 DUPCLOSURE                       R35 K143 [PROTO_47]
-      414 CAPTURE                          VAL R26
-      415 CAPTURE                          VAL R28
-      416 CAPTURE                          VAL R32
-      417 SETTABLEKS                       R35 R32 K144 ["ValidateBodyColors"]
-      419 DUPCLOSURE                       R35 K145 [PROTO_48]
-      420 CAPTURE                          VAL R26
-      421 CAPTURE                          VAL R28
-      422 CAPTURE                          VAL R19
-      423 CAPTURE                          VAL R32
-      424 SETTABLEKS                       R35 R32 K146 ["ValidateBody"]
-      426 DUPCLOSURE                       R35 K147 [PROTO_49]
-      427 CAPTURE                          VAL R26
-      428 CAPTURE                          VAL R28
-      429 CAPTURE                          VAL R3
-      430 SETTABLEKS                       R35 R32 K148 ["getUGCBundleTypeFromString"]
-      432 DUPCLOSURE                       R35 K149 [PROTO_50]
-      433 CAPTURE                          VAL R26
-      434 CAPTURE                          VAL R28
-      435 CAPTURE                          VAL R8
-      436 SETTABLEKS                       R35 R32 K150 ["getAllowedAssetTypeSettingsForBundle"]
-      438 DUPCLOSURE                       R35 K151 [PROTO_51]
-      439 CAPTURE                          VAL R26
-      440 CAPTURE                          VAL R28
-      441 CAPTURE                          VAL R32
-      442 CAPTURE                          VAL R3
-      443 SETTABLEKS                       R35 R32 K152 ["getAllowedAssetTypeEnumsForBundle"]
-      445 DUPCLOSURE                       R35 K153 [PROTO_52]
-      446 CAPTURE                          VAL R26
-      447 CAPTURE                          VAL R28
-      448 CAPTURE                          VAL R32
+      362 SETTABLEKS                       R34 R31 K127 ["getResultThumbnail"]
+      364 DUPCLOSURE                       R34 K128 [PROTO_39]
+      365 CAPTURE                          VAL R14
+      366 CAPTURE                          VAL R15
+      367 CAPTURE                          VAL R31
+      368 SETTABLEKS                       R34 R31 K129 ["isPackagePublishAllowed"]
+      370 DUPCLOSURE                       R34 K130 [PROTO_40]
+      371 SETTABLEKS                       R34 R31 K131 ["isPackage"]
+      373 DUPCLOSURE                       R34 K132 [PROTO_41]
+      374 CAPTURE                          VAL R25
+      375 CAPTURE                          VAL R27
+      376 CAPTURE                          VAL R31
+      377 SETTABLEKS                       R34 R31 K133 ["getUGCBodyBundleAssetQuantities"]
+      379 DUPCLOSURE                       R34 K134 [PROTO_43]
+      380 CAPTURE                          VAL R25
+      381 CAPTURE                          VAL R27
+      382 SETTABLEKS                       R34 R31 K135 ["getBodyScaleValues"]
+      384 DUPCLOSURE                       R34 K136 [PROTO_44]
+      385 CAPTURE                          VAL R25
+      386 CAPTURE                          VAL R27
+      387 CAPTURE                          VAL R3
+      388 SETTABLEKS                       R34 R31 K137 ["getBodyScaleType"]
+      390 DUPCLOSURE                       R34 K138 [PROTO_45]
+      391 CAPTURE                          VAL R25
+      392 CAPTURE                          VAL R27
+      393 CAPTURE                          VAL R31
+      394 CAPTURE                          VAL R3
+      395 SETTABLEKS                       R34 R31 K139 ["ValidateScaleSettings"]
+      397 DUPCLOSURE                       R34 K140 [PROTO_46]
+      398 CAPTURE                          VAL R25
+      399 CAPTURE                          VAL R27
+      400 SETTABLEKS                       R34 R31 K141 ["getBodyColorSet"]
+      402 DUPCLOSURE                       R34 K142 [PROTO_47]
+      403 CAPTURE                          VAL R25
+      404 CAPTURE                          VAL R27
+      405 CAPTURE                          VAL R31
+      406 SETTABLEKS                       R34 R31 K143 ["ValidateBodyColors"]
+      408 DUPCLOSURE                       R34 K144 [PROTO_48]
+      409 CAPTURE                          VAL R25
+      410 CAPTURE                          VAL R27
+      411 CAPTURE                          VAL R31
+      412 SETTABLEKS                       R34 R31 K145 ["ValidateBody"]
+      414 DUPCLOSURE                       R34 K146 [PROTO_49]
+      415 CAPTURE                          VAL R25
+      416 CAPTURE                          VAL R27
+      417 CAPTURE                          VAL R3
+      418 SETTABLEKS                       R34 R31 K147 ["getUGCBundleTypeFromString"]
+      420 DUPCLOSURE                       R34 K148 [PROTO_50]
+      421 CAPTURE                          VAL R25
+      422 CAPTURE                          VAL R27
+      423 CAPTURE                          VAL R8
+      424 SETTABLEKS                       R34 R31 K149 ["getAllowedAssetTypeSettingsForBundle"]
+      426 DUPCLOSURE                       R34 K150 [PROTO_51]
+      427 CAPTURE                          VAL R25
+      428 CAPTURE                          VAL R27
+      429 CAPTURE                          VAL R31
+      430 CAPTURE                          VAL R3
+      431 SETTABLEKS                       R34 R31 K151 ["getAllowedAssetTypeEnumsForBundle"]
+      433 DUPCLOSURE                       R34 K152 [PROTO_52]
+      434 CAPTURE                          VAL R25
+      435 CAPTURE                          VAL R27
+      436 CAPTURE                          VAL R31
+      437 CAPTURE                          VAL R3
+      438 SETTABLEKS                       R34 R31 K153 ["getAllowedAssetTypeEnumsForBundleWithSettings"]
+      440 DUPCLOSURE                       R34 K154 [PROTO_53]
+      441 CAPTURE                          VAL R25
+      442 CAPTURE                          VAL R27
+      443 SETTABLEKS                       R34 R31 K155 ["isAllowedUGCAssetType"]
+      445 DUPCLOSURE                       R34 K156 [PROTO_54]
+      446 CAPTURE                          VAL R25
+      447 CAPTURE                          VAL R27
+      448 CAPTURE                          VAL R31
       449 CAPTURE                          VAL R3
-      450 SETTABLEKS                       R35 R32 K154 ["getAllowedAssetTypeEnumsForBundleWithSettings"]
-      452 DUPCLOSURE                       R35 K155 [PROTO_53]
-      453 CAPTURE                          VAL R26
-      454 CAPTURE                          VAL R28
-      455 SETTABLEKS                       R35 R32 K156 ["isAllowedUGCAssetType"]
-      457 DUPCLOSURE                       R35 K157 [PROTO_54]
-      458 CAPTURE                          VAL R26
-      459 CAPTURE                          VAL R28
-      460 CAPTURE                          VAL R32
-      461 CAPTURE                          VAL R3
-      462 CAPTURE                          VAL R10
-      463 SETTABLEKS                       R35 R32 K158 ["getUGCBodyPartsAssetTypeMap"]
-      465 DUPCLOSURE                       R35 K159 [PROTO_55]
-      466 CAPTURE                          VAL R26
-      467 CAPTURE                          VAL R28
+      450 CAPTURE                          VAL R10
+      451 SETTABLEKS                       R34 R31 K157 ["getUGCBodyPartsAssetTypeMap"]
+      453 DUPCLOSURE                       R34 K158 [PROTO_55]
+      454 CAPTURE                          VAL R25
+      455 CAPTURE                          VAL R27
+      456 CAPTURE                          VAL R3
+      457 SETTABLEKS                       R34 R31 K159 ["AssetTypeRequiresFolderForUpload"]
+      459 DUPCLOSURE                       R34 K160 [PROTO_56]
+      460 CAPTURE                          VAL R25
+      461 CAPTURE                          VAL R27
+      462 CAPTURE                          VAL R31
+      463 SETTABLEKS                       R34 R31 K161 ["createUGCBodyPartFolders"]
+      465 DUPCLOSURE                       R34 K162 [PROTO_57]
+      466 CAPTURE                          VAL R25
+      467 CAPTURE                          VAL R27
       468 CAPTURE                          VAL R3
-      469 SETTABLEKS                       R35 R32 K160 ["AssetTypeRequiresFolderForUpload"]
-      471 DUPCLOSURE                       R35 K161 [PROTO_56]
-      472 CAPTURE                          VAL R26
-      473 CAPTURE                          VAL R28
-      474 CAPTURE                          VAL R32
-      475 SETTABLEKS                       R35 R32 K162 ["createUGCBodyPartFolders"]
-      477 DUPCLOSURE                       R35 K163 [PROTO_57]
-      478 CAPTURE                          VAL R26
-      479 CAPTURE                          VAL R28
-      480 CAPTURE                          VAL R3
-      481 SETTABLEKS                       R35 R32 K164 ["getLocalizedUGCBundleName"]
-      483 DUPCLOSURE                       R35 K165 [PROTO_58]
-      484 CAPTURE                          VAL R4
-      485 SETTABLEKS                       R35 R32 K166 ["sanitizeForValidation"]
-      487 DUPCLOSURE                       R35 K167 [PROTO_59]
-      488 CAPTURE                          VAL R26
-      489 CAPTURE                          VAL R28
-      490 CAPTURE                          VAL R32
-      491 SETTABLEKS                       R35 R32 K168 ["getOptionalAssetTypesForBundle"]
-      493 DUPCLOSURE                       R35 K169 [PROTO_60]
-      494 CAPTURE                          VAL R26
-      495 CAPTURE                          VAL R28
-      496 CAPTURE                          VAL R32
-      497 SETTABLEKS                       R35 R32 K170 ["getOptionalBodyPartsNotFound"]
-      499 DUPCLOSURE                       R35 K171 [PROTO_61]
-      500 CAPTURE                          VAL R26
-      501 CAPTURE                          VAL R28
-      502 CAPTURE                          VAL R32
-      503 SETTABLEKS                       R35 R32 K172 ["getAllowedAssetTypesByBundleType"]
-      505 DUPCLOSURE                       R35 K173 [PROTO_62]
-      506 CAPTURE                          VAL R26
-      507 CAPTURE                          VAL R28
-      508 CAPTURE                          VAL R3
-      509 SETTABLEKS                       R35 R32 K174 ["getUnknownMeshPartNames"]
-      511 DUPCLOSURE                       R35 K175 [PROTO_63]
-      512 CAPTURE                          VAL R26
-      513 CAPTURE                          VAL R28
-      514 CAPTURE                          VAL R32
-      515 SETTABLEKS                       R35 R32 K176 ["getAvatarAssetTypeAsString"]
-      517 DUPCLOSURE                       R35 K177 [PROTO_64]
-      518 CAPTURE                          VAL R26
-      519 CAPTURE                          VAL R28
-      520 CAPTURE                          VAL R32
-      521 CAPTURE                          VAL R3
-      522 CAPTURE                          VAL R8
-      523 CAPTURE                          VAL R21
-      524 CAPTURE                          VAL R10
-      525 SETTABLEKS                       R35 R32 K178 ["getUGCBundlePartsAssetTypeMap"]
-      527 DUPCLOSURE                       R35 K179 [PROTO_65]
-      528 CAPTURE                          VAL R26
-      529 CAPTURE                          VAL R28
-      530 CAPTURE                          VAL R32
-      531 SETTABLEKS                       R35 R32 K180 ["getUGCBundleAssetQuantities"]
-      533 DUPCLOSURE                       R35 K181 [PROTO_66]
-      534 CAPTURE                          VAL R26
-      535 CAPTURE                          VAL R28
-      536 CAPTURE                          VAL R32
-      537 CAPTURE                          VAL R3
-      538 CAPTURE                          VAL R10
-      539 SETTABLEKS                       R35 R32 K182 ["createUGCShoesPartFolders"]
-      541 DUPCLOSURE                       R35 K183 [PROTO_67]
-      542 CAPTURE                          VAL R32
-      543 SETTABLEKS                       R35 R32 K184 ["shouldValidateAssetType"]
-      545 DUPCLOSURE                       R35 K185 [PROTO_68]
-      546 SETTABLEKS                       R35 R32 K186 ["getValidationFailuresAsString"]
-      548 DUPCLOSURE                       R35 K187 [PROTO_69]
-      549 CAPTURE                          VAL R2
-      550 SETTABLEKS                       R35 R32 K188 ["getAssetIdsFromInstance"]
-      552 DUPCLOSURE                       R35 K189 [PROTO_70]
-      553 CAPTURE                          VAL R20
-      554 SETTABLEKS                       R35 R32 K190 ["isAllowedAssetType"]
-      556 DUPCLOSURE                       R35 K191 [PROTO_71]
-      557 SETTABLEKS                       R35 R32 K192 ["normalizeAnimationAssetIdInput"]
-      559 DUPCLOSURE                       R35 K193 [PROTO_72]
-      560 SETTABLEKS                       R35 R32 K194 ["getValidationErrorText"]
-      562 RETURN                           R32 1
+      469 SETTABLEKS                       R34 R31 K163 ["getLocalizedUGCBundleName"]
+      471 DUPCLOSURE                       R34 K164 [PROTO_58]
+      472 CAPTURE                          VAL R4
+      473 SETTABLEKS                       R34 R31 K165 ["sanitizeForValidation"]
+      475 DUPCLOSURE                       R34 K166 [PROTO_59]
+      476 CAPTURE                          VAL R25
+      477 CAPTURE                          VAL R27
+      478 CAPTURE                          VAL R31
+      479 SETTABLEKS                       R34 R31 K167 ["getOptionalAssetTypesForBundle"]
+      481 DUPCLOSURE                       R34 K168 [PROTO_60]
+      482 CAPTURE                          VAL R25
+      483 CAPTURE                          VAL R27
+      484 CAPTURE                          VAL R31
+      485 SETTABLEKS                       R34 R31 K169 ["getOptionalBodyPartsNotFound"]
+      487 DUPCLOSURE                       R34 K170 [PROTO_61]
+      488 CAPTURE                          VAL R25
+      489 CAPTURE                          VAL R27
+      490 CAPTURE                          VAL R31
+      491 SETTABLEKS                       R34 R31 K171 ["getAllowedAssetTypesByBundleType"]
+      493 DUPCLOSURE                       R34 K172 [PROTO_62]
+      494 CAPTURE                          VAL R25
+      495 CAPTURE                          VAL R27
+      496 CAPTURE                          VAL R3
+      497 SETTABLEKS                       R34 R31 K173 ["getUnknownMeshPartNames"]
+      499 DUPCLOSURE                       R34 K174 [PROTO_63]
+      500 CAPTURE                          VAL R25
+      501 CAPTURE                          VAL R27
+      502 CAPTURE                          VAL R31
+      503 SETTABLEKS                       R34 R31 K175 ["getAvatarAssetTypeAsString"]
+      505 DUPCLOSURE                       R34 K176 [PROTO_64]
+      506 CAPTURE                          VAL R25
+      507 CAPTURE                          VAL R27
+      508 CAPTURE                          VAL R31
+      509 CAPTURE                          VAL R3
+      510 CAPTURE                          VAL R8
+      511 CAPTURE                          VAL R20
+      512 CAPTURE                          VAL R10
+      513 SETTABLEKS                       R34 R31 K177 ["getUGCBundlePartsAssetTypeMap"]
+      515 DUPCLOSURE                       R34 K178 [PROTO_65]
+      516 CAPTURE                          VAL R25
+      517 CAPTURE                          VAL R27
+      518 CAPTURE                          VAL R31
+      519 SETTABLEKS                       R34 R31 K179 ["getUGCBundleAssetQuantities"]
+      521 DUPCLOSURE                       R34 K180 [PROTO_66]
+      522 CAPTURE                          VAL R25
+      523 CAPTURE                          VAL R27
+      524 CAPTURE                          VAL R31
+      525 CAPTURE                          VAL R3
+      526 CAPTURE                          VAL R10
+      527 SETTABLEKS                       R34 R31 K181 ["createUGCShoesPartFolders"]
+      529 DUPCLOSURE                       R34 K182 [PROTO_67]
+      530 CAPTURE                          VAL R31
+      531 SETTABLEKS                       R34 R31 K183 ["shouldValidateAssetType"]
+      533 DUPCLOSURE                       R34 K184 [PROTO_68]
+      534 SETTABLEKS                       R34 R31 K185 ["getValidationFailuresAsString"]
+      536 DUPCLOSURE                       R34 K186 [PROTO_69]
+      537 CAPTURE                          VAL R2
+      538 SETTABLEKS                       R34 R31 K187 ["getAssetIdsFromInstance"]
+      540 DUPCLOSURE                       R34 K188 [PROTO_70]
+      541 CAPTURE                          VAL R19
+      542 SETTABLEKS                       R34 R31 K189 ["isAllowedAssetType"]
+      544 DUPCLOSURE                       R34 K190 [PROTO_71]
+      545 SETTABLEKS                       R34 R31 K191 ["normalizeAnimationAssetIdInput"]
+      547 DUPCLOSURE                       R34 K192 [PROTO_72]
+      548 SETTABLEKS                       R34 R31 K193 ["getValidationErrorText"]
+      550 RETURN                           R31 1

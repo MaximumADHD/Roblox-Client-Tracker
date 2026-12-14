@@ -20,79 +20,69 @@ PROTO_1:
        15 GETIMPORT                        R1 K12 [Enum.AvatarSettingsAppearanceMode.CustomParts]
        17 SETTABLEKS                       R1 R0 K13 ["AppearanceMode"]
        19 GETUPVAL                         R1 1
-       20 GETTABLEKS                       R1 R1 K14 ["VALID_FACE_ASSETID"]
+       20 GETTABLEKS                       R1 R1 K14 ["VALID_HEAD_ASSETID"]
        22 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       24 SETTABLEKS                       R1 R0 K16 ["CustomFaceId"]
+       24 SETTABLEKS                       R1 R0 K16 ["CustomHeadId"]
        26 GETUPVAL                         R1 1
-       27 GETTABLEKS                       R1 R1 K17 ["VALID_HEAD_ASSETID"]
+       27 GETTABLEKS                       R1 R1 K17 ["VALID_MOOD_ASSETID"]
        29 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       31 SETTABLEKS                       R1 R0 K18 ["CustomHeadId"]
+       31 SETTABLEKS                       R1 R0 K18 ["CustomMoodId"]
        33 GETUPVAL                         R1 1
-       34 GETTABLEKS                       R1 R1 K19 ["VALID_MOOD_ASSETID"]
+       34 GETTABLEKS                       R1 R1 K19 ["VALID_EYEBROW_ASSETID"]
        36 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       38 SETTABLEKS                       R1 R0 K20 ["CustomMoodId"]
+       38 SETTABLEKS                       R1 R0 K20 ["CustomEyebrowId"]
        40 GETUPVAL                         R1 1
-       41 GETTABLEKS                       R1 R1 K21 ["VALID_EYEBROW_ASSETID"]
+       41 GETTABLEKS                       R1 R1 K21 ["VALID_EYELASH_ASSETID"]
        43 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       45 SETTABLEKS                       R1 R0 K22 ["CustomEyebrowId"]
+       45 SETTABLEKS                       R1 R0 K22 ["CustomEyelashId"]
        47 GETUPVAL                         R1 1
-       48 GETTABLEKS                       R1 R1 K23 ["VALID_EYELASH_ASSETID"]
+       48 GETTABLEKS                       R1 R1 K23 ["VALID_TORSO_ASSETID"]
        50 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       52 SETTABLEKS                       R1 R0 K24 ["CustomEyelashId"]
+       52 SETTABLEKS                       R1 R0 K24 ["CustomTorsoId"]
        54 GETUPVAL                         R1 1
-       55 GETTABLEKS                       R1 R1 K25 ["VALID_TORSO_ASSETID"]
+       55 GETTABLEKS                       R1 R1 K25 ["VALID_LEFTARM_ASSETID"]
        57 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       59 SETTABLEKS                       R1 R0 K26 ["CustomTorsoId"]
+       59 SETTABLEKS                       R1 R0 K26 ["CustomLeftArmId"]
        61 GETUPVAL                         R1 1
-       62 GETTABLEKS                       R1 R1 K27 ["VALID_LEFTARM_ASSETID"]
+       62 GETTABLEKS                       R1 R1 K27 ["VALID_RIGHTARM_ASSETID"]
        64 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       66 SETTABLEKS                       R1 R0 K28 ["CustomLeftArmId"]
+       66 SETTABLEKS                       R1 R0 K28 ["CustomRightArmId"]
        68 GETUPVAL                         R1 1
-       69 GETTABLEKS                       R1 R1 K29 ["VALID_RIGHTARM_ASSETID"]
+       69 GETTABLEKS                       R1 R1 K29 ["VALID_LEFTLEG_ASSETID"]
        71 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       73 SETTABLEKS                       R1 R0 K30 ["CustomRightArmId"]
+       73 SETTABLEKS                       R1 R0 K30 ["CustomLeftLegId"]
        75 GETUPVAL                         R1 1
-       76 GETTABLEKS                       R1 R1 K31 ["VALID_LEFTLEG_ASSETID"]
+       76 GETTABLEKS                       R1 R1 K31 ["VALID_RIGHTLEG_ASSETID"]
        78 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       80 SETTABLEKS                       R1 R0 K32 ["CustomLeftLegId"]
-       82 GETUPVAL                         R1 1
-       83 GETTABLEKS                       R1 R1 K33 ["VALID_RIGHTLEG_ASSETID"]
-       85 GETTABLEKS                       R1 R1 K15 ["assetId"]
-       87 SETTABLEKS                       R1 R0 K34 ["CustomRightLegId"]
-       89 GETIMPORT                        R1 K37 [Enum.AvatarSettingsCustomBodyType.BundleId]
-       91 SETTABLEKS                       R1 R0 K38 ["CustomBodyType"]
-       93 LOADN                            R1 7
-       94 SETTABLEKS                       R1 R0 K39 ["CustomBodyBundleId"]
-       96 LOADB                            R1 0
-       97 SETTABLEKS                       R1 R0 K40 ["KeepPlayerHead"]
-       99 GETIMPORT                        R1 K43 [Enum.AvatarSettingsBuildMode.CustomBuild]
-      101 SETTABLEKS                       R1 R0 K44 ["BuildMode"]
-      103 GETIMPORT                        R1 K8 [NumberRange.new]
-      105 LOADK                            R2 K45 [0.1]
-      106 LOADK                            R3 K46 [0.2]
-      107 CALL                             R1 2 1
-      108 SETTABLEKS                       R1 R0 K47 ["CustomHeightScale"]
-      110 GETIMPORT                        R1 K8 [NumberRange.new]
-      112 LOADK                            R2 K45 [0.1]
-      113 LOADK                            R3 K46 [0.2]
-      114 CALL                             R1 2 1
-      115 SETTABLEKS                       R1 R0 K48 ["CustomWidthScale"]
-      117 GETIMPORT                        R1 K8 [NumberRange.new]
-      119 LOADK                            R2 K45 [0.1]
-      120 LOADK                            R3 K46 [0.2]
-      121 CALL                             R1 2 1
-      122 SETTABLEKS                       R1 R0 K49 ["CustomHeadScale"]
-      124 GETIMPORT                        R1 K8 [NumberRange.new]
-      126 LOADK                            R2 K45 [0.1]
-      127 LOADK                            R3 K46 [0.2]
-      128 CALL                             R1 2 1
-      129 SETTABLEKS                       R1 R0 K50 ["CustomBodyTypeScale"]
-      131 GETIMPORT                        R1 K8 [NumberRange.new]
-      133 LOADK                            R2 K45 [0.1]
-      134 LOADK                            R3 K46 [0.2]
-      135 CALL                             R1 2 1
-      136 SETTABLEKS                       R1 R0 K51 ["CustomProportionsScale"]
-      138 RETURN                           R0 1
+       80 SETTABLEKS                       R1 R0 K32 ["CustomRightLegId"]
+       82 GETIMPORT                        R1 K35 [Enum.AvatarSettingsBuildMode.CustomBuild]
+       84 SETTABLEKS                       R1 R0 K36 ["BuildMode"]
+       86 GETIMPORT                        R1 K8 [NumberRange.new]
+       88 LOADK                            R2 K37 [0.1]
+       89 LOADK                            R3 K38 [0.2]
+       90 CALL                             R1 2 1
+       91 SETTABLEKS                       R1 R0 K39 ["CustomHeightScale"]
+       93 GETIMPORT                        R1 K8 [NumberRange.new]
+       95 LOADK                            R2 K37 [0.1]
+       96 LOADK                            R3 K38 [0.2]
+       97 CALL                             R1 2 1
+       98 SETTABLEKS                       R1 R0 K40 ["CustomWidthScale"]
+      100 GETIMPORT                        R1 K8 [NumberRange.new]
+      102 LOADK                            R2 K37 [0.1]
+      103 LOADK                            R3 K38 [0.2]
+      104 CALL                             R1 2 1
+      105 SETTABLEKS                       R1 R0 K41 ["CustomHeadScale"]
+      107 GETIMPORT                        R1 K8 [NumberRange.new]
+      109 LOADK                            R2 K37 [0.1]
+      110 LOADK                            R3 K38 [0.2]
+      111 CALL                             R1 2 1
+      112 SETTABLEKS                       R1 R0 K42 ["CustomBodyTypeScale"]
+      114 GETIMPORT                        R1 K8 [NumberRange.new]
+      116 LOADK                            R2 K37 [0.1]
+      117 LOADK                            R3 K38 [0.2]
+      118 CALL                             R1 2 1
+      119 SETTABLEKS                       R1 R0 K43 ["CustomProportionsScale"]
+      121 RETURN                           R0 1
 
 PROTO_2:
         0 GETUPVAL                         R0 0

@@ -32,20 +32,20 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["AssetManagement"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
+       16 GETIMPORT                        R3 K1 [script]
+       18 GETTABLEKS                       R3 R3 K8 ["IntroTutorial"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["logIfDebug"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETIMPORT                        R5 K1 [script]
-       34 GETTABLEKS                       R5 R5 K12 ["IntroTutorial"]
+       23 GETTABLEKS                       R4 R0 K9 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Types"]
+       27 CALL                             R3 1 1
+       28 GETIMPORT                        R4 K5 [require]
+       30 GETTABLEKS                       R5 R0 K9 ["Src"]
+       32 GETTABLEKS                       R5 R5 K11 ["Util"]
+       34 GETTABLEKS                       R5 R5 K12 ["logIfDebug"]
        36 CALL                             R4 1 1
        37 NEWTABLE                         R5 0 1
-       39 MOVE                             R6 R4
+       39 MOVE                             R6 R2
        40 SETLIST                          R5 R6 1 [1]
        42 GETTABLEKS                       R6 R1 K13 ["Utils"]
        44 GETTABLEKS                       R6 R6 K14 ["deepFreeze"]
@@ -55,7 +55,7 @@ MAIN:
        49 CAPTURE                          VAL R5
        50 DUPCLOSURE                       R7 K16 [PROTO_1]
        51 CAPTURE                          VAL R5
-       52 CAPTURE                          VAL R3
+       52 CAPTURE                          VAL R4
        53 DUPTABLE                         R8 K19 [{"getTutorials", "getTutorial"}]
        54 SETTABLEKS                       R6 R8 K17 ["getTutorials"]
        56 SETTABLEKS                       R7 R8 K18 ["getTutorial"]

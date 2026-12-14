@@ -117,33 +117,26 @@ PROTO_4:
        93 CALL                             R4 3 0
        94 GETUPVAL                         R4 6
        95 MOVE                             R5 R0
-       96 DUPTABLE                         R6 K31 [{["ruleInstance"], ["property"] = "CustomIdleAlt2Animation"}]
+       96 DUPTABLE                         R6 K31 [{["ruleInstance"], ["property"] = "CustomSwimAnimation"}]
        97 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
        99 GETUPVAL                         R7 2
-      100 GETTABLEKS                       R7 R7 K32 ["animationClipsIdleAlt2Setting"]
+      100 GETTABLEKS                       R7 R7 K32 ["animationClipsSwimSetting"]
       102 CALL                             R4 3 0
       103 GETUPVAL                         R4 6
       104 MOVE                             R5 R0
-      105 DUPTABLE                         R6 K34 [{["ruleInstance"], ["property"] = "CustomSwimAnimation"}]
+      105 DUPTABLE                         R6 K34 [{["ruleInstance"], ["property"] = "CustomSwimIdleAnimation"}]
       106 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       108 GETUPVAL                         R7 2
-      109 GETTABLEKS                       R7 R7 K35 ["animationClipsSwimSetting"]
+      109 GETTABLEKS                       R7 R7 K35 ["animationClipsSwimIdleSetting"]
       111 CALL                             R4 3 0
       112 GETUPVAL                         R4 6
       113 MOVE                             R5 R0
-      114 DUPTABLE                         R6 K37 [{["ruleInstance"], ["property"] = "CustomSwimIdleAnimation"}]
+      114 DUPTABLE                         R6 K37 [{["ruleInstance"], ["property"] = "CustomClimbAnimation"}]
       115 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       117 GETUPVAL                         R7 2
-      118 GETTABLEKS                       R7 R7 K38 ["animationClipsSwimIdleSetting"]
+      118 GETTABLEKS                       R7 R7 K38 ["animationClipsClimbSetting"]
       120 CALL                             R4 3 0
-      121 GETUPVAL                         R4 6
-      122 MOVE                             R5 R0
-      123 DUPTABLE                         R6 K40 [{["ruleInstance"], ["property"] = "CustomClimbAnimation"}]
-      124 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
-      126 GETUPVAL                         R7 2
-      127 GETTABLEKS                       R7 R7 K41 ["animationClipsClimbSetting"]
-      129 CALL                             R4 3 0
-      130 RETURN                           R0 0
+      121 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

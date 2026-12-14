@@ -940,14 +940,14 @@ MAIN:
        19 GETIMPORT                        R3 K10 [require]
        21 GETTABLEKS                       R4 R2 K11 ["Src"]
        23 GETTABLEKS                       R4 R4 K12 ["Util"]
-       25 GETTABLEKS                       R4 R4 K13 ["Services"]
+       25 GETTABLEKS                       R4 R4 K13 ["Notifications"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K10 [require]
        30 GETTABLEKS                       R5 R2 K11 ["Src"]
        32 GETTABLEKS                       R5 R5 K12 ["Util"]
-       34 GETTABLEKS                       R5 R5 K14 ["Notifications"]
+       34 GETTABLEKS                       R5 R5 K14 ["Services"]
        36 CALL                             R4 1 1
-       37 GETTABLEKS                       R5 R3 K3 ["GetService"]
+       37 GETTABLEKS                       R5 R4 K3 ["GetService"]
        39 LOADK                            R6 K15 ["StudioService"]
        40 CALL                             R5 1 1
        41 GETIMPORT                        R6 K10 [require]
@@ -967,77 +967,77 @@ MAIN:
        66 GETTABLEKS                       R11 R6 K12 ["Util"]
        68 GETTABLEKS                       R11 R11 K22 ["Signal"]
        70 GETIMPORT                        R12 K10 [require]
-       72 GETTABLEKS                       R13 R2 K11 ["Src"]
-       74 GETTABLEKS                       R13 R13 K23 ["Types"]
+       72 GETTABLEKS                       R13 R2 K16 ["Packages"]
+       74 GETTABLEKS                       R13 R13 K23 ["AssetManagement"]
        76 CALL                             R12 1 1
        77 GETIMPORT                        R13 K10 [require]
        79 GETTABLEKS                       R14 R2 K11 ["Src"]
-       81 GETTABLEKS                       R14 R14 K12 ["Util"]
-       83 GETTABLEKS                       R14 R14 K24 ["cleanConnections"]
-       85 CALL                             R13 1 1
-       86 GETIMPORT                        R14 K10 [require]
-       88 GETTABLEKS                       R15 R2 K11 ["Src"]
-       90 GETTABLEKS                       R15 R15 K12 ["Util"]
-       92 GETTABLEKS                       R15 R15 K25 ["convertAssetTypeStringToEnum"]
-       94 CALL                             R14 1 1
-       95 GETIMPORT                        R15 K10 [require]
-       97 GETTABLEKS                       R16 R2 K11 ["Src"]
-       99 GETTABLEKS                       R16 R16 K12 ["Util"]
-      101 GETTABLEKS                       R16 R16 K26 ["convertToEngineAssetTypeEnum"]
-      103 CALL                             R15 1 1
-      104 GETIMPORT                        R16 K10 [require]
-      106 GETTABLEKS                       R17 R2 K16 ["Packages"]
-      108 GETTABLEKS                       R17 R17 K27 ["AssetManagement"]
+       81 GETTABLEKS                       R14 R14 K24 ["Types"]
+       83 CALL                             R13 1 1
+       84 GETIMPORT                        R14 K10 [require]
+       86 GETTABLEKS                       R15 R2 K11 ["Src"]
+       88 GETTABLEKS                       R15 R15 K12 ["Util"]
+       90 GETTABLEKS                       R15 R15 K25 ["cleanConnections"]
+       92 CALL                             R14 1 1
+       93 GETIMPORT                        R15 K10 [require]
+       95 GETTABLEKS                       R16 R2 K11 ["Src"]
+       97 GETTABLEKS                       R16 R16 K12 ["Util"]
+       99 GETTABLEKS                       R16 R16 K26 ["convertAssetTypeStringToEnum"]
+      101 CALL                             R15 1 1
+      102 GETIMPORT                        R16 K10 [require]
+      104 GETTABLEKS                       R17 R2 K11 ["Src"]
+      106 GETTABLEKS                       R17 R17 K12 ["Util"]
+      108 GETTABLEKS                       R17 R17 K27 ["convertToEngineAssetTypeEnum"]
       110 CALL                             R16 1 1
-      111 GETTABLEKS                       R17 R16 K28 ["Utils"]
+      111 GETTABLEKS                       R17 R12 K28 ["Utils"]
       113 GETTABLEKS                       R17 R17 K29 ["createScopeUid"]
       115 GETIMPORT                        R18 K10 [require]
       117 GETTABLEKS                       R19 R2 K11 ["Src"]
-      119 GETTABLEKS                       R19 R19 K12 ["Util"]
-      121 GETTABLEKS                       R19 R19 K30 ["logIfDebug"]
+      119 GETTABLEKS                       R19 R19 K30 ["Controllers"]
+      121 GETTABLEKS                       R19 R19 K31 ["TutorialController"]
       123 CALL                             R18 1 1
       124 GETIMPORT                        R19 K10 [require]
       126 GETTABLEKS                       R20 R2 K11 ["Src"]
-      128 GETTABLEKS                       R20 R20 K31 ["Flags"]
-      130 GETTABLEKS                       R20 R20 K32 ["getEFImportAnimationVersions"]
+      128 GETTABLEKS                       R20 R20 K32 ["Flags"]
+      130 GETTABLEKS                       R20 R20 K33 ["getEFImportAnimationVersions"]
       132 CALL                             R19 1 1
       133 GETIMPORT                        R20 K10 [require]
       135 GETTABLEKS                       R21 R2 K11 ["Src"]
-      137 GETTABLEKS                       R21 R21 K31 ["Flags"]
-      139 GETTABLEKS                       R21 R21 K33 ["getFFlagAmrTextDocumentVersioning"]
+      137 GETTABLEKS                       R21 R21 K32 ["Flags"]
+      139 GETTABLEKS                       R21 R21 K34 ["getFFlagAmrStudioToastsIntegration"]
       141 CALL                             R20 1 1
       142 GETIMPORT                        R21 K10 [require]
       144 GETTABLEKS                       R22 R2 K11 ["Src"]
-      146 GETTABLEKS                       R22 R22 K31 ["Flags"]
-      148 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrStudioToastsIntegration"]
+      146 GETTABLEKS                       R22 R22 K32 ["Flags"]
+      148 GETTABLEKS                       R22 R22 K35 ["getFFlagAmrTextDocumentVersioning"]
       150 CALL                             R21 1 1
       151 GETIMPORT                        R22 K10 [require]
       153 GETTABLEKS                       R23 R2 K11 ["Src"]
-      155 GETTABLEKS                       R23 R23 K31 ["Flags"]
-      157 GETTABLEKS                       R23 R23 K35 ["getFFlagAmrUseAssetManagementNetworking"]
+      155 GETTABLEKS                       R23 R23 K32 ["Flags"]
+      157 GETTABLEKS                       R23 R23 K36 ["getFFlagAmrUseAssetManagementNetworking"]
       159 CALL                             R22 1 1
       160 GETIMPORT                        R23 K10 [require]
       162 GETTABLEKS                       R24 R2 K11 ["Src"]
-      164 GETTABLEKS                       R24 R24 K36 ["Controllers"]
-      166 GETTABLEKS                       R24 R24 K37 ["TutorialController"]
+      164 GETTABLEKS                       R24 R24 K12 ["Util"]
+      166 GETTABLEKS                       R24 R24 K37 ["logIfDebug"]
       168 CALL                             R23 1 1
       169 LOADK                            R26 K38 ["PluginController"]
       170 NAMECALL                         R24 R8 K39 ["extend"]
       172 CALL                             R24 2 1
       173 DUPCLOSURE                       R25 K40 [PROTO_0]
-      174 CAPTURE                          VAL R14
+      174 CAPTURE                          VAL R15
       175 DUPCLOSURE                       R26 K41 [PROTO_7]
       176 CAPTURE                          VAL R5
-      177 CAPTURE                          VAL R12
+      177 CAPTURE                          VAL R13
       178 CAPTURE                          VAL R17
       179 CAPTURE                          VAL R0
       180 CAPTURE                          VAL R11
       181 CAPTURE                          VAL R24
-      182 CAPTURE                          VAL R18
+      182 CAPTURE                          VAL R23
       183 CAPTURE                          VAL R22
-      184 CAPTURE                          VAL R16
-      185 CAPTURE                          VAL R21
-      186 CAPTURE                          VAL R4
+      184 CAPTURE                          VAL R12
+      185 CAPTURE                          VAL R20
+      186 CAPTURE                          VAL R3
       187 CAPTURE                          VAL R1
       188 CAPTURE                          VAL R9
       189 SETTABLEKS                       R26 R24 K42 ["new"]
@@ -1045,7 +1045,7 @@ MAIN:
       192 CAPTURE                          VAL R24
       193 SETTABLEKS                       R26 R24 K44 ["mock"]
       195 DUPCLOSURE                       R26 K45 [PROTO_9]
-      196 CAPTURE                          VAL R13
+      196 CAPTURE                          VAL R14
       197 SETTABLEKS                       R26 R24 K46 ["destroy"]
       199 DUPCLOSURE                       R26 K47 [PROTO_10]
       200 SETTABLEKS                       R26 R24 K48 ["getPlugin"]
@@ -1068,20 +1068,20 @@ MAIN:
       223 SETTABLEKS                       R26 R24 K60 ["launchAnimatedImageImporter"]
       225 DUPCLOSURE                       R26 K61 [PROTO_19]
       226 CAPTURE                          VAL R19
-      227 CAPTURE                          VAL R12
-      228 CAPTURE                          VAL R20
-      229 CAPTURE                          VAL R15
+      227 CAPTURE                          VAL R13
+      228 CAPTURE                          VAL R21
+      229 CAPTURE                          VAL R16
       230 SETTABLEKS                       R26 R24 K62 ["importAssetVersion"]
       232 DUPCLOSURE                       R26 K63 [PROTO_23]
-      233 CAPTURE                          VAL R18
+      233 CAPTURE                          VAL R23
       234 CAPTURE                          VAL R22
-      235 CAPTURE                          VAL R16
-      236 CAPTURE                          VAL R14
+      235 CAPTURE                          VAL R12
+      236 CAPTURE                          VAL R15
       237 SETTABLEKS                       R26 R24 K64 ["processNewAsset"]
       239 DUPCLOSURE                       R26 K65 [PROTO_28]
       240 CAPTURE                          VAL R22
-      241 CAPTURE                          VAL R16
-      242 CAPTURE                          VAL R18
+      241 CAPTURE                          VAL R12
+      242 CAPTURE                          VAL R23
       243 SETTABLEKS                       R26 R24 K66 ["refreshUniverseInfo"]
       245 DUPCLOSURE                       R26 K67 [PROTO_29]
       246 SETTABLEKS                       R26 R24 K68 ["setRootPlace"]
@@ -1104,7 +1104,7 @@ MAIN:
       272 DUPCLOSURE                       R26 K85 [PROTO_38]
       273 SETTABLEKS                       R26 R24 K86 ["getDialogController"]
       275 DUPCLOSURE                       R26 K87 [PROTO_41]
-      276 CAPTURE                          VAL R21
+      276 CAPTURE                          VAL R20
       277 SETTABLEKS                       R26 R24 K88 ["showToast"]
       279 DUPCLOSURE                       R26 K89 [PROTO_42]
       280 SETTABLEKS                       R26 R24 K90 ["_clearToast"]

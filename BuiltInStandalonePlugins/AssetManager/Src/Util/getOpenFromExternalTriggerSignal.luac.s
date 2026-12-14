@@ -18,12 +18,12 @@ PROTO_1:
        10 CALL                             R3 1 1
        11 JUMP                             ; [+1]
        12 LOADNIL                          R3
-       13 JUMPIFNOT                        R3 ; [+5]
-       14 GETUPVAL                         R4 2
-       15 MOVE                             R6 R3
-       16 NAMECALL                         R4 R4 K2 ["Fire"]
-       18 CALL                             R4 2 0
-       19 RETURN                           R0 0
+       13 JUMPIFEQKNIL                     R3 ; [+6]
+       15 GETUPVAL                         R4 2
+       16 MOVE                             R6 R3
+       17 NAMECALL                         R4 R4 K2 ["Fire"]
+       19 CALL                             R4 2 0
+       20 RETURN                           R0 0
 
 PROTO_2:
         0 GETUPVAL                         R0 0

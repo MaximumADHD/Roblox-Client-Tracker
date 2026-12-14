@@ -138,34 +138,34 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K9 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Controllers"]
-       27 GETTABLEKS                       R4 R4 K11 ["Input"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K9 ["Src"]
-       34 GETTABLEKS                       R5 R5 K10 ["Controllers"]
-       36 GETTABLEKS                       R5 R5 K12 ["LayoutController"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Controllers"]
+       20 GETTABLEKS                       R3 R3 K10 ["Input"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K8 ["Src"]
+       27 GETTABLEKS                       R4 R4 K9 ["Controllers"]
+       29 GETTABLEKS                       R4 R4 K11 ["LayoutController"]
+       31 CALL                             R3 1 1
+       32 GETIMPORT                        R4 K5 [require]
+       34 GETTABLEKS                       R5 R0 K6 ["Packages"]
+       36 GETTABLEKS                       R5 R5 K12 ["React"]
        38 CALL                             R4 1 1
        39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K9 ["Src"]
+       41 GETTABLEKS                       R6 R0 K8 ["Src"]
        43 GETTABLEKS                       R6 R6 K13 ["Util"]
        45 GETTABLEKS                       R6 R6 K14 ["cleanConnections"]
        47 CALL                             R5 1 1
        48 GETIMPORT                        R6 K5 [require]
-       50 GETTABLEKS                       R7 R0 K9 ["Src"]
+       50 GETTABLEKS                       R7 R0 K8 ["Src"]
        52 GETTABLEKS                       R7 R7 K15 ["Flags"]
        54 GETTABLEKS                       R7 R7 K16 ["getFFlagAmrUseQWidgetPopovers"]
        56 CALL                             R6 1 1
        57 DUPCLOSURE                       R7 K17 [PROTO_5]
-       58 CAPTURE                          VAL R3
-       59 CAPTURE                          VAL R4
+       58 CAPTURE                          VAL R2
+       59 CAPTURE                          VAL R3
        60 CAPTURE                          VAL R1
-       61 CAPTURE                          VAL R2
+       61 CAPTURE                          VAL R4
        62 CAPTURE                          VAL R6
        63 CAPTURE                          VAL R5
        64 RETURN                           R7 1

@@ -23,6 +23,49 @@ PROTO_0:
        26 RETURN                           R4 1
 
 PROTO_1:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["RunService"]
+        3 NAMECALL                         R0 R0 K1 ["IsEdit"]
+        5 CALL                             R0 1 1
+        6 JUMPIFNOT                        R0 ; [+7]
+        7 GETUPVAL                         R1 0
+        8 GETTABLEKS                       R1 R1 K0 ["RunService"]
+       10 NAMECALL                         R1 R1 K2 ["IsServer"]
+       12 CALL                             R1 1 1
+       13 NOT                              R0 R1
+       14 RETURN                           R0 1
+
+PROTO_2:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["Workspace"]
+        3 NAMECALL                         R0 R0 K1 ["GetServerTimeNow"]
+        5 CALL                             R0 1 -1
+        6 RETURN                           R0 -1
+
+PROTO_3:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["getServerTimeNow"]
+        3 CALL                             R1 0 1
+        4 GETUPVAL                         R2 1
+        5 CALL                             R2 0 1
+        6 ADD                              R0 R1 R2
+        7 GETUPVAL                         R1 2
+        8 GETTABLEKS                       R1 R1 K1 ["Workspace"]
+       10 GETTABLEKS                       R1 R1 K2 ["Terrain"]
+       12 MOVE                             R3 R0
+       13 NAMECALL                         R1 R1 K3 ["AnnounceExpandedTerrainRestart"]
+       15 CALL                             R1 2 0
+       16 RETURN                           R0 1
+
+PROTO_4:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["Workspace"]
+        3 GETTABLEKS                       R0 R0 K1 ["Terrain"]
+        5 NAMECALL                         R0 R0 K2 ["CancelExpandedTerrainRestart"]
+        7 CALL                             R0 1 0
+        8 RETURN                           R0 0
+
+PROTO_5:
         0 LOADK                            R3 K0 ["Actions"]
         1 NAMECALL                         R1 R0 K1 ["GetPluginComponent"]
         3 CALL                             R1 2 1
@@ -31,7 +74,7 @@ PROTO_1:
         7 CALL                             R2 2 0
         8 RETURN                           R0 0
 
-PROTO_2:
+PROTO_6:
         0 LOADB                            R1 0
         1 GETTABLEKS                       R2 R0 K0 ["isCancelled"]
         3 JUMPIFEQKNIL                     R2 ; [+4]
@@ -39,7 +82,7 @@ PROTO_2:
         7 CALL                             R1 0 1
         8 RETURN                           R1 1
 
-PROTO_3:
+PROTO_7:
         0 LOADK                            R5 K0 ["PlaceSessionContextBridge"]
         1 NAMECALL                         R3 R0 K1 ["GetPluginComponent"]
         3 CALL                             R3 2 1
@@ -213,7 +256,7 @@ PROTO_3:
       235 CALL                             R11 3 0
       236 RETURN                           R0 0
 
-PROTO_4:
+PROTO_8:
         0 LOADK                            R4 K0 ["LocalFileSaveManager"]
         1 NAMECALL                         R2 R0 K1 ["GetPluginComponent"]
         3 CALL                             R2 2 1
@@ -231,7 +274,7 @@ PROTO_4:
        20 CALL                             R4 3 0
        21 RETURN                           R0 0
 
-PROTO_5:
+PROTO_9:
         0 MOVE                             R3 R2
         1 JUMPIF                           R3 ; [+2]
         2 NEWTABLE                         R3 0 0
@@ -305,29 +348,48 @@ MAIN:
        43 GETTABLEKS                       R6 R6 K12 ["Flags"]
        45 GETTABLEKS                       R6 R6 K14 ["getEngineFeatureStudioRestartLocalPlace"]
        47 CALL                             R5 1 1
-       48 GETTABLEKS                       R6 R2 K15 ["Util"]
-       50 GETTABLEKS                       R6 R6 K16 ["StudioUri"]
-       52 GETTABLEKS                       R6 R6 K17 ["fromAction"]
-       54 LOADK                            R7 K18 ["PlaceManagement"]
-       55 LOADK                            R8 K19 ["Close"]
-       56 CALL                             R6 2 1
-       57 GETTABLEKS                       R7 R1 K20 ["RobloxAPI"]
-       59 GETTABLEKS                       R7 R7 K21 ["Url"]
-       61 NEWTABLE                         R8 2 0
-       63 DUPCLOSURE                       R9 K22 [PROTO_0]
-       64 CAPTURE                          VAL R5
-       65 SETTABLEKS                       R9 R8 K23 ["getPlaceKindAsync"]
-       67 DUPCLOSURE                       R9 K24 [PROTO_1]
-       68 CAPTURE                          VAL R6
-       69 DUPCLOSURE                       R10 K25 [PROTO_2]
-       70 DUPCLOSURE                       R11 K26 [PROTO_3]
-       71 CAPTURE                          VAL R3
-       72 CAPTURE                          VAL R7
-       73 DUPCLOSURE                       R12 K27 [PROTO_4]
-       74 DUPCLOSURE                       R13 K28 [PROTO_5]
-       75 CAPTURE                          VAL R4
-       76 CAPTURE                          VAL R11
-       77 CAPTURE                          VAL R12
-       78 CAPTURE                          VAL R6
-       79 SETTABLEKS                       R13 R8 K29 ["restartAsync"]
-       81 RETURN                           R8 1
+       48 GETIMPORT                        R6 K5 [require]
+       50 GETTABLEKS                       R7 R0 K11 ["Src"]
+       52 GETTABLEKS                       R7 R7 K12 ["Flags"]
+       54 GETTABLEKS                       R7 R7 K15 ["getFIntTerrainEditorSessionRestartCountdownSeconds"]
+       56 CALL                             R6 1 1
+       57 GETTABLEKS                       R7 R2 K16 ["Util"]
+       59 GETTABLEKS                       R7 R7 K17 ["StudioUri"]
+       61 GETTABLEKS                       R7 R7 K18 ["fromAction"]
+       63 LOADK                            R8 K19 ["PlaceManagement"]
+       64 LOADK                            R9 K20 ["Close"]
+       65 CALL                             R7 2 1
+       66 GETTABLEKS                       R8 R1 K21 ["RobloxAPI"]
+       68 GETTABLEKS                       R8 R8 K22 ["Url"]
+       70 NEWTABLE                         R9 8 0
+       72 DUPCLOSURE                       R10 K23 [PROTO_0]
+       73 CAPTURE                          VAL R5
+       74 SETTABLEKS                       R10 R9 K24 ["getPlaceKindAsync"]
+       76 DUPCLOSURE                       R10 K25 [PROTO_1]
+       77 CAPTURE                          VAL R3
+       78 SETTABLEKS                       R10 R9 K26 ["isTeamCreateEditClient"]
+       80 DUPCLOSURE                       R10 K27 [PROTO_2]
+       81 CAPTURE                          VAL R3
+       82 SETTABLEKS                       R10 R9 K28 ["getServerTimeNow"]
+       84 DUPCLOSURE                       R10 K29 [PROTO_3]
+       85 CAPTURE                          VAL R9
+       86 CAPTURE                          VAL R6
+       87 CAPTURE                          VAL R3
+       88 SETTABLEKS                       R10 R9 K30 ["announceSessionRestart"]
+       90 DUPCLOSURE                       R10 K31 [PROTO_4]
+       91 CAPTURE                          VAL R3
+       92 SETTABLEKS                       R10 R9 K32 ["cancelSessionRestart"]
+       94 DUPCLOSURE                       R10 K33 [PROTO_5]
+       95 CAPTURE                          VAL R7
+       96 DUPCLOSURE                       R11 K34 [PROTO_6]
+       97 DUPCLOSURE                       R12 K35 [PROTO_7]
+       98 CAPTURE                          VAL R3
+       99 CAPTURE                          VAL R8
+      100 DUPCLOSURE                       R13 K36 [PROTO_8]
+      101 DUPCLOSURE                       R14 K37 [PROTO_9]
+      102 CAPTURE                          VAL R4
+      103 CAPTURE                          VAL R12
+      104 CAPTURE                          VAL R13
+      105 CAPTURE                          VAL R7
+      106 SETTABLEKS                       R14 R9 K38 ["restartAsync"]
+      108 RETURN                           R9 1

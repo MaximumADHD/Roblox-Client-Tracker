@@ -412,159 +412,159 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETIMPORT                        R4 K1 [script]
-       25 GETTABLEKS                       R4 R4 K9 ["Parent"]
-       27 GETTABLEKS                       R4 R4 K10 ["MainView"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETIMPORT                        R5 K1 [script]
-       34 GETTABLEKS                       R5 R5 K9 ["Parent"]
-       36 GETTABLEKS                       R5 R5 K11 ["Sidebar"]
-       38 CALL                             R4 1 1
-       39 GETIMPORT                        R5 K5 [require]
-       41 GETIMPORT                        R6 K1 [script]
-       43 GETTABLEKS                       R6 R6 K9 ["Parent"]
-       45 GETTABLEKS                       R6 R6 K11 ["Sidebar"]
-       47 GETTABLEKS                       R6 R6 K12 ["ToggleButton"]
+        9 GETIMPORT                        R2 K1 [script]
+       11 GETTABLEKS                       R2 R2 K6 ["Parent"]
+       13 GETTABLEKS                       R2 R2 K7 ["ContextMenu"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETIMPORT                        R3 K1 [script]
+       20 GETTABLEKS                       R3 R3 K6 ["Parent"]
+       22 GETTABLEKS                       R3 R3 K8 ["Dialogs"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETIMPORT                        R4 K1 [script]
+       29 GETTABLEKS                       R4 R4 K6 ["Parent"]
+       31 GETTABLEKS                       R4 R4 K9 ["DragInvalidPopover"]
+       33 CALL                             R3 1 1
+       34 GETIMPORT                        R4 K5 [require]
+       36 GETTABLEKS                       R5 R0 K10 ["Packages"]
+       38 GETTABLEKS                       R5 R5 K11 ["Foundation"]
+       40 CALL                             R4 1 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K12 ["Src"]
+       45 GETTABLEKS                       R6 R6 K13 ["Controllers"]
+       47 GETTABLEKS                       R6 R6 K14 ["LayoutController"]
        49 CALL                             R5 1 1
        50 GETIMPORT                        R6 K5 [require]
        52 GETIMPORT                        R7 K1 [script]
-       54 GETTABLEKS                       R7 R7 K9 ["Parent"]
-       56 GETTABLEKS                       R7 R7 K13 ["Dialogs"]
+       54 GETTABLEKS                       R7 R7 K6 ["Parent"]
+       56 GETTABLEKS                       R7 R7 K15 ["MainView"]
        58 CALL                             R6 1 1
        59 GETIMPORT                        R7 K5 [require]
-       61 GETIMPORT                        R8 K1 [script]
-       63 GETTABLEKS                       R8 R8 K9 ["Parent"]
-       65 GETTABLEKS                       R8 R8 K14 ["ContextMenu"]
-       67 CALL                             R7 1 1
-       68 GETIMPORT                        R8 K5 [require]
-       70 GETIMPORT                        R9 K1 [script]
-       72 GETTABLEKS                       R9 R9 K9 ["Parent"]
-       74 GETTABLEKS                       R9 R9 K15 ["Toast"]
-       76 CALL                             R8 1 1
-       77 GETIMPORT                        R9 K5 [require]
-       79 GETIMPORT                        R10 K1 [script]
-       81 GETTABLEKS                       R10 R10 K9 ["Parent"]
-       83 GETTABLEKS                       R10 R10 K16 ["DragInvalidPopover"]
-       85 CALL                             R9 1 1
-       86 GETIMPORT                        R10 K5 [require]
-       88 GETIMPORT                        R11 K1 [script]
-       90 GETTABLEKS                       R11 R11 K9 ["Parent"]
-       92 GETTABLEKS                       R11 R11 K17 ["ResizeDivider"]
+       61 GETTABLEKS                       R8 R0 K10 ["Packages"]
+       63 GETTABLEKS                       R8 R8 K16 ["React"]
+       65 CALL                             R7 1 1
+       66 GETIMPORT                        R8 K5 [require]
+       68 GETIMPORT                        R9 K1 [script]
+       70 GETTABLEKS                       R9 R9 K6 ["Parent"]
+       72 GETTABLEKS                       R9 R9 K17 ["ResizeDivider"]
+       74 CALL                             R8 1 1
+       75 GETIMPORT                        R9 K5 [require]
+       77 GETIMPORT                        R10 K1 [script]
+       79 GETTABLEKS                       R10 R10 K6 ["Parent"]
+       81 GETTABLEKS                       R10 R10 K18 ["Sidebar"]
+       83 CALL                             R9 1 1
+       84 GETIMPORT                        R10 K5 [require]
+       86 GETIMPORT                        R11 K1 [script]
+       88 GETTABLEKS                       R11 R11 K6 ["Parent"]
+       90 GETTABLEKS                       R11 R11 K18 ["Sidebar"]
+       92 GETTABLEKS                       R11 R11 K19 ["ToggleButton"]
        94 CALL                             R10 1 1
        95 GETIMPORT                        R11 K5 [require]
-       97 GETTABLEKS                       R12 R0 K18 ["Src"]
-       99 GETTABLEKS                       R12 R12 K19 ["Types"]
-      101 CALL                             R11 1 1
-      102 GETIMPORT                        R12 K5 [require]
-      104 GETTABLEKS                       R13 R0 K18 ["Src"]
-      106 GETTABLEKS                       R13 R13 K20 ["Controllers"]
-      108 GETTABLEKS                       R13 R13 K21 ["LayoutController"]
-      110 CALL                             R12 1 1
-      111 GETIMPORT                        R13 K5 [require]
-      113 GETTABLEKS                       R14 R0 K18 ["Src"]
-      115 GETTABLEKS                       R14 R14 K22 ["Components"]
-      117 GETTABLEKS                       R14 R14 K23 ["Shared"]
-      119 GETTABLEKS                       R14 R14 K24 ["TutorialTooltip"]
+       97 GETIMPORT                        R12 K1 [script]
+       99 GETTABLEKS                       R12 R12 K6 ["Parent"]
+      101 GETTABLEKS                       R12 R12 K20 ["Toast"]
+      103 CALL                             R11 1 1
+      104 GETIMPORT                        R12 K5 [require]
+      106 GETTABLEKS                       R13 R0 K12 ["Src"]
+      108 GETTABLEKS                       R13 R13 K21 ["Components"]
+      110 GETTABLEKS                       R13 R13 K22 ["Shared"]
+      112 GETTABLEKS                       R13 R13 K23 ["TutorialTooltip"]
+      114 CALL                             R12 1 1
+      115 GETIMPORT                        R13 K5 [require]
+      117 GETTABLEKS                       R14 R0 K12 ["Src"]
+      119 GETTABLEKS                       R14 R14 K24 ["Types"]
       121 CALL                             R13 1 1
       122 GETIMPORT                        R14 K5 [require]
-      124 GETTABLEKS                       R15 R0 K18 ["Src"]
+      124 GETTABLEKS                       R15 R0 K12 ["Src"]
       126 GETTABLEKS                       R15 R15 K25 ["Flags"]
-      128 GETTABLEKS                       R15 R15 K26 ["getFFlagAmrStudioToastsIntegration"]
+      128 GETTABLEKS                       R15 R15 K26 ["getFFlagAmrAssetDetailView"]
       130 CALL                             R14 1 1
       131 GETIMPORT                        R15 K5 [require]
-      133 GETTABLEKS                       R16 R0 K18 ["Src"]
+      133 GETTABLEKS                       R16 R0 K12 ["Src"]
       135 GETTABLEKS                       R16 R16 K25 ["Flags"]
-      137 GETTABLEKS                       R16 R16 K27 ["getFFlagAmrAssetDetailView"]
+      137 GETTABLEKS                       R16 R16 K27 ["getFFlagAmrStudioToastsIntegration"]
       139 CALL                             R15 1 1
-      140 MOVE                             R17 R15
+      140 MOVE                             R17 R14
       141 CALL                             R17 0 1
       142 JUMPIFNOT                        R17 ; [+10]
       143 GETIMPORT                        R16 K5 [require]
       145 GETIMPORT                        R17 K1 [script]
-      147 GETTABLEKS                       R17 R17 K9 ["Parent"]
+      147 GETTABLEKS                       R17 R17 K6 ["Parent"]
       149 GETTABLEKS                       R17 R17 K28 ["DetailsDrawer"]
       151 CALL                             R16 1 1
       152 JUMP                             ; [+1]
       153 LOADNIL                          R16
-      154 GETTABLEKS                       R17 R1 K29 ["useCallback"]
-      156 GETTABLEKS                       R18 R1 K30 ["useEffect"]
-      158 GETTABLEKS                       R19 R1 K31 ["useRef"]
+      154 GETTABLEKS                       R17 R7 K29 ["useCallback"]
+      156 GETTABLEKS                       R18 R7 K30 ["useEffect"]
+      158 GETTABLEKS                       R19 R7 K31 ["useRef"]
       160 GETIMPORT                        R20 K5 [require]
-      162 GETTABLEKS                       R21 R0 K18 ["Src"]
+      162 GETTABLEKS                       R21 R0 K12 ["Src"]
       164 GETTABLEKS                       R21 R21 K32 ["Hooks"]
-      166 GETTABLEKS                       R21 R21 K33 ["useDialogs"]
+      166 GETTABLEKS                       R21 R21 K33 ["useCompactDrawerHeight"]
       168 CALL                             R20 1 1
       169 GETIMPORT                        R21 K5 [require]
-      171 GETTABLEKS                       R22 R0 K18 ["Src"]
+      171 GETTABLEKS                       R22 R0 K12 ["Src"]
       173 GETTABLEKS                       R22 R22 K32 ["Hooks"]
-      175 GETTABLEKS                       R22 R22 K34 ["useIsCompact"]
+      175 GETTABLEKS                       R22 R22 K34 ["useDetailsDrawer"]
       177 CALL                             R21 1 1
       178 GETIMPORT                        R22 K5 [require]
-      180 GETTABLEKS                       R23 R0 K18 ["Src"]
+      180 GETTABLEKS                       R23 R0 K12 ["Src"]
       182 GETTABLEKS                       R23 R23 K32 ["Hooks"]
-      184 GETTABLEKS                       R23 R23 K35 ["useLayoutSizing"]
+      184 GETTABLEKS                       R23 R23 K35 ["useDialogs"]
       186 CALL                             R22 1 1
       187 GETIMPORT                        R23 K5 [require]
-      189 GETTABLEKS                       R24 R0 K18 ["Src"]
+      189 GETTABLEKS                       R24 R0 K12 ["Src"]
       191 GETTABLEKS                       R24 R24 K32 ["Hooks"]
-      193 GETTABLEKS                       R24 R24 K36 ["useShowSidebar"]
+      193 GETTABLEKS                       R24 R24 K36 ["useExplorerInfo"]
       195 CALL                             R23 1 1
       196 GETIMPORT                        R24 K5 [require]
-      198 GETTABLEKS                       R25 R0 K18 ["Src"]
+      198 GETTABLEKS                       R25 R0 K12 ["Src"]
       200 GETTABLEKS                       R25 R25 K32 ["Hooks"]
-      202 GETTABLEKS                       R25 R25 K37 ["useExplorerInfo"]
+      202 GETTABLEKS                       R25 R25 K37 ["useIsCompact"]
       204 CALL                             R24 1 1
       205 GETIMPORT                        R25 K5 [require]
-      207 GETTABLEKS                       R26 R0 K18 ["Src"]
+      207 GETTABLEKS                       R26 R0 K12 ["Src"]
       209 GETTABLEKS                       R26 R26 K32 ["Hooks"]
-      211 GETTABLEKS                       R26 R26 K38 ["useDetailsDrawer"]
+      211 GETTABLEKS                       R26 R26 K38 ["useLayoutSizing"]
       213 CALL                             R25 1 1
       214 GETIMPORT                        R26 K5 [require]
-      216 GETTABLEKS                       R27 R0 K18 ["Src"]
+      216 GETTABLEKS                       R27 R0 K12 ["Src"]
       218 GETTABLEKS                       R27 R27 K32 ["Hooks"]
-      220 GETTABLEKS                       R27 R27 K39 ["useCompactDrawerHeight"]
+      220 GETTABLEKS                       R27 R27 K39 ["useShowSidebar"]
       222 CALL                             R26 1 1
-      223 GETTABLEKS                       R27 R1 K40 ["createElement"]
+      223 GETTABLEKS                       R27 R7 K40 ["createElement"]
       225 LOADK                            R28 K41 ["UIFlexItem"]
       226 DUPTABLE                         R29 K43 [{"FlexMode"}]
       227 GETIMPORT                        R30 K47 [Enum.UIFlexMode.Fill]
       229 SETTABLEKS                       R30 R29 K42 ["FlexMode"]
       231 CALL                             R27 2 1
       232 DUPCLOSURE                       R28 K48 [PROTO_4]
-      233 CAPTURE                          VAL R12
-      234 CAPTURE                          VAL R23
-      235 CAPTURE                          VAL R21
-      236 CAPTURE                          VAL R25
-      237 CAPTURE                          VAL R26
-      238 CAPTURE                          VAL R22
-      239 CAPTURE                          VAL R20
-      240 CAPTURE                          VAL R24
+      233 CAPTURE                          VAL R5
+      234 CAPTURE                          VAL R26
+      235 CAPTURE                          VAL R24
+      236 CAPTURE                          VAL R21
+      237 CAPTURE                          VAL R20
+      238 CAPTURE                          VAL R25
+      239 CAPTURE                          VAL R22
+      240 CAPTURE                          VAL R23
       241 CAPTURE                          VAL R19
-      242 CAPTURE                          VAL R1
+      242 CAPTURE                          VAL R7
       243 CAPTURE                          VAL R18
       244 CAPTURE                          VAL R17
-      245 CAPTURE                          VAL R15
-      246 CAPTURE                          VAL R3
-      247 CAPTURE                          VAL R2
+      245 CAPTURE                          VAL R14
+      246 CAPTURE                          VAL R6
+      247 CAPTURE                          VAL R4
       248 CAPTURE                          VAL R27
-      249 CAPTURE                          VAL R10
+      249 CAPTURE                          VAL R8
       250 CAPTURE                          VAL R16
-      251 CAPTURE                          VAL R4
-      252 CAPTURE                          VAL R5
-      253 CAPTURE                          VAL R6
-      254 CAPTURE                          VAL R7
-      255 CAPTURE                          VAL R14
-      256 CAPTURE                          VAL R8
-      257 CAPTURE                          VAL R9
-      258 CAPTURE                          VAL R13
-      259 CAPTURE                          VAL R11
+      251 CAPTURE                          VAL R9
+      252 CAPTURE                          VAL R10
+      253 CAPTURE                          VAL R2
+      254 CAPTURE                          VAL R1
+      255 CAPTURE                          VAL R15
+      256 CAPTURE                          VAL R11
+      257 CAPTURE                          VAL R3
+      258 CAPTURE                          VAL R12
+      259 CAPTURE                          VAL R13
       260 RETURN                           R28 1

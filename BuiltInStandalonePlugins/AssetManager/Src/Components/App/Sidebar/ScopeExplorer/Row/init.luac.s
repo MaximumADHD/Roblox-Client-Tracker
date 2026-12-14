@@ -227,46 +227,47 @@ PROTO_3:
         4 GETUPVAL                         R2 0
         5 GETTABLEKS                       R2 R2 K2 ["ScopeType"]
         7 GETTABLEKS                       R2 R2 K3 ["Header"]
-        9 JUMPIFNOTEQ                      R1 R2 ; [+41]
-       11 GETUPVAL                         R3 0
-       12 GETTABLEKS                       R3 R3 K4 ["SidebarHeader"]
-       14 GETTABLEKS                       R4 R0 K0 ["Item"]
-       16 GETTABLEKS                       R4 R4 K5 ["Name"]
-       18 GETTABLE                         R2 R3 R4
-       19 LOADK                            R4 K6 ["Invalid header name: "]
-       20 GETTABLEKS                       R5 R0 K0 ["Item"]
-       22 GETTABLEKS                       R5 R5 K5 ["Name"]
-       24 CONCAT                           R3 R4 R5
-       25 FASTCALL2                        ASSERT R2 R3 ; [+3]
-       27 GETIMPORT                        R1 K8 [assert]
-       29 CALL                             R1 2 0
-       30 GETUPVAL                         R1 1
-       31 GETTABLEKS                       R1 R1 K9 ["createElement"]
-       33 GETUPVAL                         R2 2
-       34 DUPTABLE                         R3 K13 [{"Index", "Text", "Position"}]
-       35 GETTABLEKS                       R4 R0 K10 ["Index"]
-       37 SETTABLEKS                       R4 R3 K10 ["Index"]
-       39 GETTABLEKS                       R4 R0 K0 ["Item"]
-       41 GETTABLEKS                       R4 R4 K5 ["Name"]
-       43 SETTABLEKS                       R4 R3 K11 ["Text"]
-       45 GETTABLEKS                       R4 R0 K12 ["Position"]
-       47 SETTABLEKS                       R4 R3 K12 ["Position"]
-       49 CALL                             R1 2 -1
-       50 RETURN                           R1 -1
-       51 GETUPVAL                         R1 1
-       52 GETTABLEKS                       R1 R1 K9 ["createElement"]
-       54 GETUPVAL                         R2 3
-       55 DUPTABLE                         R3 K15 [{"Index", "Item", "Position", "Depth"}]
-       56 GETTABLEKS                       R4 R0 K10 ["Index"]
-       58 SETTABLEKS                       R4 R3 K10 ["Index"]
-       60 GETTABLEKS                       R4 R0 K0 ["Item"]
-       62 SETTABLEKS                       R4 R3 K0 ["Item"]
-       64 GETTABLEKS                       R4 R0 K12 ["Position"]
-       66 SETTABLEKS                       R4 R3 K12 ["Position"]
-       68 GETTABLEKS                       R4 R0 K14 ["Depth"]
-       70 SETTABLEKS                       R4 R3 K14 ["Depth"]
-       72 CALL                             R1 2 -1
-       73 RETURN                           R1 -1
+        9 JUMPIFNOTEQ                      R1 R2 ; [+43]
+       11 GETUPVAL                         R2 0
+       12 GETTABLEKS                       R2 R2 K4 ["SidebarHeader"]
+       14 GETTABLEKS                       R3 R0 K0 ["Item"]
+       16 GETTABLEKS                       R3 R3 K5 ["Name"]
+       18 GETTABLE                         R1 R2 R3
+       19 JUMPIFNOTEQKNIL                  R1 ; [+12]
+       21 GETIMPORT                        R1 K7 [error]
+       23 LOADK                            R2 K8 ["Invalid header name: %*"]
+       24 GETTABLEKS                       R4 R0 K0 ["Item"]
+       26 GETTABLEKS                       R4 R4 K5 ["Name"]
+       28 NAMECALL                         R2 R2 K9 ["format"]
+       30 CALL                             R2 2 1
+       31 CALL                             R1 1 0
+       32 GETUPVAL                         R1 1
+       33 GETTABLEKS                       R1 R1 K10 ["createElement"]
+       35 GETUPVAL                         R2 2
+       36 DUPTABLE                         R3 K14 [{"Index", "Text", "Position"}]
+       37 GETTABLEKS                       R4 R0 K11 ["Index"]
+       39 SETTABLEKS                       R4 R3 K11 ["Index"]
+       41 GETTABLEKS                       R4 R0 K0 ["Item"]
+       43 GETTABLEKS                       R4 R4 K5 ["Name"]
+       45 SETTABLEKS                       R4 R3 K12 ["Text"]
+       47 GETTABLEKS                       R4 R0 K13 ["Position"]
+       49 SETTABLEKS                       R4 R3 K13 ["Position"]
+       51 CALL                             R1 2 -1
+       52 RETURN                           R1 -1
+       53 GETUPVAL                         R1 1
+       54 GETTABLEKS                       R1 R1 K10 ["createElement"]
+       56 GETUPVAL                         R2 3
+       57 DUPTABLE                         R3 K16 [{"Index", "Item", "Position", "Depth"}]
+       58 GETTABLEKS                       R4 R0 K11 ["Index"]
+       60 SETTABLEKS                       R4 R3 K11 ["Index"]
+       62 GETTABLEKS                       R4 R0 K0 ["Item"]
+       64 SETTABLEKS                       R4 R3 K0 ["Item"]
+       66 GETTABLEKS                       R4 R0 K13 ["Position"]
+       68 SETTABLEKS                       R4 R3 K13 ["Position"]
+       70 GETTABLEKS                       R4 R0 K15 ["Depth"]
+       72 SETTABLEKS                       R4 R3 K15 ["Depth"]
+       74 CALL                             R1 2 -1
+       75 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -280,44 +281,44 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Framework"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
+       25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K10 ["Src"]
        32 GETTABLEKS                       R5 R5 K11 ["Types"]
        34 CALL                             R4 1 1
-       35 GETTABLEKS                       R5 R3 K12 ["ContextServices"]
+       35 GETTABLEKS                       R5 R2 K12 ["ContextServices"]
        37 GETTABLEKS                       R6 R5 K13 ["Localization"]
        39 GETIMPORT                        R7 K5 [require]
-       41 GETTABLEKS                       R8 R0 K10 ["Src"]
-       43 GETTABLEKS                       R8 R8 K14 ["Util"]
-       45 GETTABLEKS                       R8 R8 K15 ["getLocalizedScopeName"]
-       47 CALL                             R7 1 1
-       48 GETIMPORT                        R8 K5 [require]
-       50 GETTABLEKS                       R9 R0 K10 ["Src"]
-       52 GETTABLEKS                       R9 R9 K16 ["Components"]
-       54 GETTABLEKS                       R9 R9 K17 ["Shared"]
-       56 GETTABLEKS                       R9 R9 K18 ["ScopeIcon"]
-       58 CALL                             R8 1 1
-       59 GETIMPORT                        R9 K5 [require]
-       61 GETTABLEKS                       R10 R0 K10 ["Src"]
-       63 GETTABLEKS                       R10 R10 K16 ["Components"]
-       65 GETTABLEKS                       R10 R10 K17 ["Shared"]
-       67 GETTABLEKS                       R10 R10 K19 ["TutorialTooltip"]
-       69 CALL                             R9 1 1
-       70 GETIMPORT                        R10 K5 [require]
-       72 GETIMPORT                        R11 K1 [script]
-       74 GETTABLEKS                       R11 R11 K20 ["EditScopeInput"]
-       76 CALL                             R10 1 1
-       77 GETIMPORT                        R11 K5 [require]
-       79 GETIMPORT                        R12 K1 [script]
-       81 GETTABLEKS                       R12 R12 K21 ["IndentGuide"]
+       41 GETIMPORT                        R8 K1 [script]
+       43 GETTABLEKS                       R8 R8 K14 ["EditScopeInput"]
+       45 CALL                             R7 1 1
+       46 GETIMPORT                        R8 K5 [require]
+       48 GETIMPORT                        R9 K1 [script]
+       50 GETTABLEKS                       R9 R9 K15 ["IndentGuide"]
+       52 CALL                             R8 1 1
+       53 GETIMPORT                        R9 K5 [require]
+       55 GETTABLEKS                       R10 R0 K10 ["Src"]
+       57 GETTABLEKS                       R10 R10 K16 ["Components"]
+       59 GETTABLEKS                       R10 R10 K17 ["Shared"]
+       61 GETTABLEKS                       R10 R10 K18 ["ScopeIcon"]
+       63 CALL                             R9 1 1
+       64 GETIMPORT                        R10 K5 [require]
+       66 GETTABLEKS                       R11 R0 K10 ["Src"]
+       68 GETTABLEKS                       R11 R11 K16 ["Components"]
+       70 GETTABLEKS                       R11 R11 K17 ["Shared"]
+       72 GETTABLEKS                       R11 R11 K19 ["TutorialTooltip"]
+       74 CALL                             R10 1 1
+       75 GETIMPORT                        R11 K5 [require]
+       77 GETTABLEKS                       R12 R0 K10 ["Src"]
+       79 GETTABLEKS                       R12 R12 K20 ["Util"]
+       81 GETTABLEKS                       R12 R12 K21 ["getLocalizedScopeName"]
        83 CALL                             R11 1 1
-       84 GETTABLEKS                       R12 R3 K14 ["Util"]
+       84 GETTABLEKS                       R12 R2 K20 ["Util"]
        86 GETTABLEKS                       R12 R12 K22 ["LayoutOrderIterator"]
        88 GETIMPORT                        R13 K5 [require]
        90 GETTABLEKS                       R14 R0 K10 ["Src"]
@@ -346,27 +347,27 @@ MAIN:
       132 CALL                             R17 1 1
       133 DUPCLOSURE                       R18 K30 [PROTO_0]
       134 CAPTURE                          VAL R6
-      135 CAPTURE                          VAL R2
+      135 CAPTURE                          VAL R3
       136 CAPTURE                          VAL R1
       137 DUPCLOSURE                       R19 K31 [PROTO_2]
       138 CAPTURE                          VAL R6
       139 CAPTURE                          VAL R12
       140 CAPTURE                          VAL R13
       141 CAPTURE                          VAL R16
-      142 CAPTURE                          VAL R7
+      142 CAPTURE                          VAL R11
       143 CAPTURE                          VAL R17
-      144 CAPTURE                          VAL R2
+      144 CAPTURE                          VAL R3
       145 CAPTURE                          VAL R14
       146 CAPTURE                          VAL R15
       147 CAPTURE                          VAL R1
-      148 CAPTURE                          VAL R11
-      149 CAPTURE                          VAL R8
-      150 CAPTURE                          VAL R10
-      151 CAPTURE                          VAL R9
+      148 CAPTURE                          VAL R8
+      149 CAPTURE                          VAL R9
+      150 CAPTURE                          VAL R7
+      151 CAPTURE                          VAL R10
       152 CAPTURE                          VAL R4
       153 DUPCLOSURE                       R20 K32 [PROTO_3]
       154 CAPTURE                          VAL R4
-      155 CAPTURE                          VAL R2
+      155 CAPTURE                          VAL R3
       156 CAPTURE                          VAL R18
       157 CAPTURE                          VAL R19
       158 RETURN                           R20 1

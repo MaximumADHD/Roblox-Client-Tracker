@@ -192,7 +192,7 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
@@ -204,7 +204,7 @@ MAIN:
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Dash"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
        35 GETTABLEKS                       R5 R3 K11 ["ContextServices"]
        37 GETTABLEKS                       R6 R5 K12 ["Localization"]
@@ -212,13 +212,13 @@ MAIN:
        41 GETTABLEKS                       R8 R0 K13 ["Src"]
        43 GETTABLEKS                       R8 R8 K14 ["Components"]
        45 GETTABLEKS                       R8 R8 K15 ["Shared"]
-       47 GETTABLEKS                       R8 R8 K16 ["SearchButtons"]
+       47 GETTABLEKS                       R8 R8 K16 ["ScopeSelector"]
        49 CALL                             R7 1 1
        50 GETIMPORT                        R8 K5 [require]
        52 GETTABLEKS                       R9 R0 K13 ["Src"]
        54 GETTABLEKS                       R9 R9 K14 ["Components"]
        56 GETTABLEKS                       R9 R9 K15 ["Shared"]
-       58 GETTABLEKS                       R9 R9 K17 ["ScopeSelector"]
+       58 GETTABLEKS                       R9 R9 K17 ["SearchButtons"]
        60 CALL                             R8 1 1
        61 GETIMPORT                        R9 K5 [require]
        63 GETTABLEKS                       R10 R0 K13 ["Src"]
@@ -234,9 +234,9 @@ MAIN:
        80 CAPTURE                          VAL R6
        81 CAPTURE                          VAL R9
        82 CAPTURE                          VAL R10
-       83 CAPTURE                          VAL R1
-       84 CAPTURE                          VAL R4
+       83 CAPTURE                          VAL R4
+       84 CAPTURE                          VAL R1
        85 CAPTURE                          VAL R2
-       86 CAPTURE                          VAL R8
-       87 CAPTURE                          VAL R7
+       86 CAPTURE                          VAL R7
+       87 CAPTURE                          VAL R8
        88 RETURN                           R11 1

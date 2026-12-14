@@ -45,58 +45,25 @@ PROTO_1:
        51 LOADB                            R2 0 +1
        52 LOADB                            R2 1
        53 RETURN                           R2 1
-       54 GETUPVAL                         R2 0
-       55 CALL                             R2 0 1
-       56 JUMPIFNOT                        R2 ; [+76]
-       57 GETTABLEKS                       R2 R0 K0 ["item"]
-       59 GETTABLEKS                       R2 R2 K1 ["source"]
-       61 GETUPVAL                         R3 1
-       62 GETTABLEKS                       R3 R3 K6 ["SOURCE_MARKETPLACE"]
-       64 JUMPIFNOTEQ                      R2 R3 ; [+68]
-       66 GETTABLEKS                       R2 R1 K0 ["item"]
-       68 GETTABLEKS                       R2 R2 K1 ["source"]
-       70 GETUPVAL                         R3 1
-       71 GETTABLEKS                       R3 R3 K6 ["SOURCE_MARKETPLACE"]
-       73 JUMPIFNOTEQ                      R2 R3 ; [+59]
-       75 GETUPVAL                         R2 2
-       76 CALL                             R2 0 1
-       77 JUMPIFNOT                        R2 ; [+11]
-       78 GETUPVAL                         R2 3
-       79 GETTABLEKS                       R3 R0 K0 ["item"]
-       81 GETTABLEKS                       R3 R3 K7 ["marketplaceItem"]
-       83 GETTABLEKS                       R4 R1 K0 ["item"]
-       85 GETTABLEKS                       R4 R4 K7 ["marketplaceItem"]
-       87 CALL                             R2 2 -1
-       88 RETURN                           R2 -1
-       89 GETTABLEKS                       R3 R0 K0 ["item"]
-       91 GETTABLEKS                       R3 R3 K7 ["marketplaceItem"]
-       93 FASTCALL1                        TYPEOF R3 ; [+2]
-       94 GETIMPORT                        R2 K9 [typeof]
-       96 CALL                             R2 1 1
-       97 JUMPIFNOTEQKS                    R2 K10 ["table"] ; [+22]
-       99 GETTABLEKS                       R3 R1 K0 ["item"]
-      101 GETTABLEKS                       R3 R3 K7 ["marketplaceItem"]
-      103 FASTCALL1                        TYPEOF R3 ; [+2]
-      104 GETIMPORT                        R2 K9 [typeof]
-      106 CALL                             R2 1 1
-      107 JUMPIFNOTEQKS                    R2 K10 ["table"] ; [+12]
-      109 GETUPVAL                         R2 3
-      110 GETTABLEKS                       R3 R0 K0 ["item"]
-      112 GETTABLEKS                       R3 R3 K7 ["marketplaceItem"]
-      114 GETTABLEKS                       R4 R1 K0 ["item"]
-      116 GETTABLEKS                       R4 R4 K7 ["marketplaceItem"]
-      118 CALL                             R2 2 -1
-      119 RETURN                           R2 -1
-      120 GETTABLEKS                       R3 R0 K0 ["item"]
-      122 GETTABLEKS                       R3 R3 K7 ["marketplaceItem"]
-      124 GETTABLEKS                       R4 R1 K0 ["item"]
-      126 GETTABLEKS                       R4 R4 K7 ["marketplaceItem"]
-      128 JUMPIFEQ                         R3 R4 ; [+2]
-      130 LOADB                            R2 0 +1
-      131 LOADB                            R2 1
-      132 RETURN                           R2 1
-      133 LOADB                            R2 0
-      134 RETURN                           R2 1
+       54 GETTABLEKS                       R2 R0 K0 ["item"]
+       56 GETTABLEKS                       R2 R2 K1 ["source"]
+       58 GETUPVAL                         R3 0
+       59 GETTABLEKS                       R3 R3 K6 ["SOURCE_MARKETPLACE"]
+       61 JUMPIFNOTEQ                      R2 R3 ; [+21]
+       63 GETTABLEKS                       R2 R1 K0 ["item"]
+       65 GETTABLEKS                       R2 R2 K1 ["source"]
+       67 GETUPVAL                         R3 0
+       68 GETTABLEKS                       R3 R3 K6 ["SOURCE_MARKETPLACE"]
+       70 JUMPIFNOTEQ                      R2 R3 ; [+12]
+       72 GETUPVAL                         R2 1
+       73 GETTABLEKS                       R3 R0 K0 ["item"]
+       75 GETTABLEKS                       R3 R3 K7 ["marketplaceItem"]
+       77 GETTABLEKS                       R4 R1 K0 ["item"]
+       79 GETTABLEKS                       R4 R4 K7 ["marketplaceItem"]
+       81 CALL                             R2 2 -1
+       82 RETURN                           R2 -1
+       83 LOADB                            R2 0
+       84 RETURN                           R2 1
 
 PROTO_2:
         0 GETUPVAL                         R2 0
@@ -193,24 +160,12 @@ MAIN:
        41 GETTABLEKS                       R6 R6 K11 ["Util"]
        43 GETTABLEKS                       R6 R6 K13 ["shallowEqual"]
        45 CALL                             R5 1 1
-       46 GETIMPORT                        R6 K5 [require]
-       48 GETTABLEKS                       R7 R0 K9 ["Src"]
-       50 GETTABLEKS                       R7 R7 K14 ["Flags"]
-       52 GETTABLEKS                       R7 R7 K15 ["getFFlagAvatarPreviewerLookComposer"]
-       54 CALL                             R6 1 1
-       55 GETIMPORT                        R7 K5 [require]
-       57 GETTABLEKS                       R8 R0 K9 ["Src"]
-       59 GETTABLEKS                       R8 R8 K14 ["Flags"]
-       61 GETTABLEKS                       R8 R8 K16 ["getFFlagAvatarPreviewerFixShallowEqual"]
-       63 CALL                             R7 1 1
-       64 DUPCLOSURE                       R8 K17 [PROTO_0]
-       65 DUPCLOSURE                       R9 K18 [PROTO_1]
-       66 CAPTURE                          VAL R6
-       67 CAPTURE                          VAL R4
-       68 CAPTURE                          VAL R7
-       69 CAPTURE                          VAL R5
-       70 DUPCLOSURE                       R10 K19 [PROTO_5]
-       71 CAPTURE                          VAL R2
-       72 CAPTURE                          VAL R1
-       73 CAPTURE                          VAL R9
-       74 RETURN                           R10 1
+       46 DUPCLOSURE                       R6 K14 [PROTO_0]
+       47 DUPCLOSURE                       R7 K15 [PROTO_1]
+       48 CAPTURE                          VAL R4
+       49 CAPTURE                          VAL R5
+       50 DUPCLOSURE                       R8 K16 [PROTO_5]
+       51 CAPTURE                          VAL R2
+       52 CAPTURE                          VAL R1
+       53 CAPTURE                          VAL R7
+       54 RETURN                           R8 1

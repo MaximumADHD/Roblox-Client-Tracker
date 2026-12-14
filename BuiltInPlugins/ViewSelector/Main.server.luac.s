@@ -1016,17 +1016,17 @@ PROTO_23:
       392 LOADK                            R5 K87 [{-0.48, -0.48, 0.576}]
       393 SETUPVAL                         R5 27
       394 GETIMPORT                        R5 K89 [plugin]
-      396 LOADK                            R7 K90 ["ViewSelector_Active"]
-      397 NAMECALL                         R5 R5 K91 ["GetSetting"]
+      396 GETUPVAL                         R7 29
+      397 NAMECALL                         R5 R5 K90 ["GetSetting"]
       399 CALL                             R5 2 1
       400 SETUPVAL                         R5 28
       401 GETUPVAL                         R5 28
       402 JUMPIFNOTEQKNIL                  R5 ; [+3]
       404 LOADB                            R5 1
       405 SETUPVAL                         R5 28
-      406 GETUPVAL                         R5 29
+      406 GETUPVAL                         R5 30
       407 GETUPVAL                         R7 28
-      408 NAMECALL                         R5 R5 K92 ["SetActive"]
+      408 NAMECALL                         R5 R5 K91 ["SetActive"]
       410 CALL                             R5 2 0
       411 RETURN                           R0 0
 
@@ -1953,38 +1953,38 @@ PROTO_50:
         3 JUMPIFNOTEQ                      R1 R0 ; [+2]
         5 RETURN                           R0 0
         6 GETIMPORT                        R1 K2 [plugin]
-        8 LOADK                            R3 K3 ["ViewSelector_Active"]
+        8 GETUPVAL                         R3 1
         9 MOVE                             R4 R0
-       10 NAMECALL                         R1 R1 K4 ["SetSetting"]
+       10 NAMECALL                         R1 R1 K3 ["SetSetting"]
        12 CALL                             R1 3 0
        13 JUMPIFNOT                        R0 ; [+24]
        14 NEWCLOSURE                       R2 P0
-       15 CAPTURE                          UPVAL U1
+       15 CAPTURE                          UPVAL U2
        16 CAPTURE                          UPVAL U0
        17 FASTPCALL                        pcall 1 ; [+2]
-       18 GETIMPORT                        R1 K6 [pcall]
+       18 GETIMPORT                        R1 K5 [pcall]
        20 CALL                             R1 1 0
-       21 GETUPVAL                         R1 2
+       21 GETUPVAL                         R1 3
        22 LOADN                            R2 0
        23 CALL                             R1 1 0
-       24 GETUPVAL                         R1 3
-       25 LOADK                            R3 K7 ["ViewSelectorAfterCamera"]
-       26 GETIMPORT                        R5 K12 [Enum.RenderPriority.Camera]
-       28 GETTABLEKS                       R5 R5 K13 ["Value"]
-       30 ADDK                             R4 R5 K8 [1]
-       31 GETUPVAL                         R5 2
-       32 NAMECALL                         R1 R1 K14 ["BindToRenderStep"]
+       24 GETUPVAL                         R1 4
+       25 LOADK                            R3 K6 ["ViewSelectorAfterCamera"]
+       26 GETIMPORT                        R5 K11 [Enum.RenderPriority.Camera]
+       28 GETTABLEKS                       R5 R5 K12 ["Value"]
+       30 ADDK                             R4 R5 K7 [1]
+       31 GETUPVAL                         R5 3
+       32 NAMECALL                         R1 R1 K13 ["BindToRenderStep"]
        34 CALL                             R1 4 0
-       35 GETUPVAL                         R1 4
+       35 GETUPVAL                         R1 5
        36 CALL                             R1 0 0
        37 JUMP                             ; [+5]
-       38 GETUPVAL                         R1 3
-       39 LOADK                            R3 K7 ["ViewSelectorAfterCamera"]
-       40 NAMECALL                         R1 R1 K15 ["UnbindFromRenderStep"]
+       38 GETUPVAL                         R1 4
+       39 LOADK                            R3 K6 ["ViewSelectorAfterCamera"]
+       40 NAMECALL                         R1 R1 K14 ["UnbindFromRenderStep"]
        42 CALL                             R1 2 0
-       43 GETUPVAL                         R1 5
+       43 GETUPVAL                         R1 6
        44 MOVE                             R3 R0
-       45 NAMECALL                         R1 R1 K16 ["SetActive"]
+       45 NAMECALL                         R1 R1 K15 ["SetActive"]
        47 CALL                             R1 2 0
        48 GETUPVAL                         R1 0
        49 SETTABLEKS                       R0 R1 K0 ["Enabled"]
@@ -3734,41 +3734,45 @@ PROTO_109:
         1 LOADB                            R1 1
         2 SETTABLEKS                       R1 R0 K0 ["editingSpeed"]
         4 GETUPVAL                         R0 1
-        5 GETUPVAL                         R1 2
-        6 GETUPVAL                         R3 3
-        7 GETUPVAL                         R5 4
-        8 JUMPIFNOT                        R5 ; [+9]
-        9 GETUPVAL                         R6 3
-       10 GETTABLEKS                       R6 R6 K1 ["CameraNavigationModel"]
-       12 GETIMPORT                        R7 K4 [Enum.CameraNavigationModel.IndustryCompatible]
-       14 JUMPIFEQ                         R6 R7 ; [+2]
-       16 LOADB                            R5 0 +1
-       17 LOADB                            R5 1
-       18 JUMPIFNOT                        R5 ; [+2]
-       19 LOADK                            R4 K5 ["Camera Orbit Speed"]
-       20 JUMP                             ; [+1]
-       21 LOADK                            R4 K6 ["Camera Speed"]
-       22 GETTABLE                         R2 R3 R4
-       23 CALL                             R1 1 1
-       24 SETTABLEKS                       R1 R0 K7 ["Text"]
-       26 GETUPVAL                         R0 1
-       27 LOADB                            R1 1
-       28 SETTABLEKS                       R1 R0 K8 ["Visible"]
-       30 GETUPVAL                         R0 5
-       31 CALL                             R0 0 0
-       32 GETUPVAL                         R0 1
-       33 NAMECALL                         R0 R0 K9 ["CaptureFocus"]
-       35 CALL                             R0 1 0
-       36 GETUPVAL                         R0 1
-       37 LOADN                            R1 1
-       38 SETTABLEKS                       R1 R0 K10 ["SelectionStart"]
-       40 GETUPVAL                         R0 1
-       41 GETUPVAL                         R3 1
-       42 GETTABLEKS                       R3 R3 K7 ["Text"]
-       44 LENGTH                           R2 R3
-       45 ADDK                             R1 R2 K11 [1]
-       46 SETTABLEKS                       R1 R0 K12 ["CursorPosition"]
-       48 RETURN                           R0 0
+        5 JUMPIFNOT                        R0 ; [+2]
+        6 GETUPVAL                         R0 2
+        7 CALL                             R0 0 0
+        8 GETUPVAL                         R0 3
+        9 GETUPVAL                         R1 4
+       10 GETUPVAL                         R3 5
+       11 GETUPVAL                         R5 6
+       12 JUMPIFNOT                        R5 ; [+9]
+       13 GETUPVAL                         R6 5
+       14 GETTABLEKS                       R6 R6 K1 ["CameraNavigationModel"]
+       16 GETIMPORT                        R7 K4 [Enum.CameraNavigationModel.IndustryCompatible]
+       18 JUMPIFEQ                         R6 R7 ; [+2]
+       20 LOADB                            R5 0 +1
+       21 LOADB                            R5 1
+       22 JUMPIFNOT                        R5 ; [+2]
+       23 LOADK                            R4 K5 ["Camera Orbit Speed"]
+       24 JUMP                             ; [+1]
+       25 LOADK                            R4 K6 ["Camera Speed"]
+       26 GETTABLE                         R2 R3 R4
+       27 CALL                             R1 1 1
+       28 SETTABLEKS                       R1 R0 K7 ["Text"]
+       30 GETUPVAL                         R0 3
+       31 LOADB                            R1 1
+       32 SETTABLEKS                       R1 R0 K8 ["Visible"]
+       34 GETUPVAL                         R0 7
+       35 CALL                             R0 0 0
+       36 GETUPVAL                         R0 3
+       37 NAMECALL                         R0 R0 K9 ["CaptureFocus"]
+       39 CALL                             R0 1 0
+       40 GETUPVAL                         R0 3
+       41 LOADN                            R1 1
+       42 SETTABLEKS                       R1 R0 K10 ["SelectionStart"]
+       44 GETUPVAL                         R0 3
+       45 GETUPVAL                         R3 3
+       46 GETTABLEKS                       R3 R3 K7 ["Text"]
+       48 LENGTH                           R2 R3
+       49 ADDK                             R1 R2 K11 [1]
+       50 SETTABLEKS                       R1 R0 K12 ["CursorPosition"]
+       52 RETURN                           R0 0
 
 PROTO_110:
         0 LOADB                            R2 0
@@ -4828,1629 +4832,1652 @@ MAIN:
        83 GETIMPORT                        R10 K20 [settings]
        85 CALL                             R10 0 1
        86 GETTABLEKS                       R10 R10 K21 ["Studio"]
-       88 GETIMPORT                        R11 K23 [plugin]
-       90 LOADK                            R13 K24 ["ViewSelector"]
-       91 NAMECALL                         R11 R11 K25 ["CreateToolbar"]
-       93 CALL                             R11 2 1
-       94 LOADK                            R14 K24 ["ViewSelector"]
-       95 LOADK                            R15 K26 ["Show View Selector"]
-       96 LOADK                            R16 K27 [""]
-       97 NAMECALL                         R12 R11 K28 ["CreateButton"]
-       99 CALL                             R12 4 1
-      100 LOADB                            R13 0
-      101 SETTABLEKS                       R13 R12 K29 ["ClickableWhenViewportHidden"]
-      103 LOADNIL                          R13
-      104 LOADNIL                          R14
-      105 LOADNIL                          R15
-      106 LOADNIL                          R16
-      107 LOADNIL                          R17
-      108 LOADNIL                          R18
-      109 LOADNIL                          R19
-      110 LOADNIL                          R20
-      111 LOADNIL                          R21
-      112 LOADNIL                          R22
-      113 LOADNIL                          R23
-      114 LOADNIL                          R24
-      115 LOADNIL                          R25
-      116 LOADNIL                          R26
-      117 LOADNIL                          R27
-      118 LOADNIL                          R28
-      119 LOADNIL                          R29
-      120 LOADNIL                          R30
-      121 LOADNIL                          R31
-      122 LOADNIL                          R32
-      123 LOADNIL                          R33
-      124 LOADNIL                          R34
-      125 LOADNIL                          R35
-      126 LOADNIL                          R36
-      127 LOADNIL                          R37
-      128 NEWTABLE                         R38 0 0
-      130 NEWTABLE                         R39 2 0
-      132 NEWTABLE                         R40 0 0
-      134 SETTABLEKS                       R40 R39 K30 ["Normal"]
-      136 NEWTABLE                         R40 0 0
-      138 SETTABLEKS                       R40 R39 K31 ["Hover"]
-      140 DUPCLOSURE                       R40 K32 [PROTO_0]
-      141 GETIMPORT                        R41 K1 [game]
-      143 LOADK                            R43 K33 ["NewCameraControls_AxisCamera"]
-      144 NAMECALL                         R41 R41 K10 ["GetEngineFeature"]
-      146 CALL                             R41 2 1
-      147 GETIMPORT                        R42 K1 [game]
-      149 LOADK                            R44 K34 ["SupportOrthoCameraApi"]
-      150 NAMECALL                         R42 R42 K10 ["GetEngineFeature"]
-      152 CALL                             R42 2 1
-      153 DUPCLOSURE                       R43 K35 [PROTO_1]
-      154 CAPTURE                          VAL R41
-      155 CAPTURE                          VAL R42
-      156 DUPCLOSURE                       R44 K36 [PROTO_2]
-      157 DUPCLOSURE                       R45 K37 [PROTO_3]
-      158 DUPTABLE                         R46 K62 [{["Size_100"], ["Size_150"], ["Size_200"], ["ControlHeight"], ["IconSize"], ["RadiusSmall"], ["RadiusMedium"], ["RadiusCircle"], ["TooltipMaxWidth"], ["TooltipArrowSize"], ["TitleFont"], ["BodyFont"], ["TextSize"], ["LineHeight"] = 1.2, ["ControlTransparency"] = 0.92, ["SelectedTransparency"] = 0.84, ["HoverTransparency"] = 0.92, ["HoveredControlTransparency"] = 0.8464, ["SelectedControlTransparency"] = 0.7728}]
-      159 LOADN                            R47 4
-      160 SETTABLEKS                       R47 R46 K38 ["Size_100"]
-      162 LOADN                            R47 6
-      163 SETTABLEKS                       R47 R46 K39 ["Size_150"]
-      165 LOADN                            R47 7
-      166 SETTABLEKS                       R47 R46 K40 ["Size_200"]
-      168 LOADN                            R48 22
-      169 ADDK                             R47 R48 K63 [4]
-      170 SETTABLEKS                       R47 R46 K41 ["ControlHeight"]
-      172 LOADN                            R47 15
-      173 SETTABLEKS                       R47 R46 K42 ["IconSize"]
-      175 GETIMPORT                        R47 K66 [UDim.new]
-      177 LOADN                            R48 0
-      178 LOADN                            R49 4
-      179 CALL                             R47 2 1
-      180 SETTABLEKS                       R47 R46 K43 ["RadiusSmall"]
-      182 GETIMPORT                        R47 K66 [UDim.new]
-      184 LOADN                            R48 0
-      185 LOADN                            R49 7
-      186 CALL                             R47 2 1
-      187 SETTABLEKS                       R47 R46 K44 ["RadiusMedium"]
-      189 GETIMPORT                        R47 K66 [UDim.new]
-      191 LOADK                            R48 K67 [0.5]
-      192 LOADN                            R49 0
-      193 CALL                             R47 2 1
-      194 SETTABLEKS                       R47 R46 K45 ["RadiusCircle"]
-      196 LOADN                            R47 257
-      197 SETTABLEKS                       R47 R46 K46 ["TooltipMaxWidth"]
-      199 LOADN                            R47 7
-      200 SETTABLEKS                       R47 R46 K47 ["TooltipArrowSize"]
-      202 GETIMPORT                        R47 K70 [Font.fromEnum]
-      204 GETIMPORT                        R48 K73 [Enum.Font.BuilderSansMedium]
-      206 CALL                             R47 1 1
-      207 SETTABLEKS                       R47 R46 K48 ["TitleFont"]
-      209 GETIMPORT                        R47 K70 [Font.fromEnum]
-      211 GETIMPORT                        R48 K75 [Enum.Font.BuilderSans]
-      213 CALL                             R47 1 1
-      214 SETTABLEKS                       R47 R46 K49 ["BodyFont"]
-      216 LOADN                            R47 14
-      217 SETTABLEKS                       R47 R46 K50 ["TextSize"]
-      219 DUPTABLE                         R47 K78 [{"Dark", "Light"}]
-      220 DUPTABLE                         R48 K86 [{"Shift", "ContentDefault", "ContentEmphasis", "Surface_200", "InverseSurface", "InverseContentEmphasis", "InverseContentDefault"}]
-      221 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      223 LOADN                            R50 208
-      224 LOADN                            R51 217
-      225 LOADN                            R52 251
-      226 CALL                             R49 3 1
-      227 SETTABLEKS                       R49 R48 K79 ["Shift"]
-      229 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      231 LOADN                            R50 213
-      232 LOADN                            R51 215
-      233 LOADN                            R52 221
-      234 CALL                             R49 3 1
-      235 SETTABLEKS                       R49 R48 K80 ["ContentDefault"]
-      237 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      239 LOADN                            R50 247
-      240 LOADN                            R51 247
-      241 LOADN                            R52 248
-      242 CALL                             R49 3 1
-      243 SETTABLEKS                       R49 R48 K81 ["ContentEmphasis"]
-      245 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      247 LOADN                            R50 32
-      248 LOADN                            R51 34
-      249 LOADN                            R52 39
-      250 CALL                             R49 3 1
-      251 SETTABLEKS                       R49 R48 K82 ["Surface_200"]
-      253 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      255 LOADN                            R50 255
-      256 LOADN                            R51 255
-      257 LOADN                            R52 255
-      258 CALL                             R49 3 1
-      259 SETTABLEKS                       R49 R48 K83 ["InverseSurface"]
-      261 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      263 LOADN                            R50 32
-      264 LOADN                            R51 34
-      265 LOADN                            R52 39
-      266 CALL                             R49 3 1
-      267 SETTABLEKS                       R49 R48 K84 ["InverseContentEmphasis"]
-      269 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      271 LOADN                            R50 73
-      272 LOADN                            R51 77
-      273 LOADN                            R52 90
-      274 CALL                             R49 3 1
-      275 SETTABLEKS                       R49 R48 K85 ["InverseContentDefault"]
-      277 SETTABLEKS                       R48 R47 K76 ["Dark"]
-      279 DUPTABLE                         R48 K86 [{"Shift", "ContentDefault", "ContentEmphasis", "Surface_200", "InverseSurface", "InverseContentEmphasis", "InverseContentDefault"}]
-      280 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      282 LOADN                            R50 27
-      283 LOADN                            R51 37
-      284 LOADN                            R52 75
-      285 CALL                             R49 3 1
-      286 SETTABLEKS                       R49 R48 K79 ["Shift"]
-      288 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      290 LOADN                            R50 73
-      291 LOADN                            R51 77
-      292 LOADN                            R52 90
-      293 CALL                             R49 3 1
-      294 SETTABLEKS                       R49 R48 K80 ["ContentDefault"]
-      296 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      298 LOADN                            R50 32
-      299 LOADN                            R51 34
-      300 LOADN                            R52 39
-      301 CALL                             R49 3 1
-      302 SETTABLEKS                       R49 R48 K81 ["ContentEmphasis"]
-      304 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      306 LOADN                            R50 255
-      307 LOADN                            R51 255
-      308 LOADN                            R52 255
-      309 CALL                             R49 3 1
-      310 SETTABLEKS                       R49 R48 K82 ["Surface_200"]
-      312 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      314 LOADN                            R50 18
-      315 LOADN                            R51 18
-      316 LOADN                            R52 21
-      317 CALL                             R49 3 1
-      318 SETTABLEKS                       R49 R48 K83 ["InverseSurface"]
-      320 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      322 LOADN                            R50 247
-      323 LOADN                            R51 247
-      324 LOADN                            R52 248
-      325 CALL                             R49 3 1
-      326 SETTABLEKS                       R49 R48 K84 ["InverseContentEmphasis"]
-      328 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      330 LOADN                            R50 213
-      331 LOADN                            R51 215
-      332 LOADN                            R52 221
-      333 CALL                             R49 3 1
-      334 SETTABLEKS                       R49 R48 K85 ["InverseContentDefault"]
-      336 SETTABLEKS                       R48 R47 K77 ["Light"]
-      338 DUPTABLE                         R48 K92 [{"Surface", "Hovered", "ContentDefault", "ContentEmphasis"}]
-      339 GETIMPORT                        R49 K93 [Color3.new]
-      341 LOADN                            R50 1
-      342 LOADN                            R51 1
-      343 LOADN                            R52 1
-      344 CALL                             R49 3 1
-      345 SETTABLEKS                       R49 R48 K90 ["Surface"]
-      347 GETIMPORT                        R49 K89 [Color3.fromRGB]
-      349 LOADN                            R50 79
-      350 LOADN                            R51 178
-      351 LOADN                            R52 229
-      352 CALL                             R49 3 1
-      353 SETTABLEKS                       R49 R48 K91 ["Hovered"]
-      355 GETTABLEKS                       R49 R47 K77 ["Light"]
-      357 GETTABLEKS                       R49 R49 K80 ["ContentDefault"]
-      359 SETTABLEKS                       R49 R48 K80 ["ContentDefault"]
-      361 GETTABLEKS                       R49 R47 K77 ["Light"]
-      363 GETTABLEKS                       R49 R49 K81 ["ContentEmphasis"]
-      365 SETTABLEKS                       R49 R48 K81 ["ContentEmphasis"]
-      367 GETIMPORT                        R51 K1 [game]
-      369 LOADK                            R53 K95 ["NewCameraControls_ViewSelectorControlTransparency"]
-      370 LOADN                            R54 60
-      371 NAMECALL                         R51 R51 K96 ["DefineFastInt"]
-      373 CALL                             R51 3 1
-      374 LOADN                            R52 0
-      375 LOADN                            R53 100
-      376 FASTCALL                         MATH_CLAMP ; [+2]
-      377 GETIMPORT                        R50 K99 [math.clamp]
-      379 CALL                             R50 3 1
-      380 DIVK                             R49 R50 K94 [100]
-      381 DUPTABLE                         R50 K107 [{["Control"], ["HoveredControl"], ["SelectedControl"], ["ControlSurfaceTransparency"] = 0, ["ControlContentDefault"], ["ControlContentEmphasis"], ["Shift"], ["ContentDefault"], ["ContentEmphasis"], ["Surface_200"], ["InverseSurface"], ["InverseContentEmphasis"], ["InverseContentDefault"]}]
-      382 GETIMPORT                        R51 K93 [Color3.new]
-      384 CALL                             R51 0 1
-      385 SETTABLEKS                       R51 R50 K100 ["Control"]
-      387 GETIMPORT                        R51 K93 [Color3.new]
-      389 CALL                             R51 0 1
-      390 SETTABLEKS                       R51 R50 K101 ["HoveredControl"]
-      392 GETIMPORT                        R51 K93 [Color3.new]
-      394 CALL                             R51 0 1
-      395 SETTABLEKS                       R51 R50 K102 ["SelectedControl"]
-      397 GETIMPORT                        R51 K93 [Color3.new]
-      399 CALL                             R51 0 1
-      400 SETTABLEKS                       R51 R50 K105 ["ControlContentDefault"]
-      402 GETIMPORT                        R51 K93 [Color3.new]
-      404 CALL                             R51 0 1
-      405 SETTABLEKS                       R51 R50 K106 ["ControlContentEmphasis"]
-      407 GETIMPORT                        R51 K93 [Color3.new]
-      409 CALL                             R51 0 1
-      410 SETTABLEKS                       R51 R50 K79 ["Shift"]
-      412 GETIMPORT                        R51 K93 [Color3.new]
-      414 CALL                             R51 0 1
-      415 SETTABLEKS                       R51 R50 K80 ["ContentDefault"]
-      417 GETIMPORT                        R51 K93 [Color3.new]
-      419 CALL                             R51 0 1
-      420 SETTABLEKS                       R51 R50 K81 ["ContentEmphasis"]
-      422 GETIMPORT                        R51 K93 [Color3.new]
-      424 CALL                             R51 0 1
-      425 SETTABLEKS                       R51 R50 K82 ["Surface_200"]
-      427 GETIMPORT                        R51 K93 [Color3.new]
-      429 CALL                             R51 0 1
-      430 SETTABLEKS                       R51 R50 K83 ["InverseSurface"]
-      432 GETIMPORT                        R51 K93 [Color3.new]
-      434 CALL                             R51 0 1
-      435 SETTABLEKS                       R51 R50 K84 ["InverseContentEmphasis"]
-      437 GETIMPORT                        R51 K93 [Color3.new]
-      439 CALL                             R51 0 1
-      440 SETTABLEKS                       R51 R50 K85 ["InverseContentDefault"]
-      442 DUPCLOSURE                       R51 K108 [PROTO_4]
-      443 CAPTURE                          VAL R10
-      444 CAPTURE                          VAL R47
-      445 CAPTURE                          VAL R50
-      446 CAPTURE                          VAL R46
-      447 CAPTURE                          VAL R49
-      448 CAPTURE                          VAL R48
-      449 MOVE                             R52 R51
-      450 CALL                             R52 0 0
-      451 NEWTABLE                         R52 0 0
-      453 DUPCLOSURE                       R53 K109 [PROTO_5]
-      454 CAPTURE                          VAL R52
-      455 GETTABLEKS                       R54 R10 K110 ["ThemeChanged"]
-      457 DUPCLOSURE                       R56 K111 [PROTO_6]
-      458 CAPTURE                          VAL R51
-      459 CAPTURE                          VAL R52
-      460 NAMECALL                         R54 R54 K112 ["Connect"]
-      462 CALL                             R54 2 0
-      463 GETIMPORT                        R54 K113 [Font.new]
-      465 LOADK                            R55 K114 ["rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json"]
-      466 CALL                             R54 1 1
-      467 DUPTABLE                         R55 K119 [{["Left"] = 0, ["Right"] = 0, ["Top"], ["Bottom"] = 0}]
-      468 AND                              R57 R41 R42
-      469 JUMPIFNOT                        R57 ; [+10]
-      470 GETTABLEKS                       R58 R46 K41 ["ControlHeight"]
-      472 SUBK                             R57 R58 K120 [16]
-      473 FASTCALL2K                       MATH_MAX R57 K104 ; [+4]
-      475 LOADK                            R58 K104 [0]
-      476 GETIMPORT                        R56 K122 [math.max]
-      478 CALL                             R56 2 1
-      479 JUMP                             ; [+1]
-      480 LOADN                            R56 0
-      481 SETTABLEKS                       R56 R55 K117 ["Top"]
-      483 LOADNIL                          R56
-      484 LOADNIL                          R57
-      485 NEWTABLE                         R58 0 0
-      487 DUPCLOSURE                       R59 K123 [PROTO_8]
-      488 CAPTURE                          VAL R58
-      489 DUPCLOSURE                       R60 K124 [PROTO_9]
-      490 DUPCLOSURE                       R61 K125 [PROTO_10]
-      491 DUPCLOSURE                       R62 K126 [PROTO_11]
-      492 DUPCLOSURE                       R63 K127 [PROTO_12]
-      493 CAPTURE                          VAL R46
-      494 CAPTURE                          VAL R54
-      495 CAPTURE                          VAL R50
-      496 DUPCLOSURE                       R64 K128 [PROTO_13]
-      497 CAPTURE                          VAL R46
-      498 CAPTURE                          VAL R50
-      499 DUPCLOSURE                       R65 K129 [PROTO_14]
-      500 DUPCLOSURE                       R66 K130 [PROTO_15]
-      501 LOADB                            R67 0
-      502 NEWCLOSURE                       R68 P15
-      503 CAPTURE                          REF R19
-      504 CAPTURE                          VAL R46
-      505 CAPTURE                          REF R67
-      506 CAPTURE                          REF R66
-      507 CAPTURE                          VAL R50
-      508 CAPTURE                          VAL R61
-      509 CAPTURE                          VAL R64
-      510 CAPTURE                          VAL R59
-      511 LOADNIL                          R69
-      512 LOADNIL                          R70
-      513 LOADNIL                          R71
-      514 GETIMPORT                        R72 K1 [game]
-      516 LOADK                            R74 K131 ["NextGenDraggersEnabledFeature"]
-      517 NAMECALL                         R72 R72 K10 ["GetEngineFeature"]
-      519 CALL                             R72 2 1
-      520 JUMPIFNOT                        R72 ; [+42]
-      521 GETIMPORT                        R72 K133 [Color3.fromHex]
-      523 GETIMPORT                        R73 K136 [string.format]
-      525 LOADK                            R74 K137 ["%06X"]
-      526 GETIMPORT                        R75 K1 [game]
-      528 LOADK                            R77 K138 ["rbxRed"]
-      529 NAMECALL                         R75 R75 K139 ["GetFastInt"]
-      531 CALL                             R75 2 -1
-      532 CALL                             R73 -1 -1
-      533 CALL                             R72 -1 1
-      534 MOVE                             R69 R72
-      535 GETIMPORT                        R72 K133 [Color3.fromHex]
-      537 GETIMPORT                        R73 K136 [string.format]
-      539 LOADK                            R74 K137 ["%06X"]
-      540 GETIMPORT                        R75 K1 [game]
-      542 LOADK                            R77 K140 ["rbxGreen"]
-      543 NAMECALL                         R75 R75 K139 ["GetFastInt"]
-      545 CALL                             R75 2 -1
-      546 CALL                             R73 -1 -1
-      547 CALL                             R72 -1 1
-      548 MOVE                             R70 R72
-      549 GETIMPORT                        R72 K133 [Color3.fromHex]
-      551 GETIMPORT                        R73 K136 [string.format]
-      553 LOADK                            R74 K137 ["%06X"]
-      554 GETIMPORT                        R75 K1 [game]
-      556 LOADK                            R77 K141 ["rbxBlue"]
-      557 NAMECALL                         R75 R75 K139 ["GetFastInt"]
-      559 CALL                             R75 2 -1
-      560 CALL                             R73 -1 -1
-      561 CALL                             R72 -1 1
-      562 MOVE                             R71 R72
-      563 NEWCLOSURE                       R72 P16
-      564 CAPTURE                          REF R19
-      565 CAPTURE                          VAL R3
-      566 CAPTURE                          VAL R0
-      567 CAPTURE                          VAL R1
-      568 CAPTURE                          VAL R6
-      569 CAPTURE                          REF R20
-      570 CAPTURE                          REF R21
-      571 CAPTURE                          REF R22
-      572 CAPTURE                          REF R32
-      573 CAPTURE                          REF R23
-      574 CAPTURE                          REF R24
-      575 CAPTURE                          REF R25
-      576 CAPTURE                          REF R26
-      577 CAPTURE                          REF R30
-      578 CAPTURE                          REF R31
-      579 CAPTURE                          REF R69
-      580 CAPTURE                          REF R70
-      581 CAPTURE                          REF R71
-      582 CAPTURE                          REF R18
-      583 CAPTURE                          REF R56
-      584 CAPTURE                          VAL R7
-      585 CAPTURE                          REF R57
-      586 CAPTURE                          VAL R58
-      587 CAPTURE                          VAL R39
-      588 CAPTURE                          VAL R38
-      589 CAPTURE                          REF R27
-      590 CAPTURE                          REF R28
-      591 CAPTURE                          REF R29
-      592 CAPTURE                          REF R13
-      593 CAPTURE                          VAL R12
-      594 DUPCLOSURE                       R73 K142 [PROTO_24]
-      595 DUPCLOSURE                       R74 K143 [PROTO_26]
-      596 DUPCLOSURE                       R75 K144 [PROTO_27]
-      597 CAPTURE                          VAL R39
-      598 DUPCLOSURE                       R76 K145 [PROTO_28]
-      599 CAPTURE                          VAL R39
-      600 DUPCLOSURE                       R77 K146 [PROTO_30]
-      601 NEWCLOSURE                       R78 P22
-      602 CAPTURE                          VAL R2
-      603 CAPTURE                          REF R21
-      604 NEWCLOSURE                       R79 P23
-      605 CAPTURE                          VAL R2
-      606 CAPTURE                          REF R21
-      607 CAPTURE                          REF R18
-      608 CAPTURE                          REF R22
-      609 CAPTURE                          VAL R74
-      610 CAPTURE                          VAL R77
-      611 CAPTURE                          REF R23
-      612 CAPTURE                          REF R17
-      613 CAPTURE                          VAL R39
-      614 NEWCLOSURE                       R80 P24
-      615 CAPTURE                          REF R31
-      616 CAPTURE                          REF R14
-      617 CAPTURE                          REF R30
-      618 NEWCLOSURE                       R81 P25
-      619 CAPTURE                          REF R31
-      620 CAPTURE                          VAL R80
-      621 NEWCLOSURE                       R82 P26
-      622 CAPTURE                          REF R17
-      623 CAPTURE                          VAL R39
-      624 CAPTURE                          REF R30
-      625 CAPTURE                          REF R31
-      626 NEWCLOSURE                       R83 P27
-      627 CAPTURE                          REF R15
-      628 CAPTURE                          REF R16
-      629 CAPTURE                          REF R20
-      630 NEWCLOSURE                       R84 P28
-      631 CAPTURE                          REF R22
-      632 CAPTURE                          VAL R55
-      633 CAPTURE                          REF R20
-      634 NEWCLOSURE                       R85 P29
-      635 CAPTURE                          REF R22
-      636 CAPTURE                          REF R20
-      637 CAPTURE                          VAL R55
-      638 NEWCLOSURE                       R86 P30
-      639 CAPTURE                          REF R15
-      640 CAPTURE                          VAL R85
-      641 NEWCLOSURE                       R87 P31
-      642 CAPTURE                          REF R15
-      643 CAPTURE                          REF R16
-      644 CAPTURE                          REF R20
-      645 NEWCLOSURE                       R88 P32
-      646 CAPTURE                          REF R36
-      647 CAPTURE                          REF R35
-      648 CAPTURE                          REF R34
-      649 CAPTURE                          REF R37
-      650 CAPTURE                          REF R33
-      651 NEWCLOSURE                       R89 P33
-      652 CAPTURE                          REF R15
-      653 CAPTURE                          REF R17
-      654 CAPTURE                          VAL R38
-      655 CAPTURE                          REF R36
-      656 CAPTURE                          REF R35
-      657 CAPTURE                          REF R34
-      658 CAPTURE                          REF R37
-      659 CAPTURE                          REF R33
-      660 CAPTURE                          VAL R85
-      661 NEWCLOSURE                       R90 P34
-      662 CAPTURE                          REF R23
-      663 CAPTURE                          REF R14
-      664 CAPTURE                          REF R21
-      665 CAPTURE                          REF R18
-      666 CAPTURE                          REF R22
-      667 CAPTURE                          REF R24
-      668 CAPTURE                          REF R27
-      669 CAPTURE                          REF R25
-      670 CAPTURE                          REF R28
-      671 CAPTURE                          REF R26
-      672 CAPTURE                          REF R29
-      673 NEWCLOSURE                       R91 P35
-      674 CAPTURE                          REF R33
-      675 CAPTURE                          REF R35
-      676 CAPTURE                          REF R36
-      677 CAPTURE                          REF R34
-      678 CAPTURE                          VAL R41
+       88 GETIMPORT                        R12 K1 [game]
+       90 LOADK                            R14 K22 ["NewCameraControls"]
+       91 NAMECALL                         R12 R12 K10 ["GetEngineFeature"]
+       93 CALL                             R12 2 1
+       94 JUMPIFNOT                        R12 ; [+9]
+       95 GETIMPORT                        R12 K1 [game]
+       97 LOADK                            R14 K23 ["NewCameraControls_AxisCameraUpdate"]
+       98 NAMECALL                         R12 R12 K10 ["GetEngineFeature"]
+      100 CALL                             R12 2 1
+      101 JUMPIFNOT                        R12 ; [+2]
+      102 LOADK                            R11 K24 ["ViewSelector_Active_WithControls"]
+      103 JUMP                             ; [+1]
+      104 LOADK                            R11 K25 ["ViewSelector_Active"]
+      105 GETIMPORT                        R12 K27 [plugin]
+      107 LOADK                            R14 K28 ["ViewSelector"]
+      108 NAMECALL                         R12 R12 K29 ["CreateToolbar"]
+      110 CALL                             R12 2 1
+      111 LOADK                            R15 K28 ["ViewSelector"]
+      112 LOADK                            R16 K30 ["Show View Selector"]
+      113 LOADK                            R17 K31 [""]
+      114 NAMECALL                         R13 R12 K32 ["CreateButton"]
+      116 CALL                             R13 4 1
+      117 LOADB                            R14 0
+      118 SETTABLEKS                       R14 R13 K33 ["ClickableWhenViewportHidden"]
+      120 LOADNIL                          R14
+      121 LOADNIL                          R15
+      122 LOADNIL                          R16
+      123 LOADNIL                          R17
+      124 LOADNIL                          R18
+      125 LOADNIL                          R19
+      126 LOADNIL                          R20
+      127 LOADNIL                          R21
+      128 LOADNIL                          R22
+      129 LOADNIL                          R23
+      130 LOADNIL                          R24
+      131 LOADNIL                          R25
+      132 LOADNIL                          R26
+      133 LOADNIL                          R27
+      134 LOADNIL                          R28
+      135 LOADNIL                          R29
+      136 LOADNIL                          R30
+      137 LOADNIL                          R31
+      138 LOADNIL                          R32
+      139 LOADNIL                          R33
+      140 LOADNIL                          R34
+      141 LOADNIL                          R35
+      142 LOADNIL                          R36
+      143 LOADNIL                          R37
+      144 LOADNIL                          R38
+      145 NEWTABLE                         R39 0 0
+      147 NEWTABLE                         R40 2 0
+      149 NEWTABLE                         R41 0 0
+      151 SETTABLEKS                       R41 R40 K34 ["Normal"]
+      153 NEWTABLE                         R41 0 0
+      155 SETTABLEKS                       R41 R40 K35 ["Hover"]
+      157 DUPCLOSURE                       R41 K36 [PROTO_0]
+      158 GETIMPORT                        R42 K1 [game]
+      160 LOADK                            R44 K37 ["NewCameraControls_AxisCamera"]
+      161 NAMECALL                         R42 R42 K10 ["GetEngineFeature"]
+      163 CALL                             R42 2 1
+      164 GETIMPORT                        R43 K1 [game]
+      166 LOADK                            R45 K23 ["NewCameraControls_AxisCameraUpdate"]
+      167 NAMECALL                         R43 R43 K10 ["GetEngineFeature"]
+      169 CALL                             R43 2 1
+      170 GETIMPORT                        R44 K1 [game]
+      172 LOADK                            R46 K38 ["SupportOrthoCameraApi"]
+      173 NAMECALL                         R44 R44 K10 ["GetEngineFeature"]
+      175 CALL                             R44 2 1
+      176 DUPCLOSURE                       R45 K39 [PROTO_1]
+      177 CAPTURE                          VAL R42
+      178 CAPTURE                          VAL R44
+      179 DUPCLOSURE                       R46 K40 [PROTO_2]
+      180 DUPCLOSURE                       R47 K41 [PROTO_3]
+      181 DUPTABLE                         R48 K66 [{["Size_100"], ["Size_150"], ["Size_200"], ["ControlHeight"], ["IconSize"], ["RadiusSmall"], ["RadiusMedium"], ["RadiusCircle"], ["TooltipMaxWidth"], ["TooltipArrowSize"], ["TitleFont"], ["BodyFont"], ["TextSize"], ["LineHeight"] = 1.2, ["ControlTransparency"] = 0.92, ["SelectedTransparency"] = 0.84, ["HoverTransparency"] = 0.92, ["HoveredControlTransparency"] = 0.8464, ["SelectedControlTransparency"] = 0.7728}]
+      182 LOADN                            R49 4
+      183 SETTABLEKS                       R49 R48 K42 ["Size_100"]
+      185 LOADN                            R49 6
+      186 SETTABLEKS                       R49 R48 K43 ["Size_150"]
+      188 LOADN                            R49 7
+      189 SETTABLEKS                       R49 R48 K44 ["Size_200"]
+      191 LOADN                            R50 22
+      192 ADDK                             R49 R50 K67 [4]
+      193 SETTABLEKS                       R49 R48 K45 ["ControlHeight"]
+      195 LOADN                            R49 15
+      196 SETTABLEKS                       R49 R48 K46 ["IconSize"]
+      198 GETIMPORT                        R49 K70 [UDim.new]
+      200 LOADN                            R50 0
+      201 LOADN                            R51 4
+      202 CALL                             R49 2 1
+      203 SETTABLEKS                       R49 R48 K47 ["RadiusSmall"]
+      205 GETIMPORT                        R49 K70 [UDim.new]
+      207 LOADN                            R50 0
+      208 LOADN                            R51 7
+      209 CALL                             R49 2 1
+      210 SETTABLEKS                       R49 R48 K48 ["RadiusMedium"]
+      212 GETIMPORT                        R49 K70 [UDim.new]
+      214 LOADK                            R50 K71 [0.5]
+      215 LOADN                            R51 0
+      216 CALL                             R49 2 1
+      217 SETTABLEKS                       R49 R48 K49 ["RadiusCircle"]
+      219 LOADN                            R49 257
+      220 SETTABLEKS                       R49 R48 K50 ["TooltipMaxWidth"]
+      222 LOADN                            R49 7
+      223 SETTABLEKS                       R49 R48 K51 ["TooltipArrowSize"]
+      225 GETIMPORT                        R49 K74 [Font.fromEnum]
+      227 GETIMPORT                        R50 K77 [Enum.Font.BuilderSansMedium]
+      229 CALL                             R49 1 1
+      230 SETTABLEKS                       R49 R48 K52 ["TitleFont"]
+      232 GETIMPORT                        R49 K74 [Font.fromEnum]
+      234 GETIMPORT                        R50 K79 [Enum.Font.BuilderSans]
+      236 CALL                             R49 1 1
+      237 SETTABLEKS                       R49 R48 K53 ["BodyFont"]
+      239 LOADN                            R49 14
+      240 SETTABLEKS                       R49 R48 K54 ["TextSize"]
+      242 DUPTABLE                         R49 K82 [{"Dark", "Light"}]
+      243 DUPTABLE                         R50 K90 [{"Shift", "ContentDefault", "ContentEmphasis", "Surface_200", "InverseSurface", "InverseContentEmphasis", "InverseContentDefault"}]
+      244 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      246 LOADN                            R52 208
+      247 LOADN                            R53 217
+      248 LOADN                            R54 251
+      249 CALL                             R51 3 1
+      250 SETTABLEKS                       R51 R50 K83 ["Shift"]
+      252 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      254 LOADN                            R52 213
+      255 LOADN                            R53 215
+      256 LOADN                            R54 221
+      257 CALL                             R51 3 1
+      258 SETTABLEKS                       R51 R50 K84 ["ContentDefault"]
+      260 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      262 LOADN                            R52 247
+      263 LOADN                            R53 247
+      264 LOADN                            R54 248
+      265 CALL                             R51 3 1
+      266 SETTABLEKS                       R51 R50 K85 ["ContentEmphasis"]
+      268 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      270 LOADN                            R52 32
+      271 LOADN                            R53 34
+      272 LOADN                            R54 39
+      273 CALL                             R51 3 1
+      274 SETTABLEKS                       R51 R50 K86 ["Surface_200"]
+      276 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      278 LOADN                            R52 255
+      279 LOADN                            R53 255
+      280 LOADN                            R54 255
+      281 CALL                             R51 3 1
+      282 SETTABLEKS                       R51 R50 K87 ["InverseSurface"]
+      284 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      286 LOADN                            R52 32
+      287 LOADN                            R53 34
+      288 LOADN                            R54 39
+      289 CALL                             R51 3 1
+      290 SETTABLEKS                       R51 R50 K88 ["InverseContentEmphasis"]
+      292 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      294 LOADN                            R52 73
+      295 LOADN                            R53 77
+      296 LOADN                            R54 90
+      297 CALL                             R51 3 1
+      298 SETTABLEKS                       R51 R50 K89 ["InverseContentDefault"]
+      300 SETTABLEKS                       R50 R49 K80 ["Dark"]
+      302 DUPTABLE                         R50 K90 [{"Shift", "ContentDefault", "ContentEmphasis", "Surface_200", "InverseSurface", "InverseContentEmphasis", "InverseContentDefault"}]
+      303 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      305 LOADN                            R52 27
+      306 LOADN                            R53 37
+      307 LOADN                            R54 75
+      308 CALL                             R51 3 1
+      309 SETTABLEKS                       R51 R50 K83 ["Shift"]
+      311 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      313 LOADN                            R52 73
+      314 LOADN                            R53 77
+      315 LOADN                            R54 90
+      316 CALL                             R51 3 1
+      317 SETTABLEKS                       R51 R50 K84 ["ContentDefault"]
+      319 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      321 LOADN                            R52 32
+      322 LOADN                            R53 34
+      323 LOADN                            R54 39
+      324 CALL                             R51 3 1
+      325 SETTABLEKS                       R51 R50 K85 ["ContentEmphasis"]
+      327 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      329 LOADN                            R52 255
+      330 LOADN                            R53 255
+      331 LOADN                            R54 255
+      332 CALL                             R51 3 1
+      333 SETTABLEKS                       R51 R50 K86 ["Surface_200"]
+      335 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      337 LOADN                            R52 18
+      338 LOADN                            R53 18
+      339 LOADN                            R54 21
+      340 CALL                             R51 3 1
+      341 SETTABLEKS                       R51 R50 K87 ["InverseSurface"]
+      343 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      345 LOADN                            R52 247
+      346 LOADN                            R53 247
+      347 LOADN                            R54 248
+      348 CALL                             R51 3 1
+      349 SETTABLEKS                       R51 R50 K88 ["InverseContentEmphasis"]
+      351 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      353 LOADN                            R52 213
+      354 LOADN                            R53 215
+      355 LOADN                            R54 221
+      356 CALL                             R51 3 1
+      357 SETTABLEKS                       R51 R50 K89 ["InverseContentDefault"]
+      359 SETTABLEKS                       R50 R49 K81 ["Light"]
+      361 DUPTABLE                         R50 K96 [{"Surface", "Hovered", "ContentDefault", "ContentEmphasis"}]
+      362 GETIMPORT                        R51 K97 [Color3.new]
+      364 LOADN                            R52 1
+      365 LOADN                            R53 1
+      366 LOADN                            R54 1
+      367 CALL                             R51 3 1
+      368 SETTABLEKS                       R51 R50 K94 ["Surface"]
+      370 GETIMPORT                        R51 K93 [Color3.fromRGB]
+      372 LOADN                            R52 79
+      373 LOADN                            R53 178
+      374 LOADN                            R54 229
+      375 CALL                             R51 3 1
+      376 SETTABLEKS                       R51 R50 K95 ["Hovered"]
+      378 GETTABLEKS                       R51 R49 K81 ["Light"]
+      380 GETTABLEKS                       R51 R51 K84 ["ContentDefault"]
+      382 SETTABLEKS                       R51 R50 K84 ["ContentDefault"]
+      384 GETTABLEKS                       R51 R49 K81 ["Light"]
+      386 GETTABLEKS                       R51 R51 K85 ["ContentEmphasis"]
+      388 SETTABLEKS                       R51 R50 K85 ["ContentEmphasis"]
+      390 GETIMPORT                        R53 K1 [game]
+      392 LOADK                            R55 K99 ["NewCameraControls_ViewSelectorControlTransparency"]
+      393 LOADN                            R56 60
+      394 NAMECALL                         R53 R53 K100 ["DefineFastInt"]
+      396 CALL                             R53 3 1
+      397 LOADN                            R54 0
+      398 LOADN                            R55 100
+      399 FASTCALL                         MATH_CLAMP ; [+2]
+      400 GETIMPORT                        R52 K103 [math.clamp]
+      402 CALL                             R52 3 1
+      403 DIVK                             R51 R52 K98 [100]
+      404 DUPTABLE                         R52 K111 [{["Control"], ["HoveredControl"], ["SelectedControl"], ["ControlSurfaceTransparency"] = 0, ["ControlContentDefault"], ["ControlContentEmphasis"], ["Shift"], ["ContentDefault"], ["ContentEmphasis"], ["Surface_200"], ["InverseSurface"], ["InverseContentEmphasis"], ["InverseContentDefault"]}]
+      405 GETIMPORT                        R53 K97 [Color3.new]
+      407 CALL                             R53 0 1
+      408 SETTABLEKS                       R53 R52 K104 ["Control"]
+      410 GETIMPORT                        R53 K97 [Color3.new]
+      412 CALL                             R53 0 1
+      413 SETTABLEKS                       R53 R52 K105 ["HoveredControl"]
+      415 GETIMPORT                        R53 K97 [Color3.new]
+      417 CALL                             R53 0 1
+      418 SETTABLEKS                       R53 R52 K106 ["SelectedControl"]
+      420 GETIMPORT                        R53 K97 [Color3.new]
+      422 CALL                             R53 0 1
+      423 SETTABLEKS                       R53 R52 K109 ["ControlContentDefault"]
+      425 GETIMPORT                        R53 K97 [Color3.new]
+      427 CALL                             R53 0 1
+      428 SETTABLEKS                       R53 R52 K110 ["ControlContentEmphasis"]
+      430 GETIMPORT                        R53 K97 [Color3.new]
+      432 CALL                             R53 0 1
+      433 SETTABLEKS                       R53 R52 K83 ["Shift"]
+      435 GETIMPORT                        R53 K97 [Color3.new]
+      437 CALL                             R53 0 1
+      438 SETTABLEKS                       R53 R52 K84 ["ContentDefault"]
+      440 GETIMPORT                        R53 K97 [Color3.new]
+      442 CALL                             R53 0 1
+      443 SETTABLEKS                       R53 R52 K85 ["ContentEmphasis"]
+      445 GETIMPORT                        R53 K97 [Color3.new]
+      447 CALL                             R53 0 1
+      448 SETTABLEKS                       R53 R52 K86 ["Surface_200"]
+      450 GETIMPORT                        R53 K97 [Color3.new]
+      452 CALL                             R53 0 1
+      453 SETTABLEKS                       R53 R52 K87 ["InverseSurface"]
+      455 GETIMPORT                        R53 K97 [Color3.new]
+      457 CALL                             R53 0 1
+      458 SETTABLEKS                       R53 R52 K88 ["InverseContentEmphasis"]
+      460 GETIMPORT                        R53 K97 [Color3.new]
+      462 CALL                             R53 0 1
+      463 SETTABLEKS                       R53 R52 K89 ["InverseContentDefault"]
+      465 DUPCLOSURE                       R53 K112 [PROTO_4]
+      466 CAPTURE                          VAL R10
+      467 CAPTURE                          VAL R49
+      468 CAPTURE                          VAL R52
+      469 CAPTURE                          VAL R48
+      470 CAPTURE                          VAL R51
+      471 CAPTURE                          VAL R50
+      472 MOVE                             R54 R53
+      473 CALL                             R54 0 0
+      474 NEWTABLE                         R54 0 0
+      476 DUPCLOSURE                       R55 K113 [PROTO_5]
+      477 CAPTURE                          VAL R54
+      478 GETTABLEKS                       R56 R10 K114 ["ThemeChanged"]
+      480 DUPCLOSURE                       R58 K115 [PROTO_6]
+      481 CAPTURE                          VAL R53
+      482 CAPTURE                          VAL R54
+      483 NAMECALL                         R56 R56 K116 ["Connect"]
+      485 CALL                             R56 2 0
+      486 GETIMPORT                        R56 K117 [Font.new]
+      488 LOADK                            R57 K118 ["rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json"]
+      489 CALL                             R56 1 1
+      490 DUPTABLE                         R57 K123 [{["Left"] = 0, ["Right"] = 0, ["Top"], ["Bottom"] = 0}]
+      491 AND                              R59 R42 R44
+      492 JUMPIFNOT                        R59 ; [+10]
+      493 GETTABLEKS                       R60 R48 K45 ["ControlHeight"]
+      495 SUBK                             R59 R60 K124 [16]
+      496 FASTCALL2K                       MATH_MAX R59 K108 ; [+4]
+      498 LOADK                            R60 K108 [0]
+      499 GETIMPORT                        R58 K126 [math.max]
+      501 CALL                             R58 2 1
+      502 JUMP                             ; [+1]
+      503 LOADN                            R58 0
+      504 SETTABLEKS                       R58 R57 K121 ["Top"]
+      506 LOADNIL                          R58
+      507 LOADNIL                          R59
+      508 NEWTABLE                         R60 0 0
+      510 DUPCLOSURE                       R61 K127 [PROTO_8]
+      511 CAPTURE                          VAL R60
+      512 DUPCLOSURE                       R62 K128 [PROTO_9]
+      513 DUPCLOSURE                       R63 K129 [PROTO_10]
+      514 DUPCLOSURE                       R64 K130 [PROTO_11]
+      515 DUPCLOSURE                       R65 K131 [PROTO_12]
+      516 CAPTURE                          VAL R48
+      517 CAPTURE                          VAL R56
+      518 CAPTURE                          VAL R52
+      519 DUPCLOSURE                       R66 K132 [PROTO_13]
+      520 CAPTURE                          VAL R48
+      521 CAPTURE                          VAL R52
+      522 DUPCLOSURE                       R67 K133 [PROTO_14]
+      523 DUPCLOSURE                       R68 K134 [PROTO_15]
+      524 LOADB                            R69 0
+      525 NEWCLOSURE                       R70 P15
+      526 CAPTURE                          REF R20
+      527 CAPTURE                          VAL R48
+      528 CAPTURE                          REF R69
+      529 CAPTURE                          REF R68
+      530 CAPTURE                          VAL R52
+      531 CAPTURE                          VAL R63
+      532 CAPTURE                          VAL R66
+      533 CAPTURE                          VAL R61
+      534 LOADNIL                          R71
+      535 LOADNIL                          R72
+      536 LOADNIL                          R73
+      537 GETIMPORT                        R74 K1 [game]
+      539 LOADK                            R76 K135 ["NextGenDraggersEnabledFeature"]
+      540 NAMECALL                         R74 R74 K10 ["GetEngineFeature"]
+      542 CALL                             R74 2 1
+      543 JUMPIFNOT                        R74 ; [+42]
+      544 GETIMPORT                        R74 K137 [Color3.fromHex]
+      546 GETIMPORT                        R75 K140 [string.format]
+      548 LOADK                            R76 K141 ["%06X"]
+      549 GETIMPORT                        R77 K1 [game]
+      551 LOADK                            R79 K142 ["rbxRed"]
+      552 NAMECALL                         R77 R77 K143 ["GetFastInt"]
+      554 CALL                             R77 2 -1
+      555 CALL                             R75 -1 -1
+      556 CALL                             R74 -1 1
+      557 MOVE                             R71 R74
+      558 GETIMPORT                        R74 K137 [Color3.fromHex]
+      560 GETIMPORT                        R75 K140 [string.format]
+      562 LOADK                            R76 K141 ["%06X"]
+      563 GETIMPORT                        R77 K1 [game]
+      565 LOADK                            R79 K144 ["rbxGreen"]
+      566 NAMECALL                         R77 R77 K143 ["GetFastInt"]
+      568 CALL                             R77 2 -1
+      569 CALL                             R75 -1 -1
+      570 CALL                             R74 -1 1
+      571 MOVE                             R72 R74
+      572 GETIMPORT                        R74 K137 [Color3.fromHex]
+      574 GETIMPORT                        R75 K140 [string.format]
+      576 LOADK                            R76 K141 ["%06X"]
+      577 GETIMPORT                        R77 K1 [game]
+      579 LOADK                            R79 K145 ["rbxBlue"]
+      580 NAMECALL                         R77 R77 K143 ["GetFastInt"]
+      582 CALL                             R77 2 -1
+      583 CALL                             R75 -1 -1
+      584 CALL                             R74 -1 1
+      585 MOVE                             R73 R74
+      586 NEWCLOSURE                       R74 P16
+      587 CAPTURE                          REF R20
+      588 CAPTURE                          VAL R3
+      589 CAPTURE                          VAL R0
+      590 CAPTURE                          VAL R1
+      591 CAPTURE                          VAL R6
+      592 CAPTURE                          REF R21
+      593 CAPTURE                          REF R22
+      594 CAPTURE                          REF R23
+      595 CAPTURE                          REF R33
+      596 CAPTURE                          REF R24
+      597 CAPTURE                          REF R25
+      598 CAPTURE                          REF R26
+      599 CAPTURE                          REF R27
+      600 CAPTURE                          REF R31
+      601 CAPTURE                          REF R32
+      602 CAPTURE                          REF R71
+      603 CAPTURE                          REF R72
+      604 CAPTURE                          REF R73
+      605 CAPTURE                          REF R19
+      606 CAPTURE                          REF R58
+      607 CAPTURE                          VAL R7
+      608 CAPTURE                          REF R59
+      609 CAPTURE                          VAL R60
+      610 CAPTURE                          VAL R40
+      611 CAPTURE                          VAL R39
+      612 CAPTURE                          REF R28
+      613 CAPTURE                          REF R29
+      614 CAPTURE                          REF R30
+      615 CAPTURE                          REF R14
+      616 CAPTURE                          VAL R11
+      617 CAPTURE                          VAL R13
+      618 DUPCLOSURE                       R75 K146 [PROTO_24]
+      619 DUPCLOSURE                       R76 K147 [PROTO_26]
+      620 DUPCLOSURE                       R77 K148 [PROTO_27]
+      621 CAPTURE                          VAL R40
+      622 DUPCLOSURE                       R78 K149 [PROTO_28]
+      623 CAPTURE                          VAL R40
+      624 DUPCLOSURE                       R79 K150 [PROTO_30]
+      625 NEWCLOSURE                       R80 P22
+      626 CAPTURE                          VAL R2
+      627 CAPTURE                          REF R22
+      628 NEWCLOSURE                       R81 P23
+      629 CAPTURE                          VAL R2
+      630 CAPTURE                          REF R22
+      631 CAPTURE                          REF R19
+      632 CAPTURE                          REF R23
+      633 CAPTURE                          VAL R76
+      634 CAPTURE                          VAL R79
+      635 CAPTURE                          REF R24
+      636 CAPTURE                          REF R18
+      637 CAPTURE                          VAL R40
+      638 NEWCLOSURE                       R82 P24
+      639 CAPTURE                          REF R32
+      640 CAPTURE                          REF R15
+      641 CAPTURE                          REF R31
+      642 NEWCLOSURE                       R83 P25
+      643 CAPTURE                          REF R32
+      644 CAPTURE                          VAL R82
+      645 NEWCLOSURE                       R84 P26
+      646 CAPTURE                          REF R18
+      647 CAPTURE                          VAL R40
+      648 CAPTURE                          REF R31
+      649 CAPTURE                          REF R32
+      650 NEWCLOSURE                       R85 P27
+      651 CAPTURE                          REF R16
+      652 CAPTURE                          REF R17
+      653 CAPTURE                          REF R21
+      654 NEWCLOSURE                       R86 P28
+      655 CAPTURE                          REF R23
+      656 CAPTURE                          VAL R57
+      657 CAPTURE                          REF R21
+      658 NEWCLOSURE                       R87 P29
+      659 CAPTURE                          REF R23
+      660 CAPTURE                          REF R21
+      661 CAPTURE                          VAL R57
+      662 NEWCLOSURE                       R88 P30
+      663 CAPTURE                          REF R16
+      664 CAPTURE                          VAL R87
+      665 NEWCLOSURE                       R89 P31
+      666 CAPTURE                          REF R16
+      667 CAPTURE                          REF R17
+      668 CAPTURE                          REF R21
+      669 NEWCLOSURE                       R90 P32
+      670 CAPTURE                          REF R37
+      671 CAPTURE                          REF R36
+      672 CAPTURE                          REF R35
+      673 CAPTURE                          REF R38
+      674 CAPTURE                          REF R34
+      675 NEWCLOSURE                       R91 P33
+      676 CAPTURE                          REF R16
+      677 CAPTURE                          REF R18
+      678 CAPTURE                          VAL R39
       679 CAPTURE                          REF R37
-      680 CAPTURE                          REF R18
-      681 CAPTURE                          REF R14
-      682 CAPTURE                          REF R21
-      683 CAPTURE                          REF R23
-      684 CAPTURE                          REF R22
-      685 CAPTURE                          REF R24
-      686 CAPTURE                          REF R27
-      687 CAPTURE                          REF R25
-      688 CAPTURE                          REF R28
-      689 CAPTURE                          REF R26
-      690 CAPTURE                          REF R29
-      691 CAPTURE                          VAL R80
-      692 NEWCLOSURE                       R92 P36
-      693 CAPTURE                          REF R19
-      694 CAPTURE                          VAL R4
-      695 CAPTURE                          VAL R91
-      696 CAPTURE                          VAL R0
-      697 CAPTURE                          VAL R84
-      698 CAPTURE                          VAL R12
-      699 NEWCLOSURE                       R93 P37
-      700 CAPTURE                          REF R13
-      701 CAPTURE                          VAL R92
-      702 NEWCLOSURE                       R94 P38
-      703 CAPTURE                          REF R14
-      704 CAPTURE                          VAL R74
-      705 CAPTURE                          VAL R77
-      706 CAPTURE                          VAL R38
-      707 CAPTURE                          REF R36
-      708 CAPTURE                          REF R35
-      709 CAPTURE                          REF R34
-      710 CAPTURE                          REF R37
-      711 CAPTURE                          REF R33
-      712 CAPTURE                          VAL R89
-      713 NAMECALL                         R95 R0 K147 ["IsEdit"]
-      715 CALL                             R95 1 1
-      716 JUMPIF                           R95 ; [+9]
-      717 NAMECALL                         R95 R0 K148 ["IsServer"]
-      719 CALL                             R95 1 1
-      720 JUMPIF                           R95 ; [+5]
-      721 LOADB                            R95 0
-      722 SETTABLEKS                       R95 R12 K149 ["Enabled"]
-      724 CLOSEUPVALS                      R13
-      725 RETURN                           R0 0
-      726 MOVE                             R95 R72
-      727 CALL                             R95 0 0
-      728 MOVE                             R95 R92
-      729 MOVE                             R96 R13
-      730 CALL                             R95 1 0
-      731 GETTABLEKS                       R95 R12 K150 ["Click"]
-      733 MOVE                             R97 R93
-      734 NAMECALL                         R95 R95 K151 ["connect"]
-      736 CALL                             R95 2 0
-      737 GETTABLEKS                       R95 R32 K152 ["MouseMoved"]
-      739 MOVE                             R97 R79
-      740 NAMECALL                         R95 R95 K151 ["connect"]
-      742 CALL                             R95 2 0
-      743 GETTABLEKS                       R95 R32 K153 ["MouseEnter"]
-      745 MOVE                             R97 R81
-      746 NAMECALL                         R95 R95 K151 ["connect"]
-      748 CALL                             R95 2 0
-      749 GETTABLEKS                       R95 R32 K154 ["MouseLeave"]
-      751 MOVE                             R97 R82
-      752 NAMECALL                         R95 R95 K151 ["connect"]
-      754 CALL                             R95 2 0
-      755 GETTABLEKS                       R95 R32 K155 ["MouseButton1Down"]
-      757 MOVE                             R97 R87
-      758 NAMECALL                         R95 R95 K151 ["connect"]
-      760 CALL                             R95 2 0
-      761 GETTABLEKS                       R95 R32 K156 ["MouseButton1Up"]
-      763 MOVE                             R97 R89
-      764 NAMECALL                         R95 R95 K151 ["connect"]
-      766 CALL                             R95 2 0
-      767 GETTABLEKS                       R95 R5 K157 ["InputChanged"]
-      769 MOVE                             R97 R83
-      770 NAMECALL                         R95 R95 K151 ["connect"]
-      772 CALL                             R95 2 0
-      773 GETTABLEKS                       R95 R5 K158 ["InputEnded"]
-      775 MOVE                             R97 R86
-      776 NAMECALL                         R95 R95 K151 ["connect"]
-      778 CALL                             R95 2 0
-      779 MOVE                             R95 R94
-      780 LOADK                            R98 K159 ["RightArrow"]
-      781 NAMECALL                         R96 R30 K160 ["WaitForChild"]
-      783 CALL                             R96 2 1
-      784 GETIMPORT                        R97 K162 [Vector2.new]
-      786 LOADN                            R98 1
-      787 LOADN                            R99 0
-      788 CALL                             R97 2 -1
-      789 CALL                             R95 -1 0
-      790 MOVE                             R95 R94
-      791 LOADK                            R98 K163 ["LeftArrow"]
-      792 NAMECALL                         R96 R30 K160 ["WaitForChild"]
-      794 CALL                             R96 2 1
-      795 GETIMPORT                        R97 K162 [Vector2.new]
-      797 LOADN                            R98 -1
-      798 LOADN                            R99 0
-      799 CALL                             R97 2 -1
-      800 CALL                             R95 -1 0
-      801 MOVE                             R95 R94
-      802 LOADK                            R98 K164 ["UpArrow"]
-      803 NAMECALL                         R96 R30 K160 ["WaitForChild"]
-      805 CALL                             R96 2 1
-      806 GETIMPORT                        R97 K162 [Vector2.new]
-      808 LOADN                            R98 0
-      809 LOADN                            R99 1
-      810 CALL                             R97 2 -1
-      811 CALL                             R95 -1 0
-      812 MOVE                             R95 R94
-      813 LOADK                            R98 K165 ["DownArrow"]
-      814 NAMECALL                         R96 R30 K160 ["WaitForChild"]
-      816 CALL                             R96 2 1
-      817 GETIMPORT                        R97 K162 [Vector2.new]
-      819 LOADN                            R98 0
-      820 LOADN                            R99 -1
-      821 CALL                             R97 2 -1
-      822 CALL                             R95 -1 0
-      823 DUPCLOSURE                       R95 K166 [PROTO_56]
-      824 DUPCLOSURE                       R96 K167 [PROTO_57]
-      825 DUPTABLE                         R97 K171 [{["fade"] = 1, ["apply"]}]
-      826 DUPCLOSURE                       R98 K172 [PROTO_58]
-      827 SETTABLEKS                       R98 R97 K170 ["apply"]
-      829 AND                              R98 R41 R42
-      830 JUMPIFNOT                        R98 ; [+218]
-      831 GETTABLEKS                       R100 R30 K173 ["ZIndex"]
-      833 ADDK                             R99 R100 K169 [1]
-      834 GETIMPORT                        R100 K175 [Instance.new]
-      836 LOADK                            R101 K176 ["TextButton"]
-      837 CALL                             R100 1 1
-      838 MOVE                             R98 R100
-      839 LOADK                            R100 K177 ["OrthographicButton"]
-      840 SETTABLEKS                       R100 R98 K178 ["Name"]
-      842 LOADK                            R100 K27 [""]
-      843 SETTABLEKS                       R100 R98 K179 ["Text"]
-      845 LOADB                            R100 0
-      846 SETTABLEKS                       R100 R98 K180 ["AutoButtonColor"]
-      848 LOADN                            R100 0
-      849 SETTABLEKS                       R100 R98 K181 ["BorderSizePixel"]
-      851 LOADN                            R100 1
-      852 SETTABLEKS                       R100 R98 K182 ["BackgroundTransparency"]
-      854 SETTABLEKS                       R99 R98 K173 ["ZIndex"]
-      856 GETIMPORT                        R99 K162 [Vector2.new]
-      858 LOADK                            R100 K67 [0.5]
-      859 LOADN                            R101 1
-      860 CALL                             R99 2 1
-      861 SETTABLEKS                       R99 R98 K183 ["AnchorPoint"]
-      863 GETIMPORT                        R99 K185 [UDim2.new]
-      865 LOADK                            R100 K67 [0.5]
-      866 LOADN                            R101 0
-      867 LOADN                            R102 0
-      868 LOADN                            R103 16
-      869 CALL                             R99 4 1
-      870 SETTABLEKS                       R99 R98 K186 ["Position"]
-      872 GETIMPORT                        R99 K188 [UDim2.fromOffset]
-      874 GETTABLEKS                       R100 R46 K41 ["ControlHeight"]
-      876 GETTABLEKS                       R101 R46 K41 ["ControlHeight"]
-      878 CALL                             R99 2 1
-      879 SETTABLEKS                       R99 R98 K189 ["Size"]
-      881 GETTABLEKS                       R99 R46 K45 ["RadiusCircle"]
-      883 GETIMPORT                        R100 K175 [Instance.new]
-      885 LOADK                            R101 K190 ["UICorner"]
-      886 CALL                             R100 1 1
-      887 SETTABLEKS                       R99 R100 K191 ["CornerRadius"]
-      889 SETTABLEKS                       R98 R100 K192 ["Parent"]
-      891 GETTABLEKS                       R101 R98 K173 ["ZIndex"]
-      893 ADDK                             R100 R101 K169 [1]
-      894 GETIMPORT                        R101 K175 [Instance.new]
-      896 LOADK                            R102 K193 ["TextLabel"]
-      897 CALL                             R101 1 1
-      898 MOVE                             R99 R101
-      899 LOADK                            R101 K194 ["Icon"]
-      900 SETTABLEKS                       R101 R99 K178 ["Name"]
-      902 LOADN                            R101 1
-      903 SETTABLEKS                       R101 R99 K182 ["BackgroundTransparency"]
-      905 GETIMPORT                        R101 K188 [UDim2.fromOffset]
-      907 GETTABLEKS                       R102 R46 K42 ["IconSize"]
-      909 GETTABLEKS                       R103 R46 K42 ["IconSize"]
-      911 CALL                             R101 2 1
-      912 SETTABLEKS                       R101 R99 K189 ["Size"]
-      914 SETTABLEKS                       R54 R99 K195 ["FontFace"]
-      916 GETTABLEKS                       R101 R46 K42 ["IconSize"]
-      918 SETTABLEKS                       R101 R99 K50 ["TextSize"]
-      920 GETTABLEKS                       R101 R50 K81 ["ContentEmphasis"]
-      922 SETTABLEKS                       R101 R99 K196 ["TextColor3"]
-      924 LOADK                            R101 K197 ["grid"]
-      925 SETTABLEKS                       R101 R99 K179 ["Text"]
-      927 SETTABLEKS                       R100 R99 K173 ["ZIndex"]
-      929 SETTABLEKS                       R98 R99 K192 ["Parent"]
-      931 GETIMPORT                        R100 K162 [Vector2.new]
-      933 LOADK                            R101 K67 [0.5]
-      934 LOADK                            R102 K67 [0.5]
-      935 CALL                             R100 2 1
-      936 SETTABLEKS                       R100 R99 K183 ["AnchorPoint"]
-      938 GETIMPORT                        R100 K199 [UDim2.fromScale]
-      940 LOADK                            R101 K67 [0.5]
-      941 LOADK                            R102 K67 [0.5]
-      942 CALL                             R100 2 1
-      943 SETTABLEKS                       R100 R99 K186 ["Position"]
-      945 SETTABLEKS                       R20 R98 K192 ["Parent"]
-      947 LOADB                            R100 0
-      948 SETTABLEKS                       R100 R20 K200 ["ClipsDescendants"]
-      950 LOADB                            R100 0
-      951 LOADNIL                          R101
-      952 LOADNIL                          R102
-      953 NEWCLOSURE                       R103 P42
-      954 CAPTURE                          VAL R97
-      955 CAPTURE                          REF R101
-      956 CAPTURE                          VAL R98
-      957 CAPTURE                          VAL R50
-      958 CAPTURE                          REF R100
-      959 CAPTURE                          VAL R99
-      960 SETTABLEKS                       R103 R97 K170 ["apply"]
-      962 NEWCLOSURE                       R104 P43
-      963 CAPTURE                          REF R102
-      964 CAPTURE                          REF R101
-      965 CAPTURE                          VAL R103
-      966 GETIMPORT                        R105 K1 [game]
-      968 GETTABLEKS                       R105 R105 K201 ["Workspace"]
-      970 LOADK                            R107 K202 ["CurrentCamera"]
-      971 NAMECALL                         R105 R105 K203 ["GetPropertyChangedSignal"]
-      973 CALL                             R105 2 1
-      974 MOVE                             R107 R104
-      975 NAMECALL                         R105 R105 K112 ["Connect"]
-      977 CALL                             R105 2 0
-      978 JUMPIFNOT                        R102 ; [+4]
-      979 NAMECALL                         R105 R102 K204 ["Disconnect"]
-      981 CALL                             R105 1 0
-      982 LOADNIL                          R102
-      983 GETIMPORT                        R105 K1 [game]
-      985 GETTABLEKS                       R105 R105 K201 ["Workspace"]
-      987 GETTABLEKS                       R101 R105 K202 ["CurrentCamera"]
-      989 JUMPIFNOT                        R101 ; [+9]
-      990 LOADK                            R107 K205 ["ProjectionType"]
-      991 NAMECALL                         R105 R101 K203 ["GetPropertyChangedSignal"]
-      993 CALL                             R105 2 1
-      994 MOVE                             R107 R103
-      995 NAMECALL                         R105 R105 K112 ["Connect"]
-      997 CALL                             R105 2 1
-      998 MOVE                             R102 R105
-      999 MOVE                             R105 R103
-     1000 CALL                             R105 0 0
-     1001 FASTCALL2                        TABLE_INSERT R52 R103 ; [+5]
-     1003 MOVE                             R106 R52
-     1004 MOVE                             R107 R103
-     1005 GETIMPORT                        R105 K208 [table.insert]
-     1007 CALL                             R105 2 0
-     1008 MOVE                             R105 R103
-     1009 CALL                             R105 0 0
-     1010 GETTABLEKS                       R105 R98 K209 ["Activated"]
-     1012 DUPCLOSURE                       R107 K210 [PROTO_62]
-     1013 CAPTURE                          VAL R95
-     1014 CAPTURE                          VAL R96
-     1015 NAMECALL                         R105 R105 K112 ["Connect"]
-     1017 CALL                             R105 2 0
-     1018 GETTABLEKS                       R105 R98 K153 ["MouseEnter"]
-     1020 NEWCLOSURE                       R107 P45
-     1021 CAPTURE                          REF R100
-     1022 CAPTURE                          VAL R103
-     1023 NAMECALL                         R105 R105 K112 ["Connect"]
-     1025 CALL                             R105 2 0
-     1026 GETTABLEKS                       R105 R9 K211 ["MouseLeaveStudioViewport"]
-     1028 NEWCLOSURE                       R107 P46
-     1029 CAPTURE                          REF R100
-     1030 CAPTURE                          REF R66
-     1031 CAPTURE                          VAL R103
-     1032 NAMECALL                         R105 R105 K112 ["Connect"]
-     1034 CALL                             R105 2 0
-     1035 GETTABLEKS                       R105 R98 K154 ["MouseLeave"]
-     1037 NEWCLOSURE                       R107 P47
-     1038 CAPTURE                          REF R100
-     1039 CAPTURE                          VAL R103
-     1040 NAMECALL                         R105 R105 K112 ["Connect"]
-     1042 CALL                             R105 2 0
-     1043 MOVE                             R105 R68
-     1044 MOVE                             R106 R98
-     1045 DUPTABLE                         R107 K216 [{["title"] = "Studio.ViewSelector2.Orthographic.Title", ["body"] = "Studio.ViewSelector2.Orthographic.Body"}]
-     1046 LOADK                            R108 K117 ["Top"]
-     1047 CALL                             R105 3 0
-     1048 CLOSEUPVALS                      R100
-     1049 GETIMPORT                        R98 K1 [game]
-     1051 LOADK                            R100 K217 ["NewCameraControls"]
-     1052 NAMECALL                         R98 R98 K10 ["GetEngineFeature"]
-     1054 CALL                             R98 2 1
-     1055 JUMPIFNOT                        R98 ; [+1154]
-     1056 JUMPIFNOT                        R41 ; [+2]
-     1057 LOADN                            R98 40
-     1058 JUMP                             ; [+1]
-     1059 LOADN                            R98 20
-     1060 GETIMPORT                        R99 K219 [TweenInfo.new]
-     1062 LOADK                            R100 K220 [0.2]
-     1063 GETIMPORT                        R101 K223 [Enum.EasingStyle.Linear]
-     1065 CALL                             R99 2 1
-     1066 GETTABLEKS                       R100 R20 K224 ["CamSpeed"]
-     1068 GETTABLEKS                       R101 R100 K225 ["UIStroke"]
-     1070 GETTABLEKS                       R102 R100 K226 ["Slider"]
-     1072 JUMPIFNOT                        R41 ; [+2]
-     1073 LOADN                            R103 55
-     1074 JUMP                             ; [+1]
-     1075 LOADN                            R103 96
-     1076 MOVE                             R106 R100
-     1077 MOVE                             R107 R99
-     1078 DUPTABLE                         R108 K228 [{["TextTransparency"] = 1, ["BackgroundTransparency"] = 1}]
-     1079 NAMECALL                         R104 R8 K229 ["Create"]
-     1081 CALL                             R104 4 1
-     1082 MOVE                             R107 R102
-     1083 MOVE                             R108 R99
-     1084 DUPTABLE                         R109 K230 [{["BackgroundTransparency"] = 1}]
-     1085 NAMECALL                         R105 R8 K229 ["Create"]
-     1087 CALL                             R105 4 1
-     1088 LOADNIL                          R106
-     1089 JUMPIFNOT                        R41 ; [+57]
-     1090 GETIMPORT                        R107 K188 [UDim2.fromOffset]
-     1092 MOVE                             R108 R103
-     1093 GETTABLEKS                       R109 R46 K41 ["ControlHeight"]
-     1095 CALL                             R107 2 1
-     1096 SETTABLEKS                       R107 R100 K189 ["Size"]
-     1098 GETTABLEKS                       R107 R46 K48 ["TitleFont"]
-     1100 SETTABLEKS                       R107 R100 K195 ["FontFace"]
-     1102 GETTABLEKS                       R107 R46 K50 ["TextSize"]
-     1104 SETTABLEKS                       R107 R100 K50 ["TextSize"]
-     1106 GETIMPORT                        R107 K232 [Enum.TextXAlignment.Left]
-     1108 SETTABLEKS                       R107 R100 K231 ["TextXAlignment"]
-     1110 MOVE                             R107 R61
-     1111 MOVE                             R108 R100
-     1112 LOADN                            R109 0
-     1113 LOADN                            R110 0
-     1114 GETTABLEKS                       R111 R46 K40 ["Size_200"]
-     1116 GETTABLEKS                       R112 R46 K40 ["Size_200"]
-     1118 CALL                             R107 5 0
-     1119 GETTABLEKS                       R107 R100 K190 ["UICorner"]
-     1121 GETTABLEKS                       R108 R46 K45 ["RadiusCircle"]
-     1123 SETTABLEKS                       R108 R107 K191 ["CornerRadius"]
-     1125 LOADB                            R107 0
-     1126 SETTABLEKS                       R107 R102 K233 ["Visible"]
-     1128 DUPCLOSURE                       R107 K234 [PROTO_66]
-     1129 CAPTURE                          VAL R100
-     1130 CAPTURE                          VAL R50
-     1131 FASTCALL2                        TABLE_INSERT R52 R107 ; [+5]
-     1133 MOVE                             R109 R52
-     1134 MOVE                             R110 R107
-     1135 GETIMPORT                        R108 K208 [table.insert]
-     1137 CALL                             R108 2 0
-     1138 GETTABLEKS                       R108 R50 K100 ["Control"]
-     1140 SETTABLEKS                       R108 R100 K235 ["BackgroundColor3"]
-     1142 GETTABLEKS                       R108 R50 K105 ["ControlContentDefault"]
-     1144 SETTABLEKS                       R108 R100 K196 ["TextColor3"]
-     1146 JUMP                             ; [+33]
-     1147 GETIMPORT                        R107 K188 [UDim2.fromOffset]
-     1149 LOADN                            R108 96
-     1150 LOADN                            R109 22
-     1151 CALL                             R107 2 1
-     1152 SETTABLEKS                       R107 R100 K189 ["Size"]
-     1154 GETIMPORT                        R107 K93 [Color3.new]
-     1156 LOADN                            R108 1
-     1157 LOADN                            R109 1
-     1158 LOADN                            R110 1
-     1159 CALL                             R107 3 1
-     1160 SETTABLEKS                       R107 R100 K235 ["BackgroundColor3"]
-     1162 GETIMPORT                        R107 K93 [Color3.new]
-     1164 LOADN                            R108 1
-     1165 LOADN                            R109 1
-     1166 LOADN                            R110 1
-     1167 CALL                             R107 3 1
-     1168 SETTABLEKS                       R107 R102 K235 ["BackgroundColor3"]
-     1170 GETTABLEKS                       R108 R100 K186 ["Position"]
-     1172 GETIMPORT                        R109 K188 [UDim2.fromOffset]
-     1174 LOADN                            R110 13
-     1175 LOADN                            R111 3
+      680 CAPTURE                          REF R36
+      681 CAPTURE                          REF R35
+      682 CAPTURE                          REF R38
+      683 CAPTURE                          REF R34
+      684 CAPTURE                          VAL R87
+      685 NEWCLOSURE                       R92 P34
+      686 CAPTURE                          REF R24
+      687 CAPTURE                          REF R15
+      688 CAPTURE                          REF R22
+      689 CAPTURE                          REF R19
+      690 CAPTURE                          REF R23
+      691 CAPTURE                          REF R25
+      692 CAPTURE                          REF R28
+      693 CAPTURE                          REF R26
+      694 CAPTURE                          REF R29
+      695 CAPTURE                          REF R27
+      696 CAPTURE                          REF R30
+      697 NEWCLOSURE                       R93 P35
+      698 CAPTURE                          REF R34
+      699 CAPTURE                          REF R36
+      700 CAPTURE                          REF R37
+      701 CAPTURE                          REF R35
+      702 CAPTURE                          VAL R42
+      703 CAPTURE                          REF R38
+      704 CAPTURE                          REF R19
+      705 CAPTURE                          REF R15
+      706 CAPTURE                          REF R22
+      707 CAPTURE                          REF R24
+      708 CAPTURE                          REF R23
+      709 CAPTURE                          REF R25
+      710 CAPTURE                          REF R28
+      711 CAPTURE                          REF R26
+      712 CAPTURE                          REF R29
+      713 CAPTURE                          REF R27
+      714 CAPTURE                          REF R30
+      715 CAPTURE                          VAL R82
+      716 NEWCLOSURE                       R94 P36
+      717 CAPTURE                          REF R20
+      718 CAPTURE                          VAL R11
+      719 CAPTURE                          VAL R4
+      720 CAPTURE                          VAL R93
+      721 CAPTURE                          VAL R0
+      722 CAPTURE                          VAL R86
+      723 CAPTURE                          VAL R13
+      724 NEWCLOSURE                       R95 P37
+      725 CAPTURE                          REF R14
+      726 CAPTURE                          VAL R94
+      727 NEWCLOSURE                       R96 P38
+      728 CAPTURE                          REF R15
+      729 CAPTURE                          VAL R76
+      730 CAPTURE                          VAL R79
+      731 CAPTURE                          VAL R39
+      732 CAPTURE                          REF R37
+      733 CAPTURE                          REF R36
+      734 CAPTURE                          REF R35
+      735 CAPTURE                          REF R38
+      736 CAPTURE                          REF R34
+      737 CAPTURE                          VAL R91
+      738 NAMECALL                         R97 R0 K151 ["IsEdit"]
+      740 CALL                             R97 1 1
+      741 JUMPIF                           R97 ; [+9]
+      742 NAMECALL                         R97 R0 K152 ["IsServer"]
+      744 CALL                             R97 1 1
+      745 JUMPIF                           R97 ; [+5]
+      746 LOADB                            R97 0
+      747 SETTABLEKS                       R97 R13 K153 ["Enabled"]
+      749 CLOSEUPVALS                      R14
+      750 RETURN                           R0 0
+      751 MOVE                             R97 R74
+      752 CALL                             R97 0 0
+      753 MOVE                             R97 R94
+      754 MOVE                             R98 R14
+      755 CALL                             R97 1 0
+      756 GETTABLEKS                       R97 R13 K154 ["Click"]
+      758 MOVE                             R99 R95
+      759 NAMECALL                         R97 R97 K155 ["connect"]
+      761 CALL                             R97 2 0
+      762 GETTABLEKS                       R97 R33 K156 ["MouseMoved"]
+      764 MOVE                             R99 R81
+      765 NAMECALL                         R97 R97 K155 ["connect"]
+      767 CALL                             R97 2 0
+      768 GETTABLEKS                       R97 R33 K157 ["MouseEnter"]
+      770 MOVE                             R99 R83
+      771 NAMECALL                         R97 R97 K155 ["connect"]
+      773 CALL                             R97 2 0
+      774 GETTABLEKS                       R97 R33 K158 ["MouseLeave"]
+      776 MOVE                             R99 R84
+      777 NAMECALL                         R97 R97 K155 ["connect"]
+      779 CALL                             R97 2 0
+      780 GETTABLEKS                       R97 R33 K159 ["MouseButton1Down"]
+      782 MOVE                             R99 R89
+      783 NAMECALL                         R97 R97 K155 ["connect"]
+      785 CALL                             R97 2 0
+      786 GETTABLEKS                       R97 R33 K160 ["MouseButton1Up"]
+      788 MOVE                             R99 R91
+      789 NAMECALL                         R97 R97 K155 ["connect"]
+      791 CALL                             R97 2 0
+      792 GETTABLEKS                       R97 R5 K161 ["InputChanged"]
+      794 MOVE                             R99 R85
+      795 NAMECALL                         R97 R97 K155 ["connect"]
+      797 CALL                             R97 2 0
+      798 GETTABLEKS                       R97 R5 K162 ["InputEnded"]
+      800 MOVE                             R99 R88
+      801 NAMECALL                         R97 R97 K155 ["connect"]
+      803 CALL                             R97 2 0
+      804 MOVE                             R97 R96
+      805 LOADK                            R100 K163 ["RightArrow"]
+      806 NAMECALL                         R98 R31 K164 ["WaitForChild"]
+      808 CALL                             R98 2 1
+      809 GETIMPORT                        R99 K166 [Vector2.new]
+      811 LOADN                            R100 1
+      812 LOADN                            R101 0
+      813 CALL                             R99 2 -1
+      814 CALL                             R97 -1 0
+      815 MOVE                             R97 R96
+      816 LOADK                            R100 K167 ["LeftArrow"]
+      817 NAMECALL                         R98 R31 K164 ["WaitForChild"]
+      819 CALL                             R98 2 1
+      820 GETIMPORT                        R99 K166 [Vector2.new]
+      822 LOADN                            R100 -1
+      823 LOADN                            R101 0
+      824 CALL                             R99 2 -1
+      825 CALL                             R97 -1 0
+      826 MOVE                             R97 R96
+      827 LOADK                            R100 K168 ["UpArrow"]
+      828 NAMECALL                         R98 R31 K164 ["WaitForChild"]
+      830 CALL                             R98 2 1
+      831 GETIMPORT                        R99 K166 [Vector2.new]
+      833 LOADN                            R100 0
+      834 LOADN                            R101 1
+      835 CALL                             R99 2 -1
+      836 CALL                             R97 -1 0
+      837 MOVE                             R97 R96
+      838 LOADK                            R100 K169 ["DownArrow"]
+      839 NAMECALL                         R98 R31 K164 ["WaitForChild"]
+      841 CALL                             R98 2 1
+      842 GETIMPORT                        R99 K166 [Vector2.new]
+      844 LOADN                            R100 0
+      845 LOADN                            R101 -1
+      846 CALL                             R99 2 -1
+      847 CALL                             R97 -1 0
+      848 DUPCLOSURE                       R97 K170 [PROTO_56]
+      849 DUPCLOSURE                       R98 K171 [PROTO_57]
+      850 DUPTABLE                         R99 K175 [{["fade"] = 1, ["apply"]}]
+      851 DUPCLOSURE                       R100 K176 [PROTO_58]
+      852 SETTABLEKS                       R100 R99 K174 ["apply"]
+      854 AND                              R100 R42 R44
+      855 JUMPIFNOT                        R100 ; [+218]
+      856 GETTABLEKS                       R102 R31 K177 ["ZIndex"]
+      858 ADDK                             R101 R102 K173 [1]
+      859 GETIMPORT                        R102 K179 [Instance.new]
+      861 LOADK                            R103 K180 ["TextButton"]
+      862 CALL                             R102 1 1
+      863 MOVE                             R100 R102
+      864 LOADK                            R102 K181 ["OrthographicButton"]
+      865 SETTABLEKS                       R102 R100 K182 ["Name"]
+      867 LOADK                            R102 K31 [""]
+      868 SETTABLEKS                       R102 R100 K183 ["Text"]
+      870 LOADB                            R102 0
+      871 SETTABLEKS                       R102 R100 K184 ["AutoButtonColor"]
+      873 LOADN                            R102 0
+      874 SETTABLEKS                       R102 R100 K185 ["BorderSizePixel"]
+      876 LOADN                            R102 1
+      877 SETTABLEKS                       R102 R100 K186 ["BackgroundTransparency"]
+      879 SETTABLEKS                       R101 R100 K177 ["ZIndex"]
+      881 GETIMPORT                        R101 K166 [Vector2.new]
+      883 LOADK                            R102 K71 [0.5]
+      884 LOADN                            R103 1
+      885 CALL                             R101 2 1
+      886 SETTABLEKS                       R101 R100 K187 ["AnchorPoint"]
+      888 GETIMPORT                        R101 K189 [UDim2.new]
+      890 LOADK                            R102 K71 [0.5]
+      891 LOADN                            R103 0
+      892 LOADN                            R104 0
+      893 LOADN                            R105 16
+      894 CALL                             R101 4 1
+      895 SETTABLEKS                       R101 R100 K190 ["Position"]
+      897 GETIMPORT                        R101 K192 [UDim2.fromOffset]
+      899 GETTABLEKS                       R102 R48 K45 ["ControlHeight"]
+      901 GETTABLEKS                       R103 R48 K45 ["ControlHeight"]
+      903 CALL                             R101 2 1
+      904 SETTABLEKS                       R101 R100 K193 ["Size"]
+      906 GETTABLEKS                       R101 R48 K49 ["RadiusCircle"]
+      908 GETIMPORT                        R102 K179 [Instance.new]
+      910 LOADK                            R103 K194 ["UICorner"]
+      911 CALL                             R102 1 1
+      912 SETTABLEKS                       R101 R102 K195 ["CornerRadius"]
+      914 SETTABLEKS                       R100 R102 K196 ["Parent"]
+      916 GETTABLEKS                       R103 R100 K177 ["ZIndex"]
+      918 ADDK                             R102 R103 K173 [1]
+      919 GETIMPORT                        R103 K179 [Instance.new]
+      921 LOADK                            R104 K197 ["TextLabel"]
+      922 CALL                             R103 1 1
+      923 MOVE                             R101 R103
+      924 LOADK                            R103 K198 ["Icon"]
+      925 SETTABLEKS                       R103 R101 K182 ["Name"]
+      927 LOADN                            R103 1
+      928 SETTABLEKS                       R103 R101 K186 ["BackgroundTransparency"]
+      930 GETIMPORT                        R103 K192 [UDim2.fromOffset]
+      932 GETTABLEKS                       R104 R48 K46 ["IconSize"]
+      934 GETTABLEKS                       R105 R48 K46 ["IconSize"]
+      936 CALL                             R103 2 1
+      937 SETTABLEKS                       R103 R101 K193 ["Size"]
+      939 SETTABLEKS                       R56 R101 K199 ["FontFace"]
+      941 GETTABLEKS                       R103 R48 K46 ["IconSize"]
+      943 SETTABLEKS                       R103 R101 K54 ["TextSize"]
+      945 GETTABLEKS                       R103 R52 K85 ["ContentEmphasis"]
+      947 SETTABLEKS                       R103 R101 K200 ["TextColor3"]
+      949 LOADK                            R103 K201 ["grid"]
+      950 SETTABLEKS                       R103 R101 K183 ["Text"]
+      952 SETTABLEKS                       R102 R101 K177 ["ZIndex"]
+      954 SETTABLEKS                       R100 R101 K196 ["Parent"]
+      956 GETIMPORT                        R102 K166 [Vector2.new]
+      958 LOADK                            R103 K71 [0.5]
+      959 LOADK                            R104 K71 [0.5]
+      960 CALL                             R102 2 1
+      961 SETTABLEKS                       R102 R101 K187 ["AnchorPoint"]
+      963 GETIMPORT                        R102 K203 [UDim2.fromScale]
+      965 LOADK                            R103 K71 [0.5]
+      966 LOADK                            R104 K71 [0.5]
+      967 CALL                             R102 2 1
+      968 SETTABLEKS                       R102 R101 K190 ["Position"]
+      970 SETTABLEKS                       R21 R100 K196 ["Parent"]
+      972 LOADB                            R102 0
+      973 SETTABLEKS                       R102 R21 K204 ["ClipsDescendants"]
+      975 LOADB                            R102 0
+      976 LOADNIL                          R103
+      977 LOADNIL                          R104
+      978 NEWCLOSURE                       R105 P42
+      979 CAPTURE                          VAL R99
+      980 CAPTURE                          REF R103
+      981 CAPTURE                          VAL R100
+      982 CAPTURE                          VAL R52
+      983 CAPTURE                          REF R102
+      984 CAPTURE                          VAL R101
+      985 SETTABLEKS                       R105 R99 K174 ["apply"]
+      987 NEWCLOSURE                       R106 P43
+      988 CAPTURE                          REF R104
+      989 CAPTURE                          REF R103
+      990 CAPTURE                          VAL R105
+      991 GETIMPORT                        R107 K1 [game]
+      993 GETTABLEKS                       R107 R107 K205 ["Workspace"]
+      995 LOADK                            R109 K206 ["CurrentCamera"]
+      996 NAMECALL                         R107 R107 K207 ["GetPropertyChangedSignal"]
+      998 CALL                             R107 2 1
+      999 MOVE                             R109 R106
+     1000 NAMECALL                         R107 R107 K116 ["Connect"]
+     1002 CALL                             R107 2 0
+     1003 JUMPIFNOT                        R104 ; [+4]
+     1004 NAMECALL                         R107 R104 K208 ["Disconnect"]
+     1006 CALL                             R107 1 0
+     1007 LOADNIL                          R104
+     1008 GETIMPORT                        R107 K1 [game]
+     1010 GETTABLEKS                       R107 R107 K205 ["Workspace"]
+     1012 GETTABLEKS                       R103 R107 K206 ["CurrentCamera"]
+     1014 JUMPIFNOT                        R103 ; [+9]
+     1015 LOADK                            R109 K209 ["ProjectionType"]
+     1016 NAMECALL                         R107 R103 K207 ["GetPropertyChangedSignal"]
+     1018 CALL                             R107 2 1
+     1019 MOVE                             R109 R105
+     1020 NAMECALL                         R107 R107 K116 ["Connect"]
+     1022 CALL                             R107 2 1
+     1023 MOVE                             R104 R107
+     1024 MOVE                             R107 R105
+     1025 CALL                             R107 0 0
+     1026 FASTCALL2                        TABLE_INSERT R54 R105 ; [+5]
+     1028 MOVE                             R108 R54
+     1029 MOVE                             R109 R105
+     1030 GETIMPORT                        R107 K212 [table.insert]
+     1032 CALL                             R107 2 0
+     1033 MOVE                             R107 R105
+     1034 CALL                             R107 0 0
+     1035 GETTABLEKS                       R107 R100 K213 ["Activated"]
+     1037 DUPCLOSURE                       R109 K214 [PROTO_62]
+     1038 CAPTURE                          VAL R97
+     1039 CAPTURE                          VAL R98
+     1040 NAMECALL                         R107 R107 K116 ["Connect"]
+     1042 CALL                             R107 2 0
+     1043 GETTABLEKS                       R107 R100 K157 ["MouseEnter"]
+     1045 NEWCLOSURE                       R109 P45
+     1046 CAPTURE                          REF R102
+     1047 CAPTURE                          VAL R105
+     1048 NAMECALL                         R107 R107 K116 ["Connect"]
+     1050 CALL                             R107 2 0
+     1051 GETTABLEKS                       R107 R9 K215 ["MouseLeaveStudioViewport"]
+     1053 NEWCLOSURE                       R109 P46
+     1054 CAPTURE                          REF R102
+     1055 CAPTURE                          REF R68
+     1056 CAPTURE                          VAL R105
+     1057 NAMECALL                         R107 R107 K116 ["Connect"]
+     1059 CALL                             R107 2 0
+     1060 GETTABLEKS                       R107 R100 K158 ["MouseLeave"]
+     1062 NEWCLOSURE                       R109 P47
+     1063 CAPTURE                          REF R102
+     1064 CAPTURE                          VAL R105
+     1065 NAMECALL                         R107 R107 K116 ["Connect"]
+     1067 CALL                             R107 2 0
+     1068 MOVE                             R107 R70
+     1069 MOVE                             R108 R100
+     1070 DUPTABLE                         R109 K220 [{["title"] = "Studio.ViewSelector2.Orthographic.Title", ["body"] = "Studio.ViewSelector2.Orthographic.Body"}]
+     1071 LOADK                            R110 K121 ["Top"]
+     1072 CALL                             R107 3 0
+     1073 CLOSEUPVALS                      R102
+     1074 GETIMPORT                        R100 K1 [game]
+     1076 LOADK                            R102 K22 ["NewCameraControls"]
+     1077 NAMECALL                         R100 R100 K10 ["GetEngineFeature"]
+     1079 CALL                             R100 2 1
+     1080 JUMPIFNOT                        R100 ; [+1154]
+     1081 JUMPIFNOT                        R42 ; [+2]
+     1082 LOADN                            R100 40
+     1083 JUMP                             ; [+1]
+     1084 LOADN                            R100 20
+     1085 GETIMPORT                        R101 K222 [TweenInfo.new]
+     1087 LOADK                            R102 K223 [0.2]
+     1088 GETIMPORT                        R103 K226 [Enum.EasingStyle.Linear]
+     1090 CALL                             R101 2 1
+     1091 GETTABLEKS                       R102 R21 K227 ["CamSpeed"]
+     1093 GETTABLEKS                       R103 R102 K228 ["UIStroke"]
+     1095 GETTABLEKS                       R104 R102 K229 ["Slider"]
+     1097 JUMPIFNOT                        R42 ; [+2]
+     1098 LOADN                            R105 55
+     1099 JUMP                             ; [+1]
+     1100 LOADN                            R105 96
+     1101 MOVE                             R108 R102
+     1102 MOVE                             R109 R101
+     1103 DUPTABLE                         R110 K231 [{["TextTransparency"] = 1, ["BackgroundTransparency"] = 1}]
+     1104 NAMECALL                         R106 R8 K232 ["Create"]
+     1106 CALL                             R106 4 1
+     1107 MOVE                             R109 R104
+     1108 MOVE                             R110 R101
+     1109 DUPTABLE                         R111 K233 [{["BackgroundTransparency"] = 1}]
+     1110 NAMECALL                         R107 R8 K232 ["Create"]
+     1112 CALL                             R107 4 1
+     1113 LOADNIL                          R108
+     1114 JUMPIFNOT                        R42 ; [+57]
+     1115 GETIMPORT                        R109 K192 [UDim2.fromOffset]
+     1117 MOVE                             R110 R105
+     1118 GETTABLEKS                       R111 R48 K45 ["ControlHeight"]
+     1120 CALL                             R109 2 1
+     1121 SETTABLEKS                       R109 R102 K193 ["Size"]
+     1123 GETTABLEKS                       R109 R48 K52 ["TitleFont"]
+     1125 SETTABLEKS                       R109 R102 K199 ["FontFace"]
+     1127 GETTABLEKS                       R109 R48 K54 ["TextSize"]
+     1129 SETTABLEKS                       R109 R102 K54 ["TextSize"]
+     1131 GETIMPORT                        R109 K235 [Enum.TextXAlignment.Left]
+     1133 SETTABLEKS                       R109 R102 K234 ["TextXAlignment"]
+     1135 MOVE                             R109 R63
+     1136 MOVE                             R110 R102
+     1137 LOADN                            R111 0
+     1138 LOADN                            R112 0
+     1139 GETTABLEKS                       R113 R48 K44 ["Size_200"]
+     1141 GETTABLEKS                       R114 R48 K44 ["Size_200"]
+     1143 CALL                             R109 5 0
+     1144 GETTABLEKS                       R109 R102 K194 ["UICorner"]
+     1146 GETTABLEKS                       R110 R48 K49 ["RadiusCircle"]
+     1148 SETTABLEKS                       R110 R109 K195 ["CornerRadius"]
+     1150 LOADB                            R109 0
+     1151 SETTABLEKS                       R109 R104 K236 ["Visible"]
+     1153 DUPCLOSURE                       R109 K237 [PROTO_66]
+     1154 CAPTURE                          VAL R102
+     1155 CAPTURE                          VAL R52
+     1156 FASTCALL2                        TABLE_INSERT R54 R109 ; [+5]
+     1158 MOVE                             R111 R54
+     1159 MOVE                             R112 R109
+     1160 GETIMPORT                        R110 K212 [table.insert]
+     1162 CALL                             R110 2 0
+     1163 GETTABLEKS                       R110 R52 K104 ["Control"]
+     1165 SETTABLEKS                       R110 R102 K238 ["BackgroundColor3"]
+     1167 GETTABLEKS                       R110 R52 K109 ["ControlContentDefault"]
+     1169 SETTABLEKS                       R110 R102 K200 ["TextColor3"]
+     1171 JUMP                             ; [+33]
+     1172 GETIMPORT                        R109 K192 [UDim2.fromOffset]
+     1174 LOADN                            R110 96
+     1175 LOADN                            R111 22
      1176 CALL                             R109 2 1
-     1177 ADD                              R107 R108 R109
-     1178 SETTABLEKS                       R107 R100 K186 ["Position"]
-     1180 GETIMPORT                        R107 K1 [game]
-     1182 LOADK                            R109 K236 ["StudioCameraService"]
-     1183 NAMECALL                         R107 R107 K3 ["GetService"]
-     1185 CALL                             R107 2 1
-     1186 LOADB                            R108 0
-     1187 SETTABLEKS                       R108 R100 K200 ["ClipsDescendants"]
-     1189 LOADNIL                          R108
-     1190 DUPTABLE                         R109 K246 [{["mouseOverViewSelector"] = False, ["mouseOverSlider"] = False, ["isDraggingSlider"] = False, ["hoveredNavButtons"], ["mouseOverNavModel"] = False, ["menuOpen"] = False, ["editingSpeed"] = False, ["approaching"] = False}]
-     1191 NEWTABLE                         R110 0 0
-     1193 SETTABLEKS                       R110 R109 K241 ["hoveredNavButtons"]
-     1195 LOADNIL                          R110
-     1196 LOADNIL                          R111
-     1197 JUMPIFNOT                        R41 ; [+500]
-     1198 GETTABLEKS                       R112 R46 K41 ["ControlHeight"]
-     1200 GETIMPORT                        R113 K175 [Instance.new]
-     1202 LOADK                            R114 K247 ["Frame"]
-     1203 CALL                             R113 1 1
-     1204 LOADK                            R114 K248 ["NavRow"]
-     1205 SETTABLEKS                       R114 R113 K178 ["Name"]
-     1207 LOADN                            R114 1
-     1208 SETTABLEKS                       R114 R113 K182 ["BackgroundTransparency"]
-     1210 GETIMPORT                        R114 K162 [Vector2.new]
-     1212 LOADK                            R115 K67 [0.5]
-     1213 LOADN                            R116 0
-     1214 CALL                             R114 2 1
-     1215 SETTABLEKS                       R114 R113 K183 ["AnchorPoint"]
-     1217 GETIMPORT                        R114 K185 [UDim2.new]
-     1219 LOADK                            R115 K67 [0.5]
-     1220 LOADN                            R116 0
-     1221 LOADN                            R117 0
-     1222 GETTABLEKS                       R119 R100 K186 ["Position"]
-     1224 GETTABLEKS                       R119 R119 K250 ["Y"]
-     1226 GETTABLEKS                       R119 R119 K251 ["Offset"]
-     1228 ADDK                             R118 R119 K249 [3]
-     1229 CALL                             R114 4 1
-     1230 SETTABLEKS                       R114 R113 K186 ["Position"]
-     1232 GETIMPORT                        R114 K254 [Enum.AutomaticSize.X]
-     1234 SETTABLEKS                       R114 R113 K252 ["AutomaticSize"]
-     1236 GETIMPORT                        R114 K188 [UDim2.fromOffset]
-     1238 LOADN                            R115 0
-     1239 MOVE                             R116 R112
-     1240 CALL                             R114 2 1
-     1241 SETTABLEKS                       R114 R113 K189 ["Size"]
-     1243 LOADN                            R114 20
-     1244 SETTABLEKS                       R114 R113 K173 ["ZIndex"]
-     1246 GETTABLEKS                       R114 R46 K40 ["Size_200"]
-     1248 GETIMPORT                        R115 K175 [Instance.new]
-     1250 LOADK                            R116 K255 ["UIListLayout"]
-     1251 CALL                             R115 1 1
-     1252 GETIMPORT                        R116 K258 [Enum.FillDirection.Horizontal]
-     1254 SETTABLEKS                       R116 R115 K256 ["FillDirection"]
-     1256 GETIMPORT                        R116 K261 [Enum.SortOrder.LayoutOrder]
-     1258 SETTABLEKS                       R116 R115 K259 ["SortOrder"]
-     1260 GETIMPORT                        R116 K264 [Enum.VerticalAlignment.Center]
-     1262 SETTABLEKS                       R116 R115 K262 ["VerticalAlignment"]
-     1264 GETIMPORT                        R116 K66 [UDim.new]
-     1266 LOADN                            R117 0
-     1267 MOVE                             R118 R114
-     1268 CALL                             R116 2 1
-     1269 SETTABLEKS                       R116 R115 K265 ["Padding"]
-     1271 SETTABLEKS                       R113 R115 K192 ["Parent"]
-     1273 SETTABLEKS                       R20 R113 K192 ["Parent"]
-     1275 LOADB                            R114 0
-     1276 SETTABLEKS                       R114 R20 K200 ["ClipsDescendants"]
-     1278 DUPTABLE                         R114 K274 [{["name"] = "Adaptive", ["glyph"] = "frame-small-diamond", ["keys"], ["locked"] = False, ["model"] = }]
-     1279 DUPTABLE                         R115 K277 [{["title"] = "Studio.ViewSelector2.Adaptive.Title", ["body"] = "Studio.ViewSelector2.Adaptive.Body"}]
-     1280 SETTABLEKS                       R115 R114 K270 ["keys"]
-     1282 DUPTABLE                         R115 K281 [{["name"] = "FirstPerson", ["glyph"] = "ps-dpad-up", ["keys"], ["locked"] = True, ["model"]}]
-     1283 DUPTABLE                         R116 K284 [{["title"] = "Studio.ViewSelector2.FirstPerson.Title", ["body"] = "Studio.ViewSelector2.FirstPerson.Body"}]
-     1284 SETTABLEKS                       R116 R115 K270 ["keys"]
-     1286 GETIMPORT                        R116 K287 [Enum.CameraNavigationModel.Roblox]
-     1288 SETTABLEKS                       R116 R115 K272 ["model"]
-     1290 DUPTABLE                         R116 K290 [{["name"] = "Orbit", ["glyph"] = "arrow-spin-clockwise-dashed-dot", ["keys"], ["locked"] = True, ["model"]}]
-     1291 DUPTABLE                         R117 K293 [{["title"] = "Studio.ViewSelector2.Orbit.Title", ["body"] = "Studio.ViewSelector2.Orbit.Body"}]
-     1292 SETTABLEKS                       R117 R116 K270 ["keys"]
-     1294 GETIMPORT                        R117 K295 [Enum.CameraNavigationModel.IndustryCompatible]
-     1296 SETTABLEKS                       R117 R116 K272 ["model"]
-     1298 NEWTABLE                         R117 0 3
-     1300 MOVE                             R118 R114
-     1301 MOVE                             R119 R115
-     1302 MOVE                             R120 R116
-     1303 SETLIST                          R117 R118 3 [1]
-     1305 DUPCLOSURE                       R118 K296 [PROTO_67]
-     1306 CAPTURE                          VAL R10
-     1307 CAPTURE                          VAL R114
-     1308 CAPTURE                          VAL R115
-     1309 CAPTURE                          VAL R116
-     1310 GETIMPORT                        R119 K175 [Instance.new]
-     1312 LOADK                            R120 K176 ["TextButton"]
-     1313 CALL                             R119 1 1
-     1314 LOADK                            R120 K297 ["CameraMode"]
-     1315 SETTABLEKS                       R120 R119 K178 ["Name"]
-     1317 LOADK                            R120 K27 [""]
-     1318 SETTABLEKS                       R120 R119 K179 ["Text"]
-     1320 LOADB                            R120 0
-     1321 SETTABLEKS                       R120 R119 K180 ["AutoButtonColor"]
-     1323 LOADN                            R120 0
-     1324 SETTABLEKS                       R120 R119 K181 ["BorderSizePixel"]
-     1326 LOADN                            R120 1
-     1327 SETTABLEKS                       R120 R119 K182 ["BackgroundTransparency"]
-     1329 LOADN                            R120 20
-     1330 SETTABLEKS                       R120 R119 K173 ["ZIndex"]
-     1332 LOADN                            R120 1
-     1333 SETTABLEKS                       R120 R119 K260 ["LayoutOrder"]
-     1335 GETIMPORT                        R120 K254 [Enum.AutomaticSize.X]
-     1337 SETTABLEKS                       R120 R119 K252 ["AutomaticSize"]
-     1339 GETIMPORT                        R120 K188 [UDim2.fromOffset]
-     1341 LOADN                            R121 0
-     1342 MOVE                             R122 R112
-     1343 CALL                             R120 2 1
-     1344 SETTABLEKS                       R120 R119 K189 ["Size"]
-     1346 GETTABLEKS                       R120 R46 K45 ["RadiusCircle"]
-     1348 GETIMPORT                        R121 K175 [Instance.new]
-     1350 LOADK                            R122 K190 ["UICorner"]
-     1351 CALL                             R121 1 1
-     1352 SETTABLEKS                       R120 R121 K191 ["CornerRadius"]
-     1354 SETTABLEKS                       R119 R121 K192 ["Parent"]
-     1356 MOVE                             R120 R61
-     1357 MOVE                             R121 R119
-     1358 LOADN                            R122 0
-     1359 LOADN                            R123 0
-     1360 GETTABLEKS                       R124 R46 K40 ["Size_200"]
-     1362 GETTABLEKS                       R125 R46 K39 ["Size_150"]
-     1364 CALL                             R120 5 0
-     1365 GETTABLEKS                       R120 R46 K38 ["Size_100"]
-     1367 GETIMPORT                        R121 K175 [Instance.new]
-     1369 LOADK                            R122 K255 ["UIListLayout"]
-     1370 CALL                             R121 1 1
-     1371 GETIMPORT                        R122 K258 [Enum.FillDirection.Horizontal]
-     1373 SETTABLEKS                       R122 R121 K256 ["FillDirection"]
-     1375 GETIMPORT                        R122 K261 [Enum.SortOrder.LayoutOrder]
-     1377 SETTABLEKS                       R122 R121 K259 ["SortOrder"]
-     1379 GETIMPORT                        R122 K264 [Enum.VerticalAlignment.Center]
-     1381 SETTABLEKS                       R122 R121 K262 ["VerticalAlignment"]
-     1383 GETIMPORT                        R122 K66 [UDim.new]
-     1385 LOADN                            R123 0
-     1386 MOVE                             R124 R120
-     1387 CALL                             R122 2 1
-     1388 SETTABLEKS                       R122 R121 K265 ["Padding"]
-     1390 SETTABLEKS                       R119 R121 K192 ["Parent"]
-     1392 GETIMPORT                        R120 K175 [Instance.new]
-     1394 LOADK                            R121 K193 ["TextLabel"]
-     1395 CALL                             R120 1 1
-     1396 LOADK                            R121 K194 ["Icon"]
-     1397 SETTABLEKS                       R121 R120 K178 ["Name"]
-     1399 LOADN                            R121 1
-     1400 SETTABLEKS                       R121 R120 K182 ["BackgroundTransparency"]
-     1402 GETIMPORT                        R121 K188 [UDim2.fromOffset]
-     1404 GETTABLEKS                       R122 R46 K42 ["IconSize"]
-     1406 GETTABLEKS                       R123 R46 K42 ["IconSize"]
-     1408 CALL                             R121 2 1
-     1409 SETTABLEKS                       R121 R120 K189 ["Size"]
-     1411 SETTABLEKS                       R54 R120 K195 ["FontFace"]
-     1413 GETTABLEKS                       R121 R46 K42 ["IconSize"]
-     1415 SETTABLEKS                       R121 R120 K50 ["TextSize"]
-     1417 GETTABLEKS                       R121 R50 K81 ["ContentEmphasis"]
-     1419 SETTABLEKS                       R121 R120 K196 ["TextColor3"]
-     1421 LOADK                            R121 K27 [""]
-     1422 SETTABLEKS                       R121 R120 K179 ["Text"]
-     1424 LOADN                            R121 21
-     1425 SETTABLEKS                       R121 R120 K173 ["ZIndex"]
-     1427 SETTABLEKS                       R119 R120 K192 ["Parent"]
-     1429 LOADN                            R121 1
-     1430 SETTABLEKS                       R121 R120 K260 ["LayoutOrder"]
-     1432 GETIMPORT                        R121 K175 [Instance.new]
-     1434 LOADK                            R122 K193 ["TextLabel"]
-     1435 CALL                             R121 1 1
-     1436 LOADK                            R122 K194 ["Icon"]
-     1437 SETTABLEKS                       R122 R121 K178 ["Name"]
-     1439 LOADN                            R122 1
-     1440 SETTABLEKS                       R122 R121 K182 ["BackgroundTransparency"]
-     1442 GETIMPORT                        R122 K188 [UDim2.fromOffset]
-     1444 GETTABLEKS                       R123 R46 K42 ["IconSize"]
-     1446 GETTABLEKS                       R124 R46 K42 ["IconSize"]
-     1448 CALL                             R122 2 1
-     1449 SETTABLEKS                       R122 R121 K189 ["Size"]
-     1451 SETTABLEKS                       R54 R121 K195 ["FontFace"]
-     1453 GETTABLEKS                       R122 R46 K42 ["IconSize"]
-     1455 SETTABLEKS                       R122 R121 K50 ["TextSize"]
-     1457 GETTABLEKS                       R122 R50 K81 ["ContentEmphasis"]
-     1459 SETTABLEKS                       R122 R121 K196 ["TextColor3"]
-     1461 LOADK                            R122 K298 ["chevron-small-down"]
-     1462 SETTABLEKS                       R122 R121 K179 ["Text"]
-     1464 LOADN                            R122 21
-     1465 SETTABLEKS                       R122 R121 K173 ["ZIndex"]
-     1467 SETTABLEKS                       R119 R121 K192 ["Parent"]
-     1469 LOADN                            R122 2
-     1470 SETTABLEKS                       R122 R121 K260 ["LayoutOrder"]
-     1472 SETTABLEKS                       R113 R119 K192 ["Parent"]
-     1474 GETIMPORT                        R122 K300 [Vector2.zero]
-     1476 SETTABLEKS                       R122 R100 K183 ["AnchorPoint"]
-     1478 LOADN                            R122 2
-     1479 SETTABLEKS                       R122 R100 K260 ["LayoutOrder"]
-     1481 SETTABLEKS                       R113 R100 K192 ["Parent"]
-     1483 LOADK                            R124 K177 ["OrthographicButton"]
-     1484 NAMECALL                         R122 R20 K301 ["FindFirstChild"]
-     1486 CALL                             R122 2 1
-     1487 JUMPIFNOT                        R122 ; [+12]
-     1488 GETIMPORT                        R123 K300 [Vector2.zero]
-     1490 SETTABLEKS                       R123 R122 K183 ["AnchorPoint"]
-     1492 LOADN                            R123 3
-     1493 SETTABLEKS                       R123 R122 K260 ["LayoutOrder"]
-     1495 SETTABLEKS                       R113 R122 K192 ["Parent"]
-     1497 LOADN                            R123 0
-     1498 SETTABLEKS                       R123 R55 K117 ["Top"]
-     1500 GETIMPORT                        R123 K175 [Instance.new]
-     1502 LOADK                            R124 K302 ["NumberValue"]
-     1503 CALL                             R123 1 1
-     1504 LOADK                            R124 K303 ["Fade"]
-     1505 SETTABLEKS                       R124 R123 K178 ["Name"]
-     1507 SETTABLEKS                       R113 R123 K192 ["Parent"]
-     1509 LOADB                            R124 0
-     1510 MOVE                             R127 R123
-     1511 MOVE                             R128 R99
-     1512 DUPTABLE                         R129 K305 [{["Value"] = 0}]
-     1513 NAMECALL                         R125 R8 K229 ["Create"]
-     1515 CALL                             R125 4 1
-     1516 MOVE                             R128 R123
-     1517 MOVE                             R129 R99
-     1518 DUPTABLE                         R130 K306 [{["Value"] = 1}]
-     1519 NAMECALL                         R126 R8 K229 ["Create"]
-     1521 CALL                             R126 4 1
-     1522 NEWCLOSURE                       R127 P50
-     1523 CAPTURE                          VAL R123
-     1524 CAPTURE                          VAL R120
-     1525 CAPTURE                          VAL R10
-     1526 CAPTURE                          VAL R114
-     1527 CAPTURE                          VAL R115
-     1528 CAPTURE                          VAL R116
-     1529 CAPTURE                          VAL R119
-     1530 CAPTURE                          REF R124
-     1531 CAPTURE                          VAL R50
-     1532 CAPTURE                          VAL R109
-     1533 CAPTURE                          VAL R121
-     1534 CAPTURE                          VAL R97
-     1535 CAPTURE                          VAL R100
-     1536 GETTABLEKS                       R128 R123 K307 ["Changed"]
-     1538 MOVE                             R130 R127
-     1539 NAMECALL                         R128 R128 K112 ["Connect"]
-     1541 CALL                             R128 2 0
-     1542 GETTABLEKS                       R128 R119 K153 ["MouseEnter"]
-     1544 NEWCLOSURE                       R130 P51
-     1545 CAPTURE                          REF R124
-     1546 CAPTURE                          VAL R127
-     1547 NAMECALL                         R128 R128 K112 ["Connect"]
-     1549 CALL                             R128 2 0
-     1550 GETTABLEKS                       R128 R119 K154 ["MouseLeave"]
-     1552 NEWCLOSURE                       R130 P52
-     1553 CAPTURE                          REF R124
-     1554 CAPTURE                          VAL R127
-     1555 NAMECALL                         R128 R128 K112 ["Connect"]
-     1557 CALL                             R128 2 0
-     1558 GETTABLEKS                       R128 R9 K211 ["MouseLeaveStudioViewport"]
-     1560 NEWCLOSURE                       R130 P53
-     1561 CAPTURE                          REF R124
-     1562 CAPTURE                          VAL R127
-     1563 NAMECALL                         R128 R128 K112 ["Connect"]
-     1565 CALL                             R128 2 0
-     1566 FASTCALL2                        TABLE_INSERT R52 R127 ; [+5]
-     1568 MOVE                             R129 R52
-     1569 MOVE                             R130 R127
-     1570 GETIMPORT                        R128 K208 [table.insert]
-     1572 CALL                             R128 2 0
-     1573 MOVE                             R128 R127
-     1574 CALL                             R128 0 0
-     1575 DUPCLOSURE                       R128 K308 [PROTO_74]
-     1576 CAPTURE                          VAL R10
-     1577 CAPTURE                          VAL R95
-     1578 CAPTURE                          VAL R107
-     1579 DUPCLOSURE                       R129 K309 [PROTO_75]
-     1580 CAPTURE                          VAL R128
-     1581 CAPTURE                          VAL R10
-     1582 LOADNIL                          R130
-     1583 LOADNIL                          R131
-     1584 NEWTABLE                         R132 0 0
-     1586 NEWCLOSURE                       R133 P56
-     1587 CAPTURE                          REF R130
-     1588 CAPTURE                          VAL R132
-     1589 CAPTURE                          REF R66
-     1590 CAPTURE                          REF R131
-     1591 CAPTURE                          REF R67
-     1592 CAPTURE                          VAL R109
-     1593 CAPTURE                          VAL R127
-     1594 CAPTURE                          REF R110
-     1595 NEWCLOSURE                       R134 P57
-     1596 CAPTURE                          REF R66
-     1597 CAPTURE                          REF R67
-     1598 CAPTURE                          VAL R109
-     1599 CAPTURE                          VAL R127
-     1600 CAPTURE                          REF R110
-     1601 CAPTURE                          VAL R50
-     1602 CAPTURE                          VAL R46
-     1603 CAPTURE                          VAL R61
-     1604 CAPTURE                          VAL R10
-     1605 CAPTURE                          VAL R114
-     1606 CAPTURE                          VAL R115
-     1607 CAPTURE                          VAL R116
-     1608 CAPTURE                          VAL R117
-     1609 CAPTURE                          VAL R112
-     1610 CAPTURE                          VAL R54
-     1611 CAPTURE                          VAL R64
-     1612 CAPTURE                          VAL R59
-     1613 CAPTURE                          VAL R128
-     1614 CAPTURE                          VAL R133
-     1615 CAPTURE                          VAL R68
-     1616 CAPTURE                          VAL R119
-     1617 CAPTURE                          REF R19
-     1618 CAPTURE                          VAL R2
-     1619 CAPTURE                          REF R131
-     1620 CAPTURE                          REF R130
-     1621 CAPTURE                          VAL R132
-     1622 CAPTURE                          VAL R5
-     1623 GETTABLEKS                       R135 R119 K155 ["MouseButton1Down"]
-     1625 NEWCLOSURE                       R137 P58
-     1626 CAPTURE                          REF R130
-     1627 CAPTURE                          VAL R134
-     1628 NAMECALL                         R135 R135 K112 ["Connect"]
-     1630 CALL                             R135 2 0
-     1631 MOVE                             R135 R68
-     1632 MOVE                             R136 R119
-     1633 DUPCLOSURE                       R137 K310 [PROTO_86]
-     1634 CAPTURE                          VAL R10
-     1635 CAPTURE                          VAL R114
-     1636 CAPTURE                          VAL R115
-     1637 CAPTURE                          VAL R116
-     1638 LOADK                            R138 K118 ["Bottom"]
-     1639 CALL                             R135 3 0
-     1640 NEWCLOSURE                       R135 P60
-     1641 CAPTURE                          VAL R113
-     1642 CAPTURE                          REF R20
-     1643 CAPTURE                          VAL R46
-     1644 CAPTURE                          VAL R55
-     1645 CAPTURE                          REF R19
-     1646 CAPTURE                          VAL R84
-     1647 LOADK                            R138 K311 ["AbsoluteSize"]
-     1648 NAMECALL                         R136 R113 K203 ["GetPropertyChangedSignal"]
-     1650 CALL                             R136 2 1
-     1651 MOVE                             R138 R135
-     1652 NAMECALL                         R136 R136 K112 ["Connect"]
-     1654 CALL                             R136 2 0
-     1655 MOVE                             R136 R135
-     1656 CALL                             R136 0 0
-     1657 DUPTABLE                         R136 K318 [{"refresh", "refreshLock", "repaint", "show", "hide", "buttons"}]
-     1658 SETTABLEKS                       R127 R136 K312 ["refresh"]
-     1660 SETTABLEKS                       R127 R136 K313 ["refreshLock"]
-     1662 SETTABLEKS                       R127 R136 K314 ["repaint"]
-     1664 DUPCLOSURE                       R137 K319 [PROTO_88]
-     1665 CAPTURE                          VAL R125
-     1666 CAPTURE                          VAL R126
-     1667 CAPTURE                          VAL R123
-     1668 SETTABLEKS                       R137 R136 K315 ["show"]
-     1670 NEWCLOSURE                       R137 P62
-     1671 CAPTURE                          REF R66
-     1672 CAPTURE                          VAL R126
-     1673 CAPTURE                          VAL R123
-     1674 CAPTURE                          VAL R125
-     1675 SETTABLEKS                       R137 R136 K316 ["hide"]
-     1677 JUMPIFNOT                        R122 ; [+7]
-     1678 NEWTABLE                         R137 0 2
-     1680 MOVE                             R138 R119
-     1681 MOVE                             R139 R122
-     1682 SETLIST                          R137 R138 2 [1]
-     1684 JUMP                             ; [+5]
-     1685 NEWTABLE                         R137 0 1
-     1687 MOVE                             R138 R119
-     1688 SETLIST                          R137 R138 1 [1]
-     1690 SETTABLEKS                       R137 R136 K317 ["buttons"]
-     1692 MOVE                             R108 R136
-     1693 GETTABLEKS                       R136 R108 K312 ["refresh"]
-     1695 CALL                             R136 0 0
-     1696 CLOSEUPVALS                      R124
-     1697 JUMP                             ; [+116]
-     1698 GETIMPORT                        R112 K175 [Instance.new]
-     1700 LOADK                            R113 K320 ["ImageButton"]
-     1701 MOVE                             R114 R100
-     1702 CALL                             R112 2 1
-     1703 MOVE                             R111 R112
-     1704 LOADK                            R112 K321 ["NavModelButton"]
-     1705 SETTABLEKS                       R112 R111 K178 ["Name"]
-     1707 LOADN                            R112 0
-     1708 SETTABLEKS                       R112 R111 K182 ["BackgroundTransparency"]
-     1710 GETIMPORT                        R112 K93 [Color3.new]
-     1712 LOADN                            R113 1
-     1713 LOADN                            R114 1
-     1714 LOADN                            R115 1
-     1715 CALL                             R112 3 1
-     1716 SETTABLEKS                       R112 R111 K235 ["BackgroundColor3"]
-     1718 LOADN                            R112 0
-     1719 SETTABLEKS                       R112 R111 K181 ["BorderSizePixel"]
-     1721 GETIMPORT                        R112 K162 [Vector2.new]
-     1723 LOADN                            R113 1
-     1724 LOADN                            R114 0
-     1725 CALL                             R112 2 1
-     1726 SETTABLEKS                       R112 R111 K183 ["AnchorPoint"]
-     1728 GETIMPORT                        R112 K188 [UDim2.fromOffset]
-     1730 LOADN                            R113 -5
-     1731 LOADN                            R114 0
-     1732 CALL                             R112 2 1
-     1733 SETTABLEKS                       R112 R111 K186 ["Position"]
-     1735 GETIMPORT                        R112 K188 [UDim2.fromOffset]
-     1737 LOADN                            R113 22
-     1738 LOADN                            R114 22
-     1739 CALL                             R112 2 1
-     1740 SETTABLEKS                       R112 R111 K189 ["Size"]
-     1742 LOADN                            R112 20
-     1743 SETTABLEKS                       R112 R111 K173 ["ZIndex"]
-     1745 GETIMPORT                        R112 K324 [Enum.ScaleType.Fit]
-     1747 SETTABLEKS                       R112 R111 K322 ["ScaleType"]
-     1749 GETIMPORT                        R112 K93 [Color3.new]
-     1751 LOADN                            R113 0
-     1752 LOADN                            R114 0
-     1753 LOADN                            R115 0
-     1754 CALL                             R112 3 1
-     1755 SETTABLEKS                       R112 R111 K325 ["ImageColor3"]
-     1757 LOADN                            R112 0
-     1758 SETTABLEKS                       R112 R111 K326 ["ImageTransparency"]
-     1760 GETIMPORT                        R112 K175 [Instance.new]
-     1762 LOADK                            R113 K190 ["UICorner"]
-     1763 MOVE                             R114 R111
-     1764 CALL                             R112 2 1
-     1765 GETIMPORT                        R113 K66 [UDim.new]
-     1767 LOADN                            R114 0
-     1768 LOADN                            R115 4
-     1769 CALL                             R113 2 1
-     1770 SETTABLEKS                       R113 R112 K191 ["CornerRadius"]
-     1772 MOVE                             R115 R111
-     1773 MOVE                             R116 R99
-     1774 DUPTABLE                         R117 K327 [{["ImageTransparency"] = 1, ["BackgroundTransparency"] = 1}]
-     1775 NAMECALL                         R113 R8 K229 ["Create"]
-     1777 CALL                             R113 4 1
-     1778 NEWCLOSURE                       R114 P63
-     1779 CAPTURE                          VAL R10
-     1780 CAPTURE                          REF R111
-     1781 GETTABLEKS                       R115 R10 K285 ["CameraNavigationModel"]
-     1783 GETIMPORT                        R116 K287 [Enum.CameraNavigationModel.Roblox]
-     1785 JUMPIFNOTEQ                      R115 R116 ; [+5]
-     1787 LOADK                            R116 K328 ["rbxasset://textures/StudioCameraUI/iconFPS.png"]
-     1788 SETTABLEKS                       R116 R111 K329 ["Image"]
-     1790 JUMP                             ; [+3]
-     1791 LOADK                            R116 K330 ["rbxasset://textures/StudioCameraUI/iconFocus.png"]
-     1792 SETTABLEKS                       R116 R111 K329 ["Image"]
-     1794 LOADK                            R117 K285 ["CameraNavigationModel"]
-     1795 NAMECALL                         R115 R10 K203 ["GetPropertyChangedSignal"]
-     1797 CALL                             R115 2 1
-     1798 NEWCLOSURE                       R117 P64
-     1799 CAPTURE                          VAL R10
-     1800 CAPTURE                          REF R111
-     1801 NAMECALL                         R115 R115 K112 ["Connect"]
-     1803 CALL                             R115 2 0
-     1804 NEWCLOSURE                       R110 P65
-     1805 CAPTURE                          VAL R104
-     1806 CAPTURE                          VAL R105
-     1807 CAPTURE                          VAL R113
-     1808 CAPTURE                          REF R106
-     1809 CAPTURE                          VAL R100
-     1810 CAPTURE                          VAL R102
-     1811 CAPTURE                          VAL R109
-     1812 CAPTURE                          VAL R101
-     1813 CAPTURE                          REF R111
-     1814 DUPCLOSURE                       R112 K331 [PROTO_94]
-     1815 CAPTURE                          VAL R41
-     1816 CAPTURE                          VAL R10
-     1817 DUPCLOSURE                       R113 K332 [PROTO_95]
-     1818 CAPTURE                          VAL R109
-     1819 DUPCLOSURE                       R114 K333 [PROTO_96]
-     1820 NEWCLOSURE                       R115 P69
-     1821 CAPTURE                          VAL R109
-     1822 CAPTURE                          REF R106
-     1823 CAPTURE                          REF R108
-     1824 CAPTURE                          REF R114
-     1825 NEWCLOSURE                       R116 P70
-     1826 CAPTURE                          REF R106
-     1827 CAPTURE                          VAL R109
-     1828 CAPTURE                          REF R108
-     1829 CAPTURE                          REF R114
-     1830 DUPCLOSURE                       R117 K334 [PROTO_100]
-     1831 CAPTURE                          VAL R109
-     1832 CAPTURE                          VAL R101
-     1833 JUMPIFNOT                        R41 ; [+6]
-     1834 NEWCLOSURE                       R110 P72
-     1835 CAPTURE                          REF R106
-     1836 CAPTURE                          VAL R109
-     1837 CAPTURE                          VAL R101
-     1838 CAPTURE                          REF R108
-     1839 CAPTURE                          VAL R116
-     1840 DUPCLOSURE                       R118 K335 [PROTO_102]
-     1841 CAPTURE                          VAL R98
-     1842 CAPTURE                          VAL R103
-     1843 DUPCLOSURE                       R119 K336 [PROTO_103]
-     1844 CAPTURE                          VAL R100
-     1845 CAPTURE                          VAL R103
-     1846 CAPTURE                          VAL R98
-     1847 DUPCLOSURE                       R120 K337 [PROTO_104]
-     1848 CAPTURE                          VAL R41
-     1849 CAPTURE                          VAL R10
-     1850 DUPCLOSURE                       R121 K338 [PROTO_105]
-     1851 CAPTURE                          VAL R41
-     1852 CAPTURE                          VAL R10
-     1853 DUPCLOSURE                       R122 K339 [PROTO_106]
-     1854 CAPTURE                          VAL R41
-     1855 CAPTURE                          VAL R10
-     1856 CAPTURE                          VAL R100
-     1857 CAPTURE                          VAL R121
-     1858 CAPTURE                          VAL R102
-     1859 CAPTURE                          VAL R98
-     1860 CAPTURE                          VAL R103
-     1861 LOADNIL                          R123
-     1862 DUPCLOSURE                       R124 K340 [PROTO_107]
-     1863 JUMPIFNOT                        R41 ; [+77]
-     1864 GETIMPORT                        R125 K175 [Instance.new]
-     1866 LOADK                            R126 K341 ["TextBox"]
-     1867 CALL                             R125 1 1
-     1868 LOADK                            R126 K342 ["SpeedInput"]
-     1869 SETTABLEKS                       R126 R125 K178 ["Name"]
-     1871 LOADN                            R126 1
-     1872 SETTABLEKS                       R126 R125 K182 ["BackgroundTransparency"]
-     1874 GETIMPORT                        R126 K199 [UDim2.fromScale]
-     1876 LOADN                            R127 1
-     1877 LOADN                            R128 1
-     1878 CALL                             R126 2 1
-     1879 SETTABLEKS                       R126 R125 K189 ["Size"]
-     1881 GETTABLEKS                       R126 R46 K48 ["TitleFont"]
-     1883 SETTABLEKS                       R126 R125 K195 ["FontFace"]
-     1885 GETTABLEKS                       R126 R46 K50 ["TextSize"]
-     1887 SETTABLEKS                       R126 R125 K50 ["TextSize"]
-     1889 LOADB                            R126 0
-     1890 SETTABLEKS                       R126 R125 K343 ["ClearTextOnFocus"]
-     1892 DUPCLOSURE                       R126 K344 [PROTO_108]
-     1893 CAPTURE                          VAL R125
-     1894 CAPTURE                          VAL R50
-     1895 FASTCALL2                        TABLE_INSERT R52 R126 ; [+5]
-     1897 MOVE                             R128 R52
-     1898 MOVE                             R129 R126
-     1899 GETIMPORT                        R127 K208 [table.insert]
-     1901 CALL                             R127 2 0
-     1902 GETTABLEKS                       R127 R50 K106 ["ControlContentEmphasis"]
-     1904 SETTABLEKS                       R127 R125 K196 ["TextColor3"]
-     1906 LOADB                            R126 0
-     1907 SETTABLEKS                       R126 R125 K233 ["Visible"]
-     1909 GETTABLEKS                       R127 R100 K173 ["ZIndex"]
-     1911 ADDK                             R126 R127 K169 [1]
-     1912 SETTABLEKS                       R126 R125 K173 ["ZIndex"]
-     1914 GETIMPORT                        R126 K232 [Enum.TextXAlignment.Left]
-     1916 SETTABLEKS                       R126 R125 K231 ["TextXAlignment"]
-     1918 SETTABLEKS                       R100 R125 K192 ["Parent"]
-     1920 MOVE                             R123 R125
-     1921 NEWCLOSURE                       R124 P80
-     1922 CAPTURE                          VAL R109
-     1923 CAPTURE                          VAL R125
-     1924 CAPTURE                          VAL R121
-     1925 CAPTURE                          VAL R10
-     1926 CAPTURE                          VAL R41
-     1927 CAPTURE                          REF R110
-     1928 GETTABLEKS                       R126 R125 K345 ["FocusLost"]
-     1930 NEWCLOSURE                       R128 P81
-     1931 CAPTURE                          VAL R125
-     1932 CAPTURE                          VAL R10
-     1933 CAPTURE                          VAL R41
-     1934 CAPTURE                          VAL R98
-     1935 CAPTURE                          VAL R109
-     1936 CAPTURE                          VAL R122
-     1937 CAPTURE                          REF R110
-     1938 NAMECALL                         R126 R126 K112 ["Connect"]
-     1940 CALL                             R126 2 0
-     1941 LOADK                            R127 K346 ["Camera Speed"]
-     1942 NAMECALL                         R125 R10 K203 ["GetPropertyChangedSignal"]
-     1944 CALL                             R125 2 1
-     1945 NEWCLOSURE                       R127 P82
-     1946 CAPTURE                          VAL R122
-     1947 CAPTURE                          REF R110
-     1948 NAMECALL                         R125 R125 K112 ["Connect"]
-     1950 CALL                             R125 2 0
-     1951 JUMPIFNOT                        R41 ; [+10]
-     1952 LOADK                            R127 K347 ["Camera Orbit Speed"]
-     1953 NAMECALL                         R125 R10 K203 ["GetPropertyChangedSignal"]
-     1955 CALL                             R125 2 1
-     1956 NEWCLOSURE                       R127 P83
-     1957 CAPTURE                          VAL R122
-     1958 CAPTURE                          REF R110
-     1959 NAMECALL                         R125 R125 K112 ["Connect"]
-     1961 CALL                             R125 2 0
-     1962 GETTABLEKS                       R125 R107 K348 ["ShowCameraSpeed"]
-     1964 NEWCLOSURE                       R127 P84
-     1965 CAPTURE                          VAL R122
-     1966 CAPTURE                          REF R110
-     1967 NAMECALL                         R125 R125 K112 ["Connect"]
-     1969 CALL                             R125 2 0
-     1970 GETTABLEKS                       R125 R32 K153 ["MouseEnter"]
-     1972 NEWCLOSURE                       R127 P85
-     1973 CAPTURE                          VAL R109
-     1974 CAPTURE                          REF R110
-     1975 NAMECALL                         R125 R125 K112 ["Connect"]
-     1977 CALL                             R125 2 0
-     1978 GETTABLEKS                       R125 R32 K154 ["MouseLeave"]
-     1980 NEWCLOSURE                       R127 P86
-     1981 CAPTURE                          VAL R109
-     1982 CAPTURE                          REF R110
-     1983 NAMECALL                         R125 R125 K112 ["Connect"]
-     1985 CALL                             R125 2 0
-     1986 JUMPIFNOT                        R41 ; [+60]
-     1987 NEWTABLE                         R125 0 0
-     1989 LOADNIL                          R126
-     1990 LOADN                            R127 0
-     1991 LOADB                            R128 0
-     1992 LOADN                            R129 0
-     1993 NEWCLOSURE                       R114 P87
-     1994 CAPTURE                          REF R128
-     1995 NEWCLOSURE                       R130 P88
-     1996 CAPTURE                          REF R128
-     1997 CAPTURE                          REF R129
-     1998 NEWCLOSURE                       R131 P89
-     1999 CAPTURE                          REF R126
-     2000 CAPTURE                          VAL R109
-     2001 CAPTURE                          REF R110
-     2002 DUPCLOSURE                       R132 K349 [PROTO_119]
-     2003 DUPCLOSURE                       R133 K350 [PROTO_120]
-     2004 NEWCLOSURE                       R134 P92
-     2005 CAPTURE                          REF R127
-     2006 CAPTURE                          REF R126
-     2007 CAPTURE                          VAL R109
-     2008 CAPTURE                          REF R110
-     2009 GETTABLEKS                       R135 R5 K157 ["InputChanged"]
-     2011 NEWCLOSURE                       R137 P93
-     2012 CAPTURE                          REF R19
-     2013 CAPTURE                          VAL R5
-     2014 CAPTURE                          VAL R2
-     2015 CAPTURE                          VAL R125
-     2016 CAPTURE                          REF R20
-     2017 CAPTURE                          VAL R55
-     2018 CAPTURE                          REF R128
-     2019 CAPTURE                          REF R129
-     2020 CAPTURE                          VAL R133
-     2021 CAPTURE                          REF R126
-     2022 CAPTURE                          VAL R109
-     2023 CAPTURE                          REF R110
-     2024 CAPTURE                          REF R106
-     2025 CAPTURE                          REF R108
-     2026 CAPTURE                          REF R114
-     2027 CAPTURE                          REF R127
-     2028 NAMECALL                         R135 R135 K112 ["Connect"]
-     2030 CALL                             R135 2 0
-     2031 GETTABLEKS                       R135 R9 K211 ["MouseLeaveStudioViewport"]
-     2033 NEWCLOSURE                       R137 P94
-     2034 CAPTURE                          VAL R109
-     2035 CAPTURE                          REF R126
-     2036 CAPTURE                          VAL R125
-     2037 CAPTURE                          VAL R101
-     2038 CAPTURE                          REF R128
-     2039 CAPTURE                          REF R106
-     2040 CAPTURE                          REF R108
-     2041 CAPTURE                          REF R114
-     2042 CAPTURE                          VAL R116
-     2043 NAMECALL                         R135 R135 K112 ["Connect"]
-     2045 CALL                             R135 2 0
-     2046 CLOSEUPVALS                      R126
-     2047 GETTABLEKS                       R125 R100 K153 ["MouseEnter"]
-     2049 NEWCLOSURE                       R127 P95
-     2050 CAPTURE                          VAL R109
-     2051 CAPTURE                          REF R30
-     2052 CAPTURE                          REF R110
-     2053 NAMECALL                         R125 R125 K112 ["Connect"]
-     2055 CALL                             R125 2 0
-     2056 GETTABLEKS                       R125 R100 K154 ["MouseLeave"]
-     2058 NEWCLOSURE                       R127 P96
-     2059 CAPTURE                          VAL R109
-     2060 CAPTURE                          VAL R80
-     2061 CAPTURE                          REF R110
-     2062 NAMECALL                         R125 R125 K112 ["Connect"]
-     2064 CALL                             R125 2 0
-     2065 GETTABLEKS                       R125 R100 K155 ["MouseButton1Down"]
-     2067 NEWCLOSURE                       R127 P97
-     2068 CAPTURE                          VAL R41
-     2069 CAPTURE                          REF R123
-     2070 CAPTURE                          REF R124
-     2071 CAPTURE                          VAL R109
-     2072 CAPTURE                          REF R110
-     2073 CAPTURE                          VAL R5
-     2074 CAPTURE                          VAL R100
-     2075 CAPTURE                          VAL R103
-     2076 CAPTURE                          VAL R98
-     2077 CAPTURE                          VAL R0
-     2078 NAMECALL                         R125 R125 K112 ["Connect"]
-     2080 CALL                             R125 2 0
-     2081 GETTABLEKS                       R125 R100 K157 ["InputChanged"]
-     2083 DUPCLOSURE                       R127 K351 [PROTO_128]
-     2084 CAPTURE                          VAL R41
-     2085 CAPTURE                          VAL R109
-     2086 CAPTURE                          VAL R10
-     2087 CAPTURE                          VAL R98
-     2088 CAPTURE                          VAL R103
-     2089 NAMECALL                         R125 R125 K112 ["Connect"]
-     2091 CALL                             R125 2 0
-     2092 JUMPIFNOT                        R41 ; [+61]
-     2093 GETTABLEKS                       R125 R108 K317 ["buttons"]
-     2095 LOADNIL                          R126
-     2096 LOADNIL                          R127
-     2097 FORGPREP                         R125
-     2098 GETTABLEKS                       R130 R129 K153 ["MouseEnter"]
-     2100 NEWCLOSURE                       R132 P99
-     2101 CAPTURE                          VAL R109
-     2102 CAPTURE                          VAL R129
-     2103 CAPTURE                          REF R30
-     2104 CAPTURE                          REF R110
-     2105 NAMECALL                         R130 R130 K112 ["Connect"]
-     2107 CALL                             R130 2 0
-     2108 GETTABLEKS                       R130 R129 K154 ["MouseLeave"]
-     2110 NEWCLOSURE                       R132 P100
-     2111 CAPTURE                          VAL R109
-     2112 CAPTURE                          VAL R129
-     2113 CAPTURE                          VAL R80
-     2114 CAPTURE                          REF R110
-     2115 NAMECALL                         R130 R130 K112 ["Connect"]
-     2117 CALL                             R130 2 0
-     2118 FORGLOOP                         R125 2 ; [-21]
-     2120 LOADK                            R127 K285 ["CameraNavigationModel"]
-     2121 NAMECALL                         R125 R10 K203 ["GetPropertyChangedSignal"]
-     2123 CALL                             R125 2 1
-     2124 NEWCLOSURE                       R127 P101
-     2125 CAPTURE                          REF R108
-     2126 CAPTURE                          VAL R122
-     2127 CAPTURE                          REF R110
-     2128 NAMECALL                         R125 R125 K112 ["Connect"]
-     2130 CALL                             R125 2 0
-     2131 LOADK                            R127 K352 ["CameraNavigationModelLocked"]
-     2132 NAMECALL                         R125 R10 K203 ["GetPropertyChangedSignal"]
-     2134 CALL                             R125 2 1
-     2135 NEWCLOSURE                       R127 P102
-     2136 CAPTURE                          REF R108
-     2137 CAPTURE                          REF R110
-     2138 NAMECALL                         R125 R125 K112 ["Connect"]
-     2140 CALL                             R125 2 0
-     2141 MOVE                             R125 R122
-     2142 CALL                             R125 0 0
-     2143 LOADN                            R125 1
-     2144 SETTABLEKS                       R125 R101 K353 ["Transparency"]
-     2146 GETTABLEKS                       R125 R108 K316 ["hide"]
-     2148 LOADB                            R126 1
-     2149 CALL                             R125 1 0
-     2150 GETTABLEKS                       R125 R108 K314 ["repaint"]
-     2152 CALL                             R125 0 0
-     2153 JUMP                             ; [+54]
-     2154 GETTABLEKS                       R125 R111 K153 ["MouseEnter"]
-     2156 NEWCLOSURE                       R127 P103
-     2157 CAPTURE                          VAL R109
-     2158 CAPTURE                          REF R30
-     2159 CAPTURE                          REF R110
-     2160 NAMECALL                         R125 R125 K112 ["Connect"]
-     2162 CALL                             R125 2 0
-     2163 GETTABLEKS                       R125 R111 K154 ["MouseLeave"]
-     2165 NEWCLOSURE                       R127 P104
-     2166 CAPTURE                          VAL R109
-     2167 CAPTURE                          VAL R80
-     2168 CAPTURE                          REF R110
-     2169 NAMECALL                         R125 R125 K112 ["Connect"]
-     2171 CALL                             R125 2 0
-     2172 GETTABLEKS                       R125 R111 K209 ["Activated"]
-     2174 DUPCLOSURE                       R127 K354 [PROTO_135]
-     2175 CAPTURE                          VAL R10
-     2176 NAMECALL                         R125 R125 K112 ["Connect"]
-     2178 CALL                             R125 2 0
-     2179 LOADK                            R127 K285 ["CameraNavigationModel"]
-     2180 NAMECALL                         R125 R10 K203 ["GetPropertyChangedSignal"]
-     2182 CALL                             R125 2 1
-     2183 NEWCLOSURE                       R127 P106
-     2184 CAPTURE                          REF R110
-     2185 NAMECALL                         R125 R125 K112 ["Connect"]
-     2187 CALL                             R125 2 0
-     2188 MOVE                             R125 R122
-     2189 CALL                             R125 0 0
-     2190 LOADN                            R125 1
-     2191 SETTABLEKS                       R125 R100 K182 ["BackgroundTransparency"]
-     2193 LOADN                            R125 1
-     2194 SETTABLEKS                       R125 R100 K227 ["TextTransparency"]
-     2196 LOADN                            R125 1
-     2197 SETTABLEKS                       R125 R101 K353 ["Transparency"]
-     2199 LOADN                            R125 1
-     2200 SETTABLEKS                       R125 R102 K182 ["BackgroundTransparency"]
-     2202 LOADN                            R125 1
-     2203 SETTABLEKS                       R125 R111 K326 ["ImageTransparency"]
-     2205 LOADN                            R125 1
-     2206 SETTABLEKS                       R125 R111 K182 ["BackgroundTransparency"]
-     2208 CLOSEUPVALS                      R106
-     2209 JUMP                             ; [+5]
-     2210 GETTABLEKS                       R98 R20 K224 ["CamSpeed"]
-     2212 NAMECALL                         R98 R98 K355 ["Destroy"]
-     2214 CALL                             R98 1 0
-     2215 CLOSEUPVALS                      R13
-     2216 RETURN                           R0 0
+     1177 SETTABLEKS                       R109 R102 K193 ["Size"]
+     1179 GETIMPORT                        R109 K97 [Color3.new]
+     1181 LOADN                            R110 1
+     1182 LOADN                            R111 1
+     1183 LOADN                            R112 1
+     1184 CALL                             R109 3 1
+     1185 SETTABLEKS                       R109 R102 K238 ["BackgroundColor3"]
+     1187 GETIMPORT                        R109 K97 [Color3.new]
+     1189 LOADN                            R110 1
+     1190 LOADN                            R111 1
+     1191 LOADN                            R112 1
+     1192 CALL                             R109 3 1
+     1193 SETTABLEKS                       R109 R104 K238 ["BackgroundColor3"]
+     1195 GETTABLEKS                       R110 R102 K190 ["Position"]
+     1197 GETIMPORT                        R111 K192 [UDim2.fromOffset]
+     1199 LOADN                            R112 13
+     1200 LOADN                            R113 3
+     1201 CALL                             R111 2 1
+     1202 ADD                              R109 R110 R111
+     1203 SETTABLEKS                       R109 R102 K190 ["Position"]
+     1205 GETIMPORT                        R109 K1 [game]
+     1207 LOADK                            R111 K239 ["StudioCameraService"]
+     1208 NAMECALL                         R109 R109 K3 ["GetService"]
+     1210 CALL                             R109 2 1
+     1211 LOADB                            R110 0
+     1212 SETTABLEKS                       R110 R102 K204 ["ClipsDescendants"]
+     1214 LOADNIL                          R110
+     1215 DUPTABLE                         R111 K249 [{["mouseOverViewSelector"] = False, ["mouseOverSlider"] = False, ["isDraggingSlider"] = False, ["hoveredNavButtons"], ["mouseOverNavModel"] = False, ["menuOpen"] = False, ["editingSpeed"] = False, ["approaching"] = False}]
+     1216 NEWTABLE                         R112 0 0
+     1218 SETTABLEKS                       R112 R111 K244 ["hoveredNavButtons"]
+     1220 LOADNIL                          R112
+     1221 LOADNIL                          R113
+     1222 JUMPIFNOT                        R42 ; [+494]
+     1223 GETTABLEKS                       R114 R48 K45 ["ControlHeight"]
+     1225 GETIMPORT                        R115 K179 [Instance.new]
+     1227 LOADK                            R116 K250 ["Frame"]
+     1228 CALL                             R115 1 1
+     1229 LOADK                            R116 K251 ["NavRow"]
+     1230 SETTABLEKS                       R116 R115 K182 ["Name"]
+     1232 LOADN                            R116 1
+     1233 SETTABLEKS                       R116 R115 K186 ["BackgroundTransparency"]
+     1235 GETIMPORT                        R116 K166 [Vector2.new]
+     1237 LOADK                            R117 K71 [0.5]
+     1238 LOADN                            R118 0
+     1239 CALL                             R116 2 1
+     1240 SETTABLEKS                       R116 R115 K187 ["AnchorPoint"]
+     1242 GETIMPORT                        R116 K189 [UDim2.new]
+     1244 LOADK                            R117 K71 [0.5]
+     1245 LOADN                            R118 0
+     1246 LOADN                            R119 0
+     1247 GETTABLEKS                       R121 R102 K190 ["Position"]
+     1249 GETTABLEKS                       R121 R121 K253 ["Y"]
+     1251 GETTABLEKS                       R121 R121 K254 ["Offset"]
+     1253 ADDK                             R120 R121 K252 [3]
+     1254 CALL                             R116 4 1
+     1255 SETTABLEKS                       R116 R115 K190 ["Position"]
+     1257 GETIMPORT                        R116 K257 [Enum.AutomaticSize.X]
+     1259 SETTABLEKS                       R116 R115 K255 ["AutomaticSize"]
+     1261 GETIMPORT                        R116 K192 [UDim2.fromOffset]
+     1263 LOADN                            R117 0
+     1264 MOVE                             R118 R114
+     1265 CALL                             R116 2 1
+     1266 SETTABLEKS                       R116 R115 K193 ["Size"]
+     1268 LOADN                            R116 20
+     1269 SETTABLEKS                       R116 R115 K177 ["ZIndex"]
+     1271 GETTABLEKS                       R116 R48 K44 ["Size_200"]
+     1273 GETIMPORT                        R117 K179 [Instance.new]
+     1275 LOADK                            R118 K258 ["UIListLayout"]
+     1276 CALL                             R117 1 1
+     1277 GETIMPORT                        R118 K261 [Enum.FillDirection.Horizontal]
+     1279 SETTABLEKS                       R118 R117 K259 ["FillDirection"]
+     1281 GETIMPORT                        R118 K264 [Enum.SortOrder.LayoutOrder]
+     1283 SETTABLEKS                       R118 R117 K262 ["SortOrder"]
+     1285 GETIMPORT                        R118 K267 [Enum.VerticalAlignment.Center]
+     1287 SETTABLEKS                       R118 R117 K265 ["VerticalAlignment"]
+     1289 GETIMPORT                        R118 K70 [UDim.new]
+     1291 LOADN                            R119 0
+     1292 MOVE                             R120 R116
+     1293 CALL                             R118 2 1
+     1294 SETTABLEKS                       R118 R117 K268 ["Padding"]
+     1296 SETTABLEKS                       R115 R117 K196 ["Parent"]
+     1298 SETTABLEKS                       R21 R115 K196 ["Parent"]
+     1300 LOADB                            R116 0
+     1301 SETTABLEKS                       R116 R21 K204 ["ClipsDescendants"]
+     1303 DUPTABLE                         R116 K277 [{["name"] = "Adaptive", ["glyph"] = "frame-small-diamond", ["keys"], ["locked"] = False, ["model"] = }]
+     1304 DUPTABLE                         R117 K280 [{["title"] = "Studio.ViewSelector2.Adaptive.Title", ["body"] = "Studio.ViewSelector2.Adaptive.Body"}]
+     1305 SETTABLEKS                       R117 R116 K273 ["keys"]
+     1307 DUPTABLE                         R117 K284 [{["name"] = "FirstPerson", ["glyph"] = "ps-dpad-up", ["keys"], ["locked"] = True, ["model"]}]
+     1308 DUPTABLE                         R118 K287 [{["title"] = "Studio.ViewSelector2.FirstPerson.Title", ["body"] = "Studio.ViewSelector2.FirstPerson.Body"}]
+     1309 SETTABLEKS                       R118 R117 K273 ["keys"]
+     1311 GETIMPORT                        R118 K290 [Enum.CameraNavigationModel.Roblox]
+     1313 SETTABLEKS                       R118 R117 K275 ["model"]
+     1315 DUPTABLE                         R118 K293 [{["name"] = "Orbit", ["glyph"] = "arrow-spin-clockwise-dashed-dot", ["keys"], ["locked"] = True, ["model"]}]
+     1316 DUPTABLE                         R119 K296 [{["title"] = "Studio.ViewSelector2.Orbit.Title", ["body"] = "Studio.ViewSelector2.Orbit.Body"}]
+     1317 SETTABLEKS                       R119 R118 K273 ["keys"]
+     1319 GETIMPORT                        R119 K298 [Enum.CameraNavigationModel.IndustryCompatible]
+     1321 SETTABLEKS                       R119 R118 K275 ["model"]
+     1323 NEWTABLE                         R119 0 3
+     1325 MOVE                             R120 R116
+     1326 MOVE                             R121 R117
+     1327 MOVE                             R122 R118
+     1328 SETLIST                          R119 R120 3 [1]
+     1330 DUPCLOSURE                       R120 K299 [PROTO_67]
+     1331 CAPTURE                          VAL R10
+     1332 CAPTURE                          VAL R116
+     1333 CAPTURE                          VAL R117
+     1334 CAPTURE                          VAL R118
+     1335 GETIMPORT                        R121 K179 [Instance.new]
+     1337 LOADK                            R122 K180 ["TextButton"]
+     1338 CALL                             R121 1 1
+     1339 LOADK                            R122 K300 ["CameraMode"]
+     1340 SETTABLEKS                       R122 R121 K182 ["Name"]
+     1342 LOADK                            R122 K31 [""]
+     1343 SETTABLEKS                       R122 R121 K183 ["Text"]
+     1345 LOADB                            R122 0
+     1346 SETTABLEKS                       R122 R121 K184 ["AutoButtonColor"]
+     1348 LOADN                            R122 0
+     1349 SETTABLEKS                       R122 R121 K185 ["BorderSizePixel"]
+     1351 LOADN                            R122 1
+     1352 SETTABLEKS                       R122 R121 K186 ["BackgroundTransparency"]
+     1354 LOADN                            R122 20
+     1355 SETTABLEKS                       R122 R121 K177 ["ZIndex"]
+     1357 LOADN                            R122 1
+     1358 SETTABLEKS                       R122 R121 K263 ["LayoutOrder"]
+     1360 GETIMPORT                        R122 K257 [Enum.AutomaticSize.X]
+     1362 SETTABLEKS                       R122 R121 K255 ["AutomaticSize"]
+     1364 GETIMPORT                        R122 K192 [UDim2.fromOffset]
+     1366 LOADN                            R123 0
+     1367 MOVE                             R124 R114
+     1368 CALL                             R122 2 1
+     1369 SETTABLEKS                       R122 R121 K193 ["Size"]
+     1371 GETTABLEKS                       R122 R48 K49 ["RadiusCircle"]
+     1373 GETIMPORT                        R123 K179 [Instance.new]
+     1375 LOADK                            R124 K194 ["UICorner"]
+     1376 CALL                             R123 1 1
+     1377 SETTABLEKS                       R122 R123 K195 ["CornerRadius"]
+     1379 SETTABLEKS                       R121 R123 K196 ["Parent"]
+     1381 MOVE                             R122 R63
+     1382 MOVE                             R123 R121
+     1383 LOADN                            R124 0
+     1384 LOADN                            R125 0
+     1385 GETTABLEKS                       R126 R48 K44 ["Size_200"]
+     1387 GETTABLEKS                       R127 R48 K43 ["Size_150"]
+     1389 CALL                             R122 5 0
+     1390 GETTABLEKS                       R122 R48 K42 ["Size_100"]
+     1392 GETIMPORT                        R123 K179 [Instance.new]
+     1394 LOADK                            R124 K258 ["UIListLayout"]
+     1395 CALL                             R123 1 1
+     1396 GETIMPORT                        R124 K261 [Enum.FillDirection.Horizontal]
+     1398 SETTABLEKS                       R124 R123 K259 ["FillDirection"]
+     1400 GETIMPORT                        R124 K264 [Enum.SortOrder.LayoutOrder]
+     1402 SETTABLEKS                       R124 R123 K262 ["SortOrder"]
+     1404 GETIMPORT                        R124 K267 [Enum.VerticalAlignment.Center]
+     1406 SETTABLEKS                       R124 R123 K265 ["VerticalAlignment"]
+     1408 GETIMPORT                        R124 K70 [UDim.new]
+     1410 LOADN                            R125 0
+     1411 MOVE                             R126 R122
+     1412 CALL                             R124 2 1
+     1413 SETTABLEKS                       R124 R123 K268 ["Padding"]
+     1415 SETTABLEKS                       R121 R123 K196 ["Parent"]
+     1417 GETIMPORT                        R122 K179 [Instance.new]
+     1419 LOADK                            R123 K197 ["TextLabel"]
+     1420 CALL                             R122 1 1
+     1421 LOADK                            R123 K198 ["Icon"]
+     1422 SETTABLEKS                       R123 R122 K182 ["Name"]
+     1424 LOADN                            R123 1
+     1425 SETTABLEKS                       R123 R122 K186 ["BackgroundTransparency"]
+     1427 GETIMPORT                        R123 K192 [UDim2.fromOffset]
+     1429 GETTABLEKS                       R124 R48 K46 ["IconSize"]
+     1431 GETTABLEKS                       R125 R48 K46 ["IconSize"]
+     1433 CALL                             R123 2 1
+     1434 SETTABLEKS                       R123 R122 K193 ["Size"]
+     1436 SETTABLEKS                       R56 R122 K199 ["FontFace"]
+     1438 GETTABLEKS                       R123 R48 K46 ["IconSize"]
+     1440 SETTABLEKS                       R123 R122 K54 ["TextSize"]
+     1442 GETTABLEKS                       R123 R52 K85 ["ContentEmphasis"]
+     1444 SETTABLEKS                       R123 R122 K200 ["TextColor3"]
+     1446 LOADK                            R123 K31 [""]
+     1447 SETTABLEKS                       R123 R122 K183 ["Text"]
+     1449 LOADN                            R123 21
+     1450 SETTABLEKS                       R123 R122 K177 ["ZIndex"]
+     1452 SETTABLEKS                       R121 R122 K196 ["Parent"]
+     1454 LOADN                            R123 1
+     1455 SETTABLEKS                       R123 R122 K263 ["LayoutOrder"]
+     1457 GETIMPORT                        R123 K179 [Instance.new]
+     1459 LOADK                            R124 K197 ["TextLabel"]
+     1460 CALL                             R123 1 1
+     1461 LOADK                            R124 K198 ["Icon"]
+     1462 SETTABLEKS                       R124 R123 K182 ["Name"]
+     1464 LOADN                            R124 1
+     1465 SETTABLEKS                       R124 R123 K186 ["BackgroundTransparency"]
+     1467 GETIMPORT                        R124 K192 [UDim2.fromOffset]
+     1469 GETTABLEKS                       R125 R48 K46 ["IconSize"]
+     1471 GETTABLEKS                       R126 R48 K46 ["IconSize"]
+     1473 CALL                             R124 2 1
+     1474 SETTABLEKS                       R124 R123 K193 ["Size"]
+     1476 SETTABLEKS                       R56 R123 K199 ["FontFace"]
+     1478 GETTABLEKS                       R124 R48 K46 ["IconSize"]
+     1480 SETTABLEKS                       R124 R123 K54 ["TextSize"]
+     1482 GETTABLEKS                       R124 R52 K85 ["ContentEmphasis"]
+     1484 SETTABLEKS                       R124 R123 K200 ["TextColor3"]
+     1486 LOADK                            R124 K301 ["chevron-small-down"]
+     1487 SETTABLEKS                       R124 R123 K183 ["Text"]
+     1489 LOADN                            R124 21
+     1490 SETTABLEKS                       R124 R123 K177 ["ZIndex"]
+     1492 SETTABLEKS                       R121 R123 K196 ["Parent"]
+     1494 LOADN                            R124 2
+     1495 SETTABLEKS                       R124 R123 K263 ["LayoutOrder"]
+     1497 SETTABLEKS                       R115 R121 K196 ["Parent"]
+     1499 GETIMPORT                        R124 K303 [Vector2.zero]
+     1501 SETTABLEKS                       R124 R102 K187 ["AnchorPoint"]
+     1503 LOADN                            R124 2
+     1504 SETTABLEKS                       R124 R102 K263 ["LayoutOrder"]
+     1506 SETTABLEKS                       R115 R102 K196 ["Parent"]
+     1508 LOADK                            R126 K181 ["OrthographicButton"]
+     1509 NAMECALL                         R124 R21 K304 ["FindFirstChild"]
+     1511 CALL                             R124 2 1
+     1512 JUMPIFNOT                        R124 ; [+12]
+     1513 GETIMPORT                        R125 K303 [Vector2.zero]
+     1515 SETTABLEKS                       R125 R124 K187 ["AnchorPoint"]
+     1517 LOADN                            R125 3
+     1518 SETTABLEKS                       R125 R124 K263 ["LayoutOrder"]
+     1520 SETTABLEKS                       R115 R124 K196 ["Parent"]
+     1522 LOADN                            R125 0
+     1523 SETTABLEKS                       R125 R57 K121 ["Top"]
+     1525 GETIMPORT                        R125 K179 [Instance.new]
+     1527 LOADK                            R126 K305 ["NumberValue"]
+     1528 CALL                             R125 1 1
+     1529 LOADK                            R126 K306 ["Fade"]
+     1530 SETTABLEKS                       R126 R125 K182 ["Name"]
+     1532 SETTABLEKS                       R115 R125 K196 ["Parent"]
+     1534 LOADB                            R126 0
+     1535 MOVE                             R129 R125
+     1536 MOVE                             R130 R101
+     1537 DUPTABLE                         R131 K308 [{["Value"] = 0}]
+     1538 NAMECALL                         R127 R8 K232 ["Create"]
+     1540 CALL                             R127 4 1
+     1541 MOVE                             R130 R125
+     1542 MOVE                             R131 R101
+     1543 DUPTABLE                         R132 K309 [{["Value"] = 1}]
+     1544 NAMECALL                         R128 R8 K232 ["Create"]
+     1546 CALL                             R128 4 1
+     1547 NEWCLOSURE                       R129 P50
+     1548 CAPTURE                          VAL R125
+     1549 CAPTURE                          VAL R122
+     1550 CAPTURE                          VAL R10
+     1551 CAPTURE                          VAL R116
+     1552 CAPTURE                          VAL R117
+     1553 CAPTURE                          VAL R118
+     1554 CAPTURE                          VAL R121
+     1555 CAPTURE                          REF R126
+     1556 CAPTURE                          VAL R52
+     1557 CAPTURE                          VAL R111
+     1558 CAPTURE                          VAL R123
+     1559 CAPTURE                          VAL R99
+     1560 CAPTURE                          VAL R102
+     1561 GETTABLEKS                       R130 R125 K310 ["Changed"]
+     1563 MOVE                             R132 R129
+     1564 NAMECALL                         R130 R130 K116 ["Connect"]
+     1566 CALL                             R130 2 0
+     1567 GETTABLEKS                       R130 R121 K157 ["MouseEnter"]
+     1569 NEWCLOSURE                       R132 P51
+     1570 CAPTURE                          REF R126
+     1571 CAPTURE                          VAL R129
+     1572 NAMECALL                         R130 R130 K116 ["Connect"]
+     1574 CALL                             R130 2 0
+     1575 GETTABLEKS                       R130 R121 K158 ["MouseLeave"]
+     1577 NEWCLOSURE                       R132 P52
+     1578 CAPTURE                          REF R126
+     1579 CAPTURE                          VAL R129
+     1580 NAMECALL                         R130 R130 K116 ["Connect"]
+     1582 CALL                             R130 2 0
+     1583 GETTABLEKS                       R130 R9 K215 ["MouseLeaveStudioViewport"]
+     1585 NEWCLOSURE                       R132 P53
+     1586 CAPTURE                          REF R126
+     1587 CAPTURE                          VAL R129
+     1588 NAMECALL                         R130 R130 K116 ["Connect"]
+     1590 CALL                             R130 2 0
+     1591 MOVE                             R130 R55
+     1592 MOVE                             R131 R129
+     1593 CALL                             R130 1 0
+     1594 DUPCLOSURE                       R130 K311 [PROTO_74]
+     1595 CAPTURE                          VAL R10
+     1596 CAPTURE                          VAL R97
+     1597 CAPTURE                          VAL R109
+     1598 DUPCLOSURE                       R131 K312 [PROTO_75]
+     1599 CAPTURE                          VAL R130
+     1600 CAPTURE                          VAL R10
+     1601 LOADNIL                          R132
+     1602 LOADNIL                          R133
+     1603 NEWTABLE                         R134 0 0
+     1605 NEWCLOSURE                       R135 P56
+     1606 CAPTURE                          REF R132
+     1607 CAPTURE                          VAL R134
+     1608 CAPTURE                          REF R68
+     1609 CAPTURE                          REF R133
+     1610 CAPTURE                          REF R69
+     1611 CAPTURE                          VAL R111
+     1612 CAPTURE                          VAL R129
+     1613 CAPTURE                          REF R112
+     1614 NEWCLOSURE                       R136 P57
+     1615 CAPTURE                          REF R68
+     1616 CAPTURE                          REF R69
+     1617 CAPTURE                          VAL R111
+     1618 CAPTURE                          VAL R129
+     1619 CAPTURE                          REF R112
+     1620 CAPTURE                          VAL R52
+     1621 CAPTURE                          VAL R48
+     1622 CAPTURE                          VAL R63
+     1623 CAPTURE                          VAL R10
+     1624 CAPTURE                          VAL R116
+     1625 CAPTURE                          VAL R117
+     1626 CAPTURE                          VAL R118
+     1627 CAPTURE                          VAL R119
+     1628 CAPTURE                          VAL R114
+     1629 CAPTURE                          VAL R56
+     1630 CAPTURE                          VAL R66
+     1631 CAPTURE                          VAL R61
+     1632 CAPTURE                          VAL R130
+     1633 CAPTURE                          VAL R135
+     1634 CAPTURE                          VAL R70
+     1635 CAPTURE                          VAL R121
+     1636 CAPTURE                          REF R20
+     1637 CAPTURE                          VAL R2
+     1638 CAPTURE                          REF R133
+     1639 CAPTURE                          REF R132
+     1640 CAPTURE                          VAL R134
+     1641 CAPTURE                          VAL R5
+     1642 GETTABLEKS                       R137 R121 K159 ["MouseButton1Down"]
+     1644 NEWCLOSURE                       R139 P58
+     1645 CAPTURE                          REF R132
+     1646 CAPTURE                          VAL R136
+     1647 NAMECALL                         R137 R137 K116 ["Connect"]
+     1649 CALL                             R137 2 0
+     1650 MOVE                             R137 R70
+     1651 MOVE                             R138 R121
+     1652 DUPCLOSURE                       R139 K313 [PROTO_86]
+     1653 CAPTURE                          VAL R10
+     1654 CAPTURE                          VAL R116
+     1655 CAPTURE                          VAL R117
+     1656 CAPTURE                          VAL R118
+     1657 LOADK                            R140 K122 ["Bottom"]
+     1658 CALL                             R137 3 0
+     1659 NEWCLOSURE                       R137 P60
+     1660 CAPTURE                          VAL R115
+     1661 CAPTURE                          REF R21
+     1662 CAPTURE                          VAL R48
+     1663 CAPTURE                          VAL R57
+     1664 CAPTURE                          REF R20
+     1665 CAPTURE                          VAL R86
+     1666 LOADK                            R140 K314 ["AbsoluteSize"]
+     1667 NAMECALL                         R138 R115 K207 ["GetPropertyChangedSignal"]
+     1669 CALL                             R138 2 1
+     1670 MOVE                             R140 R137
+     1671 NAMECALL                         R138 R138 K116 ["Connect"]
+     1673 CALL                             R138 2 0
+     1674 MOVE                             R138 R137
+     1675 CALL                             R138 0 0
+     1676 DUPTABLE                         R138 K321 [{"refresh", "refreshLock", "repaint", "show", "hide", "buttons"}]
+     1677 SETTABLEKS                       R129 R138 K315 ["refresh"]
+     1679 SETTABLEKS                       R129 R138 K316 ["refreshLock"]
+     1681 SETTABLEKS                       R129 R138 K317 ["repaint"]
+     1683 DUPCLOSURE                       R139 K322 [PROTO_88]
+     1684 CAPTURE                          VAL R127
+     1685 CAPTURE                          VAL R128
+     1686 CAPTURE                          VAL R125
+     1687 SETTABLEKS                       R139 R138 K318 ["show"]
+     1689 NEWCLOSURE                       R139 P62
+     1690 CAPTURE                          REF R68
+     1691 CAPTURE                          VAL R128
+     1692 CAPTURE                          VAL R125
+     1693 CAPTURE                          VAL R127
+     1694 SETTABLEKS                       R139 R138 K319 ["hide"]
+     1696 JUMPIFNOT                        R124 ; [+7]
+     1697 NEWTABLE                         R139 0 2
+     1699 MOVE                             R140 R121
+     1700 MOVE                             R141 R124
+     1701 SETLIST                          R139 R140 2 [1]
+     1703 JUMP                             ; [+5]
+     1704 NEWTABLE                         R139 0 1
+     1706 MOVE                             R140 R121
+     1707 SETLIST                          R139 R140 1 [1]
+     1709 SETTABLEKS                       R139 R138 K320 ["buttons"]
+     1711 MOVE                             R110 R138
+     1712 GETTABLEKS                       R138 R110 K315 ["refresh"]
+     1714 CALL                             R138 0 0
+     1715 CLOSEUPVALS                      R126
+     1716 JUMP                             ; [+116]
+     1717 GETIMPORT                        R114 K179 [Instance.new]
+     1719 LOADK                            R115 K323 ["ImageButton"]
+     1720 MOVE                             R116 R102
+     1721 CALL                             R114 2 1
+     1722 MOVE                             R113 R114
+     1723 LOADK                            R114 K324 ["NavModelButton"]
+     1724 SETTABLEKS                       R114 R113 K182 ["Name"]
+     1726 LOADN                            R114 0
+     1727 SETTABLEKS                       R114 R113 K186 ["BackgroundTransparency"]
+     1729 GETIMPORT                        R114 K97 [Color3.new]
+     1731 LOADN                            R115 1
+     1732 LOADN                            R116 1
+     1733 LOADN                            R117 1
+     1734 CALL                             R114 3 1
+     1735 SETTABLEKS                       R114 R113 K238 ["BackgroundColor3"]
+     1737 LOADN                            R114 0
+     1738 SETTABLEKS                       R114 R113 K185 ["BorderSizePixel"]
+     1740 GETIMPORT                        R114 K166 [Vector2.new]
+     1742 LOADN                            R115 1
+     1743 LOADN                            R116 0
+     1744 CALL                             R114 2 1
+     1745 SETTABLEKS                       R114 R113 K187 ["AnchorPoint"]
+     1747 GETIMPORT                        R114 K192 [UDim2.fromOffset]
+     1749 LOADN                            R115 -5
+     1750 LOADN                            R116 0
+     1751 CALL                             R114 2 1
+     1752 SETTABLEKS                       R114 R113 K190 ["Position"]
+     1754 GETIMPORT                        R114 K192 [UDim2.fromOffset]
+     1756 LOADN                            R115 22
+     1757 LOADN                            R116 22
+     1758 CALL                             R114 2 1
+     1759 SETTABLEKS                       R114 R113 K193 ["Size"]
+     1761 LOADN                            R114 20
+     1762 SETTABLEKS                       R114 R113 K177 ["ZIndex"]
+     1764 GETIMPORT                        R114 K327 [Enum.ScaleType.Fit]
+     1766 SETTABLEKS                       R114 R113 K325 ["ScaleType"]
+     1768 GETIMPORT                        R114 K97 [Color3.new]
+     1770 LOADN                            R115 0
+     1771 LOADN                            R116 0
+     1772 LOADN                            R117 0
+     1773 CALL                             R114 3 1
+     1774 SETTABLEKS                       R114 R113 K328 ["ImageColor3"]
+     1776 LOADN                            R114 0
+     1777 SETTABLEKS                       R114 R113 K329 ["ImageTransparency"]
+     1779 GETIMPORT                        R114 K179 [Instance.new]
+     1781 LOADK                            R115 K194 ["UICorner"]
+     1782 MOVE                             R116 R113
+     1783 CALL                             R114 2 1
+     1784 GETIMPORT                        R115 K70 [UDim.new]
+     1786 LOADN                            R116 0
+     1787 LOADN                            R117 4
+     1788 CALL                             R115 2 1
+     1789 SETTABLEKS                       R115 R114 K195 ["CornerRadius"]
+     1791 MOVE                             R117 R113
+     1792 MOVE                             R118 R101
+     1793 DUPTABLE                         R119 K330 [{["ImageTransparency"] = 1, ["BackgroundTransparency"] = 1}]
+     1794 NAMECALL                         R115 R8 K232 ["Create"]
+     1796 CALL                             R115 4 1
+     1797 NEWCLOSURE                       R116 P63
+     1798 CAPTURE                          VAL R10
+     1799 CAPTURE                          REF R113
+     1800 GETTABLEKS                       R117 R10 K288 ["CameraNavigationModel"]
+     1802 GETIMPORT                        R118 K290 [Enum.CameraNavigationModel.Roblox]
+     1804 JUMPIFNOTEQ                      R117 R118 ; [+5]
+     1806 LOADK                            R118 K331 ["rbxasset://textures/StudioCameraUI/iconFPS.png"]
+     1807 SETTABLEKS                       R118 R113 K332 ["Image"]
+     1809 JUMP                             ; [+3]
+     1810 LOADK                            R118 K333 ["rbxasset://textures/StudioCameraUI/iconFocus.png"]
+     1811 SETTABLEKS                       R118 R113 K332 ["Image"]
+     1813 LOADK                            R119 K288 ["CameraNavigationModel"]
+     1814 NAMECALL                         R117 R10 K207 ["GetPropertyChangedSignal"]
+     1816 CALL                             R117 2 1
+     1817 NEWCLOSURE                       R119 P64
+     1818 CAPTURE                          VAL R10
+     1819 CAPTURE                          REF R113
+     1820 NAMECALL                         R117 R117 K116 ["Connect"]
+     1822 CALL                             R117 2 0
+     1823 NEWCLOSURE                       R112 P65
+     1824 CAPTURE                          VAL R106
+     1825 CAPTURE                          VAL R107
+     1826 CAPTURE                          VAL R115
+     1827 CAPTURE                          REF R108
+     1828 CAPTURE                          VAL R102
+     1829 CAPTURE                          VAL R104
+     1830 CAPTURE                          VAL R111
+     1831 CAPTURE                          VAL R103
+     1832 CAPTURE                          REF R113
+     1833 DUPCLOSURE                       R114 K334 [PROTO_94]
+     1834 CAPTURE                          VAL R42
+     1835 CAPTURE                          VAL R10
+     1836 DUPCLOSURE                       R115 K335 [PROTO_95]
+     1837 CAPTURE                          VAL R111
+     1838 DUPCLOSURE                       R116 K336 [PROTO_96]
+     1839 NEWCLOSURE                       R117 P69
+     1840 CAPTURE                          VAL R111
+     1841 CAPTURE                          REF R108
+     1842 CAPTURE                          REF R110
+     1843 CAPTURE                          REF R116
+     1844 NEWCLOSURE                       R118 P70
+     1845 CAPTURE                          REF R108
+     1846 CAPTURE                          VAL R111
+     1847 CAPTURE                          REF R110
+     1848 CAPTURE                          REF R116
+     1849 DUPCLOSURE                       R119 K337 [PROTO_100]
+     1850 CAPTURE                          VAL R111
+     1851 CAPTURE                          VAL R103
+     1852 JUMPIFNOT                        R42 ; [+6]
+     1853 NEWCLOSURE                       R112 P72
+     1854 CAPTURE                          REF R108
+     1855 CAPTURE                          VAL R111
+     1856 CAPTURE                          VAL R103
+     1857 CAPTURE                          REF R110
+     1858 CAPTURE                          VAL R118
+     1859 DUPCLOSURE                       R120 K338 [PROTO_102]
+     1860 CAPTURE                          VAL R100
+     1861 CAPTURE                          VAL R105
+     1862 DUPCLOSURE                       R121 K339 [PROTO_103]
+     1863 CAPTURE                          VAL R102
+     1864 CAPTURE                          VAL R105
+     1865 CAPTURE                          VAL R100
+     1866 DUPCLOSURE                       R122 K340 [PROTO_104]
+     1867 CAPTURE                          VAL R42
+     1868 CAPTURE                          VAL R10
+     1869 DUPCLOSURE                       R123 K341 [PROTO_105]
+     1870 CAPTURE                          VAL R42
+     1871 CAPTURE                          VAL R10
+     1872 DUPCLOSURE                       R124 K342 [PROTO_106]
+     1873 CAPTURE                          VAL R42
+     1874 CAPTURE                          VAL R10
+     1875 CAPTURE                          VAL R102
+     1876 CAPTURE                          VAL R123
+     1877 CAPTURE                          VAL R104
+     1878 CAPTURE                          VAL R100
+     1879 CAPTURE                          VAL R105
+     1880 LOADNIL                          R125
+     1881 DUPCLOSURE                       R126 K343 [PROTO_107]
+     1882 JUMPIFNOT                        R42 ; [+83]
+     1883 GETIMPORT                        R127 K179 [Instance.new]
+     1885 LOADK                            R128 K344 ["TextBox"]
+     1886 CALL                             R127 1 1
+     1887 LOADK                            R128 K345 ["SpeedInput"]
+     1888 SETTABLEKS                       R128 R127 K182 ["Name"]
+     1890 LOADN                            R128 1
+     1891 SETTABLEKS                       R128 R127 K186 ["BackgroundTransparency"]
+     1893 GETIMPORT                        R128 K203 [UDim2.fromScale]
+     1895 LOADN                            R129 1
+     1896 LOADN                            R130 1
+     1897 CALL                             R128 2 1
+     1898 SETTABLEKS                       R128 R127 K193 ["Size"]
+     1900 GETTABLEKS                       R128 R48 K52 ["TitleFont"]
+     1902 SETTABLEKS                       R128 R127 K199 ["FontFace"]
+     1904 GETTABLEKS                       R128 R48 K54 ["TextSize"]
+     1906 SETTABLEKS                       R128 R127 K54 ["TextSize"]
+     1908 LOADB                            R128 0
+     1909 SETTABLEKS                       R128 R127 K346 ["ClearTextOnFocus"]
+     1911 DUPCLOSURE                       R128 K347 [PROTO_108]
+     1912 CAPTURE                          VAL R127
+     1913 CAPTURE                          VAL R52
+     1914 FASTCALL2                        TABLE_INSERT R54 R128 ; [+5]
+     1916 MOVE                             R130 R54
+     1917 MOVE                             R131 R128
+     1918 GETIMPORT                        R129 K212 [table.insert]
+     1920 CALL                             R129 2 0
+     1921 MOVE                             R129 R128
+     1922 CALL                             R129 0 0
+     1923 LOADB                            R128 0
+     1924 SETTABLEKS                       R128 R127 K236 ["Visible"]
+     1926 GETTABLEKS                       R129 R102 K177 ["ZIndex"]
+     1928 ADDK                             R128 R129 K173 [1]
+     1929 SETTABLEKS                       R128 R127 K177 ["ZIndex"]
+     1931 GETIMPORT                        R128 K235 [Enum.TextXAlignment.Left]
+     1933 SETTABLEKS                       R128 R127 K234 ["TextXAlignment"]
+     1935 SETTABLEKS                       R102 R127 K196 ["Parent"]
+     1937 MOVE                             R125 R127
+     1938 NEWCLOSURE                       R126 P80
+     1939 CAPTURE                          VAL R111
+     1940 CAPTURE                          VAL R43
+     1941 CAPTURE                          REF R68
+     1942 CAPTURE                          VAL R127
+     1943 CAPTURE                          VAL R123
+     1944 CAPTURE                          VAL R10
+     1945 CAPTURE                          VAL R42
+     1946 CAPTURE                          REF R112
+     1947 GETTABLEKS                       R128 R127 K348 ["FocusLost"]
+     1949 NEWCLOSURE                       R130 P81
+     1950 CAPTURE                          VAL R127
+     1951 CAPTURE                          VAL R10
+     1952 CAPTURE                          VAL R42
+     1953 CAPTURE                          VAL R100
+     1954 CAPTURE                          VAL R111
+     1955 CAPTURE                          VAL R124
+     1956 CAPTURE                          REF R112
+     1957 NAMECALL                         R128 R128 K116 ["Connect"]
+     1959 CALL                             R128 2 0
+     1960 JUMPIFNOT                        R43 ; [+5]
+     1961 MOVE                             R128 R70
+     1962 MOVE                             R129 R102
+     1963 DUPTABLE                         R130 K351 [{["title"] = "Studio.ViewSelector2.CameraSpeed.Title", ["body"] = "Studio.ViewSelector2.CameraSpeed.Body"}]
+     1964 LOADK                            R131 K122 ["Bottom"]
+     1965 CALL                             R128 3 0
+     1966 LOADK                            R129 K352 ["Camera Speed"]
+     1967 NAMECALL                         R127 R10 K207 ["GetPropertyChangedSignal"]
+     1969 CALL                             R127 2 1
+     1970 NEWCLOSURE                       R129 P82
+     1971 CAPTURE                          VAL R124
+     1972 CAPTURE                          REF R112
+     1973 NAMECALL                         R127 R127 K116 ["Connect"]
+     1975 CALL                             R127 2 0
+     1976 JUMPIFNOT                        R42 ; [+10]
+     1977 LOADK                            R129 K353 ["Camera Orbit Speed"]
+     1978 NAMECALL                         R127 R10 K207 ["GetPropertyChangedSignal"]
+     1980 CALL                             R127 2 1
+     1981 NEWCLOSURE                       R129 P83
+     1982 CAPTURE                          VAL R124
+     1983 CAPTURE                          REF R112
+     1984 NAMECALL                         R127 R127 K116 ["Connect"]
+     1986 CALL                             R127 2 0
+     1987 GETTABLEKS                       R127 R109 K354 ["ShowCameraSpeed"]
+     1989 NEWCLOSURE                       R129 P84
+     1990 CAPTURE                          VAL R124
+     1991 CAPTURE                          REF R112
+     1992 NAMECALL                         R127 R127 K116 ["Connect"]
+     1994 CALL                             R127 2 0
+     1995 GETTABLEKS                       R127 R33 K157 ["MouseEnter"]
+     1997 NEWCLOSURE                       R129 P85
+     1998 CAPTURE                          VAL R111
+     1999 CAPTURE                          REF R112
+     2000 NAMECALL                         R127 R127 K116 ["Connect"]
+     2002 CALL                             R127 2 0
+     2003 GETTABLEKS                       R127 R33 K158 ["MouseLeave"]
+     2005 NEWCLOSURE                       R129 P86
+     2006 CAPTURE                          VAL R111
+     2007 CAPTURE                          REF R112
+     2008 NAMECALL                         R127 R127 K116 ["Connect"]
+     2010 CALL                             R127 2 0
+     2011 JUMPIFNOT                        R42 ; [+60]
+     2012 NEWTABLE                         R127 0 0
+     2014 LOADNIL                          R128
+     2015 LOADN                            R129 0
+     2016 LOADB                            R130 0
+     2017 LOADN                            R131 0
+     2018 NEWCLOSURE                       R116 P87
+     2019 CAPTURE                          REF R130
+     2020 NEWCLOSURE                       R132 P88
+     2021 CAPTURE                          REF R130
+     2022 CAPTURE                          REF R131
+     2023 NEWCLOSURE                       R133 P89
+     2024 CAPTURE                          REF R128
+     2025 CAPTURE                          VAL R111
+     2026 CAPTURE                          REF R112
+     2027 DUPCLOSURE                       R134 K355 [PROTO_119]
+     2028 DUPCLOSURE                       R135 K356 [PROTO_120]
+     2029 NEWCLOSURE                       R136 P92
+     2030 CAPTURE                          REF R129
+     2031 CAPTURE                          REF R128
+     2032 CAPTURE                          VAL R111
+     2033 CAPTURE                          REF R112
+     2034 GETTABLEKS                       R137 R5 K161 ["InputChanged"]
+     2036 NEWCLOSURE                       R139 P93
+     2037 CAPTURE                          REF R20
+     2038 CAPTURE                          VAL R5
+     2039 CAPTURE                          VAL R2
+     2040 CAPTURE                          VAL R127
+     2041 CAPTURE                          REF R21
+     2042 CAPTURE                          VAL R57
+     2043 CAPTURE                          REF R130
+     2044 CAPTURE                          REF R131
+     2045 CAPTURE                          VAL R135
+     2046 CAPTURE                          REF R128
+     2047 CAPTURE                          VAL R111
+     2048 CAPTURE                          REF R112
+     2049 CAPTURE                          REF R108
+     2050 CAPTURE                          REF R110
+     2051 CAPTURE                          REF R116
+     2052 CAPTURE                          REF R129
+     2053 NAMECALL                         R137 R137 K116 ["Connect"]
+     2055 CALL                             R137 2 0
+     2056 GETTABLEKS                       R137 R9 K215 ["MouseLeaveStudioViewport"]
+     2058 NEWCLOSURE                       R139 P94
+     2059 CAPTURE                          VAL R111
+     2060 CAPTURE                          REF R128
+     2061 CAPTURE                          VAL R127
+     2062 CAPTURE                          VAL R103
+     2063 CAPTURE                          REF R130
+     2064 CAPTURE                          REF R108
+     2065 CAPTURE                          REF R110
+     2066 CAPTURE                          REF R116
+     2067 CAPTURE                          VAL R118
+     2068 NAMECALL                         R137 R137 K116 ["Connect"]
+     2070 CALL                             R137 2 0
+     2071 CLOSEUPVALS                      R128
+     2072 GETTABLEKS                       R127 R102 K157 ["MouseEnter"]
+     2074 NEWCLOSURE                       R129 P95
+     2075 CAPTURE                          VAL R111
+     2076 CAPTURE                          REF R31
+     2077 CAPTURE                          REF R112
+     2078 NAMECALL                         R127 R127 K116 ["Connect"]
+     2080 CALL                             R127 2 0
+     2081 GETTABLEKS                       R127 R102 K158 ["MouseLeave"]
+     2083 NEWCLOSURE                       R129 P96
+     2084 CAPTURE                          VAL R111
+     2085 CAPTURE                          VAL R82
+     2086 CAPTURE                          REF R112
+     2087 NAMECALL                         R127 R127 K116 ["Connect"]
+     2089 CALL                             R127 2 0
+     2090 GETTABLEKS                       R127 R102 K159 ["MouseButton1Down"]
+     2092 NEWCLOSURE                       R129 P97
+     2093 CAPTURE                          VAL R42
+     2094 CAPTURE                          REF R125
+     2095 CAPTURE                          REF R126
+     2096 CAPTURE                          VAL R111
+     2097 CAPTURE                          REF R112
+     2098 CAPTURE                          VAL R5
+     2099 CAPTURE                          VAL R102
+     2100 CAPTURE                          VAL R105
+     2101 CAPTURE                          VAL R100
+     2102 CAPTURE                          VAL R0
+     2103 NAMECALL                         R127 R127 K116 ["Connect"]
+     2105 CALL                             R127 2 0
+     2106 GETTABLEKS                       R127 R102 K161 ["InputChanged"]
+     2108 DUPCLOSURE                       R129 K357 [PROTO_128]
+     2109 CAPTURE                          VAL R42
+     2110 CAPTURE                          VAL R111
+     2111 CAPTURE                          VAL R10
+     2112 CAPTURE                          VAL R100
+     2113 CAPTURE                          VAL R105
+     2114 NAMECALL                         R127 R127 K116 ["Connect"]
+     2116 CALL                             R127 2 0
+     2117 JUMPIFNOT                        R42 ; [+61]
+     2118 GETTABLEKS                       R127 R110 K320 ["buttons"]
+     2120 LOADNIL                          R128
+     2121 LOADNIL                          R129
+     2122 FORGPREP                         R127
+     2123 GETTABLEKS                       R132 R131 K157 ["MouseEnter"]
+     2125 NEWCLOSURE                       R134 P99
+     2126 CAPTURE                          VAL R111
+     2127 CAPTURE                          VAL R131
+     2128 CAPTURE                          REF R31
+     2129 CAPTURE                          REF R112
+     2130 NAMECALL                         R132 R132 K116 ["Connect"]
+     2132 CALL                             R132 2 0
+     2133 GETTABLEKS                       R132 R131 K158 ["MouseLeave"]
+     2135 NEWCLOSURE                       R134 P100
+     2136 CAPTURE                          VAL R111
+     2137 CAPTURE                          VAL R131
+     2138 CAPTURE                          VAL R82
+     2139 CAPTURE                          REF R112
+     2140 NAMECALL                         R132 R132 K116 ["Connect"]
+     2142 CALL                             R132 2 0
+     2143 FORGLOOP                         R127 2 ; [-21]
+     2145 LOADK                            R129 K288 ["CameraNavigationModel"]
+     2146 NAMECALL                         R127 R10 K207 ["GetPropertyChangedSignal"]
+     2148 CALL                             R127 2 1
+     2149 NEWCLOSURE                       R129 P101
+     2150 CAPTURE                          REF R110
+     2151 CAPTURE                          VAL R124
+     2152 CAPTURE                          REF R112
+     2153 NAMECALL                         R127 R127 K116 ["Connect"]
+     2155 CALL                             R127 2 0
+     2156 LOADK                            R129 K358 ["CameraNavigationModelLocked"]
+     2157 NAMECALL                         R127 R10 K207 ["GetPropertyChangedSignal"]
+     2159 CALL                             R127 2 1
+     2160 NEWCLOSURE                       R129 P102
+     2161 CAPTURE                          REF R110
+     2162 CAPTURE                          REF R112
+     2163 NAMECALL                         R127 R127 K116 ["Connect"]
+     2165 CALL                             R127 2 0
+     2166 MOVE                             R127 R124
+     2167 CALL                             R127 0 0
+     2168 LOADN                            R127 1
+     2169 SETTABLEKS                       R127 R103 K359 ["Transparency"]
+     2171 GETTABLEKS                       R127 R110 K319 ["hide"]
+     2173 LOADB                            R128 1
+     2174 CALL                             R127 1 0
+     2175 GETTABLEKS                       R127 R110 K317 ["repaint"]
+     2177 CALL                             R127 0 0
+     2178 JUMP                             ; [+54]
+     2179 GETTABLEKS                       R127 R113 K157 ["MouseEnter"]
+     2181 NEWCLOSURE                       R129 P103
+     2182 CAPTURE                          VAL R111
+     2183 CAPTURE                          REF R31
+     2184 CAPTURE                          REF R112
+     2185 NAMECALL                         R127 R127 K116 ["Connect"]
+     2187 CALL                             R127 2 0
+     2188 GETTABLEKS                       R127 R113 K158 ["MouseLeave"]
+     2190 NEWCLOSURE                       R129 P104
+     2191 CAPTURE                          VAL R111
+     2192 CAPTURE                          VAL R82
+     2193 CAPTURE                          REF R112
+     2194 NAMECALL                         R127 R127 K116 ["Connect"]
+     2196 CALL                             R127 2 0
+     2197 GETTABLEKS                       R127 R113 K213 ["Activated"]
+     2199 DUPCLOSURE                       R129 K360 [PROTO_135]
+     2200 CAPTURE                          VAL R10
+     2201 NAMECALL                         R127 R127 K116 ["Connect"]
+     2203 CALL                             R127 2 0
+     2204 LOADK                            R129 K288 ["CameraNavigationModel"]
+     2205 NAMECALL                         R127 R10 K207 ["GetPropertyChangedSignal"]
+     2207 CALL                             R127 2 1
+     2208 NEWCLOSURE                       R129 P106
+     2209 CAPTURE                          REF R112
+     2210 NAMECALL                         R127 R127 K116 ["Connect"]
+     2212 CALL                             R127 2 0
+     2213 MOVE                             R127 R124
+     2214 CALL                             R127 0 0
+     2215 LOADN                            R127 1
+     2216 SETTABLEKS                       R127 R102 K186 ["BackgroundTransparency"]
+     2218 LOADN                            R127 1
+     2219 SETTABLEKS                       R127 R102 K230 ["TextTransparency"]
+     2221 LOADN                            R127 1
+     2222 SETTABLEKS                       R127 R103 K359 ["Transparency"]
+     2224 LOADN                            R127 1
+     2225 SETTABLEKS                       R127 R104 K186 ["BackgroundTransparency"]
+     2227 LOADN                            R127 1
+     2228 SETTABLEKS                       R127 R113 K329 ["ImageTransparency"]
+     2230 LOADN                            R127 1
+     2231 SETTABLEKS                       R127 R113 K186 ["BackgroundTransparency"]
+     2233 CLOSEUPVALS                      R108
+     2234 JUMP                             ; [+5]
+     2235 GETTABLEKS                       R100 R21 K227 ["CamSpeed"]
+     2237 NAMECALL                         R100 R100 K361 ["Destroy"]
+     2239 CALL                             R100 1 0
+     2240 CLOSEUPVALS                      R14
+     2241 RETURN                           R0 0

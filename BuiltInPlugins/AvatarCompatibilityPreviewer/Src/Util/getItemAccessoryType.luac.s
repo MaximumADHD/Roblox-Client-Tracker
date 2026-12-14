@@ -11,66 +11,63 @@ PROTO_0:
        16 JUMPIFNOT                        R2 ; [+2]
        17 GETTABLEKS                       R2 R1 K6 ["accessoryType"]
        19 RETURN                           R2 1
-       20 GETUPVAL                         R1 0
-       21 CALL                             R1 0 1
-       22 JUMPIFNOT                        R1 ; [+57]
-       23 GETTABLEKS                       R1 R0 K0 ["item"]
-       25 GETTABLEKS                       R1 R1 K1 ["source"]
-       27 GETUPVAL                         R2 1
-       28 GETTABLEKS                       R2 R2 K7 ["SOURCE_MARKETPLACE"]
-       30 JUMPIFNOTEQ                      R1 R2 ; [+49]
-       32 GETTABLEKS                       R1 R0 K3 ["palette"]
-       34 GETTABLEKS                       R1 R1 K8 ["PublishAssetType"]
-       36 JUMPIFNOT                        R1 ; [+10]
-       37 GETUPVAL                         R2 1
-       38 GETTABLEKS                       R2 R2 K9 ["MARKETPLACE_PUBLISH_ASSET_TYPE_TO_MAKEUP_ASSET_TYPE"]
-       40 GETTABLEKS                       R3 R0 K3 ["palette"]
-       42 GETTABLEKS                       R3 R3 K8 ["PublishAssetType"]
-       44 GETTABLE                         R1 R2 R3
-       45 JUMPIFNOT                        R1 ; [+1]
-       46 RETURN                           R1 1
-       47 GETUPVAL                         R1 2
-       48 CALL                             R1 0 1
-       49 JUMPIFNOT                        R1 ; [+18]
-       50 GETTABLEKS                       R1 R0 K3 ["palette"]
-       52 GETTABLEKS                       R1 R1 K8 ["PublishAssetType"]
-       54 GETIMPORT                        R2 K13 [Enum.AssetType.Shirt]
-       56 JUMPIFEQ                         R1 R2 ; [+9]
-       58 GETIMPORT                        R2 K15 [Enum.AssetType.TShirt]
-       60 JUMPIFEQ                         R1 R2 ; [+5]
-       62 GETIMPORT                        R2 K17 [Enum.AssetType.Pants]
-       64 JUMPIFNOTEQ                      R1 R2 ; [+3]
-       66 LOADK                            R2 K18 ["classic"]
-       67 RETURN                           R2 1
-       68 GETUPVAL                         R1 3
-       69 GETTABLEKS                       R2 R0 K3 ["palette"]
-       71 GETTABLEKS                       R2 R2 K19 ["Key"]
-       73 CALL                             R1 1 2
-       74 JUMPIFNOTEQKS                    R2 K20 ["clothing"] ; [+3]
-       76 LOADK                            R3 K21 ["layered"]
-       77 RETURN                           R3 1
-       78 LOADK                            R3 K22 ["rigid"]
-       79 RETURN                           R3 1
-       80 GETTABLEKS                       R1 R0 K0 ["item"]
-       82 GETTABLEKS                       R1 R1 K23 ["instance"]
-       84 LOADK                            R3 K24 ["WrapLayer"]
-       85 LOADB                            R4 1
-       86 NAMECALL                         R1 R1 K25 ["FindFirstChildWhichIsA"]
-       88 CALL                             R1 3 1
-       89 JUMPIFEQKNIL                     R1 ; [+3]
-       91 LOADK                            R1 K21 ["layered"]
-       92 RETURN                           R1 1
-       93 GETTABLEKS                       R1 R0 K0 ["item"]
-       95 GETTABLEKS                       R1 R1 K23 ["instance"]
-       97 LOADK                            R3 K26 ["WrapTextureTransfer"]
-       98 LOADB                            R4 1
-       99 NAMECALL                         R1 R1 K25 ["FindFirstChildWhichIsA"]
-      101 CALL                             R1 3 1
-      102 JUMPIFEQKNIL                     R1 ; [+3]
-      104 LOADK                            R1 K27 ["makeup"]
-      105 RETURN                           R1 1
-      106 LOADK                            R1 K22 ["rigid"]
-      107 RETURN                           R1 1
+       20 GETTABLEKS                       R1 R0 K0 ["item"]
+       22 GETTABLEKS                       R1 R1 K1 ["source"]
+       24 GETUPVAL                         R2 0
+       25 GETTABLEKS                       R2 R2 K7 ["SOURCE_MARKETPLACE"]
+       27 JUMPIFNOTEQ                      R1 R2 ; [+49]
+       29 GETTABLEKS                       R1 R0 K3 ["palette"]
+       31 GETTABLEKS                       R1 R1 K8 ["PublishAssetType"]
+       33 JUMPIFNOT                        R1 ; [+10]
+       34 GETUPVAL                         R2 0
+       35 GETTABLEKS                       R2 R2 K9 ["MARKETPLACE_PUBLISH_ASSET_TYPE_TO_MAKEUP_ASSET_TYPE"]
+       37 GETTABLEKS                       R3 R0 K3 ["palette"]
+       39 GETTABLEKS                       R3 R3 K8 ["PublishAssetType"]
+       41 GETTABLE                         R1 R2 R3
+       42 JUMPIFNOT                        R1 ; [+1]
+       43 RETURN                           R1 1
+       44 GETUPVAL                         R1 1
+       45 CALL                             R1 0 1
+       46 JUMPIFNOT                        R1 ; [+18]
+       47 GETTABLEKS                       R1 R0 K3 ["palette"]
+       49 GETTABLEKS                       R1 R1 K8 ["PublishAssetType"]
+       51 GETIMPORT                        R2 K13 [Enum.AssetType.Shirt]
+       53 JUMPIFEQ                         R1 R2 ; [+9]
+       55 GETIMPORT                        R2 K15 [Enum.AssetType.TShirt]
+       57 JUMPIFEQ                         R1 R2 ; [+5]
+       59 GETIMPORT                        R2 K17 [Enum.AssetType.Pants]
+       61 JUMPIFNOTEQ                      R1 R2 ; [+3]
+       63 LOADK                            R2 K18 ["classic"]
+       64 RETURN                           R2 1
+       65 GETUPVAL                         R1 2
+       66 GETTABLEKS                       R2 R0 K3 ["palette"]
+       68 GETTABLEKS                       R2 R2 K19 ["Key"]
+       70 CALL                             R1 1 2
+       71 JUMPIFNOTEQKS                    R2 K20 ["clothing"] ; [+3]
+       73 LOADK                            R3 K21 ["layered"]
+       74 RETURN                           R3 1
+       75 LOADK                            R3 K22 ["rigid"]
+       76 RETURN                           R3 1
+       77 GETTABLEKS                       R1 R0 K0 ["item"]
+       79 GETTABLEKS                       R1 R1 K23 ["instance"]
+       81 LOADK                            R3 K24 ["WrapLayer"]
+       82 LOADB                            R4 1
+       83 NAMECALL                         R1 R1 K25 ["FindFirstChildWhichIsA"]
+       85 CALL                             R1 3 1
+       86 JUMPIFEQKNIL                     R1 ; [+3]
+       88 LOADK                            R1 K21 ["layered"]
+       89 RETURN                           R1 1
+       90 GETTABLEKS                       R1 R0 K0 ["item"]
+       92 GETTABLEKS                       R1 R1 K23 ["instance"]
+       94 LOADK                            R3 K26 ["WrapTextureTransfer"]
+       95 LOADB                            R4 1
+       96 NAMECALL                         R1 R1 K25 ["FindFirstChildWhichIsA"]
+       98 CALL                             R1 3 1
+       99 JUMPIFEQKNIL                     R1 ; [+3]
+      101 LOADK                            R1 K27 ["makeup"]
+      102 RETURN                           R1 1
+      103 LOADK                            R1 K22 ["rigid"]
+      104 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -95,16 +92,10 @@ MAIN:
        32 GETIMPORT                        R4 K5 [require]
        34 GETTABLEKS                       R5 R0 K6 ["Src"]
        36 GETTABLEKS                       R5 R5 K11 ["Flags"]
-       38 GETTABLEKS                       R5 R5 K12 ["getFFlagAvatarPreviewerLookComposer"]
+       38 GETTABLEKS                       R5 R5 K12 ["getFFlagAvatarPreviewerClassicClothingPalettes"]
        40 CALL                             R4 1 1
-       41 GETIMPORT                        R5 K5 [require]
-       43 GETTABLEKS                       R6 R0 K6 ["Src"]
-       45 GETTABLEKS                       R6 R6 K11 ["Flags"]
-       47 GETTABLEKS                       R6 R6 K13 ["getFFlagAvatarPreviewerClassicClothingPalettes"]
-       49 CALL                             R5 1 1
-       50 DUPCLOSURE                       R6 K14 [PROTO_0]
-       51 CAPTURE                          VAL R4
-       52 CAPTURE                          VAL R2
-       53 CAPTURE                          VAL R5
-       54 CAPTURE                          VAL R3
-       55 RETURN                           R6 1
+       41 DUPCLOSURE                       R5 K13 [PROTO_0]
+       42 CAPTURE                          VAL R2
+       43 CAPTURE                          VAL R4
+       44 CAPTURE                          VAL R3
+       45 RETURN                           R5 1

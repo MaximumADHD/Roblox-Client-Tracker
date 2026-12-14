@@ -130,31 +130,33 @@ PROTO_2:
       147 CALL                             R11 2 1
       148 SETTABLEKS                       R11 R10 K17 ["AssetAccessController"]
       150 SETTABLEKS                       R10 R9 K30 ["StudioComponents"]
-      152 JUMPIFEQKNIL                     R2 ; [+4]
-      154 GETTABLEKS                       R10 R2 K31 ["UseAnimationInstance"]
-      156 JUMPIF                           R10 ; [+1]
-      157 LOADB                            R10 0
-      158 SETTABLEKS                       R10 R9 K31 ["UseAnimationInstance"]
-      160 GETUPVAL                         R10 2
-      161 GETTABLEKS                       R10 R10 K34 ["Utils"]
-      163 GETTABLEKS                       R10 R10 K35 ["createInsertAssetsPromise"]
-      165 MOVE                             R11 R4
-      166 MOVE                             R12 R5
-      167 MOVE                             R13 R6
-      168 MOVE                             R14 R7
-      169 MOVE                             R15 R8
-      170 MOVE                             R16 R9
-      171 CALL                             R10 6 1
-      172 DUPCLOSURE                       R12 K36 [PROTO_0]
-      173 CAPTURE                          UPVAL U0
-      174 CAPTURE                          UPVAL U1
-      175 NAMECALL                         R10 R10 K37 ["andThen"]
-      177 CALL                             R10 2 1
-      178 DUPCLOSURE                       R12 K38 [PROTO_1]
-      179 CAPTURE                          UPVAL U9
-      180 NAMECALL                         R10 R10 K39 ["catch"]
-      182 CALL                             R10 2 0
-      183 RETURN                           R0 0
+      152 LOADB                            R10 0
+      153 JUMPIFEQKNIL                     R2 ; [+7]
+      155 GETTABLEKS                       R11 R2 K31 ["UseAnimationInstance"]
+      157 JUMPIFEQKB                       R11 TRUE ; [+2]
+      159 LOADB                            R10 0 +1
+      160 LOADB                            R10 1
+      161 SETTABLEKS                       R10 R9 K31 ["UseAnimationInstance"]
+      163 GETUPVAL                         R10 2
+      164 GETTABLEKS                       R10 R10 K34 ["Utils"]
+      166 GETTABLEKS                       R10 R10 K35 ["createInsertAssetsPromise"]
+      168 MOVE                             R11 R4
+      169 MOVE                             R12 R5
+      170 MOVE                             R13 R6
+      171 MOVE                             R14 R7
+      172 MOVE                             R15 R8
+      173 MOVE                             R16 R9
+      174 CALL                             R10 6 1
+      175 DUPCLOSURE                       R12 K36 [PROTO_0]
+      176 CAPTURE                          UPVAL U0
+      177 CAPTURE                          UPVAL U1
+      178 NAMECALL                         R10 R10 K37 ["andThen"]
+      180 CALL                             R10 2 1
+      181 DUPCLOSURE                       R12 K38 [PROTO_1]
+      182 CAPTURE                          UPVAL U9
+      183 NAMECALL                         R10 R10 K39 ["catch"]
+      185 CALL                             R10 2 0
+      186 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -163,66 +165,66 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["AssetInsertFramework"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Analytics"]
-       27 GETTABLEKS                       R4 R4 K9 ["Types"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K8 ["Src"]
-       34 GETTABLEKS                       R5 R5 K10 ["Analytics"]
-       36 GETTABLEKS                       R5 R5 K11 ["Benchmarking"]
-       38 CALL                             R4 1 1
-       39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K8 ["Src"]
-       43 GETTABLEKS                       R6 R6 K12 ["Asset"]
-       45 GETTABLEKS                       R6 R6 K13 ["Util"]
-       47 GETTABLEKS                       R6 R6 K14 ["filterAssetInsertData"]
+        9 GETTABLEKS                       R2 R0 K6 ["Src"]
+       11 GETTABLEKS                       R2 R2 K7 ["Analytics"]
+       13 GETTABLEKS                       R2 R2 K8 ["Types"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K9 ["Packages"]
+       20 GETTABLEKS                       R3 R3 K10 ["AssetInsertFramework"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Src"]
+       27 GETTABLEKS                       R4 R4 K7 ["Analytics"]
+       29 GETTABLEKS                       R4 R4 K11 ["Benchmarking"]
+       31 CALL                             R3 1 1
+       32 GETIMPORT                        R4 K5 [require]
+       34 GETTABLEKS                       R5 R0 K6 ["Src"]
+       36 GETTABLEKS                       R5 R5 K12 ["Asset"]
+       38 GETTABLEKS                       R5 R5 K13 ["Util"]
+       40 GETTABLEKS                       R5 R5 K14 ["DEPRECATED_publishDraftAssetsForInsert"]
+       42 CALL                             R4 1 1
+       43 GETIMPORT                        R5 K5 [require]
+       45 GETTABLEKS                       R6 R0 K6 ["Src"]
+       47 GETTABLEKS                       R6 R6 K8 ["Types"]
        49 CALL                             R5 1 1
        50 GETIMPORT                        R6 K5 [require]
-       52 GETTABLEKS                       R7 R0 K8 ["Src"]
+       52 GETTABLEKS                       R7 R0 K6 ["Src"]
        54 GETTABLEKS                       R7 R7 K12 ["Asset"]
        56 GETTABLEKS                       R7 R7 K13 ["Util"]
-       58 GETTABLEKS                       R7 R7 K15 ["DEPRECATED_publishDraftAssetsForInsert"]
+       58 GETTABLEKS                       R7 R7 K15 ["filterAssetInsertData"]
        60 CALL                             R6 1 1
-       61 GETTABLEKS                       R7 R1 K16 ["Utils"]
+       61 GETTABLEKS                       R7 R2 K16 ["Utils"]
        63 GETTABLEKS                       R7 R7 K17 ["publishInventoryDraftAssetsForInsert"]
        65 GETIMPORT                        R8 K5 [require]
-       67 GETTABLEKS                       R9 R0 K8 ["Src"]
-       69 GETTABLEKS                       R9 R9 K13 ["Util"]
-       71 GETTABLEKS                       R9 R9 K18 ["logIfDebug"]
+       67 GETTABLEKS                       R9 R0 K6 ["Src"]
+       69 GETTABLEKS                       R9 R9 K18 ["Flags"]
+       71 GETTABLEKS                       R9 R9 K19 ["getFFlagAmrPublishDraftAssetsOnInsert"]
        73 CALL                             R8 1 1
        74 GETIMPORT                        R9 K5 [require]
-       76 GETTABLEKS                       R10 R0 K8 ["Src"]
-       78 GETTABLEKS                       R10 R10 K19 ["Flags"]
-       80 GETTABLEKS                       R10 R10 K20 ["getFFlagAmrPublishDraftAssetsOnInsert"]
+       76 GETTABLEKS                       R10 R0 K6 ["Src"]
+       78 GETTABLEKS                       R10 R10 K18 ["Flags"]
+       80 GETTABLEKS                       R10 R10 K20 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
        82 CALL                             R9 1 1
        83 GETIMPORT                        R10 K5 [require]
-       85 GETTABLEKS                       R11 R0 K8 ["Src"]
-       87 GETTABLEKS                       R11 R11 K19 ["Flags"]
-       89 GETTABLEKS                       R11 R11 K21 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
+       85 GETTABLEKS                       R11 R0 K6 ["Src"]
+       87 GETTABLEKS                       R11 R11 K18 ["Flags"]
+       89 GETTABLEKS                       R11 R11 K21 ["getFFlagDebugAmrOutput"]
        91 CALL                             R10 1 1
        92 GETIMPORT                        R11 K5 [require]
-       94 GETTABLEKS                       R12 R0 K8 ["Src"]
-       96 GETTABLEKS                       R12 R12 K19 ["Flags"]
-       98 GETTABLEKS                       R12 R12 K22 ["getFFlagDebugAmrOutput"]
+       94 GETTABLEKS                       R12 R0 K6 ["Src"]
+       96 GETTABLEKS                       R12 R12 K13 ["Util"]
+       98 GETTABLEKS                       R12 R12 K22 ["logIfDebug"]
       100 CALL                             R11 1 1
       101 DUPCLOSURE                       R12 K23 [PROTO_2]
-      102 CAPTURE                          VAL R4
-      103 CAPTURE                          VAL R3
-      104 CAPTURE                          VAL R1
-      105 CAPTURE                          VAL R9
-      106 CAPTURE                          VAL R10
+      102 CAPTURE                          VAL R3
+      103 CAPTURE                          VAL R1
+      104 CAPTURE                          VAL R2
+      105 CAPTURE                          VAL R8
+      106 CAPTURE                          VAL R9
       107 CAPTURE                          VAL R7
-      108 CAPTURE                          VAL R6
-      109 CAPTURE                          VAL R5
-      110 CAPTURE                          VAL R8
-      111 CAPTURE                          VAL R11
+      108 CAPTURE                          VAL R4
+      109 CAPTURE                          VAL R6
+      110 CAPTURE                          VAL R11
+      111 CAPTURE                          VAL R10
       112 RETURN                           R12 1

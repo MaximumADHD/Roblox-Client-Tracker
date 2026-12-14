@@ -1840,179 +1840,175 @@ MAIN:
       264 GETTABLEKS                       R45 R45 K60 ["getFFlagEnableUGCUploadFlowAnalytics"]
       266 CALL                             R44 1 1
       267 GETIMPORT                        R45 K6 [require]
-      269 GETTABLEKS                       R46 R12 K59 ["SharedFlags"]
-      271 GETTABLEKS                       R46 R46 K61 ["getFFlagEnableUGCBundleUploadBodyScale"]
-      273 CALL                             R45 1 1
-      274 GETIMPORT                        R46 K6 [require]
-      276 GETTABLEKS                       R47 R0 K16 ["Src"]
-      278 GETTABLEKS                       R47 R47 K50 ["Flags"]
-      280 GETTABLEKS                       R47 R47 K62 ["getFStringAssetsToBypassValidation"]
-      282 CALL                             R46 1 1
-      283 GETIMPORT                        R47 K6 [require]
-      285 GETTABLEKS                       R48 R0 K16 ["Src"]
-      287 GETTABLEKS                       R48 R48 K50 ["Flags"]
-      289 GETTABLEKS                       R48 R48 K63 ["getFFlagAssetBypassValidation"]
-      291 CALL                             R47 1 1
-      292 GETIMPORT                        R48 K6 [require]
-      294 GETTABLEKS                       R49 R0 K16 ["Src"]
-      296 GETTABLEKS                       R49 R49 K50 ["Flags"]
-      298 GETTABLEKS                       R49 R49 K64 ["getToolboxUGCValidationViaAQSEnabled"]
-      300 CALL                             R48 1 1
-      301 GETIMPORT                        R49 K6 [require]
-      303 GETTABLEKS                       R50 R12 K65 ["fetchUGCValidationFromService"]
-      305 CALL                             R49 1 1
+      269 GETTABLEKS                       R46 R0 K16 ["Src"]
+      271 GETTABLEKS                       R46 R46 K50 ["Flags"]
+      273 GETTABLEKS                       R46 R46 K61 ["getFStringAssetsToBypassValidation"]
+      275 CALL                             R45 1 1
+      276 GETIMPORT                        R46 K6 [require]
+      278 GETTABLEKS                       R47 R0 K16 ["Src"]
+      280 GETTABLEKS                       R47 R47 K50 ["Flags"]
+      282 GETTABLEKS                       R47 R47 K62 ["getFFlagAssetBypassValidation"]
+      284 CALL                             R46 1 1
+      285 GETIMPORT                        R47 K6 [require]
+      287 GETTABLEKS                       R48 R0 K16 ["Src"]
+      289 GETTABLEKS                       R48 R48 K50 ["Flags"]
+      291 GETTABLEKS                       R48 R48 K63 ["getToolboxUGCValidationViaAQSEnabled"]
+      293 CALL                             R47 1 1
+      294 GETIMPORT                        R48 K6 [require]
+      296 GETTABLEKS                       R49 R12 K64 ["fetchUGCValidationFromService"]
+      298 CALL                             R48 1 1
+      299 GETIMPORT                        R49 K55 [game]
+      301 LOADK                            R51 K65 ["ToolboxFixUGCBundleValidationCryoThingy1"]
+      302 LOADB                            R52 0
+      303 NAMECALL                         R49 R49 K57 ["DefineFastFlag"]
+      305 CALL                             R49 3 1
       306 GETIMPORT                        R50 K55 [game]
-      308 LOADK                            R52 K66 ["ToolboxFixUGCBundleValidationCryoThingy1"]
-      309 LOADB                            R53 0
-      310 NAMECALL                         R50 R50 K57 ["DefineFastFlag"]
-      312 CALL                             R50 3 1
-      313 GETIMPORT                        R51 K55 [game]
-      315 LOADK                            R53 K67 ["ToolboxRemoveRestrictedAssetWarning2"]
-      316 NAMECALL                         R51 R51 K68 ["GetFastFlag"]
-      318 CALL                             R51 2 1
-      319 GETTABLEKS                       R52 R5 K69 ["PureComponent"]
-      321 LOADK                            R54 K70 ["ConfigAssetType"]
-      322 NAMECALL                         R52 R52 K71 ["extend"]
-      324 CALL                             R52 2 1
-      325 NEWTABLE                         R53 0 0
-      327 GETIMPORT                        R54 K55 [game]
-      329 LOADK                            R56 K56 ["BodyFirstInAssetsCategory"]
-      330 NAMECALL                         R54 R54 K68 ["GetFastFlag"]
-      332 CALL                             R54 2 1
-      333 JUMPIFNOT                        R54 ; [+21]
-      334 NEWTABLE                         R54 0 4
-      336 GETTABLEKS                       R55 R37 K72 ["UGCBundleTypes"]
-      338 GETTABLEKS                       R55 R55 K73 ["Body"]
-      340 GETTABLEKS                       R56 R37 K72 ["UGCBundleTypes"]
-      342 GETTABLEKS                       R56 R56 K74 ["DynamicHead"]
-      344 GETTABLEKS                       R57 R37 K72 ["UGCBundleTypes"]
-      346 GETTABLEKS                       R57 R57 K75 ["Shoes"]
-      348 GETTABLEKS                       R58 R37 K72 ["UGCBundleTypes"]
-      350 GETTABLEKS                       R58 R58 K76 ["AvatarAnimations"]
-      352 SETLIST                          R54 R55 4 [1]
-      354 MOVE                             R53 R54
-      355 DUPCLOSURE                       R54 K77 [PROTO_0]
-      356 CAPTURE                          VAL R14
-      357 DUPCLOSURE                       R55 K78 [PROTO_14]
-      358 CAPTURE                          VAL R44
-      359 CAPTURE                          VAL R14
-      360 CAPTURE                          VAL R17
-      361 CAPTURE                          VAL R37
-      362 CAPTURE                          VAL R13
-      363 CAPTURE                          VAL R43
-      364 SETTABLEKS                       R55 R52 K79 ["init"]
-      366 DUPCLOSURE                       R55 K80 [PROTO_15]
-      367 SETTABLEKS                       R55 R52 K81 ["getAvatarItemCategoryErrorsPrimaryText"]
-      369 DUPCLOSURE                       R55 K82 [PROTO_16]
-      370 SETTABLEKS                       R55 R52 K83 ["getAvatarItemCategoryErrors"]
-      372 DUPCLOSURE                       R55 K84 [PROTO_17]
-      373 SETTABLEKS                       R55 R52 K85 ["selectedRadioButtonKeyFor"]
-      375 DUPCLOSURE                       R55 K86 [PROTO_18]
-      376 SETTABLEKS                       R55 R52 K87 ["isAvatarItemCategorySelected"]
-      378 DUPCLOSURE                       R55 K88 [PROTO_22]
+      308 LOADK                            R52 K66 ["ToolboxRemoveRestrictedAssetWarning2"]
+      309 NAMECALL                         R50 R50 K67 ["GetFastFlag"]
+      311 CALL                             R50 2 1
+      312 GETTABLEKS                       R51 R5 K68 ["PureComponent"]
+      314 LOADK                            R53 K69 ["ConfigAssetType"]
+      315 NAMECALL                         R51 R51 K70 ["extend"]
+      317 CALL                             R51 2 1
+      318 NEWTABLE                         R52 0 0
+      320 GETIMPORT                        R53 K55 [game]
+      322 LOADK                            R55 K56 ["BodyFirstInAssetsCategory"]
+      323 NAMECALL                         R53 R53 K67 ["GetFastFlag"]
+      325 CALL                             R53 2 1
+      326 JUMPIFNOT                        R53 ; [+21]
+      327 NEWTABLE                         R53 0 4
+      329 GETTABLEKS                       R54 R37 K71 ["UGCBundleTypes"]
+      331 GETTABLEKS                       R54 R54 K72 ["Body"]
+      333 GETTABLEKS                       R55 R37 K71 ["UGCBundleTypes"]
+      335 GETTABLEKS                       R55 R55 K73 ["DynamicHead"]
+      337 GETTABLEKS                       R56 R37 K71 ["UGCBundleTypes"]
+      339 GETTABLEKS                       R56 R56 K74 ["Shoes"]
+      341 GETTABLEKS                       R57 R37 K71 ["UGCBundleTypes"]
+      343 GETTABLEKS                       R57 R57 K75 ["AvatarAnimations"]
+      345 SETLIST                          R53 R54 4 [1]
+      347 MOVE                             R52 R53
+      348 DUPCLOSURE                       R53 K76 [PROTO_0]
+      349 CAPTURE                          VAL R14
+      350 DUPCLOSURE                       R54 K77 [PROTO_14]
+      351 CAPTURE                          VAL R44
+      352 CAPTURE                          VAL R14
+      353 CAPTURE                          VAL R17
+      354 CAPTURE                          VAL R37
+      355 CAPTURE                          VAL R13
+      356 CAPTURE                          VAL R43
+      357 SETTABLEKS                       R54 R51 K78 ["init"]
+      359 DUPCLOSURE                       R54 K79 [PROTO_15]
+      360 SETTABLEKS                       R54 R51 K80 ["getAvatarItemCategoryErrorsPrimaryText"]
+      362 DUPCLOSURE                       R54 K81 [PROTO_16]
+      363 SETTABLEKS                       R54 R51 K82 ["getAvatarItemCategoryErrors"]
+      365 DUPCLOSURE                       R54 K83 [PROTO_17]
+      366 SETTABLEKS                       R54 R51 K84 ["selectedRadioButtonKeyFor"]
+      368 DUPCLOSURE                       R54 K85 [PROTO_18]
+      369 SETTABLEKS                       R54 R51 K86 ["isAvatarItemCategorySelected"]
+      371 DUPCLOSURE                       R54 K87 [PROTO_22]
+      372 CAPTURE                          VAL R2
+      373 CAPTURE                          VAL R14
+      374 CAPTURE                          VAL R37
+      375 SETTABLEKS                       R54 R51 K88 ["onAssetTypeChanged"]
+      377 DUPCLOSURE                       R54 K89 [PROTO_24]
+      378 CAPTURE                          VAL R37
       379 CAPTURE                          VAL R2
-      380 CAPTURE                          VAL R14
-      381 CAPTURE                          VAL R37
-      382 SETTABLEKS                       R55 R52 K89 ["onAssetTypeChanged"]
-      384 DUPCLOSURE                       R55 K90 [PROTO_24]
-      385 CAPTURE                          VAL R37
-      386 CAPTURE                          VAL R2
-      387 SETTABLEKS                       R55 R52 K91 ["resetValidation"]
-      389 DUPCLOSURE                       R55 K92 [PROTO_25]
-      390 SETTABLEKS                       R55 R52 K93 ["cancelValidationTasks"]
-      392 DUPCLOSURE                       R55 K94 [PROTO_26]
-      393 SETTABLEKS                       R55 R52 K95 ["getErrorMessageWithCount"]
-      395 DUPCLOSURE                       R55 K96 [PROTO_27]
-      396 CAPTURE                          VAL R37
-      397 SETTABLEKS                       R55 R52 K97 ["getValidationStatusMessage"]
-      399 DUPCLOSURE                       R55 K98 [PROTO_28]
-      400 CAPTURE                          VAL R37
-      401 SETTABLEKS                       R55 R52 K99 ["getValidationStatusColor"]
-      403 DUPCLOSURE                       R55 K100 [PROTO_29]
-      404 SETTABLEKS                       R55 R52 K101 ["getAssetCategoryIndex"]
-      406 NEWCLOSURE                       R55 P13
-      407 CAPTURE                          VAL R14
-      408 CAPTURE                          REF R53
-      409 CAPTURE                          VAL R19
-      410 CAPTURE                          VAL R20
-      411 CAPTURE                          VAL R41
-      412 SETTABLEKS                       R55 R52 K102 ["getDropdownItemsFor"]
-      414 DUPCLOSURE                       R55 K103 [PROTO_32]
-      415 SETTABLEKS                       R55 R52 K104 ["getDropdownItems"]
-      417 DUPCLOSURE                       R55 K105 [PROTO_33]
-      418 CAPTURE                          VAL R14
-      419 CAPTURE                          VAL R21
-      420 CAPTURE                          VAL R5
-      421 CAPTURE                          VAL R24
-      422 CAPTURE                          VAL R16
-      423 CAPTURE                          VAL R20
-      424 SETTABLEKS                       R55 R52 K106 ["getMissingOptionalPartsMessage"]
-      426 DUPCLOSURE                       R55 K107 [PROTO_34]
-      427 CAPTURE                          VAL R14
-      428 CAPTURE                          VAL R21
-      429 CAPTURE                          VAL R5
-      430 CAPTURE                          VAL R24
-      431 CAPTURE                          VAL R16
-      432 SETTABLEKS                       R55 R52 K108 ["getUnknownMeshPartMessage"]
-      434 DUPCLOSURE                       R55 K109 [PROTO_35]
-      435 CAPTURE                          VAL R39
-      436 SETTABLEKS                       R55 R52 K110 ["checkAvatarItemDependencies"]
-      438 DUPCLOSURE                       R55 K111 [PROTO_36]
-      439 CAPTURE                          VAL R40
-      440 SETTABLEKS                       R55 R52 K112 ["didMount"]
-      442 DUPCLOSURE                       R55 K113 [PROTO_41]
-      443 CAPTURE                          VAL R40
-      444 CAPTURE                          VAL R39
-      445 CAPTURE                          VAL R37
-      446 CAPTURE                          VAL R14
-      447 CAPTURE                          VAL R15
-      448 CAPTURE                          VAL R47
-      449 CAPTURE                          VAL R46
-      450 CAPTURE                          VAL R48
-      451 CAPTURE                          VAL R49
-      452 CAPTURE                          VAL R8
-      453 SETTABLEKS                       R55 R52 K114 ["didUpdate"]
-      455 DUPCLOSURE                       R55 K115 [PROTO_42]
-      456 SETTABLEKS                       R55 R52 K116 ["willUnmount"]
-      458 DUPCLOSURE                       R55 K117 [PROTO_44]
-      459 CAPTURE                          VAL R21
-      460 CAPTURE                          VAL R37
-      461 CAPTURE                          VAL R39
-      462 CAPTURE                          VAL R38
-      463 CAPTURE                          VAL R51
-      464 CAPTURE                          VAL R5
-      465 CAPTURE                          VAL R23
-      466 CAPTURE                          VAL R28
-      467 CAPTURE                          VAL R4
-      468 CAPTURE                          VAL R34
-      469 CAPTURE                          VAL R33
-      470 CAPTURE                          VAL R31
-      471 CAPTURE                          VAL R18
-      472 CAPTURE                          VAL R16
-      473 SETTABLEKS                       R55 R52 K118 ["render"]
-      475 DUPCLOSURE                       R55 K119 [PROTO_45]
-      476 CAPTURE                          VAL R40
-      477 CAPTURE                          VAL R39
-      478 DUPCLOSURE                       R56 K120 [PROTO_49]
-      479 CAPTURE                          VAL R25
-      480 CAPTURE                          VAL R26
-      481 CAPTURE                          VAL R40
-      482 CAPTURE                          VAL R27
-      483 MOVE                             R57 R10
-      484 DUPTABLE                         R58 K122 [{"Stylizer", "Localization"}]
-      485 GETTABLEKS                       R59 R9 K121 ["Stylizer"]
-      487 SETTABLEKS                       R59 R58 K121 ["Stylizer"]
-      489 GETTABLEKS                       R59 R9 K26 ["Localization"]
-      491 SETTABLEKS                       R59 R58 K26 ["Localization"]
-      493 CALL                             R57 1 1
-      494 MOVE                             R58 R52
-      495 CALL                             R57 1 1
-      496 MOVE                             R52 R57
-      497 GETTABLEKS                       R57 R6 K123 ["connect"]
-      499 MOVE                             R58 R55
-      500 MOVE                             R59 R56
-      501 CALL                             R57 2 1
-      502 MOVE                             R58 R52
-      503 CALL                             R57 1 -1
-      504 CLOSEUPVALS                      R53
-      505 RETURN                           R57 -1
+      380 SETTABLEKS                       R54 R51 K90 ["resetValidation"]
+      382 DUPCLOSURE                       R54 K91 [PROTO_25]
+      383 SETTABLEKS                       R54 R51 K92 ["cancelValidationTasks"]
+      385 DUPCLOSURE                       R54 K93 [PROTO_26]
+      386 SETTABLEKS                       R54 R51 K94 ["getErrorMessageWithCount"]
+      388 DUPCLOSURE                       R54 K95 [PROTO_27]
+      389 CAPTURE                          VAL R37
+      390 SETTABLEKS                       R54 R51 K96 ["getValidationStatusMessage"]
+      392 DUPCLOSURE                       R54 K97 [PROTO_28]
+      393 CAPTURE                          VAL R37
+      394 SETTABLEKS                       R54 R51 K98 ["getValidationStatusColor"]
+      396 DUPCLOSURE                       R54 K99 [PROTO_29]
+      397 SETTABLEKS                       R54 R51 K100 ["getAssetCategoryIndex"]
+      399 NEWCLOSURE                       R54 P13
+      400 CAPTURE                          VAL R14
+      401 CAPTURE                          REF R52
+      402 CAPTURE                          VAL R19
+      403 CAPTURE                          VAL R20
+      404 CAPTURE                          VAL R41
+      405 SETTABLEKS                       R54 R51 K101 ["getDropdownItemsFor"]
+      407 DUPCLOSURE                       R54 K102 [PROTO_32]
+      408 SETTABLEKS                       R54 R51 K103 ["getDropdownItems"]
+      410 DUPCLOSURE                       R54 K104 [PROTO_33]
+      411 CAPTURE                          VAL R14
+      412 CAPTURE                          VAL R21
+      413 CAPTURE                          VAL R5
+      414 CAPTURE                          VAL R24
+      415 CAPTURE                          VAL R16
+      416 CAPTURE                          VAL R20
+      417 SETTABLEKS                       R54 R51 K105 ["getMissingOptionalPartsMessage"]
+      419 DUPCLOSURE                       R54 K106 [PROTO_34]
+      420 CAPTURE                          VAL R14
+      421 CAPTURE                          VAL R21
+      422 CAPTURE                          VAL R5
+      423 CAPTURE                          VAL R24
+      424 CAPTURE                          VAL R16
+      425 SETTABLEKS                       R54 R51 K107 ["getUnknownMeshPartMessage"]
+      427 DUPCLOSURE                       R54 K108 [PROTO_35]
+      428 CAPTURE                          VAL R39
+      429 SETTABLEKS                       R54 R51 K109 ["checkAvatarItemDependencies"]
+      431 DUPCLOSURE                       R54 K110 [PROTO_36]
+      432 CAPTURE                          VAL R40
+      433 SETTABLEKS                       R54 R51 K111 ["didMount"]
+      435 DUPCLOSURE                       R54 K112 [PROTO_41]
+      436 CAPTURE                          VAL R40
+      437 CAPTURE                          VAL R39
+      438 CAPTURE                          VAL R37
+      439 CAPTURE                          VAL R14
+      440 CAPTURE                          VAL R15
+      441 CAPTURE                          VAL R46
+      442 CAPTURE                          VAL R45
+      443 CAPTURE                          VAL R47
+      444 CAPTURE                          VAL R48
+      445 CAPTURE                          VAL R8
+      446 SETTABLEKS                       R54 R51 K113 ["didUpdate"]
+      448 DUPCLOSURE                       R54 K114 [PROTO_42]
+      449 SETTABLEKS                       R54 R51 K115 ["willUnmount"]
+      451 DUPCLOSURE                       R54 K116 [PROTO_44]
+      452 CAPTURE                          VAL R21
+      453 CAPTURE                          VAL R37
+      454 CAPTURE                          VAL R39
+      455 CAPTURE                          VAL R38
+      456 CAPTURE                          VAL R50
+      457 CAPTURE                          VAL R5
+      458 CAPTURE                          VAL R23
+      459 CAPTURE                          VAL R28
+      460 CAPTURE                          VAL R4
+      461 CAPTURE                          VAL R34
+      462 CAPTURE                          VAL R33
+      463 CAPTURE                          VAL R31
+      464 CAPTURE                          VAL R18
+      465 CAPTURE                          VAL R16
+      466 SETTABLEKS                       R54 R51 K117 ["render"]
+      468 DUPCLOSURE                       R54 K118 [PROTO_45]
+      469 CAPTURE                          VAL R40
+      470 CAPTURE                          VAL R39
+      471 DUPCLOSURE                       R55 K119 [PROTO_49]
+      472 CAPTURE                          VAL R25
+      473 CAPTURE                          VAL R26
+      474 CAPTURE                          VAL R40
+      475 CAPTURE                          VAL R27
+      476 MOVE                             R56 R10
+      477 DUPTABLE                         R57 K121 [{"Stylizer", "Localization"}]
+      478 GETTABLEKS                       R58 R9 K120 ["Stylizer"]
+      480 SETTABLEKS                       R58 R57 K120 ["Stylizer"]
+      482 GETTABLEKS                       R58 R9 K26 ["Localization"]
+      484 SETTABLEKS                       R58 R57 K26 ["Localization"]
+      486 CALL                             R56 1 1
+      487 MOVE                             R57 R51
+      488 CALL                             R56 1 1
+      489 MOVE                             R51 R56
+      490 GETTABLEKS                       R56 R6 K122 ["connect"]
+      492 MOVE                             R57 R54
+      493 MOVE                             R58 R55
+      494 CALL                             R56 2 1
+      495 MOVE                             R57 R51
+      496 CALL                             R56 1 -1
+      497 CLOSEUPVALS                      R52
+      498 RETURN                           R56 -1

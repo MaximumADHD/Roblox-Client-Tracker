@@ -233,7 +233,7 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
@@ -241,13 +241,13 @@ MAIN:
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Dash"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Framework"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
-       35 GETTABLEKS                       R5 R4 K11 ["ContextServices"]
+       35 GETTABLEKS                       R5 R3 K11 ["ContextServices"]
        37 GETTABLEKS                       R6 R5 K12 ["Localization"]
        39 GETIMPORT                        R7 K5 [require]
        41 GETTABLEKS                       R8 R0 K13 ["Src"]
@@ -256,40 +256,40 @@ MAIN:
        47 CALL                             R7 1 1
        48 GETIMPORT                        R8 K5 [require]
        50 GETTABLEKS                       R9 R0 K13 ["Src"]
-       52 GETTABLEKS                       R9 R9 K16 ["Util"]
-       54 GETTABLEKS                       R9 R9 K17 ["Dialogs"]
-       56 GETTABLEKS                       R9 R9 K18 ["useQuickShareState"]
-       58 CALL                             R8 1 1
-       59 GETIMPORT                        R9 K5 [require]
-       61 GETTABLEKS                       R10 R0 K13 ["Src"]
-       63 GETTABLEKS                       R10 R10 K19 ["Types"]
-       65 CALL                             R9 1 1
-       66 GETIMPORT                        R10 K5 [require]
-       68 GETTABLEKS                       R11 R0 K13 ["Src"]
-       70 GETTABLEKS                       R11 R11 K20 ["Components"]
-       72 GETTABLEKS                       R11 R11 K21 ["App"]
-       74 GETTABLEKS                       R11 R11 K17 ["Dialogs"]
-       76 GETTABLEKS                       R11 R11 K22 ["QuickShareDialog"]
-       78 GETTABLEKS                       R11 R11 K23 ["ShareView"]
-       80 GETTABLEKS                       R11 R11 K24 ["SelectedView"]
-       82 CALL                             R10 1 1
-       83 GETIMPORT                        R11 K5 [require]
-       85 GETTABLEKS                       R12 R0 K13 ["Src"]
-       87 GETTABLEKS                       R12 R12 K20 ["Components"]
-       89 GETTABLEKS                       R12 R12 K21 ["App"]
-       91 GETTABLEKS                       R12 R12 K17 ["Dialogs"]
-       93 GETTABLEKS                       R12 R12 K22 ["QuickShareDialog"]
-       95 GETTABLEKS                       R12 R12 K23 ["ShareView"]
-       97 GETTABLEKS                       R12 R12 K25 ["SelectedEntry"]
+       52 GETTABLEKS                       R9 R9 K16 ["Components"]
+       54 GETTABLEKS                       R9 R9 K17 ["App"]
+       56 GETTABLEKS                       R9 R9 K18 ["Dialogs"]
+       58 GETTABLEKS                       R9 R9 K19 ["QuickShareDialog"]
+       60 GETTABLEKS                       R9 R9 K20 ["ShareView"]
+       62 GETTABLEKS                       R9 R9 K21 ["SelectedEntry"]
+       64 CALL                             R8 1 1
+       65 GETIMPORT                        R9 K5 [require]
+       67 GETTABLEKS                       R10 R0 K13 ["Src"]
+       69 GETTABLEKS                       R10 R10 K16 ["Components"]
+       71 GETTABLEKS                       R10 R10 K17 ["App"]
+       73 GETTABLEKS                       R10 R10 K18 ["Dialogs"]
+       75 GETTABLEKS                       R10 R10 K19 ["QuickShareDialog"]
+       77 GETTABLEKS                       R10 R10 K20 ["ShareView"]
+       79 GETTABLEKS                       R10 R10 K22 ["SelectedView"]
+       81 CALL                             R9 1 1
+       82 GETIMPORT                        R10 K5 [require]
+       84 GETTABLEKS                       R11 R0 K13 ["Src"]
+       86 GETTABLEKS                       R11 R11 K23 ["Types"]
+       88 CALL                             R10 1 1
+       89 GETIMPORT                        R11 K5 [require]
+       91 GETTABLEKS                       R12 R0 K13 ["Src"]
+       93 GETTABLEKS                       R12 R12 K24 ["Util"]
+       95 GETTABLEKS                       R12 R12 K18 ["Dialogs"]
+       97 GETTABLEKS                       R12 R12 K25 ["useQuickShareState"]
        99 CALL                             R11 1 1
       100 DUPCLOSURE                       R12 K26 [PROTO_5]
       101 CAPTURE                          VAL R7
-      102 CAPTURE                          VAL R9
+      102 CAPTURE                          VAL R10
       103 CAPTURE                          VAL R6
-      104 CAPTURE                          VAL R8
-      105 CAPTURE                          VAL R1
+      104 CAPTURE                          VAL R11
+      105 CAPTURE                          VAL R4
       106 CAPTURE                          VAL R2
-      107 CAPTURE                          VAL R10
-      108 CAPTURE                          VAL R3
-      109 CAPTURE                          VAL R11
+      107 CAPTURE                          VAL R9
+      108 CAPTURE                          VAL R1
+      109 CAPTURE                          VAL R8
       110 RETURN                           R12 1

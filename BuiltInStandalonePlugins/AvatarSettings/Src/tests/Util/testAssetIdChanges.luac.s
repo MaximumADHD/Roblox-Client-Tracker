@@ -52,75 +52,71 @@ PROTO_1:
        11 GETUPVAL                         R10 0
        12 GETTABLEKS                       R10 R10 K4 ["validAnimationAssetIdMap"]
        14 GETTABLE                         R9 R10 R3
-       15 JUMPIFNOT                        R9 ; [+17]
+       15 JUMPIFNOT                        R9 ; [+11]
        16 GETTABLEKS                       R9 R2 K1 ["property"]
        18 JUMPIFEQKS                       R9 K5 ["CustomIdleAlt1Animation"] ; [+5]
        20 GETTABLEKS                       R9 R2 K1 ["property"]
        22 JUMPIFNOTEQKS                    R9 K6 ["CustomSwimIdleAnimation"] ; [+3]
        24 ADDK                             R8 R8 K7 [200]
-       25 JUMP                             ; [+7]
-       26 GETTABLEKS                       R9 R2 K1 ["property"]
-       28 JUMPIFNOTEQKS                    R9 K8 ["CustomIdleAlt2Animation"] ; [+3]
-       30 ADDK                             R8 R8 K9 [300]
-       31 JUMP                             ; [+1]
-       32 ADDK                             R8 R8 K10 [100]
-       33 GETUPVAL                         R9 1
-       34 GETTABLEKS                       R10 R1 K11 ["assetIdInput"]
-       36 CALL                             R9 1 0
-       37 GETTABLEKS                       R9 R0 K12 ["mouseClickOverInstanceAndEnterText"]
-       39 GETTABLEKS                       R10 R1 K11 ["assetIdInput"]
-       41 FASTCALL1                        TOSTRING R3 ; [+3]
-       42 MOVE                             R12 R3
-       43 GETIMPORT                        R11 K14 [tostring]
-       45 CALL                             R11 1 1
-       46 CALL                             R9 2 0
-       47 GETUPVAL                         R9 2
-       48 GETTABLEKS                       R10 R1 K11 ["assetIdInput"]
-       50 GETTABLEKS                       R10 R10 K15 ["Text"]
-       52 CALL                             R9 1 1
-       53 GETTABLEKS                       R9 R9 K16 ["toBe"]
-       55 FASTCALL1                        TOSTRING R8 ; [+3]
-       56 MOVE                             R11 R8
-       57 GETIMPORT                        R10 K14 [tostring]
-       59 CALL                             R10 1 1
-       60 CALL                             R9 1 0
-       61 GETUPVAL                         R9 2
-       62 GETTABLE                         R10 R5 R6
-       63 CALL                             R9 1 1
-       64 GETTABLEKS                       R9 R9 K16 ["toBe"]
-       66 MOVE                             R10 R8
-       67 CALL                             R9 1 0
-       68 GETUPVAL                         R9 2
-       69 GETTABLE                         R10 R5 R7
-       70 CALL                             R9 1 1
-       71 GETTABLEKS                       R9 R9 K16 ["toBe"]
-       73 GETTABLEKS                       R10 R1 K17 ["isChecked"]
-       75 CALL                             R10 0 -1
-       76 CALL                             R9 -1 0
-       77 SETTABLE                         R4 R5 R6
-       78 GETTABLE                         R10 R5 R7
-       79 NOT                              R9 R10
-       80 SETTABLE                         R9 R5 R7
-       81 GETTABLEKS                       R9 R0 K18 ["updateStylingServiceUnitTestOnly"]
-       83 CALL                             R9 0 0
-       84 GETUPVAL                         R9 2
-       85 GETTABLEKS                       R10 R1 K11 ["assetIdInput"]
-       87 GETTABLEKS                       R10 R10 K15 ["Text"]
-       89 CALL                             R9 1 1
-       90 GETTABLEKS                       R9 R9 K16 ["toBe"]
-       92 FASTCALL1                        TOSTRING R4 ; [+3]
-       93 MOVE                             R11 R4
-       94 GETIMPORT                        R10 K14 [tostring]
-       96 CALL                             R10 1 1
-       97 CALL                             R9 1 0
-       98 GETUPVAL                         R9 2
-       99 GETTABLEKS                       R10 R1 K17 ["isChecked"]
-      101 CALL                             R10 0 -1
-      102 CALL                             R9 -1 1
-      103 GETTABLEKS                       R9 R9 K16 ["toBe"]
-      105 GETTABLE                         R10 R5 R7
-      106 CALL                             R9 1 0
-      107 RETURN                           R0 0
+       25 JUMP                             ; [+1]
+       26 ADDK                             R8 R8 K8 [100]
+       27 GETUPVAL                         R9 1
+       28 GETTABLEKS                       R10 R1 K9 ["assetIdInput"]
+       30 CALL                             R9 1 0
+       31 GETTABLEKS                       R9 R0 K10 ["mouseClickOverInstanceAndEnterText"]
+       33 GETTABLEKS                       R10 R1 K9 ["assetIdInput"]
+       35 FASTCALL1                        TOSTRING R3 ; [+3]
+       36 MOVE                             R12 R3
+       37 GETIMPORT                        R11 K12 [tostring]
+       39 CALL                             R11 1 1
+       40 CALL                             R9 2 0
+       41 GETUPVAL                         R9 2
+       42 GETTABLEKS                       R10 R1 K9 ["assetIdInput"]
+       44 GETTABLEKS                       R10 R10 K13 ["Text"]
+       46 CALL                             R9 1 1
+       47 GETTABLEKS                       R9 R9 K14 ["toBe"]
+       49 FASTCALL1                        TOSTRING R8 ; [+3]
+       50 MOVE                             R11 R8
+       51 GETIMPORT                        R10 K12 [tostring]
+       53 CALL                             R10 1 1
+       54 CALL                             R9 1 0
+       55 GETUPVAL                         R9 2
+       56 GETTABLE                         R10 R5 R6
+       57 CALL                             R9 1 1
+       58 GETTABLEKS                       R9 R9 K14 ["toBe"]
+       60 MOVE                             R10 R8
+       61 CALL                             R9 1 0
+       62 GETUPVAL                         R9 2
+       63 GETTABLE                         R10 R5 R7
+       64 CALL                             R9 1 1
+       65 GETTABLEKS                       R9 R9 K14 ["toBe"]
+       67 GETTABLEKS                       R10 R1 K15 ["isChecked"]
+       69 CALL                             R10 0 -1
+       70 CALL                             R9 -1 0
+       71 SETTABLE                         R4 R5 R6
+       72 GETTABLE                         R10 R5 R7
+       73 NOT                              R9 R10
+       74 SETTABLE                         R9 R5 R7
+       75 GETTABLEKS                       R9 R0 K16 ["updateStylingServiceUnitTestOnly"]
+       77 CALL                             R9 0 0
+       78 GETUPVAL                         R9 2
+       79 GETTABLEKS                       R10 R1 K9 ["assetIdInput"]
+       81 GETTABLEKS                       R10 R10 K13 ["Text"]
+       83 CALL                             R9 1 1
+       84 GETTABLEKS                       R9 R9 K14 ["toBe"]
+       86 FASTCALL1                        TOSTRING R4 ; [+3]
+       87 MOVE                             R11 R4
+       88 GETIMPORT                        R10 K12 [tostring]
+       90 CALL                             R10 1 1
+       91 CALL                             R9 1 0
+       92 GETUPVAL                         R9 2
+       93 GETTABLEKS                       R10 R1 K15 ["isChecked"]
+       95 CALL                             R10 0 -1
+       96 CALL                             R9 -1 1
+       97 GETTABLEKS                       R9 R9 K14 ["toBe"]
+       99 GETTABLE                         R10 R5 R7
+      100 CALL                             R9 1 0
+      101 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

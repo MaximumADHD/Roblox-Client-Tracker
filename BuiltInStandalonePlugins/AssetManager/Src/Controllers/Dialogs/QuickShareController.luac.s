@@ -423,33 +423,33 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["AssetManagement"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Dash"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K10 ["Framework"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K11 ["Dash"]
+       30 GETTABLEKS                       R5 R0 K10 ["Src"]
+       32 GETTABLEKS                       R5 R5 K11 ["Types"]
        34 CALL                             R4 1 1
        35 GETTABLEKS                       R5 R3 K12 ["Util"]
        37 GETTABLEKS                       R6 R5 K13 ["Signal"]
        39 GETIMPORT                        R7 K5 [require]
-       41 GETTABLEKS                       R8 R0 K8 ["Src"]
-       43 GETTABLEKS                       R8 R8 K14 ["Networking"]
-       45 GETTABLEKS                       R8 R8 K15 ["getFriendsAsync"]
+       41 GETTABLEKS                       R8 R0 K10 ["Src"]
+       43 GETTABLEKS                       R8 R8 K14 ["Flags"]
+       45 GETTABLEKS                       R8 R8 K15 ["getFFlagAmrUseAssetManagementNetworking"]
        47 CALL                             R7 1 1
        48 GETIMPORT                        R8 K5 [require]
-       50 GETTABLEKS                       R9 R0 K8 ["Src"]
-       52 GETTABLEKS                       R9 R9 K12 ["Util"]
-       54 GETTABLEKS                       R9 R9 K16 ["logIfDebug"]
+       50 GETTABLEKS                       R9 R0 K10 ["Src"]
+       52 GETTABLEKS                       R9 R9 K16 ["Networking"]
+       54 GETTABLEKS                       R9 R9 K17 ["getFriendsAsync"]
        56 CALL                             R8 1 1
        57 GETIMPORT                        R9 K5 [require]
-       59 GETTABLEKS                       R10 R0 K8 ["Src"]
-       61 GETTABLEKS                       R10 R10 K17 ["Flags"]
-       63 GETTABLEKS                       R10 R10 K18 ["getFFlagAmrUseAssetManagementNetworking"]
+       59 GETTABLEKS                       R10 R0 K10 ["Src"]
+       61 GETTABLEKS                       R10 R10 K12 ["Util"]
+       63 GETTABLEKS                       R10 R10 K18 ["logIfDebug"]
        65 CALL                             R9 1 1
        66 GETTABLEKS                       R10 R1 K19 ["Enums"]
        68 GETTABLEKS                       R10 R10 K20 ["PermissionsAction"]
@@ -474,18 +474,18 @@ MAIN:
        96 CAPTURE                          VAL R10
        97 SETTABLEKS                       R14 R12 K33 ["updateCollaborator"]
        99 DUPCLOSURE                       R14 K34 [PROTO_11]
-      100 CAPTURE                          VAL R8
-      101 CAPTURE                          VAL R4
+      100 CAPTURE                          VAL R9
+      101 CAPTURE                          VAL R2
       102 CAPTURE                          VAL R11
-      103 CAPTURE                          VAL R9
+      103 CAPTURE                          VAL R7
       104 CAPTURE                          VAL R1
-      105 CAPTURE                          VAL R7
+      105 CAPTURE                          VAL R8
       106 SETTABLEKS                       R14 R12 K35 ["_loadCollaboratorItems"]
       108 DUPCLOSURE                       R14 K36 [PROTO_13]
-      109 CAPTURE                          VAL R4
+      109 CAPTURE                          VAL R2
       110 SETTABLEKS                       R14 R12 K37 ["_addCollaboratorItems"]
       112 DUPCLOSURE                       R14 K38 [PROTO_14]
-      113 CAPTURE                          VAL R4
+      113 CAPTURE                          VAL R2
       114 SETTABLEKS                       R14 R12 K39 ["getCollaboratorItems"]
       116 DUPCLOSURE                       R14 K40 [PROTO_15]
       117 CAPTURE                          VAL R11

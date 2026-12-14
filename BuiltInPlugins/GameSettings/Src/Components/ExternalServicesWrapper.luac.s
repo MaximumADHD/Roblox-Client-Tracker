@@ -55,9 +55,22 @@ PROTO_0:
        82 LOADK                            R3 K14 ["Expected a PluginTheme object"]
        83 GETIMPORT                        R1 K4 [assert]
        85 CALL                             R1 2 0
-       86 RETURN                           R0 0
+       86 GETUPVAL                         R2 1
+       87 CALL                             R2 0 1
+       88 JUMPIFNOT                        R2 ; [+5]
+       89 GETTABLEKS                       R1 R0 K0 ["props"]
+       91 GETTABLEKS                       R1 R1 K15 ["design"]
+       93 JUMP                             ; [+1]
+       94 LOADNIL                          R1
+       95 SETTABLEKS                       R1 R0 K15 ["design"]
+       97 RETURN                           R0 0
 
 PROTO_1:
+        0 LOADNIL                          R1
+        1 SETTABLEKS                       R1 R0 K0 ["design"]
+        3 RETURN                           R0 0
+
+PROTO_2:
         0 GETTABLEKS                       R2 R0 K0 ["props"]
         2 GETUPVAL                         R3 0
         3 GETTABLEKS                       R3 R3 K1 ["Children"]
@@ -126,12 +139,19 @@ PROTO_1:
        97 FASTCALL                         TABLE_INSERT ; [+2]
        98 GETIMPORT                        R10 K14 [table.insert]
       100 CALL                             R10 -1 0
-      101 GETUPVAL                         R10 1
-      102 GETTABLEKS                       R10 R10 K18 ["provide"]
-      104 MOVE                             R11 R9
-      105 MOVE                             R12 R1
-      106 CALL                             R10 2 -1
-      107 RETURN                           R10 -1
+      101 GETTABLEKS                       R10 R0 K18 ["design"]
+      103 JUMPIFNOT                        R10 ; [+8]
+      104 GETTABLEKS                       R12 R0 K18 ["design"]
+      106 FASTCALL2                        TABLE_INSERT R9 R12 ; [+4]
+      108 MOVE                             R11 R9
+      109 GETIMPORT                        R10 K14 [table.insert]
+      111 CALL                             R10 2 0
+      112 GETUPVAL                         R10 1
+      113 GETTABLEKS                       R10 R10 K19 ["provide"]
+      115 MOVE                             R11 R9
+      116 MOVE                             R12 R1
+      117 CALL                             R10 2 -1
+      118 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -147,22 +167,30 @@ MAIN:
        18 GETTABLEKS                       R3 R0 K5 ["Packages"]
        20 GETTABLEKS                       R3 R3 K7 ["Framework"]
        22 CALL                             R2 1 1
-       23 GETTABLEKS                       R2 R2 K8 ["ContextServices"]
-       25 GETIMPORT                        R3 K4 [require]
-       27 GETTABLEKS                       R4 R0 K9 ["Src"]
-       29 GETTABLEKS                       R4 R4 K8 ["ContextServices"]
-       31 GETTABLEKS                       R4 R4 K10 ["Dialog"]
-       33 CALL                             R3 1 1
-       34 GETTABLEKS                       R4 R1 K11 ["PureComponent"]
-       36 LOADK                            R6 K12 ["ServiceWrapper"]
-       37 NAMECALL                         R4 R4 K13 ["extend"]
-       39 CALL                             R4 2 1
-       40 DUPCLOSURE                       R5 K14 [PROTO_0]
-       41 CAPTURE                          VAL R1
-       42 SETTABLEKS                       R5 R4 K15 ["init"]
-       44 DUPCLOSURE                       R5 K16 [PROTO_1]
-       45 CAPTURE                          VAL R1
-       46 CAPTURE                          VAL R2
-       47 CAPTURE                          VAL R3
-       48 SETTABLEKS                       R5 R4 K17 ["render"]
-       50 RETURN                           R4 1
+       23 GETTABLEKS                       R3 R2 K8 ["ContextServices"]
+       25 GETIMPORT                        R4 K4 [require]
+       27 GETTABLEKS                       R5 R0 K9 ["Src"]
+       29 GETTABLEKS                       R5 R5 K8 ["ContextServices"]
+       31 GETTABLEKS                       R5 R5 K10 ["Dialog"]
+       33 CALL                             R4 1 1
+       34 GETIMPORT                        R5 K4 [require]
+       36 GETTABLEKS                       R6 R0 K9 ["Src"]
+       38 GETTABLEKS                       R6 R6 K11 ["Flags"]
+       40 GETTABLEKS                       R6 R6 K12 ["getFFlagGameSettingsMigrateStyledDialog"]
+       42 CALL                             R5 1 1
+       43 GETTABLEKS                       R6 R1 K13 ["PureComponent"]
+       45 LOADK                            R8 K14 ["ServiceWrapper"]
+       46 NAMECALL                         R6 R6 K15 ["extend"]
+       48 CALL                             R6 2 1
+       49 DUPCLOSURE                       R7 K16 [PROTO_0]
+       50 CAPTURE                          VAL R1
+       51 CAPTURE                          VAL R5
+       52 SETTABLEKS                       R7 R6 K17 ["init"]
+       54 DUPCLOSURE                       R7 K18 [PROTO_1]
+       55 SETTABLEKS                       R7 R6 K19 ["willUnmount"]
+       57 DUPCLOSURE                       R7 K20 [PROTO_2]
+       58 CAPTURE                          VAL R1
+       59 CAPTURE                          VAL R3
+       60 CAPTURE                          VAL R4
+       61 SETTABLEKS                       R7 R6 K21 ["render"]
+       63 RETURN                           R6 1

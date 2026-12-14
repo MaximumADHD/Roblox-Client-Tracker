@@ -58,20 +58,21 @@ PROTO_6:
        14 SETTABLEKS                       R2 R0 K1 ["_sendTime"]
        16 GETTABLEKS                       R2 R0 K1 ["_sendTime"]
        18 LOADN                            R3 0
-       19 JUMPIFNOTLT                      R2 R3 ; [+19]
+       19 JUMPIFNOTLT                      R2 R3 ; [+21]
        21 GETTABLEKS                       R4 R0 K2 ["_callback"]
        23 JUMPIFNOTEQKNIL                  R4 ; [+2]
        25 LOADB                            R3 0 +1
        26 LOADB                            R3 1
-       27 FASTCALL1                        ASSERT R3 ; [+2]
-       28 GETIMPORT                        R2 K4 [assert]
-       30 CALL                             R2 1 0
-       31 GETTABLEKS                       R2 R0 K2 ["_callback"]
-       33 GETTABLEKS                       R3 R0 K5 ["_latestKeyPress"]
-       35 CALL                             R2 1 0
-       36 LOADK                            R2 K6 [0.1]
-       37 SETTABLEKS                       R2 R0 K1 ["_sendTime"]
-       39 RETURN                           R0 0
+       27 FASTCALL2K                       ASSERT R3 K3 ; [+4]
+       29 LOADK                            R4 K3 ["KeyHoldDetector callback is not set"]
+       30 GETIMPORT                        R2 K5 [assert]
+       32 CALL                             R2 2 0
+       33 GETTABLEKS                       R2 R0 K2 ["_callback"]
+       35 GETTABLEKS                       R3 R0 K6 ["_latestKeyPress"]
+       37 CALL                             R2 1 0
+       38 LOADK                            R2 K7 [0.1]
+       39 SETTABLEKS                       R2 R0 K1 ["_sendTime"]
+       41 RETURN                           R0 0
 
 PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["_heartbeatConnection"]

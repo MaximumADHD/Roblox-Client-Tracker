@@ -478,93 +478,93 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
-       13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Resources"]
-       27 GETTABLEKS                       R4 R4 K11 ["Constants"]
+        9 GETTABLEKS                       R2 R0 K6 ["Src"]
+       11 GETTABLEKS                       R2 R2 K7 ["Resources"]
+       13 GETTABLEKS                       R2 R2 K8 ["Constants"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K5 [require]
+       18 GETTABLEKS                       R3 R0 K9 ["Packages"]
+       20 GETTABLEKS                       R3 R3 K10 ["Dash"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Src"]
+       27 GETTABLEKS                       R4 R4 K11 ["Types"]
        29 CALL                             R3 1 1
        30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K8 ["Src"]
+       32 GETTABLEKS                       R5 R0 K6 ["Src"]
        34 GETTABLEKS                       R5 R5 K12 ["Util"]
        36 GETTABLEKS                       R5 R5 K13 ["copyAssetId"]
        38 CALL                             R4 1 1
        39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K8 ["Src"]
+       41 GETTABLEKS                       R6 R0 K6 ["Src"]
        43 GETTABLEKS                       R6 R6 K12 ["Util"]
        45 GETTABLEKS                       R6 R6 K14 ["copyAssetInfosToClipboard"]
        47 CALL                             R5 1 1
        48 GETIMPORT                        R6 K5 [require]
-       50 GETTABLEKS                       R7 R0 K8 ["Src"]
-       52 GETTABLEKS                       R7 R7 K12 ["Util"]
-       54 GETTABLEKS                       R7 R7 K15 ["Dialogs"]
-       56 GETTABLEKS                       R7 R7 K16 ["openConfirmBulkOpenBrowser"]
-       58 CALL                             R6 1 1
-       59 GETIMPORT                        R7 K5 [require]
-       61 GETTABLEKS                       R8 R0 K8 ["Src"]
-       63 GETTABLEKS                       R8 R8 K12 ["Util"]
-       65 GETTABLEKS                       R8 R8 K17 ["openItemsInBrowser"]
-       67 CALL                             R7 1 1
-       68 GETIMPORT                        R8 K5 [require]
-       70 GETTABLEKS                       R9 R0 K8 ["Src"]
-       72 GETTABLEKS                       R9 R9 K18 ["Flags"]
-       74 GETTABLEKS                       R9 R9 K19 ["getFFlagAmrAddCopyUriOption"]
-       76 CALL                             R8 1 1
-       77 GETIMPORT                        R9 K5 [require]
-       79 GETTABLEKS                       R10 R0 K8 ["Src"]
-       81 GETTABLEKS                       R10 R10 K18 ["Flags"]
-       83 GETTABLEKS                       R10 R10 K20 ["getFFlagAmrAssetDetailView"]
+       50 GETTABLEKS                       R7 R0 K6 ["Src"]
+       52 GETTABLEKS                       R7 R7 K15 ["Flags"]
+       54 GETTABLEKS                       R7 R7 K16 ["getFFlagAmrAddCopyUriOption"]
+       56 CALL                             R6 1 1
+       57 GETIMPORT                        R7 K5 [require]
+       59 GETTABLEKS                       R8 R0 K6 ["Src"]
+       61 GETTABLEKS                       R8 R8 K15 ["Flags"]
+       63 GETTABLEKS                       R8 R8 K17 ["getFFlagAmrAssetDetailView"]
+       65 CALL                             R7 1 1
+       66 GETIMPORT                        R8 K5 [require]
+       68 GETTABLEKS                       R9 R0 K6 ["Src"]
+       70 GETTABLEKS                       R9 R9 K15 ["Flags"]
+       72 GETTABLEKS                       R9 R9 K18 ["getFFlagAmrCopyVersionedUri"]
+       74 CALL                             R8 1 1
+       75 GETIMPORT                        R9 K5 [require]
+       77 GETTABLEKS                       R10 R0 K6 ["Src"]
+       79 GETTABLEKS                       R10 R10 K12 ["Util"]
+       81 GETTABLEKS                       R10 R10 K19 ["Dialogs"]
+       83 GETTABLEKS                       R10 R10 K20 ["openConfirmBulkOpenBrowser"]
        85 CALL                             R9 1 1
        86 GETIMPORT                        R10 K5 [require]
-       88 GETTABLEKS                       R11 R0 K8 ["Src"]
-       90 GETTABLEKS                       R11 R11 K18 ["Flags"]
-       92 GETTABLEKS                       R11 R11 K21 ["getFFlagAmrCopyVersionedUri"]
+       88 GETTABLEKS                       R11 R0 K6 ["Src"]
+       90 GETTABLEKS                       R11 R11 K12 ["Util"]
+       92 GETTABLEKS                       R11 R11 K21 ["openItemsInBrowser"]
        94 CALL                             R10 1 1
        95 DUPTABLE                         R11 K28 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "CopyId", ["OnItemClicked"], ["ShouldRender"]}]
        96 DUPCLOSURE                       R12 K29 [PROTO_0]
-       97 CAPTURE                          VAL R10
+       97 CAPTURE                          VAL R8
        98 CAPTURE                          VAL R4
        99 SETTABLEKS                       R12 R11 K26 ["OnItemClicked"]
       101 DUPCLOSURE                       R12 K30 [PROTO_1]
-      102 CAPTURE                          VAL R1
+      102 CAPTURE                          VAL R2
       103 SETTABLEKS                       R12 R11 K27 ["ShouldRender"]
       105 DUPTABLE                         R12 K32 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "CopyUri", ["OnItemClicked"], ["ShouldRender"]}]
       106 DUPCLOSURE                       R13 K33 [PROTO_2]
-      107 CAPTURE                          VAL R10
+      107 CAPTURE                          VAL R8
       108 CAPTURE                          VAL R4
       109 SETTABLEKS                       R13 R12 K26 ["OnItemClicked"]
       111 DUPCLOSURE                       R13 K34 [PROTO_3]
-      112 CAPTURE                          VAL R8
-      113 CAPTURE                          VAL R1
-      114 CAPTURE                          VAL R2
+      112 CAPTURE                          VAL R6
+      113 CAPTURE                          VAL R2
+      114 CAPTURE                          VAL R3
       115 SETTABLEKS                       R13 R12 K27 ["ShouldRender"]
       117 DUPTABLE                         R13 K36 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "CopyIds", ["OnItemClicked"], ["ShouldRender"]}]
       118 DUPCLOSURE                       R14 K37 [PROTO_4]
-      119 CAPTURE                          VAL R10
+      119 CAPTURE                          VAL R8
       120 CAPTURE                          VAL R4
       121 SETTABLEKS                       R14 R13 K26 ["OnItemClicked"]
       123 DUPCLOSURE                       R14 K38 [PROTO_5]
-      124 CAPTURE                          VAL R1
+      124 CAPTURE                          VAL R2
       125 SETTABLEKS                       R14 R13 K27 ["ShouldRender"]
       127 DUPTABLE                         R14 K40 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "CopyUris", ["OnItemClicked"], ["ShouldRender"]}]
       128 DUPCLOSURE                       R15 K41 [PROTO_6]
-      129 CAPTURE                          VAL R10
+      129 CAPTURE                          VAL R8
       130 CAPTURE                          VAL R4
       131 SETTABLEKS                       R15 R14 K26 ["OnItemClicked"]
       133 DUPCLOSURE                       R15 K42 [PROTO_8]
-      134 CAPTURE                          VAL R8
-      135 CAPTURE                          VAL R1
-      136 CAPTURE                          VAL R2
+      134 CAPTURE                          VAL R6
+      135 CAPTURE                          VAL R2
+      136 CAPTURE                          VAL R3
       137 SETTABLEKS                       R15 R14 K27 ["ShouldRender"]
       139 DUPTABLE                         R15 K44 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "CopyInfo", ["OnItemClicked"], ["ShouldRender"]}]
       140 DUPCLOSURE                       R16 K45 [PROTO_9]
-      141 CAPTURE                          VAL R1
+      141 CAPTURE                          VAL R2
       142 CAPTURE                          VAL R5
       143 SETTABLEKS                       R16 R15 K26 ["OnItemClicked"]
       145 DUPCLOSURE                       R16 K46 [PROTO_10]
@@ -579,26 +579,26 @@ MAIN:
       156 SETLIST                          R17 R18 5 [1]
       158 SETTABLEKS                       R17 R16 K48 ["Children"]
       160 DUPCLOSURE                       R17 K50 [PROTO_11]
-      161 CAPTURE                          VAL R2
+      161 CAPTURE                          VAL R3
       162 SETTABLEKS                       R17 R16 K27 ["ShouldRender"]
       164 DUPTABLE                         R17 K53 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "SelectAll", ["OnItemClicked"], ["ShouldRender"], ["ShouldDisable"]}]
       165 DUPCLOSURE                       R18 K54 [PROTO_12]
       166 SETTABLEKS                       R18 R17 K26 ["OnItemClicked"]
       168 DUPCLOSURE                       R18 K55 [PROTO_13]
-      169 CAPTURE                          VAL R2
+      169 CAPTURE                          VAL R3
       170 SETTABLEKS                       R18 R17 K27 ["ShouldRender"]
       172 DUPCLOSURE                       R18 K56 [PROTO_14]
-      173 CAPTURE                          VAL R1
+      173 CAPTURE                          VAL R2
       174 SETTABLEKS                       R18 R17 K52 ["ShouldDisable"]
       176 DUPCLOSURE                       R18 K57 [PROTO_15]
-      177 CAPTURE                          VAL R2
+      177 CAPTURE                          VAL R3
       178 DUPTABLE                         R19 K59 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ViewInBrowser", ["OnItemClicked"], ["ShouldRender"]}]
       179 DUPCLOSURE                       R20 K60 [PROTO_16]
-      180 CAPTURE                          VAL R1
-      181 CAPTURE                          VAL R2
-      182 CAPTURE                          VAL R3
-      183 CAPTURE                          VAL R6
-      184 CAPTURE                          VAL R7
+      180 CAPTURE                          VAL R2
+      181 CAPTURE                          VAL R3
+      182 CAPTURE                          VAL R1
+      183 CAPTURE                          VAL R9
+      184 CAPTURE                          VAL R10
       185 SETTABLEKS                       R20 R19 K26 ["OnItemClicked"]
       187 SETTABLEKS                       R18 R19 K27 ["ShouldRender"]
       189 DUPTABLE                         R20 K63 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "ViewDetails", ["GetTextSubKey"], ["OnItemClicked"], ["ShouldRender"]}]
@@ -607,7 +607,7 @@ MAIN:
       193 DUPCLOSURE                       R21 K65 [PROTO_18]
       194 SETTABLEKS                       R21 R20 K26 ["OnItemClicked"]
       196 DUPCLOSURE                       R21 K66 [PROTO_19]
-      197 CAPTURE                          VAL R2
+      197 CAPTURE                          VAL R3
       198 SETTABLEKS                       R21 R20 K27 ["ShouldRender"]
       200 DUPTABLE                         R21 K68 [{["TextKey"] = "ContextMenu", ["TextSubKey"] = "View", ["Children"], ["ShouldRender"]}]
       201 NEWTABLE                         R22 0 2
@@ -616,23 +616,23 @@ MAIN:
       205 SETLIST                          R22 R23 2 [1]
       207 SETTABLEKS                       R22 R21 K48 ["Children"]
       209 DUPCLOSURE                       R22 K69 [PROTO_20]
-      210 CAPTURE                          VAL R9
+      210 CAPTURE                          VAL R7
       211 CAPTURE                          VAL R18
       212 SETTABLEKS                       R22 R21 K27 ["ShouldRender"]
-      214 GETTABLEKS                       R22 R1 K70 ["join"]
+      214 GETTABLEKS                       R22 R2 K70 ["join"]
       216 MOVE                             R23 R20
       217 DUPTABLE                         R24 K71 [{"ShouldRender"}]
       218 DUPCLOSURE                       R25 K72 [PROTO_21]
-      219 CAPTURE                          VAL R9
-      220 CAPTURE                          VAL R2
+      219 CAPTURE                          VAL R7
+      220 CAPTURE                          VAL R3
       221 CAPTURE                          VAL R18
       222 SETTABLEKS                       R25 R24 K27 ["ShouldRender"]
       224 CALL                             R22 2 1
-      225 GETTABLEKS                       R23 R1 K70 ["join"]
+      225 GETTABLEKS                       R23 R2 K70 ["join"]
       227 MOVE                             R24 R19
       228 DUPTABLE                         R25 K71 [{"ShouldRender"}]
       229 DUPCLOSURE                       R26 K73 [PROTO_22]
-      230 CAPTURE                          VAL R9
+      230 CAPTURE                          VAL R7
       231 CAPTURE                          VAL R18
       232 SETTABLEKS                       R26 R25 K27 ["ShouldRender"]
       234 CALL                             R23 2 1

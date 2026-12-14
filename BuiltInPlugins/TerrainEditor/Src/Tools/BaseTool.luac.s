@@ -58,65 +58,67 @@ PROTO_2:
        30 SETTABLEKS                       R7 R0 K13 ["_stylizer"]
        32 SETTABLEKS                       R8 R0 K14 ["_toolController"]
        34 SETTABLEKS                       R2 R0 K15 ["_services"]
-       36 DUPTABLE                         R11 K18 [{"icon", "name"}]
-       37 DUPTABLE                         R12 K20 [{"Image"}]
-       38 LOADK                            R13 K21 ["%*.png"]
-       39 LOADK                            R16 K22 ["rbxasset://studio_svg_textures/Lua/TerrainEditor/%s/Large/"]
-       40 GETTABLEKS                       R17 R0 K7 ["_name"]
-       42 CONCAT                           R15 R16 R17
-       43 NAMECALL                         R13 R13 K23 ["format"]
-       45 CALL                             R13 2 1
-       46 SETTABLEKS                       R13 R12 K19 ["Image"]
-       48 SETTABLEKS                       R12 R11 K16 ["icon"]
-       50 LOADK                            R14 K24 ["BaseTool"]
-       51 GETTABLEKS                       R15 R0 K7 ["_name"]
-       53 NAMECALL                         R12 R4 K25 ["getText"]
-       55 CALL                             R12 3 1
-       56 SETTABLEKS                       R12 R11 K17 ["name"]
-       58 SETTABLEKS                       R11 R0 K26 ["_tile"]
-       60 SETTABLEKS                       R9 R0 K27 ["_persistentUserSettings"]
-       62 SETTABLEKS                       R10 R0 K28 ["_sessionUserSettings"]
-       64 NEWTABLE                         R11 0 0
-       66 SETTABLEKS                       R11 R0 K29 ["_overrides"]
+       36 DUPTABLE                         R11 K19 [{"id", "icon", "name"}]
+       37 GETTABLEKS                       R12 R0 K7 ["_name"]
+       39 SETTABLEKS                       R12 R11 K16 ["id"]
+       41 DUPTABLE                         R12 K21 [{"Image"}]
+       42 LOADK                            R13 K22 ["%*.png"]
+       43 LOADK                            R16 K23 ["rbxasset://studio_svg_textures/Lua/TerrainEditor/%s/Large/"]
+       44 GETTABLEKS                       R17 R0 K7 ["_name"]
+       46 CONCAT                           R15 R16 R17
+       47 NAMECALL                         R13 R13 K24 ["format"]
+       49 CALL                             R13 2 1
+       50 SETTABLEKS                       R13 R12 K20 ["Image"]
+       52 SETTABLEKS                       R12 R11 K17 ["icon"]
+       54 LOADK                            R14 K25 ["BaseTool"]
+       55 GETTABLEKS                       R15 R0 K7 ["_name"]
+       57 NAMECALL                         R12 R4 K26 ["getText"]
+       59 CALL                             R12 3 1
+       60 SETTABLEKS                       R12 R11 K18 ["name"]
+       62 SETTABLEKS                       R11 R0 K27 ["_tile"]
+       64 SETTABLEKS                       R9 R0 K28 ["_persistentUserSettings"]
+       66 SETTABLEKS                       R10 R0 K29 ["_sessionUserSettings"]
        68 NEWTABLE                         R11 0 0
-       70 SETTABLEKS                       R11 R0 K30 ["_errors"]
-       72 LOADB                            R11 0
-       73 SETTABLEKS                       R11 R0 K31 ["_isRunning"]
-       75 LOADNIL                          R11
-       76 SETTABLEKS                       R11 R0 K32 ["_materialPayload"]
-       78 NEWTABLE                         R11 0 0
-       80 SETTABLEKS                       R11 R0 K33 ["_validateFunctions"]
-       82 GETUPVAL                         R11 0
-       83 GETTABLEKS                       R11 R11 K34 ["new"]
-       85 CALL                             R11 0 1
-       86 SETTABLEKS                       R11 R0 K35 ["OnFormChanged"]
-       88 GETUPVAL                         R11 0
-       89 GETTABLEKS                       R11 R11 K34 ["new"]
-       91 CALL                             R11 0 1
-       92 SETTABLEKS                       R11 R0 K36 ["OnGizmoChanged"]
-       94 GETUPVAL                         R11 0
-       95 GETTABLEKS                       R11 R11 K34 ["new"]
-       97 CALL                             R11 0 1
-       98 SETTABLEKS                       R11 R0 K37 ["OnInternalsChanged"]
-      100 GETUPVAL                         R11 0
-      101 GETTABLEKS                       R11 R11 K34 ["new"]
-      103 CALL                             R11 0 1
-      104 SETTABLEKS                       R11 R0 K38 ["OnNoteChanged"]
-      106 GETUPVAL                         R11 0
-      107 GETTABLEKS                       R11 R11 K34 ["new"]
-      109 CALL                             R11 0 1
-      110 SETTABLEKS                       R11 R0 K39 ["OnShortcutChanged"]
-      112 GETUPVAL                         R11 0
-      113 GETTABLEKS                       R11 R11 K34 ["new"]
-      115 CALL                             R11 0 1
-      116 SETTABLEKS                       R11 R0 K40 ["OnOperationChanged"]
-      118 NEWTABLE                         R11 0 0
-      120 SETTABLEKS                       R11 R0 K41 ["_shortcutConnections"]
+       70 SETTABLEKS                       R11 R0 K30 ["_overrides"]
+       72 NEWTABLE                         R11 0 0
+       74 SETTABLEKS                       R11 R0 K31 ["_errors"]
+       76 LOADB                            R11 0
+       77 SETTABLEKS                       R11 R0 K32 ["_isRunning"]
+       79 LOADNIL                          R11
+       80 SETTABLEKS                       R11 R0 K33 ["_materialPayload"]
+       82 NEWTABLE                         R11 0 0
+       84 SETTABLEKS                       R11 R0 K34 ["_validateFunctions"]
+       86 GETUPVAL                         R11 0
+       87 GETTABLEKS                       R11 R11 K35 ["new"]
+       89 CALL                             R11 0 1
+       90 SETTABLEKS                       R11 R0 K36 ["OnFormChanged"]
+       92 GETUPVAL                         R11 0
+       93 GETTABLEKS                       R11 R11 K35 ["new"]
+       95 CALL                             R11 0 1
+       96 SETTABLEKS                       R11 R0 K37 ["OnGizmoChanged"]
+       98 GETUPVAL                         R11 0
+       99 GETTABLEKS                       R11 R11 K35 ["new"]
+      101 CALL                             R11 0 1
+      102 SETTABLEKS                       R11 R0 K38 ["OnInternalsChanged"]
+      104 GETUPVAL                         R11 0
+      105 GETTABLEKS                       R11 R11 K35 ["new"]
+      107 CALL                             R11 0 1
+      108 SETTABLEKS                       R11 R0 K39 ["OnNoteChanged"]
+      110 GETUPVAL                         R11 0
+      111 GETTABLEKS                       R11 R11 K35 ["new"]
+      113 CALL                             R11 0 1
+      114 SETTABLEKS                       R11 R0 K40 ["OnShortcutChanged"]
+      116 GETUPVAL                         R11 0
+      117 GETTABLEKS                       R11 R11 K35 ["new"]
+      119 CALL                             R11 0 1
+      120 SETTABLEKS                       R11 R0 K41 ["OnOperationChanged"]
       122 NEWTABLE                         R11 0 0
-      124 SETTABLEKS                       R11 R0 K42 ["_shortcuts"]
-      126 NAMECALL                         R11 R0 K43 ["registerShortcuts"]
-      128 CALL                             R11 1 0
-      129 RETURN                           R0 1
+      124 SETTABLEKS                       R11 R0 K42 ["_shortcutConnections"]
+      126 NEWTABLE                         R11 0 0
+      128 SETTABLEKS                       R11 R0 K43 ["_shortcuts"]
+      130 NAMECALL                         R11 R0 K44 ["registerShortcuts"]
+      132 CALL                             R11 1 0
+      133 RETURN                           R0 1
 
 PROTO_3:
         0 MOVE                             R2 R0

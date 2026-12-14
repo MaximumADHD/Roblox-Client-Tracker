@@ -1032,60 +1032,61 @@ PROTO_35:
        60 CALL                             R2 2 1
        61 GETUPVAL                         R3 2
        62 CALL                             R3 0 1
-       63 JUMPIFNOT                        R3 ; [+30]
+       63 JUMPIFNOT                        R3 ; [+32]
        64 GETUPVAL                         R3 0
        65 GETTABLEKS                       R3 R3 K0 ["createElement"]
        67 GETUPVAL                         R4 3
-       68 DUPTABLE                         R5 K22 [{"telemetry", "onEditSlot", "onRequestCompleted", "onRequestOpened", "ref"}]
-       69 GETTABLEKS                       R6 R0 K17 ["telemetry"]
-       71 SETTABLEKS                       R6 R5 K17 ["telemetry"]
-       73 GETTABLEKS                       R6 R0 K23 ["editTerrainSlot"]
-       75 SETTABLEKS                       R6 R5 K18 ["onEditSlot"]
-       77 GETTABLEKS                       R6 R0 K24 ["onTerrainRequestCompleted"]
-       79 SETTABLEKS                       R6 R5 K19 ["onRequestCompleted"]
-       81 GETTABLEKS                       R6 R0 K25 ["onTerrainRequestOpened"]
-       83 SETTABLEKS                       R6 R5 K20 ["onRequestOpened"]
-       85 GETTABLEKS                       R6 R0 K26 ["terrainMaterialPickerControllerRef"]
-       87 SETTABLEKS                       R6 R5 K21 ["ref"]
-       89 DUPTABLE                         R6 K28 [{"MainView"}]
-       90 SETTABLEKS                       R2 R6 K27 ["MainView"]
-       92 CALL                             R3 3 1
-       93 MOVE                             R2 R3
-       94 GETUPVAL                         R3 0
-       95 GETTABLEKS                       R3 R3 K0 ["createElement"]
-       97 GETUPVAL                         R4 4
-       98 DUPTABLE                         R5 K32 [{"enabled", "localization", "onStyleSheetChange", "plugin"}]
-       99 GETUPVAL                         R6 2
-      100 CALL                             R6 0 1
-      101 SETTABLEKS                       R6 R5 K29 ["enabled"]
-      103 GETTABLEKS                       R6 R0 K33 ["foundationLocalization"]
-      105 SETTABLEKS                       R6 R5 K30 ["localization"]
-      107 GETTABLEKS                       R6 R0 K34 ["onFoundationStyleSheetChange"]
-      109 SETTABLEKS                       R6 R5 K31 ["onStyleSheetChange"]
-      111 SETTABLEKS                       R1 R5 K1 ["plugin"]
-      113 DUPTABLE                         R6 K28 [{"MainView"}]
-      114 SETTABLEKS                       R2 R6 K27 ["MainView"]
-      116 CALL                             R3 3 1
-      117 MOVE                             R2 R3
-      118 GETUPVAL                         R3 0
-      119 GETTABLEKS                       R3 R3 K0 ["createElement"]
-      121 GETUPVAL                         R4 5
-      122 DUPTABLE                         R5 K46 [{["CreateWidgetImmediately"] = False, ["Enabled"], ["Modal"] = False, ["Title"] = "MaterialPicker", ["Size"], ["OnClose"], ["OnWidgetFocused"], ["PassesThroughMouseEvents"] = True}]
-      123 GETTABLEKS                       R6 R0 K16 ["state"]
-      125 GETTABLEKS                       R6 R6 K29 ["enabled"]
-      127 SETTABLEKS                       R6 R5 K37 ["Enabled"]
-      129 GETTABLEKS                       R6 R0 K47 ["themeTable"]
-      131 GETTABLEKS                       R6 R6 K48 ["Popup"]
-      133 GETTABLEKS                       R6 R6 K41 ["Size"]
-      135 SETTABLEKS                       R6 R5 K41 ["Size"]
-      137 GETTABLEKS                       R6 R0 K2 ["onClose"]
-      139 SETTABLEKS                       R6 R5 K42 ["OnClose"]
-      141 GETTABLEKS                       R6 R0 K49 ["onWidgetFocused"]
-      143 SETTABLEKS                       R6 R5 K43 ["OnWidgetFocused"]
-      145 DUPTABLE                         R6 K51 [{"Content"}]
-      146 SETTABLEKS                       R2 R6 K50 ["Content"]
-      148 CALL                             R3 3 -1
-      149 RETURN                           R3 -1
+       68 DUPTABLE                         R5 K22 [{"plugin", "telemetry", "onEditSlot", "onRequestCompleted", "onRequestOpened", "ref"}]
+       69 SETTABLEKS                       R1 R5 K1 ["plugin"]
+       71 GETTABLEKS                       R6 R0 K17 ["telemetry"]
+       73 SETTABLEKS                       R6 R5 K17 ["telemetry"]
+       75 GETTABLEKS                       R6 R0 K23 ["editTerrainSlot"]
+       77 SETTABLEKS                       R6 R5 K18 ["onEditSlot"]
+       79 GETTABLEKS                       R6 R0 K24 ["onTerrainRequestCompleted"]
+       81 SETTABLEKS                       R6 R5 K19 ["onRequestCompleted"]
+       83 GETTABLEKS                       R6 R0 K25 ["onTerrainRequestOpened"]
+       85 SETTABLEKS                       R6 R5 K20 ["onRequestOpened"]
+       87 GETTABLEKS                       R6 R0 K26 ["terrainMaterialPickerControllerRef"]
+       89 SETTABLEKS                       R6 R5 K21 ["ref"]
+       91 DUPTABLE                         R6 K28 [{"MainView"}]
+       92 SETTABLEKS                       R2 R6 K27 ["MainView"]
+       94 CALL                             R3 3 1
+       95 MOVE                             R2 R3
+       96 GETUPVAL                         R3 0
+       97 GETTABLEKS                       R3 R3 K0 ["createElement"]
+       99 GETUPVAL                         R4 4
+      100 DUPTABLE                         R5 K32 [{"enabled", "localization", "onStyleSheetChange", "plugin"}]
+      101 GETUPVAL                         R6 2
+      102 CALL                             R6 0 1
+      103 SETTABLEKS                       R6 R5 K29 ["enabled"]
+      105 GETTABLEKS                       R6 R0 K33 ["foundationLocalization"]
+      107 SETTABLEKS                       R6 R5 K30 ["localization"]
+      109 GETTABLEKS                       R6 R0 K34 ["onFoundationStyleSheetChange"]
+      111 SETTABLEKS                       R6 R5 K31 ["onStyleSheetChange"]
+      113 SETTABLEKS                       R1 R5 K1 ["plugin"]
+      115 DUPTABLE                         R6 K28 [{"MainView"}]
+      116 SETTABLEKS                       R2 R6 K27 ["MainView"]
+      118 CALL                             R3 3 1
+      119 MOVE                             R2 R3
+      120 GETUPVAL                         R3 0
+      121 GETTABLEKS                       R3 R3 K0 ["createElement"]
+      123 GETUPVAL                         R4 5
+      124 DUPTABLE                         R5 K46 [{["CreateWidgetImmediately"] = False, ["Enabled"], ["Modal"] = False, ["Title"] = "MaterialPicker", ["Size"], ["OnClose"], ["OnWidgetFocused"], ["PassesThroughMouseEvents"] = True}]
+      125 GETTABLEKS                       R6 R0 K16 ["state"]
+      127 GETTABLEKS                       R6 R6 K29 ["enabled"]
+      129 SETTABLEKS                       R6 R5 K37 ["Enabled"]
+      131 GETTABLEKS                       R6 R0 K47 ["themeTable"]
+      133 GETTABLEKS                       R6 R6 K48 ["Popup"]
+      135 GETTABLEKS                       R6 R6 K41 ["Size"]
+      137 SETTABLEKS                       R6 R5 K41 ["Size"]
+      139 GETTABLEKS                       R6 R0 K2 ["onClose"]
+      141 SETTABLEKS                       R6 R5 K42 ["OnClose"]
+      143 GETTABLEKS                       R6 R0 K49 ["onWidgetFocused"]
+      145 SETTABLEKS                       R6 R5 K43 ["OnWidgetFocused"]
+      147 DUPTABLE                         R6 K51 [{"Content"}]
+      148 SETTABLEKS                       R2 R6 K50 ["Content"]
+      150 CALL                             R3 3 -1
+      151 RETURN                           R3 -1
 
 PROTO_36:
         0 GETUPVAL                         R1 0

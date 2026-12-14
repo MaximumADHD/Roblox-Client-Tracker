@@ -31,7 +31,7 @@ PROTO_2:
         7 FORGPREP_NEXT                    R3
         8 GETTABLEKS                       R8 R1 K2 ["SoundAssetChecker"]
        10 MOVE                             R10 R6
-       11 NAMECALL                         R8 R8 K3 ["addAssetId"]
+       11 NAMECALL                         R8 R8 K3 ["refreshAssetId"]
        13 CALL                             R8 2 0
        14 GETUPVAL                         R8 1
        15 MOVE                             R9 R7

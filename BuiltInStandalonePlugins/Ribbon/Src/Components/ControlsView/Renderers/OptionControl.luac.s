@@ -160,106 +160,146 @@ PROTO_1:
       153 MOVE                             R14 R11
       154 JUMPIFNOT                        R14 ; [+2]
       155 GETTABLEKS                       R14 R11 K25 ["Enabled"]
-      157 LOADNIL                          R15
-      158 JUMPIFNOT                        R4 ; [+11]
-      159 GETTABLEKS                       R17 R4 K14 ["Value"]
-      161 FASTCALL1                        TYPEOF R17 ; [+2]
-      162 GETIMPORT                        R16 K16 [typeof]
-      164 CALL                             R16 1 1
-      165 JUMPIFNOTEQKS                    R16 K26 ["boolean"] ; [+4]
-      167 GETTABLEKS                       R15 R4 K14 ["Value"]
-      169 JUMP                             ; [+20]
-      170 JUMPIFNOT                        R4 ; [+12]
-      171 GETTABLEKS                       R16 R2 K13 ["SettingValue"]
-      173 JUMPIFNOT                        R16 ; [+9]
-      174 GETTABLEKS                       R16 R4 K14 ["Value"]
-      176 GETTABLEKS                       R17 R2 K13 ["SettingValue"]
-      178 JUMPIFEQ                         R16 R17 ; [+2]
-      180 LOADB                            R15 0 +1
-      181 LOADB                            R15 1
-      182 JUMP                             ; [+7]
-      183 GETTABLEKS                       R16 R2 K27 ["Selected"]
-      185 JUMPIFNOT                        R16 ; [+3]
-      186 GETTABLEKS                       R15 R2 K27 ["Selected"]
-      188 JUMP                             ; [+1]
-      189 LOADB                            R15 0
-      190 LOADNIL                          R16
-      191 JUMPIFNOT                        R3 ; [+3]
-      192 GETTABLEKS                       R16 R3 K28 ["Checked"]
-      194 JUMP                             ; [+5]
-      195 JUMPIFNOT                        R11 ; [+3]
-      196 GETTABLEKS                       R16 R11 K28 ["Checked"]
-      198 JUMP                             ; [+1]
-      199 LOADB                            R16 0
-      200 LOADNIL                          R17
-      201 JUMPIFNOT                        R11 ; [+9]
-      202 GETTABLEKS                       R18 R11 K29 ["Visible"]
-      204 JUMPIFEQKNIL                     R18 ; [+4]
-      206 GETTABLEKS                       R17 R11 K29 ["Visible"]
-      208 JUMP                             ; [+11]
-      209 LOADB                            R17 1
-      210 JUMP                             ; [+9]
-      211 JUMPIFNOT                        R5 ; [+8]
-      212 GETTABLEKS                       R18 R5 K29 ["Visible"]
-      214 JUMPIFEQKNIL                     R18 ; [+4]
-      216 GETTABLEKS                       R17 R5 K29 ["Visible"]
-      218 JUMP                             ; [+1]
-      219 LOADB                            R17 1
-      220 JUMPIFNOT                        R3 ; [+3]
-      221 GETTABLEKS                       R18 R3 K30 ["Checkable"]
-      223 JUMP                             ; [+5]
-      224 JUMPIFNOT                        R11 ; [+3]
-      225 GETTABLEKS                       R18 R11 K30 ["Checkable"]
-      227 JUMP                             ; [+1]
-      228 LOADNIL                          R18
-      229 GETUPVAL                         R19 4
-      230 GETUPVAL                         R20 5
-      231 DUPTABLE                         R21 K40 [{"OnSelect", "Children", "Disabled", "Selected", "Visible", "Checkable", "Checked", "Id", "Icon", "LayoutOrder", "MenuView", "Size", "Text", "Tooltip", "WidgetUri", "ReserveCheckmarkSpace"}]
-      232 NEWCLOSURE                       R22 P0
-      233 CAPTURE                          VAL R2
-      234 CAPTURE                          VAL R0
-      235 CAPTURE                          REF R3
-      236 CAPTURE                          VAL R11
-      237 SETTABLEKS                       R22 R21 K31 ["OnSelect"]
-      239 SETTABLEKS                       R9 R21 K22 ["Children"]
-      241 NOT                              R22 R14
-      242 SETTABLEKS                       R22 R21 K32 ["Disabled"]
-      244 SETTABLEKS                       R15 R21 K27 ["Selected"]
-      246 SETTABLEKS                       R17 R21 K29 ["Visible"]
-      248 SETTABLEKS                       R18 R21 K30 ["Checkable"]
-      250 SETTABLEKS                       R16 R21 K28 ["Checked"]
-      252 GETTABLEKS                       R22 R2 K8 ["Id"]
-      254 SETTABLEKS                       R22 R21 K8 ["Id"]
-      256 SETTABLEKS                       R13 R21 K23 ["Icon"]
-      258 GETTABLEKS                       R22 R0 K33 ["LayoutOrder"]
-      260 SETTABLEKS                       R22 R21 K33 ["LayoutOrder"]
-      262 GETTABLEKS                       R22 R0 K34 ["MenuView"]
-      264 SETTABLEKS                       R22 R21 K34 ["MenuView"]
-      266 GETTABLEKS                       R22 R2 K35 ["Size"]
-      268 SETTABLEKS                       R22 R21 K35 ["Size"]
-      270 GETUPVAL                         R22 6
-      271 MOVE                             R23 R1
-      272 LOADK                            R24 K36 ["Text"]
-      273 MOVE                             R25 R7
-      274 MOVE                             R26 R2
-      275 MOVE                             R27 R5
-      276 CALL                             R22 5 1
-      277 SETTABLEKS                       R22 R21 K36 ["Text"]
-      279 GETUPVAL                         R22 6
-      280 MOVE                             R23 R1
-      281 LOADK                            R24 K37 ["Tooltip"]
-      282 MOVE                             R25 R7
-      283 MOVE                             R26 R2
-      284 MOVE                             R27 R5
-      285 CALL                             R22 5 1
-      286 SETTABLEKS                       R22 R21 K37 ["Tooltip"]
-      288 GETTABLEKS                       R22 R0 K38 ["WidgetUri"]
-      290 SETTABLEKS                       R22 R21 K38 ["WidgetUri"]
-      292 GETTABLEKS                       R22 R2 K39 ["ReserveCheckmarkSpace"]
-      294 SETTABLEKS                       R22 R21 K39 ["ReserveCheckmarkSpace"]
-      296 CALL                             R19 2 -1
-      297 CLOSEUPVALS                      R3
-      298 RETURN                           R19 -1
+      157 GETUPVAL                         R15 4
+      158 CALL                             R15 0 1
+      159 JUMPIFNOT                        R15 ; [+5]
+      160 GETTABLEKS                       R15 R2 K25 ["Enabled"]
+      162 JUMPIFNOTEQKB                    R15 FALSE ; [+2]
+      164 LOADB                            R14 0
+      165 LOADNIL                          R15
+      166 JUMPIFNOT                        R4 ; [+11]
+      167 GETTABLEKS                       R17 R4 K14 ["Value"]
+      169 FASTCALL1                        TYPEOF R17 ; [+2]
+      170 GETIMPORT                        R16 K16 [typeof]
+      172 CALL                             R16 1 1
+      173 JUMPIFNOTEQKS                    R16 K26 ["boolean"] ; [+4]
+      175 GETTABLEKS                       R15 R4 K14 ["Value"]
+      177 JUMP                             ; [+20]
+      178 JUMPIFNOT                        R4 ; [+12]
+      179 GETTABLEKS                       R16 R2 K13 ["SettingValue"]
+      181 JUMPIFNOT                        R16 ; [+9]
+      182 GETTABLEKS                       R16 R4 K14 ["Value"]
+      184 GETTABLEKS                       R17 R2 K13 ["SettingValue"]
+      186 JUMPIFEQ                         R16 R17 ; [+2]
+      188 LOADB                            R15 0 +1
+      189 LOADB                            R15 1
+      190 JUMP                             ; [+7]
+      191 GETTABLEKS                       R16 R2 K27 ["Selected"]
+      193 JUMPIFNOT                        R16 ; [+3]
+      194 GETTABLEKS                       R15 R2 K27 ["Selected"]
+      196 JUMP                             ; [+1]
+      197 LOADB                            R15 0
+      198 LOADNIL                          R16
+      199 JUMPIFNOT                        R3 ; [+3]
+      200 GETTABLEKS                       R16 R3 K28 ["Checked"]
+      202 JUMP                             ; [+15]
+      203 JUMPIFNOT                        R11 ; [+3]
+      204 GETTABLEKS                       R16 R11 K28 ["Checked"]
+      206 JUMP                             ; [+11]
+      207 GETUPVAL                         R17 4
+      208 CALL                             R17 0 1
+      209 JUMPIFNOT                        R17 ; [+7]
+      210 GETTABLEKS                       R17 R2 K28 ["Checked"]
+      212 JUMPIFEQKB                       R17 TRUE ; [+2]
+      214 LOADB                            R16 0 +1
+      215 LOADB                            R16 1
+      216 JUMP                             ; [+1]
+      217 LOADB                            R16 0
+      218 LOADNIL                          R17
+      219 JUMPIFNOT                        R11 ; [+9]
+      220 GETTABLEKS                       R18 R11 K29 ["Visible"]
+      222 JUMPIFEQKNIL                     R18 ; [+4]
+      224 GETTABLEKS                       R17 R11 K29 ["Visible"]
+      226 JUMP                             ; [+11]
+      227 LOADB                            R17 1
+      228 JUMP                             ; [+9]
+      229 JUMPIFNOT                        R5 ; [+8]
+      230 GETTABLEKS                       R18 R5 K29 ["Visible"]
+      232 JUMPIFEQKNIL                     R18 ; [+4]
+      234 GETTABLEKS                       R17 R5 K29 ["Visible"]
+      236 JUMP                             ; [+1]
+      237 LOADB                            R17 1
+      238 JUMPIFNOT                        R3 ; [+3]
+      239 GETTABLEKS                       R18 R3 K30 ["Checkable"]
+      241 JUMP                             ; [+11]
+      242 JUMPIFNOT                        R11 ; [+3]
+      243 GETTABLEKS                       R18 R11 K30 ["Checkable"]
+      245 JUMP                             ; [+7]
+      246 GETUPVAL                         R19 4
+      247 CALL                             R19 0 1
+      248 JUMPIFNOT                        R19 ; [+3]
+      249 GETTABLEKS                       R18 R2 K30 ["Checkable"]
+      251 JUMP                             ; [+1]
+      252 LOADNIL                          R18
+      253 GETUPVAL                         R19 5
+      254 GETUPVAL                         R20 6
+      255 DUPTABLE                         R21 K43 [{"OnSelect", "Children", "Disabled", "Selected", "Visible", "Checkable", "Checked", "Id", "Icon", "LayoutOrder", "MenuView", "Size", "Text", "SecondaryText", "IsHeaderItem", "Tooltip", "TooltipTitle", "WidgetUri", "ReserveCheckmarkSpace"}]
+      256 NEWCLOSURE                       R22 P0
+      257 CAPTURE                          VAL R2
+      258 CAPTURE                          VAL R0
+      259 CAPTURE                          REF R3
+      260 CAPTURE                          VAL R11
+      261 SETTABLEKS                       R22 R21 K31 ["OnSelect"]
+      263 SETTABLEKS                       R9 R21 K22 ["Children"]
+      265 NOT                              R22 R14
+      266 SETTABLEKS                       R22 R21 K32 ["Disabled"]
+      268 SETTABLEKS                       R15 R21 K27 ["Selected"]
+      270 SETTABLEKS                       R17 R21 K29 ["Visible"]
+      272 SETTABLEKS                       R18 R21 K30 ["Checkable"]
+      274 SETTABLEKS                       R16 R21 K28 ["Checked"]
+      276 GETTABLEKS                       R22 R2 K8 ["Id"]
+      278 SETTABLEKS                       R22 R21 K8 ["Id"]
+      280 SETTABLEKS                       R13 R21 K23 ["Icon"]
+      282 GETTABLEKS                       R22 R0 K33 ["LayoutOrder"]
+      284 SETTABLEKS                       R22 R21 K33 ["LayoutOrder"]
+      286 GETTABLEKS                       R22 R0 K34 ["MenuView"]
+      288 SETTABLEKS                       R22 R21 K34 ["MenuView"]
+      290 GETTABLEKS                       R22 R2 K35 ["Size"]
+      292 SETTABLEKS                       R22 R21 K35 ["Size"]
+      294 GETUPVAL                         R22 7
+      295 MOVE                             R23 R1
+      296 LOADK                            R24 K36 ["Text"]
+      297 MOVE                             R25 R7
+      298 MOVE                             R26 R2
+      299 MOVE                             R27 R5
+      300 CALL                             R22 5 1
+      301 SETTABLEKS                       R22 R21 K36 ["Text"]
+      303 GETUPVAL                         R23 4
+      304 CALL                             R23 0 1
+      305 JUMPIFNOT                        R23 ; [+3]
+      306 GETTABLEKS                       R22 R2 K37 ["SecondaryText"]
+      308 JUMP                             ; [+1]
+      309 LOADNIL                          R22
+      310 SETTABLEKS                       R22 R21 K37 ["SecondaryText"]
+      312 GETUPVAL                         R23 4
+      313 CALL                             R23 0 1
+      314 JUMPIFNOT                        R23 ; [+3]
+      315 GETTABLEKS                       R22 R2 K38 ["IsHeaderItem"]
+      317 JUMP                             ; [+1]
+      318 LOADNIL                          R22
+      319 SETTABLEKS                       R22 R21 K38 ["IsHeaderItem"]
+      321 GETUPVAL                         R22 7
+      322 MOVE                             R23 R1
+      323 LOADK                            R24 K39 ["Tooltip"]
+      324 MOVE                             R25 R7
+      325 MOVE                             R26 R2
+      326 MOVE                             R27 R5
+      327 CALL                             R22 5 1
+      328 SETTABLEKS                       R22 R21 K39 ["Tooltip"]
+      330 GETUPVAL                         R23 4
+      331 CALL                             R23 0 1
+      332 JUMPIFNOT                        R23 ; [+3]
+      333 GETTABLEKS                       R22 R2 K40 ["TooltipTitle"]
+      335 JUMP                             ; [+1]
+      336 LOADNIL                          R22
+      337 SETTABLEKS                       R22 R21 K40 ["TooltipTitle"]
+      339 GETTABLEKS                       R22 R0 K41 ["WidgetUri"]
+      341 SETTABLEKS                       R22 R21 K41 ["WidgetUri"]
+      343 GETTABLEKS                       R22 R2 K42 ["ReserveCheckmarkSpace"]
+      345 SETTABLEKS                       R22 R21 K42 ["ReserveCheckmarkSpace"]
+      347 CALL                             R19 2 -1
+      348 CLOSEUPVALS                      R3
+      349 RETURN                           R19 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -285,39 +325,45 @@ MAIN:
        35 CALL                             R5 1 1
        36 GETIMPORT                        R6 K5 [require]
        38 GETTABLEKS                       R7 R0 K12 ["Src"]
-       40 GETTABLEKS                       R7 R7 K13 ["Components"]
-       42 GETTABLEKS                       R7 R7 K15 ["ControlsView"]
-       44 GETTABLEKS                       R7 R7 K16 ["getLocalizedField"]
-       46 CALL                             R6 1 1
-       47 GETIMPORT                        R7 K5 [require]
-       49 GETTABLEKS                       R8 R0 K12 ["Src"]
-       51 GETTABLEKS                       R8 R8 K13 ["Components"]
-       53 GETTABLEKS                       R8 R8 K15 ["ControlsView"]
-       55 GETTABLEKS                       R8 R8 K17 ["getSettingEnumOptions"]
-       57 CALL                             R7 1 1
-       58 GETIMPORT                        R8 K5 [require]
-       60 GETTABLEKS                       R9 R0 K6 ["Packages"]
-       62 GETTABLEKS                       R9 R9 K18 ["Framework"]
-       64 CALL                             R8 1 1
-       65 GETTABLEKS                       R9 R8 K19 ["ContextServices"]
-       67 GETTABLEKS                       R10 R9 K20 ["Localization"]
-       69 GETIMPORT                        R11 K5 [require]
-       71 GETTABLEKS                       R12 R0 K12 ["Src"]
-       73 GETTABLEKS                       R12 R12 K13 ["Components"]
-       75 GETTABLEKS                       R12 R12 K15 ["ControlsView"]
-       77 GETTABLEKS                       R12 R12 K21 ["ControlProps"]
-       79 CALL                             R11 1 1
-       80 GETIMPORT                        R12 K5 [require]
-       82 GETTABLEKS                       R13 R0 K12 ["Src"]
-       84 GETTABLEKS                       R13 R13 K22 ["Types"]
-       86 CALL                             R12 1 1
-       87 DUPTABLE                         R13 K28 [{["Enabled"] = True, ["Icon"] = , ["Visible"] = True}]
-       88 DUPCLOSURE                       R14 K29 [PROTO_1]
-       89 CAPTURE                          VAL R10
-       90 CAPTURE                          VAL R4
-       91 CAPTURE                          VAL R13
-       92 CAPTURE                          VAL R7
-       93 CAPTURE                          VAL R2
-       94 CAPTURE                          VAL R5
-       95 CAPTURE                          VAL R6
-       96 RETURN                           R14 1
+       40 GETTABLEKS                       R7 R7 K15 ["SharedFlags"]
+       42 GETTABLEKS                       R7 R7 K16 ["getFFlagRibbonMenuInMenuTooltips"]
+       44 CALL                             R6 1 1
+       45 GETIMPORT                        R7 K5 [require]
+       47 GETTABLEKS                       R8 R0 K12 ["Src"]
+       49 GETTABLEKS                       R8 R8 K13 ["Components"]
+       51 GETTABLEKS                       R8 R8 K17 ["ControlsView"]
+       53 GETTABLEKS                       R8 R8 K18 ["getLocalizedField"]
+       55 CALL                             R7 1 1
+       56 GETIMPORT                        R8 K5 [require]
+       58 GETTABLEKS                       R9 R0 K12 ["Src"]
+       60 GETTABLEKS                       R9 R9 K13 ["Components"]
+       62 GETTABLEKS                       R9 R9 K17 ["ControlsView"]
+       64 GETTABLEKS                       R9 R9 K19 ["getSettingEnumOptions"]
+       66 CALL                             R8 1 1
+       67 GETIMPORT                        R9 K5 [require]
+       69 GETTABLEKS                       R10 R0 K6 ["Packages"]
+       71 GETTABLEKS                       R10 R10 K20 ["Framework"]
+       73 CALL                             R9 1 1
+       74 GETTABLEKS                       R10 R9 K21 ["ContextServices"]
+       76 GETTABLEKS                       R11 R10 K22 ["Localization"]
+       78 GETIMPORT                        R12 K5 [require]
+       80 GETTABLEKS                       R13 R0 K12 ["Src"]
+       82 GETTABLEKS                       R13 R13 K13 ["Components"]
+       84 GETTABLEKS                       R13 R13 K17 ["ControlsView"]
+       86 GETTABLEKS                       R13 R13 K23 ["ControlProps"]
+       88 CALL                             R12 1 1
+       89 GETIMPORT                        R13 K5 [require]
+       91 GETTABLEKS                       R14 R0 K12 ["Src"]
+       93 GETTABLEKS                       R14 R14 K24 ["Types"]
+       95 CALL                             R13 1 1
+       96 DUPTABLE                         R14 K30 [{["Enabled"] = True, ["Icon"] = , ["Visible"] = True}]
+       97 DUPCLOSURE                       R15 K31 [PROTO_1]
+       98 CAPTURE                          VAL R11
+       99 CAPTURE                          VAL R4
+      100 CAPTURE                          VAL R14
+      101 CAPTURE                          VAL R8
+      102 CAPTURE                          VAL R6
+      103 CAPTURE                          VAL R2
+      104 CAPTURE                          VAL R5
+      105 CAPTURE                          VAL R7
+      106 RETURN                           R15 1

@@ -139,7 +139,7 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Dash"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
@@ -151,7 +151,7 @@ MAIN:
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Dash"]
+       32 GETTABLEKS                       R5 R5 K10 ["React"]
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K5 [require]
        37 GETTABLEKS                       R6 R0 K11 ["Src"]
@@ -177,14 +177,14 @@ MAIN:
        74 GETTABLEKS                       R10 R10 K22 ["getStudioTheme"]
        76 CALL                             R9 1 1
        77 DUPCLOSURE                       R10 K23 [PROTO_1]
-       78 CAPTURE                          VAL R1
+       78 CAPTURE                          VAL R4
        79 CAPTURE                          VAL R7
        80 CAPTURE                          VAL R8
        81 CAPTURE                          VAL R6
        82 CAPTURE                          VAL R2
        83 CAPTURE                          VAL R9
        84 DUPCLOSURE                       R11 K24 [PROTO_4]
-       85 CAPTURE                          VAL R1
-       86 CAPTURE                          VAL R4
+       85 CAPTURE                          VAL R4
+       86 CAPTURE                          VAL R1
        87 CAPTURE                          VAL R10
        88 RETURN                           R11 1

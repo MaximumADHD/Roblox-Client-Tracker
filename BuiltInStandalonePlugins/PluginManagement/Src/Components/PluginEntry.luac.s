@@ -1056,153 +1056,149 @@ MAIN:
         9 GETTABLEKS                       R1 R1 K6 ["Parent"]
        11 GETTABLEKS                       R1 R1 K6 ["Parent"]
        13 GETTABLEKS                       R1 R1 K6 ["Parent"]
-       15 GETIMPORT                        R2 K5 [script]
-       17 LOADK                            R4 K7 ["PluginManagement"]
-       18 NAMECALL                         R2 R2 K8 ["FindFirstAncestor"]
+       15 GETIMPORT                        R2 K1 [game]
+       17 LOADK                            R4 K7 ["ContentProvider"]
+       18 NAMECALL                         R2 R2 K8 ["GetService"]
        20 CALL                             R2 2 1
        21 GETIMPORT                        R3 K1 [game]
-       23 LOADK                            R5 K9 ["ContentProvider"]
-       24 NAMECALL                         R3 R3 K10 ["GetService"]
+       23 LOADK                            R5 K9 ["GuiService"]
+       24 NAMECALL                         R3 R3 K8 ["GetService"]
        26 CALL                             R3 2 1
        27 GETIMPORT                        R4 K1 [game]
-       29 LOADK                            R6 K11 ["GuiService"]
-       30 NAMECALL                         R4 R4 K10 ["GetService"]
+       29 LOADK                            R6 K10 ["HttpService"]
+       30 NAMECALL                         R4 R4 K8 ["GetService"]
        32 CALL                             R4 2 1
-       33 GETIMPORT                        R5 K1 [game]
-       35 LOADK                            R7 K12 ["HttpService"]
-       36 NAMECALL                         R5 R5 K10 ["GetService"]
-       38 CALL                             R5 2 1
-       39 GETIMPORT                        R6 K14 [require]
-       41 GETTABLEKS                       R7 R1 K15 ["Packages"]
-       43 GETTABLEKS                       R7 R7 K16 ["Roact"]
-       45 CALL                             R6 1 1
-       46 GETIMPORT                        R7 K14 [require]
-       48 GETTABLEKS                       R8 R1 K15 ["Packages"]
-       50 GETTABLEKS                       R8 R8 K17 ["RoactRodux"]
-       52 CALL                             R7 1 1
-       53 GETIMPORT                        R8 K14 [require]
-       55 GETTABLEKS                       R9 R1 K18 ["Src"]
-       57 GETTABLEKS                       R9 R9 K19 ["Util"]
-       59 GETTABLEKS                       R9 R9 K20 ["Constants"]
-       61 CALL                             R8 1 1
-       62 GETIMPORT                        R9 K14 [require]
-       64 GETTABLEKS                       R10 R1 K18 ["Src"]
-       66 GETTABLEKS                       R10 R10 K19 ["Util"]
-       68 GETTABLEKS                       R10 R10 K21 ["UpdateStatus"]
-       70 CALL                             R9 1 1
-       71 GETIMPORT                        R10 K14 [require]
-       73 GETTABLEKS                       R11 R1 K15 ["Packages"]
-       75 GETTABLEKS                       R11 R11 K22 ["Framework"]
-       77 CALL                             R10 1 1
-       78 GETTABLEKS                       R10 R10 K23 ["ContextServices"]
-       80 GETTABLEKS                       R11 R10 K24 ["withContext"]
-       82 GETIMPORT                        R12 K14 [require]
-       84 GETTABLEKS                       R13 R1 K18 ["Src"]
-       86 GETTABLEKS                       R13 R13 K23 ["ContextServices"]
-       88 GETTABLEKS                       R13 R13 K25 ["Navigation"]
-       90 CALL                             R12 1 1
-       91 GETIMPORT                        R13 K14 [require]
-       93 GETTABLEKS                       R14 R1 K18 ["Src"]
-       95 GETTABLEKS                       R14 R14 K26 ["Thunks"]
-       97 GETTABLEKS                       R14 R14 K27 ["SetPluginEnabledState"]
-       99 CALL                             R13 1 1
-      100 GETIMPORT                        R14 K14 [require]
-      102 GETTABLEKS                       R15 R1 K18 ["Src"]
-      104 GETTABLEKS                       R15 R15 K26 ["Thunks"]
-      106 GETTABLEKS                       R15 R15 K28 ["UpdatePlugin"]
-      108 CALL                             R14 1 1
-      109 GETIMPORT                        R15 K14 [require]
-      111 GETTABLEKS                       R16 R2 K18 ["Src"]
-      113 GETTABLEKS                       R16 R16 K29 ["Flags"]
-      115 GETTABLEKS                       R16 R16 K30 ["getFFlagVirtualFileSystem"]
-      117 CALL                             R15 1 1
-      118 GETIMPORT                        R16 K14 [require]
-      120 GETTABLEKS                       R17 R1 K15 ["Packages"]
-      122 GETTABLEKS                       R17 R17 K22 ["Framework"]
-      124 CALL                             R16 1 1
-      125 GETTABLEKS                       R17 R16 K31 ["UI"]
-      127 GETTABLEKS                       R18 R17 K32 ["Button"]
-      129 GETTABLEKS                       R19 R17 K33 ["TextLabel"]
-      131 GETTABLEKS                       R20 R17 K34 ["DropdownMenu"]
-      133 GETTABLEKS                       R21 R17 K35 ["ToggleButton"]
-      135 GETTABLEKS                       R22 R17 K36 ["FakeLoadingBar"]
-      137 GETIMPORT                        R23 K14 [require]
-      139 GETTABLEKS                       R24 R1 K18 ["Src"]
-      141 GETTABLEKS                       R24 R24 K37 ["Actions"]
-      143 GETTABLEKS                       R24 R24 K38 ["RemovePluginData"]
-      145 CALL                             R23 1 1
-      146 GETIMPORT                        R24 K14 [require]
-      148 GETTABLEKS                       R25 R1 K18 ["Src"]
-      150 GETTABLEKS                       R25 R25 K39 ["Components"]
-      152 GETTABLEKS                       R25 R25 K40 ["HttpRequestOverview"]
-      154 CALL                             R24 1 1
-      155 GETIMPORT                        R25 K14 [require]
-      157 GETTABLEKS                       R26 R1 K18 ["Src"]
-      159 GETTABLEKS                       R26 R26 K39 ["Components"]
-      161 GETTABLEKS                       R26 R26 K41 ["UpdateOverview"]
-      163 CALL                             R25 1 1
-      164 GETIMPORT                        R26 K14 [require]
-      166 GETTABLEKS                       R27 R1 K18 ["Src"]
-      168 GETTABLEKS                       R27 R27 K19 ["Util"]
-      170 GETTABLEKS                       R27 R27 K42 ["PluginManagementApi"]
-      172 CALL                             R26 1 1
-      173 GETIMPORT                        R27 K45 [UDim2.fromOffset]
-      175 LOADN                            R28 120
-      176 LOADN                            R29 8
+       33 GETIMPORT                        R5 K12 [require]
+       35 GETTABLEKS                       R6 R1 K13 ["Packages"]
+       37 GETTABLEKS                       R6 R6 K14 ["Roact"]
+       39 CALL                             R5 1 1
+       40 GETIMPORT                        R6 K12 [require]
+       42 GETTABLEKS                       R7 R1 K13 ["Packages"]
+       44 GETTABLEKS                       R7 R7 K15 ["RoactRodux"]
+       46 CALL                             R6 1 1
+       47 GETIMPORT                        R7 K12 [require]
+       49 GETTABLEKS                       R8 R1 K16 ["Src"]
+       51 GETTABLEKS                       R8 R8 K17 ["Util"]
+       53 GETTABLEKS                       R8 R8 K18 ["Constants"]
+       55 CALL                             R7 1 1
+       56 GETIMPORT                        R8 K12 [require]
+       58 GETTABLEKS                       R9 R1 K16 ["Src"]
+       60 GETTABLEKS                       R9 R9 K17 ["Util"]
+       62 GETTABLEKS                       R9 R9 K19 ["UpdateStatus"]
+       64 CALL                             R8 1 1
+       65 GETIMPORT                        R9 K12 [require]
+       67 GETTABLEKS                       R10 R1 K13 ["Packages"]
+       69 GETTABLEKS                       R10 R10 K20 ["Framework"]
+       71 CALL                             R9 1 1
+       72 GETTABLEKS                       R9 R9 K21 ["ContextServices"]
+       74 GETTABLEKS                       R10 R9 K22 ["withContext"]
+       76 GETIMPORT                        R11 K12 [require]
+       78 GETTABLEKS                       R12 R1 K16 ["Src"]
+       80 GETTABLEKS                       R12 R12 K21 ["ContextServices"]
+       82 GETTABLEKS                       R12 R12 K23 ["Navigation"]
+       84 CALL                             R11 1 1
+       85 GETIMPORT                        R12 K12 [require]
+       87 GETTABLEKS                       R13 R1 K16 ["Src"]
+       89 GETTABLEKS                       R13 R13 K24 ["Thunks"]
+       91 GETTABLEKS                       R13 R13 K25 ["SetPluginEnabledState"]
+       93 CALL                             R12 1 1
+       94 GETIMPORT                        R13 K12 [require]
+       96 GETTABLEKS                       R14 R1 K16 ["Src"]
+       98 GETTABLEKS                       R14 R14 K24 ["Thunks"]
+      100 GETTABLEKS                       R14 R14 K26 ["UpdatePlugin"]
+      102 CALL                             R13 1 1
+      103 GETIMPORT                        R14 K12 [require]
+      105 GETTABLEKS                       R15 R1 K16 ["Src"]
+      107 GETTABLEKS                       R15 R15 K17 ["Util"]
+      109 GETTABLEKS                       R15 R15 K27 ["shouldWrapPermissionOverview"]
+      111 CALL                             R14 1 1
+      112 GETIMPORT                        R15 K12 [require]
+      114 GETTABLEKS                       R16 R1 K13 ["Packages"]
+      116 GETTABLEKS                       R16 R16 K20 ["Framework"]
+      118 CALL                             R15 1 1
+      119 GETTABLEKS                       R16 R15 K28 ["UI"]
+      121 GETTABLEKS                       R17 R16 K29 ["Button"]
+      123 GETTABLEKS                       R18 R16 K30 ["TextLabel"]
+      125 GETTABLEKS                       R19 R16 K31 ["DropdownMenu"]
+      127 GETTABLEKS                       R20 R16 K32 ["ToggleButton"]
+      129 GETTABLEKS                       R21 R16 K33 ["FakeLoadingBar"]
+      131 GETIMPORT                        R22 K12 [require]
+      133 GETTABLEKS                       R23 R1 K16 ["Src"]
+      135 GETTABLEKS                       R23 R23 K34 ["Actions"]
+      137 GETTABLEKS                       R23 R23 K35 ["RemovePluginData"]
+      139 CALL                             R22 1 1
+      140 GETIMPORT                        R23 K12 [require]
+      142 GETTABLEKS                       R24 R1 K16 ["Src"]
+      144 GETTABLEKS                       R24 R24 K36 ["Components"]
+      146 GETTABLEKS                       R24 R24 K37 ["HttpRequestOverview"]
+      148 CALL                             R23 1 1
+      149 GETIMPORT                        R24 K12 [require]
+      151 GETTABLEKS                       R25 R1 K16 ["Src"]
+      153 GETTABLEKS                       R25 R25 K36 ["Components"]
+      155 GETTABLEKS                       R25 R25 K38 ["UpdateOverview"]
+      157 CALL                             R24 1 1
+      158 GETIMPORT                        R25 K12 [require]
+      160 GETTABLEKS                       R26 R1 K16 ["Src"]
+      162 GETTABLEKS                       R26 R26 K17 ["Util"]
+      164 GETTABLEKS                       R26 R26 K39 ["PluginManagementApi"]
+      166 CALL                             R25 1 1
+      167 GETIMPORT                        R26 K42 [UDim2.fromOffset]
+      169 LOADN                            R27 120
+      170 LOADN                            R28 8
+      171 CALL                             R26 2 1
+      172 GETTABLEKS                       R27 R5 K43 ["Component"]
+      174 LOADK                            R29 K44 ["PluginEntry"]
+      175 NAMECALL                         R27 R27 K45 ["extend"]
       177 CALL                             R27 2 1
-      178 GETTABLEKS                       R28 R6 K46 ["Component"]
-      180 LOADK                            R30 K47 ["PluginEntry"]
-      181 NAMECALL                         R28 R28 K48 ["extend"]
-      183 CALL                             R28 2 1
-      184 DUPCLOSURE                       R29 K49 [PROTO_13]
-      185 CAPTURE                          VAL R8
-      186 CAPTURE                          VAL R15
-      187 CAPTURE                          VAL R3
-      188 CAPTURE                          VAL R5
-      189 CAPTURE                          VAL R0
-      190 CAPTURE                          VAL R4
-      191 SETTABLEKS                       R29 R28 K50 ["init"]
-      193 DUPCLOSURE                       R29 K51 [PROTO_14]
-      194 CAPTURE                          VAL R9
-      195 SETTABLEKS                       R29 R28 K52 ["getDerivedStateFromProps"]
-      197 DUPCLOSURE                       R29 K53 [PROTO_16]
-      198 CAPTURE                          VAL R9
-      199 CAPTURE                          VAL R8
-      200 CAPTURE                          VAL R15
-      201 CAPTURE                          VAL R6
-      202 CAPTURE                          VAL R24
-      203 CAPTURE                          VAL R25
-      204 CAPTURE                          VAL R18
-      205 CAPTURE                          VAL R22
-      206 CAPTURE                          VAL R27
-      207 CAPTURE                          VAL R21
-      208 CAPTURE                          VAL R20
-      209 CAPTURE                          VAL R19
-      210 SETTABLEKS                       R29 R28 K54 ["render"]
-      212 MOVE                             R29 R11
-      213 DUPTABLE                         R30 K59 [{"Navigation", "Localization", "Stylizer", "API", "Analytics", "PluginManagementApi"}]
-      214 SETTABLEKS                       R12 R30 K25 ["Navigation"]
-      216 GETTABLEKS                       R31 R10 K55 ["Localization"]
-      218 SETTABLEKS                       R31 R30 K55 ["Localization"]
-      220 GETTABLEKS                       R31 R10 K56 ["Stylizer"]
-      222 SETTABLEKS                       R31 R30 K56 ["Stylizer"]
-      224 GETTABLEKS                       R31 R10 K57 ["API"]
-      226 SETTABLEKS                       R31 R30 K57 ["API"]
-      228 GETTABLEKS                       R31 R10 K58 ["Analytics"]
-      230 SETTABLEKS                       R31 R30 K58 ["Analytics"]
-      232 SETTABLEKS                       R26 R30 K42 ["PluginManagementApi"]
-      234 CALL                             R29 1 1
-      235 MOVE                             R30 R28
-      236 CALL                             R29 1 1
-      237 MOVE                             R28 R29
-      238 DUPCLOSURE                       R29 K60 [PROTO_20]
-      239 CAPTURE                          VAL R23
-      240 CAPTURE                          VAL R13
-      241 CAPTURE                          VAL R14
-      242 GETTABLEKS                       R30 R7 K61 ["connect"]
-      244 LOADNIL                          R31
-      245 MOVE                             R32 R29
-      246 CALL                             R30 2 1
-      247 MOVE                             R31 R28
-      248 CALL                             R30 1 -1
-      249 RETURN                           R30 -1
+      178 DUPCLOSURE                       R28 K46 [PROTO_13]
+      179 CAPTURE                          VAL R7
+      180 CAPTURE                          VAL R14
+      181 CAPTURE                          VAL R2
+      182 CAPTURE                          VAL R4
+      183 CAPTURE                          VAL R0
+      184 CAPTURE                          VAL R3
+      185 SETTABLEKS                       R28 R27 K47 ["init"]
+      187 DUPCLOSURE                       R28 K48 [PROTO_14]
+      188 CAPTURE                          VAL R8
+      189 SETTABLEKS                       R28 R27 K49 ["getDerivedStateFromProps"]
+      191 DUPCLOSURE                       R28 K50 [PROTO_16]
+      192 CAPTURE                          VAL R8
+      193 CAPTURE                          VAL R7
+      194 CAPTURE                          VAL R14
+      195 CAPTURE                          VAL R5
+      196 CAPTURE                          VAL R23
+      197 CAPTURE                          VAL R24
+      198 CAPTURE                          VAL R17
+      199 CAPTURE                          VAL R21
+      200 CAPTURE                          VAL R26
+      201 CAPTURE                          VAL R20
+      202 CAPTURE                          VAL R19
+      203 CAPTURE                          VAL R18
+      204 SETTABLEKS                       R28 R27 K51 ["render"]
+      206 MOVE                             R28 R10
+      207 DUPTABLE                         R29 K56 [{"Navigation", "Localization", "Stylizer", "API", "Analytics", "PluginManagementApi"}]
+      208 SETTABLEKS                       R11 R29 K23 ["Navigation"]
+      210 GETTABLEKS                       R30 R9 K52 ["Localization"]
+      212 SETTABLEKS                       R30 R29 K52 ["Localization"]
+      214 GETTABLEKS                       R30 R9 K53 ["Stylizer"]
+      216 SETTABLEKS                       R30 R29 K53 ["Stylizer"]
+      218 GETTABLEKS                       R30 R9 K54 ["API"]
+      220 SETTABLEKS                       R30 R29 K54 ["API"]
+      222 GETTABLEKS                       R30 R9 K55 ["Analytics"]
+      224 SETTABLEKS                       R30 R29 K55 ["Analytics"]
+      226 SETTABLEKS                       R25 R29 K39 ["PluginManagementApi"]
+      228 CALL                             R28 1 1
+      229 MOVE                             R29 R27
+      230 CALL                             R28 1 1
+      231 MOVE                             R27 R28
+      232 DUPCLOSURE                       R28 K57 [PROTO_20]
+      233 CAPTURE                          VAL R22
+      234 CAPTURE                          VAL R12
+      235 CAPTURE                          VAL R13
+      236 GETTABLEKS                       R29 R6 K58 ["connect"]
+      238 LOADNIL                          R30
+      239 MOVE                             R31 R28
+      240 CALL                             R29 2 1
+      241 MOVE                             R30 R27
+      242 CALL                             R29 1 -1
+      243 RETURN                           R29 -1

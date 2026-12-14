@@ -62,160 +62,153 @@ PROTO_2:
        57 CALL                             R4 3 0
        58 GETUPVAL                         R4 5
        59 MOVE                             R5 R0
-       60 DUPTABLE                         R6 K18 [{["ruleInstance"], ["property"] = "CustomFace"}]
+       60 DUPTABLE                         R6 K18 [{["ruleInstance"], ["property"] = "CustomHead"}]
        61 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
        63 GETUPVAL                         R7 2
-       64 GETTABLEKS                       R7 R7 K19 ["bodyAppearanceCustomPartsFace"]
+       64 GETTABLEKS                       R7 R7 K19 ["bodyAppearanceCustomPartsHead"]
        66 CALL                             R4 3 0
        67 GETUPVAL                         R4 5
        68 MOVE                             R5 R0
-       69 DUPTABLE                         R6 K21 [{["ruleInstance"], ["property"] = "CustomHead"}]
+       69 DUPTABLE                         R6 K21 [{["ruleInstance"], ["property"] = "CustomMood"}]
        70 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
        72 GETUPVAL                         R7 2
-       73 GETTABLEKS                       R7 R7 K22 ["bodyAppearanceCustomPartsHead"]
+       73 GETTABLEKS                       R7 R7 K22 ["bodyAppearanceCustomPartsMood"]
        75 CALL                             R4 3 0
        76 GETUPVAL                         R4 5
        77 MOVE                             R5 R0
-       78 DUPTABLE                         R6 K24 [{["ruleInstance"], ["property"] = "CustomMood"}]
+       78 DUPTABLE                         R6 K24 [{["ruleInstance"], ["property"] = "CustomEyebrow"}]
        79 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
        81 GETUPVAL                         R7 2
-       82 GETTABLEKS                       R7 R7 K25 ["bodyAppearanceCustomPartsMood"]
+       82 GETTABLEKS                       R7 R7 K25 ["bodyAppearanceCustomPartsEyebrow"]
        84 CALL                             R4 3 0
        85 GETUPVAL                         R4 5
        86 MOVE                             R5 R0
-       87 DUPTABLE                         R6 K27 [{["ruleInstance"], ["property"] = "CustomEyebrow"}]
+       87 DUPTABLE                         R6 K27 [{["ruleInstance"], ["property"] = "CustomEyelash"}]
        88 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
        90 GETUPVAL                         R7 2
-       91 GETTABLEKS                       R7 R7 K28 ["bodyAppearanceCustomPartsEyebrow"]
+       91 GETTABLEKS                       R7 R7 K28 ["bodyAppearanceCustomPartsEyelash"]
        93 CALL                             R4 3 0
        94 GETUPVAL                         R4 5
        95 MOVE                             R5 R0
-       96 DUPTABLE                         R6 K30 [{["ruleInstance"], ["property"] = "CustomEyelash"}]
+       96 DUPTABLE                         R6 K30 [{["ruleInstance"], ["property"] = "CustomTorso"}]
        97 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
        99 GETUPVAL                         R7 2
-      100 GETTABLEKS                       R7 R7 K31 ["bodyAppearanceCustomPartsEyelash"]
+      100 GETTABLEKS                       R7 R7 K31 ["bodyAppearanceCustomPartsTorso"]
       102 CALL                             R4 3 0
       103 GETUPVAL                         R4 5
       104 MOVE                             R5 R0
-      105 DUPTABLE                         R6 K33 [{["ruleInstance"], ["property"] = "CustomTorso"}]
+      105 DUPTABLE                         R6 K33 [{["ruleInstance"], ["property"] = "CustomLeftArm"}]
       106 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       108 GETUPVAL                         R7 2
-      109 GETTABLEKS                       R7 R7 K34 ["bodyAppearanceCustomPartsTorso"]
+      109 GETTABLEKS                       R7 R7 K34 ["bodyAppearanceCustomPartsLeftArm"]
       111 CALL                             R4 3 0
       112 GETUPVAL                         R4 5
       113 MOVE                             R5 R0
-      114 DUPTABLE                         R6 K36 [{["ruleInstance"], ["property"] = "CustomLeftArm"}]
+      114 DUPTABLE                         R6 K36 [{["ruleInstance"], ["property"] = "CustomRightArm"}]
       115 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       117 GETUPVAL                         R7 2
-      118 GETTABLEKS                       R7 R7 K37 ["bodyAppearanceCustomPartsLeftArm"]
+      118 GETTABLEKS                       R7 R7 K37 ["bodyAppearanceCustomPartsRightArm"]
       120 CALL                             R4 3 0
       121 GETUPVAL                         R4 5
       122 MOVE                             R5 R0
-      123 DUPTABLE                         R6 K39 [{["ruleInstance"], ["property"] = "CustomRightArm"}]
+      123 DUPTABLE                         R6 K39 [{["ruleInstance"], ["property"] = "CustomLeftLeg"}]
       124 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       126 GETUPVAL                         R7 2
-      127 GETTABLEKS                       R7 R7 K40 ["bodyAppearanceCustomPartsRightArm"]
+      127 GETTABLEKS                       R7 R7 K40 ["bodyAppearanceCustomPartsLeftLeg"]
       129 CALL                             R4 3 0
       130 GETUPVAL                         R4 5
       131 MOVE                             R5 R0
-      132 DUPTABLE                         R6 K42 [{["ruleInstance"], ["property"] = "CustomLeftLeg"}]
+      132 DUPTABLE                         R6 K42 [{["ruleInstance"], ["property"] = "CustomRightLeg"}]
       133 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       135 GETUPVAL                         R7 2
-      136 GETTABLEKS                       R7 R7 K43 ["bodyAppearanceCustomPartsLeftLeg"]
+      136 GETTABLEKS                       R7 R7 K43 ["bodyAppearanceCustomPartsRightLeg"]
       138 CALL                             R4 3 0
-      139 GETUPVAL                         R4 5
+      139 GETUPVAL                         R4 1
       140 MOVE                             R5 R0
-      141 DUPTABLE                         R6 K45 [{["ruleInstance"], ["property"] = "CustomRightLeg"}]
+      141 DUPTABLE                         R6 K45 [{["ruleInstance"], ["property"] = "BuildMode"}]
       142 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       144 GETUPVAL                         R7 2
-      145 GETTABLEKS                       R7 R7 K46 ["bodyAppearanceCustomPartsRightLeg"]
+      145 GETTABLEKS                       R7 R7 K46 ["bodyBuildSetting"]
       147 CALL                             R4 3 0
-      148 GETUPVAL                         R4 1
-      149 MOVE                             R5 R0
-      150 DUPTABLE                         R6 K48 [{["ruleInstance"], ["property"] = "BuildMode"}]
-      151 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
-      153 GETUPVAL                         R7 2
-      154 GETTABLEKS                       R7 R7 K49 ["bodyBuildSetting"]
-      156 CALL                             R4 3 0
-      157 GETUPVAL                         R4 3
-      158 CALL                             R4 0 1
-      159 JUMPIFNOT                        R4 ; [+51]
-      160 GETUPVAL                         R4 4
-      161 GETTABLEKS                       R4 R4 K8 ["isActive"]
-      163 CALL                             R4 0 1
-      164 JUMPIFNOT                        R4 ; [+46]
+      148 GETUPVAL                         R4 3
+      149 CALL                             R4 0 1
+      150 JUMPIFNOT                        R4 ; [+51]
+      151 GETUPVAL                         R4 4
+      152 GETTABLEKS                       R4 R4 K8 ["isActive"]
+      154 CALL                             R4 0 1
+      155 JUMPIFNOT                        R4 ; [+46]
+      156 GETUPVAL                         R4 1
+      157 MOVE                             R5 R0
+      158 DUPTABLE                         R6 K48 [{["ruleInstance"], ["property"] = "CustomBuildHeight"}]
+      159 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
+      161 GETUPVAL                         R7 2
+      162 GETTABLEKS                       R7 R7 K49 ["bodyBuildCustomHeight"]
+      164 CALL                             R4 3 0
       165 GETUPVAL                         R4 1
       166 MOVE                             R5 R0
-      167 DUPTABLE                         R6 K51 [{["ruleInstance"], ["property"] = "CustomBuildHeight"}]
+      167 DUPTABLE                         R6 K51 [{["ruleInstance"], ["property"] = "CustomBuildWidth"}]
       168 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       170 GETUPVAL                         R7 2
-      171 GETTABLEKS                       R7 R7 K52 ["bodyBuildCustomHeight"]
+      171 GETTABLEKS                       R7 R7 K52 ["bodyBuildCustomWidth"]
       173 CALL                             R4 3 0
       174 GETUPVAL                         R4 1
       175 MOVE                             R5 R0
-      176 DUPTABLE                         R6 K54 [{["ruleInstance"], ["property"] = "CustomBuildWidth"}]
+      176 DUPTABLE                         R6 K54 [{["ruleInstance"], ["property"] = "CustomBuildHead"}]
       177 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       179 GETUPVAL                         R7 2
-      180 GETTABLEKS                       R7 R7 K55 ["bodyBuildCustomWidth"]
+      180 GETTABLEKS                       R7 R7 K55 ["bodyBuildCustomHead"]
       182 CALL                             R4 3 0
       183 GETUPVAL                         R4 1
       184 MOVE                             R5 R0
-      185 DUPTABLE                         R6 K57 [{["ruleInstance"], ["property"] = "CustomBuildHead"}]
+      185 DUPTABLE                         R6 K57 [{["ruleInstance"], ["property"] = "CustomBuildBodyType"}]
       186 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       188 GETUPVAL                         R7 2
-      189 GETTABLEKS                       R7 R7 K58 ["bodyBuildCustomHead"]
+      189 GETTABLEKS                       R7 R7 K58 ["bodyBuildCustomBodyType"]
       191 CALL                             R4 3 0
       192 GETUPVAL                         R4 1
       193 MOVE                             R5 R0
-      194 DUPTABLE                         R6 K60 [{["ruleInstance"], ["property"] = "CustomBuildBodyType"}]
+      194 DUPTABLE                         R6 K60 [{["ruleInstance"], ["property"] = "CustomBuildProportions"}]
       195 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       197 GETUPVAL                         R7 2
-      198 GETTABLEKS                       R7 R7 K61 ["bodyBuildCustomBodyType"]
+      198 GETTABLEKS                       R7 R7 K61 ["bodyBuildCustomProportions"]
       200 CALL                             R4 3 0
-      201 GETUPVAL                         R4 1
-      202 MOVE                             R5 R0
-      203 DUPTABLE                         R6 K63 [{["ruleInstance"], ["property"] = "CustomBuildProportions"}]
-      204 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
-      206 GETUPVAL                         R7 2
-      207 GETTABLEKS                       R7 R7 K64 ["bodyBuildCustomProportions"]
-      209 CALL                             R4 3 0
-      210 RETURN                           R0 0
+      201 RETURN                           R0 0
+      202 GETUPVAL                         R4 1
+      203 MOVE                             R5 R0
+      204 DUPTABLE                         R6 K63 [{["ruleInstance"], ["property"] = "CustomHeightScale"}]
+      205 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
+      207 GETUPVAL                         R7 2
+      208 GETTABLEKS                       R7 R7 K49 ["bodyBuildCustomHeight"]
+      210 CALL                             R4 3 0
       211 GETUPVAL                         R4 1
       212 MOVE                             R5 R0
-      213 DUPTABLE                         R6 K66 [{["ruleInstance"], ["property"] = "CustomHeightScale"}]
+      213 DUPTABLE                         R6 K65 [{["ruleInstance"], ["property"] = "CustomWidthScale"}]
       214 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       216 GETUPVAL                         R7 2
-      217 GETTABLEKS                       R7 R7 K52 ["bodyBuildCustomHeight"]
+      217 GETTABLEKS                       R7 R7 K52 ["bodyBuildCustomWidth"]
       219 CALL                             R4 3 0
       220 GETUPVAL                         R4 1
       221 MOVE                             R5 R0
-      222 DUPTABLE                         R6 K68 [{["ruleInstance"], ["property"] = "CustomWidthScale"}]
+      222 DUPTABLE                         R6 K67 [{["ruleInstance"], ["property"] = "CustomHeadScale"}]
       223 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       225 GETUPVAL                         R7 2
-      226 GETTABLEKS                       R7 R7 K55 ["bodyBuildCustomWidth"]
+      226 GETTABLEKS                       R7 R7 K55 ["bodyBuildCustomHead"]
       228 CALL                             R4 3 0
       229 GETUPVAL                         R4 1
       230 MOVE                             R5 R0
-      231 DUPTABLE                         R6 K70 [{["ruleInstance"], ["property"] = "CustomHeadScale"}]
+      231 DUPTABLE                         R6 K69 [{["ruleInstance"], ["property"] = "CustomBodyTypeScale"}]
       232 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       234 GETUPVAL                         R7 2
-      235 GETTABLEKS                       R7 R7 K58 ["bodyBuildCustomHead"]
+      235 GETTABLEKS                       R7 R7 K58 ["bodyBuildCustomBodyType"]
       237 CALL                             R4 3 0
       238 GETUPVAL                         R4 1
       239 MOVE                             R5 R0
-      240 DUPTABLE                         R6 K72 [{["ruleInstance"], ["property"] = "CustomBodyTypeScale"}]
+      240 DUPTABLE                         R6 K71 [{["ruleInstance"], ["property"] = "CustomProportionsScale"}]
       241 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
       243 GETUPVAL                         R7 2
-      244 GETTABLEKS                       R7 R7 K61 ["bodyBuildCustomBodyType"]
+      244 GETTABLEKS                       R7 R7 K61 ["bodyBuildCustomProportions"]
       246 CALL                             R4 3 0
-      247 GETUPVAL                         R4 1
-      248 MOVE                             R5 R0
-      249 DUPTABLE                         R6 K74 [{["ruleInstance"], ["property"] = "CustomProportionsScale"}]
-      250 SETTABLEKS                       R1 R6 K3 ["ruleInstance"]
-      252 GETUPVAL                         R7 2
-      253 GETTABLEKS                       R7 R7 K64 ["bodyBuildCustomProportions"]
-      255 CALL                             R4 3 0
-      256 RETURN                           R0 0
+      247 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

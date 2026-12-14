@@ -100,203 +100,247 @@ PROTO_4:
        11 RETURN                           R2 1
 
 PROTO_5:
-        0 GETUPVAL                         R1 0
-        1 GETUPVAL                         R3 1
-        2 MOVE                             R4 R0
-        3 CALL                             R3 1 -1
-        4 NAMECALL                         R1 R1 K0 ["dispatch"]
-        6 CALL                             R1 -1 0
-        7 GETUPVAL                         R1 0
-        8 GETUPVAL                         R3 2
-        9 LOADN                            R4 0
-       10 CALL                             R3 1 -1
-       11 NAMECALL                         R1 R1 K0 ["dispatch"]
-       13 CALL                             R1 -1 0
-       14 RETURN                           R0 0
+        0 LOADB                            R0 0
+        1 GETUPVAL                         R1 0
+        2 JUMPIFEQKNIL                     R1 ; [+4]
+        4 GETUPVAL                         R1 0
+        5 CALL                             R1 0 1
+        6 NOT                              R0 R1
+        7 RETURN                           R0 1
 
 PROTO_6:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["shouldDebugOverrideAssetLoading"]
-        3 CALL                             R1 0 1
-        4 JUMPIFNOT                        R1 ; [+32]
-        5 GETIMPORT                        R1 K2 [print]
-        7 GETIMPORT                        R2 K5 [string.format]
-        9 LOADK                            R3 K6 ["handleGetCreationOverrideSuccess: curr=%s, loading=%s, target=%s"]
-       10 GETUPVAL                         R5 1
-       11 NAMECALL                         R5 R5 K7 ["getState"]
-       13 CALL                             R5 1 1
-       14 GETTABLEKS                       R5 R5 K8 ["currentPage"]
-       16 FASTCALL1                        TOSTRING R5 ; [+2]
-       17 GETIMPORT                        R4 K10 [tostring]
-       19 CALL                             R4 1 1
-       20 GETUPVAL                         R6 1
-       21 NAMECALL                         R6 R6 K7 ["getState"]
-       23 CALL                             R6 1 1
-       24 GETTABLEKS                       R6 R6 K11 ["loadingPage"]
-       26 FASTCALL1                        TOSTRING R6 ; [+2]
-       27 GETIMPORT                        R5 K10 [tostring]
-       29 CALL                             R5 1 1
-       30 GETUPVAL                         R7 2
-       31 FASTCALL1                        TOSTRING R7 ; [+2]
-       32 GETIMPORT                        R6 K10 [tostring]
-       34 CALL                             R6 1 1
-       35 CALL                             R2 4 -1
-       36 CALL                             R1 -1 0
-       37 GETUPVAL                         R1 3
-       38 JUMPIFNOT                        R1 ; [+100]
-       39 GETTABLEKS                       R1 R0 K12 ["responseBody"]
-       41 GETUPVAL                         R2 4
-       42 GETTABLEKS                       R3 R1 K13 ["items"]
-       44 CALL                             R2 1 1
-       45 GETTABLEKS                       R3 R1 K14 ["nextPageToken"]
-       47 GETUPVAL                         R4 2
-       48 JUMPIFNOTEQKN                    R4 K15 [1] ; [+26]
-       50 GETUPVAL                         R4 5
-       51 CALL                             R4 0 1
-       52 JUMPIF                           R4 ; [+5]
-       53 GETIMPORT                        R4 K18 [table.sort]
-       55 MOVE                             R5 R2
-       56 DUPCLOSURE                       R6 K19 [PROTO_2]
-       57 CALL                             R4 2 0
-       58 GETUPVAL                         R4 1
-       59 GETUPVAL                         R6 6
-       60 MOVE                             R7 R2
-       61 CALL                             R6 1 -1
-       62 NAMECALL                         R4 R4 K20 ["dispatch"]
-       64 CALL                             R4 -1 0
-       65 GETUPVAL                         R4 1
-       66 GETUPVAL                         R6 7
-       67 DUPTABLE                         R7 K22 [{"nextPageCursor"}]
-       68 SETTABLEKS                       R3 R7 K21 ["nextPageCursor"]
-       70 CALL                             R6 1 -1
-       71 NAMECALL                         R4 R4 K20 ["dispatch"]
-       73 CALL                             R4 -1 0
-       74 JUMP                             ; [+56]
-       75 GETUPVAL                         R4 1
-       76 NAMECALL                         R4 R4 K7 ["getState"]
-       78 CALL                             R4 1 1
-       79 GETTABLEKS                       R4 R4 K23 ["resultsArray"]
-       81 JUMPIF                           R4 ; [+2]
-       82 NEWTABLE                         R4 0 0
-       84 GETUPVAL                         R5 8
-       85 GETTABLEKS                       R5 R5 K24 ["List"]
-       87 GETTABLEKS                       R5 R5 K25 ["join"]
-       89 MOVE                             R6 R4
-       90 MOVE                             R7 R2
-       91 CALL                             R5 2 1
-       92 GETUPVAL                         R6 5
-       93 CALL                             R6 0 1
-       94 JUMPIF                           R6 ; [+5]
-       95 GETIMPORT                        R6 K18 [table.sort]
-       97 MOVE                             R7 R5
-       98 DUPCLOSURE                       R8 K19 [PROTO_2]
-       99 CALL                             R6 2 0
-      100 JUMPIFNOTEQKNIL                  R3 ; [+2]
-      102 LOADB                            R6 0 +1
-      103 LOADB                            R6 1
-      104 NOT                              R7 R6
-      105 GETUPVAL                         R8 1
-      106 GETUPVAL                         R10 6
-      107 MOVE                             R11 R5
-      108 CALL                             R10 1 -1
-      109 NAMECALL                         R8 R8 K20 ["dispatch"]
-      111 CALL                             R8 -1 0
-      112 GETUPVAL                         R8 1
-      113 GETUPVAL                         R10 9
-      114 DUPTABLE                         R11 K27 [{"fetchedAll"}]
-      115 SETTABLEKS                       R7 R11 K26 ["fetchedAll"]
-      117 CALL                             R10 1 -1
-      118 NAMECALL                         R8 R8 K20 ["dispatch"]
-      120 CALL                             R8 -1 0
-      121 JUMPIFNOT                        R6 ; [+9]
-      122 GETUPVAL                         R8 1
-      123 GETUPVAL                         R10 7
-      124 DUPTABLE                         R11 K22 [{"nextPageCursor"}]
-      125 SETTABLEKS                       R3 R11 K21 ["nextPageCursor"]
-      127 CALL                             R10 1 -1
-      128 NAMECALL                         R8 R8 K20 ["dispatch"]
-      130 CALL                             R8 -1 0
-      131 GETUPVAL                         R4 1
-      132 GETUPVAL                         R6 10
-      133 GETUPVAL                         R7 2
-      134 CALL                             R6 1 -1
-      135 NAMECALL                         R4 R4 K20 ["dispatch"]
-      137 CALL                             R4 -1 0
-      138 JUMP                             ; [+81]
-      139 GETTABLEKS                       R1 R0 K12 ["responseBody"]
-      141 GETUPVAL                         R2 11
-      142 GETTABLEKS                       R3 R1 K28 ["data"]
-      144 CALL                             R2 1 1
-      145 GETUPVAL                         R4 12
-      146 JUMPIFNOT                        R4 ; [+6]
-      147 GETUPVAL                         R4 13
-      148 CALL                             R4 0 1
-      149 JUMPIFNOT                        R4 ; [+3]
-      150 GETTABLEKS                       R3 R1 K29 ["nextCursor"]
-      152 JUMP                             ; [+2]
-      153 GETTABLEKS                       R3 R1 K21 ["nextPageCursor"]
-      155 GETUPVAL                         R4 2
-      156 JUMPIFNOTEQKN                    R4 K15 [1] ; [+25]
-      158 GETUPVAL                         R4 1
-      159 GETUPVAL                         R6 6
-      160 MOVE                             R7 R2
-      161 CALL                             R6 1 -1
-      162 NAMECALL                         R4 R4 K20 ["dispatch"]
-      164 CALL                             R4 -1 0
-      165 GETUPVAL                         R4 1
-      166 GETUPVAL                         R6 7
-      167 DUPTABLE                         R7 K22 [{"nextPageCursor"}]
-      168 SETTABLEKS                       R3 R7 K21 ["nextPageCursor"]
-      170 CALL                             R6 1 -1
-      171 NAMECALL                         R4 R4 K20 ["dispatch"]
-      173 CALL                             R4 -1 0
-      174 GETUPVAL                         R4 1
-      175 GETUPVAL                         R6 10
-      176 LOADN                            R7 1
-      177 CALL                             R6 1 -1
-      178 NAMECALL                         R4 R4 K20 ["dispatch"]
-      180 CALL                             R4 -1 0
-      181 JUMP                             ; [+38]
-      182 GETUPVAL                         R4 1
-      183 NAMECALL                         R4 R4 K7 ["getState"]
-      185 CALL                             R4 1 1
-      186 GETTABLEKS                       R4 R4 K30 ["overrideCursor"]
-      188 JUMPIFNOTEQKNIL                  R3 ; [+2]
-      190 LOADB                            R5 0 +1
-      191 LOADB                            R5 1
-      192 NOT                              R6 R5
-      193 JUMPIFNOT                        R5 ; [+4]
-      194 DUPTABLE                         R7 K22 [{"nextPageCursor"}]
-      195 SETTABLEKS                       R3 R7 K21 ["nextPageCursor"]
-      197 MOVE                             R4 R7
-      198 GETUPVAL                         R7 1
-      199 GETUPVAL                         R9 14
-      200 MOVE                             R10 R2
-      201 MOVE                             R11 R6
-      202 CALL                             R9 2 -1
-      203 NAMECALL                         R7 R7 K20 ["dispatch"]
-      205 CALL                             R7 -1 0
-      206 GETUPVAL                         R7 1
-      207 GETUPVAL                         R9 7
-      208 MOVE                             R10 R4
-      209 CALL                             R9 1 -1
-      210 NAMECALL                         R7 R7 K20 ["dispatch"]
-      212 CALL                             R7 -1 0
-      213 GETUPVAL                         R7 1
-      214 GETUPVAL                         R9 10
-      215 GETUPVAL                         R10 2
-      216 CALL                             R9 1 -1
-      217 NAMECALL                         R7 R7 K20 ["dispatch"]
-      219 CALL                             R7 -1 0
-      220 GETUPVAL                         R1 1
-      221 GETUPVAL                         R3 15
-      222 LOADN                            R4 0
-      223 CALL                             R3 1 -1
-      224 NAMECALL                         R1 R1 K20 ["dispatch"]
-      226 CALL                             R1 -1 0
-      227 RETURN                           R0 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+9]
+        3 LOADB                            R1 0
+        4 GETUPVAL                         R2 1
+        5 JUMPIFEQKNIL                     R2 ; [+4]
+        7 GETUPVAL                         R2 1
+        8 CALL                             R2 0 1
+        9 NOT                              R1 R2
+       10 JUMPIFNOT                        R1 ; [+1]
+       11 RETURN                           R0 0
+       12 GETUPVAL                         R1 2
+       13 GETUPVAL                         R3 3
+       14 MOVE                             R4 R0
+       15 CALL                             R3 1 -1
+       16 NAMECALL                         R1 R1 K0 ["dispatch"]
+       18 CALL                             R1 -1 0
+       19 GETUPVAL                         R1 2
+       20 GETUPVAL                         R3 4
+       21 LOADN                            R4 0
+       22 CALL                             R3 1 -1
+       23 NAMECALL                         R1 R1 K0 ["dispatch"]
+       25 CALL                             R1 -1 0
+       26 RETURN                           R0 0
 
 PROTO_7:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+9]
+        3 LOADB                            R1 0
+        4 GETUPVAL                         R2 1
+        5 JUMPIFEQKNIL                     R2 ; [+4]
+        7 GETUPVAL                         R2 1
+        8 CALL                             R2 0 1
+        9 NOT                              R1 R2
+       10 JUMPIFNOT                        R1 ; [+1]
+       11 RETURN                           R0 0
+       12 GETUPVAL                         R1 2
+       13 GETTABLEKS                       R1 R1 K0 ["shouldDebugOverrideAssetLoading"]
+       15 CALL                             R1 0 1
+       16 JUMPIFNOT                        R1 ; [+32]
+       17 GETIMPORT                        R1 K2 [print]
+       19 GETIMPORT                        R2 K5 [string.format]
+       21 LOADK                            R3 K6 ["handleGetCreationOverrideSuccess: curr=%s, loading=%s, target=%s"]
+       22 GETUPVAL                         R5 3
+       23 NAMECALL                         R5 R5 K7 ["getState"]
+       25 CALL                             R5 1 1
+       26 GETTABLEKS                       R5 R5 K8 ["currentPage"]
+       28 FASTCALL1                        TOSTRING R5 ; [+2]
+       29 GETIMPORT                        R4 K10 [tostring]
+       31 CALL                             R4 1 1
+       32 GETUPVAL                         R6 3
+       33 NAMECALL                         R6 R6 K7 ["getState"]
+       35 CALL                             R6 1 1
+       36 GETTABLEKS                       R6 R6 K11 ["loadingPage"]
+       38 FASTCALL1                        TOSTRING R6 ; [+2]
+       39 GETIMPORT                        R5 K10 [tostring]
+       41 CALL                             R5 1 1
+       42 GETUPVAL                         R7 4
+       43 FASTCALL1                        TOSTRING R7 ; [+2]
+       44 GETIMPORT                        R6 K10 [tostring]
+       46 CALL                             R6 1 1
+       47 CALL                             R2 4 -1
+       48 CALL                             R1 -1 0
+       49 GETUPVAL                         R1 5
+       50 JUMPIFNOT                        R1 ; [+116]
+       51 GETTABLEKS                       R1 R0 K12 ["responseBody"]
+       53 GETUPVAL                         R2 6
+       54 GETTABLEKS                       R3 R1 K13 ["items"]
+       56 CALL                             R2 1 1
+       57 GETTABLEKS                       R3 R1 K14 ["nextPageToken"]
+       59 GETUPVAL                         R4 4
+       60 JUMPIFNOTEQKN                    R4 K15 [1] ; [+42]
+       62 GETUPVAL                         R4 7
+       63 CALL                             R4 0 1
+       64 JUMPIF                           R4 ; [+5]
+       65 GETIMPORT                        R4 K18 [table.sort]
+       67 MOVE                             R5 R2
+       68 DUPCLOSURE                       R6 K19 [PROTO_2]
+       69 CALL                             R4 2 0
+       70 GETUPVAL                         R4 3
+       71 GETUPVAL                         R6 8
+       72 MOVE                             R7 R2
+       73 CALL                             R6 1 -1
+       74 NAMECALL                         R4 R4 K20 ["dispatch"]
+       76 CALL                             R4 -1 0
+       77 GETUPVAL                         R4 3
+       78 GETUPVAL                         R6 9
+       79 DUPTABLE                         R7 K22 [{"nextPageCursor"}]
+       80 SETTABLEKS                       R3 R7 K21 ["nextPageCursor"]
+       82 CALL                             R6 1 -1
+       83 NAMECALL                         R4 R4 K20 ["dispatch"]
+       85 CALL                             R4 -1 0
+       86 GETUPVAL                         R4 0
+       87 CALL                             R4 0 1
+       88 JUMPIFNOT                        R4 ; [+70]
+       89 GETUPVAL                         R4 3
+       90 GETUPVAL                         R6 10
+       91 DUPTABLE                         R7 K24 [{"fetchedAll"}]
+       92 JUMPIFEQKNIL                     R3 ; [+2]
+       94 LOADB                            R8 0 +1
+       95 LOADB                            R8 1
+       96 SETTABLEKS                       R8 R7 K23 ["fetchedAll"]
+       98 CALL                             R6 1 -1
+       99 NAMECALL                         R4 R4 K20 ["dispatch"]
+      101 CALL                             R4 -1 0
+      102 JUMP                             ; [+56]
+      103 GETUPVAL                         R4 3
+      104 NAMECALL                         R4 R4 K7 ["getState"]
+      106 CALL                             R4 1 1
+      107 GETTABLEKS                       R4 R4 K25 ["resultsArray"]
+      109 JUMPIF                           R4 ; [+2]
+      110 NEWTABLE                         R4 0 0
+      112 GETUPVAL                         R5 11
+      113 GETTABLEKS                       R5 R5 K26 ["List"]
+      115 GETTABLEKS                       R5 R5 K27 ["join"]
+      117 MOVE                             R6 R4
+      118 MOVE                             R7 R2
+      119 CALL                             R5 2 1
+      120 GETUPVAL                         R6 7
+      121 CALL                             R6 0 1
+      122 JUMPIF                           R6 ; [+5]
+      123 GETIMPORT                        R6 K18 [table.sort]
+      125 MOVE                             R7 R5
+      126 DUPCLOSURE                       R8 K19 [PROTO_2]
+      127 CALL                             R6 2 0
+      128 JUMPIFNOTEQKNIL                  R3 ; [+2]
+      130 LOADB                            R6 0 +1
+      131 LOADB                            R6 1
+      132 NOT                              R7 R6
+      133 GETUPVAL                         R8 3
+      134 GETUPVAL                         R10 8
+      135 MOVE                             R11 R5
+      136 CALL                             R10 1 -1
+      137 NAMECALL                         R8 R8 K20 ["dispatch"]
+      139 CALL                             R8 -1 0
+      140 GETUPVAL                         R8 3
+      141 GETUPVAL                         R10 10
+      142 DUPTABLE                         R11 K24 [{"fetchedAll"}]
+      143 SETTABLEKS                       R7 R11 K23 ["fetchedAll"]
+      145 CALL                             R10 1 -1
+      146 NAMECALL                         R8 R8 K20 ["dispatch"]
+      148 CALL                             R8 -1 0
+      149 JUMPIFNOT                        R6 ; [+9]
+      150 GETUPVAL                         R8 3
+      151 GETUPVAL                         R10 9
+      152 DUPTABLE                         R11 K22 [{"nextPageCursor"}]
+      153 SETTABLEKS                       R3 R11 K21 ["nextPageCursor"]
+      155 CALL                             R10 1 -1
+      156 NAMECALL                         R8 R8 K20 ["dispatch"]
+      158 CALL                             R8 -1 0
+      159 GETUPVAL                         R4 3
+      160 GETUPVAL                         R6 12
+      161 GETUPVAL                         R7 4
+      162 CALL                             R6 1 -1
+      163 NAMECALL                         R4 R4 K20 ["dispatch"]
+      165 CALL                             R4 -1 0
+      166 JUMP                             ; [+81]
+      167 GETTABLEKS                       R1 R0 K12 ["responseBody"]
+      169 GETUPVAL                         R2 13
+      170 GETTABLEKS                       R3 R1 K28 ["data"]
+      172 CALL                             R2 1 1
+      173 GETUPVAL                         R4 14
+      174 JUMPIFNOT                        R4 ; [+6]
+      175 GETUPVAL                         R4 15
+      176 CALL                             R4 0 1
+      177 JUMPIFNOT                        R4 ; [+3]
+      178 GETTABLEKS                       R3 R1 K29 ["nextCursor"]
+      180 JUMP                             ; [+2]
+      181 GETTABLEKS                       R3 R1 K21 ["nextPageCursor"]
+      183 GETUPVAL                         R4 4
+      184 JUMPIFNOTEQKN                    R4 K15 [1] ; [+25]
+      186 GETUPVAL                         R4 3
+      187 GETUPVAL                         R6 8
+      188 MOVE                             R7 R2
+      189 CALL                             R6 1 -1
+      190 NAMECALL                         R4 R4 K20 ["dispatch"]
+      192 CALL                             R4 -1 0
+      193 GETUPVAL                         R4 3
+      194 GETUPVAL                         R6 9
+      195 DUPTABLE                         R7 K22 [{"nextPageCursor"}]
+      196 SETTABLEKS                       R3 R7 K21 ["nextPageCursor"]
+      198 CALL                             R6 1 -1
+      199 NAMECALL                         R4 R4 K20 ["dispatch"]
+      201 CALL                             R4 -1 0
+      202 GETUPVAL                         R4 3
+      203 GETUPVAL                         R6 12
+      204 LOADN                            R7 1
+      205 CALL                             R6 1 -1
+      206 NAMECALL                         R4 R4 K20 ["dispatch"]
+      208 CALL                             R4 -1 0
+      209 JUMP                             ; [+38]
+      210 GETUPVAL                         R4 3
+      211 NAMECALL                         R4 R4 K7 ["getState"]
+      213 CALL                             R4 1 1
+      214 GETTABLEKS                       R4 R4 K30 ["overrideCursor"]
+      216 JUMPIFNOTEQKNIL                  R3 ; [+2]
+      218 LOADB                            R5 0 +1
+      219 LOADB                            R5 1
+      220 NOT                              R6 R5
+      221 JUMPIFNOT                        R5 ; [+4]
+      222 DUPTABLE                         R7 K22 [{"nextPageCursor"}]
+      223 SETTABLEKS                       R3 R7 K21 ["nextPageCursor"]
+      225 MOVE                             R4 R7
+      226 GETUPVAL                         R7 3
+      227 GETUPVAL                         R9 16
+      228 MOVE                             R10 R2
+      229 MOVE                             R11 R6
+      230 CALL                             R9 2 -1
+      231 NAMECALL                         R7 R7 K20 ["dispatch"]
+      233 CALL                             R7 -1 0
+      234 GETUPVAL                         R7 3
+      235 GETUPVAL                         R9 9
+      236 MOVE                             R10 R4
+      237 CALL                             R9 1 -1
+      238 NAMECALL                         R7 R7 K20 ["dispatch"]
+      240 CALL                             R7 -1 0
+      241 GETUPVAL                         R7 3
+      242 GETUPVAL                         R9 12
+      243 GETUPVAL                         R10 4
+      244 CALL                             R9 1 -1
+      245 NAMECALL                         R7 R7 K20 ["dispatch"]
+      247 CALL                             R7 -1 0
+      248 GETUPVAL                         R1 3
+      249 GETUPVAL                         R3 17
+      250 LOADN                            R4 0
+      251 CALL                             R3 1 -1
+      252 NAMECALL                         R1 R1 K20 ["dispatch"]
+      254 CALL                             R1 -1 0
+      255 RETURN                           R0 0
+
+PROTO_8:
         0 NAMECALL                         R2 R0 K1 ["getState"]
         2 CALL                             R2 1 1
         3 GETTABLEKS                       R2 R2 K2 ["loadingPage"]
@@ -372,130 +416,147 @@ PROTO_7:
        95 NAMECALL                         R4 R0 K18 ["dispatch"]
        97 CALL                             R4 -1 0
        98 NEWCLOSURE                       R4 P0
-       99 CAPTURE                          VAL R0
-      100 CAPTURE                          UPVAL U6
-      101 CAPTURE                          UPVAL U5
-      102 NEWCLOSURE                       R5 P1
-      103 CAPTURE                          UPVAL U3
-      104 CAPTURE                          VAL R0
-      105 CAPTURE                          UPVAL U4
-      106 CAPTURE                          VAL R3
+       99 CAPTURE                          UPVAL U6
+      100 NEWCLOSURE                       R5 P1
+      101 CAPTURE                          UPVAL U7
+      102 CAPTURE                          UPVAL U6
+      103 CAPTURE                          VAL R0
+      104 CAPTURE                          UPVAL U8
+      105 CAPTURE                          UPVAL U5
+      106 NEWCLOSURE                       R6 P2
       107 CAPTURE                          UPVAL U7
-      108 CAPTURE                          UPVAL U8
-      109 CAPTURE                          UPVAL U9
-      110 CAPTURE                          UPVAL U10
-      111 CAPTURE                          UPVAL U11
-      112 CAPTURE                          UPVAL U12
-      113 CAPTURE                          UPVAL U13
-      114 CAPTURE                          UPVAL U14
-      115 CAPTURE                          VAL R2
-      116 CAPTURE                          UPVAL U15
-      117 CAPTURE                          UPVAL U16
-      118 CAPTURE                          UPVAL U5
-      119 JUMPIFNOT                        R3 ; [+48]
-      120 NAMECALL                         R7 R0 K1 ["getState"]
-      122 CALL                             R7 1 1
-      123 GETTABLEKS                       R7 R7 K19 ["overrideCursor"]
-      125 LOADK                            R6 K20 [""]
-      126 GETTABLEKS                       R8 R7 K21 ["nextPageCursor"]
-      128 JUMPIFNOT                        R8 ; [+2]
-      129 GETTABLEKS                       R6 R7 K21 ["nextPageCursor"]
-      131 GETUPVAL                         R7 17
-      132 DUPTABLE                         R9 K31 [{["query"] = "", ["assetType"], ["scopeParams"], ["maxPageSize"], ["pageToken"], ["includeFolders"] = False, ["sources"] = "created"}]
-      133 GETUPVAL                         R11 18
-      134 JUMPIFNOTEQKS                    R11 K32 ["AnimationGraph"] ; [+3]
-      136 LOADK                            R10 K32 ["AnimationGraph"]
-      137 JUMP                             ; [+3]
-      138 GETUPVAL                         R10 2
-      139 GETTABLEKS                       R10 R10 K33 ["Name"]
-      141 SETTABLEKS                       R10 R9 K23 ["assetType"]
-      143 DUPTABLE                         R10 K36 [{"Id", "Type"}]
-      144 GETUPVAL                         R11 19
-      145 SETTABLEKS                       R11 R10 K34 ["Id"]
-      147 GETUPVAL                         R11 20
-      148 SETTABLEKS                       R11 R10 K35 ["Type"]
-      150 SETTABLEKS                       R10 R9 K24 ["scopeParams"]
-      152 GETUPVAL                         R10 21
-      153 GETTABLEKS                       R10 R10 K37 ["CREATOR_INVENTORY_MAX_PAGE_SIZE"]
-      155 SETTABLEKS                       R10 R9 K25 ["maxPageSize"]
-      157 SETTABLEKS                       R6 R9 K26 ["pageToken"]
-      159 NAMECALL                         R7 R7 K38 ["requestCreatorInventoryAssets"]
-      161 CALL                             R7 2 1
-      162 MOVE                             R9 R5
-      163 MOVE                             R10 R4
-      164 NAMECALL                         R7 R7 K39 ["andThen"]
-      166 CALL                             R7 3 -1
-      167 RETURN                           R7 -1
-      168 LOADNIL                          R6
-      169 GETUPVAL                         R7 20
-      170 JUMPIFNOTEQKS                    R7 K40 ["Group"] ; [+2]
-      172 GETUPVAL                         R6 19
-      173 GETUPVAL                         R7 20
-      174 JUMPIFNOTEQKS                    R7 K40 ["Group"] ; [+26]
-      176 NAMECALL                         R8 R0 K1 ["getState"]
-      178 CALL                             R8 1 1
-      179 GETTABLEKS                       R8 R8 K19 ["overrideCursor"]
-      181 LOADK                            R7 K20 [""]
-      182 GETTABLEKS                       R9 R8 K21 ["nextPageCursor"]
-      184 JUMPIFNOT                        R9 ; [+2]
-      185 GETTABLEKS                       R7 R8 K21 ["nextPageCursor"]
-      187 GETUPVAL                         R8 17
-      188 LOADNIL                          R10
-      189 MOVE                             R11 R7
-      190 GETUPVAL                         R12 2
-      191 MOVE                             R13 R6
-      192 NAMECALL                         R8 R8 K41 ["getAssetGroupCreations"]
-      194 CALL                             R8 5 1
-      195 MOVE                             R10 R5
-      196 MOVE                             R11 R4
-      197 NAMECALL                         R8 R8 K39 ["andThen"]
-      199 CALL                             R8 3 0
-      200 RETURN                           R0 0
-      201 NAMECALL                         R8 R0 K1 ["getState"]
-      203 CALL                             R8 1 1
-      204 GETTABLEKS                       R8 R8 K19 ["overrideCursor"]
-      206 LOADK                            R7 K20 [""]
-      207 GETTABLEKS                       R9 R8 K21 ["nextPageCursor"]
-      209 JUMPIFNOT                        R9 ; [+2]
-      210 GETTABLEKS                       R7 R8 K21 ["nextPageCursor"]
-      212 GETUPVAL                         R8 17
-      213 LOADNIL                          R10
-      214 MOVE                             R11 R7
-      215 GETUPVAL                         R12 2
-      216 NAMECALL                         R8 R8 K42 ["getAssetCreations"]
-      218 CALL                             R8 4 1
-      219 MOVE                             R10 R5
-      220 MOVE                             R11 R4
-      221 NAMECALL                         R8 R8 K39 ["andThen"]
-      223 CALL                             R8 3 -1
-      224 RETURN                           R8 -1
-      225 RETURN                           R0 0
+      108 CAPTURE                          UPVAL U6
+      109 CAPTURE                          UPVAL U3
+      110 CAPTURE                          VAL R0
+      111 CAPTURE                          UPVAL U4
+      112 CAPTURE                          VAL R3
+      113 CAPTURE                          UPVAL U9
+      114 CAPTURE                          UPVAL U10
+      115 CAPTURE                          UPVAL U11
+      116 CAPTURE                          UPVAL U12
+      117 CAPTURE                          UPVAL U13
+      118 CAPTURE                          UPVAL U14
+      119 CAPTURE                          UPVAL U15
+      120 CAPTURE                          UPVAL U16
+      121 CAPTURE                          VAL R2
+      122 CAPTURE                          UPVAL U17
+      123 CAPTURE                          UPVAL U18
+      124 CAPTURE                          UPVAL U5
+      125 JUMPIFNOT                        R3 ; [+57]
+      126 NAMECALL                         R8 R0 K1 ["getState"]
+      128 CALL                             R8 1 1
+      129 GETTABLEKS                       R8 R8 K19 ["overrideCursor"]
+      131 LOADK                            R7 K20 [""]
+      132 GETTABLEKS                       R9 R8 K21 ["nextPageCursor"]
+      134 JUMPIFNOT                        R9 ; [+2]
+      135 GETTABLEKS                       R7 R8 K21 ["nextPageCursor"]
+      137 GETUPVAL                         R8 19
+      138 DUPTABLE                         R10 K31 [{["query"], ["assetType"], ["scopeParams"], ["maxPageSize"], ["pageToken"], ["includeFolders"] = False, ["sources"] = "created"}]
+      139 GETUPVAL                         R12 7
+      140 CALL                             R12 0 1
+      141 JUMPIFNOT                        R12 ; [+3]
+      142 GETUPVAL                         R12 20
+      143 ORK                              R11 R12 K20 [""]
+      144 JUMP                             ; [+1]
+      145 LOADK                            R11 K20 [""]
+      146 SETTABLEKS                       R11 R10 K22 ["query"]
+      148 GETUPVAL                         R12 21
+      149 JUMPIFNOTEQKS                    R12 K32 ["AnimationGraph"] ; [+3]
+      151 LOADK                            R11 K32 ["AnimationGraph"]
+      152 JUMP                             ; [+3]
+      153 GETUPVAL                         R11 2
+      154 GETTABLEKS                       R11 R11 K33 ["Name"]
+      156 SETTABLEKS                       R11 R10 K23 ["assetType"]
+      158 DUPTABLE                         R11 K36 [{"Id", "Type"}]
+      159 GETUPVAL                         R12 22
+      160 SETTABLEKS                       R12 R11 K34 ["Id"]
+      162 GETUPVAL                         R12 23
+      163 SETTABLEKS                       R12 R11 K35 ["Type"]
+      165 SETTABLEKS                       R11 R10 K24 ["scopeParams"]
+      167 GETUPVAL                         R11 24
+      168 GETTABLEKS                       R11 R11 K37 ["CREATOR_INVENTORY_MAX_PAGE_SIZE"]
+      170 SETTABLEKS                       R11 R10 K25 ["maxPageSize"]
+      172 SETTABLEKS                       R7 R10 K26 ["pageToken"]
+      174 NAMECALL                         R8 R8 K38 ["requestCreatorInventoryAssets"]
+      176 CALL                             R8 2 1
+      177 MOVE                             R10 R6
+      178 MOVE                             R11 R5
+      179 NAMECALL                         R8 R8 K39 ["andThen"]
+      181 CALL                             R8 3 -1
+      182 RETURN                           R8 -1
+      183 LOADNIL                          R7
+      184 GETUPVAL                         R8 23
+      185 JUMPIFNOTEQKS                    R8 K40 ["Group"] ; [+2]
+      187 GETUPVAL                         R7 22
+      188 GETUPVAL                         R8 23
+      189 JUMPIFNOTEQKS                    R8 K40 ["Group"] ; [+26]
+      191 NAMECALL                         R9 R0 K1 ["getState"]
+      193 CALL                             R9 1 1
+      194 GETTABLEKS                       R9 R9 K19 ["overrideCursor"]
+      196 LOADK                            R8 K20 [""]
+      197 GETTABLEKS                       R10 R9 K21 ["nextPageCursor"]
+      199 JUMPIFNOT                        R10 ; [+2]
+      200 GETTABLEKS                       R8 R9 K21 ["nextPageCursor"]
+      202 GETUPVAL                         R9 19
+      203 LOADNIL                          R11
+      204 MOVE                             R12 R8
+      205 GETUPVAL                         R13 2
+      206 MOVE                             R14 R7
+      207 NAMECALL                         R9 R9 K41 ["getAssetGroupCreations"]
+      209 CALL                             R9 5 1
+      210 MOVE                             R11 R6
+      211 MOVE                             R12 R5
+      212 NAMECALL                         R9 R9 K39 ["andThen"]
+      214 CALL                             R9 3 0
+      215 RETURN                           R0 0
+      216 NAMECALL                         R9 R0 K1 ["getState"]
+      218 CALL                             R9 1 1
+      219 GETTABLEKS                       R9 R9 K19 ["overrideCursor"]
+      221 LOADK                            R8 K20 [""]
+      222 GETTABLEKS                       R10 R9 K21 ["nextPageCursor"]
+      224 JUMPIFNOT                        R10 ; [+2]
+      225 GETTABLEKS                       R8 R9 K21 ["nextPageCursor"]
+      227 GETUPVAL                         R9 19
+      228 LOADNIL                          R11
+      229 MOVE                             R12 R8
+      230 GETUPVAL                         R13 2
+      231 NAMECALL                         R9 R9 K42 ["getAssetCreations"]
+      233 CALL                             R9 4 1
+      234 MOVE                             R11 R6
+      235 MOVE                             R12 R5
+      236 NAMECALL                         R9 R9 K39 ["andThen"]
+      238 CALL                             R9 3 -1
+      239 RETURN                           R9 -1
+      240 RETURN                           R0 0
 
-PROTO_8:
-        0 NEWCLOSURE                       R6 P0
+PROTO_9:
+        0 NEWCLOSURE                       R8 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
         3 CAPTURE                          VAL R1
         4 CAPTURE                          UPVAL U2
         5 CAPTURE                          VAL R5
         6 CAPTURE                          UPVAL U3
-        7 CAPTURE                          UPVAL U4
-        8 CAPTURE                          UPVAL U5
-        9 CAPTURE                          UPVAL U6
-       10 CAPTURE                          UPVAL U7
-       11 CAPTURE                          UPVAL U8
-       12 CAPTURE                          UPVAL U9
-       13 CAPTURE                          UPVAL U10
-       14 CAPTURE                          UPVAL U11
-       15 CAPTURE                          UPVAL U12
-       16 CAPTURE                          UPVAL U13
-       17 CAPTURE                          UPVAL U14
-       18 CAPTURE                          VAL R0
-       19 CAPTURE                          VAL R2
-       20 CAPTURE                          VAL R4
-       21 CAPTURE                          VAL R3
-       22 CAPTURE                          UPVAL U15
-       23 RETURN                           R6 1
+        7 CAPTURE                          VAL R7
+        8 CAPTURE                          UPVAL U4
+        9 CAPTURE                          UPVAL U5
+       10 CAPTURE                          UPVAL U6
+       11 CAPTURE                          UPVAL U7
+       12 CAPTURE                          UPVAL U8
+       13 CAPTURE                          UPVAL U9
+       14 CAPTURE                          UPVAL U10
+       15 CAPTURE                          UPVAL U11
+       16 CAPTURE                          UPVAL U12
+       17 CAPTURE                          UPVAL U13
+       18 CAPTURE                          UPVAL U14
+       19 CAPTURE                          UPVAL U15
+       20 CAPTURE                          VAL R0
+       21 CAPTURE                          VAL R6
+       22 CAPTURE                          VAL R2
+       23 CAPTURE                          VAL R4
+       24 CAPTURE                          VAL R3
+       25 CAPTURE                          UPVAL U16
+       26 RETURN                           R8 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -534,48 +595,54 @@ MAIN:
        59 GETTABLEKS                       R10 R10 K12 ["Flags"]
        61 GETTABLEKS                       R10 R10 K15 ["getFFlagToolboxCreatorInventoryRemoveClientSort"]
        63 CALL                             R9 1 1
-       64 GETTABLEKS                       R10 R0 K7 ["Src"]
-       66 GETTABLEKS                       R10 R10 K16 ["Actions"]
-       68 GETIMPORT                        R11 K5 [require]
-       70 GETTABLEKS                       R12 R10 K17 ["NetworkError"]
-       72 CALL                             R11 1 1
-       73 GETIMPORT                        R12 K5 [require]
-       75 GETTABLEKS                       R13 R10 K18 ["SetOverrideAssets"]
-       77 CALL                             R12 1 1
-       78 GETIMPORT                        R13 K5 [require]
-       80 GETTABLEKS                       R14 R10 K19 ["SetLoadingPage"]
-       82 CALL                             R13 1 1
-       83 GETIMPORT                        R14 K5 [require]
-       85 GETTABLEKS                       R15 R10 K20 ["UpdateOverrideAssetData"]
-       87 CALL                             R14 1 1
-       88 GETIMPORT                        R15 K5 [require]
-       90 GETTABLEKS                       R16 R10 K21 ["UpdateAssetConfigStore"]
-       92 CALL                             R15 1 1
-       93 GETIMPORT                        R16 K5 [require]
-       95 GETTABLEKS                       R17 R10 K22 ["SetCurrentPage"]
-       97 CALL                             R16 1 1
-       98 GETIMPORT                        R17 K5 [require]
-      100 GETTABLEKS                       R18 R10 K23 ["SetOverrideCursor"]
-      102 CALL                             R17 1 1
-      103 DUPCLOSURE                       R18 K24 [PROTO_0]
-      104 DUPCLOSURE                       R19 K25 [PROTO_1]
-      105 DUPCLOSURE                       R20 K26 [PROTO_3]
-      106 DUPCLOSURE                       R21 K27 [PROTO_4]
-      107 DUPCLOSURE                       R22 K28 [PROTO_8]
-      108 CAPTURE                          VAL R7
-      109 CAPTURE                          VAL R6
-      110 CAPTURE                          VAL R4
-      111 CAPTURE                          VAL R13
-      112 CAPTURE                          VAL R11
-      113 CAPTURE                          VAL R19
-      114 CAPTURE                          VAL R9
-      115 CAPTURE                          VAL R12
-      116 CAPTURE                          VAL R17
-      117 CAPTURE                          VAL R2
-      118 CAPTURE                          VAL R15
-      119 CAPTURE                          VAL R16
-      120 CAPTURE                          VAL R18
-      121 CAPTURE                          VAL R8
-      122 CAPTURE                          VAL R14
-      123 CAPTURE                          VAL R5
-      124 RETURN                           R22 1
+       64 GETIMPORT                        R10 K5 [require]
+       66 GETTABLEKS                       R11 R0 K7 ["Src"]
+       68 GETTABLEKS                       R11 R11 K12 ["Flags"]
+       70 GETTABLEKS                       R11 R11 K16 ["getFFlagToolboxOverrideAssetServerSearch"]
+       72 CALL                             R10 1 1
+       73 GETTABLEKS                       R11 R0 K7 ["Src"]
+       75 GETTABLEKS                       R11 R11 K17 ["Actions"]
+       77 GETIMPORT                        R12 K5 [require]
+       79 GETTABLEKS                       R13 R11 K18 ["NetworkError"]
+       81 CALL                             R12 1 1
+       82 GETIMPORT                        R13 K5 [require]
+       84 GETTABLEKS                       R14 R11 K19 ["SetOverrideAssets"]
+       86 CALL                             R13 1 1
+       87 GETIMPORT                        R14 K5 [require]
+       89 GETTABLEKS                       R15 R11 K20 ["SetLoadingPage"]
+       91 CALL                             R14 1 1
+       92 GETIMPORT                        R15 K5 [require]
+       94 GETTABLEKS                       R16 R11 K21 ["UpdateOverrideAssetData"]
+       96 CALL                             R15 1 1
+       97 GETIMPORT                        R16 K5 [require]
+       99 GETTABLEKS                       R17 R11 K22 ["UpdateAssetConfigStore"]
+      101 CALL                             R16 1 1
+      102 GETIMPORT                        R17 K5 [require]
+      104 GETTABLEKS                       R18 R11 K23 ["SetCurrentPage"]
+      106 CALL                             R17 1 1
+      107 GETIMPORT                        R18 K5 [require]
+      109 GETTABLEKS                       R19 R11 K24 ["SetOverrideCursor"]
+      111 CALL                             R18 1 1
+      112 DUPCLOSURE                       R19 K25 [PROTO_0]
+      113 DUPCLOSURE                       R20 K26 [PROTO_1]
+      114 DUPCLOSURE                       R21 K27 [PROTO_3]
+      115 DUPCLOSURE                       R22 K28 [PROTO_4]
+      116 DUPCLOSURE                       R23 K29 [PROTO_9]
+      117 CAPTURE                          VAL R7
+      118 CAPTURE                          VAL R6
+      119 CAPTURE                          VAL R4
+      120 CAPTURE                          VAL R14
+      121 CAPTURE                          VAL R10
+      122 CAPTURE                          VAL R12
+      123 CAPTURE                          VAL R20
+      124 CAPTURE                          VAL R9
+      125 CAPTURE                          VAL R13
+      126 CAPTURE                          VAL R18
+      127 CAPTURE                          VAL R16
+      128 CAPTURE                          VAL R2
+      129 CAPTURE                          VAL R17
+      130 CAPTURE                          VAL R19
+      131 CAPTURE                          VAL R8
+      132 CAPTURE                          VAL R15
+      133 CAPTURE                          VAL R5
+      134 RETURN                           R23 1

@@ -126,18 +126,17 @@ PROTO_4:
        45 SETTABLEKS                       R6 R5 K23 ["dataModel"]
        47 SETTABLEKS                       R0 R5 K24 ["problem"]
        49 SETTABLEKS                       R5 R4 K20 ["customFields"]
-       51 NEWTABLE                         R5 0 6
-       53 LOADK                            R6 K28 ["addPlaceId"]
-       54 LOADK                            R7 K29 ["addUniverseId"]
-       55 LOADK                            R8 K30 ["addPlaceInstanceId"]
-       56 LOADK                            R9 K31 ["addSessionId"]
-       57 LOADK                            R10 K32 ["addOSInfo"]
-       58 LOADK                            R11 K33 ["addSessionInfo"]
-       59 SETLIST                          R5 R6 6 [1]
-       61 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
-       63 NAMECALL                         R1 R1 K34 ["LogEvent"]
-       65 CALL                             R1 3 0
-       66 RETURN                           R0 0
+       51 NEWTABLE                         R5 0 5
+       53 GETIMPORT                        R6 K31 [Enum.TelemetryStandardizedField.AddPlaceId]
+       55 GETIMPORT                        R7 K33 [Enum.TelemetryStandardizedField.AddUniverseId]
+       57 GETIMPORT                        R8 K35 [Enum.TelemetryStandardizedField.AddPlaceInstanceId]
+       59 GETIMPORT                        R9 K37 [Enum.TelemetryStandardizedField.AddOsInfo]
+       61 GETIMPORT                        R10 K39 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       63 SETLIST                          R5 R6 5 [1]
+       65 SETTABLEKS                       R5 R4 K21 ["standardizedFields"]
+       67 NAMECALL                         R1 R1 K40 ["LogEvent"]
+       69 CALL                             R1 3 0
+       70 RETURN                           R0 0
 
 PROTO_5:
         0 NEWCLOSURE                       R1 P0

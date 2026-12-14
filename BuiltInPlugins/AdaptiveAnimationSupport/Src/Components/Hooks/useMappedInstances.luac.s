@@ -27,343 +27,6 @@ PROTO_1:
        16 GETUPVAL                         R3 1
        17 SETTABLE                         R1 R2 R3
        18 NEWTABLE                         R2 0 0
-       20 GETUPVAL                         R3 4
-       21 LOADNIL                          R4
-       22 LOADNIL                          R5
-       23 FORGPREP                         R3
-       24 GETUPVAL                         R9 3
-       25 GETTABLE                         R8 R9 R7
-       26 JUMPIFNOT                        R8 ; [+2]
-       27 LOADB                            R9 1
-       28 SETTABLE                         R9 R2 R8
-       29 FORGLOOP                         R3 2 ; [-6]
-       31 GETUPVAL                         R3 5
-       32 MOVE                             R4 R2
-       33 CALL                             R3 1 0
-       34 RETURN                           R0 0
-
-PROTO_2:
-        0 GETUPVAL                         R0 0
-        1 LOADNIL                          R1
-        2 LOADNIL                          R2
-        3 FORGPREP                         R0
-        4 NAMECALL                         R5 R4 K0 ["Disconnect"]
-        6 CALL                             R5 1 0
-        7 FORGLOOP                         R0 2 ; [-4]
-        9 RETURN                           R0 0
-
-PROTO_3:
-        0 GETUPVAL                         R0 0
-        1 JUMPIF                           R0 ; [+9]
-        2 GETUPVAL                         R0 1
-        3 NEWTABLE                         R1 0 0
-        5 CALL                             R0 1 0
-        6 GETUPVAL                         R0 2
-        7 NEWTABLE                         R1 0 0
-        9 CALL                             R0 1 0
-       10 RETURN                           R0 0
-       11 NEWTABLE                         R0 0 0
-       13 NEWTABLE                         R1 0 0
-       15 GETUPVAL                         R2 3
-       16 LOADNIL                          R3
-       17 LOADNIL                          R4
-       18 FORGPREP                         R2
-       19 GETUPVAL                         R7 0
-       20 MOVE                             R9 R6
-       21 NAMECALL                         R7 R7 K0 ["GetJoint"]
-       23 CALL                             R7 2 1
-       24 JUMPIFNOT                        R7 ; [+8]
-       25 GETUPVAL                         R9 4
-       26 GETTABLEKS                       R9 R9 K1 ["isValidTJoint"]
-       28 MOVE                             R10 R7
-       29 CALL                             R9 1 1
-       30 JUMPIFNOT                        R9 ; [+2]
-       31 MOVE                             R8 R7
-       32 JUMP                             ; [+1]
-       33 LOADNIL                          R8
-       34 SETTABLE                         R8 R1 R6
-       35 GETUPVAL                         R9 0
-       36 GETTABLEKS                       R11 R6 K2 ["Name"]
-       38 NAMECALL                         R9 R9 K3 ["GetPropertyChangedSignal"]
-       40 CALL                             R9 2 1
-       41 NEWCLOSURE                       R11 P0
-       42 CAPTURE                          UPVAL U0
-       43 CAPTURE                          VAL R6
-       44 CAPTURE                          UPVAL U4
-       45 CAPTURE                          VAL R1
-       46 CAPTURE                          UPVAL U3
-       47 CAPTURE                          UPVAL U1
-       48 NAMECALL                         R9 R9 K4 ["Connect"]
-       50 CALL                             R9 2 1
-       51 FASTCALL2                        TABLE_INSERT R0 R9 ; [+5]
-       53 MOVE                             R11 R0
-       54 MOVE                             R12 R9
-       55 GETIMPORT                        R10 K7 [table.insert]
-       57 CALL                             R10 2 0
-       58 FORGLOOP                         R2 2 ; [-40]
-       60 NEWTABLE                         R2 0 0
-       62 GETUPVAL                         R3 3
-       63 LOADNIL                          R4
-       64 LOADNIL                          R5
-       65 FORGPREP                         R3
-       66 GETUPVAL                         R8 0
-       67 MOVE                             R10 R7
-       68 NAMECALL                         R8 R8 K0 ["GetJoint"]
-       70 CALL                             R8 2 1
-       71 JUMPIFNOT                        R8 ; [+8]
-       72 GETUPVAL                         R10 4
-       73 GETTABLEKS                       R10 R10 K1 ["isValidTJoint"]
-       75 MOVE                             R11 R8
-       76 CALL                             R10 1 1
-       77 JUMPIFNOT                        R10 ; [+2]
-       78 MOVE                             R9 R8
-       79 JUMP                             ; [+1]
-       80 LOADNIL                          R9
-       81 JUMPIFNOT                        R9 ; [+1]
-       82 SETTABLE                         R7 R2 R9
-       83 FORGLOOP                         R3 2 ; [-18]
-       85 GETUPVAL                         R3 2
-       86 MOVE                             R4 R2
-       87 CALL                             R3 1 0
-       88 NEWTABLE                         R3 0 0
-       90 GETUPVAL                         R4 3
-       91 LOADNIL                          R5
-       92 LOADNIL                          R6
-       93 FORGPREP                         R4
-       94 GETTABLE                         R9 R1 R8
-       95 JUMPIFNOT                        R9 ; [+2]
-       96 LOADB                            R10 1
-       97 SETTABLE                         R10 R3 R9
-       98 FORGLOOP                         R4 2 ; [-5]
-      100 GETUPVAL                         R4 1
-      101 MOVE                             R5 R3
-      102 CALL                             R4 1 0
-      103 NEWCLOSURE                       R4 P1
-      104 CAPTURE                          VAL R0
-      105 RETURN                           R4 1
-
-PROTO_4:
-        0 NEWTABLE                         R0 0 0
-        2 GETUPVAL                         R1 0
-        3 LOADNIL                          R2
-        4 LOADNIL                          R3
-        5 FORGPREP                         R1
-        6 LOADK                            R9 K0 ["DigitsRigDescription"]
-        7 NAMECALL                         R7 R5 K1 ["IsA"]
-        9 CALL                             R7 2 1
-       10 JUMPIFNOT                        R7 ; [+4]
-       11 GETUPVAL                         R6 1
-       12 GETTABLEKS                       R6 R6 K2 ["handRigLabels"]
-       14 JUMP                             ; [+3]
-       15 GETUPVAL                         R6 1
-       16 GETTABLEKS                       R6 R6 K3 ["bodyRigLabels"]
-       18 MOVE                             R7 R6
-       19 LOADNIL                          R8
-       20 LOADNIL                          R9
-       21 FORGPREP                         R7
-       22 MOVE                             R14 R11
-       23 NAMECALL                         R12 R5 K4 ["GetJoint"]
-       25 CALL                             R12 2 1
-       26 JUMPIFNOT                        R12 ; [+8]
-       27 GETUPVAL                         R14 1
-       28 GETTABLEKS                       R14 R14 K5 ["isValidTJoint"]
-       30 MOVE                             R15 R12
-       31 CALL                             R14 1 1
-       32 JUMPIFNOT                        R14 ; [+2]
-       33 MOVE                             R13 R12
-       34 JUMP                             ; [+1]
-       35 LOADNIL                          R13
-       36 JUMPIFNOT                        R13 ; [+2]
-       37 LOADB                            R14 1
-       38 SETTABLE                         R14 R0 R13
-       39 FORGLOOP                         R7 2 ; [-18]
-       41 FORGLOOP                         R1 2 ; [-36]
-       43 GETUPVAL                         R1 2
-       44 MOVE                             R2 R0
-       45 CALL                             R1 1 0
-       46 RETURN                           R0 0
-
-PROTO_5:
-        0 GETUPVAL                         R0 0
-        1 CALL                             R0 0 0
-        2 RETURN                           R0 0
-
-PROTO_6:
-        0 GETUPVAL                         R0 0
-        1 LOADNIL                          R1
-        2 LOADNIL                          R2
-        3 FORGPREP                         R0
-        4 NAMECALL                         R5 R4 K0 ["Disconnect"]
-        6 CALL                             R5 1 0
-        7 FORGLOOP                         R0 2 ; [-4]
-        9 RETURN                           R0 0
-
-PROTO_7:
-        0 GETUPVAL                         R0 0
-        1 JUMPIF                           R0 ; [+5]
-        2 GETUPVAL                         R0 1
-        3 NEWTABLE                         R1 0 0
-        5 CALL                             R0 1 0
-        6 RETURN                           R0 0
-        7 NEWTABLE                         R0 0 0
-        9 GETUPVAL                         R1 0
-       10 LOADK                            R3 K0 ["HumanoidRigDescription"]
-       11 NAMECALL                         R1 R1 K1 ["IsA"]
-       13 CALL                             R1 2 1
-       14 JUMPIFNOT                        R1 ; [+20]
-       15 GETUPVAL                         R1 0
-       16 NAMECALL                         R1 R1 K2 ["GetChildren"]
-       18 CALL                             R1 1 3
-       19 FORGPREP                         R1
-       20 LOADK                            R8 K3 ["DigitsRigDescription"]
-       21 NAMECALL                         R6 R5 K1 ["IsA"]
-       23 CALL                             R6 2 1
-       24 JUMPIFNOT                        R6 ; [+7]
-       25 FASTCALL2                        TABLE_INSERT R0 R5 ; [+5]
-       27 MOVE                             R7 R0
-       28 MOVE                             R8 R5
-       29 GETIMPORT                        R6 K6 [table.insert]
-       31 CALL                             R6 2 0
-       32 FORGLOOP                         R1 2 ; [-13]
-       34 JUMP                             ; [+43]
-       35 GETUPVAL                         R1 0
-       36 LOADK                            R3 K3 ["DigitsRigDescription"]
-       37 NAMECALL                         R1 R1 K1 ["IsA"]
-       39 CALL                             R1 2 1
-       40 JUMPIFNOT                        R1 ; [+37]
-       41 GETUPVAL                         R1 0
-       42 GETTABLEKS                       R1 R1 K7 ["Parent"]
-       44 JUMPIFNOT                        R1 ; [+33]
-       45 LOADK                            R4 K0 ["HumanoidRigDescription"]
-       46 NAMECALL                         R2 R1 K1 ["IsA"]
-       48 CALL                             R2 2 1
-       49 JUMPIFNOT                        R2 ; [+28]
-       50 FASTCALL2                        TABLE_INSERT R0 R1 ; [+5]
-       52 MOVE                             R3 R0
-       53 MOVE                             R4 R1
-       54 GETIMPORT                        R2 K6 [table.insert]
-       56 CALL                             R2 2 0
-       57 NAMECALL                         R2 R1 K2 ["GetChildren"]
-       59 CALL                             R2 1 3
-       60 FORGPREP                         R2
-       61 LOADK                            R9 K3 ["DigitsRigDescription"]
-       62 NAMECALL                         R7 R6 K1 ["IsA"]
-       64 CALL                             R7 2 1
-       65 JUMPIFNOT                        R7 ; [+10]
-       66 GETUPVAL                         R7 0
-       67 JUMPIFEQ                         R6 R7 ; [+8]
-       69 FASTCALL2                        TABLE_INSERT R0 R6 ; [+5]
-       71 MOVE                             R8 R0
-       72 MOVE                             R9 R6
-       73 GETIMPORT                        R7 K6 [table.insert]
-       75 CALL                             R7 2 0
-       76 FORGLOOP                         R2 2 ; [-16]
-       78 NEWCLOSURE                       R1 P0
-       79 CAPTURE                          VAL R0
-       80 CAPTURE                          UPVAL U2
-       81 CAPTURE                          UPVAL U1
-       82 MOVE                             R2 R1
-       83 CALL                             R2 0 0
-       84 NEWTABLE                         R2 0 0
-       86 MOVE                             R3 R0
-       87 LOADNIL                          R4
-       88 LOADNIL                          R5
-       89 FORGPREP                         R3
-       90 LOADK                            R11 K3 ["DigitsRigDescription"]
-       91 NAMECALL                         R9 R7 K1 ["IsA"]
-       93 CALL                             R9 2 1
-       94 JUMPIFNOT                        R9 ; [+4]
-       95 GETUPVAL                         R8 2
-       96 GETTABLEKS                       R8 R8 K8 ["handRigLabels"]
-       98 JUMP                             ; [+3]
-       99 GETUPVAL                         R8 2
-      100 GETTABLEKS                       R8 R8 K9 ["bodyRigLabels"]
-      102 MOVE                             R9 R8
-      103 LOADNIL                          R10
-      104 LOADNIL                          R11
-      105 FORGPREP                         R9
-      106 GETTABLEKS                       R16 R13 K10 ["Name"]
-      108 NAMECALL                         R14 R7 K11 ["GetPropertyChangedSignal"]
-      110 CALL                             R14 2 1
-      111 NEWCLOSURE                       R16 P1
-      112 CAPTURE                          VAL R1
-      113 NAMECALL                         R14 R14 K12 ["Connect"]
-      115 CALL                             R14 2 1
-      116 FASTCALL2                        TABLE_INSERT R2 R14 ; [+5]
-      118 MOVE                             R16 R2
-      119 MOVE                             R17 R14
-      120 GETIMPORT                        R15 K6 [table.insert]
-      122 CALL                             R15 2 0
-      123 FORGLOOP                         R9 2 ; [-18]
-      125 FORGLOOP                         R3 2 ; [-36]
-      127 NEWCLOSURE                       R3 P2
-      128 CAPTURE                          VAL R2
-      129 RETURN                           R3 1
-
-PROTO_8:
-        0 MOVE                             R2 R1
-        1 JUMPIF                           R2 ; [+3]
-        2 GETUPVAL                         R2 0
-        3 GETTABLEKS                       R2 R2 K0 ["bodyRigLabels"]
-        5 GETUPVAL                         R3 1
-        6 GETTABLEKS                       R3 R3 K1 ["useState"]
-        8 NEWTABLE                         R4 0 0
-       10 CALL                             R3 1 2
-       11 GETUPVAL                         R5 1
-       12 GETTABLEKS                       R5 R5 K1 ["useState"]
-       14 NEWTABLE                         R6 0 0
-       16 CALL                             R5 1 2
-       17 GETUPVAL                         R7 1
-       18 GETTABLEKS                       R7 R7 K1 ["useState"]
-       20 NEWTABLE                         R8 0 0
-       22 CALL                             R7 1 2
-       23 GETUPVAL                         R9 1
-       24 GETTABLEKS                       R9 R9 K2 ["useEffect"]
-       26 NEWCLOSURE                       R10 P0
-       27 CAPTURE                          VAL R0
-       28 CAPTURE                          VAL R4
-       29 CAPTURE                          VAL R6
-       30 CAPTURE                          VAL R2
-       31 CAPTURE                          UPVAL U0
-       32 NEWTABLE                         R11 0 2
-       34 MOVE                             R12 R0
-       35 MOVE                             R13 R2
-       36 SETLIST                          R11 R12 2 [1]
-       38 CALL                             R9 2 0
-       39 GETUPVAL                         R9 1
-       40 GETTABLEKS                       R9 R9 K2 ["useEffect"]
-       42 NEWCLOSURE                       R10 P1
-       43 CAPTURE                          VAL R0
-       44 CAPTURE                          VAL R8
-       45 CAPTURE                          UPVAL U0
-       46 NEWTABLE                         R11 0 1
-       48 MOVE                             R12 R0
-       49 SETLIST                          R11 R12 1 [1]
-       51 CALL                             R9 2 0
-       52 DUPTABLE                         R9 K6 [{"mapped", "labelMap", "otherMapped"}]
-       53 SETTABLEKS                       R3 R9 K3 ["mapped"]
-       55 SETTABLEKS                       R5 R9 K4 ["labelMap"]
-       57 SETTABLEKS                       R7 R9 K5 ["otherMapped"]
-       59 RETURN                           R9 1
-
-PROTO_9:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["GetJoint"]
-        4 CALL                             R0 2 1
-        5 JUMPIFNOT                        R0 ; [+8]
-        6 GETUPVAL                         R2 2
-        7 GETTABLEKS                       R2 R2 K1 ["isValidTJoint"]
-        9 MOVE                             R3 R0
-       10 CALL                             R2 1 1
-       11 JUMPIFNOT                        R2 ; [+2]
-       12 MOVE                             R1 R0
-       13 JUMP                             ; [+1]
-       14 LOADNIL                          R1
-       15 GETUPVAL                         R2 3
-       16 GETUPVAL                         R3 1
-       17 SETTABLE                         R1 R2 R3
-       18 NEWTABLE                         R2 0 0
        20 NEWTABLE                         R3 0 0
        22 GETUPVAL                         R4 4
        23 LOADNIL                          R5
@@ -384,7 +47,7 @@ PROTO_9:
        39 CALL                             R4 1 0
        40 RETURN                           R0 0
 
-PROTO_10:
+PROTO_2:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 LOADNIL                          R2
@@ -394,7 +57,7 @@ PROTO_10:
         7 FORGLOOP                         R0 2 ; [-4]
         9 RETURN                           R0 0
 
-PROTO_11:
+PROTO_3:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+9]
         2 GETUPVAL                         R0 1
@@ -485,7 +148,7 @@ PROTO_11:
       105 CAPTURE                          VAL R0
       106 RETURN                           R4 1
 
-PROTO_12:
+PROTO_4:
         0 NEWTABLE                         R0 0 0
         2 GETUPVAL                         R1 0
         3 LOADK                            R3 K0 ["HumanoidRigDescription"]
@@ -541,7 +204,7 @@ PROTO_12:
        69 FORGLOOP                         R2 2 ; [-16]
        71 RETURN                           R0 1
 
-PROTO_13:
+PROTO_5:
         0 NEWTABLE                         R0 0 0
         2 GETUPVAL                         R1 0
         3 CALL                             R1 0 3
@@ -581,12 +244,12 @@ PROTO_13:
        44 CALL                             R1 1 0
        45 RETURN                           R0 0
 
-PROTO_14:
+PROTO_6:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 RETURN                           R0 0
 
-PROTO_15:
+PROTO_7:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 LOADNIL                          R2
@@ -629,7 +292,7 @@ PROTO_15:
        51 FORGLOOP                         R0 2 ; [-36]
        53 RETURN                           R0 0
 
-PROTO_16:
+PROTO_8:
         0 LOADK                            R3 K0 ["DigitsRigDescription"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 1
@@ -640,7 +303,7 @@ PROTO_16:
         8 CALL                             R1 0 0
         9 RETURN                           R0 0
 
-PROTO_17:
+PROTO_9:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 LOADNIL                          R2
@@ -655,7 +318,7 @@ PROTO_17:
        14 CALL                             R0 1 0
        15 RETURN                           R0 0
 
-PROTO_18:
+PROTO_10:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+5]
         2 GETUPVAL                         R0 1
@@ -698,7 +361,7 @@ PROTO_18:
        44 CLOSEUPVALS                      R4
        45 RETURN                           R5 1
 
-PROTO_19:
+PROTO_11:
         0 MOVE                             R2 R1
         1 JUMPIF                           R2 ; [+3]
         2 GETUPVAL                         R2 0
@@ -744,20 +407,12 @@ PROTO_19:
        57 SETTABLEKS                       R7 R9 K5 ["otherMapped"]
        59 RETURN                           R9 1
 
-PROTO_20:
+PROTO_12:
         0 GETUPVAL                         R2 0
-        1 CALL                             R2 0 1
-        2 JUMPIFNOT                        R2 ; [+5]
-        3 GETUPVAL                         R2 1
-        4 MOVE                             R3 R0
-        5 MOVE                             R4 R1
-        6 CALL                             R2 2 1
-        7 RETURN                           R2 1
-        8 GETUPVAL                         R2 2
-        9 MOVE                             R3 R0
-       10 MOVE                             R4 R1
-       11 CALL                             R2 2 1
-       12 RETURN                           R2 1
+        1 MOVE                             R3 R0
+        2 MOVE                             R4 R1
+        3 CALL                             R2 2 1
+        4 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -777,21 +432,11 @@ MAIN:
        23 GETTABLEKS                       R4 R0 K9 ["Src"]
        25 GETTABLEKS                       R4 R4 K10 ["Types"]
        27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K9 ["Src"]
-       32 GETTABLEKS                       R5 R5 K11 ["Flags"]
-       34 GETTABLEKS                       R5 R5 K12 ["getFFlagAdaptiveAnimationMannequinFix"]
-       36 CALL                             R4 1 1
-       37 DUPCLOSURE                       R5 K13 [PROTO_0]
-       38 CAPTURE                          VAL R2
-       39 DUPCLOSURE                       R6 K14 [PROTO_8]
-       40 CAPTURE                          VAL R2
-       41 CAPTURE                          VAL R1
-       42 DUPCLOSURE                       R7 K15 [PROTO_19]
-       43 CAPTURE                          VAL R2
-       44 CAPTURE                          VAL R1
-       45 DUPCLOSURE                       R8 K16 [PROTO_20]
-       46 CAPTURE                          VAL R4
-       47 CAPTURE                          VAL R7
-       48 CAPTURE                          VAL R6
-       49 RETURN                           R8 1
+       28 DUPCLOSURE                       R4 K11 [PROTO_0]
+       29 CAPTURE                          VAL R2
+       30 DUPCLOSURE                       R5 K12 [PROTO_11]
+       31 CAPTURE                          VAL R2
+       32 CAPTURE                          VAL R1
+       33 DUPCLOSURE                       R6 K13 [PROTO_12]
+       34 CAPTURE                          VAL R5
+       35 RETURN                           R6 1

@@ -148,168 +148,165 @@ PROTO_5:
        13 SETTABLEN                        R6 R5 7
        14 LOADK                            R6 K6 ["CreationContextInappropriateBundleName"]
        15 SETTABLEN                        R6 R5 8
-       16 GETUPVAL                         R6 0
-       17 CALL                             R6 0 1
-       18 JUMPIFNOT                        R6 ; [+2]
-       19 LOADK                            R6 K7 ["CreationContextInvalidBodyScale"]
-       20 SETTABLEN                        R6 R5 12
-       21 LOADK                            R6 K8 ["CreationContextInvalidBodyColorSet"]
-       22 SETTABLEN                        R6 R5 13
-       23 NEWTABLE                         R6 2 0
-       25 LOADN                            R7 0
-       26 LOADK                            R8 K9 ["CreationContextAuthorizationDenied"]
-       27 SETTABLE                         R8 R6 R7
-       28 LOADK                            R7 K10 ["CreationContextUserNotFound"]
-       29 SETTABLEN                        R7 R6 10
-       30 NEWTABLE                         R7 2 0
-       32 LOADN                            R8 0
-       33 LOADK                            R9 K11 ["CreationContextTokenValidationFailed"]
-       34 SETTABLE                         R9 R7 R8
-       35 LOADK                            R8 K12 ["CreationContextDoesNotHavePermission"]
-       36 SETTABLEN                        R8 R7 9
-       37 LOADK                            R8 K13 ["CreationContextMissingIDVerification"]
-       38 SETTABLEN                        R8 R7 106
-       39 LOADK                            R8 K14 ["CreationContextAccessBlocked"]
-       40 SETTABLEN                        R8 R7 107
-       41 LOADK                            R8 K15 ["CreationContextMissingPremium"]
-       42 SETTABLEN                        R8 R7 108
-       43 LOADK                            R8 K16 ["CreationContextMissingGroupPermission"]
-       44 SETTABLEN                        R8 R7 111
-       45 NEWTABLE                         R8 1 0
-       47 LOADK                            R9 K17 ["CreationContextDailyLimitReached"]
-       48 SETTABLEN                        R9 R8 11
-       49 LOADK                            R9 K18 ["CreationContextBundleUploadQuotaExceeded"]
-       50 SETTABLEN                        R9 R8 21
-       51 NEWTABLE                         R9 0 1
-       53 LOADK                            R10 K19 ["CreationContextServiceUnavailable"]
-       54 SETTABLEN                        R10 R9 1
-       55 NEWTABLE                         R10 8 0
-       57 LOADN                            R11 400
-       58 SETTABLE                         R5 R10 R11
-       59 LOADN                            R11 401
-       60 SETTABLE                         R6 R10 R11
-       61 LOADN                            R11 403
-       62 SETTABLE                         R7 R10 R11
-       63 LOADN                            R11 412
-       64 SETTABLE                         R8 R10 R11
-       65 LOADN                            R11 503
-       66 SETTABLE                         R9 R10 R11
-       67 LOADNIL                          R11
-       68 GETTABLEKS                       R13 R2 K20 ["StatusCode"]
-       70 GETTABLE                         R12 R10 R13
-       71 JUMPIFEQKNIL                     R12 ; [+89]
-       73 GETTABLEKS                       R13 R2 K21 ["Body"]
-       75 JUMPIFEQKNIL                     R13 ; [+85]
-       77 GETTABLEKS                       R13 R2 K21 ["Body"]
-       79 GETTABLEKS                       R13 R13 K22 ["errors"]
-       81 JUMPIFEQKNIL                     R13 ; [+79]
-       83 GETTABLEKS                       R13 R2 K21 ["Body"]
-       85 GETTABLEKS                       R13 R13 K22 ["errors"]
-       87 LOADNIL                          R14
-       88 LOADNIL                          R15
-       89 FORGPREP                         R13
-       90 GETTABLEKS                       R19 R17 K23 ["code"]
-       92 GETTABLE                         R18 R12 R19
-       93 JUMPIFEQKNIL                     R18 ; [+57]
-       95 JUMPIFNOTEQKS                    R18 K18 ["CreationContextBundleUploadQuotaExceeded"] ; [+42]
-       97 GETIMPORT                        R19 K26 [string.match]
-       99 GETTABLEKS                       R21 R17 K28 ["message"]
-      101 ORK                              R20 R21 K27 [""]
-      102 LOADK                            R21 K29 ["You can only upload (%d+) (.+) bundles (%a+)%."]
-      103 CALL                             R19 2 3
-      104 LOADNIL                          R22
-      105 JUMPIFEQKNIL                     R19 ; [+15]
-      107 LOADK                            R25 K30 ["AssetConfig"]
-      108 MOVE                             R26 R18
-      109 DUPTABLE                         R27 K34 [{"quota", "bundleType", "quotaPeriod"}]
-      110 SETTABLEKS                       R19 R27 K31 ["quota"]
-      112 SETTABLEKS                       R20 R27 K32 ["bundleType"]
-      114 SETTABLEKS                       R21 R27 K33 ["quotaPeriod"]
-      116 NAMECALL                         R23 R1 K35 ["getText"]
-      118 CALL                             R23 4 1
-      119 MOVE                             R22 R23
-      120 JUMP                             ; [+6]
-      121 LOADK                            R25 K30 ["AssetConfig"]
-      122 MOVE                             R26 R18
-      123 NAMECALL                         R23 R1 K35 ["getText"]
-      125 CALL                             R23 3 1
-      126 MOVE                             R22 R23
-      127 JUMPIFEQKNIL                     R22 ; [+23]
-      129 JUMPIFNOTEQKNIL                  R11 ; [+3]
-      131 MOVE                             R11 R22
-      132 JUMP                             ; [+18]
-      133 MOVE                             R23 R11
-      134 LOADK                            R24 K36 ["\n"]
-      135 MOVE                             R25 R22
-      136 CONCAT                           R11 R23 R25
-      137 JUMP                             ; [+13]
-      138 LOADK                            R21 K30 ["AssetConfig"]
-      139 MOVE                             R22 R18
-      140 NAMECALL                         R19 R1 K35 ["getText"]
-      142 CALL                             R19 3 1
-      143 JUMPIFNOTEQKNIL                  R11 ; [+3]
-      145 MOVE                             R11 R19
-      146 JUMP                             ; [+4]
-      147 MOVE                             R20 R11
-      148 LOADK                            R21 K36 ["\n"]
-      149 MOVE                             R22 R19
-      150 CONCAT                           R11 R20 R22
-      151 FORGLOOP                         R13 2 ; [-62]
-      153 JUMPIFEQKNIL                     R11 ; [+7]
-      155 MOVE                             R13 R11
-      156 GETUPVAL                         R14 1
-      157 MOVE                             R15 R4
-      158 MOVE                             R16 R1
-      159 CALL                             R14 2 1
-      160 CONCAT                           R11 R13 R14
+       16 LOADK                            R6 K7 ["CreationContextInvalidBodyScale"]
+       17 SETTABLEN                        R6 R5 12
+       18 LOADK                            R6 K8 ["CreationContextInvalidBodyColorSet"]
+       19 SETTABLEN                        R6 R5 13
+       20 NEWTABLE                         R6 2 0
+       22 LOADN                            R7 0
+       23 LOADK                            R8 K9 ["CreationContextAuthorizationDenied"]
+       24 SETTABLE                         R8 R6 R7
+       25 LOADK                            R7 K10 ["CreationContextUserNotFound"]
+       26 SETTABLEN                        R7 R6 10
+       27 NEWTABLE                         R7 2 0
+       29 LOADN                            R8 0
+       30 LOADK                            R9 K11 ["CreationContextTokenValidationFailed"]
+       31 SETTABLE                         R9 R7 R8
+       32 LOADK                            R8 K12 ["CreationContextDoesNotHavePermission"]
+       33 SETTABLEN                        R8 R7 9
+       34 LOADK                            R8 K13 ["CreationContextMissingIDVerification"]
+       35 SETTABLEN                        R8 R7 106
+       36 LOADK                            R8 K14 ["CreationContextAccessBlocked"]
+       37 SETTABLEN                        R8 R7 107
+       38 LOADK                            R8 K15 ["CreationContextMissingPremium"]
+       39 SETTABLEN                        R8 R7 108
+       40 LOADK                            R8 K16 ["CreationContextMissingGroupPermission"]
+       41 SETTABLEN                        R8 R7 111
+       42 NEWTABLE                         R8 1 0
+       44 LOADK                            R9 K17 ["CreationContextDailyLimitReached"]
+       45 SETTABLEN                        R9 R8 11
+       46 LOADK                            R9 K18 ["CreationContextBundleUploadQuotaExceeded"]
+       47 SETTABLEN                        R9 R8 21
+       48 NEWTABLE                         R9 0 1
+       50 LOADK                            R10 K19 ["CreationContextServiceUnavailable"]
+       51 SETTABLEN                        R10 R9 1
+       52 NEWTABLE                         R10 8 0
+       54 LOADN                            R11 400
+       55 SETTABLE                         R5 R10 R11
+       56 LOADN                            R11 401
+       57 SETTABLE                         R6 R10 R11
+       58 LOADN                            R11 403
+       59 SETTABLE                         R7 R10 R11
+       60 LOADN                            R11 412
+       61 SETTABLE                         R8 R10 R11
+       62 LOADN                            R11 503
+       63 SETTABLE                         R9 R10 R11
+       64 LOADNIL                          R11
+       65 GETTABLEKS                       R13 R2 K20 ["StatusCode"]
+       67 GETTABLE                         R12 R10 R13
+       68 JUMPIFEQKNIL                     R12 ; [+89]
+       70 GETTABLEKS                       R13 R2 K21 ["Body"]
+       72 JUMPIFEQKNIL                     R13 ; [+85]
+       74 GETTABLEKS                       R13 R2 K21 ["Body"]
+       76 GETTABLEKS                       R13 R13 K22 ["errors"]
+       78 JUMPIFEQKNIL                     R13 ; [+79]
+       80 GETTABLEKS                       R13 R2 K21 ["Body"]
+       82 GETTABLEKS                       R13 R13 K22 ["errors"]
+       84 LOADNIL                          R14
+       85 LOADNIL                          R15
+       86 FORGPREP                         R13
+       87 GETTABLEKS                       R19 R17 K23 ["code"]
+       89 GETTABLE                         R18 R12 R19
+       90 JUMPIFEQKNIL                     R18 ; [+57]
+       92 JUMPIFNOTEQKS                    R18 K18 ["CreationContextBundleUploadQuotaExceeded"] ; [+42]
+       94 GETIMPORT                        R19 K26 [string.match]
+       96 GETTABLEKS                       R21 R17 K28 ["message"]
+       98 ORK                              R20 R21 K27 [""]
+       99 LOADK                            R21 K29 ["You can only upload (%d+) (.+) bundles (%a+)%."]
+      100 CALL                             R19 2 3
+      101 LOADNIL                          R22
+      102 JUMPIFEQKNIL                     R19 ; [+15]
+      104 LOADK                            R25 K30 ["AssetConfig"]
+      105 MOVE                             R26 R18
+      106 DUPTABLE                         R27 K34 [{"quota", "bundleType", "quotaPeriod"}]
+      107 SETTABLEKS                       R19 R27 K31 ["quota"]
+      109 SETTABLEKS                       R20 R27 K32 ["bundleType"]
+      111 SETTABLEKS                       R21 R27 K33 ["quotaPeriod"]
+      113 NAMECALL                         R23 R1 K35 ["getText"]
+      115 CALL                             R23 4 1
+      116 MOVE                             R22 R23
+      117 JUMP                             ; [+6]
+      118 LOADK                            R25 K30 ["AssetConfig"]
+      119 MOVE                             R26 R18
+      120 NAMECALL                         R23 R1 K35 ["getText"]
+      122 CALL                             R23 3 1
+      123 MOVE                             R22 R23
+      124 JUMPIFEQKNIL                     R22 ; [+23]
+      126 JUMPIFNOTEQKNIL                  R11 ; [+3]
+      128 MOVE                             R11 R22
+      129 JUMP                             ; [+18]
+      130 MOVE                             R23 R11
+      131 LOADK                            R24 K36 ["\n"]
+      132 MOVE                             R25 R22
+      133 CONCAT                           R11 R23 R25
+      134 JUMP                             ; [+13]
+      135 LOADK                            R21 K30 ["AssetConfig"]
+      136 MOVE                             R22 R18
+      137 NAMECALL                         R19 R1 K35 ["getText"]
+      139 CALL                             R19 3 1
+      140 JUMPIFNOTEQKNIL                  R11 ; [+3]
+      142 MOVE                             R11 R19
+      143 JUMP                             ; [+4]
+      144 MOVE                             R20 R11
+      145 LOADK                            R21 K36 ["\n"]
+      146 MOVE                             R22 R19
+      147 CONCAT                           R11 R20 R22
+      148 FORGLOOP                         R13 2 ; [-62]
+      150 JUMPIFEQKNIL                     R11 ; [+7]
+      152 MOVE                             R13 R11
+      153 GETUPVAL                         R14 0
+      154 MOVE                             R15 R4
+      155 MOVE                             R16 R1
+      156 CALL                             R14 2 1
+      157 CONCAT                           R11 R13 R14
+      158 GETUPVAL                         R13 1
+      159 CALL                             R13 0 1
+      160 JUMPIFNOT                        R13 ; [+14]
       161 GETUPVAL                         R13 2
-      162 CALL                             R13 0 1
-      163 JUMPIFNOT                        R13 ; [+14]
-      164 GETUPVAL                         R13 3
-      165 GETTABLEKS                       R13 R13 K37 ["UGCUploadRequestOperationIdEvent"]
-      167 GETUPVAL                         R14 3
-      168 GETTABLEKS                       R14 R14 K38 ["Status"]
-      170 GETTABLEKS                       R14 R14 K39 ["Failure"]
-      172 MOVE                             R15 R3
-      173 LOADNIL                          R16
-      174 GETUPVAL                         R17 4
-      175 MOVE                             R18 R2
-      176 CALL                             R17 1 1
-      177 CALL                             R13 4 0
-      178 GETUPVAL                         R13 5
-      179 GETTABLEKS                       R13 R13 K40 ["shouldDebugWarnings"]
-      181 CALL                             R13 0 1
-      182 JUMPIFNOT                        R13 ; [+5]
-      183 GETIMPORT                        R13 K42 [warn]
-      185 LOADK                            R14 K43 ["Could not create UGC Bundle context and received response:"]
-      186 MOVE                             R15 R2
-      187 CALL                             R13 2 0
-      188 JUMPIFEQKNIL                     R11 ; [+8]
-      190 GETUPVAL                         R15 6
-      191 MOVE                             R16 R11
-      192 CALL                             R15 1 -1
-      193 NAMECALL                         R13 R0 K44 ["dispatch"]
-      195 CALL                             R13 -1 0
-      196 JUMP                             ; [+15]
-      197 GETUPVAL                         R15 6
-      198 LOADK                            R19 K30 ["AssetConfig"]
-      199 LOADK                            R20 K45 ["BundleContextCreationError"]
-      200 NAMECALL                         R17 R1 K35 ["getText"]
-      202 CALL                             R17 3 1
-      203 GETUPVAL                         R18 1
-      204 MOVE                             R19 R4
-      205 MOVE                             R20 R1
-      206 CALL                             R18 2 1
-      207 CONCAT                           R16 R17 R18
-      208 CALL                             R15 1 -1
-      209 NAMECALL                         R13 R0 K44 ["dispatch"]
-      211 CALL                             R13 -1 0
-      212 GETUPVAL                         R15 7
-      213 LOADB                            R16 0
-      214 CALL                             R15 1 -1
-      215 NAMECALL                         R13 R0 K44 ["dispatch"]
-      217 CALL                             R13 -1 0
-      218 RETURN                           R0 0
+      162 GETTABLEKS                       R13 R13 K37 ["UGCUploadRequestOperationIdEvent"]
+      164 GETUPVAL                         R14 2
+      165 GETTABLEKS                       R14 R14 K38 ["Status"]
+      167 GETTABLEKS                       R14 R14 K39 ["Failure"]
+      169 MOVE                             R15 R3
+      170 LOADNIL                          R16
+      171 GETUPVAL                         R17 3
+      172 MOVE                             R18 R2
+      173 CALL                             R17 1 1
+      174 CALL                             R13 4 0
+      175 GETUPVAL                         R13 4
+      176 GETTABLEKS                       R13 R13 K40 ["shouldDebugWarnings"]
+      178 CALL                             R13 0 1
+      179 JUMPIFNOT                        R13 ; [+5]
+      180 GETIMPORT                        R13 K42 [warn]
+      182 LOADK                            R14 K43 ["Could not create UGC Bundle context and received response:"]
+      183 MOVE                             R15 R2
+      184 CALL                             R13 2 0
+      185 JUMPIFEQKNIL                     R11 ; [+8]
+      187 GETUPVAL                         R15 5
+      188 MOVE                             R16 R11
+      189 CALL                             R15 1 -1
+      190 NAMECALL                         R13 R0 K44 ["dispatch"]
+      192 CALL                             R13 -1 0
+      193 JUMP                             ; [+15]
+      194 GETUPVAL                         R15 5
+      195 LOADK                            R19 K30 ["AssetConfig"]
+      196 LOADK                            R20 K45 ["BundleContextCreationError"]
+      197 NAMECALL                         R17 R1 K35 ["getText"]
+      199 CALL                             R17 3 1
+      200 GETUPVAL                         R18 0
+      201 MOVE                             R19 R4
+      202 MOVE                             R20 R1
+      203 CALL                             R18 2 1
+      204 CONCAT                           R16 R17 R18
+      205 CALL                             R15 1 -1
+      206 NAMECALL                         R13 R0 K44 ["dispatch"]
+      208 CALL                             R13 -1 0
+      209 GETUPVAL                         R15 6
+      210 LOADB                            R16 0
+      211 CALL                             R15 1 -1
+      212 NAMECALL                         R13 R0 K44 ["dispatch"]
+      214 CALL                             R13 -1 0
+      215 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R0 0
@@ -900,227 +897,222 @@ PROTO_14:
         6 NAMECALL                         R2 R2 K1 ["Clone"]
         8 CALL                             R2 1 1
         9 LOADNIL                          R3
-       10 GETUPVAL                         R5 3
-       11 CALL                             R5 0 1
-       12 JUMPIFNOT                        R5 ; [+6]
-       13 GETUPVAL                         R4 0
-       14 GETTABLEKS                       R4 R4 K2 ["getBodyScaleValues"]
-       16 MOVE                             R5 R2
-       17 CALL                             R4 1 1
-       18 JUMP                             ; [+1]
-       19 LOADNIL                          R4
-       20 GETUPVAL                         R5 0
-       21 GETTABLEKS                       R5 R5 K3 ["getBodyColorSet"]
-       23 MOVE                             R6 R2
-       24 CALL                             R5 1 1
-       25 GETUPVAL                         R7 4
-       26 JUMPIFNOT                        R7 ; [+9]
-       27 GETUPVAL                         R6 4
-       28 LOADN                            R8 1
-       29 GETUPVAL                         R9 5
-       30 GETTABLEKS                       R9 R9 K4 ["NAME_CHARACTER_LIMIT"]
-       32 NAMECALL                         R6 R6 K5 ["sub"]
-       34 CALL                             R6 3 1
-       35 JUMP                             ; [+1]
-       36 LOADK                            R6 K6 [""]
-       37 SETUPVAL                         R6 4
-       38 GETUPVAL                         R7 6
-       39 JUMPIFNOT                        R7 ; [+9]
-       40 GETUPVAL                         R6 6
-       41 LOADN                            R8 1
-       42 GETUPVAL                         R9 5
-       43 GETTABLEKS                       R9 R9 K7 ["DESCRIPTION_CHARACTER_LIMIT"]
-       45 NAMECALL                         R6 R6 K5 ["sub"]
-       47 CALL                             R6 3 1
-       48 JUMP                             ; [+1]
-       49 LOADK                            R6 K6 [""]
-       50 SETUPVAL                         R6 6
-       51 NEWCLOSURE                       R6 P0
-       52 CAPTURE                          UPVAL U7
-       53 CAPTURE                          UPVAL U8
-       54 CAPTURE                          UPVAL U9
-       55 CAPTURE                          UPVAL U10
-       56 CAPTURE                          VAL R1
+       10 GETUPVAL                         R4 0
+       11 GETTABLEKS                       R4 R4 K2 ["getBodyScaleValues"]
+       13 MOVE                             R5 R2
+       14 CALL                             R4 1 1
+       15 GETUPVAL                         R5 0
+       16 GETTABLEKS                       R5 R5 K3 ["getBodyColorSet"]
+       18 MOVE                             R6 R2
+       19 CALL                             R5 1 1
+       20 GETUPVAL                         R7 3
+       21 JUMPIFNOT                        R7 ; [+9]
+       22 GETUPVAL                         R6 3
+       23 LOADN                            R8 1
+       24 GETUPVAL                         R9 4
+       25 GETTABLEKS                       R9 R9 K4 ["NAME_CHARACTER_LIMIT"]
+       27 NAMECALL                         R6 R6 K5 ["sub"]
+       29 CALL                             R6 3 1
+       30 JUMP                             ; [+1]
+       31 LOADK                            R6 K6 [""]
+       32 SETUPVAL                         R6 3
+       33 GETUPVAL                         R7 5
+       34 JUMPIFNOT                        R7 ; [+9]
+       35 GETUPVAL                         R6 5
+       36 LOADN                            R8 1
+       37 GETUPVAL                         R9 4
+       38 GETTABLEKS                       R9 R9 K7 ["DESCRIPTION_CHARACTER_LIMIT"]
+       40 NAMECALL                         R6 R6 K5 ["sub"]
+       42 CALL                             R6 3 1
+       43 JUMP                             ; [+1]
+       44 LOADK                            R6 K6 [""]
+       45 SETUPVAL                         R6 5
+       46 NEWCLOSURE                       R6 P0
+       47 CAPTURE                          UPVAL U6
+       48 CAPTURE                          UPVAL U7
+       49 CAPTURE                          UPVAL U8
+       50 CAPTURE                          UPVAL U9
+       51 CAPTURE                          VAL R1
+       52 CAPTURE                          UPVAL U10
+       53 CAPTURE                          UPVAL U0
+       54 CAPTURE                          VAL R2
+       55 CAPTURE                          REF R3
+       56 CAPTURE                          UPVAL U1
        57 CAPTURE                          UPVAL U11
-       58 CAPTURE                          UPVAL U0
-       59 CAPTURE                          VAL R2
-       60 CAPTURE                          REF R3
-       61 CAPTURE                          UPVAL U1
-       62 CAPTURE                          UPVAL U12
-       63 CAPTURE                          UPVAL U13
-       64 CAPTURE                          UPVAL U14
-       65 CAPTURE                          VAL R0
-       66 CAPTURE                          UPVAL U15
-       67 CAPTURE                          UPVAL U16
-       68 CAPTURE                          UPVAL U17
-       69 CAPTURE                          UPVAL U18
-       70 CAPTURE                          UPVAL U19
-       71 CAPTURE                          UPVAL U4
-       72 CAPTURE                          UPVAL U20
-       73 CAPTURE                          UPVAL U21
-       74 CAPTURE                          UPVAL U6
-       75 CAPTURE                          UPVAL U22
-       76 CAPTURE                          UPVAL U23
-       77 CAPTURE                          UPVAL U24
-       78 CAPTURE                          UPVAL U25
-       79 CAPTURE                          UPVAL U26
-       80 CAPTURE                          UPVAL U27
-       81 CAPTURE                          UPVAL U28
-       82 CAPTURE                          UPVAL U29
-       83 CAPTURE                          UPVAL U30
-       84 CAPTURE                          UPVAL U31
-       85 CAPTURE                          UPVAL U32
-       86 NEWCLOSURE                       R7 P1
-       87 CAPTURE                          UPVAL U9
-       88 CAPTURE                          UPVAL U33
-       89 CAPTURE                          VAL R0
-       90 CAPTURE                          UPVAL U16
-       91 CAPTURE                          VAL R1
-       92 CAPTURE                          UPVAL U25
-       93 GETUPVAL                         R10 15
-       94 LOADN                            R11 0
-       95 GETUPVAL                         R12 16
-       96 LOADK                            R14 K8 ["AssetConfig"]
-       97 LOADK                            R15 K9 ["BundleUploadStepNumber"]
-       98 DUPTABLE                         R16 K14 [{["currentStep"] = 1, ["totalSteps"] = 4}]
-       99 NAMECALL                         R12 R12 K15 ["getText"]
-      101 CALL                             R12 4 1
-      102 GETUPVAL                         R13 16
-      103 LOADK                            R15 K8 ["AssetConfig"]
-      104 LOADK                            R16 K16 ["BundleUploadPrepareStep"]
-      105 NAMECALL                         R13 R13 K15 ["getText"]
-      107 CALL                             R13 3 -1
-      108 CALL                             R10 -1 -1
-      109 NAMECALL                         R8 R0 K17 ["dispatch"]
-      111 CALL                             R8 -1 0
-      112 GETUPVAL                         R10 34
-      113 GETUPVAL                         R11 5
-      114 GETTABLEKS                       R11 R11 K18 ["SCREENS"]
-      116 GETTABLEKS                       R11 R11 K19 ["UPLOADING_ASSET"]
-      118 CALL                             R10 1 -1
-      119 NAMECALL                         R8 R0 K17 ["dispatch"]
-      121 CALL                             R8 -1 0
-      122 LOADNIL                          R8
-      123 GETUPVAL                         R9 11
-      124 CALL                             R9 0 1
-      125 JUMPIFNOT                        R9 ; [+41]
-      126 NEWCLOSURE                       R10 P2
-      127 CAPTURE                          UPVAL U35
-      128 CAPTURE                          VAL R2
-      129 CAPTURE                          UPVAL U5
-      130 CAPTURE                          UPVAL U1
-      131 FASTPCALL                        pcall 1 ; [+2]
-      132 GETIMPORT                        R9 K21 [pcall]
-      134 CALL                             R9 1 2
-      135 JUMPIFNOT                        R9 ; [+25]
-      136 NEWTABLE                         R3 0 0
-      138 NEWTABLE                         R8 0 0
-      140 MOVE                             R11 R10
-      141 LOADNIL                          R12
-      142 LOADNIL                          R13
-      143 FORGPREP                         R11
-      144 GETIMPORT                        R16 K24 [Enum.AssetType]
-      146 GETTABLEKS                       R18 R15 K25 ["assetTypeId"]
-      148 NAMECALL                         R16 R16 K26 ["FromValue"]
-      150 CALL                             R16 2 1
-      151 GETTABLEKS                       R17 R15 K27 ["instances"]
-      153 SETTABLE                         R17 R3 R16
-      154 GETTABLEKS                       R17 R16 K28 ["Name"]
-      156 LOADN                            R18 1
-      157 SETTABLE                         R18 R8 R17
-      158 FORGLOOP                         R11 2 ; [-15]
-      160 JUMP                             ; [+14]
-      161 GETIMPORT                        R11 K30 [warn]
-      163 LOADK                            R12 K31 ["GetBundleUploadParts failed:"]
-      164 MOVE                             R13 R10
-      165 CALL                             R11 2 0
-      166 JUMP                             ; [+8]
-      167 GETUPVAL                         R9 0
-      168 GETTABLEKS                       R9 R9 K32 ["getUGCBundleAssetQuantities"]
-      170 MOVE                             R10 R2
-      171 GETUPVAL                         R11 13
-      172 GETUPVAL                         R12 1
-      173 CALL                             R9 3 1
-      174 MOVE                             R8 R9
-      175 JUMPIFNOTEQKNIL                  R8 ; [+25]
-      177 GETUPVAL                         R11 27
-      178 GETUPVAL                         R13 16
-      179 LOADK                            R15 K8 ["AssetConfig"]
-      180 LOADK                            R16 K33 ["ValidationErrorUnknown"]
-      181 NAMECALL                         R13 R13 K15 ["getText"]
-      183 CALL                             R13 3 1
-      184 GETUPVAL                         R14 28
-      185 GETUPVAL                         R15 25
-      186 GETUPVAL                         R16 16
-      187 CALL                             R14 2 1
-      188 CONCAT                           R12 R13 R14
-      189 CALL                             R11 1 -1
-      190 NAMECALL                         R9 R0 K17 ["dispatch"]
-      192 CALL                             R9 -1 0
-      193 GETUPVAL                         R11 29
-      194 LOADB                            R12 0
-      195 CALL                             R11 1 -1
-      196 NAMECALL                         R9 R0 K17 ["dispatch"]
-      198 CALL                             R9 -1 0
-      199 CLOSEUPVALS                      R3
-      200 RETURN                           R0 0
-      201 GETUPVAL                         R9 9
-      202 CALL                             R9 0 1
-      203 JUMPIFNOT                        R9 ; [+10]
-      204 GETUPVAL                         R9 10
-      205 GETTABLEKS                       R9 R9 K34 ["UGCUploadRequestOperationIdEvent"]
-      207 GETUPVAL                         R10 10
-      208 GETTABLEKS                       R10 R10 K35 ["Status"]
-      210 GETTABLEKS                       R10 R10 K36 ["Start"]
-      212 MOVE                             R11 R1
-      213 CALL                             R9 2 0
-      214 GETUPVAL                         R9 24
-      215 GETUPVAL                         R11 1
-      216 MOVE                             R12 R8
-      217 GETUPVAL                         R13 4
-      218 GETUPVAL                         R14 6
-      219 MOVE                             R15 R4
-      220 MOVE                             R16 R5
-      221 GETUPVAL                         R17 18
-      222 GETUPVAL                         R18 36
-      223 NAMECALL                         R9 R9 K37 ["postBundleCreationContext"]
-      225 CALL                             R9 9 1
-      226 MOVE                             R11 R6
-      227 MOVE                             R12 R7
-      228 NAMECALL                         R9 R9 K38 ["andThen"]
-      230 CALL                             R9 3 -1
-      231 CLOSEUPVALS                      R3
-      232 RETURN                           R9 -1
+       58 CAPTURE                          UPVAL U12
+       59 CAPTURE                          UPVAL U13
+       60 CAPTURE                          VAL R0
+       61 CAPTURE                          UPVAL U14
+       62 CAPTURE                          UPVAL U15
+       63 CAPTURE                          UPVAL U16
+       64 CAPTURE                          UPVAL U17
+       65 CAPTURE                          UPVAL U18
+       66 CAPTURE                          UPVAL U3
+       67 CAPTURE                          UPVAL U19
+       68 CAPTURE                          UPVAL U20
+       69 CAPTURE                          UPVAL U5
+       70 CAPTURE                          UPVAL U21
+       71 CAPTURE                          UPVAL U22
+       72 CAPTURE                          UPVAL U23
+       73 CAPTURE                          UPVAL U24
+       74 CAPTURE                          UPVAL U25
+       75 CAPTURE                          UPVAL U26
+       76 CAPTURE                          UPVAL U27
+       77 CAPTURE                          UPVAL U28
+       78 CAPTURE                          UPVAL U29
+       79 CAPTURE                          UPVAL U30
+       80 CAPTURE                          UPVAL U31
+       81 NEWCLOSURE                       R7 P1
+       82 CAPTURE                          UPVAL U8
+       83 CAPTURE                          UPVAL U32
+       84 CAPTURE                          VAL R0
+       85 CAPTURE                          UPVAL U15
+       86 CAPTURE                          VAL R1
+       87 CAPTURE                          UPVAL U24
+       88 GETUPVAL                         R10 14
+       89 LOADN                            R11 0
+       90 GETUPVAL                         R12 15
+       91 LOADK                            R14 K8 ["AssetConfig"]
+       92 LOADK                            R15 K9 ["BundleUploadStepNumber"]
+       93 DUPTABLE                         R16 K14 [{["currentStep"] = 1, ["totalSteps"] = 4}]
+       94 NAMECALL                         R12 R12 K15 ["getText"]
+       96 CALL                             R12 4 1
+       97 GETUPVAL                         R13 15
+       98 LOADK                            R15 K8 ["AssetConfig"]
+       99 LOADK                            R16 K16 ["BundleUploadPrepareStep"]
+      100 NAMECALL                         R13 R13 K15 ["getText"]
+      102 CALL                             R13 3 -1
+      103 CALL                             R10 -1 -1
+      104 NAMECALL                         R8 R0 K17 ["dispatch"]
+      106 CALL                             R8 -1 0
+      107 GETUPVAL                         R10 33
+      108 GETUPVAL                         R11 4
+      109 GETTABLEKS                       R11 R11 K18 ["SCREENS"]
+      111 GETTABLEKS                       R11 R11 K19 ["UPLOADING_ASSET"]
+      113 CALL                             R10 1 -1
+      114 NAMECALL                         R8 R0 K17 ["dispatch"]
+      116 CALL                             R8 -1 0
+      117 LOADNIL                          R8
+      118 GETUPVAL                         R9 10
+      119 CALL                             R9 0 1
+      120 JUMPIFNOT                        R9 ; [+41]
+      121 NEWCLOSURE                       R10 P2
+      122 CAPTURE                          UPVAL U34
+      123 CAPTURE                          VAL R2
+      124 CAPTURE                          UPVAL U4
+      125 CAPTURE                          UPVAL U1
+      126 FASTPCALL                        pcall 1 ; [+2]
+      127 GETIMPORT                        R9 K21 [pcall]
+      129 CALL                             R9 1 2
+      130 JUMPIFNOT                        R9 ; [+25]
+      131 NEWTABLE                         R3 0 0
+      133 NEWTABLE                         R8 0 0
+      135 MOVE                             R11 R10
+      136 LOADNIL                          R12
+      137 LOADNIL                          R13
+      138 FORGPREP                         R11
+      139 GETIMPORT                        R16 K24 [Enum.AssetType]
+      141 GETTABLEKS                       R18 R15 K25 ["assetTypeId"]
+      143 NAMECALL                         R16 R16 K26 ["FromValue"]
+      145 CALL                             R16 2 1
+      146 GETTABLEKS                       R17 R15 K27 ["instances"]
+      148 SETTABLE                         R17 R3 R16
+      149 GETTABLEKS                       R17 R16 K28 ["Name"]
+      151 LOADN                            R18 1
+      152 SETTABLE                         R18 R8 R17
+      153 FORGLOOP                         R11 2 ; [-15]
+      155 JUMP                             ; [+14]
+      156 GETIMPORT                        R11 K30 [warn]
+      158 LOADK                            R12 K31 ["GetBundleUploadParts failed:"]
+      159 MOVE                             R13 R10
+      160 CALL                             R11 2 0
+      161 JUMP                             ; [+8]
+      162 GETUPVAL                         R9 0
+      163 GETTABLEKS                       R9 R9 K32 ["getUGCBundleAssetQuantities"]
+      165 MOVE                             R10 R2
+      166 GETUPVAL                         R11 12
+      167 GETUPVAL                         R12 1
+      168 CALL                             R9 3 1
+      169 MOVE                             R8 R9
+      170 JUMPIFNOTEQKNIL                  R8 ; [+25]
+      172 GETUPVAL                         R11 26
+      173 GETUPVAL                         R13 15
+      174 LOADK                            R15 K8 ["AssetConfig"]
+      175 LOADK                            R16 K33 ["ValidationErrorUnknown"]
+      176 NAMECALL                         R13 R13 K15 ["getText"]
+      178 CALL                             R13 3 1
+      179 GETUPVAL                         R14 27
+      180 GETUPVAL                         R15 24
+      181 GETUPVAL                         R16 15
+      182 CALL                             R14 2 1
+      183 CONCAT                           R12 R13 R14
+      184 CALL                             R11 1 -1
+      185 NAMECALL                         R9 R0 K17 ["dispatch"]
+      187 CALL                             R9 -1 0
+      188 GETUPVAL                         R11 28
+      189 LOADB                            R12 0
+      190 CALL                             R11 1 -1
+      191 NAMECALL                         R9 R0 K17 ["dispatch"]
+      193 CALL                             R9 -1 0
+      194 CLOSEUPVALS                      R3
+      195 RETURN                           R0 0
+      196 GETUPVAL                         R9 8
+      197 CALL                             R9 0 1
+      198 JUMPIFNOT                        R9 ; [+10]
+      199 GETUPVAL                         R9 9
+      200 GETTABLEKS                       R9 R9 K34 ["UGCUploadRequestOperationIdEvent"]
+      202 GETUPVAL                         R10 9
+      203 GETTABLEKS                       R10 R10 K35 ["Status"]
+      205 GETTABLEKS                       R10 R10 K36 ["Start"]
+      207 MOVE                             R11 R1
+      208 CALL                             R9 2 0
+      209 GETUPVAL                         R9 23
+      210 GETUPVAL                         R11 1
+      211 MOVE                             R12 R8
+      212 GETUPVAL                         R13 3
+      213 GETUPVAL                         R14 5
+      214 MOVE                             R15 R4
+      215 MOVE                             R16 R5
+      216 GETUPVAL                         R17 17
+      217 GETUPVAL                         R18 35
+      218 NAMECALL                         R9 R9 K37 ["postBundleCreationContext"]
+      220 CALL                             R9 9 1
+      221 MOVE                             R11 R6
+      222 MOVE                             R12 R7
+      223 NAMECALL                         R9 R9 K38 ["andThen"]
+      225 CALL                             R9 3 -1
+      226 CLOSEUPVALS                      R3
+      227 RETURN                           R9 -1
 
 PROTO_15:
         0 NEWCLOSURE                       R12 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R2
         3 CAPTURE                          VAL R1
-        4 CAPTURE                          UPVAL U1
-        5 CAPTURE                          REF R3
-        6 CAPTURE                          UPVAL U2
-        7 CAPTURE                          REF R4
+        4 CAPTURE                          REF R3
+        5 CAPTURE                          UPVAL U1
+        6 CAPTURE                          REF R4
+        7 CAPTURE                          UPVAL U2
         8 CAPTURE                          UPVAL U3
         9 CAPTURE                          UPVAL U4
        10 CAPTURE                          UPVAL U5
        11 CAPTURE                          UPVAL U6
        12 CAPTURE                          UPVAL U7
-       13 CAPTURE                          UPVAL U8
-       14 CAPTURE                          VAL R5
+       13 CAPTURE                          VAL R5
+       14 CAPTURE                          UPVAL U8
        15 CAPTURE                          UPVAL U9
-       16 CAPTURE                          UPVAL U10
-       17 CAPTURE                          VAL R6
-       18 CAPTURE                          UPVAL U11
-       19 CAPTURE                          VAL R10
+       16 CAPTURE                          VAL R6
+       17 CAPTURE                          UPVAL U10
+       18 CAPTURE                          VAL R10
+       19 CAPTURE                          UPVAL U11
        20 CAPTURE                          UPVAL U12
-       21 CAPTURE                          UPVAL U13
-       22 CAPTURE                          VAL R9
+       21 CAPTURE                          VAL R9
+       22 CAPTURE                          UPVAL U13
        23 CAPTURE                          UPVAL U14
-       24 CAPTURE                          UPVAL U15
-       25 CAPTURE                          VAL R0
-       26 CAPTURE                          VAL R7
-       27 CAPTURE                          VAL R8
+       24 CAPTURE                          VAL R0
+       25 CAPTURE                          VAL R7
+       26 CAPTURE                          VAL R8
+       27 CAPTURE                          UPVAL U15
        28 CAPTURE                          UPVAL U16
        29 CAPTURE                          UPVAL U17
        30 CAPTURE                          UPVAL U18
@@ -1129,10 +1121,9 @@ PROTO_15:
        33 CAPTURE                          UPVAL U21
        34 CAPTURE                          UPVAL U22
        35 CAPTURE                          UPVAL U23
-       36 CAPTURE                          UPVAL U24
-       37 CAPTURE                          VAL R11
-       38 CLOSEUPVALS                      R3
-       39 RETURN                           R12 1
+       36 CAPTURE                          VAL R11
+       37 CLOSEUPVALS                      R3
+       38 RETURN                           R12 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1213,71 +1204,65 @@ MAIN:
       127 GETTABLEKS                       R23 R23 K36 ["getFFlagEnableUGCUploadFlowAnalytics"]
       129 CALL                             R22 1 1
       130 GETIMPORT                        R23 K11 [require]
-      132 GETTABLEKS                       R24 R10 K35 ["SharedFlags"]
-      134 GETTABLEKS                       R24 R24 K37 ["getFFlagEnableUGCBundleUploadBodyScale"]
-      136 CALL                             R23 1 1
-      137 GETIMPORT                        R24 K11 [require]
-      139 GETTABLEKS                       R25 R1 K8 ["Src"]
-      141 GETTABLEKS                       R25 R25 K38 ["Flags"]
-      143 GETTABLEKS                       R25 R25 K39 ["getFFlagToolboxParsePublishValidationErrors"]
-      145 CALL                             R24 1 1
-      146 GETIMPORT                        R25 K11 [require]
-      148 GETTABLEKS                       R26 R10 K40 ["getRobuxMessageToAppend"]
-      150 CALL                             R25 1 1
-      151 GETIMPORT                        R26 K11 [require]
-      153 GETTABLEKS                       R27 R1 K8 ["Src"]
-      155 GETTABLEKS                       R27 R27 K38 ["Flags"]
-      157 GETTABLEKS                       R27 R27 K41 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
-      159 CALL                             R26 1 1
-      160 DUPTABLE                         R27 K44 [{"bundlePartsUploadError", "bundleUploadAssetsStep"}]
-      161 DUPTABLE                         R28 K50 [{["Body"] = "BundlePartsUploadError", ["DynamicHead"] = "BundlePartsUploadError", ["Shoes"] = "ShoesBundlePartsUploadError"}]
-      162 SETTABLEKS                       R28 R27 K42 ["bundlePartsUploadError"]
-      164 DUPTABLE                         R28 K53 [{["Body"] = "BundleUploadAssetsStep", ["DynamicHead"] = "BundleUploadAssetsStep", ["Shoes"] = "ShoesBundleUploadAssetsStep"}]
-      165 SETTABLEKS                       R28 R27 K43 ["bundleUploadAssetsStep"]
-      167 GETTABLEKS                       R28 R27 K42 ["bundlePartsUploadError"]
-      169 LOADK                            R29 K54 ["AvatarAnimationsBundlePartsUploadError"]
-      170 SETTABLEKS                       R29 R28 K55 ["AvatarAnimations"]
-      172 GETTABLEKS                       R28 R27 K43 ["bundleUploadAssetsStep"]
-      174 LOADK                            R29 K56 ["AvatarAnimationsBundleUploadAssetsStep"]
-      175 SETTABLEKS                       R29 R28 K55 ["AvatarAnimations"]
-      177 DUPCLOSURE                       R28 K57 [PROTO_0]
-      178 DUPCLOSURE                       R29 K58 [PROTO_1]
-      179 DUPCLOSURE                       R30 K59 [PROTO_2]
-      180 DUPCLOSURE                       R31 K60 [PROTO_3]
-      181 DUPCLOSURE                       R32 K61 [PROTO_4]
-      182 DUPCLOSURE                       R33 K62 [PROTO_5]
-      183 CAPTURE                          VAL R23
-      184 CAPTURE                          VAL R25
-      185 CAPTURE                          VAL R22
-      186 CAPTURE                          VAL R11
-      187 CAPTURE                          VAL R28
-      188 CAPTURE                          VAL R15
-      189 CAPTURE                          VAL R3
-      190 CAPTURE                          VAL R5
-      191 DUPCLOSURE                       R34 K63 [PROTO_15]
-      192 CAPTURE                          VAL R13
-      193 CAPTURE                          VAL R23
-      194 CAPTURE                          VAL R12
-      195 CAPTURE                          VAL R18
-      196 CAPTURE                          VAL R15
-      197 CAPTURE                          VAL R22
-      198 CAPTURE                          VAL R11
-      199 CAPTURE                          VAL R26
-      200 CAPTURE                          VAL R21
-      201 CAPTURE                          VAL R14
-      202 CAPTURE                          VAL R6
-      203 CAPTURE                          VAL R27
-      204 CAPTURE                          VAL R7
-      205 CAPTURE                          VAL R20
-      206 CAPTURE                          VAL R32
-      207 CAPTURE                          VAL R9
-      208 CAPTURE                          VAL R3
-      209 CAPTURE                          VAL R25
-      210 CAPTURE                          VAL R5
-      211 CAPTURE                          VAL R24
-      212 CAPTURE                          VAL R16
-      213 CAPTURE                          VAL R28
-      214 CAPTURE                          VAL R33
-      215 CAPTURE                          VAL R4
-      216 CAPTURE                          VAL R17
-      217 RETURN                           R34 1
+      132 GETTABLEKS                       R24 R1 K8 ["Src"]
+      134 GETTABLEKS                       R24 R24 K37 ["Flags"]
+      136 GETTABLEKS                       R24 R24 K38 ["getFFlagToolboxParsePublishValidationErrors"]
+      138 CALL                             R23 1 1
+      139 GETIMPORT                        R24 K11 [require]
+      141 GETTABLEKS                       R25 R10 K39 ["getRobuxMessageToAppend"]
+      143 CALL                             R24 1 1
+      144 GETIMPORT                        R25 K11 [require]
+      146 GETTABLEKS                       R26 R1 K8 ["Src"]
+      148 GETTABLEKS                       R26 R26 K37 ["Flags"]
+      150 GETTABLEKS                       R26 R26 K40 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+      152 CALL                             R25 1 1
+      153 DUPTABLE                         R26 K43 [{"bundlePartsUploadError", "bundleUploadAssetsStep"}]
+      154 DUPTABLE                         R27 K49 [{["Body"] = "BundlePartsUploadError", ["DynamicHead"] = "BundlePartsUploadError", ["Shoes"] = "ShoesBundlePartsUploadError"}]
+      155 SETTABLEKS                       R27 R26 K41 ["bundlePartsUploadError"]
+      157 DUPTABLE                         R27 K52 [{["Body"] = "BundleUploadAssetsStep", ["DynamicHead"] = "BundleUploadAssetsStep", ["Shoes"] = "ShoesBundleUploadAssetsStep"}]
+      158 SETTABLEKS                       R27 R26 K42 ["bundleUploadAssetsStep"]
+      160 GETTABLEKS                       R27 R26 K41 ["bundlePartsUploadError"]
+      162 LOADK                            R28 K53 ["AvatarAnimationsBundlePartsUploadError"]
+      163 SETTABLEKS                       R28 R27 K54 ["AvatarAnimations"]
+      165 GETTABLEKS                       R27 R26 K42 ["bundleUploadAssetsStep"]
+      167 LOADK                            R28 K55 ["AvatarAnimationsBundleUploadAssetsStep"]
+      168 SETTABLEKS                       R28 R27 K54 ["AvatarAnimations"]
+      170 DUPCLOSURE                       R27 K56 [PROTO_0]
+      171 DUPCLOSURE                       R28 K57 [PROTO_1]
+      172 DUPCLOSURE                       R29 K58 [PROTO_2]
+      173 DUPCLOSURE                       R30 K59 [PROTO_3]
+      174 DUPCLOSURE                       R31 K60 [PROTO_4]
+      175 DUPCLOSURE                       R32 K61 [PROTO_5]
+      176 CAPTURE                          VAL R24
+      177 CAPTURE                          VAL R22
+      178 CAPTURE                          VAL R11
+      179 CAPTURE                          VAL R27
+      180 CAPTURE                          VAL R15
+      181 CAPTURE                          VAL R3
+      182 CAPTURE                          VAL R5
+      183 DUPCLOSURE                       R33 K62 [PROTO_15]
+      184 CAPTURE                          VAL R13
+      185 CAPTURE                          VAL R12
+      186 CAPTURE                          VAL R18
+      187 CAPTURE                          VAL R15
+      188 CAPTURE                          VAL R22
+      189 CAPTURE                          VAL R11
+      190 CAPTURE                          VAL R25
+      191 CAPTURE                          VAL R21
+      192 CAPTURE                          VAL R14
+      193 CAPTURE                          VAL R6
+      194 CAPTURE                          VAL R26
+      195 CAPTURE                          VAL R7
+      196 CAPTURE                          VAL R20
+      197 CAPTURE                          VAL R31
+      198 CAPTURE                          VAL R9
+      199 CAPTURE                          VAL R3
+      200 CAPTURE                          VAL R24
+      201 CAPTURE                          VAL R5
+      202 CAPTURE                          VAL R23
+      203 CAPTURE                          VAL R16
+      204 CAPTURE                          VAL R27
+      205 CAPTURE                          VAL R32
+      206 CAPTURE                          VAL R4
+      207 CAPTURE                          VAL R17
+      208 RETURN                           R33 1

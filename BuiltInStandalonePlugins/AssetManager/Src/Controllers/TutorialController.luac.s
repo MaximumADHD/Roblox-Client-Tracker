@@ -471,12 +471,12 @@ MAIN:
        33 CALL                             R4 1 1
        34 GETIMPORT                        R5 K5 [require]
        36 GETTABLEKS                       R6 R0 K10 ["Src"]
-       38 GETTABLEKS                       R6 R6 K12 ["Types"]
-       40 CALL                             R5 1 1
-       41 GETIMPORT                        R6 K5 [require]
-       43 GETTABLEKS                       R7 R0 K10 ["Src"]
-       45 GETTABLEKS                       R7 R7 K13 ["Configurations"]
-       47 GETTABLEKS                       R7 R7 K14 ["Tutorial"]
+       38 GETTABLEKS                       R6 R6 K13 ["Configurations"]
+       40 GETTABLEKS                       R6 R6 K14 ["Tutorial"]
+       42 CALL                             R5 1 1
+       43 GETIMPORT                        R6 K5 [require]
+       45 GETTABLEKS                       R7 R0 K10 ["Src"]
+       47 GETTABLEKS                       R7 R7 K12 ["Types"]
        49 CALL                             R6 1 1
        50 GETIMPORT                        R7 K5 [require]
        52 GETTABLEKS                       R8 R0 K10 ["Src"]
@@ -492,10 +492,10 @@ MAIN:
        70 SETTABLEKS                       R9 R9 K18 ["__index"]
        72 DUPCLOSURE                       R10 K19 [PROTO_0]
        73 DUPCLOSURE                       R11 K20 [PROTO_4]
-       74 CAPTURE                          VAL R6
+       74 CAPTURE                          VAL R5
        75 CAPTURE                          VAL R2
        76 CAPTURE                          VAL R9
-       77 CAPTURE                          VAL R5
+       77 CAPTURE                          VAL R6
        78 SETTABLEKS                       R11 R9 K21 ["new"]
        80 DUPCLOSURE                       R11 K22 [PROTO_5]
        81 CAPTURE                          VAL R9

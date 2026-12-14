@@ -937,29 +937,22 @@ PROTO_51:
         2 RETURN                           R3 1
 
 PROTO_52:
-        0 DUPTABLE                         R3 K11 [{[1], ["OverrideEquipKey"], ["MaxItems"] = 6, ["PublishAssetType"], ["Items"], ["PreviewComponent"], ["WearBuiltin"], ["CreateCustomInstanceFromSelection"], ["GetBuiltinItemData"], ["WearInstance"]}]
+        0 DUPTABLE                         R3 K12 [{[1], ["OverrideEquipKey"] = "Makeup", ["MaxItems"] = 6, ["PublishAssetType"], ["Items"], ["PreviewComponent"], ["WearBuiltin"], ["CreateCustomInstanceFromSelection"], ["GetBuiltinItemData"], ["WearInstance"]}]
         1 SETTABLEKS                       R0 R3 K0 ["Key"]
-        3 GETUPVAL                         R5 0
-        4 CALL                             R5 0 1
-        5 JUMPIFNOT                        R5 ; [+2]
-        6 LOADK                            R4 K12 ["Makeup"]
-        7 JUMP                             ; [+1]
-        8 LOADNIL                          R4
-        9 SETTABLEKS                       R4 R3 K1 ["OverrideEquipKey"]
-       11 SETTABLEKS                       R1 R3 K4 ["PublishAssetType"]
-       13 SETTABLEKS                       R2 R3 K5 ["Items"]
-       15 GETUPVAL                         R4 1
-       16 SETTABLEKS                       R4 R3 K6 ["PreviewComponent"]
-       18 NEWCLOSURE                       R4 P0
-       19 CAPTURE                          VAL R1
-       20 SETTABLEKS                       R4 R3 K7 ["WearBuiltin"]
-       22 DUPCLOSURE                       R4 K13 [PROTO_50]
-       23 SETTABLEKS                       R4 R3 K8 ["CreateCustomInstanceFromSelection"]
-       25 GETUPVAL                         R4 2
-       26 SETTABLEKS                       R4 R3 K9 ["GetBuiltinItemData"]
-       28 DUPCLOSURE                       R4 K14 [PROTO_51]
-       29 SETTABLEKS                       R4 R3 K10 ["WearInstance"]
-       31 RETURN                           R3 1
+        3 SETTABLEKS                       R1 R3 K5 ["PublishAssetType"]
+        5 SETTABLEKS                       R2 R3 K6 ["Items"]
+        7 GETUPVAL                         R4 0
+        8 SETTABLEKS                       R4 R3 K7 ["PreviewComponent"]
+       10 NEWCLOSURE                       R4 P0
+       11 CAPTURE                          VAL R1
+       12 SETTABLEKS                       R4 R3 K8 ["WearBuiltin"]
+       14 DUPCLOSURE                       R4 K13 [PROTO_50]
+       15 SETTABLEKS                       R4 R3 K9 ["CreateCustomInstanceFromSelection"]
+       17 GETUPVAL                         R4 1
+       18 SETTABLEKS                       R4 R3 K10 ["GetBuiltinItemData"]
+       20 DUPCLOSURE                       R4 K14 [PROTO_51]
+       21 SETTABLEKS                       R4 R3 K11 ["WearInstance"]
+       23 RETURN                           R3 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1016,99 +1009,93 @@ MAIN:
        89 GETIMPORT                        R11 K5 [require]
        91 GETTABLEKS                       R12 R0 K10 ["Src"]
        93 GETTABLEKS                       R12 R12 K21 ["Flags"]
-       95 GETTABLEKS                       R12 R12 K22 ["getFFlagAvatarPreviewerMakeupSharedLimit"]
+       95 GETTABLEKS                       R12 R12 K22 ["getFFlagAvatarPreviewerBoneNestedAttachmentFix"]
        97 CALL                             R11 1 1
-       98 GETIMPORT                        R12 K5 [require]
-      100 GETTABLEKS                       R13 R0 K10 ["Src"]
-      102 GETTABLEKS                       R13 R13 K21 ["Flags"]
-      104 GETTABLEKS                       R13 R13 K23 ["getFFlagAvatarPreviewerBoneNestedAttachmentFix"]
-      106 CALL                             R12 1 1
-      107 GETTABLEKS                       R13 R1 K17 ["Util"]
-      109 GETTABLEKS                       R13 R13 K24 ["AccessoryAndBodyToolShared"]
-      111 GETTABLEKS                       R13 R13 K25 ["AssetTypeAttachmentInfo"]
-      113 NEWTABLE                         R14 16 0
-      115 DUPCLOSURE                       R15 K26 [PROTO_0]
-      116 DUPCLOSURE                       R16 K27 [PROTO_1]
-      117 DUPCLOSURE                       R17 K28 [PROTO_3]
+       98 GETTABLEKS                       R12 R1 K17 ["Util"]
+      100 GETTABLEKS                       R12 R12 K23 ["AccessoryAndBodyToolShared"]
+      102 GETTABLEKS                       R12 R12 K24 ["AssetTypeAttachmentInfo"]
+      104 NEWTABLE                         R13 16 0
+      106 DUPCLOSURE                       R14 K25 [PROTO_0]
+      107 DUPCLOSURE                       R15 K26 [PROTO_1]
+      108 DUPCLOSURE                       R16 K27 [PROTO_3]
+      109 CAPTURE                          VAL R8
+      110 CAPTURE                          VAL R2
+      111 CAPTURE                          VAL R12
+      112 DUPCLOSURE                       R17 K28 [PROTO_4]
+      113 CAPTURE                          VAL R11
+      114 DUPCLOSURE                       R18 K29 [PROTO_6]
+      115 DUPCLOSURE                       R19 K30 [PROTO_8]
+      116 CAPTURE                          VAL R10
+      117 CAPTURE                          VAL R6
       118 CAPTURE                          VAL R8
-      119 CAPTURE                          VAL R2
-      120 CAPTURE                          VAL R13
-      121 DUPCLOSURE                       R18 K29 [PROTO_4]
-      122 CAPTURE                          VAL R12
-      123 DUPCLOSURE                       R19 K30 [PROTO_6]
-      124 DUPCLOSURE                       R20 K31 [PROTO_8]
-      125 CAPTURE                          VAL R10
-      126 CAPTURE                          VAL R6
-      127 CAPTURE                          VAL R8
-      128 DUPCLOSURE                       R21 K32 [PROTO_11]
-      129 CAPTURE                          VAL R7
-      130 CAPTURE                          VAL R18
-      131 CAPTURE                          VAL R17
-      132 CAPTURE                          VAL R20
-      133 CAPTURE                          VAL R19
-      134 SETTABLEKS                       R21 R14 K33 ["basicAccessoryPalette"]
-      136 DUPCLOSURE                       R21 K34 [PROTO_13]
-      137 CAPTURE                          VAL R7
-      138 CAPTURE                          VAL R15
-      139 CAPTURE                          VAL R16
-      140 CAPTURE                          VAL R20
-      141 SETTABLEKS                       R21 R14 K35 ["classicClothingPalette"]
-      143 DUPCLOSURE                       R21 K36 [PROTO_16]
-      144 CAPTURE                          VAL R7
-      145 CAPTURE                          VAL R17
-      146 CAPTURE                          VAL R18
-      147 CAPTURE                          VAL R19
-      148 CAPTURE                          VAL R20
-      149 SETTABLEKS                       R21 R14 K37 ["layeredClothingPalette"]
-      151 DUPCLOSURE                       R21 K38 [PROTO_19]
-      152 CAPTURE                          VAL R7
-      153 SETTABLEKS                       R21 R14 K39 ["createBodyPalette"]
-      155 DUPCLOSURE                       R21 K40 [PROTO_21]
-      156 CAPTURE                          VAL R14
-      157 CAPTURE                          VAL R15
-      158 CAPTURE                          VAL R16
-      159 SETTABLEKS                       R21 R14 K41 ["createBodyCategory"]
-      161 DUPCLOSURE                       R21 K42 [PROTO_24]
-      162 CAPTURE                          VAL R14
-      163 SETTABLEKS                       R21 R14 K43 ["createHeadPalette"]
-      165 DUPCLOSURE                       R21 K44 [PROTO_28]
-      166 CAPTURE                          VAL R3
-      167 CAPTURE                          VAL R5
-      168 CAPTURE                          VAL R8
-      169 CAPTURE                          VAL R15
-      170 CAPTURE                          VAL R16
-      171 SETTABLEKS                       R21 R14 K45 ["createBodyAnimationPalette"]
-      173 DUPCLOSURE                       R21 K46 [PROTO_36]
-      174 CAPTURE                          VAL R3
-      175 CAPTURE                          VAL R7
-      176 CAPTURE                          VAL R17
-      177 CAPTURE                          VAL R18
-      178 CAPTURE                          VAL R19
-      179 CAPTURE                          VAL R10
-      180 CAPTURE                          VAL R6
-      181 CAPTURE                          VAL R8
-      182 SETTABLEKS                       R21 R14 K47 ["shoesPalette"]
-      184 DUPCLOSURE                       R21 K48 [PROTO_40]
-      185 CAPTURE                          VAL R3
-      186 CAPTURE                          VAL R5
-      187 CAPTURE                          VAL R8
-      188 CAPTURE                          VAL R15
-      189 CAPTURE                          VAL R16
-      190 SETTABLEKS                       R21 R14 K49 ["emotionPalette"]
-      192 DUPCLOSURE                       R21 K50 [PROTO_45]
-      193 CAPTURE                          VAL R9
-      194 CAPTURE                          VAL R15
-      195 CAPTURE                          VAL R16
-      196 SETTABLEKS                       R21 R14 K51 ["skinPalette"]
-      198 DUPCLOSURE                       R21 K52 [PROTO_48]
-      199 CAPTURE                          VAL R7
-      200 CAPTURE                          VAL R18
-      201 CAPTURE                          VAL R20
-      202 CAPTURE                          VAL R19
-      203 SETTABLEKS                       R21 R14 K53 ["gearPalette"]
-      205 DUPCLOSURE                       R21 K54 [PROTO_52]
-      206 CAPTURE                          VAL R11
-      207 CAPTURE                          VAL R7
-      208 CAPTURE                          VAL R20
-      209 SETTABLEKS                       R21 R14 K55 ["createMakeupPalette"]
-      211 RETURN                           R14 1
+      119 DUPCLOSURE                       R20 K31 [PROTO_11]
+      120 CAPTURE                          VAL R7
+      121 CAPTURE                          VAL R17
+      122 CAPTURE                          VAL R16
+      123 CAPTURE                          VAL R19
+      124 CAPTURE                          VAL R18
+      125 SETTABLEKS                       R20 R13 K32 ["basicAccessoryPalette"]
+      127 DUPCLOSURE                       R20 K33 [PROTO_13]
+      128 CAPTURE                          VAL R7
+      129 CAPTURE                          VAL R14
+      130 CAPTURE                          VAL R15
+      131 CAPTURE                          VAL R19
+      132 SETTABLEKS                       R20 R13 K34 ["classicClothingPalette"]
+      134 DUPCLOSURE                       R20 K35 [PROTO_16]
+      135 CAPTURE                          VAL R7
+      136 CAPTURE                          VAL R16
+      137 CAPTURE                          VAL R17
+      138 CAPTURE                          VAL R18
+      139 CAPTURE                          VAL R19
+      140 SETTABLEKS                       R20 R13 K36 ["layeredClothingPalette"]
+      142 DUPCLOSURE                       R20 K37 [PROTO_19]
+      143 CAPTURE                          VAL R7
+      144 SETTABLEKS                       R20 R13 K38 ["createBodyPalette"]
+      146 DUPCLOSURE                       R20 K39 [PROTO_21]
+      147 CAPTURE                          VAL R13
+      148 CAPTURE                          VAL R14
+      149 CAPTURE                          VAL R15
+      150 SETTABLEKS                       R20 R13 K40 ["createBodyCategory"]
+      152 DUPCLOSURE                       R20 K41 [PROTO_24]
+      153 CAPTURE                          VAL R13
+      154 SETTABLEKS                       R20 R13 K42 ["createHeadPalette"]
+      156 DUPCLOSURE                       R20 K43 [PROTO_28]
+      157 CAPTURE                          VAL R3
+      158 CAPTURE                          VAL R5
+      159 CAPTURE                          VAL R8
+      160 CAPTURE                          VAL R14
+      161 CAPTURE                          VAL R15
+      162 SETTABLEKS                       R20 R13 K44 ["createBodyAnimationPalette"]
+      164 DUPCLOSURE                       R20 K45 [PROTO_36]
+      165 CAPTURE                          VAL R3
+      166 CAPTURE                          VAL R7
+      167 CAPTURE                          VAL R16
+      168 CAPTURE                          VAL R17
+      169 CAPTURE                          VAL R18
+      170 CAPTURE                          VAL R10
+      171 CAPTURE                          VAL R6
+      172 CAPTURE                          VAL R8
+      173 SETTABLEKS                       R20 R13 K46 ["shoesPalette"]
+      175 DUPCLOSURE                       R20 K47 [PROTO_40]
+      176 CAPTURE                          VAL R3
+      177 CAPTURE                          VAL R5
+      178 CAPTURE                          VAL R8
+      179 CAPTURE                          VAL R14
+      180 CAPTURE                          VAL R15
+      181 SETTABLEKS                       R20 R13 K48 ["emotionPalette"]
+      183 DUPCLOSURE                       R20 K49 [PROTO_45]
+      184 CAPTURE                          VAL R9
+      185 CAPTURE                          VAL R14
+      186 CAPTURE                          VAL R15
+      187 SETTABLEKS                       R20 R13 K50 ["skinPalette"]
+      189 DUPCLOSURE                       R20 K51 [PROTO_48]
+      190 CAPTURE                          VAL R7
+      191 CAPTURE                          VAL R17
+      192 CAPTURE                          VAL R19
+      193 CAPTURE                          VAL R18
+      194 SETTABLEKS                       R20 R13 K52 ["gearPalette"]
+      196 DUPCLOSURE                       R20 K53 [PROTO_52]
+      197 CAPTURE                          VAL R7
+      198 CAPTURE                          VAL R19
+      199 SETTABLEKS                       R20 R13 K54 ["createMakeupPalette"]
+      201 RETURN                           R13 1

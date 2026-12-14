@@ -2,7 +2,7 @@ PROTO_0:
         0 JUMPIFEQKS                       R0 K0 [""] ; [+3]
         2 MOVE                             R1 R0
         3 RETURN                           R1 1
-        4 LOADK                            R1 K1 ["Match the style, colors and details of the provided reference image."]
+        4 LOADK                            R1 K0 [""]
         5 RETURN                           R1 1
 
 PROTO_1:
@@ -64,7 +64,7 @@ MAIN:
        32 LOADK                            R5 K16 ["jpg"]
        33 SETTABLEKS                       R5 R4 K17 ["image/jpeg"]
        35 NEWTABLE                         R5 4 0
-       37 LOADK                            R6 K18 ["Match the style, colors and details of the provided reference image."]
+       37 LOADK                            R6 K18 [""]
        38 SETTABLEKS                       R6 R5 K19 ["IMAGE_ONLY_PROMPT"]
        40 DUPCLOSURE                       R6 K20 [PROTO_0]
        41 SETTABLEKS                       R6 R5 K21 ["resolveWirePrompt"]

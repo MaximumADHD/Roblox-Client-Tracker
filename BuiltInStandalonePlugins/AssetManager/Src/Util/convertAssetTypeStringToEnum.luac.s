@@ -101,17 +101,17 @@ MAIN:
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Src"]
        18 GETTABLEKS                       R3 R3 K8 ["Flags"]
-       20 GETTABLEKS                       R3 R3 K9 ["getFFlagAmrEnableTextDocuments"]
+       20 GETTABLEKS                       R3 R3 K9 ["getFFlagAmrEnableAnimatedImage"]
        22 CALL                             R2 1 1
        23 GETIMPORT                        R3 K5 [require]
        25 GETTABLEKS                       R4 R0 K6 ["Src"]
        27 GETTABLEKS                       R4 R4 K8 ["Flags"]
-       29 GETTABLEKS                       R4 R4 K10 ["getFFlagAmrEnableAnimatedImage"]
+       29 GETTABLEKS                       R4 R4 K10 ["getFFlagAmrEnableTextDocuments"]
        31 CALL                             R3 1 1
        32 DUPCLOSURE                       R4 K11 [PROTO_0]
        33 CAPTURE                          VAL R1
-       34 CAPTURE                          VAL R2
-       35 CAPTURE                          VAL R3
+       34 CAPTURE                          VAL R3
+       35 CAPTURE                          VAL R2
        36 SETGLOBAL                        R4 K12 ["convertAssetTypeStringToEnum"]
        38 GETGLOBAL                        R4 K12 ["convertAssetTypeStringToEnum"]
        40 RETURN                           R4 1

@@ -570,5 +570,5 @@ MAIN:
       771 LOADK                            R8 K2 ["AssetManager"]
       772 MOVE                             R9 R5
       773 MOVE                             R10 R6
-      774 CALL                             R7 3 -1
-      775 RETURN                           R7 -1
+      774 CALL                             R7 3 1
+      775 RETURN                           R7 1

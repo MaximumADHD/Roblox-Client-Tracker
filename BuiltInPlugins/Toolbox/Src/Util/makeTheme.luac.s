@@ -1753,34 +1753,42 @@ PROTO_1:
      2427 SETTABLEKS                       R13 R12 K433 ["&ToolboxItemRowInnerText"]
      2429 CALL                             R10 2 1
      2430 SETTABLE                         R10 R8 R9
-     2431 NAMECALL                         R6 R2 K434 ["extend"]
-     2433 CALL                             R6 2 0
-     2434 JUMPIFNOT                        R0 ; [+4]
-     2435 MOVE                             R8 R0
-     2436 NAMECALL                         R6 R2 K434 ["extend"]
-     2438 CALL                             R6 2 0
-     2439 NEWTABLE                         R8 1 0
-     2441 GETUPVAL                         R9 12
-     2442 GETTABLEKS                       R9 R9 K435 ["DropdownMenu"]
-     2444 GETUPVAL                         R10 1
-     2445 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
-     2447 GETTABLEKS                       R10 R10 K1 ["join"]
-     2449 GETUPVAL                         R11 14
-     2450 LOADK                            R12 K435 ["DropdownMenu"]
-     2451 CALL                             R11 1 1
-     2452 NEWTABLE                         R12 1 0
-     2454 DUPTABLE                         R13 K437 [{"Offset"}]
-     2455 GETIMPORT                        R14 K439 [Vector2.new]
-     2457 LOADN                            R15 0
-     2458 LOADN                            R16 4
-     2459 CALL                             R14 2 1
-     2460 SETTABLEKS                       R14 R13 K436 ["Offset"]
-     2462 SETTABLEKS                       R13 R12 K440 ["&ToolboxSearchBarDropdown"]
-     2464 CALL                             R10 2 1
-     2465 SETTABLE                         R10 R8 R9
-     2466 NAMECALL                         R6 R2 K434 ["extend"]
-     2468 CALL                             R6 2 0
-     2469 RETURN                           R2 1
+     2431 GETUPVAL                         R9 12
+     2432 GETTABLEKS                       R9 R9 K434 ["MultiImagePicker"]
+     2434 GETUPVAL                         R10 17
+     2435 SETTABLE                         R10 R8 R9
+     2436 GETUPVAL                         R9 12
+     2437 GETTABLEKS                       R9 R9 K435 ["MultiImagePickerWrapper"]
+     2439 GETUPVAL                         R10 18
+     2440 SETTABLE                         R10 R8 R9
+     2441 NAMECALL                         R6 R2 K436 ["extend"]
+     2443 CALL                             R6 2 0
+     2444 JUMPIFNOT                        R0 ; [+4]
+     2445 MOVE                             R8 R0
+     2446 NAMECALL                         R6 R2 K436 ["extend"]
+     2448 CALL                             R6 2 0
+     2449 NEWTABLE                         R8 1 0
+     2451 GETUPVAL                         R9 12
+     2452 GETTABLEKS                       R9 R9 K437 ["DropdownMenu"]
+     2454 GETUPVAL                         R10 1
+     2455 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
+     2457 GETTABLEKS                       R10 R10 K1 ["join"]
+     2459 GETUPVAL                         R11 14
+     2460 LOADK                            R12 K437 ["DropdownMenu"]
+     2461 CALL                             R11 1 1
+     2462 NEWTABLE                         R12 1 0
+     2464 DUPTABLE                         R13 K439 [{"Offset"}]
+     2465 GETIMPORT                        R14 K441 [Vector2.new]
+     2467 LOADN                            R15 0
+     2468 LOADN                            R16 4
+     2469 CALL                             R14 2 1
+     2470 SETTABLEKS                       R14 R13 K438 ["Offset"]
+     2472 SETTABLEKS                       R13 R12 K442 ["&ToolboxSearchBarDropdown"]
+     2474 CALL                             R10 2 1
+     2475 SETTABLE                         R10 R8 R9
+     2476 NAMECALL                         R6 R2 K436 ["extend"]
+     2478 CALL                             R6 2 0
+     2479 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1850,29 +1858,49 @@ MAIN:
       116 GETTABLEKS                       R19 R19 K27 ["StyleModifier"]
       118 GETTABLEKS                       R20 R7 K28 ["UI"]
       120 GETTABLEKS                       R20 R20 K29 ["Image"]
-      122 DUPCLOSURE                       R21 K30 [PROTO_0]
-      123 CAPTURE                          VAL R17
-      124 CAPTURE                          VAL R20
-      125 CAPTURE                          VAL R19
-      126 CAPTURE                          VAL R8
-      127 GETTABLEKS                       R22 R7 K5 ["Util"]
-      129 GETTABLEKS                       R22 R22 K27 ["StyleModifier"]
-      131 DUPCLOSURE                       R23 K31 [PROTO_1]
-      132 CAPTURE                          VAL R15
-      133 CAPTURE                          VAL R8
-      134 CAPTURE                          VAL R12
-      135 CAPTURE                          VAL R17
-      136 CAPTURE                          VAL R16
-      137 CAPTURE                          VAL R3
-      138 CAPTURE                          VAL R5
-      139 CAPTURE                          VAL R14
-      140 CAPTURE                          VAL R10
-      141 CAPTURE                          VAL R11
-      142 CAPTURE                          VAL R2
-      143 CAPTURE                          VAL R4
-      144 CAPTURE                          VAL R18
-      145 CAPTURE                          VAL R9
-      146 CAPTURE                          VAL R13
-      147 CAPTURE                          VAL R21
-      148 CAPTURE                          VAL R22
-      149 RETURN                           R23 1
+      122 GETIMPORT                        R21 K7 [require]
+      124 GETTABLEKS                       R22 R0 K4 ["Src"]
+      126 GETTABLEKS                       R22 R22 K30 ["Components"]
+      128 GETTABLEKS                       R22 R22 K31 ["MultiImagePicker"]
+      130 GETTABLEKS                       R22 R22 K32 ["style"]
+      132 CALL                             R21 1 1
+      133 GETIMPORT                        R22 K7 [require]
+      135 GETTABLEKS                       R23 R0 K4 ["Src"]
+      137 GETTABLEKS                       R23 R23 K30 ["Components"]
+      139 GETTABLEKS                       R23 R23 K33 ["MultiImagePickerWrapper"]
+      141 GETTABLEKS                       R23 R23 K32 ["style"]
+      143 CALL                             R22 1 1
+      144 LOADK                            R25 K31 ["MultiImagePicker"]
+      145 NAMECALL                         R23 R18 K34 ["add"]
+      147 CALL                             R23 2 0
+      148 LOADK                            R25 K33 ["MultiImagePickerWrapper"]
+      149 NAMECALL                         R23 R18 K34 ["add"]
+      151 CALL                             R23 2 0
+      152 DUPCLOSURE                       R23 K35 [PROTO_0]
+      153 CAPTURE                          VAL R17
+      154 CAPTURE                          VAL R20
+      155 CAPTURE                          VAL R19
+      156 CAPTURE                          VAL R8
+      157 GETTABLEKS                       R24 R7 K5 ["Util"]
+      159 GETTABLEKS                       R24 R24 K27 ["StyleModifier"]
+      161 DUPCLOSURE                       R25 K36 [PROTO_1]
+      162 CAPTURE                          VAL R15
+      163 CAPTURE                          VAL R8
+      164 CAPTURE                          VAL R12
+      165 CAPTURE                          VAL R17
+      166 CAPTURE                          VAL R16
+      167 CAPTURE                          VAL R3
+      168 CAPTURE                          VAL R5
+      169 CAPTURE                          VAL R14
+      170 CAPTURE                          VAL R10
+      171 CAPTURE                          VAL R11
+      172 CAPTURE                          VAL R2
+      173 CAPTURE                          VAL R4
+      174 CAPTURE                          VAL R18
+      175 CAPTURE                          VAL R9
+      176 CAPTURE                          VAL R13
+      177 CAPTURE                          VAL R23
+      178 CAPTURE                          VAL R24
+      179 CAPTURE                          VAL R21
+      180 CAPTURE                          VAL R22
+      181 RETURN                           R25 1

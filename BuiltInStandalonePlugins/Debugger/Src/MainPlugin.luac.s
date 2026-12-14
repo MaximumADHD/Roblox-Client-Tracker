@@ -281,17 +281,30 @@ PROTO_16:
       187 SETTABLEKS                       R7 R0 K41 ["localization"]
       189 GETUPVAL                         R7 13
       190 SETTABLEKS                       R7 R0 K42 ["analytics"]
-      192 GETUPVAL                         R7 10
-      193 GETTABLEKS                       R7 R7 K43 ["PluginActions"]
-      195 GETTABLEKS                       R7 R7 K29 ["new"]
-      197 GETTABLEKS                       R8 R1 K0 ["Plugin"]
-      199 GETUPVAL                         R9 14
-      200 GETTABLEKS                       R9 R9 K44 ["getActionsWithShortcuts"]
-      202 GETTABLEKS                       R10 R0 K41 ["localization"]
-      204 CALL                             R9 1 -1
-      205 CALL                             R7 -1 1
-      206 SETTABLEKS                       R7 R0 K45 ["pluginActions"]
-      208 RETURN                           R0 0
+      192 GETUPVAL                         R8 14
+      193 JUMPIFNOT                        R8 ; [+12]
+      194 GETUPVAL                         R7 10
+      195 GETTABLEKS                       R7 R7 K43 ["Design"]
+      197 GETTABLEKS                       R7 R7 K29 ["new"]
+      199 GETUPVAL                         R8 15
+      200 GETTABLEKS                       R9 R1 K0 ["Plugin"]
+      202 GETUPVAL                         R10 16
+      203 CALL                             R8 2 -1
+      204 CALL                             R7 -1 1
+      205 JUMP                             ; [+1]
+      206 LOADNIL                          R7
+      207 SETTABLEKS                       R7 R0 K44 ["design"]
+      209 GETUPVAL                         R7 10
+      210 GETTABLEKS                       R7 R7 K45 ["PluginActions"]
+      212 GETTABLEKS                       R7 R7 K29 ["new"]
+      214 GETTABLEKS                       R8 R1 K0 ["Plugin"]
+      216 GETUPVAL                         R9 17
+      217 GETTABLEKS                       R9 R9 K46 ["getActionsWithShortcuts"]
+      219 GETTABLEKS                       R10 R0 K41 ["localization"]
+      221 CALL                             R9 1 -1
+      222 CALL                             R7 -1 1
+      223 SETTABLEKS                       R7 R0 K47 ["pluginActions"]
+      225 RETURN                           R0 0
 
 PROTO_17:
         0 GETUPVAL                         R0 0
@@ -451,7 +464,7 @@ PROTO_30:
        34 GETTABLEKS                       R6 R6 K5 ["Enabled"]
        36 GETUPVAL                         R7 0
        37 GETTABLEKS                       R7 R7 K8 ["provide"]
-       39 NEWTABLE                         R8 0 7
+       39 NEWTABLE                         R8 0 8
        41 GETUPVAL                         R9 1
        42 GETTABLEKS                       R9 R9 K9 ["new"]
        44 MOVE                             R10 R3
@@ -470,69 +483,70 @@ PROTO_30:
        61 GETTABLEKS                       R13 R0 K12 ["localization"]
        63 GETTABLEKS                       R14 R0 K13 ["analytics"]
        65 GETTABLEKS                       R15 R0 K14 ["pluginActions"]
-       67 SETLIST                          R8 R9 7 [1]
-       69 DUPTABLE                         R9 K19 [{"ToolbarWithRoduxConnection", "CallstackWindow", "BreakpointsWindow", "WatchWindow"}]
-       70 GETUPVAL                         R10 5
-       71 GETTABLEKS                       R10 R10 K20 ["createElement"]
-       73 GETUPVAL                         R11 6
-       74 CALL                             R10 1 1
-       75 SETTABLEKS                       R10 R9 K15 ["ToolbarWithRoduxConnection"]
-       77 GETUPVAL                         R10 5
-       78 GETTABLEKS                       R10 R10 K20 ["createElement"]
-       80 GETUPVAL                         R11 7
-       81 DUPTABLE                         R12 K24 [{"Enabled", "OnClose", "OnRestore", "OnWidgetEnabledChanged"}]
-       82 SETTABLEKS                       R4 R12 K5 ["Enabled"]
-       84 NEWCLOSURE                       R13 P0
-       85 CAPTURE                          VAL R0
-       86 SETTABLEKS                       R13 R12 K21 ["OnClose"]
-       88 NEWCLOSURE                       R13 P1
-       89 CAPTURE                          VAL R0
-       90 SETTABLEKS                       R13 R12 K22 ["OnRestore"]
-       92 NEWCLOSURE                       R13 P2
-       93 CAPTURE                          VAL R0
-       94 SETTABLEKS                       R13 R12 K23 ["OnWidgetEnabledChanged"]
-       96 CALL                             R10 2 1
-       97 SETTABLEKS                       R10 R9 K16 ["CallstackWindow"]
-       99 GETUPVAL                         R10 5
-      100 GETTABLEKS                       R10 R10 K20 ["createElement"]
-      102 GETUPVAL                         R11 8
-      103 DUPTABLE                         R12 K24 [{"Enabled", "OnClose", "OnRestore", "OnWidgetEnabledChanged"}]
-      104 SETTABLEKS                       R6 R12 K5 ["Enabled"]
-      106 NEWCLOSURE                       R13 P3
-      107 CAPTURE                          VAL R0
-      108 SETTABLEKS                       R13 R12 K21 ["OnClose"]
-      110 NEWCLOSURE                       R13 P4
-      111 CAPTURE                          VAL R0
-      112 SETTABLEKS                       R13 R12 K22 ["OnRestore"]
-      114 NEWCLOSURE                       R13 P5
-      115 CAPTURE                          VAL R0
-      116 SETTABLEKS                       R13 R12 K23 ["OnWidgetEnabledChanged"]
-      118 CALL                             R10 2 1
-      119 SETTABLEKS                       R10 R9 K17 ["BreakpointsWindow"]
-      121 GETUPVAL                         R10 5
-      122 GETTABLEKS                       R10 R10 K20 ["createElement"]
-      124 GETUPVAL                         R11 9
-      125 DUPTABLE                         R12 K24 [{"Enabled", "OnClose", "OnRestore", "OnWidgetEnabledChanged"}]
-      126 SETTABLEKS                       R5 R12 K5 ["Enabled"]
-      128 NEWCLOSURE                       R13 P6
-      129 CAPTURE                          VAL R0
-      130 SETTABLEKS                       R13 R12 K21 ["OnClose"]
-      132 NEWCLOSURE                       R13 P7
-      133 CAPTURE                          VAL R0
-      134 SETTABLEKS                       R13 R12 K22 ["OnRestore"]
-      136 NEWCLOSURE                       R13 P8
-      137 CAPTURE                          VAL R0
-      138 SETTABLEKS                       R13 R12 K23 ["OnWidgetEnabledChanged"]
-      140 DUPTABLE                         R13 K26 [{"Watch"}]
-      141 GETUPVAL                         R14 5
-      142 GETTABLEKS                       R14 R14 K20 ["createElement"]
-      144 GETUPVAL                         R15 10
-      145 CALL                             R14 1 1
-      146 SETTABLEKS                       R14 R13 K25 ["Watch"]
-      148 CALL                             R10 3 1
-      149 SETTABLEKS                       R10 R9 K18 ["WatchWindow"]
-      151 CALL                             R7 2 -1
-      152 RETURN                           R7 -1
+       67 GETTABLEKS                       R16 R0 K15 ["design"]
+       69 SETLIST                          R8 R9 8 [1]
+       71 DUPTABLE                         R9 K20 [{"ToolbarWithRoduxConnection", "CallstackWindow", "BreakpointsWindow", "WatchWindow"}]
+       72 GETUPVAL                         R10 5
+       73 GETTABLEKS                       R10 R10 K21 ["createElement"]
+       75 GETUPVAL                         R11 6
+       76 CALL                             R10 1 1
+       77 SETTABLEKS                       R10 R9 K16 ["ToolbarWithRoduxConnection"]
+       79 GETUPVAL                         R10 5
+       80 GETTABLEKS                       R10 R10 K21 ["createElement"]
+       82 GETUPVAL                         R11 7
+       83 DUPTABLE                         R12 K25 [{"Enabled", "OnClose", "OnRestore", "OnWidgetEnabledChanged"}]
+       84 SETTABLEKS                       R4 R12 K5 ["Enabled"]
+       86 NEWCLOSURE                       R13 P0
+       87 CAPTURE                          VAL R0
+       88 SETTABLEKS                       R13 R12 K22 ["OnClose"]
+       90 NEWCLOSURE                       R13 P1
+       91 CAPTURE                          VAL R0
+       92 SETTABLEKS                       R13 R12 K23 ["OnRestore"]
+       94 NEWCLOSURE                       R13 P2
+       95 CAPTURE                          VAL R0
+       96 SETTABLEKS                       R13 R12 K24 ["OnWidgetEnabledChanged"]
+       98 CALL                             R10 2 1
+       99 SETTABLEKS                       R10 R9 K17 ["CallstackWindow"]
+      101 GETUPVAL                         R10 5
+      102 GETTABLEKS                       R10 R10 K21 ["createElement"]
+      104 GETUPVAL                         R11 8
+      105 DUPTABLE                         R12 K25 [{"Enabled", "OnClose", "OnRestore", "OnWidgetEnabledChanged"}]
+      106 SETTABLEKS                       R6 R12 K5 ["Enabled"]
+      108 NEWCLOSURE                       R13 P3
+      109 CAPTURE                          VAL R0
+      110 SETTABLEKS                       R13 R12 K22 ["OnClose"]
+      112 NEWCLOSURE                       R13 P4
+      113 CAPTURE                          VAL R0
+      114 SETTABLEKS                       R13 R12 K23 ["OnRestore"]
+      116 NEWCLOSURE                       R13 P5
+      117 CAPTURE                          VAL R0
+      118 SETTABLEKS                       R13 R12 K24 ["OnWidgetEnabledChanged"]
+      120 CALL                             R10 2 1
+      121 SETTABLEKS                       R10 R9 K18 ["BreakpointsWindow"]
+      123 GETUPVAL                         R10 5
+      124 GETTABLEKS                       R10 R10 K21 ["createElement"]
+      126 GETUPVAL                         R11 9
+      127 DUPTABLE                         R12 K25 [{"Enabled", "OnClose", "OnRestore", "OnWidgetEnabledChanged"}]
+      128 SETTABLEKS                       R5 R12 K5 ["Enabled"]
+      130 NEWCLOSURE                       R13 P6
+      131 CAPTURE                          VAL R0
+      132 SETTABLEKS                       R13 R12 K22 ["OnClose"]
+      134 NEWCLOSURE                       R13 P7
+      135 CAPTURE                          VAL R0
+      136 SETTABLEKS                       R13 R12 K23 ["OnRestore"]
+      138 NEWCLOSURE                       R13 P8
+      139 CAPTURE                          VAL R0
+      140 SETTABLEKS                       R13 R12 K24 ["OnWidgetEnabledChanged"]
+      142 DUPTABLE                         R13 K27 [{"Watch"}]
+      143 GETUPVAL                         R14 5
+      144 GETTABLEKS                       R14 R14 K21 ["createElement"]
+      146 GETUPVAL                         R15 10
+      147 CALL                             R14 1 1
+      148 SETTABLEKS                       R14 R13 K26 ["Watch"]
+      150 CALL                             R10 3 1
+      151 SETTABLEKS                       R10 R9 K19 ["WatchWindow"]
+      153 CALL                             R7 2 -1
+      154 RETURN                           R7 -1
 
 PROTO_31:
         0 GETTABLEKS                       R1 R0 K0 ["debugConnectionListener"]
@@ -563,19 +577,26 @@ PROTO_31:
        40 CALL                             R1 1 0
        41 LOADNIL                          R1
        42 SETTABLEKS                       R1 R0 K4 ["debuggerUIServiceListener"]
-       44 GETTABLEKS                       R2 R0 K5 ["onActionActivatedConnections"]
-       46 GETTABLEN                        R1 R2 1
-       47 NAMECALL                         R1 R1 K6 ["Disconnect"]
-       49 CALL                             R1 1 0
-       50 GETTABLEKS                       R2 R0 K5 ["onActionActivatedConnections"]
-       52 GETTABLEN                        R1 R2 2
-       53 NAMECALL                         R1 R1 K6 ["Disconnect"]
-       55 CALL                             R1 1 0
-       56 GETTABLEKS                       R2 R0 K5 ["onActionActivatedConnections"]
-       58 GETTABLEN                        R1 R2 3
-       59 NAMECALL                         R1 R1 K6 ["Disconnect"]
-       61 CALL                             R1 1 0
-       62 RETURN                           R0 0
+       44 GETTABLEKS                       R1 R0 K5 ["design"]
+       46 JUMPIFNOT                        R1 ; [+8]
+       47 GETTABLEKS                       R1 R0 K5 ["design"]
+       49 NAMECALL                         R1 R1 K1 ["destroy"]
+       51 CALL                             R1 1 0
+       52 LOADNIL                          R1
+       53 SETTABLEKS                       R1 R0 K5 ["design"]
+       55 GETTABLEKS                       R2 R0 K6 ["onActionActivatedConnections"]
+       57 GETTABLEN                        R1 R2 1
+       58 NAMECALL                         R1 R1 K7 ["Disconnect"]
+       60 CALL                             R1 1 0
+       61 GETTABLEKS                       R2 R0 K6 ["onActionActivatedConnections"]
+       63 GETTABLEN                        R1 R2 2
+       64 NAMECALL                         R1 R1 K7 ["Disconnect"]
+       66 CALL                             R1 1 0
+       67 GETTABLEKS                       R2 R0 K6 ["onActionActivatedConnections"]
+       69 GETTABLEN                        R1 R2 3
+       70 NAMECALL                         R1 R1 K7 ["Disconnect"]
+       72 CALL                             R1 1 0
+       73 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -601,114 +622,124 @@ MAIN:
        36 GETTABLEKS                       R8 R7 K13 ["Plugin"]
        38 GETTABLEKS                       R9 R7 K14 ["Mouse"]
        40 GETTABLEKS                       R10 R7 K15 ["Store"]
-       42 GETIMPORT                        R11 K5 [require]
-       44 GETTABLEKS                       R12 R1 K16 ["Reducers"]
-       46 GETTABLEKS                       R12 R12 K17 ["MainReducer"]
-       48 CALL                             R11 1 1
-       49 GETIMPORT                        R12 K5 [require]
-       51 GETTABLEKS                       R13 R1 K18 ["Resources"]
-       53 GETTABLEKS                       R13 R13 K19 ["MakeTheme"]
-       55 CALL                             R12 1 1
-       56 GETIMPORT                        R13 K5 [require]
-       58 GETTABLEKS                       R14 R1 K18 ["Resources"]
-       60 GETTABLEKS                       R14 R14 K20 ["AnalyticsHolder"]
-       62 CALL                             R13 1 1
-       63 GETTABLEKS                       R14 R1 K18 ["Resources"]
-       65 GETTABLEKS                       R14 R14 K21 ["Localization"]
-       67 GETTABLEKS                       R14 R14 K22 ["SourceStrings"]
-       69 GETTABLEKS                       R15 R1 K18 ["Resources"]
-       71 GETTABLEKS                       R15 R15 K21 ["Localization"]
-       73 GETTABLEKS                       R15 R15 K23 ["LocalizedStrings"]
-       75 GETTABLEKS                       R16 R1 K24 ["Components"]
-       77 GETIMPORT                        R17 K5 [require]
-       79 GETTABLEKS                       R18 R16 K25 ["Callstack"]
-       81 GETTABLEKS                       R18 R18 K26 ["CallstackWindow"]
-       83 CALL                             R17 1 1
-       84 GETIMPORT                        R18 K5 [require]
-       86 GETTABLEKS                       R19 R16 K27 ["Watch"]
-       88 GETTABLEKS                       R19 R19 K28 ["WatchWindow"]
-       90 CALL                             R18 1 1
-       91 GETIMPORT                        R19 K5 [require]
-       93 GETTABLEKS                       R20 R16 K29 ["Breakpoints"]
-       95 GETTABLEKS                       R20 R20 K30 ["BreakpointsWindow"]
-       97 CALL                             R19 1 1
-       98 GETIMPORT                        R20 K5 [require]
-      100 GETTABLEKS                       R21 R16 K27 ["Watch"]
-      102 GETTABLEKS                       R21 R21 K31 ["WatchComponent"]
-      104 CALL                             R20 1 1
-      105 GETIMPORT                        R21 K5 [require]
-      107 GETTABLEKS                       R22 R16 K32 ["Common"]
-      109 GETTABLEKS                       R22 R22 K33 ["DebuggerToolbarButtons"]
-      111 CALL                             R21 1 1
-      112 GETIMPORT                        R22 K5 [require]
-      114 GETTABLEKS                       R23 R1 K34 ["Middleware"]
-      116 GETTABLEKS                       R23 R23 K35 ["MainMiddleware"]
-      118 CALL                             R22 1 1
-      119 GETIMPORT                        R23 K5 [require]
-      121 GETTABLEKS                       R24 R1 K36 ["Util"]
-      123 GETTABLEKS                       R24 R24 K37 ["DebugConnectionListener"]
-      125 GETTABLEKS                       R24 R24 K37 ["DebugConnectionListener"]
-      127 CALL                             R23 1 1
-      128 GETIMPORT                        R24 K5 [require]
-      130 GETTABLEKS                       R25 R1 K36 ["Util"]
-      132 GETTABLEKS                       R25 R25 K38 ["MetaBreakpointManagerListener"]
-      134 GETTABLEKS                       R25 R25 K38 ["MetaBreakpointManagerListener"]
-      136 CALL                             R24 1 1
-      137 GETIMPORT                        R25 K5 [require]
-      139 GETTABLEKS                       R26 R1 K36 ["Util"]
-      141 GETTABLEKS                       R26 R26 K39 ["CrossDMScriptChangeListener"]
-      143 GETTABLEKS                       R26 R26 K39 ["CrossDMScriptChangeListener"]
-      145 CALL                             R25 1 1
-      146 GETIMPORT                        R26 K5 [require]
-      148 GETTABLEKS                       R27 R1 K36 ["Util"]
-      150 GETTABLEKS                       R27 R27 K40 ["DebuggerUIServiceListener"]
-      152 GETTABLEKS                       R27 R27 K40 ["DebuggerUIServiceListener"]
-      154 CALL                             R26 1 1
-      155 GETIMPORT                        R27 K5 [require]
-      157 GETTABLEKS                       R28 R1 K36 ["Util"]
-      159 GETTABLEKS                       R28 R28 K41 ["MakePluginActions"]
-      161 CALL                             R27 1 1
-      162 GETTABLEKS                       R28 R2 K42 ["PureComponent"]
-      164 LOADK                            R30 K43 ["MainPlugin"]
-      165 NAMECALL                         R28 R28 K44 ["extend"]
-      167 CALL                             R28 2 1
-      168 DUPTABLE                         R29 K55 [{["DataModel"] = "Standalone", ["PluginType"] = "Unknown", ["PluginId"] = "CallStack", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
-      169 DUPTABLE                         R30 K56 [{["DataModel"] = "Standalone", ["PluginType"] = "Unknown", ["PluginId"] = "Breakpoints", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
-      170 DUPTABLE                         R31 K57 [{["DataModel"] = "Standalone", ["PluginType"] = "Unknown", ["PluginId"] = "Watch", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
-      171 DUPCLOSURE                       R32 K58 [PROTO_16]
-      172 CAPTURE                          VAL R29
-      173 CAPTURE                          VAL R30
-      174 CAPTURE                          VAL R31
-      175 CAPTURE                          VAL R3
-      176 CAPTURE                          VAL R11
-      177 CAPTURE                          VAL R22
-      178 CAPTURE                          VAL R23
-      179 CAPTURE                          VAL R24
-      180 CAPTURE                          VAL R25
-      181 CAPTURE                          VAL R26
-      182 CAPTURE                          VAL R7
-      183 CAPTURE                          VAL R14
-      184 CAPTURE                          VAL R15
-      185 CAPTURE                          VAL R13
-      186 CAPTURE                          VAL R27
-      187 SETTABLEKS                       R32 R28 K59 ["init"]
-      189 DUPCLOSURE                       R32 K60 [PROTO_20]
-      190 CAPTURE                          VAL R2
-      191 CAPTURE                          VAL R6
-      192 SETTABLEKS                       R32 R28 K61 ["renderButtons"]
-      194 DUPCLOSURE                       R32 K62 [PROTO_30]
-      195 CAPTURE                          VAL R7
-      196 CAPTURE                          VAL R8
-      197 CAPTURE                          VAL R10
-      198 CAPTURE                          VAL R9
-      199 CAPTURE                          VAL R12
-      200 CAPTURE                          VAL R2
-      201 CAPTURE                          VAL R21
-      202 CAPTURE                          VAL R17
-      203 CAPTURE                          VAL R19
-      204 CAPTURE                          VAL R18
-      205 CAPTURE                          VAL R20
-      206 SETTABLEKS                       R32 R28 K63 ["render"]
-      208 DUPCLOSURE                       R32 K64 [PROTO_31]
-      209 SETTABLEKS                       R32 R28 K65 ["willUnmount"]
-      211 RETURN                           R28 1
+       42 GETTABLEKS                       R11 R4 K16 ["Styling"]
+       44 GETTABLEKS                       R11 R11 K17 ["registerPluginStyles"]
+       46 GETIMPORT                        R12 K5 [require]
+       48 GETTABLEKS                       R13 R1 K18 ["Flags"]
+       50 GETTABLEKS                       R13 R13 K19 ["getFFlagStudioDebuggerMigrateStyledDialog"]
+       52 CALL                             R12 1 1
+       53 CALL                             R12 0 1
+       54 GETIMPORT                        R13 K5 [require]
+       56 GETTABLEKS                       R14 R1 K20 ["Reducers"]
+       58 GETTABLEKS                       R14 R14 K21 ["MainReducer"]
+       60 CALL                             R13 1 1
+       61 GETIMPORT                        R14 K5 [require]
+       63 GETTABLEKS                       R15 R1 K22 ["Resources"]
+       65 GETTABLEKS                       R15 R15 K23 ["MakeTheme"]
+       67 CALL                             R14 1 1
+       68 GETIMPORT                        R15 K5 [require]
+       70 GETTABLEKS                       R16 R1 K22 ["Resources"]
+       72 GETTABLEKS                       R16 R16 K24 ["AnalyticsHolder"]
+       74 CALL                             R15 1 1
+       75 GETTABLEKS                       R16 R1 K22 ["Resources"]
+       77 GETTABLEKS                       R16 R16 K25 ["Localization"]
+       79 GETTABLEKS                       R16 R16 K26 ["SourceStrings"]
+       81 GETTABLEKS                       R17 R1 K22 ["Resources"]
+       83 GETTABLEKS                       R17 R17 K25 ["Localization"]
+       85 GETTABLEKS                       R17 R17 K27 ["LocalizedStrings"]
+       87 GETTABLEKS                       R18 R1 K28 ["Components"]
+       89 GETIMPORT                        R19 K5 [require]
+       91 GETTABLEKS                       R20 R18 K29 ["Callstack"]
+       93 GETTABLEKS                       R20 R20 K30 ["CallstackWindow"]
+       95 CALL                             R19 1 1
+       96 GETIMPORT                        R20 K5 [require]
+       98 GETTABLEKS                       R21 R18 K31 ["Watch"]
+      100 GETTABLEKS                       R21 R21 K32 ["WatchWindow"]
+      102 CALL                             R20 1 1
+      103 GETIMPORT                        R21 K5 [require]
+      105 GETTABLEKS                       R22 R18 K33 ["Breakpoints"]
+      107 GETTABLEKS                       R22 R22 K34 ["BreakpointsWindow"]
+      109 CALL                             R21 1 1
+      110 GETIMPORT                        R22 K5 [require]
+      112 GETTABLEKS                       R23 R18 K31 ["Watch"]
+      114 GETTABLEKS                       R23 R23 K35 ["WatchComponent"]
+      116 CALL                             R22 1 1
+      117 GETIMPORT                        R23 K5 [require]
+      119 GETTABLEKS                       R24 R18 K36 ["Common"]
+      121 GETTABLEKS                       R24 R24 K37 ["DebuggerToolbarButtons"]
+      123 CALL                             R23 1 1
+      124 GETIMPORT                        R24 K5 [require]
+      126 GETTABLEKS                       R25 R1 K38 ["Middleware"]
+      128 GETTABLEKS                       R25 R25 K39 ["MainMiddleware"]
+      130 CALL                             R24 1 1
+      131 GETIMPORT                        R25 K5 [require]
+      133 GETTABLEKS                       R26 R1 K40 ["Util"]
+      135 GETTABLEKS                       R26 R26 K41 ["DebugConnectionListener"]
+      137 GETTABLEKS                       R26 R26 K41 ["DebugConnectionListener"]
+      139 CALL                             R25 1 1
+      140 GETIMPORT                        R26 K5 [require]
+      142 GETTABLEKS                       R27 R1 K40 ["Util"]
+      144 GETTABLEKS                       R27 R27 K42 ["MetaBreakpointManagerListener"]
+      146 GETTABLEKS                       R27 R27 K42 ["MetaBreakpointManagerListener"]
+      148 CALL                             R26 1 1
+      149 GETIMPORT                        R27 K5 [require]
+      151 GETTABLEKS                       R28 R1 K40 ["Util"]
+      153 GETTABLEKS                       R28 R28 K43 ["CrossDMScriptChangeListener"]
+      155 GETTABLEKS                       R28 R28 K43 ["CrossDMScriptChangeListener"]
+      157 CALL                             R27 1 1
+      158 GETIMPORT                        R28 K5 [require]
+      160 GETTABLEKS                       R29 R1 K40 ["Util"]
+      162 GETTABLEKS                       R29 R29 K44 ["DebuggerUIServiceListener"]
+      164 GETTABLEKS                       R29 R29 K44 ["DebuggerUIServiceListener"]
+      166 CALL                             R28 1 1
+      167 GETIMPORT                        R29 K5 [require]
+      169 GETTABLEKS                       R30 R1 K40 ["Util"]
+      171 GETTABLEKS                       R30 R30 K45 ["MakePluginActions"]
+      173 CALL                             R29 1 1
+      174 GETTABLEKS                       R30 R2 K46 ["PureComponent"]
+      176 LOADK                            R32 K47 ["MainPlugin"]
+      177 NAMECALL                         R30 R30 K48 ["extend"]
+      179 CALL                             R30 2 1
+      180 DUPTABLE                         R31 K59 [{["DataModel"] = "Standalone", ["PluginType"] = "Unknown", ["PluginId"] = "CallStack", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
+      181 DUPTABLE                         R32 K60 [{["DataModel"] = "Standalone", ["PluginType"] = "Unknown", ["PluginId"] = "Breakpoints", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
+      182 DUPTABLE                         R33 K61 [{["DataModel"] = "Standalone", ["PluginType"] = "Unknown", ["PluginId"] = "Watch", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
+      183 DUPCLOSURE                       R34 K62 [PROTO_16]
+      184 CAPTURE                          VAL R31
+      185 CAPTURE                          VAL R32
+      186 CAPTURE                          VAL R33
+      187 CAPTURE                          VAL R3
+      188 CAPTURE                          VAL R13
+      189 CAPTURE                          VAL R24
+      190 CAPTURE                          VAL R25
+      191 CAPTURE                          VAL R26
+      192 CAPTURE                          VAL R27
+      193 CAPTURE                          VAL R28
+      194 CAPTURE                          VAL R7
+      195 CAPTURE                          VAL R16
+      196 CAPTURE                          VAL R17
+      197 CAPTURE                          VAL R15
+      198 CAPTURE                          VAL R12
+      199 CAPTURE                          VAL R11
+      200 CAPTURE                          VAL R0
+      201 CAPTURE                          VAL R29
+      202 SETTABLEKS                       R34 R30 K63 ["init"]
+      204 DUPCLOSURE                       R34 K64 [PROTO_20]
+      205 CAPTURE                          VAL R2
+      206 CAPTURE                          VAL R6
+      207 SETTABLEKS                       R34 R30 K65 ["renderButtons"]
+      209 DUPCLOSURE                       R34 K66 [PROTO_30]
+      210 CAPTURE                          VAL R7
+      211 CAPTURE                          VAL R8
+      212 CAPTURE                          VAL R10
+      213 CAPTURE                          VAL R9
+      214 CAPTURE                          VAL R14
+      215 CAPTURE                          VAL R2
+      216 CAPTURE                          VAL R23
+      217 CAPTURE                          VAL R19
+      218 CAPTURE                          VAL R21
+      219 CAPTURE                          VAL R20
+      220 CAPTURE                          VAL R22
+      221 SETTABLEKS                       R34 R30 K67 ["render"]
+      223 DUPCLOSURE                       R34 K68 [PROTO_31]
+      224 SETTABLEKS                       R34 R30 K69 ["willUnmount"]
+      226 RETURN                           R30 1

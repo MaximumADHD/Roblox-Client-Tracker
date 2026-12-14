@@ -100,39 +100,35 @@ PROTO_7:
        44 MOVE                             R6 R4
        45 GETIMPORT                        R5 K35 [table.insert]
        47 CALL                             R5 2 0
-       48 GETUPVAL                         R5 2
-       49 GETTABLEKS                       R5 R5 K36 ["getFFlagGen3dSceneGenSurface"]
-       51 CALL                             R5 0 1
-       52 JUMPIFNOT                        R5 ; [+18]
-       53 DUPTABLE                         R7 K38 [{["uri"], ["isPreexistingAction"], ["getText"], ["getTooltip"], ["icon"] = "", ["enabled"] = True, ["visible"] = True, ["checkable"] = False, ["checked"] = False}]
-       54 DUPTABLE                         R8 K40 [{["DataModel"] = "Standalone", ["PluginId"] = "Gen3d", ["Category"] = "Actions", ["ItemId"] = "ToggleSceneGen"}]
-       55 SETTABLEKS                       R8 R7 K3 ["uri"]
-       57 SETTABLEKS                       R3 R7 K4 ["isPreexistingAction"]
-       59 DUPCLOSURE                       R8 K41 [PROTO_5]
-       60 SETTABLEKS                       R8 R7 K5 ["getText"]
-       62 DUPCLOSURE                       R8 K42 [PROTO_6]
-       63 SETTABLEKS                       R8 R7 K6 ["getTooltip"]
-       65 FASTCALL2                        TABLE_INSERT R4 R7 ; [+4]
-       67 MOVE                             R6 R4
-       68 GETIMPORT                        R5 K35 [table.insert]
-       70 CALL                             R5 2 0
-       71 DUPTABLE                         R5 K49 [{["plugin"], ["pluginName"] = "Gen3d", ["translationResourceTable"], ["fallbackResourceTable"], ["noToolbar"] = True, ["actionInfos"]}]
-       72 SETTABLEKS                       R0 R5 K43 ["plugin"]
-       74 GETUPVAL                         R6 3
-       75 SETTABLEKS                       R6 R5 K45 ["translationResourceTable"]
+       48 DUPTABLE                         R7 K37 [{["uri"], ["isPreexistingAction"], ["getText"], ["getTooltip"], ["icon"] = "", ["enabled"] = True, ["visible"] = True, ["checkable"] = False, ["checked"] = False}]
+       49 DUPTABLE                         R8 K39 [{["DataModel"] = "Standalone", ["PluginId"] = "Gen3d", ["Category"] = "Actions", ["ItemId"] = "ToggleSceneGen"}]
+       50 SETTABLEKS                       R8 R7 K3 ["uri"]
+       52 SETTABLEKS                       R3 R7 K4 ["isPreexistingAction"]
+       54 DUPCLOSURE                       R8 K40 [PROTO_5]
+       55 SETTABLEKS                       R8 R7 K5 ["getText"]
+       57 DUPCLOSURE                       R8 K41 [PROTO_6]
+       58 SETTABLEKS                       R8 R7 K6 ["getTooltip"]
+       60 FASTCALL2                        TABLE_INSERT R4 R7 ; [+4]
+       62 MOVE                             R6 R4
+       63 GETIMPORT                        R5 K35 [table.insert]
+       65 CALL                             R5 2 0
+       66 DUPTABLE                         R5 K48 [{["plugin"], ["pluginName"] = "Gen3d", ["translationResourceTable"], ["fallbackResourceTable"], ["noToolbar"] = True, ["actionInfos"]}]
+       67 SETTABLEKS                       R0 R5 K42 ["plugin"]
+       69 GETUPVAL                         R6 2
+       70 SETTABLEKS                       R6 R5 K44 ["translationResourceTable"]
+       72 GETUPVAL                         R6 3
+       73 SETTABLEKS                       R6 R5 K45 ["fallbackResourceTable"]
+       75 SETTABLEKS                       R4 R5 K47 ["actionInfos"]
        77 GETUPVAL                         R6 4
-       78 SETTABLEKS                       R6 R5 K46 ["fallbackResourceTable"]
-       80 SETTABLEKS                       R4 R5 K48 ["actionInfos"]
-       82 GETUPVAL                         R6 5
-       83 GETTABLEKS                       R6 R6 K50 ["build"]
-       85 MOVE                             R7 R5
-       86 CALL                             R6 1 1
-       87 MOVE                             R7 R1
-       88 MOVE                             R8 R0
-       89 MOVE                             R9 R6
-       90 CALL                             R7 2 0
-       91 CLOSEUPVALS                      R2
-       92 RETURN                           R0 0
+       78 GETTABLEKS                       R6 R6 K49 ["build"]
+       80 MOVE                             R7 R5
+       81 CALL                             R6 1 1
+       82 MOVE                             R7 R1
+       83 MOVE                             R8 R0
+       84 MOVE                             R9 R6
+       85 CALL                             R7 2 0
+       86 CLOSEUPVALS                      R2
+       87 RETURN                           R0 0
 
 PROTO_8:
         0 GETIMPORT                        R0 K1 [game]
@@ -212,6 +208,19 @@ PROTO_16:
         2 RETURN                           R2 2
 
 PROTO_17:
+        0 GETUPVAL                         R0 0
+        1 DUPTABLE                         R2 K2 [{"Uri", "Icon"}]
+        2 GETUPVAL                         R3 1
+        3 GETTABLEKS                       R3 R3 K3 ["uri"]
+        5 SETTABLEKS                       R3 R2 K0 ["Uri"]
+        7 GETUPVAL                         R3 1
+        8 GETTABLEKS                       R3 R3 K4 ["icon"]
+       10 SETTABLEKS                       R3 R2 K1 ["Icon"]
+       12 NAMECALL                         R0 R0 K5 ["UpdateAsync"]
+       14 CALL                             R0 2 0
+       15 RETURN                           R0 0
+
+PROTO_18:
         0 LOADB                            R2 0
         1 LOADB                            R3 0
         2 NEWCLOSURE                       R5 P0
@@ -224,7 +233,7 @@ PROTO_17:
        10 GETTABLEKS                       R4 R4 K2 ["Name"]
        12 SETTABLEKS                       R4 R0 K2 ["Name"]
        14 DUPTABLE                         R4 K6 [{"Toggle", "Generate", "ToggleSceneGen"}]
-       15 DUPTABLE                         R5 K19 [{["uri"], ["isPreexistingAction"], ["getText"], ["getTooltip"], ["icon"] = "MeshTextureTool", ["enabled"] = True, ["visible"] = True, ["checkable"] = True, ["checked"] = False}]
+       15 DUPTABLE                         R5 K19 [{["uri"], ["isPreexistingAction"], ["getText"], ["getTooltip"], ["icon"] = "RibbonMeshTextureTool", ["enabled"] = True, ["visible"] = True, ["checkable"] = True, ["checked"] = False}]
        16 DUPTABLE                         R6 K27 [{["DataModel"] = "Standalone", ["PluginId"] = "Gen3d", ["Category"] = "Actions", ["ItemId"] = "Toggle"}]
        17 SETTABLEKS                       R6 R5 K7 ["uri"]
        19 SETTABLEKS                       R2 R5 K8 ["isPreexistingAction"]
@@ -237,7 +246,7 @@ PROTO_17:
        30 JUMPIFNOT                        R6 ; [+13]
        31 GETUPVAL                         R6 2
        32 JUMPIFNOT                        R6 ; [+11]
-       33 DUPTABLE                         R5 K31 [{["uri"], ["isPreexistingAction"] = False, ["getText"], ["getTooltip"], ["icon"] = "Generate3D", ["enabled"] = True, ["visible"] = True, ["checkable"] = False, ["checked"] = False}]
+       33 DUPTABLE                         R5 K31 [{["uri"], ["isPreexistingAction"] = False, ["getText"], ["getTooltip"], ["icon"] = "RibbonGenerateMesh", ["enabled"] = True, ["visible"] = True, ["checkable"] = False, ["checked"] = False}]
        34 DUPTABLE                         R6 K32 [{["DataModel"] = "Standalone", ["PluginId"] = "Gen3d", ["Category"] = "Actions", ["ItemId"] = "Generate"}]
        35 SETTABLEKS                       R6 R5 K7 ["uri"]
        37 DUPCLOSURE                       R6 K33 [PROTO_11]
@@ -247,54 +256,63 @@ PROTO_17:
        43 JUMP                             ; [+1]
        44 LOADNIL                          R5
        45 SETTABLEKS                       R5 R4 K4 ["Generate"]
-       47 GETUPVAL                         R6 3
-       48 GETTABLEKS                       R6 R6 K35 ["getFFlagGen3dSceneGenSurface"]
-       50 CALL                             R6 0 1
-       51 JUMPIFNOT                        R6 ; [+13]
-       52 DUPTABLE                         R5 K37 [{["uri"], ["isPreexistingAction"], ["getText"], ["getTooltip"], ["icon"] = "", ["enabled"] = True, ["visible"] = True, ["checkable"] = False, ["checked"] = False}]
-       53 DUPTABLE                         R6 K38 [{["DataModel"] = "Standalone", ["PluginId"] = "Gen3d", ["Category"] = "Actions", ["ItemId"] = "ToggleSceneGen"}]
-       54 SETTABLEKS                       R6 R5 K7 ["uri"]
-       56 SETTABLEKS                       R3 R5 K8 ["isPreexistingAction"]
-       58 DUPCLOSURE                       R6 K39 [PROTO_13]
-       59 SETTABLEKS                       R6 R5 K9 ["getText"]
-       61 DUPCLOSURE                       R6 K40 [PROTO_14]
-       62 SETTABLEKS                       R6 R5 K10 ["getTooltip"]
-       64 JUMP                             ; [+1]
-       65 LOADNIL                          R5
-       66 SETTABLEKS                       R5 R4 K5 ["ToggleSceneGen"]
-       68 GETUPVAL                         R5 4
-       69 GETTABLEKS                       R5 R5 K41 ["keys"]
-       71 MOVE                             R6 R4
-       72 CALL                             R5 1 1
-       73 GETUPVAL                         R6 4
-       74 GETTABLEKS                       R6 R6 K42 ["map"]
-       76 MOVE                             R7 R5
-       77 NEWCLOSURE                       R8 P7
-       78 CAPTURE                          VAL R4
-       79 CALL                             R6 2 1
-       80 GETUPVAL                         R7 4
-       81 GETTABLEKS                       R7 R7 K43 ["collect"]
-       83 MOVE                             R8 R5
-       84 DUPCLOSURE                       R9 K44 [PROTO_16]
-       85 CALL                             R7 2 1
-       86 DUPTABLE                         R8 K51 [{["plugin"], ["pluginName"] = "Gen3d", ["translationResourceTable"], ["fallbackResourceTable"], ["noToolbar"] = True, ["actionInfos"]}]
-       87 SETTABLEKS                       R0 R8 K45 ["plugin"]
-       89 GETUPVAL                         R9 5
-       90 SETTABLEKS                       R9 R8 K47 ["translationResourceTable"]
-       92 GETUPVAL                         R9 6
-       93 SETTABLEKS                       R9 R8 K48 ["fallbackResourceTable"]
-       95 SETTABLEKS                       R6 R8 K50 ["actionInfos"]
-       97 GETUPVAL                         R9 7
-       98 GETTABLEKS                       R9 R9 K52 ["build"]
-      100 MOVE                             R10 R8
-      101 CALL                             R9 1 1
-      102 MOVE                             R10 R1
-      103 MOVE                             R11 R0
-      104 MOVE                             R12 R9
-      105 MOVE                             R13 R7
-      106 CALL                             R10 3 0
-      107 CLOSEUPVALS                      R2
-      108 RETURN                           R0 0
+       47 DUPTABLE                         R5 K36 [{["uri"], ["isPreexistingAction"], ["getText"], ["getTooltip"], ["icon"] = "RibbonGenerateScene", ["enabled"] = True, ["visible"] = True, ["checkable"] = False, ["checked"] = False}]
+       48 DUPTABLE                         R6 K37 [{["DataModel"] = "Standalone", ["PluginId"] = "Gen3d", ["Category"] = "Actions", ["ItemId"] = "ToggleSceneGen"}]
+       49 SETTABLEKS                       R6 R5 K7 ["uri"]
+       51 SETTABLEKS                       R3 R5 K8 ["isPreexistingAction"]
+       53 DUPCLOSURE                       R6 K38 [PROTO_13]
+       54 SETTABLEKS                       R6 R5 K9 ["getText"]
+       56 DUPCLOSURE                       R6 K39 [PROTO_14]
+       57 SETTABLEKS                       R6 R5 K10 ["getTooltip"]
+       59 SETTABLEKS                       R5 R4 K5 ["ToggleSceneGen"]
+       61 GETUPVAL                         R5 3
+       62 GETTABLEKS                       R5 R5 K40 ["keys"]
+       64 MOVE                             R6 R4
+       65 CALL                             R5 1 1
+       66 GETUPVAL                         R6 3
+       67 GETTABLEKS                       R6 R6 K41 ["map"]
+       69 MOVE                             R7 R5
+       70 NEWCLOSURE                       R8 P7
+       71 CAPTURE                          VAL R4
+       72 CALL                             R6 2 1
+       73 GETUPVAL                         R7 3
+       74 GETTABLEKS                       R7 R7 K42 ["collect"]
+       76 MOVE                             R8 R5
+       77 DUPCLOSURE                       R9 K43 [PROTO_16]
+       78 CALL                             R7 2 1
+       79 DUPTABLE                         R8 K50 [{["plugin"], ["pluginName"] = "Gen3d", ["translationResourceTable"], ["fallbackResourceTable"], ["noToolbar"] = True, ["actionInfos"]}]
+       80 SETTABLEKS                       R0 R8 K44 ["plugin"]
+       82 GETUPVAL                         R9 4
+       83 SETTABLEKS                       R9 R8 K46 ["translationResourceTable"]
+       85 GETUPVAL                         R9 5
+       86 SETTABLEKS                       R9 R8 K47 ["fallbackResourceTable"]
+       88 SETTABLEKS                       R6 R8 K49 ["actionInfos"]
+       90 GETUPVAL                         R9 6
+       91 GETTABLEKS                       R9 R9 K51 ["build"]
+       93 MOVE                             R10 R8
+       94 CALL                             R9 1 1
+       95 LOADK                            R12 K25 ["Actions"]
+       96 NAMECALL                         R10 R0 K52 ["GetPluginComponent"]
+       98 CALL                             R10 2 1
+       99 MOVE                             R11 R6
+      100 LOADNIL                          R12
+      101 LOADNIL                          R13
+      102 FORGPREP                         R11
+      103 GETTABLEKS                       R16 R15 K8 ["isPreexistingAction"]
+      105 JUMPIFNOT                        R16 ; [+6]
+      106 GETIMPORT                        R16 K55 [task.spawn]
+      108 NEWCLOSURE                       R17 P9
+      109 CAPTURE                          VAL R10
+      110 CAPTURE                          VAL R15
+      111 CALL                             R16 1 0
+      112 FORGLOOP                         R11 2 ; [-10]
+      114 MOVE                             R11 R1
+      115 MOVE                             R12 R0
+      116 MOVE                             R13 R9
+      117 MOVE                             R14 R7
+      118 CALL                             R11 3 0
+      119 CLOSEUPVALS                      R2
+      120 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -331,23 +349,21 @@ MAIN:
        54 DUPCLOSURE                       R9 K20 [PROTO_7]
        55 CAPTURE                          VAL R0
        56 CAPTURE                          VAL R7
-       57 CAPTURE                          VAL R4
-       58 CAPTURE                          VAL R6
-       59 CAPTURE                          VAL R5
-       60 CAPTURE                          VAL R3
-       61 DUPCLOSURE                       R10 K21 [PROTO_17]
-       62 CAPTURE                          VAL R0
-       63 CAPTURE                          VAL R7
-       64 CAPTURE                          VAL R8
-       65 CAPTURE                          VAL R4
-       66 CAPTURE                          VAL R1
-       67 CAPTURE                          VAL R6
-       68 CAPTURE                          VAL R5
-       69 CAPTURE                          VAL R3
-       70 GETTABLEKS                       R12 R4 K22 ["getFFlagGen3dUseActionsDirectly"]
-       72 CALL                             R12 0 1
-       73 JUMPIFNOT                        R12 ; [+2]
-       74 MOVE                             R11 R10
+       57 CAPTURE                          VAL R6
+       58 CAPTURE                          VAL R5
+       59 CAPTURE                          VAL R3
+       60 DUPCLOSURE                       R10 K21 [PROTO_18]
+       61 CAPTURE                          VAL R0
+       62 CAPTURE                          VAL R7
+       63 CAPTURE                          VAL R8
+       64 CAPTURE                          VAL R1
+       65 CAPTURE                          VAL R6
+       66 CAPTURE                          VAL R5
+       67 CAPTURE                          VAL R3
+       68 GETTABLEKS                       R12 R4 K22 ["getFFlagGen3dUseActionsDirectly"]
+       70 CALL                             R12 0 1
+       71 JUMPIFNOT                        R12 ; [+2]
+       72 MOVE                             R11 R10
+       73 RETURN                           R11 1
+       74 MOVE                             R11 R9
        75 RETURN                           R11 1
-       76 MOVE                             R11 R9
-       77 RETURN                           R11 1

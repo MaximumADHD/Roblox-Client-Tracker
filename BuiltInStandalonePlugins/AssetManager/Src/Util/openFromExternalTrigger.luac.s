@@ -310,31 +310,31 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["AssetManagement"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Dash"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["SharedPluginConstants"]
-       27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K10 ["Src"]
-       32 GETTABLEKS                       R5 R5 K11 ["Resources"]
-       34 GETTABLEKS                       R5 R5 K12 ["Constants"]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Resources"]
+       20 GETTABLEKS                       R3 R3 K10 ["Constants"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K11 ["Dash"]
+       29 CALL                             R3 1 1
+       30 GETIMPORT                        R4 K5 [require]
+       32 GETTABLEKS                       R5 R0 K6 ["Packages"]
+       34 GETTABLEKS                       R5 R5 K12 ["SharedPluginConstants"]
        36 CALL                             R4 1 1
        37 GETIMPORT                        R5 K5 [require]
-       39 GETTABLEKS                       R6 R0 K10 ["Src"]
+       39 GETTABLEKS                       R6 R0 K8 ["Src"]
        41 GETTABLEKS                       R6 R6 K13 ["Types"]
        43 CALL                             R5 1 1
        44 NEWTABLE                         R6 2 0
-       46 GETTABLEKS                       R7 R3 K14 ["ASSET_MANAGER"]
+       46 GETTABLEKS                       R7 R4 K14 ["ASSET_MANAGER"]
        48 GETTABLEKS                       R7 R7 K15 ["ENUMS"]
        50 GETTABLEKS                       R7 R7 K16 ["VIEW_TYPE"]
        52 GETTABLEKS                       R7 R7 K17 ["List"]
        54 GETTABLEKS                       R8 R5 K18 ["ViewType"]
        56 GETTABLEKS                       R8 R8 K17 ["List"]
        58 SETTABLE                         R8 R6 R7
-       59 GETTABLEKS                       R7 R3 K14 ["ASSET_MANAGER"]
+       59 GETTABLEKS                       R7 R4 K14 ["ASSET_MANAGER"]
        61 GETTABLEKS                       R7 R7 K15 ["ENUMS"]
        63 GETTABLEKS                       R7 R7 K16 ["VIEW_TYPE"]
        65 GETTABLEKS                       R7 R7 K19 ["Grid"]
@@ -343,10 +343,10 @@ MAIN:
        71 SETTABLE                         R8 R6 R7
        72 DUPCLOSURE                       R7 K20 [PROTO_0]
        73 CAPTURE                          VAL R5
-       74 CAPTURE                          VAL R4
+       74 CAPTURE                          VAL R2
        75 CAPTURE                          VAL R1
        76 DUPCLOSURE                       R8 K21 [PROTO_8]
-       77 CAPTURE                          VAL R2
+       77 CAPTURE                          VAL R3
        78 CAPTURE                          VAL R5
        79 CAPTURE                          VAL R6
        80 CAPTURE                          VAL R7

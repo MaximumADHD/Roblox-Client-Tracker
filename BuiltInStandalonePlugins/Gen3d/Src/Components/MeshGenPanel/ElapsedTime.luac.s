@@ -19,54 +19,64 @@ PROTO_1:
 
 PROTO_2:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["useClock"]
-        3 CALL                             R1 0 1
-        4 GETIMPORT                        R4 K3 [os.clock]
-        6 CALL                             R4 0 1
-        7 GETTABLEKS                       R5 R0 K4 ["startTime"]
-        9 SUB                              R3 R4 R5
-       10 NAMECALL                         R4 R1 K5 ["getValue"]
-       12 CALL                             R4 1 1
-       13 SUB                              R2 R3 R4
-       14 GETUPVAL                         R3 0
-       15 GETTABLEKS                       R3 R3 K6 ["createNextOrder"]
-       17 CALL                             R3 0 1
-       18 GETUPVAL                         R4 1
-       19 GETTABLEKS                       R4 R4 K7 ["createElement"]
-       21 GETUPVAL                         R5 2
-       22 GETTABLEKS                       R5 R5 K8 ["View"]
-       24 DUPTABLE                         R6 K12 [{["tag"] = "row align-y-center gap-small auto-xy", ["LayoutOrder"]}]
-       25 GETTABLEKS                       R7 R0 K11 ["LayoutOrder"]
-       27 SETTABLEKS                       R7 R6 K11 ["LayoutOrder"]
-       29 DUPTABLE                         R7 K15 [{"Label", "Time"}]
-       30 GETUPVAL                         R8 1
-       31 GETTABLEKS                       R8 R8 K7 ["createElement"]
-       33 GETUPVAL                         R9 2
-       34 GETTABLEKS                       R9 R9 K16 ["Text"]
-       36 DUPTABLE                         R10 K19 [{["Text"] = "Elapsed", ["tag"] = "auto-xy text-body-small content-muted", ["LayoutOrder"]}]
-       37 MOVE                             R11 R3
-       38 CALL                             R11 0 1
-       39 SETTABLEKS                       R11 R10 K11 ["LayoutOrder"]
-       41 CALL                             R8 2 1
-       42 SETTABLEKS                       R8 R7 K13 ["Label"]
-       44 GETUPVAL                         R8 1
-       45 GETTABLEKS                       R8 R8 K7 ["createElement"]
-       47 GETUPVAL                         R9 2
-       48 GETTABLEKS                       R9 R9 K16 ["Text"]
-       50 DUPTABLE                         R10 K20 [{["Text"], ["tag"] = "auto-xy text-body-small content-muted", ["LayoutOrder"]}]
-       51 NEWCLOSURE                       R13 P0
-       52 CAPTURE                          UPVAL U3
-       53 CAPTURE                          VAL R2
-       54 NAMECALL                         R11 R1 K21 ["map"]
-       56 CALL                             R11 2 1
-       57 SETTABLEKS                       R11 R10 K16 ["Text"]
-       59 MOVE                             R11 R3
-       60 CALL                             R11 0 1
-       61 SETTABLEKS                       R11 R10 K11 ["LayoutOrder"]
-       63 CALL                             R8 2 1
-       64 SETTABLEKS                       R8 R7 K14 ["Time"]
-       66 CALL                             R4 3 -1
-       67 RETURN                           R4 -1
+        1 GETTABLEKS                       R1 R1 K0 ["useContext"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["Context"]
+        6 CALL                             R1 1 1
+        7 GETUPVAL                         R2 2
+        8 GETTABLEKS                       R2 R2 K2 ["useClock"]
+       10 CALL                             R2 0 1
+       11 GETIMPORT                        R5 K5 [os.clock]
+       13 CALL                             R5 0 1
+       14 GETTABLEKS                       R6 R0 K6 ["startTime"]
+       16 SUB                              R4 R5 R6
+       17 NAMECALL                         R5 R2 K7 ["getValue"]
+       19 CALL                             R5 1 1
+       20 SUB                              R3 R4 R5
+       21 GETUPVAL                         R4 2
+       22 GETTABLEKS                       R4 R4 K8 ["createNextOrder"]
+       24 CALL                             R4 0 1
+       25 GETUPVAL                         R5 0
+       26 GETTABLEKS                       R5 R5 K9 ["createElement"]
+       28 GETUPVAL                         R6 3
+       29 GETTABLEKS                       R6 R6 K10 ["View"]
+       31 DUPTABLE                         R7 K14 [{["tag"] = "row align-y-center gap-small auto-xy", ["LayoutOrder"]}]
+       32 GETTABLEKS                       R8 R0 K13 ["LayoutOrder"]
+       34 SETTABLEKS                       R8 R7 K13 ["LayoutOrder"]
+       36 DUPTABLE                         R8 K17 [{"Label", "Time"}]
+       37 GETUPVAL                         R9 0
+       38 GETTABLEKS                       R9 R9 K9 ["createElement"]
+       40 GETUPVAL                         R10 3
+       41 GETTABLEKS                       R10 R10 K18 ["Text"]
+       43 DUPTABLE                         R11 K20 [{["Text"], ["tag"] = "auto-xy text-body-small content-muted", ["LayoutOrder"]}]
+       44 LOADK                            R14 K21 ["MeshGenPanel"]
+       45 LOADK                            R15 K22 ["Elapsed"]
+       46 NAMECALL                         R12 R1 K23 ["getText"]
+       48 CALL                             R12 3 1
+       49 SETTABLEKS                       R12 R11 K18 ["Text"]
+       51 MOVE                             R12 R4
+       52 CALL                             R12 0 1
+       53 SETTABLEKS                       R12 R11 K13 ["LayoutOrder"]
+       55 CALL                             R9 2 1
+       56 SETTABLEKS                       R9 R8 K15 ["Label"]
+       58 GETUPVAL                         R9 0
+       59 GETTABLEKS                       R9 R9 K9 ["createElement"]
+       61 GETUPVAL                         R10 3
+       62 GETTABLEKS                       R10 R10 K18 ["Text"]
+       64 DUPTABLE                         R11 K20 [{["Text"], ["tag"] = "auto-xy text-body-small content-muted", ["LayoutOrder"]}]
+       65 NEWCLOSURE                       R14 P0
+       66 CAPTURE                          UPVAL U4
+       67 CAPTURE                          VAL R3
+       68 NAMECALL                         R12 R2 K24 ["map"]
+       70 CALL                             R12 2 1
+       71 SETTABLEKS                       R12 R11 K18 ["Text"]
+       73 MOVE                             R12 R4
+       74 CALL                             R12 0 1
+       75 SETTABLEKS                       R12 R11 K13 ["LayoutOrder"]
+       77 CALL                             R9 2 1
+       78 SETTABLEKS                       R9 R8 K16 ["Time"]
+       80 CALL                             R5 3 -1
+       81 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -86,13 +96,20 @@ MAIN:
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
        25 GETTABLEKS                       R4 R4 K9 ["ReactUtils"]
        27 CALL                             R3 1 1
-       28 DUPCLOSURE                       R4 K10 [PROTO_0]
-       29 DUPCLOSURE                       R5 K11 [PROTO_2]
-       30 CAPTURE                          VAL R3
-       31 CAPTURE                          VAL R2
-       32 CAPTURE                          VAL R1
-       33 CAPTURE                          VAL R4
-       34 GETTABLEKS                       R6 R2 K12 ["memo"]
-       36 MOVE                             R7 R5
-       37 CALL                             R6 1 -1
-       38 RETURN                           R6 -1
+       28 GETIMPORT                        R4 K5 [require]
+       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
+       32 GETTABLEKS                       R5 R5 K10 ["StudioFoundation"]
+       34 CALL                             R4 1 1
+       35 GETTABLEKS                       R4 R4 K11 ["Contexts"]
+       37 GETTABLEKS                       R4 R4 K12 ["Localization"]
+       39 DUPCLOSURE                       R5 K13 [PROTO_0]
+       40 DUPCLOSURE                       R6 K14 [PROTO_2]
+       41 CAPTURE                          VAL R2
+       42 CAPTURE                          VAL R4
+       43 CAPTURE                          VAL R3
+       44 CAPTURE                          VAL R1
+       45 CAPTURE                          VAL R5
+       46 GETTABLEKS                       R7 R2 K15 ["memo"]
+       48 MOVE                             R8 R6
+       49 CALL                             R7 1 -1
+       50 RETURN                           R7 -1

@@ -125,13 +125,13 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Framework"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Framework"]
+       18 GETTABLEKS                       R3 R3 K8 ["React"]
        20 CALL                             R2 1 1
-       21 GETTABLEKS                       R3 R2 K9 ["UI"]
+       21 GETTABLEKS                       R3 R1 K9 ["UI"]
        23 GETTABLEKS                       R4 R3 K10 ["Pane"]
        25 GETTABLEKS                       R5 R3 K11 ["List"]
        27 DUPCLOSURE                       R6 K12 [PROTO_0]
@@ -140,7 +140,7 @@ MAIN:
        30 DUPCLOSURE                       R9 K15 [PROTO_5]
        31 CAPTURE                          VAL R6
        32 CAPTURE                          VAL R7
-       33 CAPTURE                          VAL R1
+       33 CAPTURE                          VAL R2
        34 CAPTURE                          VAL R8
        35 CAPTURE                          VAL R4
        36 CAPTURE                          VAL R5

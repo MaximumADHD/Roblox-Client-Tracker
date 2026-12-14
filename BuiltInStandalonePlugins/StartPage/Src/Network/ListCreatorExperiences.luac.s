@@ -129,12 +129,32 @@ PROTO_3:
        22 RETURN                           R4 1
 
 PROTO_4:
+        0 DUPTABLE                         R1 K5 [{[1] = "Experiences", ["creatorType"] = "Team", ["creatorTargetId"]}]
+        1 FASTCALL1                        TOSTRING R0 ; [+3]
+        2 MOVE                             R3 R0
+        3 GETIMPORT                        R2 K7 [tostring]
+        5 CALL                             R2 1 1
+        6 SETTABLEKS                       R2 R1 K4 ["creatorTargetId"]
+        8 RETURN                           R1 1
+
+PROTO_5:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 MOVE                             R3 R0
         3 CALL                             R2 1 -1
         4 CALL                             R1 -1 1
         5 RETURN                           R1 1
+
+PROTO_6:
+        0 GETUPVAL                         R1 0
+        1 DUPTABLE                         R2 K5 [{[1] = "Experiences", ["creatorType"] = "Team", ["creatorTargetId"]}]
+        2 FASTCALL1                        TOSTRING R0 ; [+3]
+        3 MOVE                             R4 R0
+        4 GETIMPORT                        R3 K7 [tostring]
+        6 CALL                             R3 1 1
+        7 SETTABLEKS                       R3 R2 K4 ["creatorTargetId"]
+        9 CALL                             R1 1 1
+       10 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -202,9 +222,14 @@ MAIN:
       104 CAPTURE                          VAL R11
       105 CAPTURE                          VAL R12
       106 CAPTURE                          VAL R4
-      107 DUPTABLE                         R14 K32 [{"ownedBy"}]
-      108 DUPCLOSURE                       R15 K33 [PROTO_4]
-      109 CAPTURE                          VAL R13
-      110 CAPTURE                          VAL R9
-      111 SETTABLEKS                       R15 R14 K31 ["ownedBy"]
-      113 RETURN                           R14 1
+      107 DUPCLOSURE                       R14 K31 [PROTO_4]
+      108 DUPTABLE                         R15 K35 [{"ownedBy", "sharedWith", "sharedQuery"}]
+      109 DUPCLOSURE                       R16 K36 [PROTO_5]
+      110 CAPTURE                          VAL R13
+      111 CAPTURE                          VAL R9
+      112 SETTABLEKS                       R16 R15 K32 ["ownedBy"]
+      114 DUPCLOSURE                       R16 K37 [PROTO_6]
+      115 CAPTURE                          VAL R13
+      116 SETTABLEKS                       R16 R15 K33 ["sharedWith"]
+      118 SETTABLEKS                       R14 R15 K34 ["sharedQuery"]
+      120 RETURN                           R15 1

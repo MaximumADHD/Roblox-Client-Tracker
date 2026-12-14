@@ -229,7 +229,27 @@ PROTO_15:
        94 NEWCLOSURE                       R5 P12
        95 CAPTURE                          VAL R0
        96 SETTABLEKS                       R5 R0 K34 ["onCloseCannotConfigureSelectionDialog"]
-       98 RETURN                           R0 0
+       98 LOADNIL                          R5
+       99 SETTABLEKS                       R5 R0 K35 ["styleSheet"]
+      101 GETUPVAL                         R5 3
+      102 CALL                             R5 0 1
+      103 JUMPIFNOT                        R5 ; [+20]
+      104 GETIMPORT                        R5 K37 [Instance.new]
+      106 LOADK                            R6 K38 ["StyleSheet"]
+      107 CALL                             R5 1 1
+      108 SETTABLEKS                       R5 R0 K35 ["styleSheet"]
+      110 GETTABLEKS                       R5 R0 K35 ["styleSheet"]
+      112 LOADK                            R6 K39 ["CollisionGroupsEditorDesign"]
+      113 SETTABLEKS                       R6 R5 K40 ["Name"]
+      115 GETUPVAL                         R5 4
+      116 GETTABLEKS                       R5 R5 K22 ["new"]
+      118 GETTABLEKS                       R6 R0 K35 ["styleSheet"]
+      120 CALL                             R5 1 1
+      121 SETTABLEKS                       R5 R0 K41 ["design"]
+      123 RETURN                           R0 0
+      124 LOADNIL                          R5
+      125 SETTABLEKS                       R5 R0 K41 ["design"]
+      127 RETURN                           R0 0
 
 PROTO_16:
         0 GETTABLEKS                       R2 R0 K0 ["state"]
@@ -275,7 +295,7 @@ PROTO_18:
         9 GETTABLEKS                       R4 R2 K4 ["uiDmLoaded"]
        11 GETUPVAL                         R5 0
        12 GETTABLEKS                       R5 R5 K5 ["provide"]
-       14 NEWTABLE                         R6 0 5
+       14 NEWTABLE                         R6 0 6
        16 GETUPVAL                         R7 1
        17 GETTABLEKS                       R7 R7 K6 ["new"]
        19 MOVE                             R8 R3
@@ -289,87 +309,102 @@ PROTO_18:
        29 CALL                             R9 0 1
        30 GETTABLEKS                       R10 R0 K8 ["localization"]
        32 GETTABLEKS                       R11 R0 K9 ["analytics"]
-       34 SETLIST                          R6 R7 5 [1]
-       36 DUPTABLE                         R7 K12 [{"Toolbar", "MainWidget"}]
-       37 GETUPVAL                         R8 4
-       38 GETTABLEKS                       R8 R8 K13 ["createElement"]
-       40 GETUPVAL                         R9 5
-       41 DUPTABLE                         R10 K17 [{["Title"] = "collisionGroupsEditorToolbar", ["RenderButtons"]}]
-       42 NEWCLOSURE                       R11 P0
-       43 CAPTURE                          VAL R0
-       44 SETTABLEKS                       R11 R10 K16 ["RenderButtons"]
-       46 CALL                             R8 2 1
-       47 SETTABLEKS                       R8 R7 K10 ["Toolbar"]
-       49 GETUPVAL                         R8 4
-       50 GETTABLEKS                       R8 R8 K13 ["createElement"]
-       52 GETUPVAL                         R9 6
-       53 NEWTABLE                         R10 16 0
-       55 LOADK                            R11 K18 ["CollisionGroupsEditor"]
-       56 SETTABLEKS                       R11 R10 K19 ["Id"]
-       58 SETTABLEKS                       R4 R10 K20 ["Enabled"]
-       60 GETTABLEKS                       R11 R0 K8 ["localization"]
-       62 LOADK                            R13 K21 ["Main"]
-       63 LOADK                            R14 K14 ["Title"]
-       64 NAMECALL                         R11 R11 K22 ["getText"]
-       66 CALL                             R11 3 1
-       67 SETTABLEKS                       R11 R10 K14 ["Title"]
-       69 GETIMPORT                        R11 K26 [Enum.ZIndexBehavior.Sibling]
-       71 SETTABLEKS                       R11 R10 K24 ["ZIndexBehavior"]
-       73 GETIMPORT                        R11 K29 [Enum.InitialDockState.Right]
-       75 SETTABLEKS                       R11 R10 K27 ["InitialDockState"]
-       77 GETIMPORT                        R11 K31 [Vector2.new]
-       79 LOADN                            R12 640
-       80 LOADN                            R13 480
-       81 CALL                             R11 2 1
-       82 SETTABLEKS                       R11 R10 K32 ["Size"]
-       84 GETIMPORT                        R11 K31 [Vector2.new]
-       86 LOADN                            R12 128
-       87 LOADN                            R13 200
-       88 CALL                             R11 2 1
-       89 SETTABLEKS                       R11 R10 K33 ["MinSize"]
-       91 GETTABLEKS                       R11 R0 K34 ["onClose"]
-       93 SETTABLEKS                       R11 R10 K35 ["OnClose"]
-       95 LOADB                            R11 1
-       96 SETTABLEKS                       R11 R10 K36 ["ShouldRestore"]
-       98 GETTABLEKS                       R11 R0 K37 ["onRestore"]
-      100 SETTABLEKS                       R11 R10 K38 ["OnWidgetRestored"]
-      102 GETUPVAL                         R11 4
-      103 GETTABLEKS                       R11 R11 K39 ["Change"]
-      105 GETTABLEKS                       R11 R11 K20 ["Enabled"]
-      107 GETTABLEKS                       R12 R0 K40 ["onWidgetEnabledChanged"]
-      109 SETTABLE                         R12 R10 R11
-      110 DUPTABLE                         R11 K43 [{"Gui", "CannotConfigureSelectionDialog"}]
-      111 GETUPVAL                         R12 4
-      112 GETTABLEKS                       R12 R12 K13 ["createElement"]
-      114 GETUPVAL                         R13 7
-      115 DUPTABLE                         R14 K47 [{"plugin", "OnAttemptModifyInPlayMode", "OnCannotConfigureSelection"}]
-      116 SETTABLEKS                       R3 R14 K44 ["plugin"]
-      118 GETTABLEKS                       R15 R0 K48 ["onAttemptModifyInPlayMode"]
-      120 SETTABLEKS                       R15 R14 K45 ["OnAttemptModifyInPlayMode"]
-      122 GETTABLEKS                       R15 R0 K49 ["onCannotConfigureSelection"]
-      124 SETTABLEKS                       R15 R14 K46 ["OnCannotConfigureSelection"]
-      126 CALL                             R12 2 1
-      127 SETTABLEKS                       R12 R11 K41 ["Gui"]
-      129 GETTABLEKS                       R12 R2 K50 ["cannotConfigureSelectionDialogVisible"]
-      131 JUMPIFNOT                        R12 ; [+10]
-      132 GETUPVAL                         R12 4
-      133 GETTABLEKS                       R12 R12 K13 ["createElement"]
-      135 GETUPVAL                         R13 8
-      136 DUPTABLE                         R14 K52 [{["Enabled"] = True, ["OnClose"]}]
-      137 GETTABLEKS                       R15 R0 K53 ["onCloseCannotConfigureSelectionDialog"]
-      139 SETTABLEKS                       R15 R14 K35 ["OnClose"]
-      141 CALL                             R12 2 1
-      142 SETTABLEKS                       R12 R11 K42 ["CannotConfigureSelectionDialog"]
-      144 CALL                             R8 3 1
-      145 SETTABLEKS                       R8 R7 K11 ["MainWidget"]
-      147 CALL                             R5 2 -1
-      148 RETURN                           R5 -1
+       34 GETTABLEKS                       R12 R0 K10 ["design"]
+       36 SETLIST                          R6 R7 6 [1]
+       38 DUPTABLE                         R7 K13 [{"Toolbar", "MainWidget"}]
+       39 GETUPVAL                         R8 4
+       40 GETTABLEKS                       R8 R8 K14 ["createElement"]
+       42 GETUPVAL                         R9 5
+       43 DUPTABLE                         R10 K18 [{["Title"] = "collisionGroupsEditorToolbar", ["RenderButtons"]}]
+       44 NEWCLOSURE                       R11 P0
+       45 CAPTURE                          VAL R0
+       46 SETTABLEKS                       R11 R10 K17 ["RenderButtons"]
+       48 CALL                             R8 2 1
+       49 SETTABLEKS                       R8 R7 K11 ["Toolbar"]
+       51 GETUPVAL                         R8 4
+       52 GETTABLEKS                       R8 R8 K14 ["createElement"]
+       54 GETUPVAL                         R9 6
+       55 NEWTABLE                         R10 16 0
+       57 LOADK                            R11 K19 ["CollisionGroupsEditor"]
+       58 SETTABLEKS                       R11 R10 K20 ["Id"]
+       60 SETTABLEKS                       R4 R10 K21 ["Enabled"]
+       62 GETTABLEKS                       R11 R0 K8 ["localization"]
+       64 LOADK                            R13 K22 ["Main"]
+       65 LOADK                            R14 K15 ["Title"]
+       66 NAMECALL                         R11 R11 K23 ["getText"]
+       68 CALL                             R11 3 1
+       69 SETTABLEKS                       R11 R10 K15 ["Title"]
+       71 GETIMPORT                        R11 K27 [Enum.ZIndexBehavior.Sibling]
+       73 SETTABLEKS                       R11 R10 K25 ["ZIndexBehavior"]
+       75 GETIMPORT                        R11 K30 [Enum.InitialDockState.Right]
+       77 SETTABLEKS                       R11 R10 K28 ["InitialDockState"]
+       79 GETIMPORT                        R11 K32 [Vector2.new]
+       81 LOADN                            R12 640
+       82 LOADN                            R13 480
+       83 CALL                             R11 2 1
+       84 SETTABLEKS                       R11 R10 K33 ["Size"]
+       86 GETIMPORT                        R11 K32 [Vector2.new]
+       88 LOADN                            R12 128
+       89 LOADN                            R13 200
+       90 CALL                             R11 2 1
+       91 SETTABLEKS                       R11 R10 K34 ["MinSize"]
+       93 GETTABLEKS                       R11 R0 K35 ["onClose"]
+       95 SETTABLEKS                       R11 R10 K36 ["OnClose"]
+       97 LOADB                            R11 1
+       98 SETTABLEKS                       R11 R10 K37 ["ShouldRestore"]
+      100 GETTABLEKS                       R11 R0 K38 ["onRestore"]
+      102 SETTABLEKS                       R11 R10 K39 ["OnWidgetRestored"]
+      104 GETUPVAL                         R11 4
+      105 GETTABLEKS                       R11 R11 K40 ["Change"]
+      107 GETTABLEKS                       R11 R11 K21 ["Enabled"]
+      109 GETTABLEKS                       R12 R0 K41 ["onWidgetEnabledChanged"]
+      111 SETTABLE                         R12 R10 R11
+      112 DUPTABLE                         R11 K44 [{"Gui", "CannotConfigureSelectionDialog"}]
+      113 GETUPVAL                         R12 4
+      114 GETTABLEKS                       R12 R12 K14 ["createElement"]
+      116 GETUPVAL                         R13 7
+      117 DUPTABLE                         R14 K48 [{"plugin", "OnAttemptModifyInPlayMode", "OnCannotConfigureSelection"}]
+      118 SETTABLEKS                       R3 R14 K45 ["plugin"]
+      120 GETTABLEKS                       R15 R0 K49 ["onAttemptModifyInPlayMode"]
+      122 SETTABLEKS                       R15 R14 K46 ["OnAttemptModifyInPlayMode"]
+      124 GETTABLEKS                       R15 R0 K50 ["onCannotConfigureSelection"]
+      126 SETTABLEKS                       R15 R14 K47 ["OnCannotConfigureSelection"]
+      128 CALL                             R12 2 1
+      129 SETTABLEKS                       R12 R11 K42 ["Gui"]
+      131 GETTABLEKS                       R12 R2 K51 ["cannotConfigureSelectionDialogVisible"]
+      133 JUMPIFNOT                        R12 ; [+10]
+      134 GETUPVAL                         R12 4
+      135 GETTABLEKS                       R12 R12 K14 ["createElement"]
+      137 GETUPVAL                         R13 8
+      138 DUPTABLE                         R14 K53 [{["Enabled"] = True, ["OnClose"]}]
+      139 GETTABLEKS                       R15 R0 K54 ["onCloseCannotConfigureSelectionDialog"]
+      141 SETTABLEKS                       R15 R14 K36 ["OnClose"]
+      143 CALL                             R12 2 1
+      144 SETTABLEKS                       R12 R11 K43 ["CannotConfigureSelectionDialog"]
+      146 CALL                             R8 3 1
+      147 SETTABLEKS                       R8 R7 K12 ["MainWidget"]
+      149 CALL                             R5 2 -1
+      150 RETURN                           R5 -1
 
 PROTO_19:
         0 GETTABLEKS                       R1 R0 K0 ["trackPollGuiEnabled"]
         2 NAMECALL                         R1 R1 K1 ["Disconnect"]
         4 CALL                             R1 1 0
-        5 RETURN                           R0 0
+        5 GETTABLEKS                       R1 R0 K2 ["design"]
+        7 JUMPIFNOT                        R1 ; [+8]
+        8 GETTABLEKS                       R1 R0 K2 ["design"]
+       10 NAMECALL                         R1 R1 K3 ["destroy"]
+       12 CALL                             R1 1 0
+       13 LOADNIL                          R1
+       14 SETTABLEKS                       R1 R0 K2 ["design"]
+       16 GETTABLEKS                       R1 R0 K4 ["styleSheet"]
+       18 JUMPIFNOT                        R1 ; [+8]
+       19 GETTABLEKS                       R1 R0 K4 ["styleSheet"]
+       21 NAMECALL                         R1 R1 K5 ["Destroy"]
+       23 CALL                             R1 1 0
+       24 LOADNIL                          R1
+       25 SETTABLEKS                       R1 R0 K4 ["styleSheet"]
+       27 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -391,46 +426,54 @@ MAIN:
        29 GETTABLEKS                       R7 R2 K12 ["ContextServices"]
        31 GETTABLEKS                       R8 R7 K13 ["Plugin"]
        33 GETTABLEKS                       R9 R7 K14 ["Mouse"]
-       35 GETIMPORT                        R10 K4 [require]
-       37 GETTABLEKS                       R11 R0 K15 ["Resources"]
-       39 GETTABLEKS                       R11 R11 K16 ["MakeTheme"]
-       41 CALL                             R10 1 1
-       42 GETTABLEKS                       R11 R0 K15 ["Resources"]
-       44 GETTABLEKS                       R11 R11 K17 ["SourceStrings"]
-       46 GETTABLEKS                       R12 R0 K15 ["Resources"]
-       48 GETTABLEKS                       R12 R12 K18 ["LocalizedStrings"]
-       50 GETTABLEKS                       R13 R0 K13 ["Plugin"]
-       52 GETTABLEKS                       R13 R13 K19 ["Components"]
-       54 GETIMPORT                        R14 K4 [require]
-       56 GETTABLEKS                       R15 R13 K20 ["Gui"]
-       58 CALL                             R14 1 1
-       59 GETIMPORT                        R15 K4 [require]
-       61 GETTABLEKS                       R16 R13 K21 ["CannotConfigureSelectionDialog"]
-       63 CALL                             R15 1 1
-       64 GETTABLEKS                       R16 R1 K22 ["PureComponent"]
-       66 LOADK                            R18 K23 ["MainPlugin"]
-       67 NAMECALL                         R16 R16 K24 ["extend"]
-       69 CALL                             R16 2 1
-       70 DUPCLOSURE                       R17 K25 [PROTO_15]
-       71 CAPTURE                          VAL R7
-       72 CAPTURE                          VAL R11
-       73 CAPTURE                          VAL R12
-       74 SETTABLEKS                       R17 R16 K26 ["init"]
-       76 DUPCLOSURE                       R17 K27 [PROTO_16]
-       77 CAPTURE                          VAL R1
-       78 CAPTURE                          VAL R5
-       79 SETTABLEKS                       R17 R16 K28 ["renderButtons"]
-       81 DUPCLOSURE                       R17 K29 [PROTO_18]
+       35 GETTABLEKS                       R10 R7 K15 ["Design"]
+       37 GETIMPORT                        R11 K4 [require]
+       39 GETTABLEKS                       R12 R0 K13 ["Plugin"]
+       41 GETTABLEKS                       R12 R12 K16 ["Flags"]
+       43 GETTABLEKS                       R12 R12 K17 ["getFFlagCollisionGroupsEditorMigrateStyledDialog"]
+       45 CALL                             R11 1 1
+       46 GETIMPORT                        R12 K4 [require]
+       48 GETTABLEKS                       R13 R0 K18 ["Resources"]
+       50 GETTABLEKS                       R13 R13 K19 ["MakeTheme"]
+       52 CALL                             R12 1 1
+       53 GETTABLEKS                       R13 R0 K18 ["Resources"]
+       55 GETTABLEKS                       R13 R13 K20 ["SourceStrings"]
+       57 GETTABLEKS                       R14 R0 K18 ["Resources"]
+       59 GETTABLEKS                       R14 R14 K21 ["LocalizedStrings"]
+       61 GETTABLEKS                       R15 R0 K13 ["Plugin"]
+       63 GETTABLEKS                       R15 R15 K22 ["Components"]
+       65 GETIMPORT                        R16 K4 [require]
+       67 GETTABLEKS                       R17 R15 K23 ["Gui"]
+       69 CALL                             R16 1 1
+       70 GETIMPORT                        R17 K4 [require]
+       72 GETTABLEKS                       R18 R15 K24 ["CannotConfigureSelectionDialog"]
+       74 CALL                             R17 1 1
+       75 GETTABLEKS                       R18 R1 K25 ["PureComponent"]
+       77 LOADK                            R20 K26 ["MainPlugin"]
+       78 NAMECALL                         R18 R18 K27 ["extend"]
+       80 CALL                             R18 2 1
+       81 DUPCLOSURE                       R19 K28 [PROTO_15]
        82 CAPTURE                          VAL R7
-       83 CAPTURE                          VAL R8
-       84 CAPTURE                          VAL R9
-       85 CAPTURE                          VAL R10
-       86 CAPTURE                          VAL R1
-       87 CAPTURE                          VAL R6
-       88 CAPTURE                          VAL R4
-       89 CAPTURE                          VAL R14
-       90 CAPTURE                          VAL R15
-       91 SETTABLEKS                       R17 R16 K30 ["render"]
-       93 DUPCLOSURE                       R17 K31 [PROTO_19]
-       94 SETTABLEKS                       R17 R16 K32 ["willUnmount"]
-       96 RETURN                           R16 1
+       83 CAPTURE                          VAL R13
+       84 CAPTURE                          VAL R14
+       85 CAPTURE                          VAL R11
+       86 CAPTURE                          VAL R10
+       87 SETTABLEKS                       R19 R18 K29 ["init"]
+       89 DUPCLOSURE                       R19 K30 [PROTO_16]
+       90 CAPTURE                          VAL R1
+       91 CAPTURE                          VAL R5
+       92 SETTABLEKS                       R19 R18 K31 ["renderButtons"]
+       94 DUPCLOSURE                       R19 K32 [PROTO_18]
+       95 CAPTURE                          VAL R7
+       96 CAPTURE                          VAL R8
+       97 CAPTURE                          VAL R9
+       98 CAPTURE                          VAL R12
+       99 CAPTURE                          VAL R1
+      100 CAPTURE                          VAL R6
+      101 CAPTURE                          VAL R4
+      102 CAPTURE                          VAL R16
+      103 CAPTURE                          VAL R17
+      104 SETTABLEKS                       R19 R18 K33 ["render"]
+      106 DUPCLOSURE                       R19 K34 [PROTO_19]
+      107 SETTABLEKS                       R19 R18 K35 ["willUnmount"]
+      109 RETURN                           R18 1

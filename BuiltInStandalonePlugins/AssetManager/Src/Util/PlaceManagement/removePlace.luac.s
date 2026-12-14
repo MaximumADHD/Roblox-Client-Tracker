@@ -60,32 +60,32 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
-       20 CALL                             R2 1 1
-       21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K8 ["Src"]
-       25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["PlaceManagement"]
-       29 GETTABLEKS                       R4 R4 K12 ["PlaceManagementTypes"]
+       18 GETTABLEKS                       R3 R3 K9 ["Util"]
+       20 GETTABLEKS                       R3 R3 K10 ["PlaceManagement"]
+       22 GETTABLEKS                       R3 R3 K11 ["PlaceManagementTypes"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K8 ["Src"]
+       29 GETTABLEKS                       R4 R4 K12 ["Types"]
        31 CALL                             R3 1 1
        32 GETIMPORT                        R4 K5 [require]
        34 GETTABLEKS                       R5 R0 K8 ["Src"]
-       36 GETTABLEKS                       R5 R5 K10 ["Util"]
+       36 GETTABLEKS                       R5 R5 K9 ["Util"]
        38 GETTABLEKS                       R5 R5 K13 ["constructItemPath"]
        40 CALL                             R4 1 1
        41 GETIMPORT                        R5 K5 [require]
        43 GETTABLEKS                       R6 R0 K8 ["Src"]
-       45 GETTABLEKS                       R6 R6 K10 ["Util"]
-       47 GETTABLEKS                       R6 R6 K14 ["logIfDebug"]
+       45 GETTABLEKS                       R6 R6 K14 ["Flags"]
+       47 GETTABLEKS                       R6 R6 K15 ["getFFlagAmrUseAssetManagementNetworking"]
        49 CALL                             R5 1 1
        50 GETIMPORT                        R6 K5 [require]
        52 GETTABLEKS                       R7 R0 K8 ["Src"]
-       54 GETTABLEKS                       R7 R7 K15 ["Flags"]
-       56 GETTABLEKS                       R7 R7 K16 ["getFFlagAmrUseAssetManagementNetworking"]
+       54 GETTABLEKS                       R7 R7 K9 ["Util"]
+       56 GETTABLEKS                       R7 R7 K16 ["logIfDebug"]
        58 CALL                             R6 1 1
        59 DUPCLOSURE                       R7 K17 [PROTO_2]
-       60 CAPTURE                          VAL R6
+       60 CAPTURE                          VAL R5
        61 CAPTURE                          VAL R1
        62 CAPTURE                          VAL R4
-       63 CAPTURE                          VAL R5
+       63 CAPTURE                          VAL R6
        64 RETURN                           R7 1

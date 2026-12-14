@@ -1,26 +1,24 @@
 PROTO_0:
         0 GETUPVAL                         R0 0
-        1 JUMPIFNOT                        R0 ; [+23]
-        2 GETUPVAL                         R0 1
-        3 GETTABLEKS                       R0 R0 K0 ["current"]
-        5 GETUPVAL                         R1 2
-        6 GETTABLEKS                       R1 R1 K1 ["step"]
-        8 JUMPIFEQ                         R0 R1 ; [+16]
-       10 GETUPVAL                         R0 2
-       11 GETTABLEKS                       R0 R0 K1 ["step"]
-       13 GETUPVAL                         R1 3
-       14 GETTABLEKS                       R1 R1 K2 ["Steps"]
-       16 GETTABLEKS                       R1 R1 K3 ["Prompt"]
-       18 JUMPIFNOTEQ                      R0 R1 ; [+6]
-       20 GETUPVAL                         R0 4
-       21 GETUPVAL                         R1 2
-       22 GETTABLEKS                       R1 R1 K4 ["prompt"]
-       24 CALL                             R0 1 0
-       25 GETUPVAL                         R0 1
-       26 GETUPVAL                         R1 2
-       27 GETTABLEKS                       R1 R1 K1 ["step"]
-       29 SETTABLEKS                       R1 R0 K0 ["current"]
-       31 RETURN                           R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["current"]
+        3 GETUPVAL                         R1 1
+        4 GETTABLEKS                       R1 R1 K1 ["step"]
+        6 JUMPIFEQ                         R0 R1 ; [+16]
+        8 GETUPVAL                         R0 1
+        9 GETTABLEKS                       R0 R0 K1 ["step"]
+       11 GETUPVAL                         R1 2
+       12 GETTABLEKS                       R1 R1 K2 ["Steps"]
+       14 GETTABLEKS                       R1 R1 K3 ["Prompt"]
+       16 JUMPIFNOTEQ                      R0 R1 ; [+6]
+       18 GETUPVAL                         R0 3
+       19 GETUPVAL                         R1 1
+       20 GETTABLEKS                       R1 R1 K4 ["prompt"]
+       22 CALL                             R0 1 0
+       23 GETUPVAL                         R0 0
+       24 GETUPVAL                         R1 1
+       25 GETTABLEKS                       R1 R1 K1 ["step"]
+       27 SETTABLEKS                       R1 R0 K0 ["current"]
+       29 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R1 0
@@ -51,538 +49,334 @@ PROTO_4:
         0 RETURN                           R0 0
 
 PROTO_5:
-        0 GETUPVAL                         R1 0
-        1 LOADK                            R3 K0 ["GenerateLayout"]
-        2 MOVE                             R4 R0
-        3 NAMECALL                         R1 R1 K1 ["getText"]
-        5 CALL                             R1 3 -1
-        6 RETURN                           R1 -1
-
-PROTO_6:
-        0 FASTCALL1                        TOSTRING R0 ; [+3]
-        1 MOVE                             R2 R0
-        2 GETIMPORT                        R1 K1 [tostring]
-        4 CALL                             R1 1 1
-        5 JUMPIFNOTEQKS                    R1 K2 ["modelsProcedural"] ; [+7]
-        7 GETUPVAL                         R2 0
-        8 GETTABLEKS                       R2 R2 K3 ["setUseMeshGen"]
-       10 LOADB                            R3 0
-       11 CALL                             R2 1 0
-       12 RETURN                           R0 0
-       13 JUMPIFNOTEQKS                    R1 K4 ["modelsProceduralAndMeshes"] ; [+7]
-       15 GETUPVAL                         R2 0
-       16 GETTABLEKS                       R2 R2 K3 ["setUseMeshGen"]
-       18 LOADB                            R3 1
-       19 CALL                             R2 1 0
-       20 RETURN                           R0 0
-       21 JUMPIFNOTEQKS                    R1 K5 ["clearPrompt"] ; [+10]
-       23 GETUPVAL                         R2 1
-       24 LOADK                            R3 K6 [""]
-       25 CALL                             R2 1 0
-       26 GETUPVAL                         R2 0
-       27 GETTABLEKS                       R2 R2 K7 ["setPrompt"]
-       29 LOADK                            R3 K6 [""]
-       30 CALL                             R2 1 0
-       31 RETURN                           R0 0
-       32 JUMPIFNOTEQKS                    R1 K8 ["reset"] ; [+24]
-       34 GETUPVAL                         R2 1
-       35 LOADK                            R3 K6 [""]
-       36 CALL                             R2 1 0
-       37 GETUPVAL                         R2 0
-       38 GETTABLEKS                       R2 R2 K7 ["setPrompt"]
-       40 LOADK                            R3 K6 [""]
-       41 CALL                             R2 1 0
-       42 GETUPVAL                         R2 0
-       43 GETTABLEKS                       R2 R2 K3 ["setUseMeshGen"]
-       45 LOADB                            R3 1
-       46 CALL                             R2 1 0
-       47 GETUPVAL                         R2 0
-       48 GETTABLEKS                       R2 R2 K9 ["setQuality"]
-       50 GETUPVAL                         R3 2
-       51 GETTABLEKS                       R3 R3 K10 ["Constants"]
-       53 GETTABLEKS                       R3 R3 K11 ["DEFAULT_SCENE_QUALITY"]
-       55 CALL                             R2 1 0
-       56 RETURN                           R0 0
-       57 LOADN                            R4 1
-       58 LOADN                            R5 8
-       59 FASTCALL3                        STRING_SUB R1 R4 R5
-       61 MOVE                             R3 R1
-       62 GETIMPORT                        R2 K14 [string.sub]
-       64 CALL                             R2 3 1
-       65 JUMPIFNOTEQKS                    R2 K15 ["quality:"] ; [+12]
-       67 GETUPVAL                         R2 0
-       68 GETTABLEKS                       R2 R2 K9 ["setQuality"]
-       70 FASTCALL2K                       STRING_SUB R1 K16 ; [+5]
-       72 MOVE                             R4 R1
-       73 LOADK                            R5 K16 [9]
-       74 GETIMPORT                        R3 K14 [string.sub]
-       76 CALL                             R3 2 1
-       77 CALL                             R2 1 0
-       78 RETURN                           R0 0
-
-PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["viewModel"]
         2 GETUPVAL                         R2 0
-        3 GETTABLEKS                       R2 R2 K1 ["getFFlagGen3dSceneGenSettings"]
-        5 CALL                             R2 0 1
-        6 GETUPVAL                         R3 1
-        7 GETTABLEKS                       R3 R3 K2 ["useContext"]
-        9 GETUPVAL                         R4 2
-       10 GETTABLEKS                       R4 R4 K3 ["Context"]
-       12 CALL                             R3 1 1
-       13 GETUPVAL                         R4 1
-       14 GETTABLEKS                       R4 R4 K4 ["useState"]
-       16 GETTABLEKS                       R5 R1 K5 ["prompt"]
-       18 CALL                             R4 1 2
-       19 GETUPVAL                         R6 1
-       20 GETTABLEKS                       R6 R6 K6 ["useRef"]
-       22 GETTABLEKS                       R7 R1 K7 ["step"]
-       24 CALL                             R6 1 1
-       25 GETUPVAL                         R7 1
-       26 GETTABLEKS                       R7 R7 K8 ["useEffect"]
-       28 NEWCLOSURE                       R8 P0
-       29 CAPTURE                          VAL R2
-       30 CAPTURE                          VAL R6
-       31 CAPTURE                          VAL R1
-       32 CAPTURE                          UPVAL U3
-       33 CAPTURE                          VAL R5
-       34 NEWTABLE                         R9 0 3
-       36 MOVE                             R10 R2
-       37 GETTABLEKS                       R11 R1 K7 ["step"]
-       39 GETTABLEKS                       R12 R1 K5 ["prompt"]
-       41 SETLIST                          R9 R10 3 [1]
-       43 CALL                             R7 2 0
-       44 GETUPVAL                         R7 4
-       45 GETTABLEKS                       R7 R7 K9 ["createNextOrder"]
-       47 CALL                             R7 0 1
-       48 NEWCLOSURE                       R8 P1
-       49 CAPTURE                          VAL R5
-       50 CAPTURE                          VAL R1
-       51 NEWCLOSURE                       R9 P2
-       52 CAPTURE                          VAL R3
-       53 GETTABLEKS                       R11 R1 K10 ["imageIds"]
-       55 LENGTH                           R10 R11
-       56 LOADB                            R11 0
-       57 GETUPVAL                         R12 3
-       58 GETTABLEKS                       R12 R12 K11 ["MAX_IMAGES"]
-       60 JUMPIFNOTLT                      R10 R12 ; [+4]
-       62 GETTABLEKS                       R12 R1 K12 ["imageLoading"]
-       64 NOT                              R11 R12
-       65 GETTABLEKS                       R13 R1 K13 ["activeRunCount"]
-       67 GETTABLEKS                       R14 R1 K14 ["maxRuns"]
-       69 JUMPIFLE                         R14 R13 ; [+2]
-       71 LOADB                            R12 0 +1
-       72 LOADB                            R12 1
-       73 GETTABLEKS                       R13 R1 K12 ["imageLoading"]
-       75 JUMPIF                           R13 ; [+9]
-       76 MOVE                             R13 R12
-       77 JUMPIF                           R13 ; [+7]
-       78 LOADB                            R13 0
-       79 JUMPIFNOTEQKS                    R4 K15 [""] ; [+5]
-       81 JUMPIFEQKN                       R10 K16 [0] ; [+2]
-       83 LOADB                            R13 0 +1
-       84 LOADB                            R13 1
-       85 LOADNIL                          R14
-       86 NEWTABLE                         R15 1 0
-       88 GETTABLEKS                       R16 R1 K10 ["imageIds"]
-       90 LOADNIL                          R17
-       91 LOADNIL                          R18
-       92 FORGPREP                         R16
-       93 LOADK                            R21 K17 ["Image%*"]
-       94 MOVE                             R23 R19
-       95 NAMECALL                         R21 R21 K18 ["format"]
-       97 CALL                             R21 2 1
-       98 GETUPVAL                         R22 1
-       99 GETTABLEKS                       R22 R22 K19 ["createElement"]
-      101 GETUPVAL                         R23 5
-      102 DUPTABLE                         R24 K25 [{"imageId", "onRemove", "size", "testId", "LayoutOrder"}]
-      103 SETTABLEKS                       R20 R24 K20 ["imageId"]
-      105 NEWCLOSURE                       R25 P3
-      106 CAPTURE                          VAL R1
-      107 CAPTURE                          VAL R19
-      108 SETTABLEKS                       R25 R24 K21 ["onRemove"]
-      110 GETUPVAL                         R25 6
-      111 SETTABLEKS                       R25 R24 K22 ["size"]
-      113 LOADK                            R25 K26 ["SceneGenImage%*"]
-      114 MOVE                             R27 R19
-      115 NAMECALL                         R25 R25 K18 ["format"]
-      117 CALL                             R25 2 1
-      118 SETTABLEKS                       R25 R24 K23 ["testId"]
-      120 SETTABLEKS                       R19 R24 K24 ["LayoutOrder"]
-      122 CALL                             R22 2 1
-      123 SETTABLE                         R22 R15 R21
-      124 FORGLOOP                         R16 2 ; [-32]
-      126 GETTABLEKS                       R16 R1 K12 ["imageLoading"]
-      128 JUMPIFNOT                        R16 ; [+17]
-      129 GETUPVAL                         R16 1
-      130 GETTABLEKS                       R16 R16 K19 ["createElement"]
-      132 GETUPVAL                         R17 5
-      133 DUPTABLE                         R18 K30 [{["isLoading"] = True, ["onRemove"], ["size"], ["testId"] = "SceneGenImageLoading", ["LayoutOrder"]}]
-      134 DUPCLOSURE                       R19 K31 [PROTO_4]
-      135 SETTABLEKS                       R19 R18 K21 ["onRemove"]
-      137 GETUPVAL                         R19 6
-      138 SETTABLEKS                       R19 R18 K22 ["size"]
-      140 ADDK                             R19 R10 K32 [1]
-      141 SETTABLEKS                       R19 R18 K24 ["LayoutOrder"]
-      143 CALL                             R16 2 1
-      144 SETTABLEKS                       R16 R15 K33 ["Loading"]
-      146 GETTABLEKS                       R16 R1 K34 ["imageError"]
-      148 NEWCLOSURE                       R17 P5
-      149 CAPTURE                          VAL R3
-      150 NEWTABLE                         R18 0 1
-      152 DUPTABLE                         R19 K39 [{["id"] = "models", ["text"], ["items"]}]
-      153 LOADK                            R22 K40 ["GenerateLayout"]
-      154 LOADK                            R23 K41 ["Models"]
-      155 NAMECALL                         R20 R3 K42 ["getText"]
-      157 CALL                             R20 3 1
-      158 SETTABLEKS                       R20 R19 K37 ["text"]
-      160 NEWTABLE                         R20 0 2
-      162 DUPTABLE                         R21 K45 [{["id"] = "modelsProcedural", ["text"], ["isChecked"]}]
-      163 LOADK                            R24 K40 ["GenerateLayout"]
-      164 LOADK                            R25 K46 ["ProcModels"]
-      165 NAMECALL                         R22 R3 K42 ["getText"]
-      167 CALL                             R22 3 1
-      168 SETTABLEKS                       R22 R21 K37 ["text"]
-      170 GETTABLEKS                       R23 R1 K47 ["useMeshGen"]
-      172 NOT                              R22 R23
-      173 SETTABLEKS                       R22 R21 K44 ["isChecked"]
-      175 DUPTABLE                         R22 K49 [{["id"] = "modelsProceduralAndMeshes", ["text"], ["isChecked"]}]
-      176 LOADK                            R25 K40 ["GenerateLayout"]
-      177 LOADK                            R26 K50 ["ProcModelsAndMeshes"]
-      178 NAMECALL                         R23 R3 K42 ["getText"]
-      180 CALL                             R23 3 1
-      181 SETTABLEKS                       R23 R22 K37 ["text"]
-      183 GETTABLEKS                       R23 R1 K47 ["useMeshGen"]
-      185 SETTABLEKS                       R23 R22 K44 ["isChecked"]
-      187 SETLIST                          R20 R21 2 [1]
-      189 SETTABLEKS                       R20 R19 K38 ["items"]
-      191 SETLIST                          R18 R19 1 [1]
-      193 GETUPVAL                         R19 0
-      194 GETTABLEKS                       R19 R19 K51 ["getFFlagAssistantGenerateSceneQuality"]
-      196 CALL                             R19 0 1
-      197 JUMPIFNOT                        R19 ; [+57]
-      198 NEWTABLE                         R19 0 0
-      200 GETUPVAL                         R20 7
-      201 LOADNIL                          R21
-      202 LOADNIL                          R22
-      203 FORGPREP                         R20
-      204 DUPTABLE                         R27 K52 [{"id", "text", "isChecked"}]
-      205 LOADK                            R29 K53 ["quality:"]
-      206 GETTABLEKS                       R30 R24 K35 ["id"]
-      208 CONCAT                           R28 R29 R30
-      209 SETTABLEKS                       R28 R27 K35 ["id"]
-      211 GETTABLEKS                       R29 R24 K54 ["key"]
-      213 LOADK                            R32 K40 ["GenerateLayout"]
-      214 MOVE                             R33 R29
-      215 NAMECALL                         R30 R3 K42 ["getText"]
-      217 CALL                             R30 3 1
-      218 MOVE                             R28 R30
-      219 SETTABLEKS                       R28 R27 K37 ["text"]
-      221 GETTABLEKS                       R29 R1 K55 ["quality"]
-      223 GETTABLEKS                       R30 R24 K35 ["id"]
-      225 JUMPIFEQ                         R29 R30 ; [+2]
-      227 LOADB                            R28 0 +1
-      228 LOADB                            R28 1
-      229 SETTABLEKS                       R28 R27 K44 ["isChecked"]
-      231 FASTCALL2                        TABLE_INSERT R19 R27 ; [+4]
-      233 MOVE                             R26 R19
-      234 GETIMPORT                        R25 K58 [table.insert]
-      236 CALL                             R25 2 0
-      237 FORGLOOP                         R20 2 ; [-34]
-      239 DUPTABLE                         R22 K59 [{["id"] = "quality", ["text"], ["items"]}]
-      240 LOADK                            R25 K40 ["GenerateLayout"]
-      241 LOADK                            R26 K60 ["Quality"]
-      242 NAMECALL                         R23 R3 K42 ["getText"]
-      244 CALL                             R23 3 1
-      245 SETTABLEKS                       R23 R22 K37 ["text"]
-      247 SETTABLEKS                       R19 R22 K38 ["items"]
-      249 FASTCALL2                        TABLE_INSERT R18 R22 ; [+4]
-      251 MOVE                             R21 R18
-      252 GETIMPORT                        R20 K58 [table.insert]
-      254 CALL                             R20 2 0
-      255 DUPTABLE                         R21 K63 [{["id"] = "clearPrompt", ["text"], ["isDisabled"]}]
-      256 GETUPVAL                         R22 8
-      257 MOVE                             R23 R3
-      258 LOADK                            R24 K64 ["TextureGen"]
-      259 LOADK                            R25 K65 ["MoreClearPrompt"]
-      260 LOADK                            R26 K66 ["Clear prompt"]
-      261 CALL                             R22 4 1
-      262 SETTABLEKS                       R22 R21 K37 ["text"]
-      264 JUMPIFEQKS                       R4 K15 [""] ; [+2]
-      266 LOADB                            R22 0 +1
-      267 LOADB                            R22 1
-      268 SETTABLEKS                       R22 R21 K62 ["isDisabled"]
-      270 FASTCALL2                        TABLE_INSERT R18 R21 ; [+4]
-      272 MOVE                             R20 R18
-      273 GETIMPORT                        R19 K58 [table.insert]
-      275 CALL                             R19 2 0
-      276 DUPTABLE                         R21 K68 [{["id"] = "reset", ["text"]}]
-      277 GETUPVAL                         R22 8
-      278 MOVE                             R23 R3
-      279 LOADK                            R24 K64 ["TextureGen"]
-      280 LOADK                            R25 K69 ["MoreResetOptions"]
-      281 LOADK                            R26 K70 ["Reset options"]
-      282 CALL                             R22 4 1
-      283 SETTABLEKS                       R22 R21 K37 ["text"]
-      285 FASTCALL2                        TABLE_INSERT R18 R21 ; [+4]
-      287 MOVE                             R20 R18
-      288 GETIMPORT                        R19 K58 [table.insert]
-      290 CALL                             R19 2 0
-      291 NEWCLOSURE                       R19 P6
-      292 CAPTURE                          VAL R1
-      293 CAPTURE                          VAL R5
-      294 CAPTURE                          UPVAL U9
-      295 GETUPVAL                         R20 1
-      296 GETTABLEKS                       R20 R20 K19 ["createElement"]
-      298 GETUPVAL                         R21 10
-      299 GETTABLEKS                       R21 R21 K71 ["View"]
-      301 DUPTABLE                         R22 K74 [{["tag"] = "col gap-small size-full-0 auto-y", ["LayoutOrder"]}]
-      302 MOVE                             R23 R7
-      303 CALL                             R23 0 1
-      304 SETTABLEKS                       R23 R22 K24 ["LayoutOrder"]
-      306 DUPTABLE                         R23 K79 [{"Prompt", "Images", "Error", "Actions"}]
-      307 GETUPVAL                         R24 1
-      308 GETTABLEKS                       R24 R24 K19 ["createElement"]
-      310 GETUPVAL                         R25 10
-      311 GETTABLEKS                       R25 R25 K80 ["TextArea"]
-      313 DUPTABLE                         R26 K89 [{["LayoutOrder"], ["label"] = "", ["text"], ["placeholder"], ["onChanged"], ["numLines"] = 3, ["size"], ["variant"], ["width"], ["testId"] = "SceneGenPrompt"}]
-      314 MOVE                             R27 R7
-      315 CALL                             R27 0 1
-      316 SETTABLEKS                       R27 R26 K24 ["LayoutOrder"]
-      318 SETTABLEKS                       R4 R26 K37 ["text"]
-      320 LOADK                            R29 K90 ["SceneGen"]
-      321 LOADK                            R30 K91 ["InputPrompt"]
-      322 NAMECALL                         R27 R3 K42 ["getText"]
-      324 CALL                             R27 3 1
-      325 SETTABLEKS                       R27 R26 K82 ["placeholder"]
-      327 SETTABLEKS                       R8 R26 K83 ["onChanged"]
-      329 GETUPVAL                         R27 10
-      330 GETTABLEKS                       R27 R27 K92 ["Enums"]
-      332 GETTABLEKS                       R27 R27 K93 ["InputSize"]
-      334 GETTABLEKS                       R27 R27 K94 ["XSmall"]
-      336 SETTABLEKS                       R27 R26 K22 ["size"]
-      338 GETUPVAL                         R27 10
-      339 GETTABLEKS                       R27 R27 K92 ["Enums"]
-      341 GETTABLEKS                       R27 R27 K95 ["InputVariant"]
-      343 GETTABLEKS                       R27 R27 K96 ["Utility"]
-      345 SETTABLEKS                       R27 R26 K86 ["variant"]
-      347 GETIMPORT                        R27 K99 [UDim.new]
-      349 LOADN                            R28 1
-      350 LOADN                            R29 -32
-      351 CALL                             R27 2 1
-      352 SETTABLEKS                       R27 R26 K87 ["width"]
-      354 CALL                             R24 2 1
-      355 SETTABLEKS                       R24 R23 K75 ["Prompt"]
-      357 LOADN                            R25 0
-      358 JUMPIFLT                         R25 R10 ; [+4]
-      360 GETTABLEKS                       R25 R1 K12 ["imageLoading"]
-      362 JUMPIFNOT                        R25 ; [+14]
-      363 GETUPVAL                         R24 1
-      364 GETTABLEKS                       R24 R24 K19 ["createElement"]
-      366 GETUPVAL                         R25 10
-      367 GETTABLEKS                       R25 R25 K71 ["View"]
-      369 DUPTABLE                         R26 K101 [{["LayoutOrder"], ["tag"] = "row gap-xsmall size-full-0 auto-y"}]
-      370 MOVE                             R27 R7
-      371 CALL                             R27 0 1
-      372 SETTABLEKS                       R27 R26 K24 ["LayoutOrder"]
-      374 MOVE                             R27 R15
-      375 CALL                             R24 3 1
-      376 JUMP                             ; [+1]
-      377 LOADNIL                          R24
-      378 SETTABLEKS                       R24 R23 K76 ["Images"]
-      380 JUMPIFNOT                        R16 ; [+15]
-      381 GETUPVAL                         R24 1
-      382 GETTABLEKS                       R24 R24 K19 ["createElement"]
-      384 GETUPVAL                         R25 10
-      385 GETTABLEKS                       R25 R25 K102 ["Text"]
-      387 DUPTABLE                         R26 K105 [{["LayoutOrder"], ["Text"], ["tag"] = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-alert", ["testId"] = "SceneGenError"}]
-      388 MOVE                             R27 R7
-      389 CALL                             R27 0 1
-      390 SETTABLEKS                       R27 R26 K24 ["LayoutOrder"]
-      392 SETTABLEKS                       R16 R26 K102 ["Text"]
-      394 CALL                             R24 2 1
-      395 JUMP                             ; [+1]
-      396 LOADNIL                          R24
-      397 SETTABLEKS                       R24 R23 K77 ["Error"]
-      399 GETUPVAL                         R24 1
-      400 GETTABLEKS                       R24 R24 K19 ["createElement"]
-      402 GETUPVAL                         R25 10
-      403 GETTABLEKS                       R25 R25 K71 ["View"]
-      405 DUPTABLE                         R26 K107 [{["LayoutOrder"], ["tag"] = "row align-y-center gap-small size-full-0 auto-y"}]
-      406 MOVE                             R27 R7
-      407 CALL                             R27 0 1
-      408 SETTABLEKS                       R27 R26 K24 ["LayoutOrder"]
-      410 DUPTABLE                         R27 K112 [{"Add", "Spacer", "More", "Generate"}]
-      411 GETUPVAL                         R28 1
-      412 GETTABLEKS                       R28 R28 K19 ["createElement"]
-      414 GETUPVAL                         R29 10
-      415 GETTABLEKS                       R29 R29 K113 ["IconButton"]
-      417 DUPTABLE                         R30 K117 [{["LayoutOrder"] = 1, ["icon"], ["onActivated"], ["isDisabled"], ["size"], ["variant"], ["testId"] = "SceneGenAddImage"}]
-      418 DUPTABLE                         R31 K119 [{"name"}]
-      419 GETUPVAL                         R32 10
-      420 GETTABLEKS                       R32 R32 K92 ["Enums"]
-      422 GETTABLEKS                       R32 R32 K120 ["IconName"]
-      424 GETTABLEKS                       R32 R32 K121 ["PlusLarge"]
-      426 SETTABLEKS                       R32 R31 K118 ["name"]
-      428 SETTABLEKS                       R31 R30 K114 ["icon"]
-      430 GETTABLEKS                       R31 R1 K122 ["pickImage"]
-      432 SETTABLEKS                       R31 R30 K115 ["onActivated"]
-      434 NOT                              R31 R11
-      435 SETTABLEKS                       R31 R30 K62 ["isDisabled"]
-      437 GETUPVAL                         R31 10
-      438 GETTABLEKS                       R31 R31 K92 ["Enums"]
-      440 GETTABLEKS                       R31 R31 K93 ["InputSize"]
-      442 GETTABLEKS                       R31 R31 K123 ["Small"]
-      444 SETTABLEKS                       R31 R30 K22 ["size"]
-      446 GETUPVAL                         R31 10
-      447 GETTABLEKS                       R31 R31 K92 ["Enums"]
-      449 GETTABLEKS                       R31 R31 K124 ["ButtonVariant"]
-      451 GETTABLEKS                       R31 R31 K96 ["Utility"]
-      453 SETTABLEKS                       R31 R30 K86 ["variant"]
-      455 CALL                             R28 2 1
-      456 SETTABLEKS                       R28 R27 K108 ["Add"]
-      458 GETUPVAL                         R28 1
-      459 GETTABLEKS                       R28 R28 K19 ["createElement"]
-      461 GETUPVAL                         R29 10
-      462 GETTABLEKS                       R29 R29 K71 ["View"]
-      464 DUPTABLE                         R30 K127 [{["LayoutOrder"] = 2, ["tag"] = "fill"}]
-      465 CALL                             R28 2 1
-      466 SETTABLEKS                       R28 R27 K109 ["Spacer"]
-      468 JUMPIF                           R2 ; [+11]
-      469 GETUPVAL                         R28 1
-      470 GETTABLEKS                       R28 R28 K19 ["createElement"]
-      472 GETUPVAL                         R29 11
-      473 DUPTABLE                         R30 K129 [{["LayoutOrder"] = 3, ["items"], ["onActivated"], ["testId"] = "SceneGenMore"}]
-      474 SETTABLEKS                       R18 R30 K38 ["items"]
-      476 SETTABLEKS                       R19 R30 K115 ["onActivated"]
-      478 CALL                             R28 2 1
-      479 JUMP                             ; [+1]
-      480 LOADNIL                          R28
-      481 SETTABLEKS                       R28 R27 K110 ["More"]
-      483 GETUPVAL                         R28 1
-      484 GETTABLEKS                       R28 R28 K19 ["createElement"]
-      486 GETUPVAL                         R29 10
-      487 GETTABLEKS                       R29 R29 K130 ["Button"]
-      489 DUPTABLE                         R30 K132 [{["LayoutOrder"] = 4, ["text"], ["onActivated"], ["isDisabled"], ["variant"], ["size"], ["testId"]}]
-      490 JUMPIFNOT                        R2 ; [+7]
-      491 GETUPVAL                         R31 8
-      492 MOVE                             R32 R3
-      493 LOADK                            R33 K90 ["SceneGen"]
-      494 LOADK                            R34 K133 ["Next"]
-      495 LOADK                            R35 K133 ["Next"]
-      496 CALL                             R31 4 1
-      497 JUMP                             ; [+5]
-      498 LOADK                            R33 K90 ["SceneGen"]
-      499 LOADK                            R34 K111 ["Generate"]
-      500 NAMECALL                         R31 R3 K42 ["getText"]
-      502 CALL                             R31 3 1
-      503 SETTABLEKS                       R31 R30 K37 ["text"]
-      505 JUMPIFNOT                        R2 ; [+3]
-      506 GETTABLEKS                       R31 R1 K134 ["next"]
-      508 JUMP                             ; [+2]
-      509 GETTABLEKS                       R31 R1 K135 ["generate"]
-      511 SETTABLEKS                       R31 R30 K115 ["onActivated"]
-      513 SETTABLEKS                       R13 R30 K62 ["isDisabled"]
-      515 GETUPVAL                         R31 10
-      516 GETTABLEKS                       R31 R31 K92 ["Enums"]
-      518 GETTABLEKS                       R31 R31 K124 ["ButtonVariant"]
-      520 GETTABLEKS                       R31 R31 K136 ["Emphasis"]
-      522 SETTABLEKS                       R31 R30 K86 ["variant"]
-      524 GETUPVAL                         R31 10
-      525 GETTABLEKS                       R31 R31 K92 ["Enums"]
-      527 GETTABLEKS                       R31 R31 K93 ["InputSize"]
-      529 GETTABLEKS                       R31 R31 K94 ["XSmall"]
-      531 SETTABLEKS                       R31 R30 K22 ["size"]
-      533 JUMPIFNOT                        R2 ; [+2]
-      534 LOADK                            R31 K137 ["SceneGenNext"]
-      535 JUMP                             ; [+1]
-      536 LOADK                            R31 K138 ["SceneGenGenerate"]
-      537 SETTABLEKS                       R31 R30 K23 ["testId"]
-      539 CALL                             R28 2 1
-      540 SETTABLEKS                       R28 R27 K111 ["Generate"]
-      542 CALL                             R24 3 1
-      543 SETTABLEKS                       R24 R23 K78 ["Actions"]
-      545 CALL                             R20 3 1
-      546 MOVE                             R14 R20
-      547 JUMPIFNOT                        R2 ; [+18]
-      548 GETTABLEKS                       R15 R1 K7 ["step"]
-      550 GETUPVAL                         R16 3
-      551 GETTABLEKS                       R16 R16 K139 ["Steps"]
-      553 GETTABLEKS                       R16 R16 K140 ["Settings"]
-      555 JUMPIFNOTEQ                      R15 R16 ; [+10]
-      557 GETUPVAL                         R15 1
-      558 GETTABLEKS                       R15 R15 K19 ["createElement"]
-      560 GETUPVAL                         R16 12
-      561 DUPTABLE                         R17 K141 [{"viewModel"}]
-      562 SETTABLEKS                       R1 R17 K0 ["viewModel"]
-      564 CALL                             R15 2 1
-      565 MOVE                             R14 R15
-      566 GETUPVAL                         R15 1
-      567 GETTABLEKS                       R15 R15 K19 ["createElement"]
-      569 GETUPVAL                         R16 10
-      570 GETTABLEKS                       R16 R16 K71 ["View"]
-      572 DUPTABLE                         R17 K143 [{["tag"] = "size-full-0 auto-y"}]
-      573 DUPTABLE                         R18 K146 [{"Card", "Close"}]
-      574 GETUPVAL                         R19 1
-      575 GETTABLEKS                       R19 R19 K19 ["createElement"]
-      577 GETUPVAL                         R20 10
-      578 GETTABLEKS                       R20 R20 K71 ["View"]
-      580 DUPTABLE                         R21 K148 [{["tag"] = "col align-y-top gap-medium size-full-0 auto-y padding-medium stroke-standard stroke-emphasis radius-large bg-surface-100"}]
-      581 DUPTABLE                         R22 K150 [{"Body"}]
-      582 SETTABLEKS                       R14 R22 K149 ["Body"]
-      584 CALL                             R19 3 1
-      585 SETTABLEKS                       R19 R18 K144 ["Card"]
-      587 JUMPIFNOT                        R2 ; [+9]
-      588 GETTABLEKS                       R20 R1 K7 ["step"]
-      590 GETUPVAL                         R21 3
-      591 GETTABLEKS                       R21 R21 K139 ["Steps"]
-      593 GETTABLEKS                       R21 R21 K140 ["Settings"]
-      595 JUMPIFEQ                         R20 R21 ; [+64]
-      597 GETUPVAL                         R19 1
-      598 GETTABLEKS                       R19 R19 K19 ["createElement"]
-      600 GETUPVAL                         R20 10
-      601 GETTABLEKS                       R20 R20 K71 ["View"]
-      603 DUPTABLE                         R21 K154 [{["tag"] = "anchor-top-right auto-xy", ["Position"], ["ZIndex"] = 2}]
-      604 GETIMPORT                        R22 K156 [UDim2.new]
-      606 LOADN                            R23 1
-      607 LOADN                            R24 -8
-      608 LOADN                            R25 0
-      609 LOADN                            R26 8
-      610 CALL                             R22 4 1
-      611 SETTABLEKS                       R22 R21 K152 ["Position"]
-      613 DUPTABLE                         R22 K157 [{"Button"}]
-      614 GETUPVAL                         R23 1
-      615 GETTABLEKS                       R23 R23 K19 ["createElement"]
-      617 GETUPVAL                         R24 10
-      618 GETTABLEKS                       R24 R24 K113 ["IconButton"]
-      620 DUPTABLE                         R25 K160 [{["icon"], ["onActivated"], ["size"], ["variant"], ["isCircular"] = True, ["testId"] = "SceneGenPanelClose"}]
-      621 DUPTABLE                         R26 K119 [{"name"}]
-      622 GETUPVAL                         R27 10
-      623 GETTABLEKS                       R27 R27 K92 ["Enums"]
-      625 GETTABLEKS                       R27 R27 K120 ["IconName"]
-      627 GETTABLEKS                       R27 R27 K161 ["X"]
-      629 SETTABLEKS                       R27 R26 K118 ["name"]
-      631 SETTABLEKS                       R26 R25 K114 ["icon"]
-      633 GETTABLEKS                       R26 R1 K162 ["close"]
-      635 SETTABLEKS                       R26 R25 K115 ["onActivated"]
-      637 GETUPVAL                         R26 10
-      638 GETTABLEKS                       R26 R26 K92 ["Enums"]
-      640 GETTABLEKS                       R26 R26 K93 ["InputSize"]
-      642 GETTABLEKS                       R26 R26 K123 ["Small"]
-      644 SETTABLEKS                       R26 R25 K22 ["size"]
-      646 GETUPVAL                         R26 10
-      647 GETTABLEKS                       R26 R26 K92 ["Enums"]
-      649 GETTABLEKS                       R26 R26 K124 ["ButtonVariant"]
-      651 GETTABLEKS                       R26 R26 K96 ["Utility"]
-      653 SETTABLEKS                       R26 R25 K86 ["variant"]
-      655 CALL                             R23 2 1
-      656 SETTABLEKS                       R23 R22 K130 ["Button"]
-      658 CALL                             R19 3 1
-      659 JUMP                             ; [+1]
-      660 LOADNIL                          R19
-      661 SETTABLEKS                       R19 R18 K145 ["Close"]
-      663 CALL                             R15 3 -1
-      664 RETURN                           R15 -1
+        3 GETTABLEKS                       R2 R2 K1 ["useContext"]
+        5 GETUPVAL                         R3 1
+        6 GETTABLEKS                       R3 R3 K2 ["Context"]
+        8 CALL                             R2 1 1
+        9 GETUPVAL                         R3 0
+       10 GETTABLEKS                       R3 R3 K3 ["useState"]
+       12 GETTABLEKS                       R4 R1 K4 ["prompt"]
+       14 CALL                             R3 1 2
+       15 GETUPVAL                         R5 0
+       16 GETTABLEKS                       R5 R5 K5 ["useRef"]
+       18 GETTABLEKS                       R6 R1 K6 ["step"]
+       20 CALL                             R5 1 1
+       21 GETUPVAL                         R6 0
+       22 GETTABLEKS                       R6 R6 K7 ["useEffect"]
+       24 NEWCLOSURE                       R7 P0
+       25 CAPTURE                          VAL R5
+       26 CAPTURE                          VAL R1
+       27 CAPTURE                          UPVAL U2
+       28 CAPTURE                          VAL R4
+       29 NEWTABLE                         R8 0 2
+       31 GETTABLEKS                       R9 R1 K6 ["step"]
+       33 GETTABLEKS                       R10 R1 K4 ["prompt"]
+       35 SETLIST                          R8 R9 2 [1]
+       37 CALL                             R6 2 0
+       38 GETUPVAL                         R6 3
+       39 GETTABLEKS                       R6 R6 K8 ["createNextOrder"]
+       41 CALL                             R6 0 1
+       42 NEWCLOSURE                       R7 P1
+       43 CAPTURE                          VAL R4
+       44 CAPTURE                          VAL R1
+       45 NEWCLOSURE                       R8 P2
+       46 CAPTURE                          VAL R2
+       47 GETTABLEKS                       R10 R1 K9 ["imageIds"]
+       49 LENGTH                           R9 R10
+       50 LOADB                            R10 0
+       51 GETUPVAL                         R11 2
+       52 GETTABLEKS                       R11 R11 K10 ["MAX_IMAGES"]
+       54 JUMPIFNOTLT                      R9 R11 ; [+4]
+       56 GETTABLEKS                       R11 R1 K11 ["imageLoading"]
+       58 NOT                              R10 R11
+       59 GETTABLEKS                       R12 R1 K12 ["activeRunCount"]
+       61 GETTABLEKS                       R13 R1 K13 ["maxRuns"]
+       63 JUMPIFLE                         R13 R12 ; [+2]
+       65 LOADB                            R11 0 +1
+       66 LOADB                            R11 1
+       67 GETTABLEKS                       R12 R1 K11 ["imageLoading"]
+       69 JUMPIF                           R12 ; [+9]
+       70 MOVE                             R12 R11
+       71 JUMPIF                           R12 ; [+7]
+       72 LOADB                            R12 0
+       73 JUMPIFNOTEQKS                    R3 K14 [""] ; [+5]
+       75 JUMPIFEQKN                       R9 K15 [0] ; [+2]
+       77 LOADB                            R12 0 +1
+       78 LOADB                            R12 1
+       79 LOADNIL                          R13
+       80 NEWTABLE                         R14 1 0
+       82 GETTABLEKS                       R15 R1 K9 ["imageIds"]
+       84 LOADNIL                          R16
+       85 LOADNIL                          R17
+       86 FORGPREP                         R15
+       87 LOADK                            R20 K16 ["Image%*"]
+       88 MOVE                             R22 R18
+       89 NAMECALL                         R20 R20 K17 ["format"]
+       91 CALL                             R20 2 1
+       92 GETUPVAL                         R21 0
+       93 GETTABLEKS                       R21 R21 K18 ["createElement"]
+       95 GETUPVAL                         R22 4
+       96 DUPTABLE                         R23 K24 [{"imageId", "onRemove", "size", "testId", "LayoutOrder"}]
+       97 SETTABLEKS                       R19 R23 K19 ["imageId"]
+       99 NEWCLOSURE                       R24 P3
+      100 CAPTURE                          VAL R1
+      101 CAPTURE                          VAL R18
+      102 SETTABLEKS                       R24 R23 K20 ["onRemove"]
+      104 GETUPVAL                         R24 5
+      105 SETTABLEKS                       R24 R23 K21 ["size"]
+      107 LOADK                            R24 K25 ["SceneGenImage%*"]
+      108 MOVE                             R26 R18
+      109 NAMECALL                         R24 R24 K17 ["format"]
+      111 CALL                             R24 2 1
+      112 SETTABLEKS                       R24 R23 K22 ["testId"]
+      114 SETTABLEKS                       R18 R23 K23 ["LayoutOrder"]
+      116 CALL                             R21 2 1
+      117 SETTABLE                         R21 R14 R20
+      118 FORGLOOP                         R15 2 ; [-32]
+      120 GETTABLEKS                       R15 R1 K11 ["imageLoading"]
+      122 JUMPIFNOT                        R15 ; [+17]
+      123 GETUPVAL                         R15 0
+      124 GETTABLEKS                       R15 R15 K18 ["createElement"]
+      126 GETUPVAL                         R16 4
+      127 DUPTABLE                         R17 K29 [{["isLoading"] = True, ["onRemove"], ["size"], ["testId"] = "SceneGenImageLoading", ["LayoutOrder"]}]
+      128 DUPCLOSURE                       R18 K30 [PROTO_4]
+      129 SETTABLEKS                       R18 R17 K20 ["onRemove"]
+      131 GETUPVAL                         R18 5
+      132 SETTABLEKS                       R18 R17 K21 ["size"]
+      134 ADDK                             R18 R9 K31 [1]
+      135 SETTABLEKS                       R18 R17 K23 ["LayoutOrder"]
+      137 CALL                             R15 2 1
+      138 SETTABLEKS                       R15 R14 K32 ["Loading"]
+      140 GETTABLEKS                       R15 R1 K33 ["imageError"]
+      142 GETUPVAL                         R16 0
+      143 GETTABLEKS                       R16 R16 K18 ["createElement"]
+      145 GETUPVAL                         R17 6
+      146 GETTABLEKS                       R17 R17 K34 ["View"]
+      148 DUPTABLE                         R18 K37 [{["tag"] = "col gap-small size-full-0 auto-y", ["LayoutOrder"]}]
+      149 MOVE                             R19 R6
+      150 CALL                             R19 0 1
+      151 SETTABLEKS                       R19 R18 K23 ["LayoutOrder"]
+      153 DUPTABLE                         R19 K42 [{"Prompt", "Images", "Error", "Actions"}]
+      154 GETUPVAL                         R20 0
+      155 GETTABLEKS                       R20 R20 K18 ["createElement"]
+      157 GETUPVAL                         R21 7
+      158 GETTABLEKS                       R21 R21 K43 ["Component"]
+      160 DUPTABLE                         R22 K54 [{["LayoutOrder"], ["label"] = "", ["text"], ["placeholder"], ["onChanged"], ["onSubmit"], ["numLines"] = 3, ["size"], ["variant"], ["width"], ["testId"] = "SceneGenPrompt"}]
+      161 MOVE                             R23 R6
+      162 CALL                             R23 0 1
+      163 SETTABLEKS                       R23 R22 K23 ["LayoutOrder"]
+      165 SETTABLEKS                       R3 R22 K45 ["text"]
+      167 LOADK                            R25 K55 ["SceneGen"]
+      168 LOADK                            R26 K56 ["InputPrompt"]
+      169 NAMECALL                         R23 R2 K57 ["getText"]
+      171 CALL                             R23 3 1
+      172 SETTABLEKS                       R23 R22 K46 ["placeholder"]
+      174 SETTABLEKS                       R7 R22 K47 ["onChanged"]
+      176 JUMPIFNOT                        R12 ; [+2]
+      177 LOADNIL                          R23
+      178 JUMP                             ; [+2]
+      179 GETTABLEKS                       R23 R1 K58 ["next"]
+      181 SETTABLEKS                       R23 R22 K48 ["onSubmit"]
+      183 GETUPVAL                         R23 6
+      184 GETTABLEKS                       R23 R23 K59 ["Enums"]
+      186 GETTABLEKS                       R23 R23 K60 ["InputSize"]
+      188 GETTABLEKS                       R23 R23 K61 ["XSmall"]
+      190 SETTABLEKS                       R23 R22 K21 ["size"]
+      192 GETUPVAL                         R23 6
+      193 GETTABLEKS                       R23 R23 K59 ["Enums"]
+      195 GETTABLEKS                       R23 R23 K62 ["InputVariant"]
+      197 GETTABLEKS                       R23 R23 K63 ["Utility"]
+      199 SETTABLEKS                       R23 R22 K51 ["variant"]
+      201 GETIMPORT                        R23 K66 [UDim.new]
+      203 LOADN                            R24 1
+      204 LOADN                            R25 -32
+      205 CALL                             R23 2 1
+      206 SETTABLEKS                       R23 R22 K52 ["width"]
+      208 CALL                             R20 2 1
+      209 SETTABLEKS                       R20 R19 K38 ["Prompt"]
+      211 LOADN                            R21 0
+      212 JUMPIFLT                         R21 R9 ; [+4]
+      214 GETTABLEKS                       R21 R1 K11 ["imageLoading"]
+      216 JUMPIFNOT                        R21 ; [+14]
+      217 GETUPVAL                         R20 0
+      218 GETTABLEKS                       R20 R20 K18 ["createElement"]
+      220 GETUPVAL                         R21 6
+      221 GETTABLEKS                       R21 R21 K34 ["View"]
+      223 DUPTABLE                         R22 K68 [{["LayoutOrder"], ["tag"] = "row gap-xsmall size-full-0 auto-y"}]
+      224 MOVE                             R23 R6
+      225 CALL                             R23 0 1
+      226 SETTABLEKS                       R23 R22 K23 ["LayoutOrder"]
+      228 MOVE                             R23 R14
+      229 CALL                             R20 3 1
+      230 JUMP                             ; [+1]
+      231 LOADNIL                          R20
+      232 SETTABLEKS                       R20 R19 K39 ["Images"]
+      234 JUMPIFNOT                        R15 ; [+15]
+      235 GETUPVAL                         R20 0
+      236 GETTABLEKS                       R20 R20 K18 ["createElement"]
+      238 GETUPVAL                         R21 6
+      239 GETTABLEKS                       R21 R21 K69 ["Text"]
+      241 DUPTABLE                         R22 K72 [{["LayoutOrder"], ["Text"], ["tag"] = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-alert", ["testId"] = "SceneGenError"}]
+      242 MOVE                             R23 R6
+      243 CALL                             R23 0 1
+      244 SETTABLEKS                       R23 R22 K23 ["LayoutOrder"]
+      246 SETTABLEKS                       R15 R22 K69 ["Text"]
+      248 CALL                             R20 2 1
+      249 JUMP                             ; [+1]
+      250 LOADNIL                          R20
+      251 SETTABLEKS                       R20 R19 K40 ["Error"]
+      253 GETUPVAL                         R20 0
+      254 GETTABLEKS                       R20 R20 K18 ["createElement"]
+      256 GETUPVAL                         R21 6
+      257 GETTABLEKS                       R21 R21 K34 ["View"]
+      259 DUPTABLE                         R22 K74 [{["LayoutOrder"], ["tag"] = "row align-y-center gap-small size-full-0 auto-y"}]
+      260 MOVE                             R23 R6
+      261 CALL                             R23 0 1
+      262 SETTABLEKS                       R23 R22 K23 ["LayoutOrder"]
+      264 DUPTABLE                         R23 K78 [{"Add", "Spacer", "Next"}]
+      265 GETUPVAL                         R24 0
+      266 GETTABLEKS                       R24 R24 K18 ["createElement"]
+      268 GETUPVAL                         R25 6
+      269 GETTABLEKS                       R25 R25 K79 ["IconButton"]
+      271 DUPTABLE                         R26 K84 [{["LayoutOrder"] = 1, ["icon"], ["onActivated"], ["isDisabled"], ["size"], ["variant"], ["testId"] = "SceneGenAddImage"}]
+      272 DUPTABLE                         R27 K86 [{"name"}]
+      273 GETUPVAL                         R28 6
+      274 GETTABLEKS                       R28 R28 K59 ["Enums"]
+      276 GETTABLEKS                       R28 R28 K87 ["IconName"]
+      278 GETTABLEKS                       R28 R28 K88 ["PlusLarge"]
+      280 SETTABLEKS                       R28 R27 K85 ["name"]
+      282 SETTABLEKS                       R27 R26 K80 ["icon"]
+      284 GETTABLEKS                       R27 R1 K89 ["pickImage"]
+      286 SETTABLEKS                       R27 R26 K81 ["onActivated"]
+      288 NOT                              R27 R10
+      289 SETTABLEKS                       R27 R26 K82 ["isDisabled"]
+      291 GETUPVAL                         R27 6
+      292 GETTABLEKS                       R27 R27 K59 ["Enums"]
+      294 GETTABLEKS                       R27 R27 K60 ["InputSize"]
+      296 GETTABLEKS                       R27 R27 K90 ["Small"]
+      298 SETTABLEKS                       R27 R26 K21 ["size"]
+      300 GETUPVAL                         R27 6
+      301 GETTABLEKS                       R27 R27 K59 ["Enums"]
+      303 GETTABLEKS                       R27 R27 K91 ["ButtonVariant"]
+      305 GETTABLEKS                       R27 R27 K63 ["Utility"]
+      307 SETTABLEKS                       R27 R26 K51 ["variant"]
+      309 CALL                             R24 2 1
+      310 SETTABLEKS                       R24 R23 K75 ["Add"]
+      312 GETUPVAL                         R24 0
+      313 GETTABLEKS                       R24 R24 K18 ["createElement"]
+      315 GETUPVAL                         R25 6
+      316 GETTABLEKS                       R25 R25 K34 ["View"]
+      318 DUPTABLE                         R26 K94 [{["LayoutOrder"] = 2, ["tag"] = "fill"}]
+      319 CALL                             R24 2 1
+      320 SETTABLEKS                       R24 R23 K76 ["Spacer"]
+      322 GETUPVAL                         R24 0
+      323 GETTABLEKS                       R24 R24 K18 ["createElement"]
+      325 GETUPVAL                         R25 6
+      326 GETTABLEKS                       R25 R25 K95 ["Button"]
+      328 DUPTABLE                         R26 K98 [{["LayoutOrder"] = 4, ["text"], ["onActivated"], ["isDisabled"], ["variant"], ["size"], ["testId"] = "SceneGenNext"}]
+      329 LOADK                            R29 K55 ["SceneGen"]
+      330 LOADK                            R30 K77 ["Next"]
+      331 NAMECALL                         R27 R2 K57 ["getText"]
+      333 CALL                             R27 3 1
+      334 SETTABLEKS                       R27 R26 K45 ["text"]
+      336 GETTABLEKS                       R27 R1 K58 ["next"]
+      338 SETTABLEKS                       R27 R26 K81 ["onActivated"]
+      340 SETTABLEKS                       R12 R26 K82 ["isDisabled"]
+      342 GETUPVAL                         R27 6
+      343 GETTABLEKS                       R27 R27 K59 ["Enums"]
+      345 GETTABLEKS                       R27 R27 K91 ["ButtonVariant"]
+      347 GETTABLEKS                       R27 R27 K99 ["Emphasis"]
+      349 SETTABLEKS                       R27 R26 K51 ["variant"]
+      351 GETUPVAL                         R27 6
+      352 GETTABLEKS                       R27 R27 K59 ["Enums"]
+      354 GETTABLEKS                       R27 R27 K60 ["InputSize"]
+      356 GETTABLEKS                       R27 R27 K61 ["XSmall"]
+      358 SETTABLEKS                       R27 R26 K21 ["size"]
+      360 CALL                             R24 2 1
+      361 SETTABLEKS                       R24 R23 K77 ["Next"]
+      363 CALL                             R20 3 1
+      364 SETTABLEKS                       R20 R19 K41 ["Actions"]
+      366 CALL                             R16 3 1
+      367 MOVE                             R13 R16
+      368 GETTABLEKS                       R14 R1 K6 ["step"]
+      370 GETUPVAL                         R15 2
+      371 GETTABLEKS                       R15 R15 K100 ["Steps"]
+      373 GETTABLEKS                       R15 R15 K101 ["Settings"]
+      375 JUMPIFNOTEQ                      R14 R15 ; [+10]
+      377 GETUPVAL                         R14 0
+      378 GETTABLEKS                       R14 R14 K18 ["createElement"]
+      380 GETUPVAL                         R15 8
+      381 DUPTABLE                         R16 K102 [{"viewModel"}]
+      382 SETTABLEKS                       R1 R16 K0 ["viewModel"]
+      384 CALL                             R14 2 1
+      385 MOVE                             R13 R14
+      386 GETUPVAL                         R14 0
+      387 GETTABLEKS                       R14 R14 K18 ["createElement"]
+      389 GETUPVAL                         R15 6
+      390 GETTABLEKS                       R15 R15 K34 ["View"]
+      392 DUPTABLE                         R16 K104 [{["tag"] = "size-full-0 auto-y"}]
+      393 DUPTABLE                         R17 K107 [{"Card", "Close"}]
+      394 GETUPVAL                         R18 0
+      395 GETTABLEKS                       R18 R18 K18 ["createElement"]
+      397 GETUPVAL                         R19 6
+      398 GETTABLEKS                       R19 R19 K34 ["View"]
+      400 DUPTABLE                         R20 K109 [{["tag"] = "col align-y-top gap-medium size-full-0 auto-y padding-medium stroke-standard stroke-emphasis radius-large bg-surface-100"}]
+      401 DUPTABLE                         R21 K111 [{"Body"}]
+      402 SETTABLEKS                       R13 R21 K110 ["Body"]
+      404 CALL                             R18 3 1
+      405 SETTABLEKS                       R18 R17 K105 ["Card"]
+      407 GETTABLEKS                       R19 R1 K6 ["step"]
+      409 GETUPVAL                         R20 2
+      410 GETTABLEKS                       R20 R20 K100 ["Steps"]
+      412 GETTABLEKS                       R20 R20 K101 ["Settings"]
+      414 JUMPIFEQ                         R19 R20 ; [+64]
+      416 GETUPVAL                         R18 0
+      417 GETTABLEKS                       R18 R18 K18 ["createElement"]
+      419 GETUPVAL                         R19 6
+      420 GETTABLEKS                       R19 R19 K34 ["View"]
+      422 DUPTABLE                         R20 K115 [{["tag"] = "anchor-top-right auto-xy", ["Position"], ["ZIndex"] = 2}]
+      423 GETIMPORT                        R21 K117 [UDim2.new]
+      425 LOADN                            R22 1
+      426 LOADN                            R23 -8
+      427 LOADN                            R24 0
+      428 LOADN                            R25 8
+      429 CALL                             R21 4 1
+      430 SETTABLEKS                       R21 R20 K113 ["Position"]
+      432 DUPTABLE                         R21 K118 [{"Button"}]
+      433 GETUPVAL                         R22 0
+      434 GETTABLEKS                       R22 R22 K18 ["createElement"]
+      436 GETUPVAL                         R23 6
+      437 GETTABLEKS                       R23 R23 K79 ["IconButton"]
+      439 DUPTABLE                         R24 K121 [{["icon"], ["onActivated"], ["size"], ["variant"], ["isCircular"] = True, ["testId"] = "SceneGenPanelClose"}]
+      440 DUPTABLE                         R25 K86 [{"name"}]
+      441 GETUPVAL                         R26 6
+      442 GETTABLEKS                       R26 R26 K59 ["Enums"]
+      444 GETTABLEKS                       R26 R26 K87 ["IconName"]
+      446 GETTABLEKS                       R26 R26 K122 ["X"]
+      448 SETTABLEKS                       R26 R25 K85 ["name"]
+      450 SETTABLEKS                       R25 R24 K80 ["icon"]
+      452 GETTABLEKS                       R25 R1 K123 ["close"]
+      454 SETTABLEKS                       R25 R24 K81 ["onActivated"]
+      456 GETUPVAL                         R25 6
+      457 GETTABLEKS                       R25 R25 K59 ["Enums"]
+      459 GETTABLEKS                       R25 R25 K60 ["InputSize"]
+      461 GETTABLEKS                       R25 R25 K90 ["Small"]
+      463 SETTABLEKS                       R25 R24 K21 ["size"]
+      465 GETUPVAL                         R25 6
+      466 GETTABLEKS                       R25 R25 K59 ["Enums"]
+      468 GETTABLEKS                       R25 R25 K91 ["ButtonVariant"]
+      470 GETTABLEKS                       R25 R25 K63 ["Utility"]
+      472 SETTABLEKS                       R25 R24 K51 ["variant"]
+      474 CALL                             R22 2 1
+      475 SETTABLEKS                       R22 R21 K95 ["Button"]
+      477 CALL                             R18 3 1
+      478 JUMP                             ; [+1]
+      479 LOADNIL                          R18
+      480 SETTABLEKS                       R18 R17 K106 ["Close"]
+      482 CALL                             R14 3 -1
+      483 RETURN                           R14 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -604,77 +398,42 @@ MAIN:
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Gen3dCore"]
+       32 GETTABLEKS                       R5 R5 K10 ["StudioFoundation"]
        34 CALL                             R4 1 1
-       35 GETIMPORT                        R5 K5 [require]
-       37 GETTABLEKS                       R6 R0 K6 ["Packages"]
-       39 GETTABLEKS                       R6 R6 K11 ["StudioFoundation"]
-       41 CALL                             R5 1 1
-       42 GETTABLEKS                       R5 R5 K12 ["Contexts"]
-       44 GETTABLEKS                       R5 R5 K13 ["Localization"]
-       46 GETIMPORT                        R6 K5 [require]
-       48 GETTABLEKS                       R7 R0 K14 ["Bin"]
-       50 GETTABLEKS                       R7 R7 K15 ["Common"]
-       52 GETTABLEKS                       R7 R7 K16 ["defineLuaFlags"]
-       54 CALL                             R6 1 1
-       55 GETIMPORT                        R7 K5 [require]
-       57 GETTABLEKS                       R8 R0 K17 ["Src"]
-       59 GETTABLEKS                       R8 R8 K18 ["CoreGuiComponents"]
-       61 GETTABLEKS                       R8 R8 K19 ["ComposerMenu"]
-       63 CALL                             R7 1 1
-       64 GETIMPORT                        R8 K5 [require]
-       66 GETTABLEKS                       R9 R0 K17 ["Src"]
-       68 GETTABLEKS                       R9 R9 K20 ["Components"]
-       70 GETTABLEKS                       R9 R9 K21 ["TextureGenPanel"]
-       72 GETTABLEKS                       R9 R9 K22 ["ReferenceImageThumbnail"]
+       35 GETTABLEKS                       R4 R4 K11 ["Contexts"]
+       37 GETTABLEKS                       R4 R4 K12 ["Localization"]
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K13 ["Src"]
+       43 GETTABLEKS                       R6 R6 K14 ["Components"]
+       45 GETTABLEKS                       R6 R6 K15 ["PromptTextArea"]
+       47 CALL                             R5 1 1
+       48 GETIMPORT                        R6 K5 [require]
+       50 GETTABLEKS                       R7 R0 K13 ["Src"]
+       52 GETTABLEKS                       R7 R7 K14 ["Components"]
+       54 GETTABLEKS                       R7 R7 K16 ["TextureGenPanel"]
+       56 GETTABLEKS                       R7 R7 K17 ["ReferenceImageThumbnail"]
+       58 CALL                             R6 1 1
+       59 GETIMPORT                        R7 K5 [require]
+       61 GETTABLEKS                       R8 R0 K13 ["Src"]
+       63 GETTABLEKS                       R8 R8 K18 ["Util"]
+       65 GETTABLEKS                       R8 R8 K19 ["SceneGenViewModel"]
+       67 CALL                             R7 1 1
+       68 GETIMPORT                        R8 K5 [require]
+       70 GETIMPORT                        R9 K1 [script]
+       72 GETTABLEKS                       R9 R9 K20 ["SceneGenSettings"]
        74 CALL                             R8 1 1
-       75 GETIMPORT                        R9 K5 [require]
-       77 GETTABLEKS                       R10 R0 K17 ["Src"]
-       79 GETTABLEKS                       R10 R10 K23 ["Util"]
-       81 GETTABLEKS                       R10 R10 K24 ["SceneGenViewModel"]
-       83 CALL                             R9 1 1
-       84 GETIMPORT                        R10 K5 [require]
-       86 GETTABLEKS                       R11 R0 K17 ["Src"]
-       88 GETTABLEKS                       R11 R11 K23 ["Util"]
-       90 GETTABLEKS                       R11 R11 K25 ["getLocalizedTextOrDefault"]
-       92 CALL                             R10 1 1
-       93 GETIMPORT                        R11 K5 [require]
-       95 GETIMPORT                        R12 K1 [script]
-       97 GETTABLEKS                       R12 R12 K26 ["SceneGenSettings"]
-       99 CALL                             R11 1 1
-      100 GETIMPORT                        R12 K29 [UDim2.fromOffset]
-      102 LOADN                            R13 60
-      103 LOADN                            R14 40
-      104 CALL                             R12 2 1
-      105 GETTABLEKS                       R13 R4 K30 ["Constants"]
-      107 GETTABLEKS                       R13 R13 K31 ["Enums"]
-      109 GETTABLEKS                       R13 R13 K32 ["SceneQuality"]
-      111 NEWTABLE                         R14 0 4
-      113 DUPTABLE                         R15 K36 [{["id"], ["key"] = "QualityMinimal"}]
-      114 GETTABLEKS                       R16 R13 K37 ["Minimal"]
-      116 SETTABLEKS                       R16 R15 K33 ["id"]
-      118 DUPTABLE                         R16 K39 [{["id"], ["key"] = "QualityLow"}]
-      119 GETTABLEKS                       R17 R13 K40 ["Low"]
-      121 SETTABLEKS                       R17 R16 K33 ["id"]
-      123 DUPTABLE                         R17 K42 [{["id"], ["key"] = "QualityMedium"}]
-      124 GETTABLEKS                       R18 R13 K43 ["Medium"]
-      126 SETTABLEKS                       R18 R17 K33 ["id"]
-      128 DUPTABLE                         R18 K45 [{["id"], ["key"] = "QualityHigh"}]
-      129 GETTABLEKS                       R19 R13 K46 ["High"]
-      131 SETTABLEKS                       R19 R18 K33 ["id"]
-      133 SETLIST                          R14 R15 4 [1]
-      135 DUPCLOSURE                       R15 K47 [PROTO_7]
-      136 CAPTURE                          VAL R6
-      137 CAPTURE                          VAL R1
-      138 CAPTURE                          VAL R5
-      139 CAPTURE                          VAL R9
-      140 CAPTURE                          VAL R2
-      141 CAPTURE                          VAL R8
-      142 CAPTURE                          VAL R12
-      143 CAPTURE                          VAL R14
-      144 CAPTURE                          VAL R10
-      145 CAPTURE                          VAL R4
-      146 CAPTURE                          VAL R3
-      147 CAPTURE                          VAL R7
-      148 CAPTURE                          VAL R11
-      149 RETURN                           R15 1
+       75 GETIMPORT                        R9 K23 [UDim2.fromOffset]
+       77 LOADN                            R10 60
+       78 LOADN                            R11 40
+       79 CALL                             R9 2 1
+       80 DUPCLOSURE                       R10 K24 [PROTO_5]
+       81 CAPTURE                          VAL R1
+       82 CAPTURE                          VAL R4
+       83 CAPTURE                          VAL R7
+       84 CAPTURE                          VAL R2
+       85 CAPTURE                          VAL R6
+       86 CAPTURE                          VAL R9
+       87 CAPTURE                          VAL R3
+       88 CAPTURE                          VAL R5
+       89 CAPTURE                          VAL R8
+       90 RETURN                           R10 1

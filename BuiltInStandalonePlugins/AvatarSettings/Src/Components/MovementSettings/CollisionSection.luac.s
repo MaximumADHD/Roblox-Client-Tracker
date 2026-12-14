@@ -134,17 +134,7 @@ PROTO_7:
        16 GETTABLEKS                       R1 R1 K6 ["set"]
        18 MOVE                             R2 R0
        19 CALL                             R1 1 0
-       20 GETIMPORT                        R1 K10 [Enum.AvatarSettingsCollisionMode.Legacy]
-       22 JUMPIFNOTEQ                      R0 R1 ; [+12]
-       24 GETUPVAL                         R1 3
-       25 CALL                             R1 0 1
-       26 JUMPIF                           R1 ; [+8]
-       27 GETUPVAL                         R1 2
-       28 GETTABLEKS                       R1 R1 K11 ["collisionMethodSetting"]
-       30 GETTABLEKS                       R1 R1 K6 ["set"]
-       32 GETIMPORT                        R2 K14 [Enum.AvatarSettingsLegacyCollisionMode.InnerBoxColliders]
-       34 CALL                             R1 1 0
-       35 RETURN                           R0 0
+       20 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R1 0
@@ -420,256 +410,255 @@ PROTO_10:
       341 CAPTURE                          VAL R10
       342 CAPTURE                          VAL R2
       343 CAPTURE                          VAL R9
-      344 CAPTURE                          UPVAL U6
-      345 SETTABLEKS                       R27 R26 K84 ["onItemActivated"]
-      347 LOADK                            R29 K17 ["MovementSettings"]
-      348 GETIMPORT                        R31 K16 [Enum.AvatarSettingsCollisionMode.Default]
-      350 JUMPIFNOTEQ                      R10 R31 ; [+3]
-      352 LOADK                            R30 K87 ["CollisionSectionDefaultSubText"]
-      353 JUMP                             ; [+7]
-      354 GETIMPORT                        R31 K21 [Enum.AvatarSettingsCollisionMode.SingleCollider]
-      356 JUMPIFNOTEQ                      R10 R31 ; [+3]
-      358 LOADK                            R30 K88 ["CollisionSectionSingleColliderSubText"]
-      359 JUMP                             ; [+1]
-      360 LOADK                            R30 K89 ["CollisionSectionLegacySubText"]
-      361 NAMECALL                         R27 R1 K19 ["getText"]
-      363 CALL                             R27 3 1
-      364 SETTABLEKS                       R27 R26 K85 ["subText"]
-      366 CALL                             R24 2 1
-      367 SETTABLEKS                       R24 R23 K75 ["CollisionModeSelector"]
-      369 MOVE                             R24 R13
-      370 JUMPIFNOT                        R24 ; [+54]
-      371 GETUPVAL                         R24 14
-      372 GETUPVAL                         R25 17
-      373 DUPTABLE                         R26 K94 [{["layoutOrder"], ["separation"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["minTextLabelWidth"], ["text"]}]
-      374 MOVE                             R27 R3
-      375 CALL                             R27 0 1
-      376 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
-      378 GETIMPORT                        R27 K34 [UDim.new]
-      380 LOADN                            R28 0
-      381 LOADN                            R29 4
-      382 CALL                             R27 2 1
-      383 SETTABLEKS                       R27 R26 K90 ["separation"]
-      385 SETTABLEKS                       R11 R26 K93 ["minTextLabelWidth"]
-      387 LOADK                            R29 K17 ["MovementSettings"]
-      388 LOADK                            R30 K95 ["CollisionSectionSingleColliderSize"]
-      389 NAMECALL                         R27 R1 K19 ["getText"]
-      391 CALL                             R27 3 1
-      392 SETTABLEKS                       R27 R26 K69 ["text"]
-      394 DUPTABLE                         R27 K97 [{"Input"}]
-      395 GETUPVAL                         R28 14
-      396 GETUPVAL                         R29 18
-      397 DUPTABLE                         R30 K99 [{"value", "setValue", "text", "layoutOrder"}]
-      398 GETTABLEKS                       R31 R9 K100 ["collisionSizeSetting"]
-      400 GETTABLEKS                       R31 R31 K31 ["value"]
-      402 SETTABLEKS                       R31 R30 K31 ["value"]
-      404 GETTABLEKS                       R31 R9 K100 ["collisionSizeSetting"]
-      406 GETTABLEKS                       R31 R31 K101 ["set"]
-      408 SETTABLEKS                       R31 R30 K98 ["setValue"]
-      410 LOADK                            R33 K102 ["General"]
-      411 LOADK                            R34 K103 ["studs"]
-      412 NAMECALL                         R31 R1 K19 ["getText"]
-      414 CALL                             R31 3 1
-      415 SETTABLEKS                       R31 R30 K69 ["text"]
-      417 MOVE                             R31 R3
-      418 CALL                             R31 0 1
-      419 SETTABLEKS                       R31 R30 K70 ["layoutOrder"]
-      421 CALL                             R28 2 1
-      422 SETTABLEKS                       R28 R27 K96 ["Input"]
-      424 CALL                             R24 3 1
-      425 SETTABLEKS                       R24 R23 K76 ["SizeTitleFrame"]
-      427 MOVE                             R24 R13
-      428 JUMPIFNOT                        R24 ; [+85]
-      429 GETUPVAL                         R24 14
-      430 GETUPVAL                         R25 17
-      431 DUPTABLE                         R26 K108 [{["layoutOrder"], ["separation"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["minTextLabelWidth"], ["text"], ["contentTags"] = "RadioButtonContainer", ["contentAutomaticSize"], ["contentSize"]}]
-      432 MOVE                             R27 R3
-      433 CALL                             R27 0 1
-      434 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
-      436 GETIMPORT                        R27 K34 [UDim.new]
-      438 LOADN                            R28 0
-      439 LOADN                            R29 4
-      440 CALL                             R27 2 1
-      441 SETTABLEKS                       R27 R26 K90 ["separation"]
-      443 SETTABLEKS                       R11 R26 K93 ["minTextLabelWidth"]
-      445 LOADK                            R29 K17 ["MovementSettings"]
-      446 JUMPIFNOT                        R15 ; [+2]
-      447 LOADK                            R30 K109 ["HitTouchDetection"]
-      448 JUMP                             ; [+1]
-      449 LOADK                            R30 K110 ["CollisionSectionSingleColliderHitTouchDetection"]
-      450 NAMECALL                         R27 R1 K19 ["getText"]
-      452 CALL                             R27 3 1
-      453 SETTABLEKS                       R27 R26 K69 ["text"]
-      455 GETIMPORT                        R27 K113 [Enum.AutomaticSize.Y]
-      457 SETTABLEKS                       R27 R26 K106 ["contentAutomaticSize"]
-      459 SETTABLEKS                       R12 R26 K107 ["contentSize"]
-      461 DUPTABLE                         R27 K115 [{"Selector"}]
-      462 GETUPVAL                         R28 14
-      463 GETUPVAL                         R29 19
-      464 DUPTABLE                         R30 K123 [{["LayoutOrder"], ["FillDirection"], ["TextWrapped"] = True, ["AutomaticSize"], ["TextXAlignment"], ["Buttons"], ["CurrentSelectedKey"], ["OnClick"]}]
-      465 MOVE                             R31 R3
-      466 CALL                             R31 0 1
-      467 SETTABLEKS                       R31 R30 K116 ["LayoutOrder"]
-      469 GETIMPORT                        R31 K125 [Enum.FillDirection.Vertical]
-      471 SETTABLEKS                       R31 R30 K117 ["FillDirection"]
-      473 GETIMPORT                        R31 K113 [Enum.AutomaticSize.Y]
-      475 SETTABLEKS                       R31 R30 K111 ["AutomaticSize"]
-      477 GETIMPORT                        R31 K127 [Enum.TextXAlignment.Left]
-      479 SETTABLEKS                       R31 R30 K119 ["TextXAlignment"]
-      481 SETTABLEKS                       R16 R30 K120 ["Buttons"]
-      483 GETTABLEKS                       R32 R9 K68 ["collisionHitAndTouchDetectionSetting"]
-      485 GETTABLEKS                       R32 R32 K31 ["value"]
-      487 FASTCALL1                        TYPEOF R32 ; [+3]
-      488 MOVE                             R34 R32
-      489 GETIMPORT                        R33 K51 [typeof]
-      491 CALL                             R33 1 1
-      492 JUMPIFNOTEQKS                    R33 K52 ["EnumItem"] ; [+10]
-      494 GETTABLEKS                       R33 R32 K53 ["EnumType"]
-      496 GETIMPORT                        R34 K54 [Enum.AvatarSettingsHitAndTouchDetectionMode]
-      498 JUMPIFNOTEQ                      R33 R34 ; [+4]
-      500 GETTABLEKS                       R31 R32 K55 ["Name"]
-      502 JUMP                             ; [+1]
-      503 LOADK                            R31 K56 ["Unknown"]
-      504 SETTABLEKS                       R31 R30 K121 ["CurrentSelectedKey"]
-      506 NEWCLOSURE                       R31 P3
-      507 CAPTURE                          VAL R9
-      508 SETTABLEKS                       R31 R30 K122 ["OnClick"]
-      510 CALL                             R28 2 1
-      511 SETTABLEKS                       R28 R27 K114 ["Selector"]
-      513 CALL                             R24 3 1
-      514 SETTABLEKS                       R24 R23 K77 ["HitAndTouchTitleFrame"]
-      516 MOVE                             R24 R13
-      517 JUMPIFNOT                        R24 ; [+54]
-      518 MOVE                             R24 R19
-      519 JUMPIFNOT                        R24 ; [+52]
-      520 MOVE                             R24 R15
-      521 JUMPIFNOT                        R24 ; [+50]
-      522 GETUPVAL                         R24 14
-      523 GETUPVAL                         R25 17
-      524 DUPTABLE                         R26 K94 [{["layoutOrder"], ["separation"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["minTextLabelWidth"], ["text"]}]
-      525 MOVE                             R27 R3
-      526 CALL                             R27 0 1
-      527 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
-      529 GETIMPORT                        R27 K34 [UDim.new]
-      531 LOADN                            R28 0
-      532 LOADN                            R29 4
-      533 CALL                             R27 2 1
-      534 SETTABLEKS                       R27 R26 K90 ["separation"]
-      536 SETTABLEKS                       R11 R26 K93 ["minTextLabelWidth"]
-      538 LOADK                            R29 K17 ["MovementSettings"]
-      539 LOADK                            R30 K128 ["HitboxSize"]
-      540 NAMECALL                         R27 R1 K19 ["getText"]
-      542 CALL                             R27 3 1
-      543 SETTABLEKS                       R27 R26 K69 ["text"]
-      545 DUPTABLE                         R27 K97 [{"Input"}]
-      546 GETUPVAL                         R28 14
-      547 GETUPVAL                         R29 18
-      548 DUPTABLE                         R30 K99 [{"value", "setValue", "text", "layoutOrder"}]
-      549 GETTABLEKS                       R31 R15 K31 ["value"]
-      551 SETTABLEKS                       R31 R30 K31 ["value"]
-      553 GETTABLEKS                       R31 R15 K101 ["set"]
-      555 SETTABLEKS                       R31 R30 K98 ["setValue"]
-      557 LOADK                            R33 K102 ["General"]
-      558 LOADK                            R34 K103 ["studs"]
-      559 NAMECALL                         R31 R1 K19 ["getText"]
-      561 CALL                             R31 3 1
-      562 SETTABLEKS                       R31 R30 K69 ["text"]
-      564 MOVE                             R31 R3
-      565 CALL                             R31 0 1
-      566 SETTABLEKS                       R31 R30 K70 ["layoutOrder"]
-      568 CALL                             R28 2 1
-      569 SETTABLEKS                       R28 R27 K96 ["Input"]
-      571 CALL                             R24 3 1
-      572 SETTABLEKS                       R24 R23 K78 ["HitboxSizeTitleFrame"]
-      574 MOVE                             R24 R13
-      575 JUMPIFNOT                        R24 ; [+14]
-      576 MOVE                             R24 R19
-      577 JUMPIFNOT                        R24 ; [+12]
-      578 MOVE                             R24 R17
-      579 JUMPIFNOT                        R24 ; [+10]
-      580 GETUPVAL                         R24 14
-      581 GETUPVAL                         R25 20
-      582 DUPTABLE                         R26 K129 [{"layoutOrder", "text"}]
-      583 MOVE                             R27 R3
-      584 CALL                             R27 0 1
-      585 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
-      587 SETTABLEKS                       R18 R26 K69 ["text"]
-      589 CALL                             R24 2 1
-      590 SETTABLEKS                       R24 R23 K79 ["HitboxConsistentGameplayOffWarning"]
-      592 MOVE                             R24 R14
-      593 JUMPIFNOT                        R24 ; [+95]
-      594 GETUPVAL                         R24 14
-      595 GETUPVAL                         R25 21
-      596 NEWTABLE                         R26 4 0
-      598 GETUPVAL                         R27 3
-      599 GETTABLEKS                       R27 R27 K130 ["Tag"]
-      601 LOADK                            R28 K131 ["X-ColumnS X-Left"]
-      602 SETTABLE                         R28 R26 R27
-      603 GETIMPORT                        R27 K133 [UDim2.fromScale]
-      605 LOADN                            R28 1
-      606 LOADN                            R29 0
-      607 CALL                             R27 2 1
-      608 SETTABLEKS                       R27 R26 K134 ["Size"]
-      610 GETIMPORT                        R27 K113 [Enum.AutomaticSize.Y]
-      612 SETTABLEKS                       R27 R26 K111 ["AutomaticSize"]
-      614 MOVE                             R27 R3
-      615 CALL                             R27 0 1
-      616 SETTABLEKS                       R27 R26 K116 ["LayoutOrder"]
-      618 DUPTABLE                         R27 K136 [{"Checkbox", "Description", "ConsistentGameplayOffWarning"}]
-      619 GETUPVAL                         R28 14
-      620 GETUPVAL                         R29 22
-      621 NEWTABLE                         R30 8 0
-      623 GETUPVAL                         R31 3
-      624 GETTABLEKS                       R31 R31 K130 ["Tag"]
-      626 LOADK                            R32 K137 ["X-Fit X-Left X-Middle X-RowS IconOnly Compact AvatarSettings-DeathCollisionCheckbox"]
-      627 SETTABLE                         R32 R30 R31
-      628 LOADN                            R31 1
-      629 SETTABLEKS                       R31 R30 K116 ["LayoutOrder"]
-      631 GETTABLEKS                       R31 R14 K31 ["value"]
-      633 SETTABLEKS                       R31 R30 K138 ["Checked"]
-      635 LOADK                            R33 K17 ["MovementSettings"]
-      636 LOADK                            R34 K139 ["CollisionSectionBodyPartsCollidableOnDeath"]
-      637 NAMECALL                         R31 R1 K19 ["getText"]
-      639 CALL                             R31 3 1
-      640 SETTABLEKS                       R31 R30 K42 ["Text"]
-      642 NEWCLOSURE                       R31 P4
-      643 CAPTURE                          VAL R14
-      644 SETTABLEKS                       R31 R30 K122 ["OnClick"]
-      646 CALL                             R28 2 1
-      647 SETTABLEKS                       R28 R27 K135 ["Checkbox"]
-      649 GETUPVAL                         R28 14
-      650 LOADK                            R29 K140 ["TextLabel"]
-      651 NEWTABLE                         R30 4 0
-      653 GETUPVAL                         R31 3
-      654 GETTABLEKS                       R31 R31 K130 ["Tag"]
-      656 LOADK                            R32 K141 ["Component-TextLabel AvatarSettings-DeathCollisionDescription"]
-      657 SETTABLE                         R32 R30 R31
-      658 LOADN                            R31 2
-      659 SETTABLEKS                       R31 R30 K116 ["LayoutOrder"]
-      661 GETIMPORT                        R31 K133 [UDim2.fromScale]
-      663 LOADN                            R32 1
-      664 LOADN                            R33 0
-      665 CALL                             R31 2 1
-      666 SETTABLEKS                       R31 R30 K134 ["Size"]
-      668 LOADK                            R33 K17 ["MovementSettings"]
-      669 LOADK                            R34 K142 ["CollisionSectionDeathCollisionDescription"]
-      670 NAMECALL                         R31 R1 K19 ["getText"]
-      672 CALL                             R31 3 1
-      673 SETTABLEKS                       R31 R30 K42 ["Text"]
-      675 CALL                             R28 2 1
-      676 SETTABLEKS                       R28 R27 K43 ["Description"]
-      678 MOVE                             R28 R17
-      679 JUMPIFNOT                        R28 ; [+6]
-      680 GETUPVAL                         R28 14
-      681 GETUPVAL                         R29 20
-      682 DUPTABLE                         R30 K144 [{["layoutOrder"] = 3, ["text"]}]
-      683 SETTABLEKS                       R18 R30 K69 ["text"]
-      685 CALL                             R28 2 1
-      686 SETTABLEKS                       R28 R27 K67 ["ConsistentGameplayOffWarning"]
-      688 CALL                             R24 3 1
-      689 SETTABLEKS                       R24 R23 K80 ["BodyPartsCollidableOnDeath"]
-      691 CALL                             R20 3 -1
-      692 RETURN                           R20 -1
+      344 SETTABLEKS                       R27 R26 K84 ["onItemActivated"]
+      346 LOADK                            R29 K17 ["MovementSettings"]
+      347 GETIMPORT                        R31 K16 [Enum.AvatarSettingsCollisionMode.Default]
+      349 JUMPIFNOTEQ                      R10 R31 ; [+3]
+      351 LOADK                            R30 K87 ["CollisionSectionDefaultSubText"]
+      352 JUMP                             ; [+7]
+      353 GETIMPORT                        R31 K21 [Enum.AvatarSettingsCollisionMode.SingleCollider]
+      355 JUMPIFNOTEQ                      R10 R31 ; [+3]
+      357 LOADK                            R30 K88 ["CollisionSectionSingleColliderSubText"]
+      358 JUMP                             ; [+1]
+      359 LOADK                            R30 K89 ["CollisionSectionLegacySubText"]
+      360 NAMECALL                         R27 R1 K19 ["getText"]
+      362 CALL                             R27 3 1
+      363 SETTABLEKS                       R27 R26 K85 ["subText"]
+      365 CALL                             R24 2 1
+      366 SETTABLEKS                       R24 R23 K75 ["CollisionModeSelector"]
+      368 MOVE                             R24 R13
+      369 JUMPIFNOT                        R24 ; [+54]
+      370 GETUPVAL                         R24 14
+      371 GETUPVAL                         R25 17
+      372 DUPTABLE                         R26 K94 [{["layoutOrder"], ["separation"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["minTextLabelWidth"], ["text"]}]
+      373 MOVE                             R27 R3
+      374 CALL                             R27 0 1
+      375 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
+      377 GETIMPORT                        R27 K34 [UDim.new]
+      379 LOADN                            R28 0
+      380 LOADN                            R29 4
+      381 CALL                             R27 2 1
+      382 SETTABLEKS                       R27 R26 K90 ["separation"]
+      384 SETTABLEKS                       R11 R26 K93 ["minTextLabelWidth"]
+      386 LOADK                            R29 K17 ["MovementSettings"]
+      387 LOADK                            R30 K95 ["CollisionSectionSingleColliderSize"]
+      388 NAMECALL                         R27 R1 K19 ["getText"]
+      390 CALL                             R27 3 1
+      391 SETTABLEKS                       R27 R26 K69 ["text"]
+      393 DUPTABLE                         R27 K97 [{"Input"}]
+      394 GETUPVAL                         R28 14
+      395 GETUPVAL                         R29 18
+      396 DUPTABLE                         R30 K99 [{"value", "setValue", "text", "layoutOrder"}]
+      397 GETTABLEKS                       R31 R9 K100 ["collisionSizeSetting"]
+      399 GETTABLEKS                       R31 R31 K31 ["value"]
+      401 SETTABLEKS                       R31 R30 K31 ["value"]
+      403 GETTABLEKS                       R31 R9 K100 ["collisionSizeSetting"]
+      405 GETTABLEKS                       R31 R31 K101 ["set"]
+      407 SETTABLEKS                       R31 R30 K98 ["setValue"]
+      409 LOADK                            R33 K102 ["General"]
+      410 LOADK                            R34 K103 ["studs"]
+      411 NAMECALL                         R31 R1 K19 ["getText"]
+      413 CALL                             R31 3 1
+      414 SETTABLEKS                       R31 R30 K69 ["text"]
+      416 MOVE                             R31 R3
+      417 CALL                             R31 0 1
+      418 SETTABLEKS                       R31 R30 K70 ["layoutOrder"]
+      420 CALL                             R28 2 1
+      421 SETTABLEKS                       R28 R27 K96 ["Input"]
+      423 CALL                             R24 3 1
+      424 SETTABLEKS                       R24 R23 K76 ["SizeTitleFrame"]
+      426 MOVE                             R24 R13
+      427 JUMPIFNOT                        R24 ; [+85]
+      428 GETUPVAL                         R24 14
+      429 GETUPVAL                         R25 17
+      430 DUPTABLE                         R26 K108 [{["layoutOrder"], ["separation"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["minTextLabelWidth"], ["text"], ["contentTags"] = "RadioButtonContainer", ["contentAutomaticSize"], ["contentSize"]}]
+      431 MOVE                             R27 R3
+      432 CALL                             R27 0 1
+      433 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
+      435 GETIMPORT                        R27 K34 [UDim.new]
+      437 LOADN                            R28 0
+      438 LOADN                            R29 4
+      439 CALL                             R27 2 1
+      440 SETTABLEKS                       R27 R26 K90 ["separation"]
+      442 SETTABLEKS                       R11 R26 K93 ["minTextLabelWidth"]
+      444 LOADK                            R29 K17 ["MovementSettings"]
+      445 JUMPIFNOT                        R15 ; [+2]
+      446 LOADK                            R30 K109 ["HitTouchDetection"]
+      447 JUMP                             ; [+1]
+      448 LOADK                            R30 K110 ["CollisionSectionSingleColliderHitTouchDetection"]
+      449 NAMECALL                         R27 R1 K19 ["getText"]
+      451 CALL                             R27 3 1
+      452 SETTABLEKS                       R27 R26 K69 ["text"]
+      454 GETIMPORT                        R27 K113 [Enum.AutomaticSize.Y]
+      456 SETTABLEKS                       R27 R26 K106 ["contentAutomaticSize"]
+      458 SETTABLEKS                       R12 R26 K107 ["contentSize"]
+      460 DUPTABLE                         R27 K115 [{"Selector"}]
+      461 GETUPVAL                         R28 14
+      462 GETUPVAL                         R29 19
+      463 DUPTABLE                         R30 K123 [{["LayoutOrder"], ["FillDirection"], ["TextWrapped"] = True, ["AutomaticSize"], ["TextXAlignment"], ["Buttons"], ["CurrentSelectedKey"], ["OnClick"]}]
+      464 MOVE                             R31 R3
+      465 CALL                             R31 0 1
+      466 SETTABLEKS                       R31 R30 K116 ["LayoutOrder"]
+      468 GETIMPORT                        R31 K125 [Enum.FillDirection.Vertical]
+      470 SETTABLEKS                       R31 R30 K117 ["FillDirection"]
+      472 GETIMPORT                        R31 K113 [Enum.AutomaticSize.Y]
+      474 SETTABLEKS                       R31 R30 K111 ["AutomaticSize"]
+      476 GETIMPORT                        R31 K127 [Enum.TextXAlignment.Left]
+      478 SETTABLEKS                       R31 R30 K119 ["TextXAlignment"]
+      480 SETTABLEKS                       R16 R30 K120 ["Buttons"]
+      482 GETTABLEKS                       R32 R9 K68 ["collisionHitAndTouchDetectionSetting"]
+      484 GETTABLEKS                       R32 R32 K31 ["value"]
+      486 FASTCALL1                        TYPEOF R32 ; [+3]
+      487 MOVE                             R34 R32
+      488 GETIMPORT                        R33 K51 [typeof]
+      490 CALL                             R33 1 1
+      491 JUMPIFNOTEQKS                    R33 K52 ["EnumItem"] ; [+10]
+      493 GETTABLEKS                       R33 R32 K53 ["EnumType"]
+      495 GETIMPORT                        R34 K54 [Enum.AvatarSettingsHitAndTouchDetectionMode]
+      497 JUMPIFNOTEQ                      R33 R34 ; [+4]
+      499 GETTABLEKS                       R31 R32 K55 ["Name"]
+      501 JUMP                             ; [+1]
+      502 LOADK                            R31 K56 ["Unknown"]
+      503 SETTABLEKS                       R31 R30 K121 ["CurrentSelectedKey"]
+      505 NEWCLOSURE                       R31 P3
+      506 CAPTURE                          VAL R9
+      507 SETTABLEKS                       R31 R30 K122 ["OnClick"]
+      509 CALL                             R28 2 1
+      510 SETTABLEKS                       R28 R27 K114 ["Selector"]
+      512 CALL                             R24 3 1
+      513 SETTABLEKS                       R24 R23 K77 ["HitAndTouchTitleFrame"]
+      515 MOVE                             R24 R13
+      516 JUMPIFNOT                        R24 ; [+54]
+      517 MOVE                             R24 R19
+      518 JUMPIFNOT                        R24 ; [+52]
+      519 MOVE                             R24 R15
+      520 JUMPIFNOT                        R24 ; [+50]
+      521 GETUPVAL                         R24 14
+      522 GETUPVAL                         R25 17
+      523 DUPTABLE                         R26 K94 [{["layoutOrder"], ["separation"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["minTextLabelWidth"], ["text"]}]
+      524 MOVE                             R27 R3
+      525 CALL                             R27 0 1
+      526 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
+      528 GETIMPORT                        R27 K34 [UDim.new]
+      530 LOADN                            R28 0
+      531 LOADN                            R29 4
+      532 CALL                             R27 2 1
+      533 SETTABLEKS                       R27 R26 K90 ["separation"]
+      535 SETTABLEKS                       R11 R26 K93 ["minTextLabelWidth"]
+      537 LOADK                            R29 K17 ["MovementSettings"]
+      538 LOADK                            R30 K128 ["HitboxSize"]
+      539 NAMECALL                         R27 R1 K19 ["getText"]
+      541 CALL                             R27 3 1
+      542 SETTABLEKS                       R27 R26 K69 ["text"]
+      544 DUPTABLE                         R27 K97 [{"Input"}]
+      545 GETUPVAL                         R28 14
+      546 GETUPVAL                         R29 18
+      547 DUPTABLE                         R30 K99 [{"value", "setValue", "text", "layoutOrder"}]
+      548 GETTABLEKS                       R31 R15 K31 ["value"]
+      550 SETTABLEKS                       R31 R30 K31 ["value"]
+      552 GETTABLEKS                       R31 R15 K101 ["set"]
+      554 SETTABLEKS                       R31 R30 K98 ["setValue"]
+      556 LOADK                            R33 K102 ["General"]
+      557 LOADK                            R34 K103 ["studs"]
+      558 NAMECALL                         R31 R1 K19 ["getText"]
+      560 CALL                             R31 3 1
+      561 SETTABLEKS                       R31 R30 K69 ["text"]
+      563 MOVE                             R31 R3
+      564 CALL                             R31 0 1
+      565 SETTABLEKS                       R31 R30 K70 ["layoutOrder"]
+      567 CALL                             R28 2 1
+      568 SETTABLEKS                       R28 R27 K96 ["Input"]
+      570 CALL                             R24 3 1
+      571 SETTABLEKS                       R24 R23 K78 ["HitboxSizeTitleFrame"]
+      573 MOVE                             R24 R13
+      574 JUMPIFNOT                        R24 ; [+14]
+      575 MOVE                             R24 R19
+      576 JUMPIFNOT                        R24 ; [+12]
+      577 MOVE                             R24 R17
+      578 JUMPIFNOT                        R24 ; [+10]
+      579 GETUPVAL                         R24 14
+      580 GETUPVAL                         R25 20
+      581 DUPTABLE                         R26 K129 [{"layoutOrder", "text"}]
+      582 MOVE                             R27 R3
+      583 CALL                             R27 0 1
+      584 SETTABLEKS                       R27 R26 K70 ["layoutOrder"]
+      586 SETTABLEKS                       R18 R26 K69 ["text"]
+      588 CALL                             R24 2 1
+      589 SETTABLEKS                       R24 R23 K79 ["HitboxConsistentGameplayOffWarning"]
+      591 MOVE                             R24 R14
+      592 JUMPIFNOT                        R24 ; [+95]
+      593 GETUPVAL                         R24 14
+      594 GETUPVAL                         R25 21
+      595 NEWTABLE                         R26 4 0
+      597 GETUPVAL                         R27 3
+      598 GETTABLEKS                       R27 R27 K130 ["Tag"]
+      600 LOADK                            R28 K131 ["X-ColumnS X-Left"]
+      601 SETTABLE                         R28 R26 R27
+      602 GETIMPORT                        R27 K133 [UDim2.fromScale]
+      604 LOADN                            R28 1
+      605 LOADN                            R29 0
+      606 CALL                             R27 2 1
+      607 SETTABLEKS                       R27 R26 K134 ["Size"]
+      609 GETIMPORT                        R27 K113 [Enum.AutomaticSize.Y]
+      611 SETTABLEKS                       R27 R26 K111 ["AutomaticSize"]
+      613 MOVE                             R27 R3
+      614 CALL                             R27 0 1
+      615 SETTABLEKS                       R27 R26 K116 ["LayoutOrder"]
+      617 DUPTABLE                         R27 K136 [{"Checkbox", "Description", "ConsistentGameplayOffWarning"}]
+      618 GETUPVAL                         R28 14
+      619 GETUPVAL                         R29 22
+      620 NEWTABLE                         R30 8 0
+      622 GETUPVAL                         R31 3
+      623 GETTABLEKS                       R31 R31 K130 ["Tag"]
+      625 LOADK                            R32 K137 ["X-Fit X-Left X-Middle X-RowS IconOnly Compact AvatarSettings-DeathCollisionCheckbox"]
+      626 SETTABLE                         R32 R30 R31
+      627 LOADN                            R31 1
+      628 SETTABLEKS                       R31 R30 K116 ["LayoutOrder"]
+      630 GETTABLEKS                       R31 R14 K31 ["value"]
+      632 SETTABLEKS                       R31 R30 K138 ["Checked"]
+      634 LOADK                            R33 K17 ["MovementSettings"]
+      635 LOADK                            R34 K139 ["CollisionSectionBodyPartsCollidableOnDeath"]
+      636 NAMECALL                         R31 R1 K19 ["getText"]
+      638 CALL                             R31 3 1
+      639 SETTABLEKS                       R31 R30 K42 ["Text"]
+      641 NEWCLOSURE                       R31 P4
+      642 CAPTURE                          VAL R14
+      643 SETTABLEKS                       R31 R30 K122 ["OnClick"]
+      645 CALL                             R28 2 1
+      646 SETTABLEKS                       R28 R27 K135 ["Checkbox"]
+      648 GETUPVAL                         R28 14
+      649 LOADK                            R29 K140 ["TextLabel"]
+      650 NEWTABLE                         R30 4 0
+      652 GETUPVAL                         R31 3
+      653 GETTABLEKS                       R31 R31 K130 ["Tag"]
+      655 LOADK                            R32 K141 ["Component-TextLabel AvatarSettings-DeathCollisionDescription"]
+      656 SETTABLE                         R32 R30 R31
+      657 LOADN                            R31 2
+      658 SETTABLEKS                       R31 R30 K116 ["LayoutOrder"]
+      660 GETIMPORT                        R31 K133 [UDim2.fromScale]
+      662 LOADN                            R32 1
+      663 LOADN                            R33 0
+      664 CALL                             R31 2 1
+      665 SETTABLEKS                       R31 R30 K134 ["Size"]
+      667 LOADK                            R33 K17 ["MovementSettings"]
+      668 LOADK                            R34 K142 ["CollisionSectionDeathCollisionDescription"]
+      669 NAMECALL                         R31 R1 K19 ["getText"]
+      671 CALL                             R31 3 1
+      672 SETTABLEKS                       R31 R30 K42 ["Text"]
+      674 CALL                             R28 2 1
+      675 SETTABLEKS                       R28 R27 K43 ["Description"]
+      677 MOVE                             R28 R17
+      678 JUMPIFNOT                        R28 ; [+6]
+      679 GETUPVAL                         R28 14
+      680 GETUPVAL                         R29 20
+      681 DUPTABLE                         R30 K144 [{["layoutOrder"] = 3, ["text"]}]
+      682 SETTABLEKS                       R18 R30 K69 ["text"]
+      684 CALL                             R28 2 1
+      685 SETTABLEKS                       R28 R27 K67 ["ConsistentGameplayOffWarning"]
+      687 CALL                             R24 3 1
+      688 SETTABLEKS                       R24 R23 K80 ["BodyPartsCollidableOnDeath"]
+      690 CALL                             R20 3 -1
+      691 RETURN                           R20 -1
 
 MAIN:
         0 PREPVARARGS                      0

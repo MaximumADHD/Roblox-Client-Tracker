@@ -203,6 +203,46 @@ PROTO_11:
 
 PROTO_12:
         0 GETUPVAL                         R2 0
+        1 DUPTABLE                         R3 K1 [{"referenceImage"}]
+        2 DUPTABLE                         R4 K4 [{"content", "assetId"}]
+        3 GETUPVAL                         R5 1
+        4 GETTABLEKS                       R5 R5 K2 ["content"]
+        6 SETTABLEKS                       R5 R4 K2 ["content"]
+        8 GETUPVAL                         R5 2
+        9 SETTABLEKS                       R5 R4 K3 ["assetId"]
+       11 SETTABLEKS                       R4 R3 K0 ["referenceImage"]
+       13 GETUPVAL                         R4 3
+       14 GETTABLEKS                       R4 R4 K5 ["findIndex"]
+       16 MOVE                             R5 R0
+       17 NEWCLOSURE                       R6 P0
+       18 CAPTURE                          VAL R2
+       19 CALL                             R4 2 1
+       20 JUMPIFEQKNIL                     R4 ; [+6]
+       22 GETTABLE                         R5 R0 R4
+       23 GETTABLEKS                       R5 R5 K6 ["status"]
+       25 JUMPIFEQKS                       R5 K7 ["generating"] ; [+3]
+       27 MOVE                             R1 R0
+       28 RETURN                           R1 1
+       29 GETIMPORT                        R5 K10 [table.clone]
+       31 MOVE                             R6 R0
+       32 CALL                             R5 1 1
+       33 GETTABLE                         R7 R0 R4
+       34 GETIMPORT                        R8 K10 [table.clone]
+       36 MOVE                             R9 R7
+       37 CALL                             R8 1 1
+       38 MOVE                             R6 R8
+       39 MOVE                             R8 R3
+       40 LOADNIL                          R9
+       41 LOADNIL                          R10
+       42 FORGPREP                         R8
+       43 SETTABLE                         R12 R6 R11
+       44 FORGLOOP                         R8 2 ; [-2]
+       46 SETTABLE                         R6 R5 R4
+       47 MOVE                             R1 R5
+       48 RETURN                           R1 1
+
+PROTO_13:
+        0 GETUPVAL                         R2 0
         1 DUPTABLE                         R3 K4 [{[1] = "complete", ["previewId"], ["previewImage"]}]
         2 GETUPVAL                         R4 1
         3 SETTABLEKS                       R4 R3 K2 ["previewId"]
@@ -238,7 +278,7 @@ PROTO_12:
        42 MOVE                             R1 R5
        43 RETURN                           R1 1
 
-PROTO_13:
+PROTO_14:
         0 NEWCLOSURE                       R0 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -246,194 +286,260 @@ PROTO_13:
         4 CAPTURE                          UPVAL U3
         5 CAPTURE                          UPVAL U4
         6 CAPTURE                          UPVAL U5
-        7 GETUPVAL                         R2 6
-        8 GETTABLEKS                       R2 R2 K0 ["generate2DPreviewAsync"]
-       10 GETUPVAL                         R3 7
-       11 GETUPVAL                         R4 8
-       12 FASTPCALL                        pcall 3 ; [+2]
-       13 GETIMPORT                        R1 K2 [pcall]
-       15 CALL                             R1 3 2
-       16 JUMPIF                           R1 ; [+30]
-       17 GETIMPORT                        R3 K4 [warn]
-       19 LOADK                            R4 K5 ["[AvatarCreation] 2D generation failed:"]
-       20 MOVE                             R5 R2
-       21 CALL                             R3 2 0
-       22 GETUPVAL                         R4 0
-       23 CALL                             R4 0 1
-       24 JUMPIF                           R4 ; [+2]
-       25 LOADNIL                          R3
-       26 JUMP                             ; [+13]
-       27 GETUPVAL                         R4 1
-       28 GETTABLEKS                       R4 R4 K6 ["classify"]
-       30 MOVE                             R5 R2
-       31 CALL                             R4 1 1
-       32 GETUPVAL                         R5 2
-       33 LOADK                            R7 K7 ["sendAvatarCreationFailure"]
-       34 LOADK                            R8 K8 ["generate2D"]
-       35 MOVE                             R9 R4
-       36 NAMECALL                         R5 R5 K9 ["report"]
-       38 CALL                             R5 4 0
-       39 MOVE                             R3 R4
-       40 GETUPVAL                         R4 3
-       41 NEWCLOSURE                       R5 P1
-       42 CAPTURE                          UPVAL U4
-       43 CAPTURE                          VAL R3
-       44 CAPTURE                          UPVAL U5
-       45 CALL                             R4 1 0
-       46 RETURN                           R0 0
-       47 GETUPVAL                         R4 6
-       48 GETTABLEKS                       R4 R4 K10 ["load2DPreviewAsync"]
-       50 MOVE                             R5 R2
-       51 FASTPCALL                        pcall 2 ; [+2]
-       52 GETIMPORT                        R3 K2 [pcall]
-       54 CALL                             R3 2 2
-       55 JUMPIF                           R3 ; [+30]
-       56 GETIMPORT                        R5 K4 [warn]
-       58 LOADK                            R6 K11 ["[AvatarCreation] 2D preview load failed:"]
-       59 MOVE                             R7 R4
-       60 CALL                             R5 2 0
-       61 GETUPVAL                         R6 0
-       62 CALL                             R6 0 1
-       63 JUMPIF                           R6 ; [+2]
-       64 LOADNIL                          R5
-       65 JUMP                             ; [+13]
-       66 GETUPVAL                         R6 1
-       67 GETTABLEKS                       R6 R6 K6 ["classify"]
-       69 MOVE                             R7 R4
-       70 CALL                             R6 1 1
-       71 GETUPVAL                         R7 2
-       72 LOADK                            R9 K7 ["sendAvatarCreationFailure"]
-       73 LOADK                            R10 K12 ["load2D"]
-       74 MOVE                             R11 R6
-       75 NAMECALL                         R7 R7 K9 ["report"]
-       77 CALL                             R7 4 0
-       78 MOVE                             R5 R6
-       79 GETUPVAL                         R6 3
-       80 NEWCLOSURE                       R7 P1
-       81 CAPTURE                          UPVAL U4
-       82 CAPTURE                          VAL R5
-       83 CAPTURE                          UPVAL U5
-       84 CALL                             R6 1 0
-       85 RETURN                           R0 0
-       86 GETUPVAL                         R5 3
-       87 NEWCLOSURE                       R6 P2
-       88 CAPTURE                          UPVAL U4
-       89 CAPTURE                          VAL R2
-       90 CAPTURE                          VAL R4
-       91 CAPTURE                          UPVAL U5
-       92 CALL                             R5 1 0
-       93 RETURN                           R0 0
+        7 GETUPVAL                         R1 6
+        8 JUMPIFEQKNIL                     R1 ; [+63]
+       10 GETUPVAL                         R1 6
+       11 GETTABLEKS                       R1 R1 K0 ["assetId"]
+       13 JUMPIFNOTEQKNIL                  R1 ; [+50]
+       15 GETUPVAL                         R3 7
+       16 GETTABLEKS                       R3 R3 K1 ["uploadReferenceImageAsync"]
+       18 GETUPVAL                         R4 6
+       19 GETTABLEKS                       R4 R4 K2 ["content"]
+       21 FASTPCALL                        pcall 2 ; [+2]
+       22 GETIMPORT                        R2 K4 [pcall]
+       24 CALL                             R2 2 2
+       25 JUMPIF                           R2 ; [+30]
+       26 GETIMPORT                        R4 K6 [warn]
+       28 LOADK                            R5 K7 ["[AvatarCreation] Reference image upload failed:"]
+       29 MOVE                             R6 R3
+       30 CALL                             R4 2 0
+       31 GETUPVAL                         R5 0
+       32 CALL                             R5 0 1
+       33 JUMPIF                           R5 ; [+2]
+       34 LOADNIL                          R4
+       35 JUMP                             ; [+13]
+       36 GETUPVAL                         R5 1
+       37 GETTABLEKS                       R5 R5 K8 ["classify"]
+       39 LOADK                            R6 K9 ["REFERENCE_IMAGE_UPLOAD_FAILED"]
+       40 CALL                             R5 1 1
+       41 GETUPVAL                         R6 2
+       42 LOADK                            R8 K10 ["sendAvatarCreationFailure"]
+       43 LOADK                            R9 K11 ["uploadReferenceImage"]
+       44 MOVE                             R10 R5
+       45 NAMECALL                         R6 R6 K12 ["report"]
+       47 CALL                             R6 4 0
+       48 MOVE                             R4 R5
+       49 GETUPVAL                         R5 3
+       50 NEWCLOSURE                       R6 P1
+       51 CAPTURE                          UPVAL U4
+       52 CAPTURE                          VAL R4
+       53 CAPTURE                          UPVAL U5
+       54 CALL                             R5 1 0
+       55 RETURN                           R0 0
+       56 MOVE                             R1 R3
+       57 GETUPVAL                         R4 3
+       58 NEWCLOSURE                       R5 P2
+       59 CAPTURE                          UPVAL U4
+       60 CAPTURE                          UPVAL U6
+       61 CAPTURE                          VAL R3
+       62 CAPTURE                          UPVAL U5
+       63 CALL                             R4 1 0
+       64 GETUPVAL                         R3 8
+       65 LOADK                            R4 K13 [" [UserReferenceImage:rbxassetid://%*]"]
+       66 MOVE                             R6 R1
+       67 NAMECALL                         R4 R4 K14 ["format"]
+       69 CALL                             R4 2 1
+       70 CONCAT                           R2 R3 R4
+       71 SETUPVAL                         R2 8
+       72 GETUPVAL                         R2 7
+       73 GETTABLEKS                       R2 R2 K15 ["generate2DPreviewAsync"]
+       75 GETUPVAL                         R3 8
+       76 GETUPVAL                         R4 9
+       77 FASTPCALL                        pcall 3 ; [+2]
+       78 GETIMPORT                        R1 K4 [pcall]
+       80 CALL                             R1 3 2
+       81 JUMPIF                           R1 ; [+30]
+       82 GETIMPORT                        R3 K6 [warn]
+       84 LOADK                            R4 K16 ["[AvatarCreation] 2D generation failed:"]
+       85 MOVE                             R5 R2
+       86 CALL                             R3 2 0
+       87 GETUPVAL                         R4 0
+       88 CALL                             R4 0 1
+       89 JUMPIF                           R4 ; [+2]
+       90 LOADNIL                          R3
+       91 JUMP                             ; [+13]
+       92 GETUPVAL                         R4 1
+       93 GETTABLEKS                       R4 R4 K8 ["classify"]
+       95 MOVE                             R5 R2
+       96 CALL                             R4 1 1
+       97 GETUPVAL                         R5 2
+       98 LOADK                            R7 K10 ["sendAvatarCreationFailure"]
+       99 LOADK                            R8 K17 ["generate2D"]
+      100 MOVE                             R9 R4
+      101 NAMECALL                         R5 R5 K12 ["report"]
+      103 CALL                             R5 4 0
+      104 MOVE                             R3 R4
+      105 GETUPVAL                         R4 3
+      106 NEWCLOSURE                       R5 P1
+      107 CAPTURE                          UPVAL U4
+      108 CAPTURE                          VAL R3
+      109 CAPTURE                          UPVAL U5
+      110 CALL                             R4 1 0
+      111 RETURN                           R0 0
+      112 GETUPVAL                         R4 7
+      113 GETTABLEKS                       R4 R4 K18 ["load2DPreviewAsync"]
+      115 MOVE                             R5 R2
+      116 FASTPCALL                        pcall 2 ; [+2]
+      117 GETIMPORT                        R3 K4 [pcall]
+      119 CALL                             R3 2 2
+      120 JUMPIF                           R3 ; [+30]
+      121 GETIMPORT                        R5 K6 [warn]
+      123 LOADK                            R6 K19 ["[AvatarCreation] 2D preview load failed:"]
+      124 MOVE                             R7 R4
+      125 CALL                             R5 2 0
+      126 GETUPVAL                         R6 0
+      127 CALL                             R6 0 1
+      128 JUMPIF                           R6 ; [+2]
+      129 LOADNIL                          R5
+      130 JUMP                             ; [+13]
+      131 GETUPVAL                         R6 1
+      132 GETTABLEKS                       R6 R6 K8 ["classify"]
+      134 MOVE                             R7 R4
+      135 CALL                             R6 1 1
+      136 GETUPVAL                         R7 2
+      137 LOADK                            R9 K10 ["sendAvatarCreationFailure"]
+      138 LOADK                            R10 K20 ["load2D"]
+      139 MOVE                             R11 R6
+      140 NAMECALL                         R7 R7 K12 ["report"]
+      142 CALL                             R7 4 0
+      143 MOVE                             R5 R6
+      144 GETUPVAL                         R6 3
+      145 NEWCLOSURE                       R7 P1
+      146 CAPTURE                          UPVAL U4
+      147 CAPTURE                          VAL R5
+      148 CAPTURE                          UPVAL U5
+      149 CALL                             R6 1 0
+      150 RETURN                           R0 0
+      151 GETUPVAL                         R5 3
+      152 NEWCLOSURE                       R6 P3
+      153 CAPTURE                          UPVAL U4
+      154 CAPTURE                          VAL R2
+      155 CAPTURE                          VAL R4
+      156 CAPTURE                          UPVAL U5
+      157 CALL                             R5 1 0
+      158 RETURN                           R0 0
 
-PROTO_14:
-        0 GETUPVAL                         R3 0
-        1 CALL                             R3 0 0
-        2 GETUPVAL                         R3 1
-        3 GETTABLEKS                       R3 R3 K0 ["current"]
-        5 JUMPIFNOTEQKNIL                  R3 ; [+2]
-        7 LOADB                            R5 0 +1
-        8 LOADB                            R5 1
-        9 FASTCALL2K                       ASSERT R5 K1 ; [+4]
-       11 LOADK                            R6 K1 ["generation tags missing"]
-       12 GETIMPORT                        R4 K3 [assert]
-       14 CALL                             R4 2 0
-       15 GETTABLEKS                       R5 R3 K4 ["effort"]
-       17 JUMPIFEQKNIL                     R5 ; [+11]
-       19 LOADK                            R4 K5 ["%* [PipelineName:%*] [Effort:%*]"]
-       20 MOVE                             R6 R1
-       21 GETTABLEKS                       R7 R3 K6 ["pipeline"]
-       23 GETTABLEKS                       R8 R3 K4 ["effort"]
-       25 NAMECALL                         R4 R4 K7 ["format"]
-       27 CALL                             R4 4 1
+PROTO_15:
+        0 GETUPVAL                         R4 0
+        1 CALL                             R4 0 0
+        2 GETUPVAL                         R4 1
+        3 GETTABLEKS                       R4 R4 K0 ["current"]
+        5 JUMPIFNOTEQKNIL                  R4 ; [+2]
+        7 LOADB                            R6 0 +1
+        8 LOADB                            R6 1
+        9 FASTCALL2K                       ASSERT R6 K1 ; [+4]
+       11 LOADK                            R7 K1 ["generation tags missing"]
+       12 GETIMPORT                        R5 K3 [assert]
+       14 CALL                             R5 2 0
+       15 GETTABLEKS                       R6 R4 K4 ["effort"]
+       17 JUMPIFEQKNIL                     R6 ; [+11]
+       19 LOADK                            R5 K5 ["%* [PipelineName:%*] [Effort:%*]"]
+       20 MOVE                             R7 R1
+       21 GETTABLEKS                       R8 R4 K6 ["pipeline"]
+       23 GETTABLEKS                       R9 R4 K4 ["effort"]
+       25 NAMECALL                         R5 R5 K7 ["format"]
+       27 CALL                             R5 4 1
        28 JUMP                             ; [+7]
-       29 LOADK                            R4 K8 ["%* [PipelineName:%*]"]
-       30 MOVE                             R6 R1
-       31 GETTABLEKS                       R7 R3 K6 ["pipeline"]
-       33 NAMECALL                         R4 R4 K7 ["format"]
-       35 CALL                             R4 3 1
-       36 GETTABLEKS                       R5 R3 K9 ["dynamicHead"]
-       38 JUMPIFEQKNIL                     R5 ; [+9]
-       40 MOVE                             R5 R4
-       41 LOADK                            R6 K10 [" [dynamic_head:%*]"]
-       42 GETTABLEKS                       R8 R3 K9 ["dynamicHead"]
-       44 NAMECALL                         R6 R6 K7 ["format"]
-       46 CALL                             R6 2 1
-       47 CONCAT                           R4 R5 R6
-       48 GETTABLEKS                       R5 R3 K11 ["r15Plus"]
-       50 JUMPIFEQKNIL                     R5 ; [+9]
-       52 MOVE                             R5 R4
-       53 LOADK                            R6 K12 [" [r15_plus:%*]"]
-       54 GETTABLEKS                       R8 R3 K11 ["r15Plus"]
-       56 NAMECALL                         R6 R6 K7 ["format"]
-       58 CALL                             R6 2 1
-       59 CONCAT                           R4 R5 R6
-       60 GETUPVAL                         R5 2
-       61 GETIMPORT                        R6 K15 [task.spawn]
-       63 NEWCLOSURE                       R7 P0
+       29 LOADK                            R5 K8 ["%* [PipelineName:%*]"]
+       30 MOVE                             R7 R1
+       31 GETTABLEKS                       R8 R4 K6 ["pipeline"]
+       33 NAMECALL                         R5 R5 K7 ["format"]
+       35 CALL                             R5 3 1
+       36 GETTABLEKS                       R6 R4 K9 ["dynamicHead"]
+       38 JUMPIFEQKNIL                     R6 ; [+9]
+       40 MOVE                             R6 R5
+       41 LOADK                            R7 K10 [" [dynamic_head:%*]"]
+       42 GETTABLEKS                       R9 R4 K9 ["dynamicHead"]
+       44 NAMECALL                         R7 R7 K7 ["format"]
+       46 CALL                             R7 2 1
+       47 CONCAT                           R5 R6 R7
+       48 GETTABLEKS                       R6 R4 K11 ["r15Plus"]
+       50 JUMPIFEQKNIL                     R6 ; [+9]
+       52 MOVE                             R6 R5
+       53 LOADK                            R7 K12 [" [r15_plus:%*]"]
+       54 GETTABLEKS                       R9 R4 K11 ["r15Plus"]
+       56 NAMECALL                         R7 R7 K7 ["format"]
+       58 CALL                             R7 2 1
+       59 CONCAT                           R5 R6 R7
+       60 GETUPVAL                         R6 2
+       61 GETIMPORT                        R7 K15 [task.spawn]
+       63 NEWCLOSURE                       R8 P0
        64 CAPTURE                          UPVAL U3
        65 CAPTURE                          UPVAL U4
        66 CAPTURE                          UPVAL U5
        67 CAPTURE                          UPVAL U6
        68 CAPTURE                          VAL R0
        69 CAPTURE                          UPVAL U7
-       70 CAPTURE                          UPVAL U8
-       71 CAPTURE                          REF R4
-       72 CAPTURE                          VAL R2
-       73 CALL                             R6 1 1
-       74 SETTABLEKS                       R6 R5 K0 ["current"]
-       76 CLOSEUPVALS                      R4
-       77 RETURN                           R0 0
+       70 CAPTURE                          VAL R3
+       71 CAPTURE                          UPVAL U8
+       72 CAPTURE                          REF R5
+       73 CAPTURE                          VAL R2
+       74 CALL                             R7 1 1
+       75 SETTABLEKS                       R7 R6 K0 ["current"]
+       77 CLOSEUPVALS                      R5
+       78 RETURN                           R0 0
 
-PROTO_15:
+PROTO_16:
         0 GETIMPORT                        R1 K2 [table.clone]
         2 MOVE                             R2 R0
         3 CALL                             R1 1 1
-        4 DUPTABLE                         R4 K8 [{["id"], ["promptText"], ["referencePreviewId"], ["status"] = "generating"}]
+        4 DUPTABLE                         R4 K9 [{["id"], ["promptText"], ["referenceImage"], ["referencePreviewId"], ["status"] = "generating"}]
         5 GETUPVAL                         R5 0
         6 SETTABLEKS                       R5 R4 K3 ["id"]
         8 GETUPVAL                         R5 1
         9 SETTABLEKS                       R5 R4 K4 ["promptText"]
        11 GETUPVAL                         R5 2
-       12 SETTABLEKS                       R5 R4 K5 ["referencePreviewId"]
-       14 FASTCALL2                        TABLE_INSERT R1 R4 ; [+4]
-       16 MOVE                             R3 R1
-       17 GETIMPORT                        R2 K10 [table.insert]
-       19 CALL                             R2 2 0
-       20 RETURN                           R1 1
-
-PROTO_16:
-        0 LENGTH                           R2 R0
-        1 JUMPIFEQKN                       R2 K0 [0] ; [+4]
-        3 GETUPVAL                         R2 0
-        4 JUMPIFEQKNIL                     R2 ; [+2]
-        6 RETURN                           R0 0
-        7 GETUPVAL                         R2 1
-        8 SETTABLEKS                       R1 R2 K1 ["current"]
-       10 GETUPVAL                         R2 2
-       11 GETTABLEKS                       R3 R2 K1 ["current"]
-       13 ADDK                             R3 R3 K2 [1]
-       14 SETTABLEKS                       R3 R2 K1 ["current"]
-       16 GETIMPORT                        R2 K5 [string.format]
-       18 LOADK                            R3 K6 ["turn-%d"]
-       19 GETUPVAL                         R4 2
-       20 GETTABLEKS                       R4 R4 K1 ["current"]
-       22 CALL                             R2 2 1
-       23 GETUPVAL                         R3 3
-       24 GETUPVAL                         R4 4
-       25 CALL                             R3 1 1
-       26 GETUPVAL                         R4 5
-       27 NEWCLOSURE                       R5 P0
-       28 CAPTURE                          VAL R2
-       29 CAPTURE                          VAL R0
-       30 CAPTURE                          VAL R3
-       31 CALL                             R4 1 0
-       32 GETUPVAL                         R4 6
-       33 MOVE                             R5 R2
-       34 MOVE                             R6 R0
-       35 MOVE                             R7 R3
-       36 CALL                             R4 3 0
-       37 RETURN                           R0 0
+       12 SETTABLEKS                       R5 R4 K5 ["referenceImage"]
+       14 GETUPVAL                         R5 3
+       15 SETTABLEKS                       R5 R4 K6 ["referencePreviewId"]
+       17 FASTCALL2                        TABLE_INSERT R1 R4 ; [+4]
+       19 MOVE                             R3 R1
+       20 GETIMPORT                        R2 K11 [table.insert]
+       22 CALL                             R2 2 0
+       23 RETURN                           R1 1
 
 PROTO_17:
+        0 LENGTH                           R3 R0
+        1 JUMPIFNOTEQKN                    R3 K0 [0] ; [+3]
+        3 JUMPIFEQKNIL                     R2 ; [+4]
+        5 GETUPVAL                         R3 0
+        6 JUMPIFEQKNIL                     R3 ; [+2]
+        8 RETURN                           R0 0
+        9 GETUPVAL                         R3 1
+       10 SETTABLEKS                       R1 R3 K1 ["current"]
+       12 GETUPVAL                         R3 2
+       13 GETTABLEKS                       R4 R3 K1 ["current"]
+       15 ADDK                             R4 R4 K2 [1]
+       16 SETTABLEKS                       R4 R3 K1 ["current"]
+       18 GETIMPORT                        R3 K5 [string.format]
+       20 LOADK                            R4 K6 ["turn-%d"]
+       21 GETUPVAL                         R5 2
+       22 GETTABLEKS                       R5 R5 K1 ["current"]
+       24 CALL                             R3 2 1
+       25 GETUPVAL                         R4 3
+       26 GETUPVAL                         R5 4
+       27 CALL                             R4 1 1
+       28 JUMPIFEQKNIL                     R2 ; [+5]
+       30 DUPTABLE                         R5 K8 [{"content"}]
+       31 SETTABLEKS                       R2 R5 K7 ["content"]
+       33 JUMP                             ; [+1]
+       34 LOADNIL                          R5
+       35 GETUPVAL                         R6 5
+       36 NEWCLOSURE                       R7 P0
+       37 CAPTURE                          VAL R3
+       38 CAPTURE                          VAL R0
+       39 CAPTURE                          VAL R5
+       40 CAPTURE                          VAL R4
+       41 CALL                             R6 1 0
+       42 GETUPVAL                         R6 6
+       43 MOVE                             R7 R3
+       44 MOVE                             R8 R0
+       45 MOVE                             R9 R4
+       46 MOVE                             R10 R5
+       47 CALL                             R6 4 0
+       48 RETURN                           R0 0
+
+PROTO_18:
         0 GETUPVAL                         R2 0
         1 GETUPVAL                         R3 1
         2 GETTABLEKS                       R3 R3 K0 ["findIndex"]
@@ -455,20 +561,22 @@ PROTO_17:
        22 GETIMPORT                        R6 K4 [table.insert]
        24 CALL                             R6 2 0
        25 FORNLOOP                         R3
-       26 DUPTABLE                         R5 K10 [{["id"], ["promptText"], ["referencePreviewId"], ["status"] = "generating"}]
+       26 DUPTABLE                         R5 K11 [{["id"], ["promptText"], ["referenceImage"], ["referencePreviewId"], ["status"] = "generating"}]
        27 GETUPVAL                         R6 2
        28 SETTABLEKS                       R6 R5 K5 ["id"]
        30 GETUPVAL                         R6 3
        31 SETTABLEKS                       R6 R5 K6 ["promptText"]
        33 GETUPVAL                         R6 4
-       34 SETTABLEKS                       R6 R5 K7 ["referencePreviewId"]
-       36 FASTCALL2                        TABLE_INSERT R2 R5 ; [+4]
-       38 MOVE                             R4 R2
-       39 GETIMPORT                        R3 K4 [table.insert]
-       41 CALL                             R3 2 0
-       42 RETURN                           R2 1
+       34 SETTABLEKS                       R6 R5 K7 ["referenceImage"]
+       36 GETUPVAL                         R6 5
+       37 SETTABLEKS                       R6 R5 K8 ["referencePreviewId"]
+       39 FASTCALL2                        TABLE_INSERT R2 R5 ; [+4]
+       41 MOVE                             R4 R2
+       42 GETIMPORT                        R3 K4 [table.insert]
+       44 CALL                             R3 2 0
+       45 RETURN                           R2 1
 
-PROTO_18:
+PROTO_19:
         0 GETUPVAL                         R2 0
         1 GETUPVAL                         R3 1
         2 GETTABLEKS                       R3 R3 K0 ["findIndex"]
@@ -482,35 +590,40 @@ PROTO_18:
        12 GETUPVAL                         R3 0
        13 GETTABLE                         R2 R3 R1
        14 GETTABLEKS                       R2 R2 K1 ["promptText"]
-       16 GETUPVAL                         R3 2
-       17 GETUPVAL                         R4 0
-       18 MOVE                             R5 R1
-       19 CALL                             R3 2 1
-       20 GETUPVAL                         R4 3
-       21 GETTABLEKS                       R5 R4 K2 ["current"]
-       23 ADDK                             R5 R5 K3 [1]
-       24 SETTABLEKS                       R5 R4 K2 ["current"]
-       26 GETIMPORT                        R4 K6 [string.format]
-       28 LOADK                            R5 K7 ["turn-%d"]
-       29 GETUPVAL                         R6 3
-       30 GETTABLEKS                       R6 R6 K2 ["current"]
-       32 CALL                             R4 2 1
-       33 GETUPVAL                         R5 4
-       34 NEWCLOSURE                       R6 P1
-       35 CAPTURE                          VAL R0
-       36 CAPTURE                          UPVAL U1
-       37 CAPTURE                          VAL R4
-       38 CAPTURE                          VAL R2
-       39 CAPTURE                          VAL R3
-       40 CALL                             R5 1 0
-       41 GETUPVAL                         R5 5
-       42 MOVE                             R6 R4
-       43 MOVE                             R7 R2
-       44 MOVE                             R8 R3
-       45 CALL                             R5 3 0
-       46 RETURN                           R0 0
+       16 GETUPVAL                         R4 0
+       17 GETTABLE                         R3 R4 R1
+       18 GETTABLEKS                       R3 R3 K2 ["referenceImage"]
+       20 GETUPVAL                         R4 2
+       21 GETUPVAL                         R5 0
+       22 MOVE                             R6 R1
+       23 CALL                             R4 2 1
+       24 GETUPVAL                         R5 3
+       25 GETTABLEKS                       R6 R5 K3 ["current"]
+       27 ADDK                             R6 R6 K4 [1]
+       28 SETTABLEKS                       R6 R5 K3 ["current"]
+       30 GETIMPORT                        R5 K7 [string.format]
+       32 LOADK                            R6 K8 ["turn-%d"]
+       33 GETUPVAL                         R7 3
+       34 GETTABLEKS                       R7 R7 K3 ["current"]
+       36 CALL                             R5 2 1
+       37 GETUPVAL                         R6 4
+       38 NEWCLOSURE                       R7 P1
+       39 CAPTURE                          VAL R0
+       40 CAPTURE                          UPVAL U1
+       41 CAPTURE                          VAL R5
+       42 CAPTURE                          VAL R2
+       43 CAPTURE                          VAL R3
+       44 CAPTURE                          VAL R4
+       45 CALL                             R6 1 0
+       46 GETUPVAL                         R6 5
+       47 MOVE                             R7 R5
+       48 MOVE                             R8 R2
+       49 MOVE                             R9 R4
+       50 MOVE                             R10 R3
+       51 CALL                             R6 4 0
+       52 RETURN                           R0 0
 
-PROTO_19:
+PROTO_20:
         0 GETIMPORT                        R1 K2 [table.clone]
         2 MOVE                             R2 R0
         3 CALL                             R1 1 1
@@ -538,7 +651,7 @@ PROTO_19:
        29 FORNLOOP                         R2
        30 RETURN                           R1 1
 
-PROTO_20:
+PROTO_21:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 GETUPVAL                         R0 1
@@ -548,11 +661,11 @@ PROTO_20:
         7 CALL                             R0 1 0
         8 RETURN                           R0 0
         9 GETUPVAL                         R0 3
-       10 DUPCLOSURE                       R1 K0 [PROTO_19]
+       10 DUPCLOSURE                       R1 K0 [PROTO_20]
        11 CALL                             R0 1 0
        12 RETURN                           R0 0
 
-PROTO_21:
+PROTO_22:
         0 JUMPIFEQKNIL                     R0 ; [+6]
         2 GETTABLEKS                       R1 R0 K0 ["confirmedTurnId"]
         4 GETUPVAL                         R2 0
@@ -565,7 +678,7 @@ PROTO_21:
        14 SETTABLEKS                       R2 R1 K3 ["errorCode"]
        16 RETURN                           R1 1
 
-PROTO_22:
+PROTO_23:
         0 GETUPVAL                         R3 0
         1 CALL                             R3 0 1
         2 JUMPIF                           R3 ; [+2]
@@ -589,7 +702,7 @@ PROTO_22:
        22 CALL                             R3 1 0
        23 RETURN                           R0 0
 
-PROTO_23:
+PROTO_24:
         0 JUMPIFEQKNIL                     R0 ; [+10]
         2 GETTABLEKS                       R1 R0 K0 ["type"]
         4 JUMPIFNOTEQKS                    R1 K1 ["running"] ; [+6]
@@ -651,7 +764,7 @@ PROTO_23:
        94 SETTABLEKS                       R2 R1 K19 ["thoughtByNode"]
        96 RETURN                           R1 1
 
-PROTO_24:
+PROTO_25:
         0 LOADB                            R1 0
         1 GETTABLEKS                       R2 R0 K0 ["PreviewModel"]
         3 JUMPIFEQKNIL                     R2 ; [+22]
@@ -677,7 +790,7 @@ PROTO_24:
        32 CALL                             R2 1 0
        33 RETURN                           R0 0
 
-PROTO_25:
+PROTO_26:
         0 JUMPIFEQKNIL                     R0 ; [+10]
         2 GETTABLEKS                       R1 R0 K0 ["type"]
         4 JUMPIFNOTEQKS                    R1 K1 ["running"] ; [+6]
@@ -696,7 +809,7 @@ PROTO_25:
        23 SETTABLEKS                       R2 R1 K9 ["step"]
        25 RETURN                           R1 1
 
-PROTO_26:
+PROTO_27:
         0 NEWCLOSURE                       R0 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -747,7 +860,7 @@ PROTO_26:
        52 CALL                             R5 1 0
        53 GETUPVAL                         R5 8
        54 CALL                             R5 0 1
-       55 JUMPIFNOT                        R5 ; [+174]
+       55 JUMPIFNOT                        R5 ; [+208]
        56 JUMPIFEQKNIL                     R4 ; [+3]
        58 JUMPIFNOTEQKS                    R4 K10 [""] ; [+29]
        60 GETIMPORT                        R5 K4 [warn]
@@ -877,89 +990,112 @@ PROTO_26:
       204 CALL                             R7 3 0
       205 GETUPVAL                         R7 21
       206 CALL                             R7 0 1
-      207 JUMPIFNOT                        R7 ; [+10]
-      208 GETUPVAL                         R7 2
-      209 LOADK                            R9 K24 ["sendAvatarCreationUsage"]
-      210 MOVE                             R10 R4
-      211 GETUPVAL                         R11 22
-      212 MOVE                             R12 R6
-      213 CALL                             R11 1 1
-      214 GETUPVAL                         R12 20
-      215 NAMECALL                         R7 R7 K9 ["report"]
-      217 CALL                             R7 5 0
-      218 GETUPVAL                         R7 23
-      219 GETTABLEKS                       R7 R7 K25 ["disable"]
-      221 CALL                             R7 0 0
-      222 GETUPVAL                         R7 24
-      223 NEWTABLE                         R8 0 0
-      225 CALL                             R7 1 0
-      226 GETUPVAL                         R7 3
-      227 LOADNIL                          R8
-      228 CALL                             R7 1 0
-      229 RETURN                           R0 0
-      230 GETUPVAL                         R6 6
-      231 GETTABLEKS                       R6 R6 K26 ["load3DAvatarAsync"]
-      233 MOVE                             R7 R3
-      234 FASTPCALL                        pcall 2 ; [+2]
-      235 GETIMPORT                        R5 K2 [pcall]
-      237 CALL                             R5 2 2
-      238 JUMPIF                           R5 ; [+29]
-      239 GETIMPORT                        R7 K4 [warn]
-      241 LOADK                            R8 K27 ["[AvatarCreation] 3D load failed:"]
-      242 MOVE                             R9 R6
-      243 CALL                             R7 2 0
-      244 GETUPVAL                         R8 0
-      245 CALL                             R8 0 1
-      246 JUMPIF                           R8 ; [+2]
-      247 LOADNIL                          R7
-      248 JUMP                             ; [+13]
-      249 GETUPVAL                         R8 1
-      250 GETTABLEKS                       R8 R8 K6 ["classify"]
-      252 MOVE                             R9 R6
-      253 CALL                             R8 1 1
-      254 GETUPVAL                         R9 2
-      255 LOADK                            R11 K7 ["sendAvatarCreationFailure"]
-      256 LOADK                            R12 K28 ["load3D"]
-      257 MOVE                             R13 R8
-      258 NAMECALL                         R9 R9 K9 ["report"]
-      260 CALL                             R9 4 0
-      261 MOVE                             R7 R8
-      262 GETUPVAL                         R8 3
-      263 NEWCLOSURE                       R9 P2
-      264 CAPTURE                          UPVAL U4
-      265 CAPTURE                          VAL R7
-      266 CALL                             R8 1 0
-      267 RETURN                           R0 0
-      268 GETUPVAL                         R7 6
-      269 GETTABLEKS                       R7 R7 K29 ["createGeneratedAvatarModelAsync"]
-      271 MOVE                             R8 R6
-      272 CALL                             R7 1 1
-      273 GETUPVAL                         R9 10
-      274 CALL                             R9 0 1
-      275 JUMPIFNOT                        R9 ; [+3]
-      276 GETUPVAL                         R8 11
-      277 CALL                             R8 0 1
-      278 JUMP                             ; [+1]
-      279 GETUPVAL                         R8 12
-      280 SETTABLEKS                       R8 R7 K19 ["Name"]
-      282 GETUPVAL                         R8 18
-      283 GETTABLEKS                       R8 R8 K23 ["placeGeneratedAvatar"]
-      285 GETUPVAL                         R9 19
-      286 MOVE                             R10 R7
-      287 GETUPVAL                         R11 20
-      288 CALL                             R8 3 0
-      289 GETUPVAL                         R8 23
-      290 GETTABLEKS                       R8 R8 K25 ["disable"]
-      292 CALL                             R8 0 0
-      293 GETUPVAL                         R8 24
-      294 NEWTABLE                         R9 0 0
-      296 CALL                             R8 1 0
-      297 GETUPVAL                         R8 3
-      298 LOADNIL                          R9
-      299 CALL                             R8 1 0
-      300 RETURN                           R0 0
+      207 JUMPIFNOT                        R7 ; [+44]
+      208 NEWTABLE                         R7 0 0
+      210 LOADN                            R10 1
+      211 GETUPVAL                         R8 22
+      212 LOADN                            R9 1
+      213 FORNPREP                         R8
+      214 GETUPVAL                         R12 23
+      215 GETTABLE                         R11 R12 R10
+      216 GETTABLEKS                       R11 R11 K24 ["referenceImage"]
+      218 JUMPIFEQKNIL                     R11 ; [+21]
+      220 GETTABLEKS                       R12 R11 K25 ["assetId"]
+      222 JUMPIFEQKNIL                     R12 ; [+17]
+      224 GETIMPORT                        R12 K28 [table.find]
+      226 MOVE                             R13 R7
+      227 GETTABLEKS                       R14 R11 K25 ["assetId"]
+      229 CALL                             R12 2 1
+      230 JUMPIFNOTEQKNIL                  R12 ; [+9]
+      232 GETTABLEKS                       R14 R11 K25 ["assetId"]
+      234 FASTCALL2                        TABLE_INSERT R7 R14 ; [+4]
+      236 MOVE                             R13 R7
+      237 GETIMPORT                        R12 K30 [table.insert]
+      239 CALL                             R12 2 0
+      240 FORNLOOP                         R8
+      241 GETUPVAL                         R8 2
+      242 LOADK                            R10 K31 ["sendAvatarCreationUsage"]
+      243 MOVE                             R11 R4
+      244 GETUPVAL                         R12 24
+      245 MOVE                             R13 R6
+      246 CALL                             R12 1 1
+      247 GETUPVAL                         R13 20
+      248 MOVE                             R14 R7
+      249 NAMECALL                         R8 R8 K9 ["report"]
+      251 CALL                             R8 6 0
+      252 GETUPVAL                         R7 25
+      253 GETTABLEKS                       R7 R7 K32 ["disable"]
+      255 CALL                             R7 0 0
+      256 GETUPVAL                         R7 26
+      257 NEWTABLE                         R8 0 0
+      259 CALL                             R7 1 0
+      260 GETUPVAL                         R7 3
+      261 LOADNIL                          R8
+      262 CALL                             R7 1 0
+      263 RETURN                           R0 0
+      264 GETUPVAL                         R6 6
+      265 GETTABLEKS                       R6 R6 K33 ["load3DAvatarAsync"]
+      267 MOVE                             R7 R3
+      268 FASTPCALL                        pcall 2 ; [+2]
+      269 GETIMPORT                        R5 K2 [pcall]
+      271 CALL                             R5 2 2
+      272 JUMPIF                           R5 ; [+29]
+      273 GETIMPORT                        R7 K4 [warn]
+      275 LOADK                            R8 K34 ["[AvatarCreation] 3D load failed:"]
+      276 MOVE                             R9 R6
+      277 CALL                             R7 2 0
+      278 GETUPVAL                         R8 0
+      279 CALL                             R8 0 1
+      280 JUMPIF                           R8 ; [+2]
+      281 LOADNIL                          R7
+      282 JUMP                             ; [+13]
+      283 GETUPVAL                         R8 1
+      284 GETTABLEKS                       R8 R8 K6 ["classify"]
+      286 MOVE                             R9 R6
+      287 CALL                             R8 1 1
+      288 GETUPVAL                         R9 2
+      289 LOADK                            R11 K7 ["sendAvatarCreationFailure"]
+      290 LOADK                            R12 K35 ["load3D"]
+      291 MOVE                             R13 R8
+      292 NAMECALL                         R9 R9 K9 ["report"]
+      294 CALL                             R9 4 0
+      295 MOVE                             R7 R8
+      296 GETUPVAL                         R8 3
+      297 NEWCLOSURE                       R9 P2
+      298 CAPTURE                          UPVAL U4
+      299 CAPTURE                          VAL R7
+      300 CALL                             R8 1 0
+      301 RETURN                           R0 0
+      302 GETUPVAL                         R7 6
+      303 GETTABLEKS                       R7 R7 K36 ["createGeneratedAvatarModelAsync"]
+      305 MOVE                             R8 R6
+      306 CALL                             R7 1 1
+      307 GETUPVAL                         R9 10
+      308 CALL                             R9 0 1
+      309 JUMPIFNOT                        R9 ; [+3]
+      310 GETUPVAL                         R8 11
+      311 CALL                             R8 0 1
+      312 JUMP                             ; [+1]
+      313 GETUPVAL                         R8 12
+      314 SETTABLEKS                       R8 R7 K19 ["Name"]
+      316 GETUPVAL                         R8 18
+      317 GETTABLEKS                       R8 R8 K23 ["placeGeneratedAvatar"]
+      319 GETUPVAL                         R9 19
+      320 MOVE                             R10 R7
+      321 GETUPVAL                         R11 20
+      322 CALL                             R8 3 0
+      323 GETUPVAL                         R8 25
+      324 GETTABLEKS                       R8 R8 K32 ["disable"]
+      326 CALL                             R8 0 0
+      327 GETUPVAL                         R8 26
+      328 NEWTABLE                         R9 0 0
+      330 CALL                             R8 1 0
+      331 GETUPVAL                         R8 3
+      332 LOADNIL                          R9
+      333 CALL                             R8 1 0
+      334 RETURN                           R0 0
 
-PROTO_27:
+PROTO_28:
         0 GETUPVAL                         R2 0
         1 GETUPVAL                         R3 1
         2 GETTABLEKS                       R3 R3 K0 ["findIndex"]
@@ -1020,14 +1156,16 @@ PROTO_27:
        70 CAPTURE                          UPVAL U21
        71 CAPTURE                          VAL R5
        72 CAPTURE                          UPVAL U22
-       73 CAPTURE                          UPVAL U23
-       74 CAPTURE                          UPVAL U24
-       75 CAPTURE                          UPVAL U25
-       76 CALL                             R7 1 1
-       77 SETTABLEKS                       R7 R6 K5 ["current"]
-       79 RETURN                           R0 0
+       73 CAPTURE                          VAL R1
+       74 CAPTURE                          UPVAL U0
+       75 CAPTURE                          UPVAL U23
+       76 CAPTURE                          UPVAL U24
+       77 CAPTURE                          UPVAL U25
+       78 CALL                             R7 1 1
+       79 SETTABLEKS                       R7 R6 K5 ["current"]
+       81 RETURN                           R0 0
 
-PROTO_28:
+PROTO_29:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 GETUPVAL                         R0 1
@@ -1041,7 +1179,7 @@ PROTO_28:
        12 CALL                             R0 1 0
        13 RETURN                           R0 0
 
-PROTO_29:
+PROTO_30:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["enabled"]
         3 JUMPIF                           R0 ; [+9]
@@ -1100,7 +1238,7 @@ PROTO_29:
        83 SETTABLEKS                       R1 R0 K20 ["errorCode"]
        85 RETURN                           R0 1
 
-PROTO_30:
+PROTO_31:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["ContextServices"]
         3 GETTABLEKS                       R0 R0 K1 ["Analytics"]
@@ -1378,7 +1516,7 @@ MAIN:
       199 DUPCLOSURE                       R26 K37 [PROTO_4]
       200 CAPTURE                          VAL R1
       201 DUPCLOSURE                       R27 K38 [PROTO_5]
-      202 DUPCLOSURE                       R28 K39 [PROTO_30]
+      202 DUPCLOSURE                       R28 K39 [PROTO_31]
       203 CAPTURE                          VAL R2
       204 CAPTURE                          VAL R3
       205 CAPTURE                          VAL R6

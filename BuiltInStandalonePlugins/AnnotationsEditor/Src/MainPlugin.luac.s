@@ -103,20 +103,25 @@ PROTO_4:
        69 DUPTABLE                         R7 K23 [{"AnnotationsApp"}]
        70 GETUPVAL                         R8 3
        71 GETUPVAL                         R9 4
-       72 DUPTABLE                         R10 K28 [{"plugin", "onSaveNote", "availableTools", "acquirePointer"}]
+       72 DUPTABLE                         R10 K29 [{"plugin", "onSaveNote", "availableTools", "acquirePointer", "areSavedNotesReadOnly"}]
        73 GETTABLEKS                       R11 R0 K24 ["plugin"]
        75 SETTABLEKS                       R11 R10 K24 ["plugin"]
        77 SETTABLEKS                       R1 R10 K25 ["onSaveNote"]
        79 GETUPVAL                         R11 5
        80 SETTABLEKS                       R11 R10 K26 ["availableTools"]
        82 GETUPVAL                         R11 6
-       83 GETTABLEKS                       R12 R0 K29 ["dataModel"]
+       83 GETTABLEKS                       R12 R0 K30 ["dataModel"]
        85 CALL                             R11 1 1
        86 SETTABLEKS                       R11 R10 K27 ["acquirePointer"]
-       88 CALL                             R8 2 1
-       89 SETTABLEKS                       R8 R7 K22 ["AnnotationsApp"]
-       91 CALL                             R4 3 -1
-       92 RETURN                           R4 -1
+       88 GETTABLEKS                       R12 R0 K30 ["dataModel"]
+       90 JUMPIFNOTEQKS                    R12 K31 ["Edit"] ; [+2]
+       92 LOADB                            R11 0 +1
+       93 LOADB                            R11 1
+       94 SETTABLEKS                       R11 R10 K28 ["areSavedNotesReadOnly"]
+       96 CALL                             R8 2 1
+       97 SETTABLEKS                       R8 R7 K22 ["AnnotationsApp"]
+       99 CALL                             R4 3 -1
+      100 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

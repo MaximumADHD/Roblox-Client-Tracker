@@ -231,106 +231,119 @@ MAIN:
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["React"]
+       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["Foundation"]
-       34 CALL                             R4 1 1
-       35 GETIMPORT                        R5 K5 [require]
-       37 GETTABLEKS                       R6 R0 K11 ["Src"]
-       39 GETTABLEKS                       R6 R6 K12 ["Types"]
-       41 CALL                             R5 1 1
-       42 GETIMPORT                        R6 K5 [require]
-       44 GETTABLEKS                       R7 R0 K11 ["Src"]
-       46 GETTABLEKS                       R7 R7 K13 ["Networking"]
-       48 CALL                             R6 1 1
-       49 GETIMPORT                        R7 K5 [require]
-       51 GETTABLEKS                       R8 R0 K11 ["Src"]
-       53 GETTABLEKS                       R8 R8 K14 ["Hooks"]
-       55 GETTABLEKS                       R8 R8 K15 ["useLayoutInfo"]
+       30 GETTABLEKS                       R5 R0 K10 ["Src"]
+       32 GETTABLEKS                       R5 R5 K11 ["Util"]
+       34 GETTABLEKS                       R5 R5 K12 ["Images"]
+       36 CALL                             R4 1 1
+       37 GETIMPORT                        R5 K5 [require]
+       39 GETTABLEKS                       R6 R0 K10 ["Src"]
+       41 GETTABLEKS                       R6 R6 K13 ["Networking"]
+       43 CALL                             R5 1 1
+       44 GETIMPORT                        R6 K5 [require]
+       46 GETTABLEKS                       R7 R0 K6 ["Packages"]
+       48 GETTABLEKS                       R7 R7 K14 ["React"]
+       50 CALL                             R6 1 1
+       51 GETIMPORT                        R7 K5 [require]
+       53 GETIMPORT                        R8 K1 [script]
+       55 GETTABLEKS                       R8 R8 K15 ["Shimmer"]
        57 CALL                             R7 1 1
        58 GETIMPORT                        R8 K5 [require]
-       60 GETTABLEKS                       R9 R0 K11 ["Src"]
-       62 GETTABLEKS                       R9 R9 K16 ["Resources"]
-       64 GETTABLEKS                       R9 R9 K17 ["PluginStyles"]
-       66 CALL                             R8 1 1
-       67 GETIMPORT                        R9 K5 [require]
-       69 GETIMPORT                        R10 K1 [script]
-       71 GETTABLEKS                       R10 R10 K18 ["Shimmer"]
+       60 GETTABLEKS                       R9 R0 K10 ["Src"]
+       62 GETTABLEKS                       R9 R9 K16 ["Types"]
+       64 CALL                             R8 1 1
+       65 GETIMPORT                        R9 K5 [require]
+       67 GETTABLEKS                       R10 R0 K10 ["Src"]
+       69 GETTABLEKS                       R10 R10 K17 ["Resources"]
+       71 GETTABLEKS                       R10 R10 K18 ["PluginStyles"]
        73 CALL                             R9 1 1
        74 GETIMPORT                        R10 K5 [require]
-       76 GETTABLEKS                       R11 R0 K11 ["Src"]
-       78 GETTABLEKS                       R11 R11 K19 ["Util"]
-       80 GETTABLEKS                       R11 R11 K20 ["Images"]
+       76 GETTABLEKS                       R11 R0 K10 ["Src"]
+       78 GETTABLEKS                       R11 R11 K19 ["Hooks"]
+       80 GETTABLEKS                       R11 R11 K20 ["useLayoutInfo"]
        82 CALL                             R10 1 1
        83 GETIMPORT                        R11 K5 [require]
-       85 GETTABLEKS                       R12 R0 K11 ["Src"]
+       85 GETTABLEKS                       R12 R0 K10 ["Src"]
        87 GETTABLEKS                       R12 R12 K21 ["Flags"]
-       89 GETTABLEKS                       R12 R12 K22 ["getFFlagAmrEnableTextDocuments"]
+       89 GETTABLEKS                       R12 R12 K22 ["getFFlagAmrEnableAnimatedImage"]
        91 CALL                             R11 1 1
        92 GETIMPORT                        R12 K5 [require]
-       94 GETTABLEKS                       R13 R0 K11 ["Src"]
+       94 GETTABLEKS                       R13 R0 K10 ["Src"]
        96 GETTABLEKS                       R13 R13 K21 ["Flags"]
-       98 GETTABLEKS                       R13 R13 K23 ["getFFlagAmrEnableAnimatedImage"]
+       98 GETTABLEKS                       R13 R13 K23 ["getFFlagAmrEnableTextDocuments"]
       100 CALL                             R12 1 1
       101 GETIMPORT                        R13 K5 [require]
-      103 GETTABLEKS                       R14 R0 K11 ["Src"]
+      103 GETTABLEKS                       R14 R0 K10 ["Src"]
       105 GETTABLEKS                       R14 R14 K21 ["Flags"]
-      107 GETTABLEKS                       R14 R14 K24 ["getFFlagAmrUseAssetManagementNetworking"]
+      107 GETTABLEKS                       R14 R14 K24 ["getFFlagAmrMemoizeBrowserItems"]
       109 CALL                             R13 1 1
-      110 NEWTABLE                         R14 1 0
-      112 GETTABLEKS                       R15 R5 K25 ["AssetType"]
-      114 GETTABLEKS                       R15 R15 K26 ["Folder"]
-      116 DUPTABLE                         R16 K31 [{["Icon"], ["TestId"] = "folder-thumbnail-content", ["getStyle"]}]
-      117 GETTABLEKS                       R17 R4 K32 ["Enums"]
-      119 GETTABLEKS                       R17 R17 K33 ["IconName"]
-      121 GETTABLEKS                       R17 R17 K26 ["Folder"]
-      123 SETTABLEKS                       R17 R16 K27 ["Icon"]
-      125 DUPCLOSURE                       R17 K34 [PROTO_0]
-      126 SETTABLEKS                       R17 R16 K30 ["getStyle"]
-      128 SETTABLE                         R16 R14 R15
-      129 MOVE                             R15 R11
-      130 CALL                             R15 0 1
-      131 JUMPIFNOT                        R15 ; [+17]
-      132 GETTABLEKS                       R15 R5 K25 ["AssetType"]
-      134 GETTABLEKS                       R15 R15 K35 ["TextDocument"]
-      136 DUPTABLE                         R16 K37 [{["Icon"], ["TestId"] = "text-document-thumbnail-content", ["getStyle"]}]
-      137 GETTABLEKS                       R17 R4 K32 ["Enums"]
-      139 GETTABLEKS                       R17 R17 K33 ["IconName"]
-      141 GETTABLEKS                       R17 R17 K38 ["Page"]
-      143 SETTABLEKS                       R17 R16 K27 ["Icon"]
-      145 DUPCLOSURE                       R17 K39 [PROTO_1]
-      146 SETTABLEKS                       R17 R16 K30 ["getStyle"]
-      148 SETTABLE                         R16 R14 R15
-      149 MOVE                             R15 R12
-      150 CALL                             R15 0 1
-      151 JUMPIFNOT                        R15 ; [+17]
-      152 GETTABLEKS                       R15 R5 K25 ["AssetType"]
-      154 GETTABLEKS                       R15 R15 K40 ["AnimatedImage"]
-      156 DUPTABLE                         R16 K42 [{["Icon"], ["TestId"] = "animated-image-thumbnail-content", ["getStyle"]}]
-      157 GETTABLEKS                       R17 R4 K32 ["Enums"]
-      159 GETTABLEKS                       R17 R17 K33 ["IconName"]
-      161 GETTABLEKS                       R17 R17 K43 ["ImageStacked"]
-      163 SETTABLEKS                       R17 R16 K27 ["Icon"]
-      165 DUPCLOSURE                       R17 K44 [PROTO_2]
-      166 SETTABLEKS                       R17 R16 K30 ["getStyle"]
-      168 SETTABLE                         R16 R14 R15
-      169 DUPCLOSURE                       R15 K45 [PROTO_3]
-      170 CAPTURE                          VAL R7
-      171 CAPTURE                          VAL R4
-      172 CAPTURE                          VAL R3
-      173 DUPCLOSURE                       R16 K46 [PROTO_6]
-      174 CAPTURE                          VAL R14
-      175 CAPTURE                          VAL R3
-      176 CAPTURE                          VAL R15
-      177 CAPTURE                          VAL R2
-      178 CAPTURE                          VAL R6
-      179 CAPTURE                          VAL R13
-      180 CAPTURE                          VAL R1
-      181 CAPTURE                          VAL R4
-      182 CAPTURE                          VAL R5
-      183 CAPTURE                          VAL R10
-      184 CAPTURE                          VAL R9
-      185 CAPTURE                          VAL R8
-      186 RETURN                           R16 1
+      110 GETIMPORT                        R14 K5 [require]
+      112 GETTABLEKS                       R15 R0 K10 ["Src"]
+      114 GETTABLEKS                       R15 R15 K21 ["Flags"]
+      116 GETTABLEKS                       R15 R15 K25 ["getFFlagAmrUseAssetManagementNetworking"]
+      118 CALL                             R14 1 1
+      119 NEWTABLE                         R15 1 0
+      121 GETTABLEKS                       R16 R8 K26 ["AssetType"]
+      123 GETTABLEKS                       R16 R16 K27 ["Folder"]
+      125 DUPTABLE                         R17 K32 [{["Icon"], ["TestId"] = "folder-thumbnail-content", ["getStyle"]}]
+      126 GETTABLEKS                       R18 R3 K33 ["Enums"]
+      128 GETTABLEKS                       R18 R18 K34 ["IconName"]
+      130 GETTABLEKS                       R18 R18 K27 ["Folder"]
+      132 SETTABLEKS                       R18 R17 K28 ["Icon"]
+      134 DUPCLOSURE                       R18 K35 [PROTO_0]
+      135 SETTABLEKS                       R18 R17 K31 ["getStyle"]
+      137 SETTABLE                         R17 R15 R16
+      138 MOVE                             R16 R12
+      139 CALL                             R16 0 1
+      140 JUMPIFNOT                        R16 ; [+17]
+      141 GETTABLEKS                       R16 R8 K26 ["AssetType"]
+      143 GETTABLEKS                       R16 R16 K36 ["TextDocument"]
+      145 DUPTABLE                         R17 K38 [{["Icon"], ["TestId"] = "text-document-thumbnail-content", ["getStyle"]}]
+      146 GETTABLEKS                       R18 R3 K33 ["Enums"]
+      148 GETTABLEKS                       R18 R18 K34 ["IconName"]
+      150 GETTABLEKS                       R18 R18 K39 ["Page"]
+      152 SETTABLEKS                       R18 R17 K28 ["Icon"]
+      154 DUPCLOSURE                       R18 K40 [PROTO_1]
+      155 SETTABLEKS                       R18 R17 K31 ["getStyle"]
+      157 SETTABLE                         R17 R15 R16
+      158 MOVE                             R16 R11
+      159 CALL                             R16 0 1
+      160 JUMPIFNOT                        R16 ; [+17]
+      161 GETTABLEKS                       R16 R8 K26 ["AssetType"]
+      163 GETTABLEKS                       R16 R16 K41 ["AnimatedImage"]
+      165 DUPTABLE                         R17 K43 [{["Icon"], ["TestId"] = "animated-image-thumbnail-content", ["getStyle"]}]
+      166 GETTABLEKS                       R18 R3 K33 ["Enums"]
+      168 GETTABLEKS                       R18 R18 K34 ["IconName"]
+      170 GETTABLEKS                       R18 R18 K44 ["ImageStacked"]
+      172 SETTABLEKS                       R18 R17 K28 ["Icon"]
+      174 DUPCLOSURE                       R18 K45 [PROTO_2]
+      175 SETTABLEKS                       R18 R17 K31 ["getStyle"]
+      177 SETTABLE                         R17 R15 R16
+      178 DUPCLOSURE                       R16 K46 [PROTO_3]
+      179 CAPTURE                          VAL R10
+      180 CAPTURE                          VAL R3
+      181 CAPTURE                          VAL R6
+      182 DUPCLOSURE                       R17 K47 [PROTO_6]
+      183 CAPTURE                          VAL R15
+      184 CAPTURE                          VAL R6
+      185 CAPTURE                          VAL R16
+      186 CAPTURE                          VAL R2
+      187 CAPTURE                          VAL R5
+      188 CAPTURE                          VAL R14
+      189 CAPTURE                          VAL R1
+      190 CAPTURE                          VAL R3
+      191 CAPTURE                          VAL R8
+      192 CAPTURE                          VAL R4
+      193 CAPTURE                          VAL R7
+      194 CAPTURE                          VAL R9
+      195 MOVE                             R19 R13
+      196 CALL                             R19 0 1
+      197 JUMPIFNOT                        R19 ; [+5]
+      198 GETTABLEKS                       R18 R6 K48 ["memo"]
+      200 MOVE                             R19 R17
+      201 CALL                             R18 1 1
+      202 RETURN                           R18 1
+      203 MOVE                             R18 R17
+      204 RETURN                           R18 1

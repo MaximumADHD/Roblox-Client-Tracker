@@ -185,19 +185,22 @@ PROTO_6:
       103 DUPTABLE                         R12 K35 [{["BackgroundTransparency"] = 1, ["Font"], ["LayoutOrder"] = 1, ["TextSize"] = 16, ["Text"], ["TextXAlignment"], ["TextColor3"]}]
       104 GETTABLEKS                       R13 R4 K29 ["Font"]
       106 SETTABLEKS                       R13 R12 K29 ["Font"]
-      108 LOADK                            R15 K36 ["Details"]
-      109 LOADK                            R16 K37 ["ScriptInjectionInfo"]
-      110 NAMECALL                         R13 R1 K38 ["getText"]
-      112 CALL                             R13 3 1
-      113 SETTABLEKS                       R13 R12 K32 ["Text"]
-      115 GETIMPORT                        R13 K41 [Enum.TextXAlignment.Left]
-      117 SETTABLEKS                       R13 R12 K33 ["TextXAlignment"]
-      119 GETTABLEKS                       R13 R4 K42 ["InfoTextColor"]
-      121 SETTABLEKS                       R13 R12 K34 ["TextColor3"]
-      123 CALL                             R10 2 1
-      124 SETTABLEKS                       R10 R9 K24 ["InfoText"]
-      126 CALL                             R6 3 -1
-      127 RETURN                           R6 -1
+      108 GETTABLEKS                       R13 R0 K0 ["props"]
+      110 GETTABLEKS                       R13 R13 K36 ["infoText"]
+      112 JUMPIF                           R13 ; [+5]
+      113 LOADK                            R15 K37 ["Details"]
+      114 LOADK                            R16 K38 ["ScriptInjectionInfo"]
+      115 NAMECALL                         R13 R1 K39 ["getText"]
+      117 CALL                             R13 3 1
+      118 SETTABLEKS                       R13 R12 K32 ["Text"]
+      120 GETIMPORT                        R13 K42 [Enum.TextXAlignment.Left]
+      122 SETTABLEKS                       R13 R12 K33 ["TextXAlignment"]
+      124 GETTABLEKS                       R13 R4 K43 ["InfoTextColor"]
+      126 SETTABLEKS                       R13 R12 K34 ["TextColor3"]
+      128 CALL                             R10 2 1
+      129 SETTABLEKS                       R10 R9 K24 ["InfoText"]
+      131 CALL                             R6 3 -1
+      132 RETURN                           R6 -1
 
 PROTO_7:
         0 GETUPVAL                         R3 0
@@ -273,39 +276,39 @@ MAIN:
        93 NAMECALL                         R12 R12 K24 ["extend"]
        95 CALL                             R12 2 1
        96 GETTABLEKS                       R13 R6 K25 ["ToggleButton"]
-       98 DUPTABLE                         R14 K27 [{"scriptInjectionPermissions"}]
+       98 DUPTABLE                         R14 K29 [{["scriptInjectionPermissions"], ["infoText"] = }]
        99 NEWTABLE                         R15 0 0
       101 SETTABLEKS                       R15 R14 K26 ["scriptInjectionPermissions"]
-      103 SETTABLEKS                       R14 R12 K28 ["defaultProps"]
-      105 DUPCLOSURE                       R14 K29 [PROTO_2]
+      103 SETTABLEKS                       R14 R12 K30 ["defaultProps"]
+      105 DUPCLOSURE                       R14 K31 [PROTO_2]
       106 CAPTURE                          VAL R1
-      107 SETTABLEKS                       R14 R12 K30 ["init"]
-      109 DUPCLOSURE                       R14 K31 [PROTO_3]
-      110 SETTABLEKS                       R14 R12 K32 ["didMount"]
-      112 DUPCLOSURE                       R14 K33 [PROTO_5]
+      107 SETTABLEKS                       R14 R12 K32 ["init"]
+      109 DUPCLOSURE                       R14 K33 [PROTO_3]
+      110 SETTABLEKS                       R14 R12 K34 ["didMount"]
+      112 DUPCLOSURE                       R14 K35 [PROTO_5]
       113 CAPTURE                          VAL R1
       114 CAPTURE                          VAL R13
       115 CAPTURE                          VAL R10
-      116 SETTABLEKS                       R14 R12 K34 ["renderCheckbox"]
-      118 DUPCLOSURE                       R14 K35 [PROTO_6]
+      116 SETTABLEKS                       R14 R12 K36 ["renderCheckbox"]
+      118 DUPCLOSURE                       R14 K37 [PROTO_6]
       119 CAPTURE                          VAL R1
       120 CAPTURE                          VAL R9
       121 CAPTURE                          VAL R8
-      122 SETTABLEKS                       R14 R12 K36 ["render"]
+      122 SETTABLEKS                       R14 R12 K38 ["render"]
       124 MOVE                             R14 R5
-      125 DUPTABLE                         R15 K39 [{"Localization", "Stylizer", "PluginManagementApi"}]
-      126 GETTABLEKS                       R16 R4 K37 ["Localization"]
-      128 SETTABLEKS                       R16 R15 K37 ["Localization"]
-      130 GETTABLEKS                       R16 R4 K38 ["Stylizer"]
-      132 SETTABLEKS                       R16 R15 K38 ["Stylizer"]
+      125 DUPTABLE                         R15 K41 [{"Localization", "Stylizer", "PluginManagementApi"}]
+      126 GETTABLEKS                       R16 R4 K39 ["Localization"]
+      128 SETTABLEKS                       R16 R15 K39 ["Localization"]
+      130 GETTABLEKS                       R16 R4 K40 ["Stylizer"]
+      132 SETTABLEKS                       R16 R15 K40 ["Stylizer"]
       134 SETTABLEKS                       R11 R15 K21 ["PluginManagementApi"]
       136 CALL                             R14 1 1
       137 MOVE                             R15 R12
       138 CALL                             R14 1 1
       139 MOVE                             R12 R14
-      140 DUPCLOSURE                       R14 K40 [PROTO_8]
+      140 DUPCLOSURE                       R14 K42 [PROTO_8]
       141 CAPTURE                          VAL R7
-      142 GETTABLEKS                       R15 R2 K41 ["connect"]
+      142 GETTABLEKS                       R15 R2 K43 ["connect"]
       144 LOADNIL                          R16
       145 MOVE                             R17 R14
       146 CALL                             R15 2 1

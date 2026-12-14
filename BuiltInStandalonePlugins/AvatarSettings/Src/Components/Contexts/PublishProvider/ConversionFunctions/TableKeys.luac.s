@@ -59,161 +59,158 @@ MAIN:
        94 LOADK                            R19 K37 ["bodyBuildCustomProportions"]
        95 SETLIST                          R10 R11 9 [1]
        97 SETTABLEKS                       R10 R9 K19 ["bodySettingKeys"]
-       99 NEWTABLE                         R10 0 10
-      101 LOADK                            R11 K38 ["bodyAppearanceCustomPartsFace"]
-      102 LOADK                            R12 K39 ["bodyAppearanceCustomPartsHead"]
-      103 LOADK                            R13 K40 ["bodyAppearanceCustomPartsMood"]
-      104 LOADK                            R14 K41 ["bodyAppearanceCustomPartsEyebrow"]
-      105 LOADK                            R15 K42 ["bodyAppearanceCustomPartsEyelash"]
-      106 LOADK                            R16 K43 ["bodyAppearanceCustomPartsTorso"]
-      107 LOADK                            R17 K44 ["bodyAppearanceCustomPartsLeftArm"]
-      108 LOADK                            R18 K45 ["bodyAppearanceCustomPartsRightArm"]
-      109 LOADK                            R19 K46 ["bodyAppearanceCustomPartsLeftLeg"]
-      110 LOADK                            R20 K47 ["bodyAppearanceCustomPartsRightLeg"]
-      111 SETLIST                          R10 R11 10 [1]
-      113 SETTABLEKS                       R10 R9 K20 ["bodySettingAssetIdKeys"]
-      115 NEWTABLE                         R10 0 12
-      117 LOADK                            R11 K48 ["collisionSetting"]
-      118 LOADK                            R12 K49 ["collisionHitAndTouchDetectionSetting"]
-      119 LOADK                            R13 K50 ["collisionMethodSetting"]
-      120 LOADK                            R14 K51 ["collisionSizeSetting"]
-      121 LOADK                            R15 K52 ["characterControllerModeSetting"]
-      122 LOADK                            R16 K53 ["defaultAbilitiesEnableRunningSetting"]
-      123 LOADK                            R17 K54 ["defaultAbilitiesEnableJumpingSetting"]
-      124 LOADK                            R18 K55 ["defaultAbilitiesEnableSittingSetting"]
-      125 LOADK                            R19 K56 ["defaultAbilitiesEnableFallingDownSetting"]
-      126 LOADK                            R20 K57 ["defaultAbilitiesEnableGettingUpSetting"]
-      127 LOADK                            R21 K58 ["defaultAbilitiesEnableClimbingSetting"]
-      128 LOADK                            R22 K59 ["defaultAbilitiesEnableSwimmingSetting"]
-      129 SETLIST                          R10 R11 12 [1]
-      131 SETTABLEKS                       R10 R9 K21 ["movementSettingKeys"]
-      133 NEWTABLE                         R10 0 2
-      135 LOADK                            R11 K60 ["animationPacksSetting"]
-      136 LOADK                            R12 K61 ["animationClipsSetting"]
-      137 SETLIST                          R10 R11 2 [1]
-      139 SETTABLEKS                       R10 R9 K22 ["animationSettingKeys"]
-      141 NEWTABLE                         R10 0 10
-      143 LOADK                            R11 K62 ["animationClipsRunSetting"]
-      144 LOADK                            R12 K63 ["animationClipsWalkSetting"]
-      145 LOADK                            R13 K64 ["animationClipsFallSetting"]
-      146 LOADK                            R14 K65 ["animationClipsJumpSetting"]
-      147 LOADK                            R15 K66 ["animationClipsIdleSetting"]
-      148 LOADK                            R16 K67 ["animationClipsIdleAlt1Setting"]
-      149 LOADK                            R17 K68 ["animationClipsIdleAlt2Setting"]
-      150 LOADK                            R18 K69 ["animationClipsSwimSetting"]
-      151 LOADK                            R19 K70 ["animationClipsSwimIdleSetting"]
-      152 LOADK                            R20 K71 ["animationClipsClimbSetting"]
-      153 SETLIST                          R10 R11 10 [1]
-      155 SETTABLEKS                       R10 R9 K23 ["animationSettingAssetIdKeys"]
-      157 NEWTABLE                         R10 0 7
-      159 LOADK                            R11 K72 ["accessoryScaleSetting"]
-      160 LOADK                            R12 K73 ["accessoryScaleLimitMethodSetting"]
-      161 LOADK                            R13 K74 ["accessoryScaleLimitBoundsSetting"]
-      162 LOADK                            R14 K75 ["customAccessoriesSetting"]
-      163 LOADK                            R15 K76 ["accessoryBehaviorEnableSoundSetting"]
-      164 LOADK                            R16 K77 ["accessoryBehaviorEnableVFXSetting"]
-      165 LOADK                            R17 K78 ["accessoryBehaviorEnableEmissivesSetting"]
-      166 SETLIST                          R10 R11 7 [1]
-      168 SETTABLEKS                       R10 R9 K24 ["accessoriesSettingKeys"]
-      170 NEWTABLE                         R10 0 8
-      172 LOADK                            R11 K79 ["customAccessoriesHairSetting"]
-      173 LOADK                            R12 K80 ["customAccessoriesHeadSetting"]
-      174 LOADK                            R13 K81 ["customAccessoriesFaceSetting"]
-      175 LOADK                            R14 K82 ["customAccessoriesNeckSetting"]
-      176 LOADK                            R15 K83 ["customAccessoriesShoulderSetting"]
-      177 LOADK                            R16 K84 ["customAccessoriesFrontSetting"]
-      178 LOADK                            R17 K85 ["customAccessoriesBackSetting"]
-      179 LOADK                            R18 K86 ["customAccessoriesWaistSetting"]
-      180 SETLIST                          R10 R11 8 [1]
-      182 SETTABLEKS                       R10 R9 K25 ["accessoriesSettingAssetIdKeys"]
-      184 NEWTABLE                         R10 0 3
-      186 LOADK                            R11 K87 ["clothingScaleSetting"]
-      187 LOADK                            R12 K88 ["clothingScaleLimitBoundsSetting"]
-      188 LOADK                            R13 K89 ["customClothingSetting"]
-      189 SETLIST                          R10 R11 3 [1]
-      191 SETTABLEKS                       R10 R9 K26 ["clothingSettingKeys"]
-      193 NEWTABLE                         R10 0 15
-      195 LOADK                            R11 K90 ["customClothingTopsSetting"]
-      196 LOADK                            R12 K91 ["customClothingTShirtSetting"]
-      197 LOADK                            R13 K92 ["customClothingShirtSetting"]
-      198 LOADK                            R14 K93 ["customClothingOuterwearSetting"]
-      199 LOADK                            R15 K94 ["customClothingJacketSetting"]
-      200 LOADK                            R16 K95 ["customClothingSweaterSetting"]
-      201 LOADK                            R17 K96 ["customClothingBottomsSetting"]
-      202 LOADK                            R18 K97 ["customClothingPantsSetting"]
-      203 LOADK                            R19 K98 ["customClothingShortsSetting"]
-      204 LOADK                            R20 K99 ["customClothingDressSkirtSetting"]
-      205 LOADK                            R21 K100 ["customClothingLeftShoesSetting"]
-      206 LOADK                            R22 K101 ["customClothingRightShoesSetting"]
-      207 LOADK                            R23 K102 ["customClothingClassicShirtsSetting"]
-      208 LOADK                            R24 K103 ["customClothingClassicTShirtsSetting"]
-      209 LOADK                            R25 K104 ["customClothingClassicPantsSetting"]
-      210 SETLIST                          R10 R11 15 [1]
-      212 SETTABLEKS                       R10 R9 K27 ["clothingSettingAssetIdKeys"]
-      214 MOVE                             R10 R2
-      215 CALL                             R10 0 1
-      216 JUMPIFNOT                        R10 ; [+8]
-      217 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      219 FASTCALL2K                       TABLE_INSERT R11 K105 ; [+4]
-      221 LOADK                            R12 K105 ["collisionBodyPartsCollidableOnDeathSetting"]
-      222 GETIMPORT                        R10 K108 [table.insert]
-      224 CALL                             R10 2 0
-      225 MOVE                             R10 R4
-      226 CALL                             R10 0 1
-      227 JUMPIFNOT                        R10 ; [+8]
-      228 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      230 FASTCALL2K                       TABLE_INSERT R11 K109 ; [+4]
-      232 LOADK                            R12 K109 ["collisionHitboxSizeSetting"]
-      233 GETIMPORT                        R10 K108 [table.insert]
-      235 CALL                             R10 2 0
-      236 MOVE                             R10 R5
-      237 CALL                             R10 0 1
-      238 JUMPIFNOT                        R10 ; [+8]
-      239 GETTABLEKS                       R11 R9 K24 ["accessoriesSettingKeys"]
-      241 FASTCALL2K                       TABLE_INSERT R11 K110 ; [+4]
-      243 LOADK                            R12 K110 ["accessoryBehaviorEnableSpawnEffectsSetting"]
-      244 GETIMPORT                        R10 K108 [table.insert]
-      246 CALL                             R10 2 0
-      247 MOVE                             R10 R6
-      248 CALL                             R10 0 1
-      249 JUMPIFNOT                        R10 ; [+16]
-      250 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      252 FASTCALL2K                       TABLE_INSERT R11 K111 ; [+4]
-      254 LOADK                            R12 K111 ["defaultAbilitiesEnableCrouchingSetting"]
-      255 GETIMPORT                        R10 K108 [table.insert]
-      257 CALL                             R10 2 0
-      258 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      260 FASTCALL2K                       TABLE_INSERT R11 K112 ; [+4]
-      262 LOADK                            R12 K112 ["defaultAbilitiesEnableSprintingSetting"]
-      263 GETIMPORT                        R10 K108 [table.insert]
-      265 CALL                             R10 2 0
-      266 MOVE                             R10 R8
-      267 CALL                             R10 0 1
-      268 JUMPIFNOT                        R10 ; [+8]
-      269 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      271 FASTCALL2K                       TABLE_INSERT R11 K113 ; [+4]
-      273 LOADK                            R12 K113 ["defaultAbilitiesEnableTurningSetting"]
-      274 GETIMPORT                        R10 K108 [table.insert]
-      276 CALL                             R10 2 0
-      277 MOVE                             R10 R3
-      278 CALL                             R10 0 1
-      279 JUMPIFNOT                        R10 ; [+8]
-      280 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      282 FASTCALL2K                       TABLE_INSERT R11 K114 ; [+4]
-      284 LOADK                            R12 K114 ["highFidelityMotionEnabledSetting"]
-      285 GETIMPORT                        R10 K108 [table.insert]
-      287 CALL                             R10 2 0
-      288 MOVE                             R10 R7
-      289 CALL                             R10 0 1
-      290 JUMPIFNOT                        R10 ; [+16]
-      291 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      293 FASTCALL2K                       TABLE_INSERT R11 K115 ; [+4]
-      295 LOADK                            R12 K115 ["defaultAbilitiesEnableHoldingSetting"]
-      296 GETIMPORT                        R10 K108 [table.insert]
-      298 CALL                             R10 2 0
-      299 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
-      301 FASTCALL2K                       TABLE_INSERT R11 K116 ; [+4]
-      303 LOADK                            R12 K116 ["defaultAbilitiesEnableReachingSetting"]
-      304 GETIMPORT                        R10 K108 [table.insert]
-      306 CALL                             R10 2 0
-      307 RETURN                           R9 1
+       99 NEWTABLE                         R10 0 9
+      101 LOADK                            R11 K38 ["bodyAppearanceCustomPartsHead"]
+      102 LOADK                            R12 K39 ["bodyAppearanceCustomPartsMood"]
+      103 LOADK                            R13 K40 ["bodyAppearanceCustomPartsEyebrow"]
+      104 LOADK                            R14 K41 ["bodyAppearanceCustomPartsEyelash"]
+      105 LOADK                            R15 K42 ["bodyAppearanceCustomPartsTorso"]
+      106 LOADK                            R16 K43 ["bodyAppearanceCustomPartsLeftArm"]
+      107 LOADK                            R17 K44 ["bodyAppearanceCustomPartsRightArm"]
+      108 LOADK                            R18 K45 ["bodyAppearanceCustomPartsLeftLeg"]
+      109 LOADK                            R19 K46 ["bodyAppearanceCustomPartsRightLeg"]
+      110 SETLIST                          R10 R11 9 [1]
+      112 SETTABLEKS                       R10 R9 K20 ["bodySettingAssetIdKeys"]
+      114 NEWTABLE                         R10 0 11
+      116 LOADK                            R11 K47 ["collisionSetting"]
+      117 LOADK                            R12 K48 ["collisionHitAndTouchDetectionSetting"]
+      118 LOADK                            R13 K49 ["collisionSizeSetting"]
+      119 LOADK                            R14 K50 ["characterControllerModeSetting"]
+      120 LOADK                            R15 K51 ["defaultAbilitiesEnableRunningSetting"]
+      121 LOADK                            R16 K52 ["defaultAbilitiesEnableJumpingSetting"]
+      122 LOADK                            R17 K53 ["defaultAbilitiesEnableSittingSetting"]
+      123 LOADK                            R18 K54 ["defaultAbilitiesEnableFallingDownSetting"]
+      124 LOADK                            R19 K55 ["defaultAbilitiesEnableGettingUpSetting"]
+      125 LOADK                            R20 K56 ["defaultAbilitiesEnableClimbingSetting"]
+      126 LOADK                            R21 K57 ["defaultAbilitiesEnableSwimmingSetting"]
+      127 SETLIST                          R10 R11 11 [1]
+      129 SETTABLEKS                       R10 R9 K21 ["movementSettingKeys"]
+      131 NEWTABLE                         R10 0 2
+      133 LOADK                            R11 K58 ["animationPacksSetting"]
+      134 LOADK                            R12 K59 ["animationClipsSetting"]
+      135 SETLIST                          R10 R11 2 [1]
+      137 SETTABLEKS                       R10 R9 K22 ["animationSettingKeys"]
+      139 NEWTABLE                         R10 0 9
+      141 LOADK                            R11 K60 ["animationClipsRunSetting"]
+      142 LOADK                            R12 K61 ["animationClipsWalkSetting"]
+      143 LOADK                            R13 K62 ["animationClipsFallSetting"]
+      144 LOADK                            R14 K63 ["animationClipsJumpSetting"]
+      145 LOADK                            R15 K64 ["animationClipsIdleSetting"]
+      146 LOADK                            R16 K65 ["animationClipsIdleAlt1Setting"]
+      147 LOADK                            R17 K66 ["animationClipsSwimSetting"]
+      148 LOADK                            R18 K67 ["animationClipsSwimIdleSetting"]
+      149 LOADK                            R19 K68 ["animationClipsClimbSetting"]
+      150 SETLIST                          R10 R11 9 [1]
+      152 SETTABLEKS                       R10 R9 K23 ["animationSettingAssetIdKeys"]
+      154 NEWTABLE                         R10 0 7
+      156 LOADK                            R11 K69 ["accessoryScaleSetting"]
+      157 LOADK                            R12 K70 ["accessoryScaleLimitMethodSetting"]
+      158 LOADK                            R13 K71 ["accessoryScaleLimitBoundsSetting"]
+      159 LOADK                            R14 K72 ["customAccessoriesSetting"]
+      160 LOADK                            R15 K73 ["accessoryBehaviorEnableSoundSetting"]
+      161 LOADK                            R16 K74 ["accessoryBehaviorEnableVFXSetting"]
+      162 LOADK                            R17 K75 ["accessoryBehaviorEnableEmissivesSetting"]
+      163 SETLIST                          R10 R11 7 [1]
+      165 SETTABLEKS                       R10 R9 K24 ["accessoriesSettingKeys"]
+      167 NEWTABLE                         R10 0 8
+      169 LOADK                            R11 K76 ["customAccessoriesHairSetting"]
+      170 LOADK                            R12 K77 ["customAccessoriesHeadSetting"]
+      171 LOADK                            R13 K78 ["customAccessoriesFaceSetting"]
+      172 LOADK                            R14 K79 ["customAccessoriesNeckSetting"]
+      173 LOADK                            R15 K80 ["customAccessoriesShoulderSetting"]
+      174 LOADK                            R16 K81 ["customAccessoriesFrontSetting"]
+      175 LOADK                            R17 K82 ["customAccessoriesBackSetting"]
+      176 LOADK                            R18 K83 ["customAccessoriesWaistSetting"]
+      177 SETLIST                          R10 R11 8 [1]
+      179 SETTABLEKS                       R10 R9 K25 ["accessoriesSettingAssetIdKeys"]
+      181 NEWTABLE                         R10 0 3
+      183 LOADK                            R11 K84 ["clothingScaleSetting"]
+      184 LOADK                            R12 K85 ["clothingScaleLimitBoundsSetting"]
+      185 LOADK                            R13 K86 ["customClothingSetting"]
+      186 SETLIST                          R10 R11 3 [1]
+      188 SETTABLEKS                       R10 R9 K26 ["clothingSettingKeys"]
+      190 NEWTABLE                         R10 0 15
+      192 LOADK                            R11 K87 ["customClothingTopsSetting"]
+      193 LOADK                            R12 K88 ["customClothingTShirtSetting"]
+      194 LOADK                            R13 K89 ["customClothingShirtSetting"]
+      195 LOADK                            R14 K90 ["customClothingOuterwearSetting"]
+      196 LOADK                            R15 K91 ["customClothingJacketSetting"]
+      197 LOADK                            R16 K92 ["customClothingSweaterSetting"]
+      198 LOADK                            R17 K93 ["customClothingBottomsSetting"]
+      199 LOADK                            R18 K94 ["customClothingPantsSetting"]
+      200 LOADK                            R19 K95 ["customClothingShortsSetting"]
+      201 LOADK                            R20 K96 ["customClothingDressSkirtSetting"]
+      202 LOADK                            R21 K97 ["customClothingLeftShoesSetting"]
+      203 LOADK                            R22 K98 ["customClothingRightShoesSetting"]
+      204 LOADK                            R23 K99 ["customClothingClassicShirtsSetting"]
+      205 LOADK                            R24 K100 ["customClothingClassicTShirtsSetting"]
+      206 LOADK                            R25 K101 ["customClothingClassicPantsSetting"]
+      207 SETLIST                          R10 R11 15 [1]
+      209 SETTABLEKS                       R10 R9 K27 ["clothingSettingAssetIdKeys"]
+      211 MOVE                             R10 R2
+      212 CALL                             R10 0 1
+      213 JUMPIFNOT                        R10 ; [+8]
+      214 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      216 FASTCALL2K                       TABLE_INSERT R11 K102 ; [+4]
+      218 LOADK                            R12 K102 ["collisionBodyPartsCollidableOnDeathSetting"]
+      219 GETIMPORT                        R10 K105 [table.insert]
+      221 CALL                             R10 2 0
+      222 MOVE                             R10 R4
+      223 CALL                             R10 0 1
+      224 JUMPIFNOT                        R10 ; [+8]
+      225 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      227 FASTCALL2K                       TABLE_INSERT R11 K106 ; [+4]
+      229 LOADK                            R12 K106 ["collisionHitboxSizeSetting"]
+      230 GETIMPORT                        R10 K105 [table.insert]
+      232 CALL                             R10 2 0
+      233 MOVE                             R10 R5
+      234 CALL                             R10 0 1
+      235 JUMPIFNOT                        R10 ; [+8]
+      236 GETTABLEKS                       R11 R9 K24 ["accessoriesSettingKeys"]
+      238 FASTCALL2K                       TABLE_INSERT R11 K107 ; [+4]
+      240 LOADK                            R12 K107 ["accessoryBehaviorEnableSpawnEffectsSetting"]
+      241 GETIMPORT                        R10 K105 [table.insert]
+      243 CALL                             R10 2 0
+      244 MOVE                             R10 R6
+      245 CALL                             R10 0 1
+      246 JUMPIFNOT                        R10 ; [+16]
+      247 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      249 FASTCALL2K                       TABLE_INSERT R11 K108 ; [+4]
+      251 LOADK                            R12 K108 ["defaultAbilitiesEnableCrouchingSetting"]
+      252 GETIMPORT                        R10 K105 [table.insert]
+      254 CALL                             R10 2 0
+      255 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      257 FASTCALL2K                       TABLE_INSERT R11 K109 ; [+4]
+      259 LOADK                            R12 K109 ["defaultAbilitiesEnableSprintingSetting"]
+      260 GETIMPORT                        R10 K105 [table.insert]
+      262 CALL                             R10 2 0
+      263 MOVE                             R10 R8
+      264 CALL                             R10 0 1
+      265 JUMPIFNOT                        R10 ; [+8]
+      266 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      268 FASTCALL2K                       TABLE_INSERT R11 K110 ; [+4]
+      270 LOADK                            R12 K110 ["defaultAbilitiesEnableTurningSetting"]
+      271 GETIMPORT                        R10 K105 [table.insert]
+      273 CALL                             R10 2 0
+      274 MOVE                             R10 R3
+      275 CALL                             R10 0 1
+      276 JUMPIFNOT                        R10 ; [+8]
+      277 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      279 FASTCALL2K                       TABLE_INSERT R11 K111 ; [+4]
+      281 LOADK                            R12 K111 ["highFidelityMotionEnabledSetting"]
+      282 GETIMPORT                        R10 K105 [table.insert]
+      284 CALL                             R10 2 0
+      285 MOVE                             R10 R7
+      286 CALL                             R10 0 1
+      287 JUMPIFNOT                        R10 ; [+16]
+      288 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      290 FASTCALL2K                       TABLE_INSERT R11 K112 ; [+4]
+      292 LOADK                            R12 K112 ["defaultAbilitiesEnableHoldingSetting"]
+      293 GETIMPORT                        R10 K105 [table.insert]
+      295 CALL                             R10 2 0
+      296 GETTABLEKS                       R11 R9 K21 ["movementSettingKeys"]
+      298 FASTCALL2K                       TABLE_INSERT R11 K113 ; [+4]
+      300 LOADK                            R12 K113 ["defaultAbilitiesEnableReachingSetting"]
+      301 GETIMPORT                        R10 K105 [table.insert]
+      303 CALL                             R10 2 0
+      304 RETURN                           R9 1

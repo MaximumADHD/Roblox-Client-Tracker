@@ -250,322 +250,364 @@ MAIN:
       327 GETTABLEKS                       R10 R4 K66 ["WaitForMultiPlayerAgentsCommunication"]
       329 GETTABLE                         R9 R5 R10
       330 SETTABLE                         R9 R7 R8
-      331 GETTABLEKS                       R8 R2 K67 ["FFlagAssistantVideoCaptureTool"]
-      333 JUMPIFNOT                        R8 ; [+6]
-      334 GETTABLEKS                       R8 R4 K68 ["VideoCapture"]
-      336 GETTABLEKS                       R10 R4 K68 ["VideoCapture"]
-      338 GETTABLE                         R9 R5 R10
-      339 SETTABLE                         R9 R7 R8
-      340 GETTABLEKS                       R8 R2 K69 ["FFlagAssistantListPluginGuisTool"]
-      342 JUMPIFNOT                        R8 ; [+15]
-      343 GETTABLEKS                       R8 R4 K70 ["ListPluginGuis"]
-      345 GETTABLEKS                       R10 R4 K70 ["ListPluginGuis"]
-      347 GETTABLE                         R9 R5 R10
-      348 SETTABLE                         R9 R7 R8
-      349 GETTABLEKS                       R8 R2 K71 ["FFlagAssistantCapturePluginGuiTool"]
-      351 JUMPIFNOT                        R8 ; [+6]
-      352 GETTABLEKS                       R8 R4 K72 ["CapturePluginGui"]
-      354 GETTABLEKS                       R10 R4 K72 ["CapturePluginGui"]
-      356 GETTABLE                         R9 R5 R10
-      357 SETTABLE                         R9 R7 R8
-      358 GETTABLEKS                       R8 R2 K73 ["FFlagAssistantActivatePluginTool"]
-      360 JUMPIFNOT                        R8 ; [+12]
-      361 GETTABLEKS                       R8 R4 K74 ["ListPluginActions"]
-      363 GETTABLEKS                       R10 R4 K74 ["ListPluginActions"]
-      365 GETTABLE                         R9 R5 R10
-      366 SETTABLE                         R9 R7 R8
-      367 GETTABLEKS                       R8 R4 K75 ["OpenPlugin"]
-      369 GETTABLEKS                       R10 R4 K75 ["OpenPlugin"]
-      371 GETTABLE                         R9 R5 R10
-      372 SETTABLE                         R9 R7 R8
-      373 GETTABLEKS                       R8 R2 K76 ["FFlagAssistantOpenCloudInvokeTool"]
-      375 JUMPIFNOT                        R8 ; [+9]
-      376 GETTABLEKS                       R8 R2 K77 ["EngineFeatureAssistantExecuteLuauArguments"]
-      378 JUMPIFNOT                        R8 ; [+6]
-      379 GETTABLEKS                       R8 R4 K78 ["OpenCloudInvoke"]
-      381 GETTABLEKS                       R10 R4 K78 ["OpenCloudInvoke"]
-      383 GETTABLE                         R9 R5 R10
-      384 SETTABLE                         R9 R7 R8
-      385 GETTABLEKS                       R8 R2 K79 ["FFlagAssistantMcpListStudiosTool"]
-      387 JUMPIFNOT                        R8 ; [+6]
-      388 GETTABLEKS                       R8 R4 K80 ["ListRobloxStudios"]
-      390 GETTABLEKS                       R10 R4 K80 ["ListRobloxStudios"]
+      331 GETTABLEKS                       R8 R2 K67 ["FFlagAssistantBranchServiceTool"]
+      333 JUMPIFNOT                        R8 ; [+9]
+      334 GETTABLEKS                       R8 R2 K68 ["EngineFeatureBranchServiceTeamCreateMergeLuau"]
+      336 JUMPIFNOT                        R8 ; [+6]
+      337 GETTABLEKS                       R8 R4 K69 ["BranchService"]
+      339 GETTABLEKS                       R10 R4 K69 ["BranchService"]
+      341 GETTABLE                         R9 R5 R10
+      342 SETTABLE                         R9 R7 R8
+      343 GETTABLEKS                       R8 R2 K70 ["FFlagAssistantVideoCaptureTool"]
+      345 JUMPIFNOT                        R8 ; [+6]
+      346 GETTABLEKS                       R8 R4 K71 ["VideoCapture"]
+      348 GETTABLEKS                       R10 R4 K71 ["VideoCapture"]
+      350 GETTABLE                         R9 R5 R10
+      351 SETTABLE                         R9 R7 R8
+      352 GETTABLEKS                       R8 R2 K72 ["FFlagAssistantAnimationFromVideoTool"]
+      354 JUMPIFNOT                        R8 ; [+6]
+      355 GETTABLEKS                       R8 R4 K73 ["AnimationFromVideo"]
+      357 GETTABLEKS                       R10 R4 K73 ["AnimationFromVideo"]
+      359 GETTABLE                         R9 R5 R10
+      360 SETTABLE                         R9 R7 R8
+      361 GETTABLEKS                       R8 R2 K74 ["FFlagAssistantListPluginGuisTool"]
+      363 JUMPIFNOT                        R8 ; [+15]
+      364 GETTABLEKS                       R8 R4 K75 ["ListPluginGuis"]
+      366 GETTABLEKS                       R10 R4 K75 ["ListPluginGuis"]
+      368 GETTABLE                         R9 R5 R10
+      369 SETTABLE                         R9 R7 R8
+      370 GETTABLEKS                       R8 R2 K76 ["FFlagAssistantCapturePluginGuiTool"]
+      372 JUMPIFNOT                        R8 ; [+6]
+      373 GETTABLEKS                       R8 R4 K77 ["CapturePluginGui"]
+      375 GETTABLEKS                       R10 R4 K77 ["CapturePluginGui"]
+      377 GETTABLE                         R9 R5 R10
+      378 SETTABLE                         R9 R7 R8
+      379 GETTABLEKS                       R8 R2 K78 ["FFlagAssistantActivatePluginTool"]
+      381 JUMPIFNOT                        R8 ; [+12]
+      382 GETTABLEKS                       R8 R4 K79 ["ListPluginActions"]
+      384 GETTABLEKS                       R10 R4 K79 ["ListPluginActions"]
+      386 GETTABLE                         R9 R5 R10
+      387 SETTABLE                         R9 R7 R8
+      388 GETTABLEKS                       R8 R4 K80 ["OpenPlugin"]
+      390 GETTABLEKS                       R10 R4 K80 ["OpenPlugin"]
       392 GETTABLE                         R9 R5 R10
       393 SETTABLE                         R9 R7 R8
-      394 GETTABLEKS                       R8 R2 K81 ["FFlagAssistantMcpListSkillsTool"]
-      396 JUMPIFNOT                        R8 ; [+6]
-      397 GETTABLEKS                       R8 R4 K82 ["ListSkills"]
-      399 GETTABLEKS                       R10 R4 K82 ["ListSkills"]
-      401 GETTABLE                         R9 R5 R10
-      402 SETTABLE                         R9 R7 R8
-      403 GETTABLEKS                       R8 R2 K83 ["FFlagAssistantMcpListPlaceTool"]
-      405 JUMPIFNOT                        R8 ; [+6]
-      406 GETTABLEKS                       R8 R4 K84 ["ListPlace"]
-      408 GETTABLEKS                       R10 R4 K84 ["ListPlace"]
-      410 GETTABLE                         R9 R5 R10
-      411 SETTABLE                         R9 R7 R8
-      412 GETTABLEKS                       R8 R2 K85 ["FFlagAssistantMcpOpenPlaceTool"]
-      414 JUMPIFNOT                        R8 ; [+12]
-      415 GETTABLEKS                       R8 R4 K86 ["OpenPlace"]
-      417 GETTABLEKS                       R10 R4 K86 ["OpenPlace"]
-      419 GETTABLE                         R9 R5 R10
-      420 SETTABLE                         R9 R7 R8
-      421 GETTABLEKS                       R8 R4 K87 ["ClosePlace"]
-      423 GETTABLEKS                       R10 R4 K87 ["ClosePlace"]
-      425 GETTABLE                         R9 R5 R10
-      426 SETTABLE                         R9 R7 R8
-      427 GETTABLEKS                       R8 R2 K88 ["FFlagAssistantMcpSubmitFeedbackTool"]
-      429 JUMPIFNOT                        R8 ; [+6]
-      430 GETTABLEKS                       R8 R4 K89 ["SubmitFeedback"]
-      432 GETTABLEKS                       R10 R4 K89 ["SubmitFeedback"]
-      434 GETTABLE                         R9 R5 R10
-      435 SETTABLE                         R9 R7 R8
-      436 GETTABLEKS                       R8 R2 K90 ["FFlagPlaytestVision"]
-      438 JUMPIFNOT                        R8 ; [+6]
-      439 GETTABLEKS                       R8 R4 K91 ["PlaytestLook"]
-      441 GETTABLEKS                       R10 R4 K91 ["PlaytestLook"]
-      443 GETTABLE                         R9 R5 R10
-      444 SETTABLE                         R9 R7 R8
-      445 GETTABLEKS                       R8 R2 K92 ["FFlagAssistantBestPracticesTool"]
-      447 JUMPIFNOT                        R8 ; [+6]
-      448 GETTABLEKS                       R8 R4 K93 ["BestPractices"]
-      450 GETTABLEKS                       R10 R4 K93 ["BestPractices"]
-      452 GETTABLE                         R9 R5 R10
-      453 SETTABLE                         R9 R7 R8
-      454 NEWTABLE                         R8 2 0
-      456 GETTABLEKS                       R9 R4 K94 ["ScreenCapture"]
-      458 GETTABLEKS                       R11 R4 K94 ["ScreenCapture"]
-      460 GETTABLE                         R10 R5 R11
-      461 SETTABLE                         R10 R8 R9
-      462 GETTABLEKS                       R9 R4 K95 ["UploadImage"]
-      464 GETTABLEKS                       R11 R2 K96 ["FFlagEnableAssistantImageUpload"]
-      466 JUMPIFNOT                        R11 ; [+4]
-      467 GETTABLEKS                       R11 R4 K95 ["UploadImage"]
-      469 GETTABLE                         R10 R5 R11
-      470 JUMP                             ; [+1]
-      471 LOADNIL                          R10
-      472 SETTABLE                         R10 R8 R9
-      473 NEWTABLE                         R9 0 0
-      475 NEWTABLE                         R10 1 0
-      477 GETTABLEKS                       R11 R3 K97 ["Agent"]
-      479 NEWTABLE                         R12 0 32
-      481 GETTABLEKS                       R13 R4 K30 ["ExecuteLuau"]
-      483 GETTABLEKS                       R14 R4 K31 ["FileSearch"]
-      485 GETTABLEKS                       R15 R4 K34 ["GameTree"]
-      487 GETTABLEKS                       R16 R4 K39 ["GrepSearch"]
-      489 GETTABLEKS                       R17 R4 K20 ["AssetInsert"]
-      491 GETTABLEKS                       R18 R4 K21 ["AssetSearch"]
-      493 GETTABLEKS                       R19 R4 K41 ["InspectInstance"]
-      495 GETTABLEKS                       R20 R4 K43 ["MaterialGen"]
-      497 GETTABLEKS                       R21 R4 K44 ["MeshGen"]
-      499 GETTABLEKS                       R22 R4 K45 ["MultiEdit"]
-      501 GETTABLEKS                       R23 R4 K48 ["ReadFile"]
-      503 GETTABLEKS                       R24 R4 K46 ["PrimitiveGen"]
-      505 GETTABLEKS                       R25 R4 K53 ["Skill"]
-      507 GETTABLEKS                       R26 R4 K56 ["Subagent"]
-      509 GETTABLEKS                       R27 R4 K94 ["ScreenCapture"]
-      511 GETTABLEKS                       R28 R4 K95 ["UploadImage"]
-      513 SETLIST                          R12 R13 16 [1]
-      515 GETTABLEKS                       R13 R4 K63 ["StartMultiPlayerAgents"]
-      517 GETTABLEKS                       R14 R4 K64 ["StopMultiPlayerAgents"]
-      519 GETTABLEKS                       R15 R4 K65 ["MultiPlayerAgentsCommunication"]
-      521 GETTABLEKS                       R16 R4 K66 ["WaitForMultiPlayerAgentsCommunication"]
-      523 GETTABLEKS                       R17 R4 K40 ["HttpGet"]
-      525 GETTABLEKS                       R18 R4 K33 ["FromHistory"]
-      527 GETTABLEKS                       R19 R4 K54 ["StartStopPlay"]
-      529 GETTABLEKS                       R20 R4 K37 ["GetConsoleOutput"]
-      531 GETTABLEKS                       R21 R4 K60 ["UserKeyboardInput"]
-      533 GETTABLEKS                       R22 R4 K61 ["UserMouseInput"]
-      535 GETTABLEKS                       R23 R4 K26 ["CharacterNavigation"]
-      537 GETTABLEKS                       R24 R4 K68 ["VideoCapture"]
-      539 GETTABLEKS                       R25 R4 K47 ["QuestionAnswer"]
-      541 GETTABLEKS                       R26 R4 K27 ["CompleteTodoItems"]
-      543 GETTABLEKS                       R27 R4 K42 ["JobWait"]
-      545 GETTABLEKS                       R28 R4 K38 ["GetStudioState"]
-      547 SETLIST                          R12 R13 16 [17]
-      549 SETTABLE                         R12 R10 R11
-      550 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      552 GETTABLE                         R12 R10 R13
-      553 GETTABLEKS                       R13 R4 K55 ["StoreImage"]
-      555 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      557 GETIMPORT                        R11 K100 [table.insert]
-      559 CALL                             R11 2 0
-      560 MOVE                             R11 R6
-      561 CALL                             R11 0 1
-      562 JUMPIFNOT                        R11 ; [+10]
-      563 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      565 GETTABLE                         R12 R10 R13
-      566 GETTABLEKS                       R13 R4 K18 ["AnimationGen"]
-      568 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      570 GETIMPORT                        R11 K100 [table.insert]
-      572 CALL                             R11 2 0
-      573 GETTABLEKS                       R11 R2 K23 ["FFlagAssistantAvatarAutoSetupTool"]
-      575 JUMPIFNOT                        R11 ; [+10]
-      576 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      578 GETTABLE                         R12 R10 R13
-      579 GETTABLEKS                       R13 R4 K22 ["AvatarAutoSetup"]
-      581 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      583 GETIMPORT                        R11 K100 [table.insert]
-      585 CALL                             R11 2 0
-      586 GETTABLEKS                       R11 R2 K25 ["FFlagAssistantAvatarGenTool"]
-      588 JUMPIFNOT                        R11 ; [+10]
-      589 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      591 GETTABLE                         R12 R10 R13
-      592 GETTABLEKS                       R13 R4 K24 ["AvatarGen"]
-      594 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      596 GETIMPORT                        R11 K100 [table.insert]
-      598 CALL                             R11 2 0
-      599 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      601 GETTABLE                         R12 R10 R13
-      602 GETTABLEKS                       R13 R4 K59 ["UpdatePlan"]
-      604 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      606 GETIMPORT                        R11 K100 [table.insert]
-      608 CALL                             R11 2 0
-      609 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      611 GETTABLE                         R12 R10 R13
-      612 GETTABLEKS                       R13 R4 K28 ["CreateSkill"]
-      614 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      616 GETIMPORT                        R11 K100 [table.insert]
-      618 CALL                             R11 2 0
-      619 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      621 GETTABLE                         R12 R10 R13
-      622 GETTABLEKS                       R13 R4 K29 ["EditSkill"]
-      624 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      626 GETIMPORT                        R11 K100 [table.insert]
-      628 CALL                             R11 2 0
-      629 GETTABLEKS                       R11 R2 K52 ["FFlagAssistantSegmentMeshTool"]
-      631 JUMPIFNOT                        R11 ; [+10]
-      632 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      634 GETTABLE                         R12 R10 R13
-      635 GETTABLEKS                       R13 R4 K51 ["SegmentMesh"]
-      637 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      639 GETIMPORT                        R11 K100 [table.insert]
-      641 CALL                             R11 2 0
-      642 GETTABLEKS                       R11 R2 K58 ["FFlagAssistantTextureGenTool"]
-      644 JUMPIFNOT                        R11 ; [+10]
-      645 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      647 GETTABLE                         R12 R10 R13
-      648 GETTABLEKS                       R13 R4 K57 ["TextureGen"]
-      650 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      652 GETIMPORT                        R11 K100 [table.insert]
-      654 CALL                             R11 2 0
-      655 GETTABLEKS                       R11 R2 K69 ["FFlagAssistantListPluginGuisTool"]
-      657 JUMPIFNOT                        R11 ; [+23]
-      658 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      660 GETTABLE                         R12 R10 R13
-      661 GETTABLEKS                       R13 R4 K70 ["ListPluginGuis"]
-      663 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      665 GETIMPORT                        R11 K100 [table.insert]
-      667 CALL                             R11 2 0
-      668 GETTABLEKS                       R11 R2 K71 ["FFlagAssistantCapturePluginGuiTool"]
-      670 JUMPIFNOT                        R11 ; [+10]
-      671 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      673 GETTABLE                         R12 R10 R13
-      674 GETTABLEKS                       R13 R4 K72 ["CapturePluginGui"]
-      676 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      678 GETIMPORT                        R11 K100 [table.insert]
-      680 CALL                             R11 2 0
-      681 GETTABLEKS                       R11 R2 K73 ["FFlagAssistantActivatePluginTool"]
-      683 JUMPIFNOT                        R11 ; [+20]
-      684 GETTABLEKS                       R13 R3 K97 ["Agent"]
+      394 GETTABLEKS                       R8 R2 K81 ["FFlagAssistantOpenCloudInvokeTool"]
+      396 JUMPIFNOT                        R8 ; [+9]
+      397 GETTABLEKS                       R8 R2 K82 ["EngineFeatureAssistantExecuteLuauArguments"]
+      399 JUMPIFNOT                        R8 ; [+6]
+      400 GETTABLEKS                       R8 R4 K83 ["OpenCloudInvoke"]
+      402 GETTABLEKS                       R10 R4 K83 ["OpenCloudInvoke"]
+      404 GETTABLE                         R9 R5 R10
+      405 SETTABLE                         R9 R7 R8
+      406 GETTABLEKS                       R8 R2 K84 ["FFlagAssistantMcpListStudiosTool"]
+      408 JUMPIFNOT                        R8 ; [+6]
+      409 GETTABLEKS                       R8 R4 K85 ["ListRobloxStudios"]
+      411 GETTABLEKS                       R10 R4 K85 ["ListRobloxStudios"]
+      413 GETTABLE                         R9 R5 R10
+      414 SETTABLE                         R9 R7 R8
+      415 GETTABLEKS                       R8 R2 K86 ["FFlagAssistantMcpListSkillsTool"]
+      417 JUMPIFNOT                        R8 ; [+6]
+      418 GETTABLEKS                       R8 R4 K87 ["ListSkills"]
+      420 GETTABLEKS                       R10 R4 K87 ["ListSkills"]
+      422 GETTABLE                         R9 R5 R10
+      423 SETTABLE                         R9 R7 R8
+      424 GETTABLEKS                       R8 R2 K88 ["FFlagAssistantMcpListPlaceTool"]
+      426 JUMPIFNOT                        R8 ; [+6]
+      427 GETTABLEKS                       R8 R4 K89 ["ListPlace"]
+      429 GETTABLEKS                       R10 R4 K89 ["ListPlace"]
+      431 GETTABLE                         R9 R5 R10
+      432 SETTABLE                         R9 R7 R8
+      433 GETTABLEKS                       R8 R2 K90 ["FFlagAssistantMcpPermissionTools"]
+      435 JUMPIFNOT                        R8 ; [+12]
+      436 GETTABLEKS                       R8 R4 K91 ["GetPermissions"]
+      438 GETTABLEKS                       R10 R4 K91 ["GetPermissions"]
+      440 GETTABLE                         R9 R5 R10
+      441 SETTABLE                         R9 R7 R8
+      442 GETTABLEKS                       R8 R4 K92 ["RequestPermissionChange"]
+      444 GETTABLEKS                       R10 R4 K92 ["RequestPermissionChange"]
+      446 GETTABLE                         R9 R5 R10
+      447 SETTABLE                         R9 R7 R8
+      448 GETTABLEKS                       R8 R2 K93 ["FFlagAssistantMcpOpenPlaceTool"]
+      450 JUMPIFNOT                        R8 ; [+12]
+      451 GETTABLEKS                       R8 R4 K94 ["OpenPlace"]
+      453 GETTABLEKS                       R10 R4 K94 ["OpenPlace"]
+      455 GETTABLE                         R9 R5 R10
+      456 SETTABLE                         R9 R7 R8
+      457 GETTABLEKS                       R8 R4 K95 ["ClosePlace"]
+      459 GETTABLEKS                       R10 R4 K95 ["ClosePlace"]
+      461 GETTABLE                         R9 R5 R10
+      462 SETTABLE                         R9 R7 R8
+      463 GETTABLEKS                       R8 R2 K96 ["FFlagAssistantMcpSubmitFeedbackTool"]
+      465 JUMPIFNOT                        R8 ; [+6]
+      466 GETTABLEKS                       R8 R4 K97 ["SubmitFeedback"]
+      468 GETTABLEKS                       R10 R4 K97 ["SubmitFeedback"]
+      470 GETTABLE                         R9 R5 R10
+      471 SETTABLE                         R9 R7 R8
+      472 GETTABLEKS                       R8 R2 K98 ["FFlagPlaytestVision"]
+      474 JUMPIFNOT                        R8 ; [+6]
+      475 GETTABLEKS                       R8 R4 K99 ["PlaytestLook"]
+      477 GETTABLEKS                       R10 R4 K99 ["PlaytestLook"]
+      479 GETTABLE                         R9 R5 R10
+      480 SETTABLE                         R9 R7 R8
+      481 GETTABLEKS                       R8 R2 K100 ["FFlagAssistantBestPracticesTool"]
+      483 JUMPIFNOT                        R8 ; [+6]
+      484 GETTABLEKS                       R8 R4 K101 ["BestPractices"]
+      486 GETTABLEKS                       R10 R4 K101 ["BestPractices"]
+      488 GETTABLE                         R9 R5 R10
+      489 SETTABLE                         R9 R7 R8
+      490 NEWTABLE                         R8 2 0
+      492 GETTABLEKS                       R9 R4 K102 ["ScreenCapture"]
+      494 GETTABLEKS                       R11 R4 K102 ["ScreenCapture"]
+      496 GETTABLE                         R10 R5 R11
+      497 SETTABLE                         R10 R8 R9
+      498 GETTABLEKS                       R9 R4 K103 ["UploadImage"]
+      500 GETTABLEKS                       R11 R2 K104 ["FFlagEnableAssistantImageUpload"]
+      502 JUMPIFNOT                        R11 ; [+4]
+      503 GETTABLEKS                       R11 R4 K103 ["UploadImage"]
+      505 GETTABLE                         R10 R5 R11
+      506 JUMP                             ; [+1]
+      507 LOADNIL                          R10
+      508 SETTABLE                         R10 R8 R9
+      509 NEWTABLE                         R9 0 0
+      511 NEWTABLE                         R10 1 0
+      513 GETTABLEKS                       R11 R3 K105 ["Agent"]
+      515 NEWTABLE                         R12 0 32
+      517 GETTABLEKS                       R13 R4 K30 ["ExecuteLuau"]
+      519 GETTABLEKS                       R14 R4 K31 ["FileSearch"]
+      521 GETTABLEKS                       R15 R4 K34 ["GameTree"]
+      523 GETTABLEKS                       R16 R4 K39 ["GrepSearch"]
+      525 GETTABLEKS                       R17 R4 K20 ["AssetInsert"]
+      527 GETTABLEKS                       R18 R4 K21 ["AssetSearch"]
+      529 GETTABLEKS                       R19 R4 K41 ["InspectInstance"]
+      531 GETTABLEKS                       R20 R4 K43 ["MaterialGen"]
+      533 GETTABLEKS                       R21 R4 K44 ["MeshGen"]
+      535 GETTABLEKS                       R22 R4 K45 ["MultiEdit"]
+      537 GETTABLEKS                       R23 R4 K48 ["ReadFile"]
+      539 GETTABLEKS                       R24 R4 K46 ["PrimitiveGen"]
+      541 GETTABLEKS                       R25 R4 K53 ["Skill"]
+      543 GETTABLEKS                       R26 R4 K56 ["Subagent"]
+      545 GETTABLEKS                       R27 R4 K102 ["ScreenCapture"]
+      547 GETTABLEKS                       R28 R4 K103 ["UploadImage"]
+      549 SETLIST                          R12 R13 16 [1]
+      551 GETTABLEKS                       R13 R4 K63 ["StartMultiPlayerAgents"]
+      553 GETTABLEKS                       R14 R4 K64 ["StopMultiPlayerAgents"]
+      555 GETTABLEKS                       R15 R4 K65 ["MultiPlayerAgentsCommunication"]
+      557 GETTABLEKS                       R16 R4 K66 ["WaitForMultiPlayerAgentsCommunication"]
+      559 GETTABLEKS                       R17 R4 K40 ["HttpGet"]
+      561 GETTABLEKS                       R18 R4 K33 ["FromHistory"]
+      563 GETTABLEKS                       R19 R4 K54 ["StartStopPlay"]
+      565 GETTABLEKS                       R20 R4 K37 ["GetConsoleOutput"]
+      567 GETTABLEKS                       R21 R4 K60 ["UserKeyboardInput"]
+      569 GETTABLEKS                       R22 R4 K61 ["UserMouseInput"]
+      571 GETTABLEKS                       R23 R4 K26 ["CharacterNavigation"]
+      573 GETTABLEKS                       R24 R4 K71 ["VideoCapture"]
+      575 GETTABLEKS                       R25 R4 K47 ["QuestionAnswer"]
+      577 GETTABLEKS                       R26 R4 K27 ["CompleteTodoItems"]
+      579 GETTABLEKS                       R27 R4 K42 ["JobWait"]
+      581 GETTABLEKS                       R28 R4 K38 ["GetStudioState"]
+      583 SETLIST                          R12 R13 16 [17]
+      585 SETTABLE                         R12 R10 R11
+      586 GETTABLEKS                       R11 R2 K67 ["FFlagAssistantBranchServiceTool"]
+      588 JUMPIFNOT                        R11 ; [+13]
+      589 GETTABLEKS                       R11 R2 K68 ["EngineFeatureBranchServiceTeamCreateMergeLuau"]
+      591 JUMPIFNOT                        R11 ; [+10]
+      592 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      594 GETTABLE                         R12 R10 R13
+      595 GETTABLEKS                       R13 R4 K69 ["BranchService"]
+      597 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      599 GETIMPORT                        R11 K108 [table.insert]
+      601 CALL                             R11 2 0
+      602 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      604 GETTABLE                         R12 R10 R13
+      605 GETTABLEKS                       R13 R4 K55 ["StoreImage"]
+      607 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      609 GETIMPORT                        R11 K108 [table.insert]
+      611 CALL                             R11 2 0
+      612 MOVE                             R11 R6
+      613 CALL                             R11 0 1
+      614 JUMPIFNOT                        R11 ; [+10]
+      615 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      617 GETTABLE                         R12 R10 R13
+      618 GETTABLEKS                       R13 R4 K18 ["AnimationGen"]
+      620 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      622 GETIMPORT                        R11 K108 [table.insert]
+      624 CALL                             R11 2 0
+      625 GETTABLEKS                       R11 R2 K72 ["FFlagAssistantAnimationFromVideoTool"]
+      627 JUMPIFNOT                        R11 ; [+10]
+      628 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      630 GETTABLE                         R12 R10 R13
+      631 GETTABLEKS                       R13 R4 K73 ["AnimationFromVideo"]
+      633 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      635 GETIMPORT                        R11 K108 [table.insert]
+      637 CALL                             R11 2 0
+      638 GETTABLEKS                       R11 R2 K23 ["FFlagAssistantAvatarAutoSetupTool"]
+      640 JUMPIFNOT                        R11 ; [+10]
+      641 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      643 GETTABLE                         R12 R10 R13
+      644 GETTABLEKS                       R13 R4 K22 ["AvatarAutoSetup"]
+      646 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      648 GETIMPORT                        R11 K108 [table.insert]
+      650 CALL                             R11 2 0
+      651 GETTABLEKS                       R11 R2 K25 ["FFlagAssistantAvatarGenTool"]
+      653 JUMPIFNOT                        R11 ; [+10]
+      654 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      656 GETTABLE                         R12 R10 R13
+      657 GETTABLEKS                       R13 R4 K24 ["AvatarGen"]
+      659 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      661 GETIMPORT                        R11 K108 [table.insert]
+      663 CALL                             R11 2 0
+      664 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      666 GETTABLE                         R12 R10 R13
+      667 GETTABLEKS                       R13 R4 K59 ["UpdatePlan"]
+      669 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      671 GETIMPORT                        R11 K108 [table.insert]
+      673 CALL                             R11 2 0
+      674 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      676 GETTABLE                         R12 R10 R13
+      677 GETTABLEKS                       R13 R4 K28 ["CreateSkill"]
+      679 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      681 GETIMPORT                        R11 K108 [table.insert]
+      683 CALL                             R11 2 0
+      684 GETTABLEKS                       R13 R3 K105 ["Agent"]
       686 GETTABLE                         R12 R10 R13
-      687 GETTABLEKS                       R13 R4 K74 ["ListPluginActions"]
+      687 GETTABLEKS                       R13 R4 K29 ["EditSkill"]
       689 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      691 GETIMPORT                        R11 K100 [table.insert]
+      691 GETIMPORT                        R11 K108 [table.insert]
       693 CALL                             R11 2 0
-      694 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      696 GETTABLE                         R12 R10 R13
-      697 GETTABLEKS                       R13 R4 K75 ["OpenPlugin"]
-      699 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      701 GETIMPORT                        R11 K100 [table.insert]
-      703 CALL                             R11 2 0
-      704 GETTABLEKS                       R11 R2 K36 ["FFlagAssistantGenerateLayoutTool"]
-      706 JUMPIFNOT                        R11 ; [+10]
-      707 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      709 GETTABLE                         R12 R10 R13
-      710 GETTABLEKS                       R13 R4 K35 ["GenerateScene"]
-      712 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      714 GETIMPORT                        R11 K100 [table.insert]
-      716 CALL                             R11 2 0
-      717 GETTABLEKS                       R11 R2 K50 ["FFlagAssistantSavePlaceTool"]
-      719 JUMPIFNOT                        R11 ; [+10]
-      720 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      722 GETTABLE                         R12 R10 R13
-      723 GETTABLEKS                       R13 R4 K49 ["SavePlace"]
-      725 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      727 GETIMPORT                        R11 K100 [table.insert]
-      729 CALL                             R11 2 0
-      730 GETTABLEKS                       R11 R2 K101 ["FFlagAssistantAskInputToolLLM"]
-      732 JUMPIFNOT                        R11 ; [+10]
-      733 GETTABLEKS                       R13 R3 K97 ["Agent"]
-      735 GETTABLE                         R12 R10 R13
-      736 GETTABLEKS                       R13 R4 K19 ["AskInput"]
-      738 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      740 GETIMPORT                        R11 K100 [table.insert]
-      742 CALL                             R11 2 0
-      743 GETTABLEKS                       R11 R3 K102 ["Plan"]
-      745 NEWTABLE                         R12 0 9
-      747 GETTABLEKS                       R13 R4 K48 ["ReadFile"]
-      749 GETTABLEKS                       R14 R4 K31 ["FileSearch"]
-      751 GETTABLEKS                       R15 R4 K39 ["GrepSearch"]
-      753 GETTABLEKS                       R16 R4 K34 ["GameTree"]
-      755 GETTABLEKS                       R17 R4 K41 ["InspectInstance"]
-      757 GETTABLEKS                       R18 R4 K94 ["ScreenCapture"]
-      759 GETTABLEKS                       R19 R4 K47 ["QuestionAnswer"]
-      761 GETTABLEKS                       R20 R4 K32 ["FinalizePlan"]
-      763 GETTABLEKS                       R21 R4 K59 ["UpdatePlan"]
-      765 SETLIST                          R12 R13 9 [1]
-      767 SETTABLE                         R12 R10 R11
-      768 GETTABLEKS                       R11 R2 K101 ["FFlagAssistantAskInputToolLLM"]
-      770 JUMPIFNOT                        R11 ; [+10]
-      771 GETTABLEKS                       R13 R3 K102 ["Plan"]
-      773 GETTABLE                         R12 R10 R13
-      774 GETTABLEKS                       R13 R4 K19 ["AskInput"]
-      776 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
-      778 GETIMPORT                        R11 K100 [table.insert]
-      780 CALL                             R11 2 0
-      781 NEWTABLE                         R11 0 16
-      783 GETTABLEKS                       R12 R4 K30 ["ExecuteLuau"]
-      785 GETTABLEKS                       R13 R4 K31 ["FileSearch"]
-      787 GETTABLEKS                       R14 R4 K34 ["GameTree"]
-      789 GETTABLEKS                       R15 R4 K39 ["GrepSearch"]
-      791 GETTABLEKS                       R16 R4 K41 ["InspectInstance"]
-      793 GETTABLEKS                       R17 R4 K48 ["ReadFile"]
-      795 GETTABLEKS                       R18 R4 K53 ["Skill"]
-      797 GETTABLEKS                       R19 R4 K56 ["Subagent"]
-      799 GETTABLEKS                       R20 R4 K94 ["ScreenCapture"]
-      801 GETTABLEKS                       R21 R4 K37 ["GetConsoleOutput"]
-      803 GETTABLEKS                       R22 R4 K60 ["UserKeyboardInput"]
-      805 GETTABLEKS                       R23 R4 K61 ["UserMouseInput"]
-      807 GETTABLEKS                       R24 R4 K26 ["CharacterNavigation"]
-      809 GETTABLEKS                       R25 R4 K65 ["MultiPlayerAgentsCommunication"]
-      811 GETTABLEKS                       R26 R4 K66 ["WaitForMultiPlayerAgentsCommunication"]
-      813 GETTABLEKS                       R27 R4 K38 ["GetStudioState"]
-      815 SETLIST                          R11 R12 16 [1]
-      817 NEWTABLE                         R12 0 0
-      819 GETTABLEKS                       R13 R2 K90 ["FFlagPlaytestVision"]
-      821 JUMPIFNOT                        R13 ; [+8]
-      822 GETTABLEKS                       R15 R4 K91 ["PlaytestLook"]
-      824 FASTCALL2                        TABLE_INSERT R12 R15 ; [+4]
-      826 MOVE                             R14 R12
-      827 GETIMPORT                        R13 K100 [table.insert]
-      829 CALL                             R13 2 0
-      830 GETTABLEKS                       R14 R3 K97 ["Agent"]
-      832 GETTABLE                         R13 R10 R14
-      833 GETTABLEKS                       R15 R3 K102 ["Plan"]
-      835 GETTABLE                         R14 R10 R15
-      836 DUPCLOSURE                       R15 K103 [PROTO_0]
-      837 CAPTURE                          VAL R10
-      838 CAPTURE                          VAL R13
-      839 CAPTURE                          VAL R14
-      840 CAPTURE                          VAL R2
-      841 CAPTURE                          VAL R4
-      842 DUPTABLE                         R16 K111 [{"DefaultTools", "ExperimentalTools", "ExperimentFeatureTools", "AssistantModeToolsAllowlist", "modeAllowlist", "MultiPlayerTestTools", "SubagentOnlyTools"}]
-      843 SETTABLEKS                       R7 R16 K104 ["DefaultTools"]
-      845 SETTABLEKS                       R8 R16 K105 ["ExperimentalTools"]
-      847 SETTABLEKS                       R9 R16 K106 ["ExperimentFeatureTools"]
-      849 SETTABLEKS                       R10 R16 K107 ["AssistantModeToolsAllowlist"]
-      851 SETTABLEKS                       R15 R16 K108 ["modeAllowlist"]
-      853 SETTABLEKS                       R11 R16 K109 ["MultiPlayerTestTools"]
-      855 SETTABLEKS                       R12 R16 K110 ["SubagentOnlyTools"]
-      857 RETURN                           R16 1
+      694 GETTABLEKS                       R11 R2 K52 ["FFlagAssistantSegmentMeshTool"]
+      696 JUMPIFNOT                        R11 ; [+10]
+      697 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      699 GETTABLE                         R12 R10 R13
+      700 GETTABLEKS                       R13 R4 K51 ["SegmentMesh"]
+      702 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      704 GETIMPORT                        R11 K108 [table.insert]
+      706 CALL                             R11 2 0
+      707 GETTABLEKS                       R11 R2 K58 ["FFlagAssistantTextureGenTool"]
+      709 JUMPIFNOT                        R11 ; [+10]
+      710 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      712 GETTABLE                         R12 R10 R13
+      713 GETTABLEKS                       R13 R4 K57 ["TextureGen"]
+      715 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      717 GETIMPORT                        R11 K108 [table.insert]
+      719 CALL                             R11 2 0
+      720 GETTABLEKS                       R11 R2 K74 ["FFlagAssistantListPluginGuisTool"]
+      722 JUMPIFNOT                        R11 ; [+23]
+      723 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      725 GETTABLE                         R12 R10 R13
+      726 GETTABLEKS                       R13 R4 K75 ["ListPluginGuis"]
+      728 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      730 GETIMPORT                        R11 K108 [table.insert]
+      732 CALL                             R11 2 0
+      733 GETTABLEKS                       R11 R2 K76 ["FFlagAssistantCapturePluginGuiTool"]
+      735 JUMPIFNOT                        R11 ; [+10]
+      736 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      738 GETTABLE                         R12 R10 R13
+      739 GETTABLEKS                       R13 R4 K77 ["CapturePluginGui"]
+      741 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      743 GETIMPORT                        R11 K108 [table.insert]
+      745 CALL                             R11 2 0
+      746 GETTABLEKS                       R11 R2 K78 ["FFlagAssistantActivatePluginTool"]
+      748 JUMPIFNOT                        R11 ; [+20]
+      749 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      751 GETTABLE                         R12 R10 R13
+      752 GETTABLEKS                       R13 R4 K79 ["ListPluginActions"]
+      754 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      756 GETIMPORT                        R11 K108 [table.insert]
+      758 CALL                             R11 2 0
+      759 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      761 GETTABLE                         R12 R10 R13
+      762 GETTABLEKS                       R13 R4 K80 ["OpenPlugin"]
+      764 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      766 GETIMPORT                        R11 K108 [table.insert]
+      768 CALL                             R11 2 0
+      769 GETTABLEKS                       R11 R2 K36 ["FFlagAssistantGenerateLayoutTool"]
+      771 JUMPIFNOT                        R11 ; [+10]
+      772 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      774 GETTABLE                         R12 R10 R13
+      775 GETTABLEKS                       R13 R4 K35 ["GenerateScene"]
+      777 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      779 GETIMPORT                        R11 K108 [table.insert]
+      781 CALL                             R11 2 0
+      782 GETTABLEKS                       R11 R2 K50 ["FFlagAssistantSavePlaceTool"]
+      784 JUMPIFNOT                        R11 ; [+10]
+      785 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      787 GETTABLE                         R12 R10 R13
+      788 GETTABLEKS                       R13 R4 K49 ["SavePlace"]
+      790 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      792 GETIMPORT                        R11 K108 [table.insert]
+      794 CALL                             R11 2 0
+      795 GETTABLEKS                       R11 R2 K109 ["FFlagAssistantAskInputToolLLM"]
+      797 JUMPIFNOT                        R11 ; [+10]
+      798 GETTABLEKS                       R13 R3 K105 ["Agent"]
+      800 GETTABLE                         R12 R10 R13
+      801 GETTABLEKS                       R13 R4 K19 ["AskInput"]
+      803 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      805 GETIMPORT                        R11 K108 [table.insert]
+      807 CALL                             R11 2 0
+      808 GETTABLEKS                       R11 R3 K110 ["Plan"]
+      810 NEWTABLE                         R12 0 9
+      812 GETTABLEKS                       R13 R4 K48 ["ReadFile"]
+      814 GETTABLEKS                       R14 R4 K31 ["FileSearch"]
+      816 GETTABLEKS                       R15 R4 K39 ["GrepSearch"]
+      818 GETTABLEKS                       R16 R4 K34 ["GameTree"]
+      820 GETTABLEKS                       R17 R4 K41 ["InspectInstance"]
+      822 GETTABLEKS                       R18 R4 K102 ["ScreenCapture"]
+      824 GETTABLEKS                       R19 R4 K47 ["QuestionAnswer"]
+      826 GETTABLEKS                       R20 R4 K32 ["FinalizePlan"]
+      828 GETTABLEKS                       R21 R4 K59 ["UpdatePlan"]
+      830 SETLIST                          R12 R13 9 [1]
+      832 SETTABLE                         R12 R10 R11
+      833 GETTABLEKS                       R11 R2 K109 ["FFlagAssistantAskInputToolLLM"]
+      835 JUMPIFNOT                        R11 ; [+10]
+      836 GETTABLEKS                       R13 R3 K110 ["Plan"]
+      838 GETTABLE                         R12 R10 R13
+      839 GETTABLEKS                       R13 R4 K19 ["AskInput"]
+      841 FASTCALL2                        TABLE_INSERT R12 R13 ; [+3]
+      843 GETIMPORT                        R11 K108 [table.insert]
+      845 CALL                             R11 2 0
+      846 NEWTABLE                         R11 0 16
+      848 GETTABLEKS                       R12 R4 K30 ["ExecuteLuau"]
+      850 GETTABLEKS                       R13 R4 K31 ["FileSearch"]
+      852 GETTABLEKS                       R14 R4 K34 ["GameTree"]
+      854 GETTABLEKS                       R15 R4 K39 ["GrepSearch"]
+      856 GETTABLEKS                       R16 R4 K41 ["InspectInstance"]
+      858 GETTABLEKS                       R17 R4 K48 ["ReadFile"]
+      860 GETTABLEKS                       R18 R4 K53 ["Skill"]
+      862 GETTABLEKS                       R19 R4 K56 ["Subagent"]
+      864 GETTABLEKS                       R20 R4 K102 ["ScreenCapture"]
+      866 GETTABLEKS                       R21 R4 K37 ["GetConsoleOutput"]
+      868 GETTABLEKS                       R22 R4 K60 ["UserKeyboardInput"]
+      870 GETTABLEKS                       R23 R4 K61 ["UserMouseInput"]
+      872 GETTABLEKS                       R24 R4 K26 ["CharacterNavigation"]
+      874 GETTABLEKS                       R25 R4 K65 ["MultiPlayerAgentsCommunication"]
+      876 GETTABLEKS                       R26 R4 K66 ["WaitForMultiPlayerAgentsCommunication"]
+      878 GETTABLEKS                       R27 R4 K38 ["GetStudioState"]
+      880 SETLIST                          R11 R12 16 [1]
+      882 NEWTABLE                         R12 0 0
+      884 GETTABLEKS                       R13 R2 K98 ["FFlagPlaytestVision"]
+      886 JUMPIFNOT                        R13 ; [+8]
+      887 GETTABLEKS                       R15 R4 K99 ["PlaytestLook"]
+      889 FASTCALL2                        TABLE_INSERT R12 R15 ; [+4]
+      891 MOVE                             R14 R12
+      892 GETIMPORT                        R13 K108 [table.insert]
+      894 CALL                             R13 2 0
+      895 GETTABLEKS                       R14 R3 K105 ["Agent"]
+      897 GETTABLE                         R13 R10 R14
+      898 GETTABLEKS                       R15 R3 K110 ["Plan"]
+      900 GETTABLE                         R14 R10 R15
+      901 DUPCLOSURE                       R15 K111 [PROTO_0]
+      902 CAPTURE                          VAL R10
+      903 CAPTURE                          VAL R13
+      904 CAPTURE                          VAL R14
+      905 CAPTURE                          VAL R2
+      906 CAPTURE                          VAL R4
+      907 DUPTABLE                         R16 K119 [{"DefaultTools", "ExperimentalTools", "ExperimentFeatureTools", "AssistantModeToolsAllowlist", "modeAllowlist", "MultiPlayerTestTools", "SubagentOnlyTools"}]
+      908 SETTABLEKS                       R7 R16 K112 ["DefaultTools"]
+      910 SETTABLEKS                       R8 R16 K113 ["ExperimentalTools"]
+      912 SETTABLEKS                       R9 R16 K114 ["ExperimentFeatureTools"]
+      914 SETTABLEKS                       R10 R16 K115 ["AssistantModeToolsAllowlist"]
+      916 SETTABLEKS                       R15 R16 K116 ["modeAllowlist"]
+      918 SETTABLEKS                       R11 R16 K117 ["MultiPlayerTestTools"]
+      920 SETTABLEKS                       R12 R16 K118 ["SubagentOnlyTools"]
+      922 RETURN                           R16 1

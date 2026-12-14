@@ -1,24 +1,24 @@
 PROTO_0:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["useContext"]
-        3 GETUPVAL                         R2 1
-        4 GETTABLEKS                       R2 R2 K1 ["Context"]
-        6 CALL                             R1 1 1
-        7 GETUPVAL                         R2 0
-        8 GETTABLEKS                       R2 R2 K2 ["createElement"]
-       10 GETUPVAL                         R3 2
-       11 DUPTABLE                         R4 K5 [{["tag"] = "col gap-medium auto-xy radius-medium bg-surface-0"}]
-       12 DUPTABLE                         R5 K7 [{"Label"}]
-       13 GETUPVAL                         R6 0
-       14 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       16 GETUPVAL                         R7 3
-       17 DUPTABLE                         R8 K12 [{["Text"], ["tag"] = "auto-xy content-emphasis", ["testId"] = "--context-example-text"}]
-       18 ORK                              R9 R1 K13 ["No context value"]
-       19 SETTABLEKS                       R9 R8 K8 ["Text"]
-       21 CALL                             R6 2 1
-       22 SETTABLEKS                       R6 R5 K6 ["Label"]
-       24 CALL                             R2 3 -1
-       25 RETURN                           R2 -1
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["useContext"]
+        3 GETUPVAL                         R1 1
+        4 GETTABLEKS                       R1 R1 K1 ["Context"]
+        6 CALL                             R0 1 1
+        7 GETUPVAL                         R1 0
+        8 GETTABLEKS                       R1 R1 K2 ["createElement"]
+       10 GETUPVAL                         R2 2
+       11 DUPTABLE                         R3 K5 [{["tag"] = "col gap-medium auto-xy radius-medium bg-surface-0"}]
+       12 DUPTABLE                         R4 K7 [{"Label"}]
+       13 GETUPVAL                         R5 0
+       14 GETTABLEKS                       R5 R5 K2 ["createElement"]
+       16 GETUPVAL                         R6 3
+       17 DUPTABLE                         R7 K12 [{["Text"], ["tag"] = "auto-xy content-emphasis", ["testId"] = "--context-example-text"}]
+       18 ORK                              R8 R0 K13 ["No context value"]
+       19 SETTABLEKS                       R8 R7 K8 ["Text"]
+       21 CALL                             R5 2 1
+       22 SETTABLEKS                       R5 R4 K6 ["Label"]
+       24 CALL                             R1 3 -1
+       25 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0

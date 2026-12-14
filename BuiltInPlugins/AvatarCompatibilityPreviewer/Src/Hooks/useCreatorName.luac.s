@@ -1,49 +1,39 @@
 PROTO_0:
-        0 GETUPVAL                         R2 0
-        1 CALL                             R2 0 1
-        2 JUMPIFNOT                        R2 ; [+6]
-        3 GETUPVAL                         R1 1
-        4 GETTABLEKS                       R1 R1 K0 ["useContext"]
-        6 GETUPVAL                         R2 2
-        7 CALL                             R1 1 1
-        8 JUMP                             ; [+1]
-        9 LOADNIL                          R1
-       10 GETTABLEKS                       R2 R0 K1 ["item"]
-       12 GETTABLEKS                       R2 R2 K2 ["source"]
-       14 GETUPVAL                         R3 3
-       15 GETTABLEKS                       R3 R3 K3 ["SOURCE_INSTANCE"]
-       17 JUMPIFNOTEQ                      R2 R3 ; [+3]
-       19 LOADNIL                          R2
-       20 RETURN                           R2 1
-       21 GETTABLEKS                       R2 R0 K1 ["item"]
-       23 GETTABLEKS                       R2 R2 K2 ["source"]
-       25 GETUPVAL                         R3 3
-       26 GETTABLEKS                       R3 R3 K4 ["SOURCE_BUILTIN"]
-       28 JUMPIFNOTEQ                      R2 R3 ; [+3]
-       30 LOADNIL                          R2
-       31 RETURN                           R2 1
-       32 GETUPVAL                         R2 0
-       33 CALL                             R2 0 1
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["useContext"]
+        3 GETUPVAL                         R2 1
+        4 CALL                             R1 1 1
+        5 GETTABLEKS                       R2 R0 K1 ["item"]
+        7 GETTABLEKS                       R2 R2 K2 ["source"]
+        9 GETUPVAL                         R3 2
+       10 GETTABLEKS                       R3 R3 K3 ["SOURCE_INSTANCE"]
+       12 JUMPIFNOTEQ                      R2 R3 ; [+3]
+       14 LOADNIL                          R2
+       15 RETURN                           R2 1
+       16 GETTABLEKS                       R2 R0 K1 ["item"]
+       18 GETTABLEKS                       R2 R2 K2 ["source"]
+       20 GETUPVAL                         R3 2
+       21 GETTABLEKS                       R3 R3 K4 ["SOURCE_BUILTIN"]
+       23 JUMPIFNOTEQ                      R2 R3 ; [+3]
+       25 LOADNIL                          R2
+       26 RETURN                           R2 1
+       27 GETTABLEKS                       R2 R1 K5 ["getItemData"]
+       29 GETTABLEKS                       R3 R0 K1 ["item"]
+       31 GETTABLEKS                       R3 R3 K6 ["marketplaceItem"]
+       33 CALL                             R2 1 1
        34 JUMPIF                           R2 ; [+2]
-       35 LOADNIL                          R2
-       36 RETURN                           R2 1
-       37 GETTABLEKS                       R2 R1 K5 ["getItemData"]
-       39 GETTABLEKS                       R3 R0 K1 ["item"]
-       41 GETTABLEKS                       R3 R3 K6 ["marketplaceItem"]
-       43 CALL                             R2 1 1
-       44 JUMPIF                           R2 ; [+2]
-       45 LOADNIL                          R3
-       46 RETURN                           R3 1
-       47 GETTABLEKS                       R3 R2 K7 ["hasVerifiedBadge"]
-       49 JUMPIFNOT                        R3 ; [+8]
-       50 LOADK                            R3 K8 ["%* %*"]
-       51 GETTABLEKS                       R5 R2 K9 ["creatorName"]
-       53 GETUPVAL                         R6 4
-       54 NAMECALL                         R3 R3 K10 ["format"]
-       56 CALL                             R3 3 1
-       57 RETURN                           R3 1
-       58 GETTABLEKS                       R3 R2 K9 ["creatorName"]
-       60 RETURN                           R3 1
+       35 LOADNIL                          R3
+       36 RETURN                           R3 1
+       37 GETTABLEKS                       R3 R2 K7 ["hasVerifiedBadge"]
+       39 JUMPIFNOT                        R3 ; [+8]
+       40 LOADK                            R3 K8 ["%* %*"]
+       41 GETTABLEKS                       R5 R2 K9 ["creatorName"]
+       43 GETUPVAL                         R6 3
+       44 NAMECALL                         R3 R3 K10 ["format"]
+       46 CALL                             R3 3 1
+       47 RETURN                           R3 1
+       48 GETTABLEKS                       R3 R2 K9 ["creatorName"]
+       50 RETURN                           R3 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -69,18 +59,12 @@ MAIN:
        34 GETTABLEKS                       R5 R0 K8 ["Src"]
        36 GETTABLEKS                       R5 R5 K13 ["Types"]
        38 CALL                             R4 1 1
-       39 GETIMPORT                        R5 K5 [require]
-       41 GETTABLEKS                       R6 R0 K8 ["Src"]
-       43 GETTABLEKS                       R6 R6 K14 ["Flags"]
-       45 GETTABLEKS                       R6 R6 K15 ["getFFlagAvatarPreviewerLookComposer"]
-       47 CALL                             R5 1 1
-       48 GETIMPORT                        R6 K18 [utf8.char]
-       50 LOADK                            R7 K19 [57344]
-       51 CALL                             R6 1 1
-       52 DUPCLOSURE                       R7 K20 [PROTO_0]
-       53 CAPTURE                          VAL R5
-       54 CAPTURE                          VAL R1
-       55 CAPTURE                          VAL R3
-       56 CAPTURE                          VAL R2
-       57 CAPTURE                          VAL R6
-       58 RETURN                           R7 1
+       39 GETIMPORT                        R5 K16 [utf8.char]
+       41 LOADK                            R6 K17 [57344]
+       42 CALL                             R5 1 1
+       43 DUPCLOSURE                       R6 K18 [PROTO_0]
+       44 CAPTURE                          VAL R1
+       45 CAPTURE                          VAL R3
+       46 CAPTURE                          VAL R2
+       47 CAPTURE                          VAL R5
+       48 RETURN                           R6 1

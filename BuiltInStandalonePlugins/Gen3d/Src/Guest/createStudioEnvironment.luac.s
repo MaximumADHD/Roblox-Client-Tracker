@@ -164,60 +164,53 @@ PROTO_11:
         6 RETURN                           R1 -1
 
 PROTO_12:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["patchCubeGenerationGatewayHost"]
-        3 GETUPVAL                         R2 1
-        4 GETUPVAL                         R3 2
-        5 GETTABLEKS                       R3 R3 K1 ["getFStringCubeGenerationGatewayBaseUrlOverride"]
-        7 CALL                             R3 0 -1
-        8 CALL                             R1 -1 0
-        9 LOADNIL                          R1
-       10 NEWCLOSURE                       R2 P0
-       11 CAPTURE                          REF R1
-       12 CAPTURE                          VAL R0
-       13 GETUPVAL                         R3 3
-       14 CALL                             R3 0 1
-       15 DUPTABLE                         R4 K11 [{"http", "json", "imageGeneration", "texturePreview", "base64EncodeAsync", "convertImageDataToTempIdAsync", "getUserId", "isRobloxScriptSecurity", "getEngineFeature"}]
-       16 DUPTABLE                         R5 K13 [{"requestAsync"}]
-       17 DUPCLOSURE                       R6 K14 [PROTO_3]
-       18 CAPTURE                          UPVAL U4
-       19 CAPTURE                          UPVAL U5
-       20 SETTABLEKS                       R6 R5 K12 ["requestAsync"]
-       22 SETTABLEKS                       R5 R4 K2 ["http"]
-       24 DUPTABLE                         R5 K17 [{"encodeAsync", "decodeAsync"}]
-       25 DUPCLOSURE                       R6 K18 [PROTO_4]
-       26 CAPTURE                          UPVAL U4
-       27 SETTABLEKS                       R6 R5 K15 ["encodeAsync"]
-       29 DUPCLOSURE                       R6 K19 [PROTO_5]
-       30 CAPTURE                          UPVAL U4
-       31 SETTABLEKS                       R6 R5 K16 ["decodeAsync"]
-       33 SETTABLEKS                       R5 R4 K3 ["json"]
-       35 DUPTABLE                         R5 K22 [{"startAsync", "getStatusAsync"}]
-       36 GETTABLEKS                       R6 R3 K20 ["startAsync"]
-       38 SETTABLEKS                       R6 R5 K20 ["startAsync"]
-       40 GETTABLEKS                       R6 R3 K21 ["getStatusAsync"]
-       42 SETTABLEKS                       R6 R5 K21 ["getStatusAsync"]
-       44 SETTABLEKS                       R5 R4 K4 ["imageGeneration"]
-       46 GETUPVAL                         R5 6
-       47 CALL                             R5 0 1
-       48 SETTABLEKS                       R5 R4 K5 ["texturePreview"]
-       50 NEWCLOSURE                       R5 P4
-       51 CAPTURE                          REF R1
-       52 CAPTURE                          VAL R0
-       53 SETTABLEKS                       R5 R4 K6 ["base64EncodeAsync"]
-       55 NEWCLOSURE                       R5 P5
-       56 CAPTURE                          REF R1
-       57 CAPTURE                          VAL R0
-       58 SETTABLEKS                       R5 R4 K7 ["convertImageDataToTempIdAsync"]
-       60 DUPCLOSURE                       R5 K23 [PROTO_9]
-       61 CAPTURE                          UPVAL U7
-       62 SETTABLEKS                       R5 R4 K8 ["getUserId"]
-       64 DUPCLOSURE                       R5 K24 [PROTO_10]
-       65 SETTABLEKS                       R5 R4 K9 ["isRobloxScriptSecurity"]
-       67 DUPCLOSURE                       R5 K25 [PROTO_11]
-       68 SETTABLEKS                       R5 R4 K10 ["getEngineFeature"]
-       70 CLOSEUPVALS                      R1
-       71 RETURN                           R4 1
+        0 LOADNIL                          R1
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          REF R1
+        3 CAPTURE                          VAL R0
+        4 GETUPVAL                         R3 0
+        5 CALL                             R3 0 1
+        6 DUPTABLE                         R4 K9 [{"http", "json", "imageGeneration", "texturePreview", "base64EncodeAsync", "convertImageDataToTempIdAsync", "getUserId", "isRobloxScriptSecurity", "getEngineFeature"}]
+        7 DUPTABLE                         R5 K11 [{"requestAsync"}]
+        8 DUPCLOSURE                       R6 K12 [PROTO_3]
+        9 CAPTURE                          UPVAL U1
+       10 CAPTURE                          UPVAL U2
+       11 SETTABLEKS                       R6 R5 K10 ["requestAsync"]
+       13 SETTABLEKS                       R5 R4 K0 ["http"]
+       15 DUPTABLE                         R5 K15 [{"encodeAsync", "decodeAsync"}]
+       16 DUPCLOSURE                       R6 K16 [PROTO_4]
+       17 CAPTURE                          UPVAL U1
+       18 SETTABLEKS                       R6 R5 K13 ["encodeAsync"]
+       20 DUPCLOSURE                       R6 K17 [PROTO_5]
+       21 CAPTURE                          UPVAL U1
+       22 SETTABLEKS                       R6 R5 K14 ["decodeAsync"]
+       24 SETTABLEKS                       R5 R4 K1 ["json"]
+       26 DUPTABLE                         R5 K20 [{"startAsync", "getStatusAsync"}]
+       27 GETTABLEKS                       R6 R3 K18 ["startAsync"]
+       29 SETTABLEKS                       R6 R5 K18 ["startAsync"]
+       31 GETTABLEKS                       R6 R3 K19 ["getStatusAsync"]
+       33 SETTABLEKS                       R6 R5 K19 ["getStatusAsync"]
+       35 SETTABLEKS                       R5 R4 K2 ["imageGeneration"]
+       37 GETUPVAL                         R5 3
+       38 CALL                             R5 0 1
+       39 SETTABLEKS                       R5 R4 K3 ["texturePreview"]
+       41 NEWCLOSURE                       R5 P4
+       42 CAPTURE                          REF R1
+       43 CAPTURE                          VAL R0
+       44 SETTABLEKS                       R5 R4 K4 ["base64EncodeAsync"]
+       46 NEWCLOSURE                       R5 P5
+       47 CAPTURE                          REF R1
+       48 CAPTURE                          VAL R0
+       49 SETTABLEKS                       R5 R4 K5 ["convertImageDataToTempIdAsync"]
+       51 DUPCLOSURE                       R5 K21 [PROTO_9]
+       52 CAPTURE                          UPVAL U4
+       53 SETTABLEKS                       R5 R4 K6 ["getUserId"]
+       55 DUPCLOSURE                       R5 K22 [PROTO_10]
+       56 SETTABLEKS                       R5 R4 K7 ["isRobloxScriptSecurity"]
+       58 DUPCLOSURE                       R5 K23 [PROTO_11]
+       59 SETTABLEKS                       R5 R4 K8 ["getEngineFeature"]
+       61 CLOSEUPVALS                      R1
+       62 RETURN                           R4 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -234,46 +227,30 @@ MAIN:
        16 NAMECALL                         R2 R2 K7 ["GetService"]
        18 CALL                             R2 2 1
        19 GETIMPORT                        R3 K10 [require]
-       21 GETTABLEKS                       R4 R0 K11 ["Packages"]
-       23 GETTABLEKS                       R4 R4 K12 ["Gen3dCore"]
-       25 CALL                             R3 1 1
-       26 GETIMPORT                        R4 K10 [require]
-       28 GETTABLEKS                       R5 R0 K13 ["Src"]
-       30 GETTABLEKS                       R5 R5 K14 ["Guest"]
-       32 GETTABLEKS                       R5 R5 K15 ["GuestEnvironmentStore"]
+       21 GETTABLEKS                       R4 R0 K11 ["Src"]
+       23 GETTABLEKS                       R4 R4 K12 ["Guest"]
+       25 GETTABLEKS                       R4 R4 K13 ["GuestEnvironmentStore"]
+       27 CALL                             R3 1 1
+       28 GETIMPORT                        R4 K10 [require]
+       30 GETTABLEKS                       R5 R0 K14 ["Packages"]
+       32 GETTABLEKS                       R5 R5 K15 ["Promise"]
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K10 [require]
-       37 GETTABLEKS                       R6 R0 K11 ["Packages"]
-       39 GETTABLEKS                       R6 R6 K16 ["HttpWrapper"]
-       41 CALL                             R5 1 1
-       42 GETIMPORT                        R6 K10 [require]
-       44 GETTABLEKS                       R7 R0 K11 ["Packages"]
-       46 GETTABLEKS                       R7 R7 K17 ["Promise"]
-       48 CALL                             R6 1 1
-       49 GETIMPORT                        R7 K10 [require]
-       51 GETTABLEKS                       R8 R0 K13 ["Src"]
-       53 GETTABLEKS                       R8 R8 K18 ["Host"]
-       55 GETTABLEKS                       R8 R8 K19 ["Services"]
-       57 GETTABLEKS                       R8 R8 K20 ["createImageGenerationService"]
-       59 CALL                             R7 1 1
-       60 GETIMPORT                        R8 K10 [require]
-       62 GETTABLEKS                       R9 R0 K13 ["Src"]
-       64 GETTABLEKS                       R9 R9 K18 ["Host"]
-       66 GETTABLEKS                       R9 R9 K19 ["Services"]
-       68 GETTABLEKS                       R9 R9 K21 ["createTexturePreviewService"]
-       70 CALL                             R8 1 1
-       71 GETIMPORT                        R9 K10 [require]
-       73 GETTABLEKS                       R10 R0 K22 ["Bin"]
-       75 GETTABLEKS                       R10 R10 K23 ["Common"]
-       77 GETTABLEKS                       R10 R10 K24 ["defineLuaFlags"]
-       79 CALL                             R9 1 1
-       80 DUPCLOSURE                       R10 K25 [PROTO_12]
-       81 CAPTURE                          VAL R3
-       82 CAPTURE                          VAL R5
-       83 CAPTURE                          VAL R9
-       84 CAPTURE                          VAL R7
-       85 CAPTURE                          VAL R1
-       86 CAPTURE                          VAL R6
-       87 CAPTURE                          VAL R8
-       88 CAPTURE                          VAL R2
-       89 RETURN                           R10 1
+       37 GETTABLEKS                       R6 R0 K11 ["Src"]
+       39 GETTABLEKS                       R6 R6 K16 ["Host"]
+       41 GETTABLEKS                       R6 R6 K17 ["Services"]
+       43 GETTABLEKS                       R6 R6 K18 ["createImageGenerationService"]
+       45 CALL                             R5 1 1
+       46 GETIMPORT                        R6 K10 [require]
+       48 GETTABLEKS                       R7 R0 K11 ["Src"]
+       50 GETTABLEKS                       R7 R7 K16 ["Host"]
+       52 GETTABLEKS                       R7 R7 K17 ["Services"]
+       54 GETTABLEKS                       R7 R7 K19 ["createTexturePreviewService"]
+       56 CALL                             R6 1 1
+       57 DUPCLOSURE                       R7 K20 [PROTO_12]
+       58 CAPTURE                          VAL R5
+       59 CAPTURE                          VAL R1
+       60 CAPTURE                          VAL R4
+       61 CAPTURE                          VAL R6
+       62 CAPTURE                          VAL R2
+       63 RETURN                           R7 1

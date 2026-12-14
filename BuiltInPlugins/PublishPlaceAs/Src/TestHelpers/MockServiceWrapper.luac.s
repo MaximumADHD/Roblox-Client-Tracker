@@ -7,40 +7,47 @@ PROTO_1:
 PROTO_2:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R1 R1 K1 ["plugin"]
-        4 JUMPIF                           R1 ; [+4]
+        4 JUMPIF                           R1 ; [+5]
         5 GETUPVAL                         R1 0
         6 GETTABLEKS                       R1 R1 K2 ["new"]
-        8 CALL                             R1 0 1
-        9 SETTABLEKS                       R1 R0 K1 ["plugin"]
-       11 GETIMPORT                        R1 K4 [Instance.new]
-       13 LOADK                            R2 K5 ["ScreenGui"]
-       14 CALL                             R1 1 1
-       15 SETTABLEKS                       R1 R0 K6 ["focusGui"]
-       17 GETUPVAL                         R1 1
-       18 GETTABLEKS                       R1 R1 K2 ["new"]
-       20 DUPTABLE                         R2 K9 [{"AttachCallout", "DetachCalloutsByDefinitionId"}]
-       21 DUPCLOSURE                       R3 K10 [PROTO_0]
-       22 SETTABLEKS                       R3 R2 K7 ["AttachCallout"]
-       24 DUPCLOSURE                       R3 K11 [PROTO_1]
-       25 SETTABLEKS                       R3 R2 K8 ["DetachCalloutsByDefinitionId"]
-       27 CALL                             R1 1 1
-       28 SETTABLEKS                       R1 R0 K12 ["calloutController"]
-       30 RETURN                           R0 0
+        8 LOADK                            R2 K3 ["PublishPlaceAs"]
+        9 CALL                             R1 1 1
+       10 SETTABLEKS                       R1 R0 K1 ["plugin"]
+       12 GETIMPORT                        R1 K5 [Instance.new]
+       14 LOADK                            R2 K6 ["ScreenGui"]
+       15 CALL                             R1 1 1
+       16 SETTABLEKS                       R1 R0 K7 ["focusGui"]
+       18 GETTABLEKS                       R1 R0 K0 ["props"]
+       20 GETTABLEKS                       R1 R1 K8 ["calloutController"]
+       22 JUMPIF                           R1 ; [+11]
+       23 GETUPVAL                         R1 1
+       24 GETTABLEKS                       R1 R1 K2 ["new"]
+       26 DUPTABLE                         R2 K11 [{"AttachCallout", "DetachCalloutsByDefinitionId"}]
+       27 DUPCLOSURE                       R3 K12 [PROTO_0]
+       28 SETTABLEKS                       R3 R2 K9 ["AttachCallout"]
+       30 DUPCLOSURE                       R3 K13 [PROTO_1]
+       31 SETTABLEKS                       R3 R2 K10 ["DetachCalloutsByDefinitionId"]
+       33 CALL                             R1 1 1
+       34 SETTABLEKS                       R1 R0 K8 ["calloutController"]
+       36 RETURN                           R0 0
 
 PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["focusGui"]
         2 NAMECALL                         R1 R1 K1 ["Destroy"]
         4 CALL                             R1 1 0
-        5 GETTABLEKS                       R1 R0 K2 ["calloutController"]
-        7 NAMECALL                         R1 R1 K3 ["destroy"]
-        9 CALL                             R1 1 0
-       10 GETTABLEKS                       R1 R0 K4 ["props"]
-       12 GETTABLEKS                       R1 R1 K5 ["plugin"]
-       14 JUMPIF                           R1 ; [+5]
-       15 GETTABLEKS                       R1 R0 K5 ["plugin"]
-       17 NAMECALL                         R1 R1 K1 ["Destroy"]
-       19 CALL                             R1 1 0
-       20 RETURN                           R0 0
+        5 GETTABLEKS                       R1 R0 K2 ["props"]
+        7 GETTABLEKS                       R1 R1 K3 ["calloutController"]
+        9 JUMPIF                           R1 ; [+5]
+       10 GETTABLEKS                       R1 R0 K3 ["calloutController"]
+       12 NAMECALL                         R1 R1 K4 ["destroy"]
+       14 CALL                             R1 1 0
+       15 GETTABLEKS                       R1 R0 K2 ["props"]
+       17 GETTABLEKS                       R1 R1 K5 ["plugin"]
+       19 JUMPIF                           R1 ; [+5]
+       20 GETTABLEKS                       R1 R0 K5 ["plugin"]
+       22 NAMECALL                         R1 R1 K1 ["Destroy"]
+       24 CALL                             R1 1 0
+       25 RETURN                           R0 0
 
 PROTO_4:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

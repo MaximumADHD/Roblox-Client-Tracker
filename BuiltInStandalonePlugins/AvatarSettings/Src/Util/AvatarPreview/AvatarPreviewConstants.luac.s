@@ -427,49 +427,47 @@ MAIN:
       705 SETTABLEKS                       R7 R6 K265 ["CustomIdleAnimation"]
       707 DUPTABLE                         R7 K267 [{["stringValueInstanceName"] = "idle", ["animationInstanceName"] = "Animation2"}]
       708 SETTABLEKS                       R7 R6 K268 ["CustomIdleAlt1Animation"]
-      710 DUPTABLE                         R7 K270 [{["stringValueInstanceName"] = "idle", ["animationInstanceName"] = "Animation3"}]
-      711 SETTABLEKS                       R7 R6 K271 ["CustomIdleAlt2Animation"]
-      713 DUPTABLE                         R7 K274 [{["stringValueInstanceName"] = "swim", ["animationInstanceName"] = "Swim"}]
-      714 SETTABLEKS                       R7 R6 K275 ["CustomSwimAnimation"]
-      716 DUPTABLE                         R7 K278 [{["stringValueInstanceName"] = "swimidle", ["animationInstanceName"] = "SwimIdle"}]
-      717 SETTABLEKS                       R7 R6 K279 ["CustomSwimIdleAnimation"]
-      719 DUPTABLE                         R7 K282 [{["stringValueInstanceName"] = "climb", ["animationInstanceName"] = "ClimbAnim"}]
-      720 SETTABLEKS                       R7 R6 K283 ["CustomClimbAnimation"]
-      722 DUPTABLE                         R7 K285 [{["stringValueInstanceName"] = "mood", ["animationInstanceName"] = "Animation1"}]
-      723 SETTABLEKS                       R7 R6 K286 ["CustomMoodAnimation"]
-      725 SETTABLEKS                       R6 R5 K63 ["AvatarAnimationAssetIdPropertyToAnimationStringValue"]
-      727 NEWTABLE                         R6 0 7
-      729 LOADK                            R7 K287 ["CollisionPart"]
-      730 LOADK                            R8 K288 ["CollisionHead"]
-      731 LOADK                            R9 K289 ["CollisionTorso"]
-      732 LOADK                            R10 K290 ["CollisionLeftLeg"]
-      733 LOADK                            R11 K291 ["CollisionRightLeg"]
-      734 LOADK                            R12 K292 ["CollisionLeftArm"]
-      735 LOADK                            R13 K293 ["CollisionRightArm"]
-      736 SETLIST                          R6 R7 7 [1]
-      738 SETTABLEKS                       R6 R5 K64 ["CollisionBoxPartNames"]
-      740 DUPTABLE                         R6 K300 [{["HighlightName"] = "AccessoryHighlight", ["FillColor"], ["OutlineColor"], ["FillTransparency"] = 0.5, ["OutlineTransparency"] = 0.5}]
-      741 GETIMPORT                        R7 K70 [Color3.fromRGB]
-      743 LOADN                            R8 255
-      744 LOADN                            R9 0
-      745 LOADN                            R10 0
-      746 CALL                             R7 3 1
-      747 SETTABLEKS                       R7 R6 K296 ["FillColor"]
-      749 GETIMPORT                        R7 K70 [Color3.fromRGB]
-      751 LOADN                            R8 255
-      752 LOADN                            R9 255
-      753 LOADN                            R10 255
-      754 CALL                             R7 3 1
-      755 SETTABLEKS                       R7 R6 K297 ["OutlineColor"]
-      757 SETTABLEKS                       R6 R5 K65 ["HighlightProperties"]
-      759 DUPTABLE                         R6 K308 [{["name"] = "BoundingBoxPart", ["tag"] = "AvatarPreviewBoundingBox", ["color"], ["transparency"] = 0.7, ["material"]}]
-      760 GETIMPORT                        R7 K70 [Color3.fromRGB]
-      762 LOADN                            R8 0
-      763 LOADN                            R9 139
-      764 LOADN                            R10 219
-      765 CALL                             R7 3 1
-      766 SETTABLEKS                       R7 R6 K304 ["color"]
-      768 GETIMPORT                        R7 K311 [Enum.Material.SmoothPlastic]
-      770 SETTABLEKS                       R7 R6 K307 ["material"]
-      772 SETTABLEKS                       R6 R5 K66 ["boundingBoxProps"]
-      774 RETURN                           R5 1
+      710 DUPTABLE                         R7 K271 [{["stringValueInstanceName"] = "swim", ["animationInstanceName"] = "Swim"}]
+      711 SETTABLEKS                       R7 R6 K272 ["CustomSwimAnimation"]
+      713 DUPTABLE                         R7 K275 [{["stringValueInstanceName"] = "swimidle", ["animationInstanceName"] = "SwimIdle"}]
+      714 SETTABLEKS                       R7 R6 K276 ["CustomSwimIdleAnimation"]
+      716 DUPTABLE                         R7 K279 [{["stringValueInstanceName"] = "climb", ["animationInstanceName"] = "ClimbAnim"}]
+      717 SETTABLEKS                       R7 R6 K280 ["CustomClimbAnimation"]
+      719 DUPTABLE                         R7 K282 [{["stringValueInstanceName"] = "mood", ["animationInstanceName"] = "Animation1"}]
+      720 SETTABLEKS                       R7 R6 K283 ["CustomMoodAnimation"]
+      722 SETTABLEKS                       R6 R5 K63 ["AvatarAnimationAssetIdPropertyToAnimationStringValue"]
+      724 NEWTABLE                         R6 0 7
+      726 LOADK                            R7 K284 ["CollisionPart"]
+      727 LOADK                            R8 K285 ["CollisionHead"]
+      728 LOADK                            R9 K286 ["CollisionTorso"]
+      729 LOADK                            R10 K287 ["CollisionLeftLeg"]
+      730 LOADK                            R11 K288 ["CollisionRightLeg"]
+      731 LOADK                            R12 K289 ["CollisionLeftArm"]
+      732 LOADK                            R13 K290 ["CollisionRightArm"]
+      733 SETLIST                          R6 R7 7 [1]
+      735 SETTABLEKS                       R6 R5 K64 ["CollisionBoxPartNames"]
+      737 DUPTABLE                         R6 K297 [{["HighlightName"] = "AccessoryHighlight", ["FillColor"], ["OutlineColor"], ["FillTransparency"] = 0.5, ["OutlineTransparency"] = 0.5}]
+      738 GETIMPORT                        R7 K70 [Color3.fromRGB]
+      740 LOADN                            R8 255
+      741 LOADN                            R9 0
+      742 LOADN                            R10 0
+      743 CALL                             R7 3 1
+      744 SETTABLEKS                       R7 R6 K293 ["FillColor"]
+      746 GETIMPORT                        R7 K70 [Color3.fromRGB]
+      748 LOADN                            R8 255
+      749 LOADN                            R9 255
+      750 LOADN                            R10 255
+      751 CALL                             R7 3 1
+      752 SETTABLEKS                       R7 R6 K294 ["OutlineColor"]
+      754 SETTABLEKS                       R6 R5 K65 ["HighlightProperties"]
+      756 DUPTABLE                         R6 K305 [{["name"] = "BoundingBoxPart", ["tag"] = "AvatarPreviewBoundingBox", ["color"], ["transparency"] = 0.7, ["material"]}]
+      757 GETIMPORT                        R7 K70 [Color3.fromRGB]
+      759 LOADN                            R8 0
+      760 LOADN                            R9 139
+      761 LOADN                            R10 219
+      762 CALL                             R7 3 1
+      763 SETTABLEKS                       R7 R6 K301 ["color"]
+      765 GETIMPORT                        R7 K308 [Enum.Material.SmoothPlastic]
+      767 SETTABLEKS                       R7 R6 K304 ["material"]
+      769 SETTABLEKS                       R6 R5 K66 ["boundingBoxProps"]
+      771 RETURN                           R5 1

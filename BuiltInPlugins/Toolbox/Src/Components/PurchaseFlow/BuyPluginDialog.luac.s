@@ -7,49 +7,68 @@ PROTO_0:
        10 GETTABLEKS                       R6 R1 K5 ["Creator"]
        12 GETTABLEKS                       R7 R1 K6 ["Cost"]
        14 GETTABLEKS                       R8 R1 K7 ["Balance"]
-       16 GETUPVAL                         R9 0
-       17 GETTABLEKS                       R9 R9 K8 ["createElement"]
-       19 GETUPVAL                         R10 1
-       20 DUPTABLE                         R11 K12 [{"Buttons", "OnButtonClicked", "OnClose", "Title", "Prompt", "Thumbnail", "Balance"}]
-       21 NEWTABLE                         R12 0 2
-       23 DUPTABLE                         R13 K16 [{["Key"] = False, ["Text"]}]
-       24 GETTABLEKS                       R14 R1 K17 ["Localization"]
-       26 LOADK                            R16 K18 ["Purchase"]
-       27 LOADK                            R17 K19 ["Cancel"]
-       28 NAMECALL                         R14 R14 K20 ["getText"]
-       30 CALL                             R14 3 1
-       31 SETTABLEKS                       R14 R13 K15 ["Text"]
-       33 DUPTABLE                         R14 K24 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-       34 GETTABLEKS                       R15 R1 K17 ["Localization"]
-       36 LOADK                            R17 K18 ["Purchase"]
-       37 LOADK                            R18 K25 ["Buy"]
-       38 NAMECALL                         R15 R15 K20 ["getText"]
-       40 CALL                             R15 3 1
-       41 SETTABLEKS                       R15 R14 K15 ["Text"]
-       43 SETLIST                          R12 R13 2 [1]
-       45 SETTABLEKS                       R12 R11 K9 ["Buttons"]
-       47 SETTABLEKS                       R2 R11 K1 ["OnButtonClicked"]
-       49 SETTABLEKS                       R3 R11 K2 ["OnClose"]
-       51 GETTABLEKS                       R12 R1 K17 ["Localization"]
-       53 LOADK                            R14 K18 ["Purchase"]
-       54 LOADK                            R15 K26 ["BuyTitle"]
-       55 NAMECALL                         R12 R12 K20 ["getText"]
-       57 CALL                             R12 3 1
-       58 SETTABLEKS                       R12 R11 K10 ["Title"]
-       60 GETTABLEKS                       R12 R1 K17 ["Localization"]
-       62 LOADK                            R14 K18 ["Purchase"]
-       63 LOADK                            R15 K27 ["BuyPrompt"]
-       64 DUPTABLE                         R16 K31 [{"name", "creator", "robux"}]
-       65 SETTABLEKS                       R5 R16 K28 ["name"]
-       67 SETTABLEKS                       R6 R16 K29 ["creator"]
-       69 SETTABLEKS                       R7 R16 K30 ["robux"]
-       71 NAMECALL                         R12 R12 K20 ["getText"]
-       73 CALL                             R12 4 1
-       74 SETTABLEKS                       R12 R11 K11 ["Prompt"]
-       76 SETTABLEKS                       R4 R11 K3 ["Thumbnail"]
-       78 SETTABLEKS                       R8 R11 K7 ["Balance"]
-       80 CALL                             R9 2 -1
-       81 RETURN                           R9 -1
+       16 GETUPVAL                         R10 0
+       17 CALL                             R10 0 1
+       18 JUMPIFNOT                        R10 ; [+20]
+       19 DUPTABLE                         R9 K10 [{"DialogComponent", "DialogUri"}]
+       20 GETUPVAL                         R10 1
+       21 SETTABLEKS                       R10 R9 K8 ["DialogComponent"]
+       23 GETUPVAL                         R10 2
+       24 GETTABLEKS                       R10 R10 K11 ["join"]
+       26 GETTABLEKS                       R11 R1 K12 ["Plugin"]
+       28 NAMECALL                         R11 R11 K13 ["get"]
+       30 CALL                             R11 1 1
+       31 NAMECALL                         R11 R11 K14 ["GetUri"]
+       33 CALL                             R11 1 1
+       34 DUPTABLE                         R12 K19 [{["Category"] = "Widget", ["ItemId"] = "Dialog/BuyPluginDialog"}]
+       35 CALL                             R10 2 1
+       36 SETTABLEKS                       R10 R9 K9 ["DialogUri"]
+       38 JUMP                             ; [+1]
+       39 LOADNIL                          R9
+       40 GETUPVAL                         R10 3
+       41 GETTABLEKS                       R10 R10 K20 ["createElement"]
+       43 GETUPVAL                         R11 4
+       44 DUPTABLE                         R12 K25 [{"Buttons", "OnButtonClicked", "OnClose", "Title", "Prompt", "Thumbnail", "Balance", "MigrateToStudioFoundation"}]
+       45 NEWTABLE                         R13 0 2
+       47 DUPTABLE                         R14 K29 [{["Key"] = False, ["Text"]}]
+       48 GETTABLEKS                       R15 R1 K30 ["Localization"]
+       50 LOADK                            R17 K31 ["Purchase"]
+       51 LOADK                            R18 K32 ["Cancel"]
+       52 NAMECALL                         R15 R15 K33 ["getText"]
+       54 CALL                             R15 3 1
+       55 SETTABLEKS                       R15 R14 K28 ["Text"]
+       57 DUPTABLE                         R15 K37 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+       58 GETTABLEKS                       R16 R1 K30 ["Localization"]
+       60 LOADK                            R18 K31 ["Purchase"]
+       61 LOADK                            R19 K38 ["Buy"]
+       62 NAMECALL                         R16 R16 K33 ["getText"]
+       64 CALL                             R16 3 1
+       65 SETTABLEKS                       R16 R15 K28 ["Text"]
+       67 SETLIST                          R13 R14 2 [1]
+       69 SETTABLEKS                       R13 R12 K21 ["Buttons"]
+       71 SETTABLEKS                       R2 R12 K1 ["OnButtonClicked"]
+       73 SETTABLEKS                       R3 R12 K2 ["OnClose"]
+       75 GETTABLEKS                       R13 R1 K30 ["Localization"]
+       77 LOADK                            R15 K31 ["Purchase"]
+       78 LOADK                            R16 K39 ["BuyTitle"]
+       79 NAMECALL                         R13 R13 K33 ["getText"]
+       81 CALL                             R13 3 1
+       82 SETTABLEKS                       R13 R12 K22 ["Title"]
+       84 GETTABLEKS                       R13 R1 K30 ["Localization"]
+       86 LOADK                            R15 K31 ["Purchase"]
+       87 LOADK                            R16 K40 ["BuyPrompt"]
+       88 DUPTABLE                         R17 K44 [{"name", "creator", "robux"}]
+       89 SETTABLEKS                       R5 R17 K41 ["name"]
+       91 SETTABLEKS                       R6 R17 K42 ["creator"]
+       93 SETTABLEKS                       R7 R17 K43 ["robux"]
+       95 NAMECALL                         R13 R13 K33 ["getText"]
+       97 CALL                             R13 4 1
+       98 SETTABLEKS                       R13 R12 K23 ["Prompt"]
+      100 SETTABLEKS                       R4 R12 K3 ["Thumbnail"]
+      102 SETTABLEKS                       R8 R12 K7 ["Balance"]
+      104 SETTABLEKS                       R9 R12 K24 ["MigrateToStudioFoundation"]
+      106 CALL                             R10 2 -1
+      107 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -66,27 +85,44 @@ MAIN:
        20 GETTABLEKS                       R4 R1 K7 ["Framework"]
        22 CALL                             R3 1 1
        23 GETIMPORT                        R4 K5 [require]
-       25 GETTABLEKS                       R5 R0 K8 ["Src"]
-       27 GETTABLEKS                       R5 R5 K9 ["Components"]
-       29 GETTABLEKS                       R5 R5 K10 ["PurchaseFlow"]
-       31 GETTABLEKS                       R5 R5 K11 ["PurchaseDialog"]
-       33 CALL                             R4 1 1
-       34 GETTABLEKS                       R5 R3 K12 ["ContextServices"]
-       36 GETTABLEKS                       R6 R5 K13 ["withContext"]
-       38 GETTABLEKS                       R7 R2 K14 ["PureComponent"]
-       40 LOADK                            R9 K15 ["BuyPluginDialog"]
-       41 NAMECALL                         R7 R7 K16 ["extend"]
-       43 CALL                             R7 2 1
-       44 DUPCLOSURE                       R8 K17 [PROTO_0]
-       45 CAPTURE                          VAL R2
-       46 CAPTURE                          VAL R4
-       47 SETTABLEKS                       R8 R7 K18 ["render"]
-       49 MOVE                             R8 R6
-       50 DUPTABLE                         R9 K20 [{"Localization"}]
-       51 GETTABLEKS                       R10 R5 K19 ["Localization"]
-       53 SETTABLEKS                       R10 R9 K19 ["Localization"]
-       55 CALL                             R8 1 1
-       56 MOVE                             R9 R7
-       57 CALL                             R8 1 1
-       58 MOVE                             R7 R8
-       59 RETURN                           R7 1
+       25 GETTABLEKS                       R5 R1 K8 ["StudioFoundation"]
+       27 CALL                             R4 1 1
+       28 GETIMPORT                        R5 K5 [require]
+       30 GETTABLEKS                       R6 R0 K9 ["Src"]
+       32 GETTABLEKS                       R6 R6 K10 ["Components"]
+       34 GETTABLEKS                       R6 R6 K11 ["PurchaseFlow"]
+       36 GETTABLEKS                       R6 R6 K12 ["PurchaseDialog"]
+       38 CALL                             R5 1 1
+       39 GETTABLEKS                       R6 R4 K10 ["Components"]
+       41 GETTABLEKS                       R6 R6 K13 ["Dialog"]
+       43 GETTABLEKS                       R7 R4 K14 ["Util"]
+       45 GETTABLEKS                       R7 R7 K15 ["StudioUri"]
+       47 GETTABLEKS                       R8 R3 K16 ["ContextServices"]
+       49 GETTABLEKS                       R9 R8 K17 ["withContext"]
+       51 GETIMPORT                        R10 K5 [require]
+       53 GETTABLEKS                       R11 R0 K9 ["Src"]
+       55 GETTABLEKS                       R11 R11 K18 ["Flags"]
+       57 GETTABLEKS                       R11 R11 K19 ["getFFlagToolboxMigrateStyledDialog"]
+       59 CALL                             R10 1 1
+       60 GETTABLEKS                       R11 R2 K20 ["PureComponent"]
+       62 LOADK                            R13 K21 ["BuyPluginDialog"]
+       63 NAMECALL                         R11 R11 K22 ["extend"]
+       65 CALL                             R11 2 1
+       66 DUPCLOSURE                       R12 K23 [PROTO_0]
+       67 CAPTURE                          VAL R10
+       68 CAPTURE                          VAL R6
+       69 CAPTURE                          VAL R7
+       70 CAPTURE                          VAL R2
+       71 CAPTURE                          VAL R5
+       72 SETTABLEKS                       R12 R11 K24 ["render"]
+       74 MOVE                             R12 R9
+       75 DUPTABLE                         R13 K27 [{"Localization", "Plugin"}]
+       76 GETTABLEKS                       R14 R8 K25 ["Localization"]
+       78 SETTABLEKS                       R14 R13 K25 ["Localization"]
+       80 GETTABLEKS                       R14 R8 K26 ["Plugin"]
+       82 SETTABLEKS                       R14 R13 K26 ["Plugin"]
+       84 CALL                             R12 1 1
+       85 MOVE                             R13 R11
+       86 CALL                             R12 1 1
+       87 MOVE                             R11 R12
+       88 RETURN                           R11 1

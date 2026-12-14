@@ -124,22 +124,35 @@ PROTO_6:
        31 RETURN                           R2 1
 
 PROTO_7:
-        0 DUPTABLE                         R0 K2 [{[1] = ""}]
-        1 GETUPVAL                         R3 0
-        2 FASTCALL2                        SETMETATABLE R0 R3 ; [+4]
-        4 MOVE                             R2 R0
-        5 GETIMPORT                        R1 K4 [setmetatable]
-        7 CALL                             R1 2 0
-        8 RETURN                           R0 1
+        0 RETURN                           R0 0
 
 PROTO_8:
+        0 DUPTABLE                         R0 K1 [{"Disconnect"}]
+        1 DUPCLOSURE                       R1 K2 [PROTO_7]
+        2 SETTABLEKS                       R1 R0 K0 ["Disconnect"]
+        4 RETURN                           R0 1
+
+PROTO_9:
+        0 DUPTABLE                         R0 K3 [{[1] = "", ["Unloading"]}]
+        1 DUPTABLE                         R1 K5 [{"Connect"}]
+        2 DUPCLOSURE                       R2 K6 [PROTO_8]
+        3 SETTABLEKS                       R2 R1 K4 ["Connect"]
+        5 SETTABLEKS                       R1 R0 K2 ["Unloading"]
+        7 GETUPVAL                         R3 0
+        8 FASTCALL2                        SETMETATABLE R0 R3 ; [+4]
+       10 MOVE                             R2 R0
+       11 GETIMPORT                        R1 K8 [setmetatable]
+       13 CALL                             R1 2 0
+       14 RETURN                           R0 1
+
+PROTO_10:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["new"]
         3 MOVE                             R3 R1
         4 CALL                             R2 1 -1
         5 RETURN                           R2 -1
 
-PROTO_9:
+PROTO_11:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["new"]
         3 MOVE                             R4 R1
@@ -186,13 +199,13 @@ MAIN:
        55 SETTABLEKS                       R5 R4 K20 ["GetPropertyChangedSignal"]
        57 NEWTABLE                         R5 4 0
        59 SETTABLEKS                       R5 R5 K8 ["__index"]
-       61 DUPCLOSURE                       R6 K21 [PROTO_7]
+       61 DUPCLOSURE                       R6 K21 [PROTO_9]
        62 CAPTURE                          VAL R5
        63 SETTABLEKS                       R6 R5 K10 ["new"]
-       65 DUPCLOSURE                       R6 K22 [PROTO_8]
+       65 DUPCLOSURE                       R6 K22 [PROTO_10]
        66 CAPTURE                          VAL R3
        67 SETTABLEKS                       R6 R5 K23 ["CreateToolbar"]
-       69 DUPCLOSURE                       R6 K24 [PROTO_9]
+       69 DUPCLOSURE                       R6 K24 [PROTO_11]
        70 CAPTURE                          VAL R4
        71 SETTABLEKS                       R6 R5 K25 ["CreateDockWidgetPluginGui"]
        73 RETURN                           R5 1

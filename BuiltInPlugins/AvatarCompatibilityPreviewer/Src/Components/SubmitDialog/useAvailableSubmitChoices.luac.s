@@ -1,69 +1,42 @@
 PROTO_0:
-        0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+35]
-        3 GETUPVAL                         R3 1
-        4 GETTABLEKS                       R3 R3 K0 ["REFERENCE_VALUE_NAME"]
-        6 NAMECALL                         R1 R0 K1 ["FindFirstChild"]
-        8 CALL                             R1 2 1
-        9 JUMPIFEQKNIL                     R1 ; [+6]
-       11 LOADK                            R4 K2 ["ObjectValue"]
-       12 NAMECALL                         R2 R1 K3 ["IsA"]
-       14 CALL                             R2 2 1
-       15 JUMPIF                           R2 ; [+2]
-       16 LOADNIL                          R2
-       17 RETURN                           R2 1
-       18 LOADK                            R5 K2 ["ObjectValue"]
-       19 NAMECALL                         R3 R1 K3 ["IsA"]
-       21 CALL                             R3 2 1
-       22 GETUPVAL                         R4 1
-       23 GETTABLEKS                       R4 R4 K4 ["LUAU_ANALYZE_ERROR"]
-       25 FASTCALL2                        ASSERT R3 R4 ; [+3]
-       27 GETIMPORT                        R2 K6 [assert]
-       29 CALL                             R2 2 0
-       30 GETTABLEKS                       R2 R1 K7 ["Value"]
-       32 JUMPIFNOT                        R2 ; [+4]
-       33 GETTABLEKS                       R2 R1 K7 ["Value"]
-       35 GETTABLEKS                       R2 R2 K8 ["Name"]
-       37 RETURN                           R2 1
-       38 GETUPVAL                         R3 1
-       39 GETTABLEKS                       R3 R3 K9 ["DISPLAY_NAME"]
-       41 NAMECALL                         R1 R0 K10 ["GetAttribute"]
-       43 CALL                             R1 2 1
-       44 FASTCALL1                        TYPE R1 ; [+3]
-       45 MOVE                             R3 R1
-       46 GETIMPORT                        R2 K12 [type]
-       48 CALL                             R2 1 1
-       49 JUMPIFNOTEQKS                    R2 K13 ["string"] ; [+10]
-       51 JUMPIFEQKS                       R1 K14 [""] ; [+8]
-       53 GETUPVAL                         R2 2
-       54 GETTABLEKS                       R2 R2 K15 ["isGuid"]
-       56 MOVE                             R3 R1
-       57 CALL                             R2 1 1
-       58 JUMPIF                           R2 ; [+1]
-       59 RETURN                           R1 1
-       60 GETUPVAL                         R4 1
-       61 GETTABLEKS                       R4 R4 K0 ["REFERENCE_VALUE_NAME"]
-       63 NAMECALL                         R2 R0 K1 ["FindFirstChild"]
-       65 CALL                             R2 2 1
-       66 JUMPIFEQKNIL                     R2 ; [+23]
-       68 LOADK                            R5 K2 ["ObjectValue"]
-       69 NAMECALL                         R3 R2 K3 ["IsA"]
-       71 CALL                             R3 2 1
-       72 JUMPIFNOT                        R3 ; [+17]
-       73 GETTABLEKS                       R3 R2 K7 ["Value"]
-       75 JUMPIFEQKNIL                     R3 ; [+14]
-       77 GETTABLEKS                       R3 R2 K7 ["Value"]
-       79 GETTABLEKS                       R3 R3 K8 ["Name"]
-       81 JUMPIFEQKS                       R3 K14 [""] ; [+8]
-       83 GETUPVAL                         R4 2
-       84 GETTABLEKS                       R4 R4 K15 ["isGuid"]
-       86 MOVE                             R5 R3
-       87 CALL                             R4 1 1
-       88 JUMPIF                           R4 ; [+1]
-       89 RETURN                           R3 1
-       90 LOADNIL                          R3
-       91 RETURN                           R3 1
+        0 GETUPVAL                         R3 0
+        1 GETTABLEKS                       R3 R3 K0 ["DISPLAY_NAME"]
+        3 NAMECALL                         R1 R0 K1 ["GetAttribute"]
+        5 CALL                             R1 2 1
+        6 FASTCALL1                        TYPE R1 ; [+3]
+        7 MOVE                             R3 R1
+        8 GETIMPORT                        R2 K3 [type]
+       10 CALL                             R2 1 1
+       11 JUMPIFNOTEQKS                    R2 K4 ["string"] ; [+10]
+       13 JUMPIFEQKS                       R1 K5 [""] ; [+8]
+       15 GETUPVAL                         R2 1
+       16 GETTABLEKS                       R2 R2 K6 ["isGuid"]
+       18 MOVE                             R3 R1
+       19 CALL                             R2 1 1
+       20 JUMPIF                           R2 ; [+1]
+       21 RETURN                           R1 1
+       22 GETUPVAL                         R4 0
+       23 GETTABLEKS                       R4 R4 K7 ["REFERENCE_VALUE_NAME"]
+       25 NAMECALL                         R2 R0 K8 ["FindFirstChild"]
+       27 CALL                             R2 2 1
+       28 JUMPIFEQKNIL                     R2 ; [+23]
+       30 LOADK                            R5 K9 ["ObjectValue"]
+       31 NAMECALL                         R3 R2 K10 ["IsA"]
+       33 CALL                             R3 2 1
+       34 JUMPIFNOT                        R3 ; [+17]
+       35 GETTABLEKS                       R3 R2 K11 ["Value"]
+       37 JUMPIFEQKNIL                     R3 ; [+14]
+       39 GETTABLEKS                       R3 R2 K11 ["Value"]
+       41 GETTABLEKS                       R3 R3 K12 ["Name"]
+       43 JUMPIFEQKS                       R3 K5 [""] ; [+8]
+       45 GETUPVAL                         R4 1
+       46 GETTABLEKS                       R4 R4 K6 ["isGuid"]
+       48 MOVE                             R5 R3
+       49 CALL                             R4 1 1
+       50 JUMPIF                           R4 ; [+1]
+       51 RETURN                           R3 1
+       52 LOADNIL                          R3
+       53 RETURN                           R3 1
 
 PROTO_1:
         0 GETTABLEKS                       R2 R0 K0 ["assetType"]
@@ -291,26 +264,20 @@ MAIN:
        74 CALL                             R8 1 1
        75 GETIMPORT                        R9 K5 [require]
        77 GETTABLEKS                       R10 R0 K10 ["Src"]
-       79 GETTABLEKS                       R10 R10 K19 ["Flags"]
-       81 GETTABLEKS                       R10 R10 K20 ["getFFlagAvatarPreviewerLookComposer"]
-       83 CALL                             R9 1 1
-       84 GETIMPORT                        R10 K5 [require]
-       86 GETTABLEKS                       R11 R0 K10 ["Src"]
-       88 GETTABLEKS                       R11 R11 K21 ["Types"]
-       90 CALL                             R10 1 1
-       91 GETTABLEKS                       R11 R2 K22 ["ContextServices"]
-       93 GETTABLEKS                       R11 R11 K23 ["Localization"]
-       95 DUPCLOSURE                       R12 K24 [PROTO_0]
-       96 CAPTURE                          VAL R9
-       97 CAPTURE                          VAL R4
-       98 CAPTURE                          VAL R6
-       99 DUPCLOSURE                       R13 K25 [PROTO_3]
-      100 CAPTURE                          VAL R11
-      101 CAPTURE                          VAL R3
-      102 CAPTURE                          VAL R5
-      103 CAPTURE                          VAL R8
-      104 CAPTURE                          VAL R1
-      105 CAPTURE                          VAL R4
-      106 CAPTURE                          VAL R7
-      107 CAPTURE                          VAL R12
-      108 RETURN                           R13 1
+       79 GETTABLEKS                       R10 R10 K19 ["Types"]
+       81 CALL                             R9 1 1
+       82 GETTABLEKS                       R10 R2 K20 ["ContextServices"]
+       84 GETTABLEKS                       R10 R10 K21 ["Localization"]
+       86 DUPCLOSURE                       R11 K22 [PROTO_0]
+       87 CAPTURE                          VAL R4
+       88 CAPTURE                          VAL R6
+       89 DUPCLOSURE                       R12 K23 [PROTO_3]
+       90 CAPTURE                          VAL R10
+       91 CAPTURE                          VAL R3
+       92 CAPTURE                          VAL R5
+       93 CAPTURE                          VAL R8
+       94 CAPTURE                          VAL R1
+       95 CAPTURE                          VAL R4
+       96 CAPTURE                          VAL R7
+       97 CAPTURE                          VAL R11
+       98 RETURN                           R12 1

@@ -28,6 +28,29 @@ PROTO_3:
         5 RETURN                           R1 1
 
 PROTO_4:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["OnClose"]
+        3 CALL                             R0 0 0
+        4 GETUPVAL                         R0 1
+        5 LOADK                            R2 K1 ["userRequestedRenameDialogNeverShow"]
+        6 GETUPVAL                         R3 2
+        7 GETTABLEKS                       R3 R3 K2 ["state"]
+        9 GETTABLEKS                       R3 R3 K3 ["neverShowCheckboxToggled"]
+       11 NAMECALL                         R0 R0 K4 ["SetSetting"]
+       13 CALL                             R0 3 0
+       14 GETUPVAL                         R0 2
+       15 DUPCLOSURE                       R2 K5 [PROTO_3]
+       16 NAMECALL                         R0 R0 K6 ["setState"]
+       18 CALL                             R0 2 0
+       19 RETURN                           R0 0
+
+PROTO_5:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["OnClose"]
+        3 CALL                             R0 0 0
+        4 RETURN                           R0 0
+
+PROTO_6:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["OnClose"]
         3 CALL                             R1 0 0
@@ -44,13 +67,13 @@ PROTO_4:
        18 CALL                             R1 2 0
        19 RETURN                           R0 0
 
-PROTO_5:
+PROTO_7:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["OnClose"]
         3 CALL                             R0 0 0
         4 RETURN                           R0 0
 
-PROTO_6:
+PROTO_8:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R1 K1 ["Stylizer"]
         4 GETTABLEKS                       R2 R2 K2 ["GroupRenameDialog"]
@@ -58,87 +81,150 @@ PROTO_6:
         8 GETTABLEKS                       R4 R1 K4 ["Plugin"]
        10 NAMECALL                         R4 R4 K5 ["get"]
        12 CALL                             R4 1 1
-       13 GETUPVAL                         R5 0
-       14 GETTABLEKS                       R5 R5 K6 ["createElement"]
-       16 GETUPVAL                         R6 1
-       17 DUPTABLE                         R7 K15 [{["Style"] = "Alert", ["Enabled"], ["Title"], ["MinContentSize"], ["Buttons"], ["OnButtonPressed"], ["OnClose"]}]
-       18 GETTABLEKS                       R9 R0 K16 ["state"]
-       20 GETTABLEKS                       R9 R9 K17 ["userRequestedDialogNeverShow"]
-       22 NOT                              R8 R9
-       23 JUMPIFNOT                        R8 ; [+2]
-       24 GETTABLEKS                       R8 R1 K9 ["Enabled"]
-       26 SETTABLEKS                       R8 R7 K9 ["Enabled"]
-       28 LOADK                            R10 K18 ["RenameWarningDialog"]
-       29 LOADK                            R11 K19 ["DialogWindowTitle"]
-       30 NAMECALL                         R8 R3 K20 ["getText"]
-       32 CALL                             R8 3 1
-       33 SETTABLEKS                       R8 R7 K10 ["Title"]
-       35 GETTABLEKS                       R8 R2 K21 ["DialogMinimumSize"]
-       37 SETTABLEKS                       R8 R7 K11 ["MinContentSize"]
-       39 NEWTABLE                         R8 0 1
-       41 DUPTABLE                         R9 K25 [{["Key"] = "ok", ["Text"]}]
-       42 LOADK                            R12 K18 ["RenameWarningDialog"]
-       43 LOADK                            R13 K26 ["Ok"]
-       44 NAMECALL                         R10 R3 K20 ["getText"]
-       46 CALL                             R10 3 1
-       47 SETTABLEKS                       R10 R9 K24 ["Text"]
-       49 SETLIST                          R8 R9 1 [1]
-       51 SETTABLEKS                       R8 R7 K12 ["Buttons"]
-       53 NEWCLOSURE                       R8 P0
-       54 CAPTURE                          VAL R1
-       55 CAPTURE                          VAL R4
-       56 CAPTURE                          VAL R0
-       57 SETTABLEKS                       R8 R7 K13 ["OnButtonPressed"]
-       59 NEWCLOSURE                       R8 P1
-       60 CAPTURE                          VAL R1
-       61 SETTABLEKS                       R8 R7 K14 ["OnClose"]
-       63 DUPTABLE                         R8 K28 [{"Contents"}]
-       64 GETUPVAL                         R9 0
-       65 GETTABLEKS                       R9 R9 K6 ["createElement"]
-       67 GETUPVAL                         R10 2
-       68 DUPTABLE                         R11 K33 [{["Style"] = "Box", ["Layout"], ["Padding"], ["Spacing"]}]
-       69 GETIMPORT                        R12 K37 [Enum.FillDirection.Vertical]
-       71 SETTABLEKS                       R12 R11 K30 ["Layout"]
-       73 GETTABLEKS                       R12 R2 K31 ["Padding"]
-       75 SETTABLEKS                       R12 R11 K31 ["Padding"]
-       77 GETTABLEKS                       R12 R2 K32 ["Spacing"]
-       79 SETTABLEKS                       R12 R11 K32 ["Spacing"]
-       81 DUPTABLE                         R12 K40 [{"TextLabel", "Checkbox"}]
-       82 GETUPVAL                         R13 0
-       83 GETTABLEKS                       R13 R13 K6 ["createElement"]
-       85 GETUPVAL                         R14 3
-       86 DUPTABLE                         R15 K46 [{["LayoutOrder"] = 1, ["TextWrapped"] = True, ["Size"], ["Text"]}]
-       87 GETTABLEKS                       R16 R2 K47 ["WarningTextSize"]
-       89 SETTABLEKS                       R16 R15 K45 ["Size"]
-       91 LOADK                            R18 K18 ["RenameWarningDialog"]
-       92 LOADK                            R19 K48 ["WarningMessage"]
-       93 NAMECALL                         R16 R3 K20 ["getText"]
-       95 CALL                             R16 3 1
-       96 SETTABLEKS                       R16 R15 K24 ["Text"]
-       98 CALL                             R13 2 1
-       99 SETTABLEKS                       R13 R12 K38 ["TextLabel"]
-      101 GETUPVAL                         R13 0
-      102 GETTABLEKS                       R13 R13 K6 ["createElement"]
-      104 GETUPVAL                         R14 4
-      105 DUPTABLE                         R15 K52 [{["LayoutOrder"] = 2, ["Text"], ["Checked"], ["OnClick"]}]
-      106 LOADK                            R18 K18 ["RenameWarningDialog"]
-      107 LOADK                            R19 K53 ["DontShowThisWarningAgain"]
-      108 NAMECALL                         R16 R3 K20 ["getText"]
-      110 CALL                             R16 3 1
-      111 SETTABLEKS                       R16 R15 K24 ["Text"]
-      113 GETTABLEKS                       R16 R0 K16 ["state"]
-      115 GETTABLEKS                       R16 R16 K54 ["neverShowCheckboxToggled"]
-      117 SETTABLEKS                       R16 R15 K50 ["Checked"]
-      119 GETTABLEKS                       R16 R0 K55 ["toggleDialogNeverShow"]
-      121 SETTABLEKS                       R16 R15 K51 ["OnClick"]
-      123 CALL                             R13 2 1
-      124 SETTABLEKS                       R13 R12 K39 ["Checkbox"]
-      126 CALL                             R9 3 1
-      127 SETTABLEKS                       R9 R8 K27 ["Contents"]
-      129 CALL                             R5 3 -1
-      130 RETURN                           R5 -1
+       13 NEWCLOSURE                       R5 P0
+       14 CAPTURE                          VAL R1
+       15 CAPTURE                          VAL R4
+       16 CAPTURE                          VAL R0
+       17 GETUPVAL                         R6 0
+       18 GETTABLEKS                       R6 R6 K6 ["createElement"]
+       20 GETUPVAL                         R7 1
+       21 DUPTABLE                         R8 K12 [{["Style"] = "Box", ["Layout"], ["Padding"], ["Spacing"]}]
+       22 GETIMPORT                        R9 K16 [Enum.FillDirection.Vertical]
+       24 SETTABLEKS                       R9 R8 K9 ["Layout"]
+       26 GETTABLEKS                       R9 R2 K10 ["Padding"]
+       28 SETTABLEKS                       R9 R8 K10 ["Padding"]
+       30 GETTABLEKS                       R9 R2 K11 ["Spacing"]
+       32 SETTABLEKS                       R9 R8 K11 ["Spacing"]
+       34 DUPTABLE                         R9 K19 [{"TextLabel", "Checkbox"}]
+       35 GETUPVAL                         R10 0
+       36 GETTABLEKS                       R10 R10 K6 ["createElement"]
+       38 GETUPVAL                         R11 2
+       39 DUPTABLE                         R12 K26 [{["LayoutOrder"] = 1, ["TextWrapped"] = True, ["Size"], ["Text"]}]
+       40 GETTABLEKS                       R13 R2 K27 ["WarningTextSize"]
+       42 SETTABLEKS                       R13 R12 K24 ["Size"]
+       44 LOADK                            R15 K28 ["RenameWarningDialog"]
+       45 LOADK                            R16 K29 ["WarningMessage"]
+       46 NAMECALL                         R13 R3 K30 ["getText"]
+       48 CALL                             R13 3 1
+       49 SETTABLEKS                       R13 R12 K25 ["Text"]
+       51 CALL                             R10 2 1
+       52 SETTABLEKS                       R10 R9 K17 ["TextLabel"]
+       54 GETUPVAL                         R10 0
+       55 GETTABLEKS                       R10 R10 K6 ["createElement"]
+       57 GETUPVAL                         R11 3
+       58 DUPTABLE                         R12 K34 [{["LayoutOrder"] = 2, ["Text"], ["Checked"], ["OnClick"]}]
+       59 LOADK                            R15 K28 ["RenameWarningDialog"]
+       60 LOADK                            R16 K35 ["DontShowThisWarningAgain"]
+       61 NAMECALL                         R13 R3 K30 ["getText"]
+       63 CALL                             R13 3 1
+       64 SETTABLEKS                       R13 R12 K25 ["Text"]
+       66 GETTABLEKS                       R13 R0 K36 ["state"]
+       68 GETTABLEKS                       R13 R13 K37 ["neverShowCheckboxToggled"]
+       70 SETTABLEKS                       R13 R12 K32 ["Checked"]
+       72 GETTABLEKS                       R13 R0 K38 ["toggleDialogNeverShow"]
+       74 SETTABLEKS                       R13 R12 K33 ["OnClick"]
+       76 CALL                             R10 2 1
+       77 SETTABLEKS                       R10 R9 K18 ["Checkbox"]
+       79 CALL                             R6 3 1
+       80 GETUPVAL                         R7 4
+       81 JUMPIFNOT                        R7 ; [+81]
+       82 GETTABLEKS                       R7 R0 K36 ["state"]
+       84 GETTABLEKS                       R7 R7 K39 ["userRequestedDialogNeverShow"]
+       86 JUMPIF                           R7 ; [+3]
+       87 GETTABLEKS                       R7 R1 K40 ["Enabled"]
+       89 JUMPIF                           R7 ; [+2]
+       90 LOADNIL                          R7
+       91 RETURN                           R7 1
+       92 GETUPVAL                         R7 0
+       93 GETTABLEKS                       R7 R7 K6 ["createElement"]
+       95 GETUPVAL                         R8 5
+       96 DUPTABLE                         R9 K52 [{["uri"], ["type"] = "Default", ["title"] = , ["windowTitle"], ["modal"] = False, ["width"], ["primaryAction"], ["escapeAction"]}]
+       97 GETUPVAL                         R10 6
+       98 SETTABLEKS                       R10 R9 K41 ["uri"]
+      100 LOADK                            R12 K28 ["RenameWarningDialog"]
+      101 LOADK                            R13 K53 ["DialogWindowTitle"]
+      102 NAMECALL                         R10 R3 K30 ["getText"]
+      104 CALL                             R10 3 1
+      105 SETTABLEKS                       R10 R9 K46 ["windowTitle"]
+      107 GETTABLEKS                       R11 R2 K55 ["DialogMinimumSize"]
+      109 GETTABLEKS                       R11 R11 K56 ["X"]
+      111 ADDK                             R10 R11 K54 [40]
+      112 SETTABLEKS                       R10 R9 K49 ["width"]
+      114 DUPTABLE                         R10 K59 [{"uri", "text", "onActivated"}]
+      115 GETUPVAL                         R11 7
+      116 SETTABLEKS                       R11 R10 K41 ["uri"]
+      118 LOADK                            R13 K28 ["RenameWarningDialog"]
+      119 LOADK                            R14 K60 ["Ok"]
+      120 NAMECALL                         R11 R3 K30 ["getText"]
+      122 CALL                             R11 3 1
+      123 SETTABLEKS                       R11 R10 K57 ["text"]
+      125 SETTABLEKS                       R5 R10 K58 ["onActivated"]
+      127 SETTABLEKS                       R10 R9 K50 ["primaryAction"]
+      129 DUPTABLE                         R10 K62 [{"uri", "onClose"}]
+      130 GETUPVAL                         R11 8
+      131 SETTABLEKS                       R11 R10 K41 ["uri"]
+      133 NEWCLOSURE                       R11 P1
+      134 CAPTURE                          VAL R1
+      135 SETTABLEKS                       R11 R10 K61 ["onClose"]
+      137 SETTABLEKS                       R10 R9 K51 ["escapeAction"]
+      139 DUPTABLE                         R10 K64 [{"Contents"}]
+      140 GETUPVAL                         R11 0
+      141 GETTABLEKS                       R11 R11 K6 ["createElement"]
+      143 LOADK                            R12 K65 ["Frame"]
+      144 DUPTABLE                         R13 K67 [{["BackgroundTransparency"] = 1, ["Size"]}]
+      145 GETIMPORT                        R14 K70 [UDim2.new]
+      147 LOADN                            R15 1
+      148 LOADN                            R16 0
+      149 LOADN                            R17 0
+      150 GETTABLEKS                       R18 R2 K55 ["DialogMinimumSize"]
+      152 GETTABLEKS                       R18 R18 K71 ["Y"]
+      154 CALL                             R14 4 1
+      155 SETTABLEKS                       R14 R13 K24 ["Size"]
+      157 MOVE                             R14 R6
+      158 CALL                             R11 3 1
+      159 SETTABLEKS                       R11 R10 K63 ["Contents"]
+      161 CALL                             R7 3 -1
+      162 RETURN                           R7 -1
+      163 GETUPVAL                         R7 0
+      164 GETTABLEKS                       R7 R7 K6 ["createElement"]
+      166 GETUPVAL                         R8 9
+      167 DUPTABLE                         R9 K78 [{["Style"] = "Alert", ["Enabled"], ["Title"], ["MinContentSize"], ["Buttons"], ["OnButtonPressed"], ["OnClose"]}]
+      168 GETTABLEKS                       R11 R0 K36 ["state"]
+      170 GETTABLEKS                       R11 R11 K39 ["userRequestedDialogNeverShow"]
+      172 NOT                              R10 R11
+      173 JUMPIFNOT                        R10 ; [+2]
+      174 GETTABLEKS                       R10 R1 K40 ["Enabled"]
+      176 SETTABLEKS                       R10 R9 K40 ["Enabled"]
+      178 LOADK                            R12 K28 ["RenameWarningDialog"]
+      179 LOADK                            R13 K53 ["DialogWindowTitle"]
+      180 NAMECALL                         R10 R3 K30 ["getText"]
+      182 CALL                             R10 3 1
+      183 SETTABLEKS                       R10 R9 K73 ["Title"]
+      185 GETTABLEKS                       R10 R2 K55 ["DialogMinimumSize"]
+      187 SETTABLEKS                       R10 R9 K74 ["MinContentSize"]
+      189 NEWTABLE                         R10 0 1
+      191 DUPTABLE                         R11 K81 [{["Key"] = "ok", ["Text"]}]
+      192 LOADK                            R14 K28 ["RenameWarningDialog"]
+      193 LOADK                            R15 K60 ["Ok"]
+      194 NAMECALL                         R12 R3 K30 ["getText"]
+      196 CALL                             R12 3 1
+      197 SETTABLEKS                       R12 R11 K25 ["Text"]
+      199 SETLIST                          R10 R11 1 [1]
+      201 SETTABLEKS                       R10 R9 K75 ["Buttons"]
+      203 NEWCLOSURE                       R10 P2
+      204 CAPTURE                          VAL R1
+      205 CAPTURE                          VAL R4
+      206 CAPTURE                          VAL R0
+      207 SETTABLEKS                       R10 R9 K76 ["OnButtonPressed"]
+      209 NEWCLOSURE                       R10 P3
+      210 CAPTURE                          VAL R1
+      211 SETTABLEKS                       R10 R9 K77 ["OnClose"]
+      213 DUPTABLE                         R10 K64 [{"Contents"}]
+      214 SETTABLEKS                       R6 R10 K63 ["Contents"]
+      216 CALL                             R7 3 -1
+      217 RETURN                           R7 -1
 
-PROTO_7:
+PROTO_9:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R1 R1 K1 ["Plugin"]
         4 NAMECALL                         R1 R1 K2 ["get"]
@@ -166,37 +252,70 @@ MAIN:
        18 GETTABLEKS                       R3 R0 K5 ["Packages"]
        20 GETTABLEKS                       R3 R3 K7 ["Framework"]
        22 CALL                             R2 1 1
-       23 GETTABLEKS                       R3 R2 K8 ["ContextServices"]
-       25 GETTABLEKS                       R4 R2 K9 ["UI"]
-       27 GETTABLEKS                       R5 R4 K10 ["Checkbox"]
-       29 GETTABLEKS                       R6 R4 K11 ["Pane"]
-       31 GETTABLEKS                       R7 R4 K12 ["TextLabel"]
-       33 GETTABLEKS                       R8 R4 K13 ["StyledDialog"]
-       35 GETTABLEKS                       R9 R1 K14 ["Component"]
-       37 LOADK                            R11 K15 ["GroupRenameDialog"]
-       38 NAMECALL                         R9 R9 K16 ["extend"]
-       40 CALL                             R9 2 1
-       41 DUPCLOSURE                       R10 K17 [PROTO_2]
-       42 SETTABLEKS                       R10 R9 K18 ["init"]
-       44 DUPCLOSURE                       R10 K19 [PROTO_6]
-       45 CAPTURE                          VAL R1
-       46 CAPTURE                          VAL R8
-       47 CAPTURE                          VAL R6
-       48 CAPTURE                          VAL R7
-       49 CAPTURE                          VAL R5
-       50 SETTABLEKS                       R10 R9 K20 ["render"]
-       52 DUPCLOSURE                       R10 K21 [PROTO_7]
-       53 SETTABLEKS                       R10 R9 K22 ["didMount"]
-       55 GETTABLEKS                       R10 R3 K23 ["withContext"]
-       57 DUPTABLE                         R11 K27 [{"Plugin", "Stylizer", "Localization"}]
-       58 GETTABLEKS                       R12 R3 K24 ["Plugin"]
-       60 SETTABLEKS                       R12 R11 K24 ["Plugin"]
-       62 GETTABLEKS                       R12 R3 K25 ["Stylizer"]
-       64 SETTABLEKS                       R12 R11 K25 ["Stylizer"]
-       66 GETTABLEKS                       R12 R3 K26 ["Localization"]
-       68 SETTABLEKS                       R12 R11 K26 ["Localization"]
-       70 CALL                             R10 1 1
-       71 MOVE                             R11 R9
-       72 CALL                             R10 1 1
-       73 MOVE                             R9 R10
-       74 RETURN                           R9 1
+       23 GETIMPORT                        R3 K4 [require]
+       25 GETTABLEKS                       R4 R0 K5 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K8 ["StudioFoundation"]
+       29 CALL                             R3 1 1
+       30 GETTABLEKS                       R4 R2 K9 ["ContextServices"]
+       32 GETTABLEKS                       R5 R2 K10 ["UI"]
+       34 GETTABLEKS                       R6 R5 K11 ["Checkbox"]
+       36 GETTABLEKS                       R7 R5 K12 ["Pane"]
+       38 GETTABLEKS                       R8 R5 K13 ["TextLabel"]
+       40 GETTABLEKS                       R9 R5 K14 ["StyledDialog"]
+       42 GETTABLEKS                       R10 R3 K15 ["Components"]
+       44 GETTABLEKS                       R10 R10 K16 ["Dialog"]
+       46 GETTABLEKS                       R11 R3 K17 ["Util"]
+       48 GETTABLEKS                       R11 R11 K18 ["StudioUri"]
+       50 GETIMPORT                        R12 K4 [require]
+       52 GETIMPORT                        R13 K1 [script]
+       54 GETTABLEKS                       R13 R13 K2 ["Parent"]
+       56 GETTABLEKS                       R13 R13 K2 ["Parent"]
+       58 GETTABLEKS                       R13 R13 K19 ["Flags"]
+       60 GETTABLEKS                       R13 R13 K20 ["getFFlagCollisionGroupsEditorMigrateStyledDialog"]
+       62 CALL                             R12 1 1
+       63 CALL                             R12 0 1
+       64 GETTABLEKS                       R13 R11 K21 ["fromWidget"]
+       66 LOADK                            R14 K22 ["CollisionGroupsEditor"]
+       67 LOADK                            R15 K23 ["GroupRename"]
+       68 CALL                             R13 2 1
+       69 GETTABLEKS                       R14 R11 K24 ["child"]
+       71 MOVE                             R15 R13
+       72 LOADK                            R16 K25 ["ok"]
+       73 CALL                             R14 2 1
+       74 GETTABLEKS                       R15 R11 K24 ["child"]
+       76 MOVE                             R16 R13
+       77 LOADK                            R17 K26 ["Escape"]
+       78 CALL                             R15 2 1
+       79 GETTABLEKS                       R16 R1 K27 ["Component"]
+       81 LOADK                            R18 K28 ["GroupRenameDialog"]
+       82 NAMECALL                         R16 R16 K29 ["extend"]
+       84 CALL                             R16 2 1
+       85 DUPCLOSURE                       R17 K30 [PROTO_2]
+       86 SETTABLEKS                       R17 R16 K31 ["init"]
+       88 DUPCLOSURE                       R17 K32 [PROTO_8]
+       89 CAPTURE                          VAL R1
+       90 CAPTURE                          VAL R7
+       91 CAPTURE                          VAL R8
+       92 CAPTURE                          VAL R6
+       93 CAPTURE                          VAL R12
+       94 CAPTURE                          VAL R10
+       95 CAPTURE                          VAL R13
+       96 CAPTURE                          VAL R14
+       97 CAPTURE                          VAL R15
+       98 CAPTURE                          VAL R9
+       99 SETTABLEKS                       R17 R16 K33 ["render"]
+      101 DUPCLOSURE                       R17 K34 [PROTO_9]
+      102 SETTABLEKS                       R17 R16 K35 ["didMount"]
+      104 GETTABLEKS                       R17 R4 K36 ["withContext"]
+      106 DUPTABLE                         R18 K40 [{"Plugin", "Stylizer", "Localization"}]
+      107 GETTABLEKS                       R19 R4 K37 ["Plugin"]
+      109 SETTABLEKS                       R19 R18 K37 ["Plugin"]
+      111 GETTABLEKS                       R19 R4 K38 ["Stylizer"]
+      113 SETTABLEKS                       R19 R18 K38 ["Stylizer"]
+      115 GETTABLEKS                       R19 R4 K39 ["Localization"]
+      117 SETTABLEKS                       R19 R18 K39 ["Localization"]
+      119 CALL                             R17 1 1
+      120 MOVE                             R18 R16
+      121 CALL                             R17 1 1
+      122 MOVE                             R16 R17
+      123 RETURN                           R16 1

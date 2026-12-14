@@ -291,43 +291,43 @@ MAIN:
        11 GETTABLEKS                       R2 R2 K7 ["AssetManagement"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
-       16 GETTABLEKS                       R3 R0 K8 ["Src"]
-       18 GETTABLEKS                       R3 R3 K9 ["Types"]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
-       23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K10 ["React"]
-       27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K11 ["Foundation"]
-       34 CALL                             R4 1 1
-       35 GETIMPORT                        R5 K5 [require]
-       37 GETTABLEKS                       R6 R0 K8 ["Src"]
-       39 GETTABLEKS                       R6 R6 K12 ["Controllers"]
-       41 GETTABLEKS                       R6 R6 K13 ["ItemsController"]
+       23 GETTABLEKS                       R4 R0 K9 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Controllers"]
+       27 GETTABLEKS                       R4 R4 K11 ["ItemsController"]
+       29 CALL                             R3 1 1
+       30 GETIMPORT                        R4 K5 [require]
+       32 GETTABLEKS                       R5 R0 K9 ["Src"]
+       34 GETTABLEKS                       R5 R5 K12 ["Networking"]
+       36 CALL                             R4 1 1
+       37 GETIMPORT                        R5 K5 [require]
+       39 GETTABLEKS                       R6 R0 K6 ["Packages"]
+       41 GETTABLEKS                       R6 R6 K13 ["React"]
        43 CALL                             R5 1 1
        44 GETIMPORT                        R6 K5 [require]
-       46 GETTABLEKS                       R7 R0 K8 ["Src"]
-       48 GETTABLEKS                       R7 R7 K14 ["Networking"]
+       46 GETTABLEKS                       R7 R0 K9 ["Src"]
+       48 GETTABLEKS                       R7 R7 K14 ["Types"]
        50 CALL                             R6 1 1
        51 GETIMPORT                        R7 K5 [require]
-       53 GETTABLEKS                       R8 R0 K8 ["Src"]
+       53 GETTABLEKS                       R8 R0 K9 ["Src"]
        55 GETTABLEKS                       R8 R8 K15 ["Util"]
        57 GETTABLEKS                       R8 R8 K16 ["PlaceManagement"]
        59 GETTABLEKS                       R8 R8 K17 ["renamePlace"]
        61 CALL                             R7 1 1
        62 GETIMPORT                        R8 K5 [require]
-       64 GETTABLEKS                       R9 R0 K8 ["Src"]
+       64 GETTABLEKS                       R9 R0 K9 ["Src"]
        66 GETTABLEKS                       R9 R9 K15 ["Util"]
        68 GETTABLEKS                       R9 R9 K18 ["validateFolderName"]
        70 CALL                             R8 1 1
        71 DUPCLOSURE                       R9 K19 [PROTO_5]
-       72 CAPTURE                          VAL R5
-       73 CAPTURE                          VAL R6
-       74 CAPTURE                          VAL R3
-       75 CAPTURE                          VAL R4
-       76 CAPTURE                          VAL R2
+       72 CAPTURE                          VAL R3
+       73 CAPTURE                          VAL R4
+       74 CAPTURE                          VAL R5
+       75 CAPTURE                          VAL R2
+       76 CAPTURE                          VAL R6
        77 CAPTURE                          VAL R8
        78 CAPTURE                          VAL R1
        79 CAPTURE                          VAL R7

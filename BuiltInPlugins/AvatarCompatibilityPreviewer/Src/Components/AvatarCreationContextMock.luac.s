@@ -94,29 +94,53 @@ PROTO_6:
        19 RETURN                           R1 1
 
 PROTO_7:
-        0 DUPTABLE                         R1 K5 [{"generate2DPreviewAsync", "load2DPreviewAsync", "generate3DAvatarAsync", "load3DAvatarAsync", "createGeneratedAvatarModelAsync"}]
-        1 NEWCLOSURE                       R2 P0
-        2 CAPTURE                          VAL R0
-        3 SETTABLEKS                       R2 R1 K0 ["generate2DPreviewAsync"]
-        5 DUPCLOSURE                       R2 K6 [PROTO_3]
-        6 CAPTURE                          UPVAL U0
-        7 SETTABLEKS                       R2 R1 K1 ["load2DPreviewAsync"]
-        9 NEWCLOSURE                       R2 P2
-       10 CAPTURE                          VAL R0
-       11 SETTABLEKS                       R2 R1 K2 ["generate3DAvatarAsync"]
-       13 DUPCLOSURE                       R2 K7 [PROTO_5]
-       14 CAPTURE                          UPVAL U1
-       15 SETTABLEKS                       R2 R1 K3 ["load3DAvatarAsync"]
-       17 NEWCLOSURE                       R2 P4
-       18 CAPTURE                          VAL R0
-       19 SETTABLEKS                       R2 R1 K4 ["createGeneratedAvatarModelAsync"]
-       21 RETURN                           R1 1
+        0 GETIMPORT                        R0 K2 [Content.fromObject]
+        2 GETUPVAL                         R1 0
+        3 NAMECALL                         R1 R1 K3 ["CreateEditableImage"]
+        5 CALL                             R1 1 -1
+        6 CALL                             R0 -1 -1
+        7 RETURN                           R0 -1
 
 PROTO_8:
         0 GETUPVAL                         R1 0
+        1 ADDK                             R1 R1 K0 [1]
+        2 SETUPVAL                         R1 0
+        3 GETUPVAL                         R2 0
+        4 ADDK                             R1 R2 K1 [1000]
+        5 RETURN                           R1 1
+
+PROTO_9:
+        0 LOADN                            R1 0
+        1 DUPTABLE                         R2 K7 [{"generate2DPreviewAsync", "load2DPreviewAsync", "generate3DAvatarAsync", "load3DAvatarAsync", "createGeneratedAvatarModelAsync", "pickReferenceImageAsync", "uploadReferenceImageAsync"}]
+        2 NEWCLOSURE                       R3 P0
+        3 CAPTURE                          VAL R0
+        4 SETTABLEKS                       R3 R2 K0 ["generate2DPreviewAsync"]
+        6 DUPCLOSURE                       R3 K8 [PROTO_3]
+        7 CAPTURE                          UPVAL U0
+        8 SETTABLEKS                       R3 R2 K1 ["load2DPreviewAsync"]
+       10 NEWCLOSURE                       R3 P2
+       11 CAPTURE                          VAL R0
+       12 SETTABLEKS                       R3 R2 K2 ["generate3DAvatarAsync"]
+       14 DUPCLOSURE                       R3 K9 [PROTO_5]
+       15 CAPTURE                          UPVAL U1
+       16 SETTABLEKS                       R3 R2 K3 ["load3DAvatarAsync"]
+       18 NEWCLOSURE                       R3 P4
+       19 CAPTURE                          VAL R0
+       20 SETTABLEKS                       R3 R2 K4 ["createGeneratedAvatarModelAsync"]
+       22 DUPCLOSURE                       R3 K10 [PROTO_7]
+       23 CAPTURE                          UPVAL U0
+       24 SETTABLEKS                       R3 R2 K5 ["pickReferenceImageAsync"]
+       26 NEWCLOSURE                       R3 P6
+       27 CAPTURE                          REF R1
+       28 SETTABLEKS                       R3 R2 K6 ["uploadReferenceImageAsync"]
+       30 CLOSEUPVALS                      R1
+       31 RETURN                           R2 1
+
+PROTO_10:
+        0 GETUPVAL                         R1 0
         1 NEWTABLE                         R2 0 0
         3 CALL                             R1 1 1
-        4 DUPTABLE                         R2 K5 [{"generate2DPreviewAsync", "load2DPreviewAsync", "generate3DAvatarAsync", "load3DAvatarAsync", "createGeneratedAvatarModelAsync"}]
+        4 DUPTABLE                         R2 K7 [{"generate2DPreviewAsync", "load2DPreviewAsync", "generate3DAvatarAsync", "load3DAvatarAsync", "createGeneratedAvatarModelAsync", "pickReferenceImageAsync", "uploadReferenceImageAsync"}]
         5 GETTABLEKS                       R3 R0 K0 ["generate2DPreviewAsync"]
         7 JUMPIF                           R3 ; [+2]
         8 GETTABLEKS                       R3 R1 K0 ["generate2DPreviewAsync"]
@@ -137,9 +161,15 @@ PROTO_8:
        35 JUMPIF                           R3 ; [+2]
        36 GETTABLEKS                       R3 R1 K4 ["createGeneratedAvatarModelAsync"]
        38 SETTABLEKS                       R3 R2 K4 ["createGeneratedAvatarModelAsync"]
-       40 RETURN                           R2 1
+       40 GETTABLEKS                       R3 R1 K5 ["pickReferenceImageAsync"]
+       42 SETTABLEKS                       R3 R2 K5 ["pickReferenceImageAsync"]
+       44 GETTABLEKS                       R3 R0 K6 ["uploadReferenceImageAsync"]
+       46 JUMPIF                           R3 ; [+2]
+       47 GETTABLEKS                       R3 R1 K6 ["uploadReferenceImageAsync"]
+       49 SETTABLEKS                       R3 R2 K6 ["uploadReferenceImageAsync"]
+       51 RETURN                           R2 1
 
-PROTO_9:
+PROTO_11:
         0 GETUPVAL                         R0 0
         1 DUPTABLE                         R1 K6 [{"signal", "previewSignal", "progressSignal", "result", "jobId", "onGenerate2D"}]
         2 GETUPVAL                         R2 1
@@ -163,7 +193,7 @@ PROTO_9:
        32 CALL                             R0 1 1
        33 RETURN                           R0 1
 
-PROTO_10:
+PROTO_12:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["useMemo"]
         3 NEWCLOSURE                       R2 P0
@@ -188,14 +218,14 @@ PROTO_10:
        34 CALL                             R2 3 -1
        35 RETURN                           R2 -1
 
-PROTO_11:
+PROTO_13:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["onGenerate2D"]
         3 CALL                             R2 0 0
         4 LOADK                            R2 K1 ["preview-1"]
         5 RETURN                           R2 1
 
-PROTO_12:
+PROTO_14:
         0 GETUPVAL                         R0 0
         1 DUPTABLE                         R1 K1 [{"generate2DPreviewAsync"}]
         2 NEWCLOSURE                       R2 P0
@@ -204,7 +234,7 @@ PROTO_12:
         6 CALL                             R0 1 1
         7 RETURN                           R0 1
 
-PROTO_13:
+PROTO_15:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["useMemo"]
         3 NEWCLOSURE                       R2 P0
@@ -224,7 +254,7 @@ PROTO_13:
        24 CALL                             R2 3 -1
        25 RETURN                           R2 -1
 
-PROTO_14:
+PROTO_16:
         0 GETIMPORT                        R0 K1 [error]
         2 GETUPVAL                         R2 0
         3 ORK                              R1 R2 K2 ["Mock 2D generation error"]
@@ -232,7 +262,7 @@ PROTO_14:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_15:
+PROTO_17:
         0 GETIMPORT                        R0 K1 [error]
         2 GETUPVAL                         R2 0
         3 ORK                              R1 R2 K2 ["Mock 2D preview load error"]
@@ -240,7 +270,7 @@ PROTO_15:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_16:
+PROTO_18:
         0 GETIMPORT                        R0 K1 [error]
         2 GETUPVAL                         R2 0
         3 ORK                              R1 R2 K2 ["Mock 3D generation error"]
@@ -248,7 +278,7 @@ PROTO_16:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_17:
+PROTO_19:
         0 GETIMPORT                        R0 K1 [error]
         2 GETUPVAL                         R2 0
         3 ORK                              R1 R2 K2 ["Mock 3D load error"]
@@ -256,7 +286,15 @@ PROTO_17:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_18:
+PROTO_20:
+        0 GETIMPORT                        R0 K1 [error]
+        2 GETUPVAL                         R2 0
+        3 ORK                              R1 R2 K2 ["Mock reference image upload error"]
+        4 LOADN                            R2 0
+        5 CALL                             R0 2 0
+        6 RETURN                           R0 0
+
+PROTO_21:
         0 JUMPIFNOTEQKS                    R0 K0 ["generate2D"] ; [+7]
         2 DUPTABLE                         R2 K2 [{"generate2DPreviewAsync"}]
         3 NEWCLOSURE                       R3 P0
@@ -281,15 +319,21 @@ PROTO_18:
        28 CAPTURE                          VAL R1
        29 SETTABLEKS                       R3 R2 K10 ["load3DAvatarAsync"]
        31 RETURN                           R2 1
-       32 GETIMPORT                        R2 K13 [error]
-       34 LOADK                            R3 K14 ["Unhandled failure stage: %*"]
-       35 MOVE                             R5 R0
-       36 NAMECALL                         R3 R3 K15 ["format"]
-       38 CALL                             R3 2 1
-       39 CALL                             R2 1 0
-       40 RETURN                           R0 0
+       32 JUMPIFNOTEQKS                    R0 K12 ["uploadReferenceImage"] ; [+7]
+       34 DUPTABLE                         R2 K14 [{"uploadReferenceImageAsync"}]
+       35 NEWCLOSURE                       R3 P4
+       36 CAPTURE                          VAL R1
+       37 SETTABLEKS                       R3 R2 K13 ["uploadReferenceImageAsync"]
+       39 RETURN                           R2 1
+       40 GETIMPORT                        R2 K16 [error]
+       42 LOADK                            R3 K17 ["Unhandled failure stage: %*"]
+       43 MOVE                             R5 R0
+       44 NAMECALL                         R3 R3 K18 ["format"]
+       46 CALL                             R3 2 1
+       47 CALL                             R2 1 0
+       48 RETURN                           R0 0
 
-PROTO_19:
+PROTO_22:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETUPVAL                         R2 2
@@ -300,7 +344,7 @@ PROTO_19:
         9 CALL                             R0 -1 1
        10 RETURN                           R0 1
 
-PROTO_20:
+PROTO_23:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["useMemo"]
         3 NEWCLOSURE                       R2 P0
@@ -347,21 +391,21 @@ MAIN:
        35 CALL                             R4 1 1
        36 DUPCLOSURE                       R5 K16 [PROTO_0]
        37 DUPCLOSURE                       R6 K17 [PROTO_1]
-       38 DUPCLOSURE                       R7 K18 [PROTO_7]
+       38 DUPCLOSURE                       R7 K18 [PROTO_9]
        39 CAPTURE                          VAL R0
        40 CAPTURE                          VAL R5
-       41 DUPCLOSURE                       R8 K19 [PROTO_8]
+       41 DUPCLOSURE                       R8 K19 [PROTO_10]
        42 CAPTURE                          VAL R7
-       43 DUPCLOSURE                       R9 K20 [PROTO_10]
+       43 DUPCLOSURE                       R9 K20 [PROTO_12]
        44 CAPTURE                          VAL R3
        45 CAPTURE                          VAL R7
        46 CAPTURE                          VAL R2
-       47 DUPCLOSURE                       R10 K21 [PROTO_13]
+       47 DUPCLOSURE                       R10 K21 [PROTO_15]
        48 CAPTURE                          VAL R3
        49 CAPTURE                          VAL R8
        50 CAPTURE                          VAL R2
-       51 DUPCLOSURE                       R11 K22 [PROTO_18]
-       52 DUPCLOSURE                       R12 K23 [PROTO_20]
+       51 DUPCLOSURE                       R11 K22 [PROTO_21]
+       52 DUPCLOSURE                       R12 K23 [PROTO_23]
        53 CAPTURE                          VAL R3
        54 CAPTURE                          VAL R8
        55 CAPTURE                          VAL R11

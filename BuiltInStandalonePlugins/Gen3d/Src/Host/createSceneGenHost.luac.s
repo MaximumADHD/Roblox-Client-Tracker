@@ -89,22 +89,18 @@ PROTO_3:
        69 RETURN                           R1 1
 
 PROTO_4:
-        0 GETUPVAL                         R2 0
-        1 JUMPIFNOT                        R2 ; [+9]
-        2 JUMPIFNOTEQKS                    R0 K0 ["InvalidBounds"] ; [+8]
-        4 GETUPVAL                         R2 1
-        5 GETUPVAL                         R3 2
-        6 LOADK                            R4 K1 ["SceneGen"]
-        7 MOVE                             R5 R0
-        8 LOADK                            R6 K2 ["Enter finite coordinates and scene sizes between 1 and 2048 studs."]
-        9 CALL                             R2 4 -1
-       10 RETURN                           R2 -1
-       11 GETUPVAL                         R2 2
-       12 LOADK                            R3 K1 ["SceneGen"]
-       13 MOVE                             R4 R0
-       14 MOVE                             R5 R1
-       15 CALL                             R2 3 -1
-       16 RETURN                           R2 -1
+        0 JUMPIFNOTEQKS                    R0 K0 ["InvalidBounds"] ; [+6]
+        2 GETUPVAL                         R2 0
+        3 LOADK                            R3 K1 ["SceneGen"]
+        4 MOVE                             R4 R0
+        5 CALL                             R2 2 -1
+        6 RETURN                           R2 -1
+        7 GETUPVAL                         R2 0
+        8 LOADK                            R3 K1 ["SceneGen"]
+        9 MOVE                             R4 R0
+       10 MOVE                             R5 R1
+       11 CALL                             R2 3 -1
+       12 RETURN                           R2 -1
 
 PROTO_5:
         0 GETUPVAL                         R0 0
@@ -121,69 +117,57 @@ PROTO_5:
 
 PROTO_6:
         0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R1 1
-        2 JUMPIFNOT                        R1 ; [+6]
-        3 JUMPIFEQKNIL                     R0 ; [+5]
-        5 GETTABLEKS                       R1 R0 K0 ["Parent"]
-        7 JUMPIFNOTEQKNIL                  R1 ; [+2]
-        9 RETURN                           R0 0
-       10 GETUPVAL                         R1 2
-       11 GETTABLEKS                       R1 R1 K1 ["SceneBoundsOps"]
-       13 GETTABLEKS                       R1 R1 K2 ["getPosition"]
-       15 MOVE                             R2 R0
-       16 CALL                             R1 1 1
-       17 GETUPVAL                         R2 3
-       18 GETUPVAL                         R4 4
-       19 GETTABLEKS                       R4 R4 K3 ["SceneGenBoundsChanged"]
-       21 LOADNIL                          R5
-       22 DUPTABLE                         R6 K7 [{"editSessionId", "bounds", "errorMessage"}]
-       23 GETUPVAL                         R7 5
-       24 SETTABLEKS                       R7 R6 K4 ["editSessionId"]
-       26 DUPTABLE                         R7 K10 [{"size", "position"}]
-       27 DUPTABLE                         R8 K14 [{"x", "y", "z"}]
-       28 GETTABLEKS                       R9 R0 K15 ["Size"]
-       30 GETTABLEKS                       R9 R9 K16 ["X"]
-       32 SETTABLEKS                       R9 R8 K11 ["x"]
-       34 GETTABLEKS                       R9 R0 K15 ["Size"]
-       36 GETTABLEKS                       R9 R9 K17 ["Y"]
-       38 SETTABLEKS                       R9 R8 K12 ["y"]
-       40 GETTABLEKS                       R9 R0 K15 ["Size"]
-       42 GETTABLEKS                       R9 R9 K18 ["Z"]
-       44 SETTABLEKS                       R9 R8 K13 ["z"]
-       46 SETTABLEKS                       R8 R7 K8 ["size"]
-       48 DUPTABLE                         R8 K14 [{"x", "y", "z"}]
-       49 GETTABLEKS                       R9 R1 K16 ["X"]
-       51 SETTABLEKS                       R9 R8 K11 ["x"]
-       53 GETTABLEKS                       R9 R1 K17 ["Y"]
-       55 SETTABLEKS                       R9 R8 K12 ["y"]
-       57 GETTABLEKS                       R9 R1 K18 ["Z"]
-       59 SETTABLEKS                       R9 R8 K13 ["z"]
-       61 SETTABLEKS                       R8 R7 K9 ["position"]
-       63 SETTABLEKS                       R7 R6 K5 ["bounds"]
-       65 GETIMPORT                        R8 K20 [next]
-       67 GETUPVAL                         R9 6
-       68 CALL                             R8 1 1
-       69 JUMPIFNOT                        R8 ; [+15]
-       70 GETUPVAL                         R8 1
-       71 JUMPIFNOT                        R8 ; [+7]
-       72 GETUPVAL                         R7 7
-       73 GETUPVAL                         R8 8
-       74 LOADK                            R9 K21 ["SceneGen"]
-       75 LOADK                            R10 K22 ["InvalidBounds"]
-       76 LOADK                            R11 K23 ["Enter finite coordinates and scene sizes between 1 and 2048 studs."]
-       77 CALL                             R7 4 1
-       78 JUMP                             ; [+7]
-       79 GETUPVAL                         R7 8
-       80 LOADK                            R8 K21 ["SceneGen"]
-       81 LOADK                            R9 K22 ["InvalidBounds"]
-       82 LOADNIL                          R10
-       83 CALL                             R7 3 1
-       84 JUMP                             ; [+1]
-       85 LOADNIL                          R7
-       86 SETTABLEKS                       R7 R6 K6 ["errorMessage"]
-       88 NAMECALL                         R2 R2 K24 ["FireGuest"]
-       90 CALL                             R2 4 0
-       91 RETURN                           R0 0
+        1 JUMPIFEQKNIL                     R0 ; [+5]
+        3 GETTABLEKS                       R1 R0 K0 ["Parent"]
+        5 JUMPIFNOTEQKNIL                  R1 ; [+2]
+        7 RETURN                           R0 0
+        8 GETUPVAL                         R1 1
+        9 GETTABLEKS                       R1 R1 K1 ["SceneBoundsOps"]
+       11 GETTABLEKS                       R1 R1 K2 ["getPosition"]
+       13 MOVE                             R2 R0
+       14 CALL                             R1 1 1
+       15 GETUPVAL                         R2 2
+       16 GETUPVAL                         R4 3
+       17 GETTABLEKS                       R4 R4 K3 ["SceneGenBoundsChanged"]
+       19 LOADNIL                          R5
+       20 DUPTABLE                         R6 K7 [{"editSessionId", "bounds", "errorMessage"}]
+       21 GETUPVAL                         R7 4
+       22 SETTABLEKS                       R7 R6 K4 ["editSessionId"]
+       24 DUPTABLE                         R7 K10 [{"size", "position"}]
+       25 DUPTABLE                         R8 K14 [{"x", "y", "z"}]
+       26 GETTABLEKS                       R9 R0 K15 ["Size"]
+       28 GETTABLEKS                       R9 R9 K16 ["X"]
+       30 SETTABLEKS                       R9 R8 K11 ["x"]
+       32 GETTABLEKS                       R9 R0 K15 ["Size"]
+       34 GETTABLEKS                       R9 R9 K17 ["Y"]
+       36 SETTABLEKS                       R9 R8 K12 ["y"]
+       38 GETTABLEKS                       R9 R0 K15 ["Size"]
+       40 GETTABLEKS                       R9 R9 K18 ["Z"]
+       42 SETTABLEKS                       R9 R8 K13 ["z"]
+       44 SETTABLEKS                       R8 R7 K8 ["size"]
+       46 DUPTABLE                         R8 K14 [{"x", "y", "z"}]
+       47 GETTABLEKS                       R9 R1 K16 ["X"]
+       49 SETTABLEKS                       R9 R8 K11 ["x"]
+       51 GETTABLEKS                       R9 R1 K17 ["Y"]
+       53 SETTABLEKS                       R9 R8 K12 ["y"]
+       55 GETTABLEKS                       R9 R1 K18 ["Z"]
+       57 SETTABLEKS                       R9 R8 K13 ["z"]
+       59 SETTABLEKS                       R8 R7 K9 ["position"]
+       61 SETTABLEKS                       R7 R6 K5 ["bounds"]
+       63 GETIMPORT                        R8 K20 [next]
+       65 GETUPVAL                         R9 5
+       66 CALL                             R8 1 1
+       67 JUMPIFNOT                        R8 ; [+5]
+       68 GETUPVAL                         R7 6
+       69 LOADK                            R8 K21 ["SceneGen"]
+       70 LOADK                            R9 K22 ["InvalidBounds"]
+       71 CALL                             R7 2 1
+       72 JUMP                             ; [+1]
+       73 LOADNIL                          R7
+       74 SETTABLEKS                       R7 R6 K6 ["errorMessage"]
+       76 NAMECALL                         R2 R2 K23 ["FireGuest"]
+       78 CALL                             R2 4 0
+       79 RETURN                           R0 0
 
 PROTO_7:
         0 GETUPVAL                         R0 0
@@ -234,48 +218,46 @@ PROTO_8:
        11 GETUPVAL                         R1 0
        12 CALL                             R0 1 0
        13 GETUPVAL                         R0 1
-       14 GETUPVAL                         R1 2
-       15 JUMPIFNOT                        R1 ; [+49]
-       16 JUMPIFEQKNIL                     R0 ; [+48]
-       18 GETUPVAL                         R2 0
-       19 LOADK                            R5 K4 ["Size"]
-       20 NAMECALL                         R3 R0 K5 ["GetPropertyChangedSignal"]
-       22 CALL                             R3 2 1
-       23 GETUPVAL                         R5 3
-       24 NAMECALL                         R3 R3 K6 ["Connect"]
-       26 CALL                             R3 2 -1
-       27 FASTCALL                         TABLE_INSERT ; [+2]
-       28 GETIMPORT                        R1 K8 [table.insert]
-       30 CALL                             R1 -1 0
-       31 GETUPVAL                         R2 0
-       32 LOADK                            R5 K9 ["CFrame"]
-       33 NAMECALL                         R3 R0 K5 ["GetPropertyChangedSignal"]
-       35 CALL                             R3 2 1
-       36 GETUPVAL                         R5 3
-       37 NAMECALL                         R3 R3 K6 ["Connect"]
-       39 CALL                             R3 2 -1
-       40 FASTCALL                         TABLE_INSERT ; [+2]
-       41 GETIMPORT                        R1 K8 [table.insert]
-       43 CALL                             R1 -1 0
-       44 GETUPVAL                         R2 0
-       45 GETTABLEKS                       R3 R0 K10 ["Destroying"]
-       47 NEWCLOSURE                       R5 P0
-       48 CAPTURE                          UPVAL U0
+       14 JUMPIFEQKNIL                     R0 ; [+48]
+       16 GETUPVAL                         R2 0
+       17 LOADK                            R5 K4 ["Size"]
+       18 NAMECALL                         R3 R0 K5 ["GetPropertyChangedSignal"]
+       20 CALL                             R3 2 1
+       21 GETUPVAL                         R5 2
+       22 NAMECALL                         R3 R3 K6 ["Connect"]
+       24 CALL                             R3 2 -1
+       25 FASTCALL                         TABLE_INSERT ; [+2]
+       26 GETIMPORT                        R1 K8 [table.insert]
+       28 CALL                             R1 -1 0
+       29 GETUPVAL                         R2 0
+       30 LOADK                            R5 K9 ["CFrame"]
+       31 NAMECALL                         R3 R0 K5 ["GetPropertyChangedSignal"]
+       33 CALL                             R3 2 1
+       34 GETUPVAL                         R5 2
+       35 NAMECALL                         R3 R3 K6 ["Connect"]
+       37 CALL                             R3 2 -1
+       38 FASTCALL                         TABLE_INSERT ; [+2]
+       39 GETIMPORT                        R1 K8 [table.insert]
+       41 CALL                             R1 -1 0
+       42 GETUPVAL                         R2 0
+       43 GETTABLEKS                       R3 R0 K10 ["Destroying"]
+       45 NEWCLOSURE                       R5 P0
+       46 CAPTURE                          UPVAL U0
+       47 CAPTURE                          UPVAL U3
+       48 CAPTURE                          UPVAL U1
        49 CAPTURE                          UPVAL U4
-       50 CAPTURE                          UPVAL U1
-       51 CAPTURE                          UPVAL U5
-       52 CAPTURE                          UPVAL U6
-       53 CAPTURE                          UPVAL U7
-       54 CAPTURE                          UPVAL U8
-       55 CAPTURE                          UPVAL U9
-       56 NAMECALL                         R3 R3 K6 ["Connect"]
-       58 CALL                             R3 2 -1
-       59 FASTCALL                         TABLE_INSERT ; [+2]
-       60 GETIMPORT                        R1 K8 [table.insert]
-       62 CALL                             R1 -1 0
-       63 GETUPVAL                         R1 3
-       64 CALL                             R1 0 0
-       65 RETURN                           R0 0
+       50 CAPTURE                          UPVAL U5
+       51 CAPTURE                          UPVAL U6
+       52 CAPTURE                          UPVAL U7
+       53 CAPTURE                          UPVAL U8
+       54 NAMECALL                         R3 R3 K6 ["Connect"]
+       56 CALL                             R3 2 -1
+       57 FASTCALL                         TABLE_INSERT ; [+2]
+       58 GETIMPORT                        R1 K8 [table.insert]
+       60 CALL                             R1 -1 0
+       61 GETUPVAL                         R1 2
+       62 CALL                             R1 0 0
+       63 RETURN                           R0 0
 
 PROTO_9:
         0 JUMPIFEQKNIL                     R0 ; [+5]
@@ -607,95 +589,85 @@ PROTO_18:
       220 SETTABLEKS                       R3 R2 K50 ["Size"]
       222 SETTABLEKS                       R1 R2 K30 ["CFrame"]
       224 GETUPVAL                         R3 13
-      225 JUMPIFNOT                        R3 ; [+56]
-      226 GETUPVAL                         R3 14
-      227 JUMPIFEQKNIL                     R3 ; [+54]
-      229 GETUPVAL                         R3 14
-      230 GETTABLEKS                       R3 R3 K51 ["size"]
-      232 GETUPVAL                         R4 14
-      233 GETTABLEKS                       R4 R4 K52 ["position"]
-      235 GETTABLEKS                       R5 R3 K53 ["x"]
-      237 JUMPIFNOT                        R5 ; [+44]
-      238 GETTABLEKS                       R5 R3 K54 ["y"]
-      240 JUMPIFNOT                        R5 ; [+41]
-      241 GETTABLEKS                       R5 R3 K55 ["z"]
-      243 JUMPIFNOT                        R5 ; [+38]
-      244 GETTABLEKS                       R5 R4 K53 ["x"]
-      246 JUMPIFNOT                        R5 ; [+35]
-      247 GETTABLEKS                       R5 R4 K54 ["y"]
-      249 JUMPIFNOT                        R5 ; [+32]
-      250 GETTABLEKS                       R5 R4 K55 ["z"]
-      252 JUMPIFNOT                        R5 ; [+29]
-      253 GETTABLEKS                       R6 R3 K53 ["x"]
-      255 GETTABLEKS                       R7 R3 K54 ["y"]
-      257 GETTABLEKS                       R8 R3 K55 ["z"]
-      259 FASTCALL                         VECTOR ; [+2]
-      260 GETIMPORT                        R5 K35 [Vector3.new]
-      262 CALL                             R5 3 1
-      263 SETTABLEKS                       R5 R2 K50 ["Size"]
-      265 GETUPVAL                         R5 12
-      266 GETTABLEKS                       R5 R5 K56 ["SceneBoundsOps"]
-      268 GETTABLEKS                       R5 R5 K57 ["setPosition"]
-      270 MOVE                             R6 R2
-      271 GETTABLEKS                       R8 R4 K53 ["x"]
-      273 GETTABLEKS                       R9 R4 K54 ["y"]
-      275 GETTABLEKS                       R10 R4 K55 ["z"]
-      277 FASTCALL                         VECTOR ; [+2]
-      278 GETIMPORT                        R7 K35 [Vector3.new]
-      280 CALL                             R7 3 1
-      281 CALL                             R5 2 0
-      282 GETUPVAL                         R3 12
-      283 GETTABLEKS                       R3 R3 K56 ["SceneBoundsOps"]
-      285 GETTABLEKS                       R3 R3 K58 ["updatePivot"]
-      287 MOVE                             R4 R2
-      288 CALL                             R3 1 0
-      289 LOADK                            R5 K59 ["Gen3dSceneGenBox"]
-      290 NAMECALL                         R3 R2 K60 ["AddTag"]
-      292 CALL                             R3 2 0
-      293 GETUPVAL                         R3 10
-      294 SETTABLEKS                       R3 R2 K10 ["Parent"]
-      296 SETUPVAL                         R2 5
-      297 GETUPVAL                         R3 6
-      298 GETTABLEKS                       R3 R3 K13 ["attachToInstance"]
-      300 MOVE                             R4 R2
-      301 DUPTABLE                         R5 K16 [{["autoDestroyOnSuccess"] = True}]
-      302 CALL                             R3 2 1
-      303 SETUPVAL                         R3 4
-      304 GETUPVAL                         R3 10
-      305 GETTABLEKS                       R3 R3 K29 ["CurrentCamera"]
-      307 JUMPIFEQKNIL                     R3 ; [+16]
-      309 GETUPVAL                         R7 13
-      310 JUMPIFNOT                        R7 ; [+3]
-      311 GETTABLEKS                       R6 R2 K30 ["CFrame"]
-      313 JUMP                             ; [+1]
-      314 MOVE                             R6 R1
-      315 GETUPVAL                         R8 13
-      316 JUMPIFNOT                        R8 ; [+3]
-      317 GETTABLEKS                       R7 R2 K50 ["Size"]
-      319 JUMP                             ; [+1]
-      320 GETUPVAL                         R7 11
-      321 NAMECALL                         R4 R3 K61 ["ZoomToExtents"]
-      323 CALL                             R4 3 0
-      324 GETUPVAL                         R4 7
-      325 NEWTABLE                         R6 0 1
-      327 MOVE                             R7 R2
-      328 SETLIST                          R6 R7 1 [1]
-      330 NAMECALL                         R4 R4 K19 ["Set"]
-      332 CALL                             R4 2 0
-      333 GETUPVAL                         R4 8
-      334 NAMECALL                         R4 R4 K20 ["GetSelectedRibbonTool"]
-      336 CALL                             R4 1 1
-      337 GETIMPORT                        R5 K24 [Enum.RibbonTool.Scale]
-      339 JUMPIFEQ                         R4 R5 ; [+10]
-      341 GETUPVAL                         R4 8
-      342 GETIMPORT                        R6 K24 [Enum.RibbonTool.Scale]
-      344 GETIMPORT                        R7 K27 [UDim2.new]
-      346 CALL                             R7 0 -1
-      347 NAMECALL                         R4 R4 K28 ["SelectRibbonTool"]
-      349 CALL                             R4 -1 0
-      350 GETUPVAL                         R4 9
-      351 CALL                             R4 0 0
-      352 RETURN                           R0 0
+      225 JUMPIFEQKNIL                     R3 ; [+54]
+      227 GETUPVAL                         R3 13
+      228 GETTABLEKS                       R3 R3 K51 ["size"]
+      230 GETUPVAL                         R4 13
+      231 GETTABLEKS                       R4 R4 K52 ["position"]
+      233 GETTABLEKS                       R5 R3 K53 ["x"]
+      235 JUMPIFNOT                        R5 ; [+44]
+      236 GETTABLEKS                       R5 R3 K54 ["y"]
+      238 JUMPIFNOT                        R5 ; [+41]
+      239 GETTABLEKS                       R5 R3 K55 ["z"]
+      241 JUMPIFNOT                        R5 ; [+38]
+      242 GETTABLEKS                       R5 R4 K53 ["x"]
+      244 JUMPIFNOT                        R5 ; [+35]
+      245 GETTABLEKS                       R5 R4 K54 ["y"]
+      247 JUMPIFNOT                        R5 ; [+32]
+      248 GETTABLEKS                       R5 R4 K55 ["z"]
+      250 JUMPIFNOT                        R5 ; [+29]
+      251 GETTABLEKS                       R6 R3 K53 ["x"]
+      253 GETTABLEKS                       R7 R3 K54 ["y"]
+      255 GETTABLEKS                       R8 R3 K55 ["z"]
+      257 FASTCALL                         VECTOR ; [+2]
+      258 GETIMPORT                        R5 K35 [Vector3.new]
+      260 CALL                             R5 3 1
+      261 SETTABLEKS                       R5 R2 K50 ["Size"]
+      263 GETUPVAL                         R5 12
+      264 GETTABLEKS                       R5 R5 K56 ["SceneBoundsOps"]
+      266 GETTABLEKS                       R5 R5 K57 ["setPosition"]
+      268 MOVE                             R6 R2
+      269 GETTABLEKS                       R8 R4 K53 ["x"]
+      271 GETTABLEKS                       R9 R4 K54 ["y"]
+      273 GETTABLEKS                       R10 R4 K55 ["z"]
+      275 FASTCALL                         VECTOR ; [+2]
+      276 GETIMPORT                        R7 K35 [Vector3.new]
+      278 CALL                             R7 3 1
+      279 CALL                             R5 2 0
+      280 GETUPVAL                         R3 12
+      281 GETTABLEKS                       R3 R3 K56 ["SceneBoundsOps"]
+      283 GETTABLEKS                       R3 R3 K58 ["updatePivot"]
+      285 MOVE                             R4 R2
+      286 CALL                             R3 1 0
+      287 LOADK                            R5 K59 ["Gen3dSceneGenBox"]
+      288 NAMECALL                         R3 R2 K60 ["AddTag"]
+      290 CALL                             R3 2 0
+      291 GETUPVAL                         R3 10
+      292 SETTABLEKS                       R3 R2 K10 ["Parent"]
+      294 SETUPVAL                         R2 5
+      295 GETUPVAL                         R3 6
+      296 GETTABLEKS                       R3 R3 K13 ["attachToInstance"]
+      298 MOVE                             R4 R2
+      299 DUPTABLE                         R5 K16 [{["autoDestroyOnSuccess"] = True}]
+      300 CALL                             R3 2 1
+      301 SETUPVAL                         R3 4
+      302 GETUPVAL                         R3 10
+      303 GETTABLEKS                       R3 R3 K29 ["CurrentCamera"]
+      305 JUMPIFEQKNIL                     R3 ; [+8]
+      307 GETTABLEKS                       R6 R2 K30 ["CFrame"]
+      309 GETTABLEKS                       R7 R2 K50 ["Size"]
+      311 NAMECALL                         R4 R3 K61 ["ZoomToExtents"]
+      313 CALL                             R4 3 0
+      314 GETUPVAL                         R4 7
+      315 NEWTABLE                         R6 0 1
+      317 MOVE                             R7 R2
+      318 SETLIST                          R6 R7 1 [1]
+      320 NAMECALL                         R4 R4 K19 ["Set"]
+      322 CALL                             R4 2 0
+      323 GETUPVAL                         R4 8
+      324 NAMECALL                         R4 R4 K20 ["GetSelectedRibbonTool"]
+      326 CALL                             R4 1 1
+      327 GETIMPORT                        R5 K24 [Enum.RibbonTool.Scale]
+      329 JUMPIFEQ                         R4 R5 ; [+10]
+      331 GETUPVAL                         R4 8
+      332 GETIMPORT                        R6 K24 [Enum.RibbonTool.Scale]
+      334 GETIMPORT                        R7 K27 [UDim2.new]
+      336 CALL                             R7 0 -1
+      337 NAMECALL                         R4 R4 K28 ["SelectRibbonTool"]
+      339 CALL                             R4 -1 0
+      340 GETUPVAL                         R4 9
+      341 CALL                             R4 0 0
+      342 RETURN                           R0 0
 
 PROTO_19:
         0 GETUPVAL                         R2 0
@@ -869,24 +841,22 @@ PROTO_25:
        33 NAMECALL                         R4 R3 K7 ["Destroy"]
        35 CALL                             R4 1 0
        36 GETUPVAL                         R2 4
-       37 JUMPIFNOT                        R2 ; [+9]
+       37 JUMPIFNOT                        R2 ; [+7]
        38 GETUPVAL                         R2 5
-       39 JUMPIFNOTEQKNIL                  R2 ; [+7]
+       39 JUMPIFNOTEQKNIL                  R2 ; [+5]
        41 GETUPVAL                         R2 6
        42 JUMPIFNOT                        R2 ; [+2]
        43 GETUPVAL                         R2 7
-       44 JUMPIFNOT                        R2 ; [+2]
+       44 CALL                             R2 0 0
        45 GETUPVAL                         R2 8
-       46 CALL                             R2 0 0
-       47 GETUPVAL                         R2 9
-       48 GETUPVAL                         R4 10
-       49 GETTABLEKS                       R4 R4 K8 ["SceneGenComplete"]
-       51 LOADNIL                          R5
-       52 DUPTABLE                         R6 K17 [{["requestId"], ["ok"] = False, ["cancelled"] = True, ["rejected"] = , ["errorMessage"] = }]
-       53 SETTABLEKS                       R0 R6 K9 ["requestId"]
-       55 NAMECALL                         R2 R2 K18 ["FireGuest"]
-       57 CALL                             R2 4 0
-       58 RETURN                           R0 0
+       46 GETUPVAL                         R4 9
+       47 GETTABLEKS                       R4 R4 K8 ["SceneGenComplete"]
+       49 LOADNIL                          R5
+       50 DUPTABLE                         R6 K17 [{["requestId"], ["ok"] = False, ["cancelled"] = True, ["rejected"] = , ["errorMessage"] = }]
+       51 SETTABLEKS                       R0 R6 K9 ["requestId"]
+       53 NAMECALL                         R2 R2 K18 ["FireGuest"]
+       55 CALL                             R2 4 0
+       56 RETURN                           R0 0
 
 PROTO_26:
         0 GETUPVAL                         R0 0
@@ -1402,83 +1372,71 @@ PROTO_38:
       133 NAMECALL                         R5 R5 K22 ["FireGuest"]
       135 CALL                             R5 4 0
       136 RETURN                           R0 0
-      137 GETUPVAL                         R4 7
-      138 JUMPIFNOT                        R4 ; [+41]
-      139 GETIMPORT                        R4 K31 [next]
-      141 GETUPVAL                         R5 8
-      142 CALL                             R4 1 1
-      143 JUMPIFNOT                        R4 ; [+36]
-      144 GETUPVAL                         R5 7
-      145 JUMPIFNOT                        R5 ; [+7]
-      146 GETUPVAL                         R4 9
-      147 GETUPVAL                         R5 1
-      148 LOADK                            R6 K7 ["SceneGen"]
-      149 LOADK                            R7 K32 ["InvalidBounds"]
-      150 LOADK                            R8 K33 ["Enter finite coordinates and scene sizes between 1 and 2048 studs."]
-      151 CALL                             R4 4 1
-      152 JUMP                             ; [+5]
-      153 GETUPVAL                         R4 1
-      154 LOADK                            R5 K7 ["SceneGen"]
-      155 LOADK                            R6 K32 ["InvalidBounds"]
-      156 LOADNIL                          R7
-      157 CALL                             R4 3 1
-      158 GETIMPORT                        R5 K10 [warn]
-      160 LOADK                            R6 K11 ["[Gen3d] Scene generation request rejected: %*"]
-      161 MOVE                             R8 R4
-      162 NAMECALL                         R6 R6 K12 ["format"]
-      164 CALL                             R6 2 1
-      165 CALL                             R5 1 0
-      166 GETUPVAL                         R5 2
-      167 GETUPVAL                         R7 3
-      168 GETTABLEKS                       R7 R7 K13 ["SceneGenComplete"]
-      170 LOADNIL                          R8
-      171 DUPTABLE                         R9 K21 [{["requestId"], ["ok"] = False, ["cancelled"] = , ["rejected"] = True, ["errorMessage"]}]
-      172 SETTABLEKS                       R1 R9 K3 ["requestId"]
-      174 SETTABLEKS                       R4 R9 K20 ["errorMessage"]
-      176 NAMECALL                         R5 R5 K22 ["FireGuest"]
-      178 CALL                             R5 4 0
-      179 RETURN                           R0 0
-      180 GETUPVAL                         R4 10
-      181 LOADNIL                          R5
-      182 LOADNIL                          R6
-      183 FORGPREP                         R4
-      184 NAMECALL                         R9 R8 K34 ["Disconnect"]
-      186 CALL                             R9 1 0
-      187 FORGLOOP                         R4 2 ; [-4]
-      189 GETIMPORT                        R4 K36 [table.clear]
-      191 GETUPVAL                         R5 10
-      192 CALL                             R4 1 0
-      193 DUPTABLE                         R4 K39 [{["part"], ["box"], ["status"] = "running"}]
-      194 SETTABLEKS                       R3 R4 K37 ["part"]
-      196 GETUPVAL                         R5 11
-      197 SETTABLEKS                       R5 R4 K38 ["box"]
-      199 LOADNIL                          R5
-      200 SETUPVAL                         R5 4
-      201 LOADNIL                          R5
-      202 SETUPVAL                         R5 11
-      203 GETUPVAL                         R5 5
-      204 SETTABLE                         R4 R5 R1
-      205 LOADB                            R5 1
-      206 SETTABLEKS                       R5 R3 K40 ["Locked"]
-      208 GETUPVAL                         R5 12
-      209 NEWTABLE                         R7 0 0
-      211 NAMECALL                         R5 R5 K41 ["Set"]
-      213 CALL                             R5 2 0
-      214 GETUPVAL                         R5 13
-      215 MOVE                             R6 R1
-      216 LOADNIL                          R7
-      217 CALL                             R5 2 0
-      218 GETIMPORT                        R5 K44 [task.spawn]
-      220 NEWCLOSURE                       R6 P0
-      221 CAPTURE                          UPVAL U14
-      222 CAPTURE                          VAL R1
-      223 CAPTURE                          VAL R4
-      224 CAPTURE                          VAL R2
-      225 CAPTURE                          VAL R0
-      226 CAPTURE                          VAL R3
-      227 CAPTURE                          UPVAL U15
-      228 CALL                             R5 1 0
-      229 RETURN                           R0 0
+      137 GETIMPORT                        R4 K31 [next]
+      139 GETUPVAL                         R5 7
+      140 CALL                             R4 1 1
+      141 JUMPIFNOT                        R4 ; [+26]
+      142 GETUPVAL                         R4 1
+      143 LOADK                            R5 K7 ["SceneGen"]
+      144 LOADK                            R6 K32 ["InvalidBounds"]
+      145 CALL                             R4 2 1
+      146 GETIMPORT                        R5 K10 [warn]
+      148 LOADK                            R6 K11 ["[Gen3d] Scene generation request rejected: %*"]
+      149 MOVE                             R8 R4
+      150 NAMECALL                         R6 R6 K12 ["format"]
+      152 CALL                             R6 2 1
+      153 CALL                             R5 1 0
+      154 GETUPVAL                         R5 2
+      155 GETUPVAL                         R7 3
+      156 GETTABLEKS                       R7 R7 K13 ["SceneGenComplete"]
+      158 LOADNIL                          R8
+      159 DUPTABLE                         R9 K21 [{["requestId"], ["ok"] = False, ["cancelled"] = , ["rejected"] = True, ["errorMessage"]}]
+      160 SETTABLEKS                       R1 R9 K3 ["requestId"]
+      162 SETTABLEKS                       R4 R9 K20 ["errorMessage"]
+      164 NAMECALL                         R5 R5 K22 ["FireGuest"]
+      166 CALL                             R5 4 0
+      167 RETURN                           R0 0
+      168 GETUPVAL                         R4 8
+      169 LOADNIL                          R5
+      170 LOADNIL                          R6
+      171 FORGPREP                         R4
+      172 NAMECALL                         R9 R8 K33 ["Disconnect"]
+      174 CALL                             R9 1 0
+      175 FORGLOOP                         R4 2 ; [-4]
+      177 GETIMPORT                        R4 K35 [table.clear]
+      179 GETUPVAL                         R5 8
+      180 CALL                             R4 1 0
+      181 DUPTABLE                         R4 K38 [{["part"], ["box"], ["status"] = "running"}]
+      182 SETTABLEKS                       R3 R4 K36 ["part"]
+      184 GETUPVAL                         R5 9
+      185 SETTABLEKS                       R5 R4 K37 ["box"]
+      187 LOADNIL                          R5
+      188 SETUPVAL                         R5 4
+      189 LOADNIL                          R5
+      190 SETUPVAL                         R5 9
+      191 GETUPVAL                         R5 5
+      192 SETTABLE                         R4 R5 R1
+      193 LOADB                            R5 1
+      194 SETTABLEKS                       R5 R3 K39 ["Locked"]
+      196 GETUPVAL                         R5 10
+      197 NEWTABLE                         R7 0 0
+      199 NAMECALL                         R5 R5 K40 ["Set"]
+      201 CALL                             R5 2 0
+      202 GETUPVAL                         R5 11
+      203 MOVE                             R6 R1
+      204 LOADNIL                          R7
+      205 CALL                             R5 2 0
+      206 GETIMPORT                        R5 K43 [task.spawn]
+      208 NEWCLOSURE                       R6 P0
+      209 CAPTURE                          UPVAL U12
+      210 CAPTURE                          VAL R1
+      211 CAPTURE                          VAL R4
+      212 CAPTURE                          VAL R2
+      213 CAPTURE                          VAL R0
+      214 CAPTURE                          VAL R3
+      215 CAPTURE                          UPVAL U13
+      216 CALL                             R5 1 0
+      217 RETURN                           R0 0
 
 PROTO_39:
         0 LOADB                            R1 0
@@ -1489,120 +1447,80 @@ PROTO_39:
         8 JUMPIFEQ                         R2 R3 ; [+2]
        10 LOADB                            R1 0 +1
        11 LOADB                            R1 1
-       12 GETUPVAL                         R2 1
-       13 JUMPIFNOT                        R2 ; [+94]
-       14 MOVE                             R2 R1
-       15 JUMPIFNOT                        R2 ; [+11]
-       16 GETTABLEKS                       R3 R0 K2 ["step"]
-       18 GETUPVAL                         R4 2
-       19 GETTABLEKS                       R4 R4 K3 ["Steps"]
-       21 GETTABLEKS                       R4 R4 K4 ["Settings"]
-       23 JUMPIFEQ                         R3 R4 ; [+2]
-       25 LOADB                            R2 0 +1
-       26 LOADB                            R2 1
-       27 GETUPVAL                         R3 3
-       28 SETUPVAL                         R1 4
-       29 SETUPVAL                         R2 3
-       30 JUMPIF                           R1 ; [+38]
-       31 LOADNIL                          R4
-       32 SETUPVAL                         R4 5
-       33 GETUPVAL                         R4 6
-       34 LOADNIL                          R5
-       35 LOADNIL                          R6
-       36 FORGPREP                         R4
-       37 NAMECALL                         R9 R8 K5 ["Disconnect"]
-       39 CALL                             R9 1 0
-       40 FORGLOOP                         R4 2 ; [-4]
-       42 GETIMPORT                        R4 K8 [table.clear]
-       44 GETUPVAL                         R5 6
-       45 CALL                             R4 1 0
-       46 GETIMPORT                        R4 K8 [table.clear]
-       48 GETUPVAL                         R5 7
-       49 CALL                             R4 1 0
-       50 GETUPVAL                         R4 8
-       51 GETUPVAL                         R5 9
+       12 MOVE                             R2 R1
+       13 JUMPIFNOT                        R2 ; [+11]
+       14 GETTABLEKS                       R3 R0 K2 ["step"]
+       16 GETUPVAL                         R4 1
+       17 GETTABLEKS                       R4 R4 K3 ["Steps"]
+       19 GETTABLEKS                       R4 R4 K4 ["Settings"]
+       21 JUMPIFEQ                         R3 R4 ; [+2]
+       23 LOADB                            R2 0 +1
+       24 LOADB                            R2 1
+       25 GETUPVAL                         R3 2
+       26 SETUPVAL                         R1 3
+       27 SETUPVAL                         R2 2
+       28 JUMPIF                           R1 ; [+38]
+       29 LOADNIL                          R4
+       30 SETUPVAL                         R4 4
+       31 GETUPVAL                         R4 5
+       32 LOADNIL                          R5
+       33 LOADNIL                          R6
+       34 FORGPREP                         R4
+       35 NAMECALL                         R9 R8 K5 ["Disconnect"]
+       37 CALL                             R9 1 0
+       38 FORGLOOP                         R4 2 ; [-4]
+       40 GETIMPORT                        R4 K8 [table.clear]
+       42 GETUPVAL                         R5 5
+       43 CALL                             R4 1 0
+       44 GETIMPORT                        R4 K8 [table.clear]
+       46 GETUPVAL                         R5 6
+       47 CALL                             R4 1 0
+       48 GETUPVAL                         R4 7
+       49 GETUPVAL                         R5 8
+       50 LOADNIL                          R6
+       51 SETUPVAL                         R6 7
        52 LOADNIL                          R6
        53 SETUPVAL                         R6 8
-       54 LOADNIL                          R6
-       55 SETUPVAL                         R6 9
-       56 JUMPIFEQKNIL                     R4 ; [+6]
-       58 GETUPVAL                         R6 10
-       59 GETTABLEKS                       R6 R6 K9 ["destroy"]
-       61 MOVE                             R7 R4
-       62 CALL                             R6 1 0
-       63 JUMPIFEQKNIL                     R5 ; [+43]
-       65 NAMECALL                         R6 R5 K10 ["Destroy"]
-       67 CALL                             R6 1 0
-       68 RETURN                           R0 0
-       69 JUMPIFNOT                        R2 ; [+7]
-       70 JUMPIF                           R3 ; [+6]
-       71 GETTABLEKS                       R4 R0 K11 ["bounds"]
-       73 SETUPVAL                         R4 11
-       74 GETUPVAL                         R4 12
-       75 CALL                             R4 0 0
-       76 RETURN                           R0 0
-       77 JUMPIF                           R2 ; [+29]
-       78 JUMPIFNOT                        R3 ; [+28]
-       79 GETUPVAL                         R4 9
-       80 JUMPIFEQKNIL                     R4 ; [+26]
-       82 GETIMPORT                        R4 K8 [table.clear]
-       84 GETUPVAL                         R5 7
-       85 CALL                             R4 1 0
-       86 GETUPVAL                         R4 13
-       87 CALL                             R4 0 0
-       88 GETUPVAL                         R4 9
-       89 LOADB                            R5 1
-       90 SETTABLEKS                       R5 R4 K12 ["Locked"]
-       92 GETIMPORT                        R4 K14 [table.find]
-       94 GETUPVAL                         R5 14
-       95 NAMECALL                         R5 R5 K15 ["Get"]
-       97 CALL                             R5 1 1
-       98 GETUPVAL                         R6 9
-       99 CALL                             R4 2 1
-      100 JUMPIFNOT                        R4 ; [+6]
-      101 GETUPVAL                         R4 14
-      102 NEWTABLE                         R6 0 0
-      104 NAMECALL                         R4 R4 K16 ["Set"]
-      106 CALL                             R4 2 0
-      107 RETURN                           R0 0
-      108 GETUPVAL                         R2 4
-      109 JUMPIFNOTEQ                      R1 R2 ; [+2]
-      111 RETURN                           R0 0
-      112 SETUPVAL                         R1 4
-      113 JUMPIFNOT                        R1 ; [+3]
-      114 GETUPVAL                         R2 12
-      115 CALL                             R2 0 0
-      116 RETURN                           R0 0
-      117 LOADNIL                          R2
-      118 SETUPVAL                         R2 5
-      119 GETUPVAL                         R2 6
-      120 LOADNIL                          R3
-      121 LOADNIL                          R4
-      122 FORGPREP                         R2
-      123 NAMECALL                         R7 R6 K5 ["Disconnect"]
-      125 CALL                             R7 1 0
-      126 FORGLOOP                         R2 2 ; [-4]
-      128 GETIMPORT                        R2 K8 [table.clear]
-      130 GETUPVAL                         R3 6
-      131 CALL                             R2 1 0
-      132 GETIMPORT                        R2 K8 [table.clear]
-      134 GETUPVAL                         R3 7
-      135 CALL                             R2 1 0
-      136 GETUPVAL                         R2 8
-      137 GETUPVAL                         R3 9
-      138 LOADNIL                          R4
-      139 SETUPVAL                         R4 8
-      140 LOADNIL                          R4
-      141 SETUPVAL                         R4 9
-      142 JUMPIFEQKNIL                     R2 ; [+6]
-      144 GETUPVAL                         R4 10
-      145 GETTABLEKS                       R4 R4 K9 ["destroy"]
-      147 MOVE                             R5 R2
-      148 CALL                             R4 1 0
-      149 JUMPIFEQKNIL                     R3 ; [+4]
-      151 NAMECALL                         R4 R3 K10 ["Destroy"]
-      153 CALL                             R4 1 0
-      154 RETURN                           R0 0
+       54 JUMPIFEQKNIL                     R4 ; [+6]
+       56 GETUPVAL                         R6 9
+       57 GETTABLEKS                       R6 R6 K9 ["destroy"]
+       59 MOVE                             R7 R4
+       60 CALL                             R6 1 0
+       61 JUMPIFEQKNIL                     R5 ; [+43]
+       63 NAMECALL                         R6 R5 K10 ["Destroy"]
+       65 CALL                             R6 1 0
+       66 RETURN                           R0 0
+       67 JUMPIFNOT                        R2 ; [+7]
+       68 JUMPIF                           R3 ; [+6]
+       69 GETTABLEKS                       R4 R0 K11 ["bounds"]
+       71 SETUPVAL                         R4 10
+       72 GETUPVAL                         R4 11
+       73 CALL                             R4 0 0
+       74 RETURN                           R0 0
+       75 JUMPIF                           R2 ; [+29]
+       76 JUMPIFNOT                        R3 ; [+28]
+       77 GETUPVAL                         R4 8
+       78 JUMPIFEQKNIL                     R4 ; [+26]
+       80 GETIMPORT                        R4 K8 [table.clear]
+       82 GETUPVAL                         R5 6
+       83 CALL                             R4 1 0
+       84 GETUPVAL                         R4 12
+       85 CALL                             R4 0 0
+       86 GETUPVAL                         R4 8
+       87 LOADB                            R5 1
+       88 SETTABLEKS                       R5 R4 K12 ["Locked"]
+       90 GETIMPORT                        R4 K14 [table.find]
+       92 GETUPVAL                         R5 13
+       93 NAMECALL                         R5 R5 K15 ["Get"]
+       95 CALL                             R5 1 1
+       96 GETUPVAL                         R6 8
+       97 CALL                             R4 2 1
+       98 JUMPIFNOT                        R4 ; [+6]
+       99 GETUPVAL                         R4 13
+      100 NEWTABLE                         R6 0 0
+      102 NAMECALL                         R4 R4 K16 ["Set"]
+      104 CALL                             R4 2 0
+      105 RETURN                           R0 0
 
 PROTO_40:
         0 GETUPVAL                         R2 0
@@ -1859,243 +1777,227 @@ PROTO_45:
        10 JUMPIF                           R8 ; [+2]
        11 GETUPVAL                         R8 2
        12 CALL                             R8 0 1
-       13 GETUPVAL                         R9 3
-       14 GETTABLEKS                       R9 R9 K2 ["getFFlagGen3dSceneGenSettings"]
-       16 CALL                             R9 0 1
-       17 MOVE                             R10 R5
-       18 JUMPIF                           R10 ; [+2]
-       19 GETIMPORT                        R10 K4 [warn]
-       21 LOADNIL                          R11
-       22 LOADNIL                          R12
-       23 NEWTABLE                         R13 0 0
-       25 LOADB                            R14 0
-       26 LOADB                            R15 0
-       27 NEWTABLE                         R16 0 0
-       29 NEWTABLE                         R17 0 0
-       31 LOADNIL                          R18
-       32 LOADNIL                          R19
-       33 LOADB                            R20 0
-       34 NEWTABLE                         R21 0 0
-       36 NEWCLOSURE                       R22 P0
-       37 CAPTURE                          VAL R9
-       38 CAPTURE                          UPVAL U4
-       39 CAPTURE                          VAL R6
-       40 NEWCLOSURE                       R23 P1
-       41 CAPTURE                          VAL R16
-       42 NEWCLOSURE                       R24 P2
-       43 CAPTURE                          REF R11
-       44 CAPTURE                          VAL R9
-       45 CAPTURE                          UPVAL U1
-       46 CAPTURE                          VAL R0
-       47 CAPTURE                          UPVAL U5
-       48 CAPTURE                          VAL R2
-       49 CAPTURE                          VAL R17
-       50 CAPTURE                          UPVAL U4
-       51 CAPTURE                          VAL R6
-       52 NEWCLOSURE                       R25 P3
-       53 CAPTURE                          VAL R16
-       54 CAPTURE                          REF R11
-       55 CAPTURE                          VAL R9
-       56 CAPTURE                          VAL R24
-       57 CAPTURE                          REF R12
-       58 CAPTURE                          UPVAL U6
-       59 CAPTURE                          VAL R0
-       60 CAPTURE                          UPVAL U5
-       61 CAPTURE                          VAL R2
-       62 CAPTURE                          VAL R6
-       63 DUPCLOSURE                       R26 K5 [PROTO_9]
-       64 NEWCLOSURE                       R27 P5
-       65 CAPTURE                          REF R13
-       66 DUPCLOSURE                       R28 K6 [PROTO_12]
-       67 DUPCLOSURE                       R29 K7 [PROTO_13]
-       68 CAPTURE                          UPVAL U6
-       69 NEWCLOSURE                       R30 P8
-       70 CAPTURE                          VAL R16
-       71 CAPTURE                          VAL R17
-       72 CAPTURE                          REF R12
-       73 CAPTURE                          REF R11
-       74 CAPTURE                          UPVAL U6
-       75 NEWCLOSURE                       R31 P9
-       76 CAPTURE                          UPVAL U7
-       77 CAPTURE                          VAL R1
-       78 DUPCLOSURE                       R32 K8 [PROTO_16]
-       79 CAPTURE                          UPVAL U8
-       80 CAPTURE                          UPVAL U9
-       81 CAPTURE                          UPVAL U1
-       82 NEWCLOSURE                       R33 P11
-       83 CAPTURE                          REF R19
-       84 CAPTURE                          REF R13
+       13 MOVE                             R9 R5
+       14 JUMPIF                           R9 ; [+2]
+       15 GETIMPORT                        R9 K3 [warn]
+       17 LOADNIL                          R10
+       18 LOADNIL                          R11
+       19 NEWTABLE                         R12 0 0
+       21 LOADB                            R13 0
+       22 LOADB                            R14 0
+       23 NEWTABLE                         R15 0 0
+       25 NEWTABLE                         R16 0 0
+       27 LOADNIL                          R17
+       28 LOADNIL                          R18
+       29 LOADB                            R19 0
+       30 NEWTABLE                         R20 0 0
+       32 NEWCLOSURE                       R21 P0
+       33 CAPTURE                          VAL R6
+       34 NEWCLOSURE                       R22 P1
+       35 CAPTURE                          VAL R15
+       36 NEWCLOSURE                       R23 P2
+       37 CAPTURE                          REF R10
+       38 CAPTURE                          UPVAL U1
+       39 CAPTURE                          VAL R0
+       40 CAPTURE                          UPVAL U3
+       41 CAPTURE                          VAL R2
+       42 CAPTURE                          VAL R16
+       43 CAPTURE                          VAL R6
+       44 NEWCLOSURE                       R24 P3
+       45 CAPTURE                          VAL R15
+       46 CAPTURE                          REF R10
+       47 CAPTURE                          VAL R23
+       48 CAPTURE                          REF R11
+       49 CAPTURE                          UPVAL U4
+       50 CAPTURE                          VAL R0
+       51 CAPTURE                          UPVAL U3
+       52 CAPTURE                          VAL R2
+       53 CAPTURE                          VAL R6
+       54 DUPCLOSURE                       R25 K4 [PROTO_9]
+       55 NEWCLOSURE                       R26 P5
+       56 CAPTURE                          REF R12
+       57 DUPCLOSURE                       R27 K5 [PROTO_12]
+       58 DUPCLOSURE                       R28 K6 [PROTO_13]
+       59 CAPTURE                          UPVAL U4
+       60 NEWCLOSURE                       R29 P8
+       61 CAPTURE                          VAL R15
+       62 CAPTURE                          VAL R16
+       63 CAPTURE                          REF R11
+       64 CAPTURE                          REF R10
+       65 CAPTURE                          UPVAL U4
+       66 NEWCLOSURE                       R30 P9
+       67 CAPTURE                          UPVAL U5
+       68 CAPTURE                          VAL R1
+       69 DUPCLOSURE                       R31 K7 [PROTO_16]
+       70 CAPTURE                          UPVAL U6
+       71 CAPTURE                          UPVAL U7
+       72 CAPTURE                          UPVAL U1
+       73 NEWCLOSURE                       R32 P11
+       74 CAPTURE                          REF R18
+       75 CAPTURE                          REF R12
+       76 CAPTURE                          VAL R15
+       77 CAPTURE                          VAL R16
+       78 CAPTURE                          REF R11
+       79 CAPTURE                          REF R10
+       80 CAPTURE                          UPVAL U4
+       81 NEWCLOSURE                       R33 P12
+       82 CAPTURE                          REF R18
+       83 CAPTURE                          REF R12
+       84 CAPTURE                          VAL R15
        85 CAPTURE                          VAL R16
-       86 CAPTURE                          VAL R17
-       87 CAPTURE                          REF R12
-       88 CAPTURE                          REF R11
-       89 CAPTURE                          UPVAL U6
-       90 NEWCLOSURE                       R34 P12
-       91 CAPTURE                          REF R19
-       92 CAPTURE                          REF R13
-       93 CAPTURE                          VAL R16
-       94 CAPTURE                          VAL R17
-       95 CAPTURE                          REF R12
-       96 CAPTURE                          REF R11
-       97 CAPTURE                          UPVAL U6
-       98 CAPTURE                          UPVAL U10
-       99 CAPTURE                          VAL R1
-      100 CAPTURE                          VAL R25
-      101 CAPTURE                          UPVAL U8
-      102 CAPTURE                          UPVAL U9
-      103 CAPTURE                          UPVAL U1
-      104 CAPTURE                          VAL R9
-      105 CAPTURE                          REF R18
-      106 NEWCLOSURE                       R35 P13
-      107 CAPTURE                          REF R13
-      108 CAPTURE                          REF R19
-      109 CAPTURE                          UPVAL U7
-      110 CAPTURE                          VAL R1
-      111 CAPTURE                          REF R14
-      112 CAPTURE                          VAL R34
-      113 NEWCLOSURE                       R36 P14
+       86 CAPTURE                          REF R11
+       87 CAPTURE                          REF R10
+       88 CAPTURE                          UPVAL U4
+       89 CAPTURE                          UPVAL U8
+       90 CAPTURE                          VAL R1
+       91 CAPTURE                          VAL R24
+       92 CAPTURE                          UPVAL U6
+       93 CAPTURE                          UPVAL U7
+       94 CAPTURE                          UPVAL U1
+       95 CAPTURE                          REF R17
+       96 NEWCLOSURE                       R34 P13
+       97 CAPTURE                          REF R12
+       98 CAPTURE                          REF R18
+       99 CAPTURE                          UPVAL U5
+      100 CAPTURE                          VAL R1
+      101 CAPTURE                          REF R13
+      102 CAPTURE                          VAL R33
+      103 NEWCLOSURE                       R35 P14
+      104 CAPTURE                          VAL R0
+      105 CAPTURE                          UPVAL U3
+      106 NEWCLOSURE                       R36 P15
+      107 CAPTURE                          UPVAL U4
+      108 CAPTURE                          REF R12
+      109 CAPTURE                          REF R18
+      110 CAPTURE                          UPVAL U5
+      111 CAPTURE                          VAL R1
+      112 CAPTURE                          REF R13
+      113 CAPTURE                          VAL R33
       114 CAPTURE                          VAL R0
-      115 CAPTURE                          UPVAL U5
-      116 NEWCLOSURE                       R37 P15
-      117 CAPTURE                          UPVAL U6
-      118 CAPTURE                          REF R13
-      119 CAPTURE                          REF R19
-      120 CAPTURE                          UPVAL U7
-      121 CAPTURE                          VAL R1
-      122 CAPTURE                          REF R14
-      123 CAPTURE                          VAL R34
-      124 CAPTURE                          VAL R0
-      125 CAPTURE                          UPVAL U5
-      126 NEWCLOSURE                       R38 P16
-      127 CAPTURE                          REF R13
-      128 CAPTURE                          UPVAL U1
-      129 CAPTURE                          VAL R7
-      130 CAPTURE                          UPVAL U6
-      131 CAPTURE                          REF R14
-      132 CAPTURE                          REF R11
-      133 CAPTURE                          VAL R9
-      134 CAPTURE                          REF R15
-      135 CAPTURE                          VAL R34
-      136 CAPTURE                          VAL R0
-      137 CAPTURE                          UPVAL U5
-      138 NEWCLOSURE                       R39 P17
-      139 CAPTURE                          REF R13
-      140 CAPTURE                          VAL R6
-      141 CAPTURE                          UPVAL U6
-      142 CAPTURE                          VAL R38
-      143 NEWCLOSURE                       R40 P18
-      144 CAPTURE                          VAL R3
-      145 CAPTURE                          VAL R6
-      146 CAPTURE                          VAL R39
-      147 NEWCLOSURE                       R41 P19
-      148 CAPTURE                          REF R20
-      149 CAPTURE                          VAL R21
-      150 NEWCLOSURE                       R42 P20
-      151 CAPTURE                          REF R20
+      115 CAPTURE                          UPVAL U3
+      116 NEWCLOSURE                       R37 P16
+      117 CAPTURE                          REF R12
+      118 CAPTURE                          UPVAL U1
+      119 CAPTURE                          VAL R7
+      120 CAPTURE                          UPVAL U4
+      121 CAPTURE                          REF R13
+      122 CAPTURE                          REF R10
+      123 CAPTURE                          REF R14
+      124 CAPTURE                          VAL R33
+      125 CAPTURE                          VAL R0
+      126 CAPTURE                          UPVAL U3
+      127 NEWCLOSURE                       R38 P17
+      128 CAPTURE                          REF R12
+      129 CAPTURE                          VAL R6
+      130 CAPTURE                          UPVAL U4
+      131 CAPTURE                          VAL R37
+      132 NEWCLOSURE                       R39 P18
+      133 CAPTURE                          VAL R3
+      134 CAPTURE                          VAL R6
+      135 CAPTURE                          VAL R38
+      136 NEWCLOSURE                       R40 P19
+      137 CAPTURE                          REF R19
+      138 CAPTURE                          VAL R20
+      139 NEWCLOSURE                       R41 P20
+      140 CAPTURE                          REF R19
+      141 CAPTURE                          VAL R20
+      142 NEWCLOSURE                       R42 P21
+      143 CAPTURE                          VAL R39
+      144 CAPTURE                          UPVAL U1
+      145 CAPTURE                          VAL R7
+      146 CAPTURE                          REF R12
+      147 CAPTURE                          UPVAL U4
+      148 CAPTURE                          VAL R6
+      149 CAPTURE                          REF R19
+      150 CAPTURE                          VAL R20
+      151 CAPTURE                          VAL R8
       152 CAPTURE                          VAL R21
-      153 NEWCLOSURE                       R43 P21
-      154 CAPTURE                          VAL R40
-      155 CAPTURE                          UPVAL U1
-      156 CAPTURE                          VAL R7
-      157 CAPTURE                          REF R13
-      158 CAPTURE                          UPVAL U6
-      159 CAPTURE                          VAL R6
-      160 CAPTURE                          REF R20
-      161 CAPTURE                          VAL R21
-      162 CAPTURE                          VAL R8
-      163 CAPTURE                          VAL R22
-      164 CAPTURE                          VAL R0
-      165 CAPTURE                          UPVAL U5
-      166 CAPTURE                          VAL R37
-      167 NEWCLOSURE                       R44 P22
-      168 CAPTURE                          VAL R0
-      169 CAPTURE                          UPVAL U5
-      170 NEWCLOSURE                       R45 P23
-      171 CAPTURE                          UPVAL U11
-      172 CAPTURE                          VAL R6
-      173 CAPTURE                          VAL R0
-      174 CAPTURE                          UPVAL U5
-      175 CAPTURE                          REF R11
-      176 CAPTURE                          REF R13
-      177 CAPTURE                          UPVAL U12
-      178 CAPTURE                          VAL R9
-      179 CAPTURE                          VAL R17
-      180 CAPTURE                          UPVAL U4
-      181 CAPTURE                          VAL R16
-      182 CAPTURE                          REF R12
-      183 CAPTURE                          UPVAL U10
-      184 CAPTURE                          VAL R39
-      185 CAPTURE                          VAL R43
-      186 CAPTURE                          UPVAL U1
-      187 GETUPVAL                         R46 7
-      188 GETTABLEKS                       R46 R46 K9 ["View"]
-      190 GETTABLEKS                       R46 R46 K10 ["subscribe"]
-      192 MOVE                             R47 R1
-      193 NEWCLOSURE                       R48 P24
-      194 CAPTURE                          VAL R2
-      195 CAPTURE                          VAL R9
-      196 CAPTURE                          UPVAL U7
-      197 CAPTURE                          REF R15
-      198 CAPTURE                          REF R14
-      199 CAPTURE                          REF R19
-      200 CAPTURE                          VAL R16
-      201 CAPTURE                          VAL R17
-      202 CAPTURE                          REF R12
-      203 CAPTURE                          REF R11
-      204 CAPTURE                          UPVAL U6
-      205 CAPTURE                          REF R18
-      206 CAPTURE                          VAL R34
-      207 CAPTURE                          VAL R24
-      208 CAPTURE                          UPVAL U10
-      209 CALL                             R46 2 1
-      210 LOADNIL                          R47
-      211 JUMPIFNOT                        R9 ; [+16]
-      212 GETUPVAL                         R50 5
-      213 GETTABLEKS                       R50 R50 K11 ["SceneGenSetBoundsAxis"]
-      215 NEWCLOSURE                       R51 P25
-      216 CAPTURE                          REF R11
-      217 CAPTURE                          REF R15
-      218 CAPTURE                          VAL R2
-      219 CAPTURE                          UPVAL U7
-      220 CAPTURE                          VAL R10
-      221 CAPTURE                          VAL R17
-      222 CAPTURE                          VAL R24
-      223 CAPTURE                          UPVAL U1
-      224 NAMECALL                         R48 R0 K12 ["OnHostEvent"]
-      226 CALL                             R48 3 2
-      227 MOVE                             R47 R49
-      228 GETUPVAL                         R50 5
-      229 GETTABLEKS                       R50 R50 K13 ["SceneGenGenerate"]
-      231 NEWCLOSURE                       R51 P26
-      232 CAPTURE                          VAL R45
-      233 NAMECALL                         R48 R0 K12 ["OnHostEvent"]
-      235 CALL                             R48 3 2
-      236 GETUPVAL                         R52 5
-      237 GETTABLEKS                       R52 R52 K14 ["SceneGenCancel"]
-      239 NEWCLOSURE                       R53 P27
-      240 CAPTURE                          VAL R38
-      241 NAMECALL                         R50 R0 K12 ["OnHostEvent"]
-      243 CALL                             R50 3 2
-      244 NEWCLOSURE                       R52 P28
-      245 CAPTURE                          VAL R46
-      246 CAPTURE                          REF R47
-      247 CAPTURE                          VAL R49
-      248 CAPTURE                          VAL R51
-      249 CAPTURE                          REF R13
-      250 CAPTURE                          UPVAL U1
-      251 CAPTURE                          VAL R7
-      252 CAPTURE                          UPVAL U6
-      253 CAPTURE                          VAL R0
-      254 CAPTURE                          UPVAL U5
-      255 CAPTURE                          VAL R16
-      256 CAPTURE                          VAL R17
-      257 CAPTURE                          REF R12
-      258 CAPTURE                          REF R11
-      259 CAPTURE                          VAL R21
-      260 DUPTABLE                         R53 K16 [{"destroy"}]
-      261 SETTABLEKS                       R52 R53 K15 ["destroy"]
-      263 CLOSEUPVALS                      R11
-      264 RETURN                           R53 1
+      153 CAPTURE                          VAL R0
+      154 CAPTURE                          UPVAL U3
+      155 CAPTURE                          VAL R36
+      156 NEWCLOSURE                       R43 P22
+      157 CAPTURE                          VAL R0
+      158 CAPTURE                          UPVAL U3
+      159 NEWCLOSURE                       R44 P23
+      160 CAPTURE                          UPVAL U9
+      161 CAPTURE                          VAL R6
+      162 CAPTURE                          VAL R0
+      163 CAPTURE                          UPVAL U3
+      164 CAPTURE                          REF R10
+      165 CAPTURE                          REF R12
+      166 CAPTURE                          UPVAL U10
+      167 CAPTURE                          VAL R16
+      168 CAPTURE                          VAL R15
+      169 CAPTURE                          REF R11
+      170 CAPTURE                          UPVAL U8
+      171 CAPTURE                          VAL R38
+      172 CAPTURE                          VAL R42
+      173 CAPTURE                          UPVAL U1
+      174 GETUPVAL                         R45 5
+      175 GETTABLEKS                       R45 R45 K8 ["View"]
+      177 GETTABLEKS                       R45 R45 K9 ["subscribe"]
+      179 MOVE                             R46 R1
+      180 NEWCLOSURE                       R47 P24
+      181 CAPTURE                          VAL R2
+      182 CAPTURE                          UPVAL U5
+      183 CAPTURE                          REF R14
+      184 CAPTURE                          REF R13
+      185 CAPTURE                          REF R18
+      186 CAPTURE                          VAL R15
+      187 CAPTURE                          VAL R16
+      188 CAPTURE                          REF R11
+      189 CAPTURE                          REF R10
+      190 CAPTURE                          UPVAL U4
+      191 CAPTURE                          REF R17
+      192 CAPTURE                          VAL R33
+      193 CAPTURE                          VAL R23
+      194 CAPTURE                          UPVAL U8
+      195 CALL                             R45 2 1
+      196 GETUPVAL                         R48 3
+      197 GETTABLEKS                       R48 R48 K10 ["SceneGenSetBoundsAxis"]
+      199 NEWCLOSURE                       R49 P25
+      200 CAPTURE                          REF R10
+      201 CAPTURE                          REF R14
+      202 CAPTURE                          VAL R2
+      203 CAPTURE                          UPVAL U5
+      204 CAPTURE                          VAL R9
+      205 CAPTURE                          VAL R16
+      206 CAPTURE                          VAL R23
+      207 CAPTURE                          UPVAL U1
+      208 NAMECALL                         R46 R0 K11 ["OnHostEvent"]
+      210 CALL                             R46 3 2
+      211 GETUPVAL                         R50 3
+      212 GETTABLEKS                       R50 R50 K12 ["SceneGenGenerate"]
+      214 NEWCLOSURE                       R51 P26
+      215 CAPTURE                          VAL R44
+      216 NAMECALL                         R48 R0 K11 ["OnHostEvent"]
+      218 CALL                             R48 3 2
+      219 GETUPVAL                         R52 3
+      220 GETTABLEKS                       R52 R52 K13 ["SceneGenCancel"]
+      222 NEWCLOSURE                       R53 P27
+      223 CAPTURE                          VAL R37
+      224 NAMECALL                         R50 R0 K11 ["OnHostEvent"]
+      226 CALL                             R50 3 2
+      227 NEWCLOSURE                       R52 P28
+      228 CAPTURE                          VAL R45
+      229 CAPTURE                          VAL R47
+      230 CAPTURE                          VAL R49
+      231 CAPTURE                          VAL R51
+      232 CAPTURE                          REF R12
+      233 CAPTURE                          UPVAL U1
+      234 CAPTURE                          VAL R7
+      235 CAPTURE                          UPVAL U4
+      236 CAPTURE                          VAL R0
+      237 CAPTURE                          UPVAL U3
+      238 CAPTURE                          VAL R15
+      239 CAPTURE                          VAL R16
+      240 CAPTURE                          REF R11
+      241 CAPTURE                          REF R10
+      242 CAPTURE                          VAL R20
+      243 DUPTABLE                         R53 K15 [{"destroy"}]
+      244 SETTABLEKS                       R52 R53 K14 ["destroy"]
+      246 CLOSEUPVALS                      R10
+      247 RETURN                           R53 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -2143,46 +2045,34 @@ MAIN:
        71 GETTABLEKS                       R10 R10 K22 ["Services"]
        73 GETTABLEKS                       R10 R10 K23 ["createRecordingService"]
        75 CALL                             R9 1 1
-       76 GETIMPORT                        R10 K10 [require]
-       78 GETTABLEKS                       R11 R2 K24 ["Bin"]
-       80 GETTABLEKS                       R11 R11 K25 ["Common"]
-       82 GETTABLEKS                       R11 R11 K26 ["defineLuaFlags"]
-       84 CALL                             R10 1 1
-       85 GETIMPORT                        R11 K10 [require]
-       87 GETTABLEKS                       R12 R2 K16 ["Src"]
-       89 GETTABLEKS                       R12 R12 K19 ["Util"]
-       91 GETTABLEKS                       R12 R12 K27 ["getLocalizedTextOrDefault"]
-       93 CALL                             R11 1 1
-       94 GETTABLEKS                       R12 R2 K16 ["Src"]
-       96 GETTABLEKS                       R12 R12 K28 ["Resources"]
-       98 GETTABLEKS                       R12 R12 K29 ["Localization"]
-      100 GETTABLEKS                       R12 R12 K30 ["LocalizedStrings"]
-      102 GETTABLEKS                       R13 R2 K16 ["Src"]
-      104 GETTABLEKS                       R13 R13 K28 ["Resources"]
-      106 GETTABLEKS                       R13 R13 K29 ["Localization"]
-      108 GETTABLEKS                       R13 R13 K31 ["SourceStrings"]
-      110 GETTABLEKS                       R14 R4 K32 ["Constants"]
-      112 GETTABLEKS                       R14 R14 K33 ["DEFAULT_SCENE_SIZE"]
-      114 GETTABLEKS                       R15 R8 K34 ["MAX_RUNS"]
-      116 DUPCLOSURE                       R16 K35 [PROTO_1]
-      117 CAPTURE                          VAL R6
-      118 CAPTURE                          VAL R13
-      119 CAPTURE                          VAL R12
-      120 DUPCLOSURE                       R17 K36 [PROTO_2]
-      121 CAPTURE                          VAL R4
-      122 DUPCLOSURE                       R18 K37 [PROTO_3]
-      123 DUPCLOSURE                       R19 K38 [PROTO_45]
-      124 CAPTURE                          VAL R16
-      125 CAPTURE                          VAL R4
-      126 CAPTURE                          VAL R9
-      127 CAPTURE                          VAL R10
-      128 CAPTURE                          VAL R11
-      129 CAPTURE                          VAL R7
-      130 CAPTURE                          VAL R5
-      131 CAPTURE                          VAL R8
-      132 CAPTURE                          VAL R1
-      133 CAPTURE                          VAL R14
-      134 CAPTURE                          VAL R0
-      135 CAPTURE                          VAL R18
-      136 CAPTURE                          VAL R15
-      137 RETURN                           R19 1
+       76 GETTABLEKS                       R10 R2 K16 ["Src"]
+       78 GETTABLEKS                       R10 R10 K24 ["Resources"]
+       80 GETTABLEKS                       R10 R10 K25 ["Localization"]
+       82 GETTABLEKS                       R10 R10 K26 ["LocalizedStrings"]
+       84 GETTABLEKS                       R11 R2 K16 ["Src"]
+       86 GETTABLEKS                       R11 R11 K24 ["Resources"]
+       88 GETTABLEKS                       R11 R11 K25 ["Localization"]
+       90 GETTABLEKS                       R11 R11 K27 ["SourceStrings"]
+       92 GETTABLEKS                       R12 R4 K28 ["Constants"]
+       94 GETTABLEKS                       R12 R12 K29 ["DEFAULT_SCENE_SIZE"]
+       96 GETTABLEKS                       R13 R8 K30 ["MAX_RUNS"]
+       98 DUPCLOSURE                       R14 K31 [PROTO_1]
+       99 CAPTURE                          VAL R6
+      100 CAPTURE                          VAL R11
+      101 CAPTURE                          VAL R10
+      102 DUPCLOSURE                       R15 K32 [PROTO_2]
+      103 CAPTURE                          VAL R4
+      104 DUPCLOSURE                       R16 K33 [PROTO_3]
+      105 DUPCLOSURE                       R17 K34 [PROTO_45]
+      106 CAPTURE                          VAL R14
+      107 CAPTURE                          VAL R4
+      108 CAPTURE                          VAL R9
+      109 CAPTURE                          VAL R7
+      110 CAPTURE                          VAL R5
+      111 CAPTURE                          VAL R8
+      112 CAPTURE                          VAL R1
+      113 CAPTURE                          VAL R12
+      114 CAPTURE                          VAL R0
+      115 CAPTURE                          VAL R16
+      116 CAPTURE                          VAL R13
+      117 RETURN                           R17 1

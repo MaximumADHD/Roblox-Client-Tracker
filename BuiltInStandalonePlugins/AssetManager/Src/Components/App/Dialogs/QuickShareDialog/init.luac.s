@@ -313,11 +313,11 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["React"]
+       18 GETTABLEKS                       R3 R3 K8 ["Dash"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Dash"]
+       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
        27 CALL                             R3 1 1
        28 GETIMPORT                        R4 K5 [require]
        30 GETTABLEKS                       R5 R0 K6 ["Packages"]
@@ -325,48 +325,48 @@ MAIN:
        34 CALL                             R4 1 1
        35 GETIMPORT                        R5 K5 [require]
        37 GETTABLEKS                       R6 R0 K6 ["Packages"]
-       39 GETTABLEKS                       R6 R6 K11 ["Foundation"]
+       39 GETTABLEKS                       R6 R6 K11 ["React"]
        41 CALL                             R5 1 1
        42 GETTABLEKS                       R6 R4 K12 ["ContextServices"]
        44 GETTABLEKS                       R7 R6 K13 ["Localization"]
        46 GETIMPORT                        R8 K5 [require]
        48 GETTABLEKS                       R9 R0 K14 ["Src"]
-       50 GETTABLEKS                       R9 R9 K15 ["Types"]
-       52 CALL                             R8 1 1
-       53 GETIMPORT                        R9 K5 [require]
-       55 GETTABLEKS                       R10 R0 K14 ["Src"]
-       57 GETTABLEKS                       R10 R10 K16 ["Networking"]
-       59 CALL                             R9 1 1
-       60 GETIMPORT                        R10 K5 [require]
-       62 GETTABLEKS                       R11 R0 K14 ["Src"]
-       64 GETTABLEKS                       R11 R11 K17 ["Controllers"]
-       66 GETTABLEKS                       R11 R11 K18 ["PluginController"]
-       68 CALL                             R10 1 1
-       69 GETIMPORT                        R11 K5 [require]
-       71 GETTABLEKS                       R12 R0 K14 ["Src"]
-       73 GETTABLEKS                       R12 R12 K17 ["Controllers"]
-       75 GETTABLEKS                       R12 R12 K19 ["ItemsController"]
-       77 CALL                             R11 1 1
-       78 GETIMPORT                        R12 K5 [require]
-       80 GETIMPORT                        R13 K1 [script]
-       82 GETTABLEKS                       R13 R13 K20 ["ShareView"]
-       84 CALL                             R12 1 1
-       85 GETIMPORT                        R13 K5 [require]
-       87 GETTABLEKS                       R14 R0 K14 ["Src"]
-       89 GETTABLEKS                       R14 R14 K21 ["Components"]
-       91 GETTABLEKS                       R14 R14 K22 ["App"]
-       93 GETTABLEKS                       R14 R14 K23 ["Dialogs"]
-       95 GETTABLEKS                       R14 R14 K24 ["AssetErrorDialog"]
-       97 CALL                             R13 1 1
-       98 GETIMPORT                        R14 K5 [require]
-      100 GETTABLEKS                       R15 R0 K14 ["Src"]
-      102 GETTABLEKS                       R15 R15 K25 ["Util"]
-      104 GETTABLEKS                       R15 R15 K26 ["checkPermissionsAsync"]
+       50 GETTABLEKS                       R9 R9 K15 ["Components"]
+       52 GETTABLEKS                       R9 R9 K16 ["App"]
+       54 GETTABLEKS                       R9 R9 K17 ["Dialogs"]
+       56 GETTABLEKS                       R9 R9 K18 ["AssetErrorDialog"]
+       58 CALL                             R8 1 1
+       59 GETIMPORT                        R9 K5 [require]
+       61 GETTABLEKS                       R10 R0 K14 ["Src"]
+       63 GETTABLEKS                       R10 R10 K19 ["Controllers"]
+       65 GETTABLEKS                       R10 R10 K20 ["ItemsController"]
+       67 CALL                             R9 1 1
+       68 GETIMPORT                        R10 K5 [require]
+       70 GETTABLEKS                       R11 R0 K14 ["Src"]
+       72 GETTABLEKS                       R11 R11 K21 ["Networking"]
+       74 CALL                             R10 1 1
+       75 GETIMPORT                        R11 K5 [require]
+       77 GETTABLEKS                       R12 R0 K14 ["Src"]
+       79 GETTABLEKS                       R12 R12 K22 ["Util"]
+       81 GETTABLEKS                       R12 R12 K23 ["Notifications"]
+       83 CALL                             R11 1 1
+       84 GETIMPORT                        R12 K5 [require]
+       86 GETTABLEKS                       R13 R0 K14 ["Src"]
+       88 GETTABLEKS                       R13 R13 K19 ["Controllers"]
+       90 GETTABLEKS                       R13 R13 K24 ["PluginController"]
+       92 CALL                             R12 1 1
+       93 GETIMPORT                        R13 K5 [require]
+       95 GETIMPORT                        R14 K1 [script]
+       97 GETTABLEKS                       R14 R14 K25 ["ShareView"]
+       99 CALL                             R13 1 1
+      100 GETIMPORT                        R14 K5 [require]
+      102 GETTABLEKS                       R15 R0 K14 ["Src"]
+      104 GETTABLEKS                       R15 R15 K26 ["Types"]
       106 CALL                             R14 1 1
       107 GETIMPORT                        R15 K5 [require]
       109 GETTABLEKS                       R16 R0 K14 ["Src"]
-      111 GETTABLEKS                       R16 R16 K25 ["Util"]
-      113 GETTABLEKS                       R16 R16 K27 ["Notifications"]
+      111 GETTABLEKS                       R16 R16 K22 ["Util"]
+      113 GETTABLEKS                       R16 R16 K27 ["checkPermissionsAsync"]
       115 CALL                             R15 1 1
       116 GETIMPORT                        R16 K5 [require]
       118 GETTABLEKS                       R17 R0 K14 ["Src"]
@@ -375,18 +375,18 @@ MAIN:
       124 CALL                             R16 1 1
       125 DUPTABLE                         R17 K36 [{["Main"] = 1, ["Errors"] = 2, ["ErrorsGranting"] = 3}]
       126 DUPCLOSURE                       R18 K37 [PROTO_8]
-      127 CAPTURE                          VAL R10
+      127 CAPTURE                          VAL R12
       128 CAPTURE                          VAL R7
-      129 CAPTURE                          VAL R9
-      130 CAPTURE                          VAL R2
-      131 CAPTURE                          VAL R11
-      132 CAPTURE                          VAL R8
-      133 CAPTURE                          VAL R14
+      129 CAPTURE                          VAL R10
+      130 CAPTURE                          VAL R5
+      131 CAPTURE                          VAL R9
+      132 CAPTURE                          VAL R14
+      133 CAPTURE                          VAL R15
       134 CAPTURE                          VAL R1
-      135 CAPTURE                          VAL R3
+      135 CAPTURE                          VAL R2
       136 CAPTURE                          VAL R16
-      137 CAPTURE                          VAL R15
-      138 CAPTURE                          VAL R5
-      139 CAPTURE                          VAL R12
-      140 CAPTURE                          VAL R13
+      137 CAPTURE                          VAL R11
+      138 CAPTURE                          VAL R3
+      139 CAPTURE                          VAL R13
+      140 CAPTURE                          VAL R8
       141 RETURN                           R18 1

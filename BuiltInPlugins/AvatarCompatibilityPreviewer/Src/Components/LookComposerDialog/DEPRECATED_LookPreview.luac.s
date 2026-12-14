@@ -13,70 +13,65 @@ PROTO_0:
        15 RETURN                           R1 -1
 
 PROTO_1:
-        0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+2]
-        3 LOADNIL                          R1
-        4 RETURN                           R1 1
-        5 GETTABLEKS                       R1 R0 K0 ["dialogLookType"]
-        7 JUMPIF                           R1 ; [+5]
-        8 GETUPVAL                         R2 1
-        9 GETTABLEKS                       R3 R0 K1 ["LayoutOrder"]
-       11 CALL                             R2 1 -1
-       12 RETURN                           R2 -1
-       13 JUMPIFEQKS                       R1 K2 ["MakeupLook"] ; [+2]
-       15 LOADB                            R2 0 +1
-       16 LOADB                            R2 1
-       17 JUMPIFEQKS                       R1 K3 ["AvatarLook"] ; [+2]
-       19 LOADB                            R3 0 +1
-       20 LOADB                            R3 1
-       21 JUMPIFNOT                        R2 ; [+19]
-       22 GETUPVAL                         R4 2
-       23 GETTABLEKS                       R4 R4 K4 ["createElement"]
-       25 GETUPVAL                         R5 3
-       26 DUPTABLE                         R6 K7 [{"LayoutOrder", "worldModel", "skinColor"}]
-       27 GETTABLEKS                       R7 R0 K1 ["LayoutOrder"]
-       29 SETTABLEKS                       R7 R6 K1 ["LayoutOrder"]
-       31 GETTABLEKS                       R7 R0 K8 ["makeupWorldModel"]
-       33 SETTABLEKS                       R7 R6 K5 ["worldModel"]
-       35 GETTABLEKS                       R7 R0 K9 ["makeupSkinColor"]
-       37 SETTABLEKS                       R7 R6 K6 ["skinColor"]
-       39 CALL                             R4 2 -1
-       40 RETURN                           R4 -1
-       41 JUMPIFNOT                        R3 ; [+46]
-       42 LOADNIL                          R4
-       43 GETTABLEKS                       R5 R0 K10 ["itemsList"]
-       45 JUMPIFNOT                        R5 ; [+18]
-       46 GETTABLEKS                       R5 R0 K10 ["itemsList"]
-       48 LOADNIL                          R6
-       49 LOADNIL                          R7
-       50 FORGPREP                         R5
-       51 GETTABLEKS                       R10 R9 K11 ["itemRowType"]
-       53 JUMPIFNOTEQKS                    R10 K12 ["BodyColor"] ; [+8]
-       55 GETTABLEKS                       R10 R9 K13 ["rowState"]
-       57 JUMPIFNOTEQKS                    R10 K14 ["Selected"] ; [+4]
-       59 GETTABLEKS                       R4 R9 K15 ["color"]
-       61 JUMP                             ; [+2]
-       62 FORGLOOP                         R5 2 ; [-12]
-       64 JUMPIF                           R4 ; [+2]
-       65 GETTABLEKS                       R4 R0 K9 ["makeupSkinColor"]
-       67 GETUPVAL                         R5 2
-       68 GETTABLEKS                       R5 R5 K4 ["createElement"]
-       70 GETUPVAL                         R6 4
-       71 DUPTABLE                         R7 K19 [{"bodyColor", "bodyProportions", "LayoutOrder", "dummy"}]
-       72 SETTABLEKS                       R4 R7 K16 ["bodyColor"]
-       74 GETTABLEKS                       R8 R0 K17 ["bodyProportions"]
-       76 SETTABLEKS                       R8 R7 K17 ["bodyProportions"]
-       78 GETTABLEKS                       R8 R0 K1 ["LayoutOrder"]
-       80 SETTABLEKS                       R8 R7 K1 ["LayoutOrder"]
-       82 GETTABLEKS                       R8 R0 K18 ["dummy"]
-       84 SETTABLEKS                       R8 R7 K18 ["dummy"]
-       86 CALL                             R5 2 -1
-       87 RETURN                           R5 -1
-       88 GETUPVAL                         R4 1
-       89 GETTABLEKS                       R5 R0 K1 ["LayoutOrder"]
-       91 CALL                             R4 1 -1
-       92 RETURN                           R4 -1
+        0 GETTABLEKS                       R1 R0 K0 ["dialogLookType"]
+        2 JUMPIF                           R1 ; [+5]
+        3 GETUPVAL                         R2 0
+        4 GETTABLEKS                       R3 R0 K1 ["LayoutOrder"]
+        6 CALL                             R2 1 -1
+        7 RETURN                           R2 -1
+        8 JUMPIFEQKS                       R1 K2 ["MakeupLook"] ; [+2]
+       10 LOADB                            R2 0 +1
+       11 LOADB                            R2 1
+       12 JUMPIFEQKS                       R1 K3 ["AvatarLook"] ; [+2]
+       14 LOADB                            R3 0 +1
+       15 LOADB                            R3 1
+       16 JUMPIFNOT                        R2 ; [+19]
+       17 GETUPVAL                         R4 1
+       18 GETTABLEKS                       R4 R4 K4 ["createElement"]
+       20 GETUPVAL                         R5 2
+       21 DUPTABLE                         R6 K7 [{"LayoutOrder", "worldModel", "skinColor"}]
+       22 GETTABLEKS                       R7 R0 K1 ["LayoutOrder"]
+       24 SETTABLEKS                       R7 R6 K1 ["LayoutOrder"]
+       26 GETTABLEKS                       R7 R0 K8 ["makeupWorldModel"]
+       28 SETTABLEKS                       R7 R6 K5 ["worldModel"]
+       30 GETTABLEKS                       R7 R0 K9 ["makeupSkinColor"]
+       32 SETTABLEKS                       R7 R6 K6 ["skinColor"]
+       34 CALL                             R4 2 -1
+       35 RETURN                           R4 -1
+       36 JUMPIFNOT                        R3 ; [+46]
+       37 LOADNIL                          R4
+       38 GETTABLEKS                       R5 R0 K10 ["itemsList"]
+       40 JUMPIFNOT                        R5 ; [+18]
+       41 GETTABLEKS                       R5 R0 K10 ["itemsList"]
+       43 LOADNIL                          R6
+       44 LOADNIL                          R7
+       45 FORGPREP                         R5
+       46 GETTABLEKS                       R10 R9 K11 ["itemRowType"]
+       48 JUMPIFNOTEQKS                    R10 K12 ["BodyColor"] ; [+8]
+       50 GETTABLEKS                       R10 R9 K13 ["rowState"]
+       52 JUMPIFNOTEQKS                    R10 K14 ["Selected"] ; [+4]
+       54 GETTABLEKS                       R4 R9 K15 ["color"]
+       56 JUMP                             ; [+2]
+       57 FORGLOOP                         R5 2 ; [-12]
+       59 JUMPIF                           R4 ; [+2]
+       60 GETTABLEKS                       R4 R0 K9 ["makeupSkinColor"]
+       62 GETUPVAL                         R5 1
+       63 GETTABLEKS                       R5 R5 K4 ["createElement"]
+       65 GETUPVAL                         R6 3
+       66 DUPTABLE                         R7 K19 [{"bodyColor", "bodyProportions", "LayoutOrder", "dummy"}]
+       67 SETTABLEKS                       R4 R7 K16 ["bodyColor"]
+       69 GETTABLEKS                       R8 R0 K17 ["bodyProportions"]
+       71 SETTABLEKS                       R8 R7 K17 ["bodyProportions"]
+       73 GETTABLEKS                       R8 R0 K1 ["LayoutOrder"]
+       75 SETTABLEKS                       R8 R7 K1 ["LayoutOrder"]
+       77 GETTABLEKS                       R8 R0 K18 ["dummy"]
+       79 SETTABLEKS                       R8 R7 K18 ["dummy"]
+       81 CALL                             R5 2 -1
+       82 RETURN                           R5 -1
+       83 GETUPVAL                         R4 0
+       84 GETTABLEKS                       R5 R0 K1 ["LayoutOrder"]
+       86 CALL                             R4 1 -1
+       87 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -99,28 +94,22 @@ MAIN:
        29 CALL                             R4 1 1
        30 GETIMPORT                        R5 K5 [require]
        32 GETTABLEKS                       R6 R0 K10 ["Src"]
-       34 GETTABLEKS                       R6 R6 K12 ["Flags"]
-       36 GETTABLEKS                       R6 R6 K13 ["getFFlagAvatarPreviewerLookComposer"]
-       38 CALL                             R5 1 1
-       39 GETIMPORT                        R6 K5 [require]
-       41 GETTABLEKS                       R7 R0 K10 ["Src"]
-       43 GETTABLEKS                       R7 R7 K14 ["Components"]
-       45 GETTABLEKS                       R7 R7 K15 ["LookComposerDialog"]
-       47 GETTABLEKS                       R7 R7 K16 ["DEPRECATED_MakeupLookPreview"]
-       49 CALL                             R6 1 1
-       50 GETIMPORT                        R7 K5 [require]
-       52 GETTABLEKS                       R8 R0 K10 ["Src"]
-       54 GETTABLEKS                       R8 R8 K14 ["Components"]
-       56 GETTABLEKS                       R8 R8 K15 ["LookComposerDialog"]
-       58 GETTABLEKS                       R8 R8 K17 ["DEPRECATED_AvatarLookPreview"]
-       60 CALL                             R7 1 1
-       61 DUPCLOSURE                       R8 K18 [PROTO_0]
-       62 CAPTURE                          VAL R1
-       63 CAPTURE                          VAL R3
-       64 DUPCLOSURE                       R9 K19 [PROTO_1]
-       65 CAPTURE                          VAL R5
-       66 CAPTURE                          VAL R8
-       67 CAPTURE                          VAL R1
-       68 CAPTURE                          VAL R6
-       69 CAPTURE                          VAL R7
-       70 RETURN                           R9 1
+       34 GETTABLEKS                       R6 R6 K12 ["Components"]
+       36 GETTABLEKS                       R6 R6 K13 ["LookComposerDialog"]
+       38 GETTABLEKS                       R6 R6 K14 ["DEPRECATED_MakeupLookPreview"]
+       40 CALL                             R5 1 1
+       41 GETIMPORT                        R6 K5 [require]
+       43 GETTABLEKS                       R7 R0 K10 ["Src"]
+       45 GETTABLEKS                       R7 R7 K12 ["Components"]
+       47 GETTABLEKS                       R7 R7 K13 ["LookComposerDialog"]
+       49 GETTABLEKS                       R7 R7 K15 ["DEPRECATED_AvatarLookPreview"]
+       51 CALL                             R6 1 1
+       52 DUPCLOSURE                       R7 K16 [PROTO_0]
+       53 CAPTURE                          VAL R1
+       54 CAPTURE                          VAL R3
+       55 DUPCLOSURE                       R8 K17 [PROTO_1]
+       56 CAPTURE                          VAL R7
+       57 CAPTURE                          VAL R1
+       58 CAPTURE                          VAL R5
+       59 CAPTURE                          VAL R6
+       60 RETURN                           R8 1

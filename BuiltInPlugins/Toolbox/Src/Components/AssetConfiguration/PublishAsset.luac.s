@@ -1983,294 +1983,298 @@ MAIN:
       114 GETTABLEKS                       R17 R17 K30 ["ContextServices"]
       116 GETTABLEKS                       R18 R17 K31 ["withContext"]
       118 GETTABLEKS                       R19 R6 K32 ["UI"]
-      120 GETTABLEKS                       R20 R19 K33 ["MultiImagePickerWrapper"]
-      122 GETTABLEKS                       R21 R19 K34 ["TextLabel"]
-      124 GETTABLEKS                       R22 R19 K35 ["TitledFrame"]
-      126 GETTABLEKS                       R23 R19 K36 ["BulletList"]
-      128 GETTABLEKS                       R24 R19 K37 ["LinkText"]
-      130 GETTABLEKS                       R25 R19 K38 ["Pane"]
-      132 GETIMPORT                        R26 K12 [require]
-      134 GETTABLEKS                       R27 R2 K8 ["Src"]
-      136 GETTABLEKS                       R27 R27 K39 ["Components"]
-      138 GETTABLEKS                       R27 R27 K40 ["StyledScrollingFrame"]
-      140 CALL                             R26 1 1
-      141 GETIMPORT                        R27 K12 [require]
-      143 GETTABLEKS                       R28 R4 K41 ["Dash"]
-      145 CALL                             R27 1 1
-      146 GETTABLEKS                       R28 R27 K42 ["map"]
-      148 GETIMPORT                        R29 K12 [require]
-      150 GETTABLEKS                       R30 R3 K43 ["createAssetMediaMetadata"]
-      152 CALL                             R29 1 1
-      153 GETIMPORT                        R30 K12 [require]
-      155 GETTABLEKS                       R31 R3 K44 ["LayoutOrderIterator"]
-      157 CALL                             R30 1 1
-      158 GETIMPORT                        R31 K12 [require]
-      160 GETTABLEKS                       R32 R3 K45 ["AssetConfigConstants"]
-      162 CALL                             R31 1 1
-      163 GETIMPORT                        R32 K12 [require]
-      165 GETTABLEKS                       R33 R3 K46 ["AssetConfigUtil"]
-      167 CALL                             R32 1 1
-      168 GETIMPORT                        R33 K12 [require]
-      170 GETTABLEKS                       R34 R3 K47 ["Constants"]
-      172 CALL                             R33 1 1
-      173 GETIMPORT                        R34 K12 [require]
-      175 GETTABLEKS                       R35 R2 K8 ["Src"]
-      177 GETTABLEKS                       R35 R35 K9 ["Util"]
-      179 GETTABLEKS                       R35 R35 K48 ["Images"]
-      181 CALL                             R34 1 1
-      182 GETIMPORT                        R35 K12 [require]
-      184 GETTABLEKS                       R36 R2 K8 ["Src"]
-      186 GETTABLEKS                       R36 R36 K49 ["Localization"]
-      188 GETTABLEKS                       R36 R36 K50 ["getLocalizedAssetTextMap"]
-      190 CALL                             R35 1 1
-      191 GETIMPORT                        R36 K12 [require]
-      193 GETTABLEKS                       R37 R3 K51 ["ToolboxUtilities"]
-      195 CALL                             R36 1 1
-      196 GETIMPORT                        R37 K12 [require]
-      198 GETTABLEKS                       R38 R3 K52 ["FiatTempConstants"]
-      200 CALL                             R37 1 1
-      201 GETIMPORT                        R38 K12 [require]
-      203 GETTABLEKS                       R39 R3 K53 ["Urls"]
-      205 CALL                             R38 1 1
-      206 GETTABLEKS                       R39 R2 K8 ["Src"]
-      208 GETTABLEKS                       R39 R39 K39 ["Components"]
-      210 GETTABLEKS                       R39 R39 K54 ["AssetConfiguration"]
-      212 GETIMPORT                        R40 K12 [require]
-      214 GETTABLEKS                       R41 R2 K8 ["Src"]
-      216 GETTABLEKS                       R41 R41 K55 ["Actions"]
-      218 GETTABLEKS                       R41 R41 K56 ["SetUploadAssetValidationStatus"]
-      220 CALL                             R40 1 1
-      221 GETIMPORT                        R41 K12 [require]
-      223 GETTABLEKS                       R42 R39 K57 ["ConfigTextField"]
-      225 CALL                             R41 1 1
-      226 GETIMPORT                        R42 K12 [require]
-      228 GETTABLEKS                       R43 R39 K58 ["ConfigAccess"]
-      230 CALL                             R42 1 1
-      231 GETIMPORT                        R43 K12 [require]
-      233 GETTABLEKS                       R44 R39 K59 ["ConfigDeleteLocal"]
-      235 CALL                             R43 1 1
-      236 GETIMPORT                        R44 K12 [require]
-      238 GETTABLEKS                       R45 R39 K60 ["ConfigCopy"]
-      240 CALL                             R44 1 1
-      241 GETIMPORT                        R45 K12 [require]
-      243 GETTABLEKS                       R46 R39 K61 ["ConfigAssetType"]
-      245 CALL                             R45 1 1
-      246 GETIMPORT                        R46 K12 [require]
-      248 GETTABLEKS                       R47 R39 K62 ["PublishToMarketplaceToggle"]
-      250 CALL                             R46 1 1
-      251 GETIMPORT                        R47 K12 [require]
-      253 GETTABLEKS                       R48 R39 K63 ["ConfigComment"]
-      255 CALL                             R47 1 1
-      256 GETIMPORT                        R48 K12 [require]
-      258 GETTABLEKS                       R49 R39 K64 ["ConfigSharing"]
-      260 CALL                             R48 1 1
-      261 GETIMPORT                        R49 K12 [require]
-      263 GETTABLEKS                       R50 R39 K65 ["ConfigSectionWrapper"]
-      265 CALL                             R49 1 1
-      266 GETIMPORT                        R50 K12 [require]
-      268 GETTABLEKS                       R51 R39 K66 ["Header"]
-      270 CALL                             R50 1 1
-      271 GETIMPORT                        R51 K12 [require]
-      273 GETTABLEKS                       R52 R39 K67 ["AnimationCheckboxCol"]
-      275 CALL                             R51 1 1
-      276 GETIMPORT                        R52 K12 [require]
-      278 GETTABLEKS                       R53 R39 K68 ["FiatPriceComponent"]
-      280 CALL                             R52 1 1
-      281 GETIMPORT                        R53 K12 [require]
-      283 GETTABLEKS                       R54 R39 K69 ["DataConsentToggle"]
-      285 CALL                             R53 1 1
-      286 GETIMPORT                        R54 K12 [require]
-      288 GETTABLEKS                       R55 R39 K70 ["SpecialAttributeSection"]
-      290 CALL                             R54 1 1
-      291 GETIMPORT                        R55 K12 [require]
-      293 GETTABLEKS                       R56 R39 K71 ["UGCBundleValidation"]
-      295 CALL                             R55 1 1
-      296 GETIMPORT                        R56 K12 [require]
-      298 GETTABLEKS                       R57 R39 K72 ["ThumbnailOrientationSelector"]
-      300 CALL                             R56 1 1
-      301 GETIMPORT                        R57 K12 [require]
-      303 GETTABLEKS                       R58 R39 K73 ["ThumbnailSkinColorSelector"]
-      305 CALL                             R57 1 1
-      306 GETIMPORT                        R58 K12 [require]
-      308 GETTABLEKS                       R59 R2 K8 ["Src"]
-      310 GETTABLEKS                       R59 R59 K9 ["Util"]
-      312 GETTABLEKS                       R59 R59 K74 ["ColorPicker"]
-      314 CALL                             R58 1 1
-      315 GETIMPORT                        R59 K12 [require]
-      317 GETTABLEKS                       R60 R39 K75 ["AvatarItemSection"]
-      319 CALL                             R59 1 1
-      320 GETIMPORT                        R60 K12 [require]
-      322 GETTABLEKS                       R61 R3 K76 ["ThumbnailCameraPresets"]
-      324 CALL                             R60 1 1
-      325 GETIMPORT                        R61 K12 [require]
-      327 GETTABLEKS                       R62 R3 K77 ["ThumbnailSkinColor"]
-      329 CALL                             R61 1 1
-      330 GETIMPORT                        R62 K12 [require]
-      332 GETTABLEKS                       R63 R2 K8 ["Src"]
-      334 GETTABLEKS                       R63 R63 K78 ["Flags"]
-      336 GETTABLEKS                       R63 R63 K79 ["getFFlagToolboxPublishOnApproval"]
-      338 CALL                             R62 1 1
-      339 GETIMPORT                        R63 K12 [require]
-      341 GETTABLEKS                       R64 R2 K8 ["Src"]
-      343 GETTABLEKS                       R64 R64 K78 ["Flags"]
-      345 GETTABLEKS                       R64 R64 K80 ["getFFlagToolboxThumbnailCameraPresets"]
-      347 CALL                             R63 1 1
-      348 GETIMPORT                        R64 K12 [require]
-      350 GETTABLEKS                       R65 R2 K8 ["Src"]
-      352 GETTABLEKS                       R65 R65 K78 ["Flags"]
-      354 GETTABLEKS                       R65 R65 K81 ["getFFlagToolboxThumbnailSkinColor"]
-      356 CALL                             R64 1 1
-      357 GETIMPORT                        R65 K12 [require]
-      359 GETTABLEKS                       R66 R2 K8 ["Src"]
-      361 GETTABLEKS                       R66 R66 K78 ["Flags"]
-      363 GETTABLEKS                       R66 R66 K82 ["getFFlagToolboxAssetConfigGroupOwnership"]
-      365 CALL                             R65 1 1
-      366 GETIMPORT                        R66 K12 [require]
-      368 GETTABLEKS                       R67 R2 K8 ["Src"]
-      370 GETTABLEKS                       R67 R67 K78 ["Flags"]
-      372 GETTABLEKS                       R67 R67 K83 ["getFFlagToolboxHideSpecialAttributeForNonAvatarItems"]
-      374 CALL                             R66 1 1
-      375 GETIMPORT                        R67 K12 [require]
-      377 GETTABLEKS                       R68 R2 K8 ["Src"]
-      379 GETTABLEKS                       R68 R68 K78 ["Flags"]
-      381 GETTABLEKS                       R68 R68 K84 ["getFFlagToolboxAvatarItemSection"]
-      383 CALL                             R67 1 1
-      384 GETIMPORT                        R68 K12 [require]
-      386 GETTABLEKS                       R69 R2 K8 ["Src"]
-      388 GETTABLEKS                       R69 R69 K78 ["Flags"]
-      390 GETTABLEKS                       R69 R69 K85 ["getFStringToolboxAssetAppealPage"]
-      392 CALL                             R68 1 1
-      393 GETIMPORT                        R69 K12 [require]
-      395 GETTABLEKS                       R70 R2 K8 ["Src"]
-      397 GETTABLEKS                       R70 R70 K78 ["Flags"]
-      399 GETTABLEKS                       R70 R70 K86 ["getFFlagToolboxEnableExtendedVersioning"]
-      401 CALL                             R69 1 1
-      402 GETIMPORT                        R70 K12 [require]
-      404 GETTABLEKS                       R71 R2 K8 ["Src"]
-      406 GETTABLEKS                       R71 R71 K9 ["Util"]
-      408 GETTABLEKS                       R71 R71 K87 ["canImportNewAssetVersion"]
-      410 CALL                             R70 1 1
-      411 GETIMPORT                        R71 K12 [require]
-      413 GETTABLEKS                       R72 R2 K8 ["Src"]
-      415 GETTABLEKS                       R72 R72 K88 ["Types"]
-      417 GETTABLEKS                       R72 R72 K89 ["MarketplaceFiatServiceTypes"]
-      419 CALL                             R71 1 1
-      420 GETIMPORT                        R72 K12 [require]
-      422 GETTABLEKS                       R73 R2 K8 ["Src"]
-      424 GETTABLEKS                       R73 R73 K55 ["Actions"]
-      426 GETTABLEKS                       R73 R73 K90 ["SetFieldError"]
-      428 CALL                             R72 1 1
-      429 GETIMPORT                        R73 K12 [require]
-      431 GETTABLEKS                       R74 R2 K8 ["Src"]
-      433 GETTABLEKS                       R74 R74 K9 ["Util"]
-      435 GETTABLEKS                       R74 R74 K91 ["PageInfoHelper"]
-      437 CALL                             R73 1 1
-      438 GETTABLEKS                       R74 R15 K92 ["PureComponent"]
-      440 LOADK                            R76 K93 ["PublishAsset"]
-      441 NAMECALL                         R74 R74 K94 ["extend"]
-      443 CALL                             R74 2 1
-      444 DUPCLOSURE                       R75 K95 [PROTO_2]
-      445 CAPTURE                          VAL R9
-      446 CAPTURE                          VAL R17
-      447 CAPTURE                          VAL R1
-      448 CAPTURE                          VAL R68
-      449 CAPTURE                          VAL R70
-      450 CAPTURE                          VAL R8
-      451 CAPTURE                          VAL R7
-      452 CAPTURE                          VAL R14
-      453 DUPCLOSURE                       R76 K96 [PROTO_12]
-      454 CAPTURE                          VAL R31
-      455 CAPTURE                          VAL R15
-      456 CAPTURE                          VAL R0
-      457 CAPTURE                          VAL R36
-      458 CAPTURE                          VAL R12
-      459 SETTABLEKS                       R76 R74 K97 ["init"]
-      461 DUPCLOSURE                       R76 K98 [PROTO_13]
-      462 SETTABLEKS                       R76 R74 K99 ["bumpCanvas"]
-      464 DUPCLOSURE                       R76 K100 [PROTO_14]
-      465 CAPTURE                          VAL R32
-      466 CAPTURE                          VAL R30
-      467 CAPTURE                          VAL R14
-      468 CAPTURE                          VAL R9
-      469 CAPTURE                          VAL R35
-      470 SETTABLEKS                       R76 R74 K101 ["getMissingOptionalPartsMessage"]
-      472 DUPCLOSURE                       R76 K102 [PROTO_15]
-      473 CAPTURE                          VAL R32
-      474 CAPTURE                          VAL R30
-      475 CAPTURE                          VAL R14
-      476 CAPTURE                          VAL R9
-      477 SETTABLEKS                       R76 R74 K103 ["getUnknownMeshPartMessage"]
-      479 DUPCLOSURE                       R76 K104 [PROTO_21]
-      480 CAPTURE                          VAL R31
-      481 CAPTURE                          VAL R32
-      482 CAPTURE                          VAL R38
-      483 CAPTURE                          VAL R36
-      484 CAPTURE                          VAL R13
-      485 CAPTURE                          VAL R10
-      486 CAPTURE                          VAL R30
-      487 CAPTURE                          VAL R15
-      488 CAPTURE                          VAL R28
-      489 CAPTURE                          VAL R29
-      490 CAPTURE                          VAL R26
-      491 CAPTURE                          VAL R25
-      492 CAPTURE                          VAL R33
-      493 CAPTURE                          VAL R34
-      494 CAPTURE                          VAL R69
-      495 CAPTURE                          VAL R14
-      496 CAPTURE                          VAL R9
-      497 CAPTURE                          VAL R75
-      498 CAPTURE                          VAL R50
-      499 CAPTURE                          VAL R41
-      500 CAPTURE                          VAL R63
-      501 CAPTURE                          VAL R60
-      502 CAPTURE                          VAL R56
-      503 CAPTURE                          VAL R67
-      504 CAPTURE                          VAL R59
-      505 CAPTURE                          VAL R45
-      506 CAPTURE                          VAL R42
-      507 CAPTURE                          VAL R65
-      508 CAPTURE                          VAL R58
-      509 CAPTURE                          VAL R64
-      510 CAPTURE                          VAL R61
-      511 CAPTURE                          VAL R57
-      512 CAPTURE                          VAL R49
-      513 CAPTURE                          VAL R55
-      514 CAPTURE                          VAL R62
-      515 CAPTURE                          VAL R46
-      516 CAPTURE                          VAL R5
-      517 CAPTURE                          VAL R53
-      518 CAPTURE                          VAL R66
-      519 CAPTURE                          VAL R54
-      520 CAPTURE                          VAL R48
-      521 CAPTURE                          VAL R21
-      522 CAPTURE                          VAL R24
-      523 CAPTURE                          VAL R0
-      524 CAPTURE                          VAL R47
-      525 CAPTURE                          VAL R43
-      526 CAPTURE                          VAL R51
-      527 SETTABLEKS                       R76 R74 K105 ["render"]
-      529 DUPCLOSURE                       R76 K106 [PROTO_22]
-      530 CAPTURE                          VAL R12
-      531 CAPTURE                          VAL R69
-      532 CAPTURE                          VAL R31
-      533 DUPCLOSURE                       R77 K107 [PROTO_25]
-      534 CAPTURE                          VAL R72
-      535 CAPTURE                          VAL R31
-      536 CAPTURE                          VAL R40
-      537 MOVE                             R78 R18
-      538 DUPTABLE                         R79 K109 [{"Localization", "Stylizer"}]
-      539 GETTABLEKS                       R80 R17 K49 ["Localization"]
-      541 SETTABLEKS                       R80 R79 K49 ["Localization"]
-      543 GETTABLEKS                       R80 R17 K108 ["Stylizer"]
-      545 SETTABLEKS                       R80 R79 K108 ["Stylizer"]
-      547 CALL                             R78 1 1
-      548 MOVE                             R79 R74
-      549 CALL                             R78 1 1
-      550 MOVE                             R74 R78
-      551 GETTABLEKS                       R78 R16 K110 ["connect"]
-      553 MOVE                             R79 R76
-      554 MOVE                             R80 R77
-      555 CALL                             R78 2 1
-      556 MOVE                             R79 R74
-      557 CALL                             R78 1 -1
-      558 RETURN                           R78 -1
+      120 GETIMPORT                        R20 K12 [require]
+      122 GETTABLEKS                       R21 R2 K8 ["Src"]
+      124 GETTABLEKS                       R21 R21 K33 ["Components"]
+      126 GETTABLEKS                       R21 R21 K34 ["MultiImagePickerWrapper"]
+      128 CALL                             R20 1 1
+      129 GETTABLEKS                       R21 R19 K35 ["TextLabel"]
+      131 GETTABLEKS                       R22 R19 K36 ["TitledFrame"]
+      133 GETTABLEKS                       R23 R19 K37 ["BulletList"]
+      135 GETTABLEKS                       R24 R19 K38 ["LinkText"]
+      137 GETTABLEKS                       R25 R19 K39 ["Pane"]
+      139 GETIMPORT                        R26 K12 [require]
+      141 GETTABLEKS                       R27 R2 K8 ["Src"]
+      143 GETTABLEKS                       R27 R27 K33 ["Components"]
+      145 GETTABLEKS                       R27 R27 K40 ["StyledScrollingFrame"]
+      147 CALL                             R26 1 1
+      148 GETIMPORT                        R27 K12 [require]
+      150 GETTABLEKS                       R28 R4 K41 ["Dash"]
+      152 CALL                             R27 1 1
+      153 GETTABLEKS                       R28 R27 K42 ["map"]
+      155 GETIMPORT                        R29 K12 [require]
+      157 GETTABLEKS                       R30 R3 K43 ["createAssetMediaMetadata"]
+      159 CALL                             R29 1 1
+      160 GETIMPORT                        R30 K12 [require]
+      162 GETTABLEKS                       R31 R3 K44 ["LayoutOrderIterator"]
+      164 CALL                             R30 1 1
+      165 GETIMPORT                        R31 K12 [require]
+      167 GETTABLEKS                       R32 R3 K45 ["AssetConfigConstants"]
+      169 CALL                             R31 1 1
+      170 GETIMPORT                        R32 K12 [require]
+      172 GETTABLEKS                       R33 R3 K46 ["AssetConfigUtil"]
+      174 CALL                             R32 1 1
+      175 GETIMPORT                        R33 K12 [require]
+      177 GETTABLEKS                       R34 R3 K47 ["Constants"]
+      179 CALL                             R33 1 1
+      180 GETIMPORT                        R34 K12 [require]
+      182 GETTABLEKS                       R35 R2 K8 ["Src"]
+      184 GETTABLEKS                       R35 R35 K9 ["Util"]
+      186 GETTABLEKS                       R35 R35 K48 ["Images"]
+      188 CALL                             R34 1 1
+      189 GETIMPORT                        R35 K12 [require]
+      191 GETTABLEKS                       R36 R2 K8 ["Src"]
+      193 GETTABLEKS                       R36 R36 K49 ["Localization"]
+      195 GETTABLEKS                       R36 R36 K50 ["getLocalizedAssetTextMap"]
+      197 CALL                             R35 1 1
+      198 GETIMPORT                        R36 K12 [require]
+      200 GETTABLEKS                       R37 R3 K51 ["ToolboxUtilities"]
+      202 CALL                             R36 1 1
+      203 GETIMPORT                        R37 K12 [require]
+      205 GETTABLEKS                       R38 R3 K52 ["FiatTempConstants"]
+      207 CALL                             R37 1 1
+      208 GETIMPORT                        R38 K12 [require]
+      210 GETTABLEKS                       R39 R3 K53 ["Urls"]
+      212 CALL                             R38 1 1
+      213 GETTABLEKS                       R39 R2 K8 ["Src"]
+      215 GETTABLEKS                       R39 R39 K33 ["Components"]
+      217 GETTABLEKS                       R39 R39 K54 ["AssetConfiguration"]
+      219 GETIMPORT                        R40 K12 [require]
+      221 GETTABLEKS                       R41 R2 K8 ["Src"]
+      223 GETTABLEKS                       R41 R41 K55 ["Actions"]
+      225 GETTABLEKS                       R41 R41 K56 ["SetUploadAssetValidationStatus"]
+      227 CALL                             R40 1 1
+      228 GETIMPORT                        R41 K12 [require]
+      230 GETTABLEKS                       R42 R39 K57 ["ConfigTextField"]
+      232 CALL                             R41 1 1
+      233 GETIMPORT                        R42 K12 [require]
+      235 GETTABLEKS                       R43 R39 K58 ["ConfigAccess"]
+      237 CALL                             R42 1 1
+      238 GETIMPORT                        R43 K12 [require]
+      240 GETTABLEKS                       R44 R39 K59 ["ConfigDeleteLocal"]
+      242 CALL                             R43 1 1
+      243 GETIMPORT                        R44 K12 [require]
+      245 GETTABLEKS                       R45 R39 K60 ["ConfigCopy"]
+      247 CALL                             R44 1 1
+      248 GETIMPORT                        R45 K12 [require]
+      250 GETTABLEKS                       R46 R39 K61 ["ConfigAssetType"]
+      252 CALL                             R45 1 1
+      253 GETIMPORT                        R46 K12 [require]
+      255 GETTABLEKS                       R47 R39 K62 ["PublishToMarketplaceToggle"]
+      257 CALL                             R46 1 1
+      258 GETIMPORT                        R47 K12 [require]
+      260 GETTABLEKS                       R48 R39 K63 ["ConfigComment"]
+      262 CALL                             R47 1 1
+      263 GETIMPORT                        R48 K12 [require]
+      265 GETTABLEKS                       R49 R39 K64 ["ConfigSharing"]
+      267 CALL                             R48 1 1
+      268 GETIMPORT                        R49 K12 [require]
+      270 GETTABLEKS                       R50 R39 K65 ["ConfigSectionWrapper"]
+      272 CALL                             R49 1 1
+      273 GETIMPORT                        R50 K12 [require]
+      275 GETTABLEKS                       R51 R39 K66 ["Header"]
+      277 CALL                             R50 1 1
+      278 GETIMPORT                        R51 K12 [require]
+      280 GETTABLEKS                       R52 R39 K67 ["AnimationCheckboxCol"]
+      282 CALL                             R51 1 1
+      283 GETIMPORT                        R52 K12 [require]
+      285 GETTABLEKS                       R53 R39 K68 ["FiatPriceComponent"]
+      287 CALL                             R52 1 1
+      288 GETIMPORT                        R53 K12 [require]
+      290 GETTABLEKS                       R54 R39 K69 ["DataConsentToggle"]
+      292 CALL                             R53 1 1
+      293 GETIMPORT                        R54 K12 [require]
+      295 GETTABLEKS                       R55 R39 K70 ["SpecialAttributeSection"]
+      297 CALL                             R54 1 1
+      298 GETIMPORT                        R55 K12 [require]
+      300 GETTABLEKS                       R56 R39 K71 ["UGCBundleValidation"]
+      302 CALL                             R55 1 1
+      303 GETIMPORT                        R56 K12 [require]
+      305 GETTABLEKS                       R57 R39 K72 ["ThumbnailOrientationSelector"]
+      307 CALL                             R56 1 1
+      308 GETIMPORT                        R57 K12 [require]
+      310 GETTABLEKS                       R58 R39 K73 ["ThumbnailSkinColorSelector"]
+      312 CALL                             R57 1 1
+      313 GETIMPORT                        R58 K12 [require]
+      315 GETTABLEKS                       R59 R2 K8 ["Src"]
+      317 GETTABLEKS                       R59 R59 K9 ["Util"]
+      319 GETTABLEKS                       R59 R59 K74 ["ColorPicker"]
+      321 CALL                             R58 1 1
+      322 GETIMPORT                        R59 K12 [require]
+      324 GETTABLEKS                       R60 R39 K75 ["AvatarItemSection"]
+      326 CALL                             R59 1 1
+      327 GETIMPORT                        R60 K12 [require]
+      329 GETTABLEKS                       R61 R3 K76 ["ThumbnailCameraPresets"]
+      331 CALL                             R60 1 1
+      332 GETIMPORT                        R61 K12 [require]
+      334 GETTABLEKS                       R62 R3 K77 ["ThumbnailSkinColor"]
+      336 CALL                             R61 1 1
+      337 GETIMPORT                        R62 K12 [require]
+      339 GETTABLEKS                       R63 R2 K8 ["Src"]
+      341 GETTABLEKS                       R63 R63 K78 ["Flags"]
+      343 GETTABLEKS                       R63 R63 K79 ["getFFlagToolboxPublishOnApproval"]
+      345 CALL                             R62 1 1
+      346 GETIMPORT                        R63 K12 [require]
+      348 GETTABLEKS                       R64 R2 K8 ["Src"]
+      350 GETTABLEKS                       R64 R64 K78 ["Flags"]
+      352 GETTABLEKS                       R64 R64 K80 ["getFFlagToolboxThumbnailCameraPresets"]
+      354 CALL                             R63 1 1
+      355 GETIMPORT                        R64 K12 [require]
+      357 GETTABLEKS                       R65 R2 K8 ["Src"]
+      359 GETTABLEKS                       R65 R65 K78 ["Flags"]
+      361 GETTABLEKS                       R65 R65 K81 ["getFFlagToolboxThumbnailSkinColor"]
+      363 CALL                             R64 1 1
+      364 GETIMPORT                        R65 K12 [require]
+      366 GETTABLEKS                       R66 R2 K8 ["Src"]
+      368 GETTABLEKS                       R66 R66 K78 ["Flags"]
+      370 GETTABLEKS                       R66 R66 K82 ["getFFlagToolboxAssetConfigGroupOwnership"]
+      372 CALL                             R65 1 1
+      373 GETIMPORT                        R66 K12 [require]
+      375 GETTABLEKS                       R67 R2 K8 ["Src"]
+      377 GETTABLEKS                       R67 R67 K78 ["Flags"]
+      379 GETTABLEKS                       R67 R67 K83 ["getFFlagToolboxHideSpecialAttributeForNonAvatarItems"]
+      381 CALL                             R66 1 1
+      382 GETIMPORT                        R67 K12 [require]
+      384 GETTABLEKS                       R68 R2 K8 ["Src"]
+      386 GETTABLEKS                       R68 R68 K78 ["Flags"]
+      388 GETTABLEKS                       R68 R68 K84 ["getFFlagToolboxAvatarItemSection"]
+      390 CALL                             R67 1 1
+      391 GETIMPORT                        R68 K12 [require]
+      393 GETTABLEKS                       R69 R2 K8 ["Src"]
+      395 GETTABLEKS                       R69 R69 K78 ["Flags"]
+      397 GETTABLEKS                       R69 R69 K85 ["getFStringToolboxAssetAppealPage"]
+      399 CALL                             R68 1 1
+      400 GETIMPORT                        R69 K12 [require]
+      402 GETTABLEKS                       R70 R2 K8 ["Src"]
+      404 GETTABLEKS                       R70 R70 K78 ["Flags"]
+      406 GETTABLEKS                       R70 R70 K86 ["getFFlagToolboxEnableExtendedVersioning"]
+      408 CALL                             R69 1 1
+      409 GETIMPORT                        R70 K12 [require]
+      411 GETTABLEKS                       R71 R2 K8 ["Src"]
+      413 GETTABLEKS                       R71 R71 K9 ["Util"]
+      415 GETTABLEKS                       R71 R71 K87 ["canImportNewAssetVersion"]
+      417 CALL                             R70 1 1
+      418 GETIMPORT                        R71 K12 [require]
+      420 GETTABLEKS                       R72 R2 K8 ["Src"]
+      422 GETTABLEKS                       R72 R72 K88 ["Types"]
+      424 GETTABLEKS                       R72 R72 K89 ["MarketplaceFiatServiceTypes"]
+      426 CALL                             R71 1 1
+      427 GETIMPORT                        R72 K12 [require]
+      429 GETTABLEKS                       R73 R2 K8 ["Src"]
+      431 GETTABLEKS                       R73 R73 K55 ["Actions"]
+      433 GETTABLEKS                       R73 R73 K90 ["SetFieldError"]
+      435 CALL                             R72 1 1
+      436 GETIMPORT                        R73 K12 [require]
+      438 GETTABLEKS                       R74 R2 K8 ["Src"]
+      440 GETTABLEKS                       R74 R74 K9 ["Util"]
+      442 GETTABLEKS                       R74 R74 K91 ["PageInfoHelper"]
+      444 CALL                             R73 1 1
+      445 GETTABLEKS                       R74 R15 K92 ["PureComponent"]
+      447 LOADK                            R76 K93 ["PublishAsset"]
+      448 NAMECALL                         R74 R74 K94 ["extend"]
+      450 CALL                             R74 2 1
+      451 DUPCLOSURE                       R75 K95 [PROTO_2]
+      452 CAPTURE                          VAL R9
+      453 CAPTURE                          VAL R17
+      454 CAPTURE                          VAL R1
+      455 CAPTURE                          VAL R68
+      456 CAPTURE                          VAL R70
+      457 CAPTURE                          VAL R8
+      458 CAPTURE                          VAL R7
+      459 CAPTURE                          VAL R14
+      460 DUPCLOSURE                       R76 K96 [PROTO_12]
+      461 CAPTURE                          VAL R31
+      462 CAPTURE                          VAL R15
+      463 CAPTURE                          VAL R0
+      464 CAPTURE                          VAL R36
+      465 CAPTURE                          VAL R12
+      466 SETTABLEKS                       R76 R74 K97 ["init"]
+      468 DUPCLOSURE                       R76 K98 [PROTO_13]
+      469 SETTABLEKS                       R76 R74 K99 ["bumpCanvas"]
+      471 DUPCLOSURE                       R76 K100 [PROTO_14]
+      472 CAPTURE                          VAL R32
+      473 CAPTURE                          VAL R30
+      474 CAPTURE                          VAL R14
+      475 CAPTURE                          VAL R9
+      476 CAPTURE                          VAL R35
+      477 SETTABLEKS                       R76 R74 K101 ["getMissingOptionalPartsMessage"]
+      479 DUPCLOSURE                       R76 K102 [PROTO_15]
+      480 CAPTURE                          VAL R32
+      481 CAPTURE                          VAL R30
+      482 CAPTURE                          VAL R14
+      483 CAPTURE                          VAL R9
+      484 SETTABLEKS                       R76 R74 K103 ["getUnknownMeshPartMessage"]
+      486 DUPCLOSURE                       R76 K104 [PROTO_21]
+      487 CAPTURE                          VAL R31
+      488 CAPTURE                          VAL R32
+      489 CAPTURE                          VAL R38
+      490 CAPTURE                          VAL R36
+      491 CAPTURE                          VAL R13
+      492 CAPTURE                          VAL R10
+      493 CAPTURE                          VAL R30
+      494 CAPTURE                          VAL R15
+      495 CAPTURE                          VAL R28
+      496 CAPTURE                          VAL R29
+      497 CAPTURE                          VAL R26
+      498 CAPTURE                          VAL R25
+      499 CAPTURE                          VAL R33
+      500 CAPTURE                          VAL R34
+      501 CAPTURE                          VAL R69
+      502 CAPTURE                          VAL R14
+      503 CAPTURE                          VAL R9
+      504 CAPTURE                          VAL R75
+      505 CAPTURE                          VAL R50
+      506 CAPTURE                          VAL R41
+      507 CAPTURE                          VAL R63
+      508 CAPTURE                          VAL R60
+      509 CAPTURE                          VAL R56
+      510 CAPTURE                          VAL R67
+      511 CAPTURE                          VAL R59
+      512 CAPTURE                          VAL R45
+      513 CAPTURE                          VAL R42
+      514 CAPTURE                          VAL R65
+      515 CAPTURE                          VAL R58
+      516 CAPTURE                          VAL R64
+      517 CAPTURE                          VAL R61
+      518 CAPTURE                          VAL R57
+      519 CAPTURE                          VAL R49
+      520 CAPTURE                          VAL R55
+      521 CAPTURE                          VAL R62
+      522 CAPTURE                          VAL R46
+      523 CAPTURE                          VAL R5
+      524 CAPTURE                          VAL R53
+      525 CAPTURE                          VAL R66
+      526 CAPTURE                          VAL R54
+      527 CAPTURE                          VAL R48
+      528 CAPTURE                          VAL R21
+      529 CAPTURE                          VAL R24
+      530 CAPTURE                          VAL R0
+      531 CAPTURE                          VAL R47
+      532 CAPTURE                          VAL R43
+      533 CAPTURE                          VAL R51
+      534 SETTABLEKS                       R76 R74 K105 ["render"]
+      536 DUPCLOSURE                       R76 K106 [PROTO_22]
+      537 CAPTURE                          VAL R12
+      538 CAPTURE                          VAL R69
+      539 CAPTURE                          VAL R31
+      540 DUPCLOSURE                       R77 K107 [PROTO_25]
+      541 CAPTURE                          VAL R72
+      542 CAPTURE                          VAL R31
+      543 CAPTURE                          VAL R40
+      544 MOVE                             R78 R18
+      545 DUPTABLE                         R79 K109 [{"Localization", "Stylizer"}]
+      546 GETTABLEKS                       R80 R17 K49 ["Localization"]
+      548 SETTABLEKS                       R80 R79 K49 ["Localization"]
+      550 GETTABLEKS                       R80 R17 K108 ["Stylizer"]
+      552 SETTABLEKS                       R80 R79 K108 ["Stylizer"]
+      554 CALL                             R78 1 1
+      555 MOVE                             R79 R74
+      556 CALL                             R78 1 1
+      557 MOVE                             R74 R78
+      558 GETTABLEKS                       R78 R16 K110 ["connect"]
+      560 MOVE                             R79 R76
+      561 MOVE                             R80 R77
+      562 CALL                             R78 2 1
+      563 MOVE                             R79 R74
+      564 CALL                             R78 1 -1
+      565 RETURN                           R78 -1

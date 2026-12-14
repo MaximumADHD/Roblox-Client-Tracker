@@ -88,343 +88,309 @@ PROTO_1:
       101 SETTABLEKS                       R16 R15 K31 ["text"]
       103 GETTABLEKS                       R16 R0 K32 ["layoutOrder"]
       105 SETTABLEKS                       R16 R15 K32 ["layoutOrder"]
-      107 DUPTABLE                         R16 K46 [{"AppearanceGenericModeSelector", "FaceAssetSelector", "HeadAssetSelector", "MoodAssetSelector", "EyebrowAssetSelector", "EyelashAssetSelector", "TorsoAssetSelector", "LeftArmAssetSelector", "RightArmAssetSelector", "LeftLegAssetSelector", "RightLegAssetSelector"}]
+      107 DUPTABLE                         R16 K45 [{"AppearanceGenericModeSelector", "HeadAssetSelector", "MoodAssetSelector", "EyebrowAssetSelector", "EyelashAssetSelector", "TorsoAssetSelector", "LeftArmAssetSelector", "RightArmAssetSelector", "LeftLegAssetSelector", "RightLegAssetSelector"}]
       108 GETUPVAL                         R17 7
       109 GETUPVAL                         R18 9
-      110 DUPTABLE                         R19 K51 [{"layoutOrder", "items", "selected", "onItemActivated", "subText"}]
+      110 DUPTABLE                         R19 K50 [{"layoutOrder", "items", "selected", "onItemActivated", "subText"}]
       111 MOVE                             R20 R3
       112 CALL                             R20 0 1
       113 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      115 SETTABLEKS                       R5 R19 K47 ["items"]
-      117 SETTABLEKS                       R9 R19 K48 ["selected"]
+      115 SETTABLEKS                       R5 R19 K46 ["items"]
+      117 SETTABLEKS                       R9 R19 K47 ["selected"]
       119 NEWCLOSURE                       R20 P0
       120 CAPTURE                          VAL R9
       121 CAPTURE                          VAL R2
       122 CAPTURE                          VAL R6
-      123 SETTABLEKS                       R20 R19 K49 ["onItemActivated"]
+      123 SETTABLEKS                       R20 R19 K48 ["onItemActivated"]
       125 LOADK                            R22 K13 ["BodySettings"]
       126 GETIMPORT                        R24 K12 [Enum.AvatarSettingsAppearanceMode.PlayerChoice]
       128 JUMPIFNOTEQ                      R9 R24 ; [+3]
-      130 LOADK                            R23 K52 ["AppearanceSectionPlayerChoiceSubText"]
+      130 LOADK                            R23 K51 ["AppearanceSectionPlayerChoiceSubText"]
       131 JUMP                             ; [+1]
-      132 LOADK                            R23 K53 ["AppearanceSectionCustomPartsSubText"]
+      132 LOADK                            R23 K52 ["AppearanceSectionCustomPartsSubText"]
       133 NAMECALL                         R20 R1 K15 ["getText"]
       135 CALL                             R20 3 1
-      136 SETTABLEKS                       R20 R19 K50 ["subText"]
+      136 SETTABLEKS                       R20 R19 K49 ["subText"]
       138 CALL                             R17 2 1
       139 SETTABLEKS                       R17 R16 K35 ["AppearanceGenericModeSelector"]
-      141 GETUPVAL                         R18 10
-      142 CALL                             R18 0 1
-      143 JUMPIFNOT                        R18 ; [+2]
-      144 LOADNIL                          R17
-      145 JUMP                             ; [+40]
-      146 MOVE                             R17 R11
-      147 JUMPIFNOT                        R17 ; [+38]
-      148 GETUPVAL                         R17 7
-      149 GETUPVAL                         R18 11
-      150 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      151 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      153 LOADK                            R22 K13 ["BodySettings"]
-      154 LOADK                            R23 K58 ["AppearanceSectionFace"]
-      155 NAMECALL                         R20 R1 K15 ["getText"]
-      157 CALL                             R20 3 1
-      158 SETTABLEKS                       R20 R19 K31 ["text"]
-      160 MOVE                             R20 R3
-      161 CALL                             R20 0 1
-      162 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      164 DUPTABLE                         R20 K60 [{"Content"}]
-      165 GETUPVAL                         R21 7
-      166 GETUPVAL                         R22 12
-      167 DUPTABLE                         R23 K65 [{["assetIdSetting"], ["expectedAssetType"], ["assetCannotBeEmpty"] = True}]
-      168 GETTABLEKS                       R24 R6 K66 ["bodyAppearanceCustomPartsFace"]
-      170 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      172 NEWTABLE                         R24 0 2
-      174 GETIMPORT                        R25 K69 [Enum.AssetType.Face]
-      176 GETIMPORT                        R26 K71 [Enum.AssetType.Model]
-      178 SETLIST                          R24 R25 2 [1]
-      180 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      182 CALL                             R21 2 1
-      183 SETTABLEKS                       R21 R20 K59 ["Content"]
-      185 CALL                             R17 3 1
-      186 SETTABLEKS                       R17 R16 K36 ["FaceAssetSelector"]
-      188 MOVE                             R17 R11
-      189 JUMPIFNOT                        R17 ; [+40]
-      190 GETUPVAL                         R17 7
-      191 GETUPVAL                         R18 11
-      192 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      193 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      195 LOADK                            R22 K13 ["BodySettings"]
-      196 LOADK                            R23 K72 ["AppearanceSectionHead"]
-      197 NAMECALL                         R20 R1 K15 ["getText"]
-      199 CALL                             R20 3 1
-      200 SETTABLEKS                       R20 R19 K31 ["text"]
-      202 MOVE                             R20 R3
-      203 CALL                             R20 0 1
-      204 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      206 DUPTABLE                         R20 K60 [{"Content"}]
-      207 GETUPVAL                         R21 7
-      208 GETUPVAL                         R22 12
-      209 DUPTABLE                         R23 K73 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
-      210 GETTABLEKS                       R24 R6 K74 ["bodyAppearanceCustomPartsHead"]
-      212 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      214 NEWTABLE                         R24 0 2
-      216 GETIMPORT                        R25 K76 [Enum.AssetType.Head]
-      218 GETIMPORT                        R26 K78 [Enum.AssetType.DynamicHead]
-      220 SETLIST                          R24 R25 2 [1]
-      222 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      224 SETTABLEKS                       R12 R23 K63 ["assetCannotBeEmpty"]
-      226 CALL                             R21 2 1
-      227 SETTABLEKS                       R21 R20 K59 ["Content"]
-      229 CALL                             R17 3 1
-      230 SETTABLEKS                       R17 R16 K37 ["HeadAssetSelector"]
-      232 MOVE                             R17 R11
-      233 JUMPIFNOT                        R17 ; [+34]
-      234 NOT                              R17 R8
-      235 JUMPIFNOT                        R17 ; [+32]
-      236 GETUPVAL                         R17 7
-      237 GETUPVAL                         R18 11
-      238 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      239 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      241 LOADK                            R22 K13 ["BodySettings"]
-      242 LOADK                            R23 K79 ["AppearanceSectionMood"]
-      243 NAMECALL                         R20 R1 K15 ["getText"]
-      245 CALL                             R20 3 1
-      246 SETTABLEKS                       R20 R19 K31 ["text"]
-      248 MOVE                             R20 R3
-      249 CALL                             R20 0 1
-      250 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      252 DUPTABLE                         R20 K60 [{"Content"}]
-      253 GETUPVAL                         R21 7
-      254 GETUPVAL                         R22 12
-      255 DUPTABLE                         R23 K80 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      256 GETTABLEKS                       R24 R6 K81 ["bodyAppearanceCustomPartsMood"]
-      258 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      260 GETIMPORT                        R24 K83 [Enum.AssetType.Animation]
-      262 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      264 CALL                             R21 2 1
-      265 SETTABLEKS                       R21 R20 K59 ["Content"]
-      267 CALL                             R17 3 1
-      268 SETTABLEKS                       R17 R16 K38 ["MoodAssetSelector"]
-      270 GETUPVAL                         R17 13
-      271 JUMPIFNOT                        R17 ; [+40]
-      272 MOVE                             R17 R11
-      273 JUMPIFNOT                        R17 ; [+38]
-      274 GETUPVAL                         R18 10
-      275 CALL                             R18 0 1
-      276 NOT                              R17 R18
-      277 JUMPIFNOT                        R17 ; [+34]
-      278 NOT                              R17 R8
-      279 JUMPIFNOT                        R17 ; [+32]
-      280 GETUPVAL                         R17 7
-      281 GETUPVAL                         R18 11
-      282 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      283 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      285 LOADK                            R22 K13 ["BodySettings"]
-      286 LOADK                            R23 K84 ["AppearanceSectionEyebrow"]
-      287 NAMECALL                         R20 R1 K15 ["getText"]
-      289 CALL                             R20 3 1
-      290 SETTABLEKS                       R20 R19 K31 ["text"]
-      292 MOVE                             R20 R3
-      293 CALL                             R20 0 1
-      294 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      296 DUPTABLE                         R20 K60 [{"Content"}]
-      297 GETUPVAL                         R21 7
-      298 GETUPVAL                         R22 12
-      299 DUPTABLE                         R23 K80 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      300 GETTABLEKS                       R24 R6 K85 ["bodyAppearanceCustomPartsEyebrow"]
-      302 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      304 GETIMPORT                        R24 K87 [Enum.AssetType.EyebrowAccessory]
-      306 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      308 CALL                             R21 2 1
-      309 SETTABLEKS                       R21 R20 K59 ["Content"]
-      311 CALL                             R17 3 1
-      312 SETTABLEKS                       R17 R16 K39 ["EyebrowAssetSelector"]
-      314 GETUPVAL                         R17 13
-      315 JUMPIFNOT                        R17 ; [+40]
-      316 MOVE                             R17 R11
-      317 JUMPIFNOT                        R17 ; [+38]
-      318 GETUPVAL                         R18 10
-      319 CALL                             R18 0 1
-      320 NOT                              R17 R18
-      321 JUMPIFNOT                        R17 ; [+34]
-      322 NOT                              R17 R8
-      323 JUMPIFNOT                        R17 ; [+32]
-      324 GETUPVAL                         R17 7
-      325 GETUPVAL                         R18 11
-      326 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      327 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      329 LOADK                            R22 K13 ["BodySettings"]
-      330 LOADK                            R23 K88 ["AppearanceSectionEyelash"]
-      331 NAMECALL                         R20 R1 K15 ["getText"]
-      333 CALL                             R20 3 1
-      334 SETTABLEKS                       R20 R19 K31 ["text"]
-      336 MOVE                             R20 R3
-      337 CALL                             R20 0 1
-      338 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      340 DUPTABLE                         R20 K60 [{"Content"}]
-      341 GETUPVAL                         R21 7
-      342 GETUPVAL                         R22 12
-      343 DUPTABLE                         R23 K80 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
-      344 GETTABLEKS                       R24 R6 K89 ["bodyAppearanceCustomPartsEyelash"]
-      346 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      348 GETIMPORT                        R24 K91 [Enum.AssetType.EyelashAccessory]
-      350 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      352 CALL                             R21 2 1
-      353 SETTABLEKS                       R21 R20 K59 ["Content"]
-      355 CALL                             R17 3 1
-      356 SETTABLEKS                       R17 R16 K40 ["EyelashAssetSelector"]
-      358 MOVE                             R17 R11
-      359 JUMPIFNOT                        R17 ; [+40]
-      360 GETUPVAL                         R17 7
-      361 GETUPVAL                         R18 11
-      362 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      363 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      365 LOADK                            R22 K13 ["BodySettings"]
-      366 LOADK                            R23 K92 ["AppearanceSectionTorso"]
-      367 NAMECALL                         R20 R1 K15 ["getText"]
-      369 CALL                             R20 3 1
-      370 SETTABLEKS                       R20 R19 K31 ["text"]
-      372 MOVE                             R20 R3
-      373 CALL                             R20 0 1
-      374 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      376 DUPTABLE                         R20 K60 [{"Content"}]
-      377 GETUPVAL                         R21 7
-      378 GETUPVAL                         R22 12
-      379 DUPTABLE                         R23 K73 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
-      380 GETTABLEKS                       R24 R6 K93 ["bodyAppearanceCustomPartsTorso"]
-      382 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      384 NEWTABLE                         R24 0 2
-      386 GETIMPORT                        R25 K95 [Enum.AssetType.Torso]
-      388 GETIMPORT                        R26 K71 [Enum.AssetType.Model]
-      390 SETLIST                          R24 R25 2 [1]
-      392 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      394 SETTABLEKS                       R12 R23 K63 ["assetCannotBeEmpty"]
-      396 CALL                             R21 2 1
-      397 SETTABLEKS                       R21 R20 K59 ["Content"]
-      399 CALL                             R17 3 1
-      400 SETTABLEKS                       R17 R16 K41 ["TorsoAssetSelector"]
-      402 MOVE                             R17 R11
-      403 JUMPIFNOT                        R17 ; [+40]
-      404 GETUPVAL                         R17 7
-      405 GETUPVAL                         R18 11
-      406 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      407 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      409 LOADK                            R22 K13 ["BodySettings"]
-      410 LOADK                            R23 K96 ["AppearanceSectionLeftArm"]
-      411 NAMECALL                         R20 R1 K15 ["getText"]
-      413 CALL                             R20 3 1
-      414 SETTABLEKS                       R20 R19 K31 ["text"]
-      416 MOVE                             R20 R3
-      417 CALL                             R20 0 1
-      418 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      420 DUPTABLE                         R20 K60 [{"Content"}]
-      421 GETUPVAL                         R21 7
-      422 GETUPVAL                         R22 12
-      423 DUPTABLE                         R23 K73 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
-      424 GETTABLEKS                       R24 R6 K97 ["bodyAppearanceCustomPartsLeftArm"]
-      426 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      428 NEWTABLE                         R24 0 2
-      430 GETIMPORT                        R25 K99 [Enum.AssetType.LeftArm]
-      432 GETIMPORT                        R26 K71 [Enum.AssetType.Model]
-      434 SETLIST                          R24 R25 2 [1]
-      436 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      438 SETTABLEKS                       R12 R23 K63 ["assetCannotBeEmpty"]
-      440 CALL                             R21 2 1
-      441 SETTABLEKS                       R21 R20 K59 ["Content"]
-      443 CALL                             R17 3 1
-      444 SETTABLEKS                       R17 R16 K42 ["LeftArmAssetSelector"]
-      446 MOVE                             R17 R11
-      447 JUMPIFNOT                        R17 ; [+40]
-      448 GETUPVAL                         R17 7
-      449 GETUPVAL                         R18 11
-      450 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      451 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      453 LOADK                            R22 K13 ["BodySettings"]
-      454 LOADK                            R23 K100 ["AppearanceSectionRightArm"]
-      455 NAMECALL                         R20 R1 K15 ["getText"]
-      457 CALL                             R20 3 1
-      458 SETTABLEKS                       R20 R19 K31 ["text"]
-      460 MOVE                             R20 R3
-      461 CALL                             R20 0 1
-      462 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      464 DUPTABLE                         R20 K60 [{"Content"}]
-      465 GETUPVAL                         R21 7
-      466 GETUPVAL                         R22 12
-      467 DUPTABLE                         R23 K73 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
-      468 GETTABLEKS                       R24 R6 K101 ["bodyAppearanceCustomPartsRightArm"]
-      470 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      472 NEWTABLE                         R24 0 2
-      474 GETIMPORT                        R25 K103 [Enum.AssetType.RightArm]
-      476 GETIMPORT                        R26 K71 [Enum.AssetType.Model]
-      478 SETLIST                          R24 R25 2 [1]
-      480 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      482 SETTABLEKS                       R12 R23 K63 ["assetCannotBeEmpty"]
-      484 CALL                             R21 2 1
-      485 SETTABLEKS                       R21 R20 K59 ["Content"]
-      487 CALL                             R17 3 1
-      488 SETTABLEKS                       R17 R16 K43 ["RightArmAssetSelector"]
-      490 MOVE                             R17 R11
-      491 JUMPIFNOT                        R17 ; [+40]
-      492 GETUPVAL                         R17 7
-      493 GETUPVAL                         R18 11
-      494 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      495 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      497 LOADK                            R22 K13 ["BodySettings"]
-      498 LOADK                            R23 K104 ["AppearanceSectionLeftLeg"]
-      499 NAMECALL                         R20 R1 K15 ["getText"]
-      501 CALL                             R20 3 1
-      502 SETTABLEKS                       R20 R19 K31 ["text"]
-      504 MOVE                             R20 R3
-      505 CALL                             R20 0 1
-      506 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      508 DUPTABLE                         R20 K60 [{"Content"}]
-      509 GETUPVAL                         R21 7
-      510 GETUPVAL                         R22 12
-      511 DUPTABLE                         R23 K73 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
-      512 GETTABLEKS                       R24 R6 K105 ["bodyAppearanceCustomPartsLeftLeg"]
-      514 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      516 NEWTABLE                         R24 0 2
-      518 GETIMPORT                        R25 K107 [Enum.AssetType.LeftLeg]
-      520 GETIMPORT                        R26 K71 [Enum.AssetType.Model]
-      522 SETLIST                          R24 R25 2 [1]
-      524 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      526 SETTABLEKS                       R12 R23 K63 ["assetCannotBeEmpty"]
-      528 CALL                             R21 2 1
-      529 SETTABLEKS                       R21 R20 K59 ["Content"]
-      531 CALL                             R17 3 1
-      532 SETTABLEKS                       R17 R16 K44 ["LeftLegAssetSelector"]
-      534 MOVE                             R17 R11
-      535 JUMPIFNOT                        R17 ; [+40]
-      536 GETUPVAL                         R17 7
-      537 GETUPVAL                         R18 11
-      538 DUPTABLE                         R19 K57 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
-      539 SETTABLEKS                       R10 R19 K54 ["minTextLabelWidth"]
-      541 LOADK                            R22 K13 ["BodySettings"]
-      542 LOADK                            R23 K108 ["AppearanceSectionRightLeg"]
-      543 NAMECALL                         R20 R1 K15 ["getText"]
-      545 CALL                             R20 3 1
-      546 SETTABLEKS                       R20 R19 K31 ["text"]
-      548 MOVE                             R20 R3
-      549 CALL                             R20 0 1
-      550 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
-      552 DUPTABLE                         R20 K60 [{"Content"}]
-      553 GETUPVAL                         R21 7
-      554 GETUPVAL                         R22 12
-      555 DUPTABLE                         R23 K73 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
-      556 GETTABLEKS                       R24 R6 K109 ["bodyAppearanceCustomPartsRightLeg"]
-      558 SETTABLEKS                       R24 R23 K61 ["assetIdSetting"]
-      560 NEWTABLE                         R24 0 2
-      562 GETIMPORT                        R25 K111 [Enum.AssetType.RightLeg]
-      564 GETIMPORT                        R26 K71 [Enum.AssetType.Model]
-      566 SETLIST                          R24 R25 2 [1]
-      568 SETTABLEKS                       R24 R23 K62 ["expectedAssetType"]
-      570 SETTABLEKS                       R12 R23 K63 ["assetCannotBeEmpty"]
-      572 CALL                             R21 2 1
-      573 SETTABLEKS                       R21 R20 K59 ["Content"]
-      575 CALL                             R17 3 1
-      576 SETTABLEKS                       R17 R16 K45 ["RightLegAssetSelector"]
-      578 CALL                             R13 3 -1
-      579 RETURN                           R13 -1
+      141 MOVE                             R17 R11
+      142 JUMPIFNOT                        R17 ; [+40]
+      143 GETUPVAL                         R17 7
+      144 GETUPVAL                         R18 10
+      145 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      146 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      148 LOADK                            R22 K13 ["BodySettings"]
+      149 LOADK                            R23 K57 ["AppearanceSectionHead"]
+      150 NAMECALL                         R20 R1 K15 ["getText"]
+      152 CALL                             R20 3 1
+      153 SETTABLEKS                       R20 R19 K31 ["text"]
+      155 MOVE                             R20 R3
+      156 CALL                             R20 0 1
+      157 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      159 DUPTABLE                         R20 K59 [{"Content"}]
+      160 GETUPVAL                         R21 7
+      161 GETUPVAL                         R22 11
+      162 DUPTABLE                         R23 K63 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
+      163 GETTABLEKS                       R24 R6 K64 ["bodyAppearanceCustomPartsHead"]
+      165 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      167 NEWTABLE                         R24 0 2
+      169 GETIMPORT                        R25 K67 [Enum.AssetType.Head]
+      171 GETIMPORT                        R26 K69 [Enum.AssetType.DynamicHead]
+      173 SETLIST                          R24 R25 2 [1]
+      175 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      177 SETTABLEKS                       R12 R23 K62 ["assetCannotBeEmpty"]
+      179 CALL                             R21 2 1
+      180 SETTABLEKS                       R21 R20 K58 ["Content"]
+      182 CALL                             R17 3 1
+      183 SETTABLEKS                       R17 R16 K36 ["HeadAssetSelector"]
+      185 MOVE                             R17 R11
+      186 JUMPIFNOT                        R17 ; [+34]
+      187 NOT                              R17 R8
+      188 JUMPIFNOT                        R17 ; [+32]
+      189 GETUPVAL                         R17 7
+      190 GETUPVAL                         R18 10
+      191 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      192 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      194 LOADK                            R22 K13 ["BodySettings"]
+      195 LOADK                            R23 K70 ["AppearanceSectionMood"]
+      196 NAMECALL                         R20 R1 K15 ["getText"]
+      198 CALL                             R20 3 1
+      199 SETTABLEKS                       R20 R19 K31 ["text"]
+      201 MOVE                             R20 R3
+      202 CALL                             R20 0 1
+      203 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      205 DUPTABLE                         R20 K59 [{"Content"}]
+      206 GETUPVAL                         R21 7
+      207 GETUPVAL                         R22 11
+      208 DUPTABLE                         R23 K72 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      209 GETTABLEKS                       R24 R6 K73 ["bodyAppearanceCustomPartsMood"]
+      211 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      213 GETIMPORT                        R24 K75 [Enum.AssetType.Animation]
+      215 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      217 CALL                             R21 2 1
+      218 SETTABLEKS                       R21 R20 K58 ["Content"]
+      220 CALL                             R17 3 1
+      221 SETTABLEKS                       R17 R16 K37 ["MoodAssetSelector"]
+      223 GETUPVAL                         R17 12
+      224 JUMPIFNOT                        R17 ; [+40]
+      225 MOVE                             R17 R11
+      226 JUMPIFNOT                        R17 ; [+38]
+      227 GETUPVAL                         R18 13
+      228 CALL                             R18 0 1
+      229 NOT                              R17 R18
+      230 JUMPIFNOT                        R17 ; [+34]
+      231 NOT                              R17 R8
+      232 JUMPIFNOT                        R17 ; [+32]
+      233 GETUPVAL                         R17 7
+      234 GETUPVAL                         R18 10
+      235 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      236 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      238 LOADK                            R22 K13 ["BodySettings"]
+      239 LOADK                            R23 K76 ["AppearanceSectionEyebrow"]
+      240 NAMECALL                         R20 R1 K15 ["getText"]
+      242 CALL                             R20 3 1
+      243 SETTABLEKS                       R20 R19 K31 ["text"]
+      245 MOVE                             R20 R3
+      246 CALL                             R20 0 1
+      247 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      249 DUPTABLE                         R20 K59 [{"Content"}]
+      250 GETUPVAL                         R21 7
+      251 GETUPVAL                         R22 11
+      252 DUPTABLE                         R23 K72 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      253 GETTABLEKS                       R24 R6 K77 ["bodyAppearanceCustomPartsEyebrow"]
+      255 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      257 GETIMPORT                        R24 K79 [Enum.AssetType.EyebrowAccessory]
+      259 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      261 CALL                             R21 2 1
+      262 SETTABLEKS                       R21 R20 K58 ["Content"]
+      264 CALL                             R17 3 1
+      265 SETTABLEKS                       R17 R16 K38 ["EyebrowAssetSelector"]
+      267 GETUPVAL                         R17 12
+      268 JUMPIFNOT                        R17 ; [+40]
+      269 MOVE                             R17 R11
+      270 JUMPIFNOT                        R17 ; [+38]
+      271 GETUPVAL                         R18 13
+      272 CALL                             R18 0 1
+      273 NOT                              R17 R18
+      274 JUMPIFNOT                        R17 ; [+34]
+      275 NOT                              R17 R8
+      276 JUMPIFNOT                        R17 ; [+32]
+      277 GETUPVAL                         R17 7
+      278 GETUPVAL                         R18 10
+      279 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      280 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      282 LOADK                            R22 K13 ["BodySettings"]
+      283 LOADK                            R23 K80 ["AppearanceSectionEyelash"]
+      284 NAMECALL                         R20 R1 K15 ["getText"]
+      286 CALL                             R20 3 1
+      287 SETTABLEKS                       R20 R19 K31 ["text"]
+      289 MOVE                             R20 R3
+      290 CALL                             R20 0 1
+      291 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      293 DUPTABLE                         R20 K59 [{"Content"}]
+      294 GETUPVAL                         R21 7
+      295 GETUPVAL                         R22 11
+      296 DUPTABLE                         R23 K72 [{["assetIdSetting"], ["assetCannotBeEmpty"] = True, ["expectedAssetType"]}]
+      297 GETTABLEKS                       R24 R6 K81 ["bodyAppearanceCustomPartsEyelash"]
+      299 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      301 GETIMPORT                        R24 K83 [Enum.AssetType.EyelashAccessory]
+      303 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      305 CALL                             R21 2 1
+      306 SETTABLEKS                       R21 R20 K58 ["Content"]
+      308 CALL                             R17 3 1
+      309 SETTABLEKS                       R17 R16 K39 ["EyelashAssetSelector"]
+      311 MOVE                             R17 R11
+      312 JUMPIFNOT                        R17 ; [+40]
+      313 GETUPVAL                         R17 7
+      314 GETUPVAL                         R18 10
+      315 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      316 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      318 LOADK                            R22 K13 ["BodySettings"]
+      319 LOADK                            R23 K84 ["AppearanceSectionTorso"]
+      320 NAMECALL                         R20 R1 K15 ["getText"]
+      322 CALL                             R20 3 1
+      323 SETTABLEKS                       R20 R19 K31 ["text"]
+      325 MOVE                             R20 R3
+      326 CALL                             R20 0 1
+      327 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      329 DUPTABLE                         R20 K59 [{"Content"}]
+      330 GETUPVAL                         R21 7
+      331 GETUPVAL                         R22 11
+      332 DUPTABLE                         R23 K63 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
+      333 GETTABLEKS                       R24 R6 K85 ["bodyAppearanceCustomPartsTorso"]
+      335 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      337 NEWTABLE                         R24 0 2
+      339 GETIMPORT                        R25 K87 [Enum.AssetType.Torso]
+      341 GETIMPORT                        R26 K89 [Enum.AssetType.Model]
+      343 SETLIST                          R24 R25 2 [1]
+      345 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      347 SETTABLEKS                       R12 R23 K62 ["assetCannotBeEmpty"]
+      349 CALL                             R21 2 1
+      350 SETTABLEKS                       R21 R20 K58 ["Content"]
+      352 CALL                             R17 3 1
+      353 SETTABLEKS                       R17 R16 K40 ["TorsoAssetSelector"]
+      355 MOVE                             R17 R11
+      356 JUMPIFNOT                        R17 ; [+40]
+      357 GETUPVAL                         R17 7
+      358 GETUPVAL                         R18 10
+      359 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      360 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      362 LOADK                            R22 K13 ["BodySettings"]
+      363 LOADK                            R23 K90 ["AppearanceSectionLeftArm"]
+      364 NAMECALL                         R20 R1 K15 ["getText"]
+      366 CALL                             R20 3 1
+      367 SETTABLEKS                       R20 R19 K31 ["text"]
+      369 MOVE                             R20 R3
+      370 CALL                             R20 0 1
+      371 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      373 DUPTABLE                         R20 K59 [{"Content"}]
+      374 GETUPVAL                         R21 7
+      375 GETUPVAL                         R22 11
+      376 DUPTABLE                         R23 K63 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
+      377 GETTABLEKS                       R24 R6 K91 ["bodyAppearanceCustomPartsLeftArm"]
+      379 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      381 NEWTABLE                         R24 0 2
+      383 GETIMPORT                        R25 K93 [Enum.AssetType.LeftArm]
+      385 GETIMPORT                        R26 K89 [Enum.AssetType.Model]
+      387 SETLIST                          R24 R25 2 [1]
+      389 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      391 SETTABLEKS                       R12 R23 K62 ["assetCannotBeEmpty"]
+      393 CALL                             R21 2 1
+      394 SETTABLEKS                       R21 R20 K58 ["Content"]
+      396 CALL                             R17 3 1
+      397 SETTABLEKS                       R17 R16 K41 ["LeftArmAssetSelector"]
+      399 MOVE                             R17 R11
+      400 JUMPIFNOT                        R17 ; [+40]
+      401 GETUPVAL                         R17 7
+      402 GETUPVAL                         R18 10
+      403 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      404 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      406 LOADK                            R22 K13 ["BodySettings"]
+      407 LOADK                            R23 K94 ["AppearanceSectionRightArm"]
+      408 NAMECALL                         R20 R1 K15 ["getText"]
+      410 CALL                             R20 3 1
+      411 SETTABLEKS                       R20 R19 K31 ["text"]
+      413 MOVE                             R20 R3
+      414 CALL                             R20 0 1
+      415 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      417 DUPTABLE                         R20 K59 [{"Content"}]
+      418 GETUPVAL                         R21 7
+      419 GETUPVAL                         R22 11
+      420 DUPTABLE                         R23 K63 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
+      421 GETTABLEKS                       R24 R6 K95 ["bodyAppearanceCustomPartsRightArm"]
+      423 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      425 NEWTABLE                         R24 0 2
+      427 GETIMPORT                        R25 K97 [Enum.AssetType.RightArm]
+      429 GETIMPORT                        R26 K89 [Enum.AssetType.Model]
+      431 SETLIST                          R24 R25 2 [1]
+      433 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      435 SETTABLEKS                       R12 R23 K62 ["assetCannotBeEmpty"]
+      437 CALL                             R21 2 1
+      438 SETTABLEKS                       R21 R20 K58 ["Content"]
+      440 CALL                             R17 3 1
+      441 SETTABLEKS                       R17 R16 K42 ["RightArmAssetSelector"]
+      443 MOVE                             R17 R11
+      444 JUMPIFNOT                        R17 ; [+40]
+      445 GETUPVAL                         R17 7
+      446 GETUPVAL                         R18 10
+      447 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      448 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      450 LOADK                            R22 K13 ["BodySettings"]
+      451 LOADK                            R23 K98 ["AppearanceSectionLeftLeg"]
+      452 NAMECALL                         R20 R1 K15 ["getText"]
+      454 CALL                             R20 3 1
+      455 SETTABLEKS                       R20 R19 K31 ["text"]
+      457 MOVE                             R20 R3
+      458 CALL                             R20 0 1
+      459 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      461 DUPTABLE                         R20 K59 [{"Content"}]
+      462 GETUPVAL                         R21 7
+      463 GETUPVAL                         R22 11
+      464 DUPTABLE                         R23 K63 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
+      465 GETTABLEKS                       R24 R6 K99 ["bodyAppearanceCustomPartsLeftLeg"]
+      467 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      469 NEWTABLE                         R24 0 2
+      471 GETIMPORT                        R25 K101 [Enum.AssetType.LeftLeg]
+      473 GETIMPORT                        R26 K89 [Enum.AssetType.Model]
+      475 SETLIST                          R24 R25 2 [1]
+      477 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      479 SETTABLEKS                       R12 R23 K62 ["assetCannotBeEmpty"]
+      481 CALL                             R21 2 1
+      482 SETTABLEKS                       R21 R20 K58 ["Content"]
+      484 CALL                             R17 3 1
+      485 SETTABLEKS                       R17 R16 K43 ["LeftLegAssetSelector"]
+      487 MOVE                             R17 R11
+      488 JUMPIFNOT                        R17 ; [+40]
+      489 GETUPVAL                         R17 7
+      490 GETUPVAL                         R18 10
+      491 DUPTABLE                         R19 K56 [{["minTextLabelWidth"], ["textLabelTags"] = "AvatarSettings-LeftTextPrimary", ["text"], ["layoutOrder"]}]
+      492 SETTABLEKS                       R10 R19 K53 ["minTextLabelWidth"]
+      494 LOADK                            R22 K13 ["BodySettings"]
+      495 LOADK                            R23 K102 ["AppearanceSectionRightLeg"]
+      496 NAMECALL                         R20 R1 K15 ["getText"]
+      498 CALL                             R20 3 1
+      499 SETTABLEKS                       R20 R19 K31 ["text"]
+      501 MOVE                             R20 R3
+      502 CALL                             R20 0 1
+      503 SETTABLEKS                       R20 R19 K32 ["layoutOrder"]
+      505 DUPTABLE                         R20 K59 [{"Content"}]
+      506 GETUPVAL                         R21 7
+      507 GETUPVAL                         R22 11
+      508 DUPTABLE                         R23 K63 [{"assetIdSetting", "expectedAssetType", "assetCannotBeEmpty"}]
+      509 GETTABLEKS                       R24 R6 K103 ["bodyAppearanceCustomPartsRightLeg"]
+      511 SETTABLEKS                       R24 R23 K60 ["assetIdSetting"]
+      513 NEWTABLE                         R24 0 2
+      515 GETIMPORT                        R25 K105 [Enum.AssetType.RightLeg]
+      517 GETIMPORT                        R26 K89 [Enum.AssetType.Model]
+      519 SETLIST                          R24 R25 2 [1]
+      521 SETTABLEKS                       R24 R23 K61 ["expectedAssetType"]
+      523 SETTABLEKS                       R12 R23 K62 ["assetCannotBeEmpty"]
+      525 CALL                             R21 2 1
+      526 SETTABLEKS                       R21 R20 K58 ["Content"]
+      528 CALL                             R17 3 1
+      529 SETTABLEKS                       R17 R16 K44 ["RightLegAssetSelector"]
+      531 CALL                             R13 3 -1
+      532 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -511,8 +477,8 @@ MAIN:
       136 CAPTURE                          VAL R14
       137 CAPTURE                          VAL R4
       138 CAPTURE                          VAL R6
-      139 CAPTURE                          VAL R17
-      140 CAPTURE                          VAL R9
-      141 CAPTURE                          VAL R1
-      142 CAPTURE                          VAL R15
+      139 CAPTURE                          VAL R9
+      140 CAPTURE                          VAL R1
+      141 CAPTURE                          VAL R15
+      142 CAPTURE                          VAL R17
       143 RETURN                           R18 1

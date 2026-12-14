@@ -4,27 +4,34 @@ MAIN:
         3 LOADK                            R2 K2 ["Dialog"]
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
-        7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Bin"]
-       11 GETTABLEKS                       R2 R2 K7 ["Common"]
-       13 GETTABLEKS                       R2 R2 K8 ["defineLuaFlags"]
-       15 CALL                             R1 1 0
-       16 GETIMPORT                        R1 K5 [require]
-       18 GETTABLEKS                       R2 R0 K6 ["Bin"]
-       20 GETTABLEKS                       R2 R2 K7 ["Common"]
-       22 GETTABLEKS                       R2 R2 K9 ["pluginType"]
-       24 CALL                             R1 1 1
-       25 GETTABLEKS                       R2 R1 K10 ["get"]
-       27 CALL                             R2 0 1
-       28 GETTABLEKS                       R3 R1 K11 ["Standalone"]
-       30 JUMPIFEQ                         R2 R3 ; [+2]
-       32 RETURN                           R0 0
-       33 GETIMPORT                        R2 K5 [require]
-       35 GETTABLEKS                       R3 R0 K6 ["Bin"]
-       37 GETTABLEKS                       R3 R3 K7 ["Common"]
-       39 GETTABLEKS                       R3 R3 K12 ["setup"]
-       41 CALL                             R2 1 1
-       42 MOVE                             R3 R2
-       43 GETIMPORT                        R4 K14 [plugin]
-       45 CALL                             R3 1 0
-       46 RETURN                           R0 0
+        7 GETIMPORT                        R1 K5 [plugin]
+        9 LOADK                            R3 K6 ["__RBX_PreInit"]
+       10 NAMECALL                         R1 R1 K7 ["FindFirstChild"]
+       12 CALL                             R1 2 1
+       13 JUMPIFEQKNIL                     R1 ; [+4]
+       15 LOADNIL                          R2
+       16 SETTABLEKS                       R2 R1 K8 ["Parent"]
+       18 GETIMPORT                        R2 K10 [require]
+       20 GETTABLEKS                       R3 R0 K11 ["Bin"]
+       22 GETTABLEKS                       R3 R3 K12 ["Common"]
+       24 GETTABLEKS                       R3 R3 K13 ["defineLuaFlags"]
+       26 CALL                             R2 1 0
+       27 GETIMPORT                        R2 K10 [require]
+       29 GETTABLEKS                       R3 R0 K11 ["Bin"]
+       31 GETTABLEKS                       R3 R3 K12 ["Common"]
+       33 GETTABLEKS                       R3 R3 K14 ["pluginType"]
+       35 CALL                             R2 1 1
+       36 GETTABLEKS                       R3 R2 K15 ["get"]
+       38 CALL                             R3 0 1
+       39 GETTABLEKS                       R4 R2 K16 ["Standalone"]
+       41 JUMPIFEQ                         R3 R4 ; [+2]
+       43 RETURN                           R0 0
+       44 GETIMPORT                        R3 K10 [require]
+       46 GETTABLEKS                       R4 R0 K11 ["Bin"]
+       48 GETTABLEKS                       R4 R4 K12 ["Common"]
+       50 GETTABLEKS                       R4 R4 K17 ["setup"]
+       52 CALL                             R3 1 1
+       53 MOVE                             R4 R3
+       54 GETIMPORT                        R5 K5 [plugin]
+       56 CALL                             R4 1 0
+       57 RETURN                           R0 0

@@ -205,19 +205,19 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K6 ["Packages"]
-       18 GETTABLEKS                       R3 R3 K8 ["Foundation"]
+       18 GETTABLEKS                       R3 R3 K8 ["Framework"]
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
+       25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
-       28 GETTABLEKS                       R4 R3 K10 ["Util"]
+       28 GETTABLEKS                       R4 R2 K10 ["Util"]
        30 GETTABLEKS                       R4 R4 K11 ["LayoutOrderIterator"]
-       32 GETTABLEKS                       R5 R3 K12 ["UI"]
+       32 GETTABLEKS                       R5 R2 K12 ["UI"]
        34 GETTABLEKS                       R6 R5 K13 ["Pane"]
        36 GETTABLEKS                       R7 R5 K14 ["SplitPane"]
        38 GETIMPORT                        R8 K5 [require]
@@ -236,104 +236,104 @@ MAIN:
        58 LOADNIL                          R9
        59 GETIMPORT                        R10 K5 [require]
        61 GETIMPORT                        R11 K1 [script]
-       63 GETTABLEKS                       R11 R11 K19 ["MainView"]
+       63 GETTABLEKS                       R11 R11 K19 ["ContextMenu"]
        65 CALL                             R10 1 1
        66 GETIMPORT                        R11 K5 [require]
        68 GETIMPORT                        R12 K1 [script]
-       70 GETTABLEKS                       R12 R12 K20 ["Sidebar"]
+       70 GETTABLEKS                       R12 R12 K20 ["Dialogs"]
        72 CALL                             R11 1 1
        73 GETIMPORT                        R12 K5 [require]
        75 GETIMPORT                        R13 K1 [script]
-       77 GETTABLEKS                       R13 R13 K20 ["Sidebar"]
-       79 GETTABLEKS                       R13 R13 K21 ["ToggleButton"]
-       81 CALL                             R12 1 1
-       82 GETIMPORT                        R13 K5 [require]
-       84 GETIMPORT                        R14 K1 [script]
-       86 GETTABLEKS                       R14 R14 K22 ["Dialogs"]
+       77 GETTABLEKS                       R13 R13 K21 ["DragInvalidPopover"]
+       79 CALL                             R12 1 1
+       80 GETIMPORT                        R13 K5 [require]
+       82 GETTABLEKS                       R14 R0 K15 ["Src"]
+       84 GETTABLEKS                       R14 R14 K22 ["Controllers"]
+       86 GETTABLEKS                       R14 R14 K23 ["LayoutController"]
        88 CALL                             R13 1 1
        89 GETIMPORT                        R14 K5 [require]
        91 GETIMPORT                        R15 K1 [script]
-       93 GETTABLEKS                       R15 R15 K23 ["ContextMenu"]
+       93 GETTABLEKS                       R15 R15 K24 ["MainView"]
        95 CALL                             R14 1 1
        96 GETIMPORT                        R15 K5 [require]
        98 GETIMPORT                        R16 K1 [script]
-      100 GETTABLEKS                       R16 R16 K24 ["Toast"]
+      100 GETTABLEKS                       R16 R16 K25 ["Sidebar"]
       102 CALL                             R15 1 1
       103 GETIMPORT                        R16 K5 [require]
       105 GETIMPORT                        R17 K1 [script]
-      107 GETTABLEKS                       R17 R17 K25 ["DragInvalidPopover"]
-      109 CALL                             R16 1 1
-      110 GETIMPORT                        R17 K5 [require]
-      112 GETTABLEKS                       R18 R0 K15 ["Src"]
-      114 GETTABLEKS                       R18 R18 K26 ["Components"]
-      116 GETTABLEKS                       R18 R18 K27 ["Shared"]
-      118 GETTABLEKS                       R18 R18 K28 ["TutorialTooltip"]
-      120 CALL                             R17 1 1
-      121 GETIMPORT                        R18 K5 [require]
-      123 GETTABLEKS                       R19 R0 K15 ["Src"]
-      125 GETTABLEKS                       R19 R19 K29 ["Types"]
-      127 CALL                             R18 1 1
-      128 GETIMPORT                        R19 K5 [require]
-      130 GETTABLEKS                       R20 R0 K15 ["Src"]
-      132 GETTABLEKS                       R20 R20 K30 ["Controllers"]
-      134 GETTABLEKS                       R20 R20 K31 ["LayoutController"]
+      107 GETTABLEKS                       R17 R17 K25 ["Sidebar"]
+      109 GETTABLEKS                       R17 R17 K26 ["ToggleButton"]
+      111 CALL                             R16 1 1
+      112 GETIMPORT                        R17 K5 [require]
+      114 GETIMPORT                        R18 K1 [script]
+      116 GETTABLEKS                       R18 R18 K27 ["Toast"]
+      118 CALL                             R17 1 1
+      119 GETIMPORT                        R18 K5 [require]
+      121 GETTABLEKS                       R19 R0 K15 ["Src"]
+      123 GETTABLEKS                       R19 R19 K28 ["Components"]
+      125 GETTABLEKS                       R19 R19 K29 ["Shared"]
+      127 GETTABLEKS                       R19 R19 K30 ["TutorialTooltip"]
+      129 CALL                             R18 1 1
+      130 GETIMPORT                        R19 K5 [require]
+      132 GETTABLEKS                       R20 R0 K15 ["Src"]
+      134 GETTABLEKS                       R20 R20 K31 ["Types"]
       136 CALL                             R19 1 1
       137 GETIMPORT                        R20 K5 [require]
       139 GETTABLEKS                       R21 R0 K15 ["Src"]
       141 GETTABLEKS                       R21 R21 K16 ["Flags"]
       143 GETTABLEKS                       R21 R21 K32 ["getFFlagAmrStudioToastsIntegration"]
       145 CALL                             R20 1 1
-      146 GETTABLEKS                       R21 R1 K33 ["useEffect"]
-      148 GETTABLEKS                       R22 R1 K34 ["useRef"]
+      146 GETTABLEKS                       R21 R3 K33 ["useEffect"]
+      148 GETTABLEKS                       R22 R3 K34 ["useRef"]
       150 GETIMPORT                        R23 K5 [require]
       152 GETTABLEKS                       R24 R0 K15 ["Src"]
       154 GETTABLEKS                       R24 R24 K35 ["Hooks"]
-      156 GETTABLEKS                       R24 R24 K36 ["useDialogs"]
+      156 GETTABLEKS                       R24 R24 K36 ["useAppSizes"]
       158 CALL                             R23 1 1
       159 GETIMPORT                        R24 K5 [require]
       161 GETTABLEKS                       R25 R0 K15 ["Src"]
       163 GETTABLEKS                       R25 R25 K35 ["Hooks"]
-      165 GETTABLEKS                       R25 R25 K37 ["useIsCompact"]
+      165 GETTABLEKS                       R25 R25 K37 ["useDialogs"]
       167 CALL                             R24 1 1
       168 GETIMPORT                        R25 K5 [require]
       170 GETTABLEKS                       R26 R0 K15 ["Src"]
       172 GETTABLEKS                       R26 R26 K35 ["Hooks"]
-      174 GETTABLEKS                       R26 R26 K38 ["useAppSizes"]
+      174 GETTABLEKS                       R26 R26 K38 ["useExplorerInfo"]
       176 CALL                             R25 1 1
       177 GETIMPORT                        R26 K5 [require]
       179 GETTABLEKS                       R27 R0 K15 ["Src"]
       181 GETTABLEKS                       R27 R27 K35 ["Hooks"]
-      183 GETTABLEKS                       R27 R27 K39 ["useShowSidebar"]
+      183 GETTABLEKS                       R27 R27 K39 ["useIsCompact"]
       185 CALL                             R26 1 1
       186 GETIMPORT                        R27 K5 [require]
       188 GETTABLEKS                       R28 R0 K15 ["Src"]
       190 GETTABLEKS                       R28 R28 K35 ["Hooks"]
-      192 GETTABLEKS                       R28 R28 K40 ["useExplorerInfo"]
+      192 GETTABLEKS                       R28 R28 K40 ["useShowSidebar"]
       194 CALL                             R27 1 1
       195 DUPCLOSURE                       R28 K41 [PROTO_2]
       196 CAPTURE                          VAL R8
-      197 CAPTURE                          VAL R1
+      197 CAPTURE                          VAL R3
       198 CAPTURE                          VAL R9
       199 CAPTURE                          VAL R4
-      200 CAPTURE                          VAL R19
-      201 CAPTURE                          VAL R26
-      202 CAPTURE                          VAL R24
-      203 CAPTURE                          VAL R23
-      204 CAPTURE                          VAL R27
+      200 CAPTURE                          VAL R13
+      201 CAPTURE                          VAL R27
+      202 CAPTURE                          VAL R26
+      203 CAPTURE                          VAL R24
+      204 CAPTURE                          VAL R25
       205 CAPTURE                          VAL R22
       206 CAPTURE                          VAL R21
-      207 CAPTURE                          VAL R11
-      208 CAPTURE                          VAL R10
-      209 CAPTURE                          VAL R25
+      207 CAPTURE                          VAL R15
+      208 CAPTURE                          VAL R14
+      209 CAPTURE                          VAL R23
       210 CAPTURE                          VAL R7
-      211 CAPTURE                          VAL R12
-      212 CAPTURE                          VAL R13
-      213 CAPTURE                          VAL R14
+      211 CAPTURE                          VAL R16
+      212 CAPTURE                          VAL R11
+      213 CAPTURE                          VAL R10
       214 CAPTURE                          VAL R20
-      215 CAPTURE                          VAL R15
-      216 CAPTURE                          VAL R16
-      217 CAPTURE                          VAL R2
-      218 CAPTURE                          VAL R17
-      219 CAPTURE                          VAL R18
+      215 CAPTURE                          VAL R17
+      216 CAPTURE                          VAL R12
+      217 CAPTURE                          VAL R1
+      218 CAPTURE                          VAL R18
+      219 CAPTURE                          VAL R19
       220 CAPTURE                          VAL R6
       221 RETURN                           R28 1

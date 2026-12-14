@@ -417,50 +417,50 @@ MAIN:
        10 NAMECALL                         R1 R1 K7 ["FindFirstAncestor"]
        12 CALL                             R1 2 1
        13 GETIMPORT                        R2 K9 [require]
-       15 GETTABLEKS                       R3 R1 K10 ["Src"]
-       17 GETTABLEKS                       R3 R3 K11 ["Types"]
+       15 GETTABLEKS                       R3 R1 K10 ["Packages"]
+       17 GETTABLEKS                       R3 R3 K11 ["Dash"]
        19 CALL                             R2 1 1
        20 GETIMPORT                        R3 K9 [require]
-       22 GETTABLEKS                       R4 R1 K12 ["Packages"]
-       24 GETTABLEKS                       R4 R4 K13 ["Dash"]
+       22 GETTABLEKS                       R4 R1 K10 ["Packages"]
+       24 GETTABLEKS                       R4 R4 K12 ["Foundation"]
        26 CALL                             R3 1 1
        27 GETIMPORT                        R4 K9 [require]
-       29 GETTABLEKS                       R5 R1 K12 ["Packages"]
-       31 GETTABLEKS                       R5 R5 K14 ["React"]
+       29 GETTABLEKS                       R5 R1 K10 ["Packages"]
+       31 GETTABLEKS                       R5 R5 K13 ["Framework"]
        33 CALL                             R4 1 1
        34 GETIMPORT                        R5 K9 [require]
-       36 GETTABLEKS                       R6 R1 K12 ["Packages"]
-       38 GETTABLEKS                       R6 R6 K15 ["Foundation"]
+       36 GETTABLEKS                       R6 R1 K10 ["Packages"]
+       38 GETTABLEKS                       R6 R6 K14 ["React"]
        40 CALL                             R5 1 1
        41 GETIMPORT                        R6 K9 [require]
-       43 GETTABLEKS                       R7 R1 K12 ["Packages"]
-       45 GETTABLEKS                       R7 R7 K16 ["Framework"]
+       43 GETTABLEKS                       R7 R1 K15 ["Src"]
+       45 GETTABLEKS                       R7 R7 K16 ["Types"]
        47 CALL                             R6 1 1
-       48 GETTABLEKS                       R7 R6 K17 ["ContextServices"]
+       48 GETTABLEKS                       R7 R4 K17 ["ContextServices"]
        50 GETTABLEKS                       R8 R7 K18 ["Localization"]
        52 GETIMPORT                        R9 K9 [require]
-       54 GETTABLEKS                       R10 R1 K10 ["Src"]
+       54 GETTABLEKS                       R10 R1 K15 ["Src"]
        56 GETTABLEKS                       R10 R10 K19 ["Controllers"]
        58 GETTABLEKS                       R10 R10 K20 ["ItemsController"]
        60 CALL                             R9 1 1
        61 GETIMPORT                        R10 K9 [require]
-       63 GETTABLEKS                       R11 R1 K10 ["Src"]
+       63 GETTABLEKS                       R11 R1 K15 ["Src"]
        65 GETTABLEKS                       R11 R11 K21 ["Util"]
        67 GETTABLEKS                       R11 R11 K22 ["copyAssetInfosToClipboard"]
        69 CALL                             R10 1 1
        70 DUPCLOSURE                       R11 K23 [PROTO_0]
        71 CAPTURE                          VAL R9
-       72 CAPTURE                          VAL R2
-       73 CAPTURE                          VAL R4
-       74 CAPTURE                          VAL R5
+       72 CAPTURE                          VAL R6
+       73 CAPTURE                          VAL R5
+       74 CAPTURE                          VAL R3
        75 DUPCLOSURE                       R12 K24 [PROTO_4]
        76 CAPTURE                          VAL R9
        77 CAPTURE                          VAL R8
-       78 CAPTURE                          VAL R5
+       78 CAPTURE                          VAL R3
        79 CAPTURE                          VAL R10
-       80 CAPTURE                          VAL R2
-       81 CAPTURE                          VAL R4
-       82 CAPTURE                          VAL R3
+       80 CAPTURE                          VAL R6
+       81 CAPTURE                          VAL R5
+       82 CAPTURE                          VAL R2
        83 CAPTURE                          VAL R11
        84 CAPTURE                          VAL R0
        85 RETURN                           R12 1

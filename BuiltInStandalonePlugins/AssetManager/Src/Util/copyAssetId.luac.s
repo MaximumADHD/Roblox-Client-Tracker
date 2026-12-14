@@ -13,77 +13,74 @@ PROTO_0:
        13 RETURN                           R2 1
 
 PROTO_1:
-        0 GETUPVAL                         R3 0
-        1 JUMPIFNOT                        R3 ; [+3]
+        0 GETUPVAL                         R2 0
+        1 JUMPIFNOT                        R2 ; [+2]
         2 GETUPVAL                         R3 0
         3 GETTABLE                         R2 R3 R1
-        4 JUMPIF                           R2 ; [+1]
-        5 LOADNIL                          R2
-        6 JUMPIFNOT                        R2 ; [+7]
-        7 LOADK                            R3 K0 ["rbxassetid://%*&version=%*"]
-        8 MOVE                             R5 R0
-        9 MOVE                             R6 R2
-       10 NAMECALL                         R3 R3 K1 ["format"]
-       12 CALL                             R3 3 1
-       13 RETURN                           R3 1
-       14 LOADK                            R3 K2 ["rbxassetid://%*"]
-       15 MOVE                             R5 R0
-       16 NAMECALL                         R3 R3 K1 ["format"]
-       18 CALL                             R3 2 1
-       19 RETURN                           R3 1
+        4 JUMPIFNOT                        R2 ; [+7]
+        5 LOADK                            R3 K0 ["rbxassetid://%*&version=%*"]
+        6 MOVE                             R5 R0
+        7 MOVE                             R6 R2
+        8 NAMECALL                         R3 R3 K1 ["format"]
+       10 CALL                             R3 3 1
+       11 RETURN                           R3 1
+       12 LOADK                            R3 K2 ["rbxassetid://%*"]
+       13 MOVE                             R5 R0
+       14 NAMECALL                         R3 R3 K1 ["format"]
+       16 CALL                             R3 2 1
+       17 RETURN                           R3 1
 
 PROTO_2:
         0 LENGTH                           R3 R0
-        1 JUMPIFNOTEQKN                    R3 K0 [1] ; [+31]
+        1 JUMPIFNOTEQKN                    R3 K0 [1] ; [+30]
         3 GETTABLEN                        R3 R0 1
-        4 JUMPIFNOT                        R2 ; [+2]
-        5 GETTABLEN                        R4 R2 1
-        6 JUMPIF                           R4 ; [+1]
-        7 LOADNIL                          R4
-        8 JUMPIFNOT                        R1 ; [+18]
-        9 GETUPVAL                         R5 0
-       10 JUMPIFNOT                        R4 ; [+7]
-       11 LOADK                            R7 K1 ["rbxassetid://%*&version=%*"]
-       12 MOVE                             R9 R3
-       13 MOVE                             R10 R4
-       14 NAMECALL                         R7 R7 K2 ["format"]
-       16 CALL                             R7 3 1
-       17 JUMP                             ; [+5]
-       18 LOADK                            R7 K3 ["rbxassetid://%*"]
-       19 MOVE                             R9 R3
-       20 NAMECALL                         R7 R7 K2 ["format"]
-       22 CALL                             R7 2 1
-       23 NAMECALL                         R5 R5 K4 ["CopyToClipboard"]
-       25 CALL                             R5 2 0
-       26 RETURN                           R0 0
-       27 GETUPVAL                         R5 0
-       28 MOVE                             R7 R3
-       29 NAMECALL                         R5 R5 K4 ["CopyToClipboard"]
-       31 CALL                             R5 2 0
-       32 RETURN                           R0 0
-       33 LOADNIL                          R3
-       34 JUMPIFNOT                        R1 ; [+13]
-       35 GETUPVAL                         R4 1
-       36 GETUPVAL                         R6 2
-       37 GETTABLEKS                       R6 R6 K5 ["map"]
-       39 MOVE                             R7 R0
-       40 NEWCLOSURE                       R8 P0
-       41 CAPTURE                          VAL R2
-       42 CALL                             R6 2 -1
-       43 NAMECALL                         R4 R4 K6 ["JSONEncode"]
-       45 CALL                             R4 -1 1
-       46 MOVE                             R3 R4
-       47 JUMP                             ; [+6]
-       48 GETUPVAL                         R4 1
-       49 MOVE                             R6 R0
-       50 NAMECALL                         R4 R4 K6 ["JSONEncode"]
-       52 CALL                             R4 2 1
-       53 MOVE                             R3 R4
-       54 GETUPVAL                         R4 0
-       55 MOVE                             R6 R3
-       56 NAMECALL                         R4 R4 K4 ["CopyToClipboard"]
-       58 CALL                             R4 2 0
-       59 RETURN                           R0 0
+        4 MOVE                             R4 R2
+        5 JUMPIFNOT                        R4 ; [+1]
+        6 GETTABLEN                        R4 R2 1
+        7 JUMPIFNOT                        R1 ; [+18]
+        8 GETUPVAL                         R5 0
+        9 JUMPIFNOT                        R4 ; [+7]
+       10 LOADK                            R7 K1 ["rbxassetid://%*&version=%*"]
+       11 MOVE                             R9 R3
+       12 MOVE                             R10 R4
+       13 NAMECALL                         R7 R7 K2 ["format"]
+       15 CALL                             R7 3 1
+       16 JUMP                             ; [+5]
+       17 LOADK                            R7 K3 ["rbxassetid://%*"]
+       18 MOVE                             R9 R3
+       19 NAMECALL                         R7 R7 K2 ["format"]
+       21 CALL                             R7 2 1
+       22 NAMECALL                         R5 R5 K4 ["CopyToClipboard"]
+       24 CALL                             R5 2 0
+       25 RETURN                           R0 0
+       26 GETUPVAL                         R5 0
+       27 MOVE                             R7 R3
+       28 NAMECALL                         R5 R5 K4 ["CopyToClipboard"]
+       30 CALL                             R5 2 0
+       31 RETURN                           R0 0
+       32 LOADNIL                          R3
+       33 JUMPIFNOT                        R1 ; [+13]
+       34 GETUPVAL                         R4 1
+       35 GETUPVAL                         R6 2
+       36 GETTABLEKS                       R6 R6 K5 ["map"]
+       38 MOVE                             R7 R0
+       39 NEWCLOSURE                       R8 P0
+       40 CAPTURE                          VAL R2
+       41 CALL                             R6 2 -1
+       42 NAMECALL                         R4 R4 K6 ["JSONEncode"]
+       44 CALL                             R4 -1 1
+       45 MOVE                             R3 R4
+       46 JUMP                             ; [+6]
+       47 GETUPVAL                         R4 1
+       48 MOVE                             R6 R0
+       49 NAMECALL                         R4 R4 K6 ["JSONEncode"]
+       51 CALL                             R4 2 1
+       52 MOVE                             R3 R4
+       53 GETUPVAL                         R4 0
+       54 MOVE                             R6 R3
+       55 NAMECALL                         R4 R4 K4 ["CopyToClipboard"]
+       57 CALL                             R4 2 0
+       58 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
