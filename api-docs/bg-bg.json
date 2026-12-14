@@ -20,7 +20,7 @@
     "code_sample": "local now = DateTime.now()\nprint(typeof(now)) --> DateTime\nprint(now.UnixTimestamp > 1700000000) --> true"
   },
   "@roblox/global/DateTime.fromUnixTimestamp/param/0": {
-    "documentation": "The number of seconds since January 1st, 1970 at 00:00 UTC (the Unix epoch). Must be between -17,987,443,200 and 253,402,300,799 (approximately years 1400 to 9999)."
+    "documentation": "The number of seconds since January 1st, 1970 at 00:00 UTC (the Unix epoch). Must be between <code>-17,987,443,200</code> and <code>253,402,300,799</code> (approximately years 1400 to 9999)."
   },
   "@roblox/global/DateTime.fromUnixTimestamp": {
     "documentation": "Returns a <code>DateTime</code> representing the given Unix timestamp.",
@@ -32,10 +32,10 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/DateTime#fromUnixTimestamp",
-    "code_sample": "local moment = DateTime.fromUnixTimestamp(1000000000)\nprint(moment:ToIsoDate()) --> 2001-09-09T01:46:40Z\nprint(DateTime.fromUnixTimestamp(0):ToIsoDate()) --> 1970-01-01T00:00:00Z"
+    "code_sample": "local moment = DateTime.fromUnixTimestamp(1000000000)\nprint(moment:ToIsoDate()) --> 2001-09-09T01:46:40Z\nprint(DateTime.fromUnixTimestamp(0):ToIsoDate()) --> 1970-01-01T00:00:00Z\n\n-- The timestamp defaults to 0, the Unix epoch\nprint(DateTime.fromUnixTimestamp():ToIsoDate()) --> 1970-01-01T00:00:00Z"
   },
   "@roblox/global/DateTime.fromUnixTimestampMillis/param/0": {
-    "documentation": "The number of milliseconds since January 1st, 1970 at 00:00 UTC (the Unix epoch). Must be between -17,987,443,200,000 and 253,402,300,799,999 (approximately years 1400 to 9999)."
+    "documentation": "The number of milliseconds since January 1st, 1970 at 00:00 UTC (the Unix epoch). Must be between <code>-17,987,443,200,000</code> and <code>253,402,300,799,999</code> (approximately years 1400 to 9999)."
   },
   "@roblox/global/DateTime.fromUnixTimestampMillis": {
     "documentation": "Returns a <code>DateTime</code> representing the given Unix timestamp in milliseconds.",
@@ -47,7 +47,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/DateTime#fromUnixTimestampMillis",
-    "code_sample": "local moment = DateTime.fromUnixTimestampMillis(1500)\nprint(moment.UnixTimestampMillis) --> 1500\n\n-- UnixTimestamp counts whole seconds, so the half second is dropped.\nprint(moment.UnixTimestamp) --> 1"
+    "code_sample": "local moment = DateTime.fromUnixTimestampMillis(1500)\nprint(moment.UnixTimestampMillis) --> 1500\n\n-- UnixTimestamp counts whole seconds, so the half second is dropped.\nprint(moment.UnixTimestamp) --> 1\n\n-- The timestamp defaults to 0, the Unix epoch\nprint(DateTime.fromUnixTimestampMillis().UnixTimestampMillis) --> 0"
   },
   "@roblox/global/DateTime.fromUniversalTime/param/0": {
     "documentation": "The year value, between 1400 and 9999."
@@ -176,7 +176,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/DateTime#fromIsoDate",
-    "code_sample": "local moment = DateTime.fromIsoDate(\"2001-09-09T01:46:40Z\")\nprint(moment.UnixTimestamp) --> 1000000000"
+    "code_sample": ""
   },
   "@roblox/globaltype/DateTime": {
     "documentation": "A data type that represents a moment in time.",
@@ -569,13 +569,17 @@
       "R": "@roblox/globaltype/Color3.R",
       "G": "@roblox/globaltype/Color3.G",
       "B": "@roblox/globaltype/Color3.B",
+      "r": "@roblox/globaltype/Color3.r",
+      "g": "@roblox/globaltype/Color3.g",
+      "b": "@roblox/globaltype/Color3.b",
       "toHSV": "@roblox/globaltype/Color3.toHSV",
       "Lerp": "@roblox/globaltype/Color3.Lerp",
       "ToHSV": "@roblox/globaltype/Color3.ToHSV",
       "ToHex": "@roblox/globaltype/Color3.ToHex",
       "GetLuminance": "@roblox/globaltype/Color3.GetLuminance",
       "GetContrastRatio": "@roblox/globaltype/Color3.GetContrastRatio",
-      "GetContrastingColor": "@roblox/globaltype/Color3.GetContrastingColor"
+      "GetContrastingColor": "@roblox/globaltype/Color3.GetContrastingColor",
+      "lerp": "@roblox/globaltype/Color3.lerp"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3",
     "code_sample": ""
@@ -594,6 +598,21 @@
     "documentation": "The blue value of the color.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3#B",
     "code_sample": "local orange = Color3.new(1, 0.5, 0)\nprint(orange.B) --> 0\n\n-- Multiply by 255 to get the usual 0 to 255 value.\nprint(math.round(orange.B * 255)) --> 0"
+  },
+  "@roblox/globaltype/Color3.r": {
+    "documentation": "The red value of the color.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3#r",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Color3.g": {
+    "documentation": "The green value of the color.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3#g",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Color3.b": {
+    "documentation": "The blue value of the color.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3#b",
+    "code_sample": ""
   },
   "@roblox/globaltype/Color3.toHSV/param/0": {
     "documentation": "The Color3 to convert to HSV."
@@ -779,6 +798,40 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3#GetContrastingColor",
     "code_sample": ""
   },
+  "@roblox/globaltype/Color3.lerp/param/0": {
+    "documentation": "A color value comprised of red, green, and blue components."
+  },
+  "@roblox/globaltype/Color3.lerp/param/1": {
+    "documentation": "The color to interpolate toward."
+  },
+  "@roblox/globaltype/Color3.lerp/param/2": {
+    "documentation": "An interpolation value between 0 and 1, where 0 returns this color and 1 returns the target color."
+  },
+  "@roblox/globaltype/Color3.lerp/return/0": {
+    "documentation": "A Color3 interpolated between this color and the target color at the given alpha."
+  },
+  "@roblox/globaltype/Color3.lerp": {
+    "documentation": "Returns a <code>Color3</code> interpolated between two colors.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/Color3.lerp/param/0"
+      },
+      {
+        "name": "color",
+        "documentation": "@roblox/globaltype/Color3.lerp/param/1"
+      },
+      {
+        "name": "alpha",
+        "documentation": "@roblox/globaltype/Color3.lerp/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Color3.lerp/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Color3#lerp",
+    "code_sample": ""
+  },
   "@roblox/global/Region3int16": {
     "documentation": "Represents a Region3 stored as two boundaries as opposed to position and size components.",
     "keys": {
@@ -949,7 +1002,7 @@
     "documentation": "<code>CFrame</code> of the new <code>RotationCurveKey</code>."
   },
   "@roblox/global/RotationCurveKey.new/param/2": {
-    "documentation": "The interpolation mode for the segment started by this key. Defaults to <code>KeyInterpolationMode.Cubic</code>."
+    "documentation": "The interpolation mode for the segment started by this key."
   },
   "@roblox/global/RotationCurveKey.new": {
     "documentation": "Returns a new <code>RotationCurveKey</code> at a given time with a given <code>CFrame</code>.",
@@ -1424,16 +1477,16 @@
     "code_sample": ""
   },
   "@roblox/global/Vector3int16.new/param/0": {
-    "documentation": "The x-coordinate of the vector, rounded down to a signed 16-bit integer."
+    "documentation": "The <code>x</code>-coordinate of the vector, rounded down to a signed 16-bit integer."
   },
   "@roblox/global/Vector3int16.new/param/1": {
-    "documentation": "The y-coordinate of the vector, rounded down to a signed 16-bit integer."
+    "documentation": "The <code>y</code>-coordinate of the vector, rounded down to a signed 16-bit integer."
   },
   "@roblox/global/Vector3int16.new/param/2": {
-    "documentation": "The z-coordinate of the vector, rounded down to a signed 16-bit integer."
+    "documentation": "The <code>z</code>-coordinate of the vector, rounded down to a signed 16-bit integer."
   },
   "@roblox/global/Vector3int16.new": {
-    "documentation": "Returns a new <code>Vector3int16</code> from the given x, y, and z components.",
+    "documentation": "Returns a new <code>Vector3int16</code> from the given <code>x</code>, <code>y</code>, and <code>z</code> components.",
     "params": [
       {
         "name": "x",
@@ -1450,14 +1503,17 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3int16#new",
-    "code_sample": ""
+    "code_sample": "print(Vector3int16.new(1, 2, 3)) --> 1, 2, 3\n\n-- Omitted components default to 0\nprint(Vector3int16.new()) --> 0, 0, 0\nprint(Vector3int16.new(5, 6)) --> 5, 6, 0"
   },
   "@roblox/globaltype/Vector3int16": {
     "documentation": "A Vector3 with signed 16-bit integers for components.",
     "keys": {
       "X": "@roblox/globaltype/Vector3int16.X",
       "Y": "@roblox/globaltype/Vector3int16.Y",
-      "Z": "@roblox/globaltype/Vector3int16.Z"
+      "Z": "@roblox/globaltype/Vector3int16.Z",
+      "x": "@roblox/globaltype/Vector3int16.x",
+      "y": "@roblox/globaltype/Vector3int16.y",
+      "z": "@roblox/globaltype/Vector3int16.z"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3int16",
     "code_sample": ""
@@ -1477,10 +1533,27 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3int16#Z",
     "code_sample": ""
   },
+  "@roblox/globaltype/Vector3int16.x": {
+    "documentation": "The x-coordinate of the <code>Vector3int16</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3int16#x",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3int16.y": {
+    "documentation": "The y-coordinate of the <code>Vector3int16</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3int16#y",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3int16.z": {
+    "documentation": "The z-coordinate of the <code>Vector3int16</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3int16#z",
+    "code_sample": ""
+  },
   "@roblox/global/Vector2": {
     "documentation": "Represents a 2D value with direction and magnitude.",
     "keys": {
       "new": "@roblox/global/Vector2.new",
+      "max": "@roblox/global/Vector2.max",
+      "min": "@roblox/global/Vector2.min",
       "zero": "@roblox/global/Vector2.zero",
       "one": "@roblox/global/Vector2.one",
       "xAxis": "@roblox/global/Vector2.xAxis",
@@ -1490,10 +1563,10 @@
     "code_sample": ""
   },
   "@roblox/global/Vector2.new/param/0": {
-    "documentation": "The x-coordinate of the new vector (defaults to 0)."
+    "documentation": "The <code>x</code>-coordinate of the new vector."
   },
   "@roblox/global/Vector2.new/param/1": {
-    "documentation": "The y-coordinate of the new vector (defaults to 0)."
+    "documentation": "The <code>y</code>-coordinate of the new vector."
   },
   "@roblox/global/Vector2.new": {
     "documentation": "Returns a <code>Vector2</code> from the given x and y components.",
@@ -1510,6 +1583,46 @@
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#new",
     "code_sample": "local point = Vector2.new(3, 4)\nprint(point) --> 3, 4\n\n-- Omitted components default to 0.\nprint(Vector2.new()) --> 0, 0\nprint(Vector2.new(5)) --> 5, 0"
+  },
+  "@roblox/global/Vector2.max/param/0": {
+    "documentation": "One or more <code>Vector2</code> objects to compare."
+  },
+  "@roblox/global/Vector2.max/return/0": {
+    "documentation": "A vector whose each component is the highest value found among all provided vectors."
+  },
+  "@roblox/global/Vector2.max": {
+    "documentation": "Returns a <code>Vector2</code> with each component as the highest among the respective components of the provided <code>Vector2</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/global/Vector2.max/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/global/Vector2.max/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#max",
+    "code_sample": ""
+  },
+  "@roblox/global/Vector2.min/param/0": {
+    "documentation": "One or more <code>Vector2</code> objects to compare."
+  },
+  "@roblox/global/Vector2.min/return/0": {
+    "documentation": "A vector whose each component is the lowest value found among all provided vectors."
+  },
+  "@roblox/global/Vector2.min": {
+    "documentation": "Returns a <code>Vector2</code> with each component as the lowest among the respective components of the provided <code>Vector2</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/global/Vector2.min/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/global/Vector2.min/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#min",
+    "code_sample": ""
   },
   "@roblox/global/Vector2.zero": {
     "documentation": "A <code>Vector2</code> with a magnitude of zero.",
@@ -1538,6 +1651,12 @@
       "Y": "@roblox/globaltype/Vector2.Y",
       "Magnitude": "@roblox/globaltype/Vector2.Magnitude",
       "Unit": "@roblox/globaltype/Vector2.Unit",
+      "x": "@roblox/globaltype/Vector2.x",
+      "y": "@roblox/globaltype/Vector2.y",
+      "magnitude": "@roblox/globaltype/Vector2.magnitude",
+      "unit": "@roblox/globaltype/Vector2.unit",
+      "max": "@roblox/globaltype/Vector2.max",
+      "min": "@roblox/globaltype/Vector2.min",
       "Cross": "@roblox/globaltype/Vector2.Cross",
       "Abs": "@roblox/globaltype/Vector2.Abs",
       "Ceil": "@roblox/globaltype/Vector2.Ceil",
@@ -1548,7 +1667,8 @@
       "Lerp": "@roblox/globaltype/Vector2.Lerp",
       "Max": "@roblox/globaltype/Vector2.Max",
       "Min": "@roblox/globaltype/Vector2.Min",
-      "FuzzyEq": "@roblox/globaltype/Vector2.FuzzyEq"
+      "FuzzyEq": "@roblox/globaltype/Vector2.FuzzyEq",
+      "lerp": "@roblox/globaltype/Vector2.lerp"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2",
     "code_sample": ""
@@ -1572,6 +1692,66 @@
     "documentation": "A normalized copy of the <code>Vector2</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#Unit",
     "code_sample": "local velocity = Vector2.new(0, 4)\nprint(velocity.Unit) --> 0, 1\nprint(velocity.Unit.Magnitude) --> 1\n\n-- Multiply the direction by a number to move at a chosen speed.\nprint(velocity.Unit * 10) --> 0, 10"
+  },
+  "@roblox/globaltype/Vector2.x": {
+    "documentation": "The x-coordinate of the <code>Vector2</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#x",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2.y": {
+    "documentation": "The y-coordinate of the <code>Vector2</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#y",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2.magnitude": {
+    "documentation": "The length of the <code>Vector2</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#magnitude",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2.unit": {
+    "documentation": "A normalized copy of the <code>Vector2</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#unit",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2.max/param/0": {
+    "documentation": "One or more <code>Vector2</code> objects to compare."
+  },
+  "@roblox/globaltype/Vector2.max/return/0": {
+    "documentation": "A vector whose each component is the highest value found among all provided vectors."
+  },
+  "@roblox/globaltype/Vector2.max": {
+    "documentation": "Returns a <code>Vector2</code> with each component as the highest among the respective components of the provided <code>Vector2</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/Vector2.max/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector2.max/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#max",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2.min/param/0": {
+    "documentation": "One or more <code>Vector2</code> objects to compare."
+  },
+  "@roblox/globaltype/Vector2.min/return/0": {
+    "documentation": "A vector whose each component is the lowest value found among all provided vectors."
+  },
+  "@roblox/globaltype/Vector2.min": {
+    "documentation": "Returns a <code>Vector2</code> with each component as the lowest among the respective components of the provided <code>Vector2</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/Vector2.min/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector2.min/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#min",
+    "code_sample": ""
   },
   "@roblox/globaltype/Vector2.Cross/param/0": {
     "documentation": "Represents a 2D value with direction and magnitude."
@@ -1800,7 +1980,7 @@
       "@roblox/globaltype/Vector2.Max/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#Max",
-    "code_sample": "local a = Vector2.new(-1.5, 2.25)\nlocal b = Vector2.new(0, 5)\nprint(a:Max(b)) --> 0, 5\nprint(Vector2.new(4, 1):Max(Vector2.new(2, 3))) --> 4, 3"
+    "code_sample": "local a = Vector2.new(-1.5, 2.25)\nlocal b = Vector2.new(0, 5)\nprint(a:Max(b)) --> 0, 5\nprint(a:Max(b, Vector2.new(3, 0))) --> 3, 5\nprint(Vector2.new(4, 1):Max(Vector2.new(2, 3))) --> 4, 3"
   },
   "@roblox/globaltype/Vector2.Min/param/0": {
     "documentation": "Represents a 2D value with direction and magnitude."
@@ -1827,7 +2007,7 @@
       "@roblox/globaltype/Vector2.Min/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#Min",
-    "code_sample": "local a = Vector2.new(-1.5, 2.25)\nlocal b = Vector2.new(0, 5)\nprint(a:Min(b)) --> -1.5, 2.25\nprint(Vector2.new(4, 1):Min(Vector2.new(2, 3))) --> 2, 1"
+    "code_sample": "local a = Vector2.new(-1.5, 2.25)\nlocal b = Vector2.new(0, 5)\nprint(a:Min(b)) --> -1.5, 2.25\nprint(a:Min(b, Vector2.new(-3, 0))) --> -3, 0\nprint(Vector2.new(4, 1):Min(Vector2.new(2, 3))) --> 2, 1"
   },
   "@roblox/globaltype/Vector2.FuzzyEq/param/0": {
     "documentation": "Represents a 2D value with direction and magnitude."
@@ -1862,6 +2042,40 @@
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#FuzzyEq",
     "code_sample": "local measured = Vector2.new(1.001, 2)\nprint(measured == Vector2.new(1, 2)) --> false\n\n-- FuzzyEq is true when each component differs by no more than the tolerance.\nprint(measured:FuzzyEq(Vector2.new(1, 2), 0.01)) --> true\nprint(measured:FuzzyEq(Vector2.new(1, 2), 0.0001)) --> false\n\n-- Without a tolerance it uses 1e-5.\nprint(Vector2.new(1.000009, 2.000009):FuzzyEq(Vector2.new(1, 2))) --> true\nprint(Vector2.new(1.001, 2):FuzzyEq(Vector2.new(1, 2))) --> false"
+  },
+  "@roblox/globaltype/Vector2.lerp/param/0": {
+    "documentation": "Represents a 2D value with direction and magnitude."
+  },
+  "@roblox/globaltype/Vector2.lerp/param/1": {
+    "documentation": "The goal vector to interpolate toward."
+  },
+  "@roblox/globaltype/Vector2.lerp/param/2": {
+    "documentation": "The interpolation fraction, where 0 returns this vector and 1 returns <code>v</code>."
+  },
+  "@roblox/globaltype/Vector2.lerp/return/0": {
+    "documentation": "A vector linearly interpolated between this vector and <code>v</code> by the fraction <code>alpha</code>."
+  },
+  "@roblox/globaltype/Vector2.lerp": {
+    "documentation": "Returns a <code>Vector2</code> linearly interpolated between this <code>Vector2</code> and the given goal by the given alpha.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/Vector2.lerp/param/0"
+      },
+      {
+        "name": "v",
+        "documentation": "@roblox/globaltype/Vector2.lerp/param/1"
+      },
+      {
+        "name": "alpha",
+        "documentation": "@roblox/globaltype/Vector2.lerp/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector2.lerp/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2#lerp",
+    "code_sample": ""
   },
   "@roblox/global/NumberSequence": {
     "documentation": "A series of floats across a period of time.",
@@ -1958,7 +2172,7 @@
     "documentation": "Value of the new <code>FloatCurveKey</code>."
   },
   "@roblox/global/FloatCurveKey.new/param/2": {
-    "documentation": "The interpolation mode for the curve segment starting at this key. Defaults to <code>Cubic</code> when omitted."
+    "documentation": "The interpolation mode for the curve segment starting at this key."
   },
   "@roblox/global/FloatCurveKey.new": {
     "documentation": "Returns a new <code>FloatCurveKey</code> from the given time and value.",
@@ -2026,7 +2240,7 @@
     "code_sample": ""
   },
   "@roblox/global/Random.new/param/0": {
-    "documentation": "An optional number that initializes the pseudorandom number generator's internal state, truncated toward zero to a whole number. Should be within the range [-9007199254740991, 9007199254740991]; values outside this range are clamped to 0."
+    "documentation": "An optional number that initializes the pseudorandom number generator's internal state, truncated toward zero to a whole number. Should be within the range <code>[-9007199254740991, 9007199254740991]</code>; values outside this range are clamped to <code>0</code>."
   },
   "@roblox/global/Random.new": {
     "documentation": "Returns a new pseudorandom generator using an optional seed.",
@@ -2038,7 +2252,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Random#new",
-    "code_sample": "local max = 2147483647 -- use a large integer\nlocal seed = math.random(max)\nlocal generator = Random.new(seed)\nprint(generator:NextNumber())"
+    "code_sample": "local max = 2147483647 -- use a large integer\nlocal seed = math.random(max)\nlocal generator = Random.new(seed)\nprint(generator:NextNumber())\n\n-- Without a seed, the generator is seeded from an internal entropy source\nlocal unseeded = Random.new()\nprint(unseeded:NextInteger(1, 6))"
   },
   "@roblox/globaltype/Random": {
     "documentation": "Generates pseudorandom numbers and directions.",
@@ -2405,7 +2619,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Region3#new",
-    "code_sample": ""
+    "code_sample": "local region = Region3.new(Vector3.new(0, 0, 0), Vector3.new(4, 2, 6))\nprint(region.Size) --> 4, 2, 6\nprint(region.CFrame.Position) --> 2, 1, 3\n\n-- Omitted corners default to Vector3.zero, giving an empty region at the origin\nprint(Region3.new().Size) --> 0, 0, 0"
   },
   "@roblox/globaltype/Region3": {
     "documentation": "Describes a rectangular volume in 3D space.",
@@ -2978,6 +3192,10 @@
       "new": "@roblox/global/Vector3.new",
       "FromNormalId": "@roblox/global/Vector3.FromNormalId",
       "FromAxis": "@roblox/global/Vector3.FromAxis",
+      "fromNormalId": "@roblox/global/Vector3.fromNormalId",
+      "fromAxis": "@roblox/global/Vector3.fromAxis",
+      "max": "@roblox/global/Vector3.max",
+      "min": "@roblox/global/Vector3.min",
       "zero": "@roblox/global/Vector3.zero",
       "one": "@roblox/global/Vector3.one",
       "xAxis": "@roblox/global/Vector3.xAxis",
@@ -3046,6 +3264,76 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#FromAxis",
     "code_sample": "print(Vector3.FromAxis(Enum.Axis.X)) --> 1, 0, 0\nprint(Vector3.FromAxis(Enum.Axis.Y)) --> 0, 1, 0\nprint(Vector3.FromAxis(Enum.Axis.Z)) --> 0, 0, 1"
   },
+  "@roblox/global/Vector3.fromNormalId/param/0": {
+    "documentation": "The <code>NormalId</code> specifying the face direction to convert into a unit vector."
+  },
+  "@roblox/global/Vector3.fromNormalId": {
+    "documentation": "Returns a new <code>Vector3</code> in the given direction.",
+    "params": [
+      {
+        "name": "normal",
+        "documentation": "@roblox/global/Vector3.fromNormalId/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#fromNormalId",
+    "code_sample": ""
+  },
+  "@roblox/global/Vector3.fromAxis/param/0": {
+    "documentation": "The <code>Axis</code> specifying which coordinate axis to convert into a unit vector."
+  },
+  "@roblox/global/Vector3.fromAxis": {
+    "documentation": "Returns a new <code>Vector3</code> for the given axis.",
+    "params": [
+      {
+        "name": "axis",
+        "documentation": "@roblox/global/Vector3.fromAxis/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#fromAxis",
+    "code_sample": ""
+  },
+  "@roblox/global/Vector3.max/param/0": {
+    "documentation": "One or more <code>Vector3</code> objects to compare."
+  },
+  "@roblox/global/Vector3.max/return/0": {
+    "documentation": "A vector whose each component is the highest value found among all provided vectors."
+  },
+  "@roblox/global/Vector3.max": {
+    "documentation": "Returns a <code>Vector3</code> with each component as the highest among the respective components of the provided <code>Vector3</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/global/Vector3.max/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/global/Vector3.max/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#max",
+    "code_sample": ""
+  },
+  "@roblox/global/Vector3.min/param/0": {
+    "documentation": "One or more <code>Vector3</code> objects to compare."
+  },
+  "@roblox/global/Vector3.min/return/0": {
+    "documentation": "A vector whose each component is the lowest value found among all provided vectors."
+  },
+  "@roblox/global/Vector3.min": {
+    "documentation": "Returns a <code>Vector3</code> with each component as the lowest among the respective components of the provided <code>Vector3</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/global/Vector3.min/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/global/Vector3.min/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#min",
+    "code_sample": ""
+  },
   "@roblox/global/Vector3.zero": {
     "documentation": "A <code>Vector3</code> with a magnitude of <code>0</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#zero",
@@ -3074,16 +3362,18 @@
   "@roblox/globaltype/Vector3": {
     "documentation": "Represents a 3D value with a direction and magnitude.",
     "keys": {
-      "zero": "@roblox/globaltype/Vector3.zero",
-      "one": "@roblox/globaltype/Vector3.one",
-      "xAxis": "@roblox/globaltype/Vector3.xAxis",
-      "yAxis": "@roblox/globaltype/Vector3.yAxis",
-      "zAxis": "@roblox/globaltype/Vector3.zAxis",
       "X": "@roblox/globaltype/Vector3.X",
       "Y": "@roblox/globaltype/Vector3.Y",
       "Z": "@roblox/globaltype/Vector3.Z",
       "Magnitude": "@roblox/globaltype/Vector3.Magnitude",
       "Unit": "@roblox/globaltype/Vector3.Unit",
+      "x": "@roblox/globaltype/Vector3.x",
+      "y": "@roblox/globaltype/Vector3.y",
+      "z": "@roblox/globaltype/Vector3.z",
+      "magnitude": "@roblox/globaltype/Vector3.magnitude",
+      "unit": "@roblox/globaltype/Vector3.unit",
+      "max": "@roblox/globaltype/Vector3.max",
+      "min": "@roblox/globaltype/Vector3.min",
       "Abs": "@roblox/globaltype/Vector3.Abs",
       "Ceil": "@roblox/globaltype/Vector3.Ceil",
       "Floor": "@roblox/globaltype/Vector3.Floor",
@@ -3094,35 +3384,12 @@
       "FuzzyEq": "@roblox/globaltype/Vector3.FuzzyEq",
       "Lerp": "@roblox/globaltype/Vector3.Lerp",
       "Max": "@roblox/globaltype/Vector3.Max",
-      "Min": "@roblox/globaltype/Vector3.Min"
+      "Min": "@roblox/globaltype/Vector3.Min",
+      "lerp": "@roblox/globaltype/Vector3.lerp",
+      "isClose": "@roblox/globaltype/Vector3.isClose"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3",
     "code_sample": ""
-  },
-  "@roblox/globaltype/Vector3.zero": {
-    "documentation": "A <code>Vector3</code> with a magnitude of <code>0</code>.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#zero",
-    "code_sample": "print(Vector3.zero) --> 0, 0, 0\n\n-- Adding it changes nothing.\nprint(Vector3.new(3, 4, 5) + Vector3.zero) --> 3, 4, 5\n\n-- It has no length.\nprint(Vector3.zero.Magnitude) --> 0"
-  },
-  "@roblox/globaltype/Vector3.one": {
-    "documentation": "A <code>Vector3</code> with a value of <code>1</code> on every axis.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#one",
-    "code_sample": "print(Vector3.one) --> 1, 1, 1\n\n-- Multiply it by a number to get that number on every axis.\nprint(Vector3.one * 5) --> 5, 5, 5"
-  },
-  "@roblox/globaltype/Vector3.xAxis": {
-    "documentation": "A <code>Vector3</code> with a value of <code>1</code> on the <strong>X</strong> axis.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#xAxis",
-    "code_sample": "print(Vector3.xAxis) --> 1, 0, 0\n\n-- Multiply it to move a set distance along the X axis.\nprint(Vector3.xAxis * 3) --> 3, 0, 0"
-  },
-  "@roblox/globaltype/Vector3.yAxis": {
-    "documentation": "A <code>Vector3</code> with a value of <code>1</code> on the <strong>Y</strong> axis.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#yAxis",
-    "code_sample": "print(Vector3.yAxis) --> 0, 1, 0\n\n-- Multiply it to move a set distance along the Y axis.\nprint(Vector3.yAxis * 3) --> 0, 3, 0"
-  },
-  "@roblox/globaltype/Vector3.zAxis": {
-    "documentation": "A <code>Vector3</code> with a value of <code>1</code> on the <strong>Z</strong> axis.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#zAxis",
-    "code_sample": "print(Vector3.zAxis) --> 0, 0, 1\n\n-- Multiply it to move a set distance along the Z axis.\nprint(Vector3.zAxis * 3) --> 0, 0, 3"
   },
   "@roblox/globaltype/Vector3.X": {
     "documentation": "The <strong>X</strong> coordinate of the <code>Vector3</code>.",
@@ -3148,6 +3415,71 @@
     "documentation": "A normalized copy of the <code>Vector3</code> - one that has the same direction as the original but a magnitude of <code>1</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#Unit",
     "code_sample": "local offset = Vector3.new(0, 0, 10)\nprint(offset.Unit) --> 0, 0, 1\nprint(offset.Unit.Magnitude) --> 1\n\n-- Walk 2.5 studs from the start toward the goal.\nlocal start = Vector3.new(1, 2, 3)\nprint(start + offset.Unit * 2.5) --> 1, 2, 5.5"
+  },
+  "@roblox/globaltype/Vector3.x": {
+    "documentation": "The <strong>X</strong> coordinate of the <code>Vector3</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#x",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.y": {
+    "documentation": "The <strong>Y</strong> coordinate of the <code>Vector3</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#y",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.z": {
+    "documentation": "The <strong>Z</strong> coordinate of the <code>Vector3</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#z",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.magnitude": {
+    "documentation": "The length of the <code>Vector3</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#magnitude",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.unit": {
+    "documentation": "A normalized copy of the <code>Vector3</code> - one that has the same direction as the original but a magnitude of <code>1</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#unit",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.max/param/0": {
+    "documentation": "One or more <code>Vector3</code> objects to compare."
+  },
+  "@roblox/globaltype/Vector3.max/return/0": {
+    "documentation": "A vector whose each component is the highest value found among all provided vectors."
+  },
+  "@roblox/globaltype/Vector3.max": {
+    "documentation": "Returns a <code>Vector3</code> with each component as the highest among the respective components of the provided <code>Vector3</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/Vector3.max/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector3.max/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#max",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.min/param/0": {
+    "documentation": "One or more <code>Vector3</code> objects to compare."
+  },
+  "@roblox/globaltype/Vector3.min/return/0": {
+    "documentation": "A vector whose each component is the lowest value found among all provided vectors."
+  },
+  "@roblox/globaltype/Vector3.min": {
+    "documentation": "Returns a <code>Vector3</code> with each component as the lowest among the respective components of the provided <code>Vector3</code> objects.",
+    "params": [
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/Vector3.min/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector3.min/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#min",
+    "code_sample": ""
   },
   "@roblox/globaltype/Vector3.Abs/param/0": {
     "documentation": "Represents a 3D value with a direction and magnitude."
@@ -3389,20 +3721,20 @@
     "documentation": "Represents a 3D value with a direction and magnitude."
   },
   "@roblox/globaltype/Vector3.Max/param/1": {
-    "documentation": "The <code>Vector3</code> to compare component-wise against."
+    "documentation": "One or more <code>Vector3</code> objects to compare against."
   },
   "@roblox/globaltype/Vector3.Max/return/0": {
-    "documentation": "A <code>Vector3</code> where each component is the larger of the two input vectors' corresponding components."
+    "documentation": "A vector whose each component is the highest value found among this vector and all provided vectors."
   },
   "@roblox/globaltype/Vector3.Max": {
-    "documentation": "Returns a <code>Vector3</code> with each component as the highest among the respective components of both provided <code>Vector3</code> objects.",
+    "documentation": "Returns a <code>Vector3</code> with each component as the highest among the respective components of the provided <code>Vector3</code> objects.",
     "params": [
       {
         "name": "self",
         "documentation": "@roblox/globaltype/Vector3.Max/param/0"
       },
       {
-        "name": "vector",
+        "name": "others...",
         "documentation": "@roblox/globaltype/Vector3.Max/param/1"
       }
     ],
@@ -3410,26 +3742,26 @@
       "@roblox/globaltype/Vector3.Max/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#Max",
-    "code_sample": "local a = Vector3.new(-1.5, 2.25, 0)\nlocal b = Vector3.new(0, 5, -1)\nprint(a:Max(b)) --> 0, 5, 0"
+    "code_sample": "local a = Vector3.new(-1.5, 2.25, 0)\nlocal b = Vector3.new(0, 5, -1)\nprint(a:Max(b)) --> 0, 5, 0\nprint(a:Max(b, Vector3.new(3, 0, 0))) --> 3, 5, 0"
   },
   "@roblox/globaltype/Vector3.Min/param/0": {
     "documentation": "Represents a 3D value with a direction and magnitude."
   },
   "@roblox/globaltype/Vector3.Min/param/1": {
-    "documentation": "The <code>Vector3</code> to compare component-wise against."
+    "documentation": "One or more <code>Vector3</code> objects to compare against."
   },
   "@roblox/globaltype/Vector3.Min/return/0": {
-    "documentation": "A <code>Vector3</code> where each component is the smaller of the two input vectors' corresponding components."
+    "documentation": "A vector whose each component is the lowest value found among this vector and all provided vectors."
   },
   "@roblox/globaltype/Vector3.Min": {
-    "documentation": "Returns a <code>Vector3</code> with each component as the lowest among the respective components of both provided <code>Vector3</code> objects.",
+    "documentation": "Returns a <code>Vector3</code> with each component as the lowest among the respective components of the provided <code>Vector3</code> objects.",
     "params": [
       {
         "name": "self",
         "documentation": "@roblox/globaltype/Vector3.Min/param/0"
       },
       {
-        "name": "vector",
+        "name": "others...",
         "documentation": "@roblox/globaltype/Vector3.Min/param/1"
       }
     ],
@@ -3437,7 +3769,75 @@
       "@roblox/globaltype/Vector3.Min/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#Min",
-    "code_sample": "local a = Vector3.new(-1.5, 2.25, 0)\nlocal b = Vector3.new(0, 5, -1)\nprint(a:Min(b)) --> -1.5, 2.25, -1"
+    "code_sample": "local a = Vector3.new(-1.5, 2.25, 0)\nlocal b = Vector3.new(0, 5, -1)\nprint(a:Min(b)) --> -1.5, 2.25, -1\nprint(a:Min(b, Vector3.new(-3, 0, 0))) --> -3, 0, -1"
+  },
+  "@roblox/globaltype/Vector3.lerp/param/0": {
+    "documentation": "Represents a 3D value with a direction and magnitude."
+  },
+  "@roblox/globaltype/Vector3.lerp/param/1": {
+    "documentation": "The target <code>Vector3</code> to interpolate toward."
+  },
+  "@roblox/globaltype/Vector3.lerp/param/2": {
+    "documentation": "The interpolation fraction, typically between 0 (returns self) and 1 (returns goal), but not clamped."
+  },
+  "@roblox/globaltype/Vector3.lerp/return/0": {
+    "documentation": "A <code>Vector3</code> at the interpolated position between self and goal."
+  },
+  "@roblox/globaltype/Vector3.lerp": {
+    "documentation": "Returns a <code>Vector3</code> linearly interpolated between this <code>Vector3</code> and the given goal by the given alpha.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/Vector3.lerp/param/0"
+      },
+      {
+        "name": "goal",
+        "documentation": "@roblox/globaltype/Vector3.lerp/param/1"
+      },
+      {
+        "name": "alpha",
+        "documentation": "@roblox/globaltype/Vector3.lerp/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector3.lerp/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#lerp",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector3.isClose/param/0": {
+    "documentation": "Represents a 3D value with a direction and magnitude."
+  },
+  "@roblox/globaltype/Vector3.isClose/param/1": {
+    "documentation": "The <code>Vector3</code> to compare against."
+  },
+  "@roblox/globaltype/Vector3.isClose/param/2": {
+    "documentation": "The tolerance threshold for the comparison, scaled relative to the component magnitudes."
+  },
+  "@roblox/globaltype/Vector3.isClose/return/0": {
+    "documentation": "<code>true</code> if the two vectors are approximately equal within the given tolerance, <code>false</code> otherwise."
+  },
+  "@roblox/globaltype/Vector3.isClose": {
+    "documentation": "Returns <code>true</code> if the difference between the squared magnitude of the two vectors is within <code>epsilon</code>. <code>epsilon</code> is scaled relative to the magnitude, rather than an absolute epsilon.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/Vector3.isClose/param/0"
+      },
+      {
+        "name": "other",
+        "documentation": "@roblox/globaltype/Vector3.isClose/param/1"
+      },
+      {
+        "name": "epsilon",
+        "documentation": "@roblox/globaltype/Vector3.isClose/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Vector3.isClose/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector3#isClose",
+    "code_sample": ""
   },
   "@roblox/global/Axes": {
     "documentation": "The <code>Axes</code> data type is for the <code>ArcHandles</code> class to control which rotation axes are currently enabled.",
@@ -3532,13 +3932,13 @@
     "code_sample": ""
   },
   "@roblox/global/Vector2int16.new/param/0": {
-    "documentation": "The x-component of the vector, rounded down to a signed 16-bit integer."
+    "documentation": "The <code>x</code>-component of the vector, rounded down to a signed 16-bit integer."
   },
   "@roblox/global/Vector2int16.new/param/1": {
-    "documentation": "The y-component of the vector, rounded down to a signed 16-bit integer."
+    "documentation": "The <code>y</code>-component of the vector, rounded down to a signed 16-bit integer."
   },
   "@roblox/global/Vector2int16.new": {
-    "documentation": "Returns a <code>Vector2int16</code> from the given x and y components.",
+    "documentation": "Returns a <code>Vector2int16</code> from the given <code>x</code> and <code>y</code> components.",
     "params": [
       {
         "name": "x",
@@ -3551,13 +3951,15 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2int16#new",
-    "code_sample": ""
+    "code_sample": "print(Vector2int16.new(3, 4)) --> 3, 4\n\n-- Omitted components default to 0\nprint(Vector2int16.new()) --> 0, 0\nprint(Vector2int16.new(5)) --> 5, 0"
   },
   "@roblox/globaltype/Vector2int16": {
     "documentation": "Represents a Vector2 with signed 16-bit integers for components.",
     "keys": {
       "X": "@roblox/globaltype/Vector2int16.X",
-      "Y": "@roblox/globaltype/Vector2int16.Y"
+      "Y": "@roblox/globaltype/Vector2int16.Y",
+      "x": "@roblox/globaltype/Vector2int16.x",
+      "y": "@roblox/globaltype/Vector2int16.y"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2int16",
     "code_sample": ""
@@ -3570,6 +3972,16 @@
   "@roblox/globaltype/Vector2int16.Y": {
     "documentation": "The y-coordinate of the <code>Vector2int16</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2int16#Y",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2int16.x": {
+    "documentation": "The x-coordinate of the <code>Vector2int16</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2int16#x",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Vector2int16.y": {
+    "documentation": "The y-coordinate of the <code>Vector2int16</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Vector2int16#y",
     "code_sample": ""
   },
   "@roblox/global/Instance": {
@@ -3680,7 +4092,9 @@
       "Red": "@roblox/global/BrickColor.Red",
       "Yellow": "@roblox/global/BrickColor.Yellow",
       "Green": "@roblox/global/BrickColor.Green",
-      "Blue": "@roblox/global/BrickColor.Blue"
+      "Blue": "@roblox/global/BrickColor.Blue",
+      "New": "@roblox/global/BrickColor.New",
+      "Random": "@roblox/global/BrickColor.Random"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor",
     "code_sample": ""
@@ -3845,6 +4259,95 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#Blue",
     "code_sample": "local color = BrickColor.Blue()\nprint(color) --> Bright blue\nprint(color.Number) --> 23\nprint(color.Color) --> 0.0509804, 0.411765, 0.67451\n\n-- The function is named Blue, but the color's name is Bright blue.\nprint(color == BrickColor.new(\"Bright blue\")) --> true"
   },
+  "@roblox/global/BrickColor.New": {
+    "overloads": {
+      "(number) -> BrickColor": "@roblox/global/BrickColor.New/overload/(number) -> BrickColor",
+      "(number, number, number) -> BrickColor": "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor",
+      "(string) -> BrickColor": "@roblox/global/BrickColor.New/overload/(string) -> BrickColor",
+      "(Color3) -> BrickColor": "@roblox/global/BrickColor.New/overload/(Color3) -> BrickColor"
+    }
+  },
+  "@roblox/global/BrickColor.New/overload/(number) -> BrickColor/param/0": {
+    "documentation": "The unique numerical index that identifies a brick color."
+  },
+  "@roblox/global/BrickColor.New/overload/(number) -> BrickColor": {
+    "documentation": "Constructs a <code>BrickColor</code> from its numerical index.",
+    "params": [
+      {
+        "name": "val",
+        "documentation": "@roblox/global/BrickColor.New/overload/(number) -> BrickColor/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#New",
+    "code_sample": ""
+  },
+  "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor/param/0": {
+    "documentation": "The red component of the desired color, between <code>0</code> and <code>1</code>."
+  },
+  "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor/param/1": {
+    "documentation": "The green component of the desired color, between <code>0</code> and <code>1</code>."
+  },
+  "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor/param/2": {
+    "documentation": "The blue component of the desired color, between <code>0</code> and <code>1</code>."
+  },
+  "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor": {
+    "documentation": "Constructs the closest <code>BrickColor</code> that can be matched to the specified RGB components.",
+    "params": [
+      {
+        "name": "r",
+        "documentation": "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor/param/0"
+      },
+      {
+        "name": "g",
+        "documentation": "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor/param/1"
+      },
+      {
+        "name": "b",
+        "documentation": "@roblox/global/BrickColor.New/overload/(number, number, number) -> BrickColor/param/2"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#New",
+    "code_sample": ""
+  },
+  "@roblox/global/BrickColor.New/overload/(string) -> BrickColor/param/0": {
+    "documentation": "The exact name of the brick color as listed in the color table."
+  },
+  "@roblox/global/BrickColor.New/overload/(string) -> BrickColor": {
+    "documentation": "Constructs a <code>BrickColor</code> from its name.",
+    "params": [
+      {
+        "name": "name",
+        "documentation": "@roblox/global/BrickColor.New/overload/(string) -> BrickColor/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#New",
+    "code_sample": ""
+  },
+  "@roblox/global/BrickColor.New/overload/(Color3) -> BrickColor/param/0": {
+    "documentation": "The <code>Color3</code> to match against all known brick colors."
+  },
+  "@roblox/global/BrickColor.New/overload/(Color3) -> BrickColor": {
+    "documentation": "Constructs the closest <code>BrickColor</code> that can be matched to the specified <code>Color3</code>.",
+    "params": [
+      {
+        "name": "color",
+        "documentation": "@roblox/global/BrickColor.New/overload/(Color3) -> BrickColor/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#New",
+    "code_sample": ""
+  },
+  "@roblox/global/BrickColor.Random": {
+    "documentation": "Returns a random <code>BrickColor</code>.",
+    "params": [],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#Random",
+    "code_sample": ""
+  },
   "@roblox/globaltype/BrickColor": {
     "documentation": "A data type that provides a predefined list of named colors.",
     "keys": {
@@ -3853,7 +4356,9 @@
       "g": "@roblox/globaltype/BrickColor.g",
       "b": "@roblox/globaltype/BrickColor.b",
       "Name": "@roblox/globaltype/BrickColor.Name",
-      "Color": "@roblox/globaltype/BrickColor.Color"
+      "Color": "@roblox/globaltype/BrickColor.Color",
+      "name": "@roblox/globaltype/BrickColor.name",
+      "number": "@roblox/globaltype/BrickColor.number"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor",
     "code_sample": ""
@@ -3887,6 +4392,16 @@
     "documentation": "The <code>Color3</code> associated with the <code>BrickColor</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#Color",
     "code_sample": "local red = BrickColor.new(\"Bright red\")\nprint(red.Color) --> 0.768628, 0.156863, 0.109804\nprint(typeof(red.Color)) --> Color3"
+  },
+  "@roblox/globaltype/BrickColor.name": {
+    "documentation": "The name associated with the <code>BrickColor</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#name",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/BrickColor.number": {
+    "documentation": "The unique number that identifies the <code>BrickColor</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/BrickColor#number",
+    "code_sample": ""
   },
   "@roblox/global/PathWaypoint": {
     "documentation": "A description of the steps required to reach the next waypoint in a path.",
@@ -4102,7 +4617,7 @@
     "documentation": "Value of the new <code>ValueCurveKey</code>."
   },
   "@roblox/global/ValueCurveKey.new/param/2": {
-    "documentation": "The interpolation mode for the curve segment starting at this key. Defaults to <code>KeyInterpolationMode.Constant</code> if omitted."
+    "documentation": "The interpolation mode for the curve segment starting at this key."
   },
   "@roblox/global/ValueCurveKey.new": {
     "documentation": "Returns a new <code>ValueCurveKey</code> from the given time and value.",
@@ -4314,10 +4829,10 @@
     "code_sample": ""
   },
   "@roblox/global/UDim.new/param/0": {
-    "documentation": "The relative scale component, expressed as a fraction of the reference measurement (for example, <code>5</code> for 50% of the parent size along the corresponding axis). Defaults to <code>0</code>."
+    "documentation": "The relative scale component, expressed as a fraction of the reference measurement (for example, <code>5</code> for 50% of the parent size along the corresponding axis)."
   },
   "@roblox/global/UDim.new/param/1": {
-    "documentation": "The absolute pixel offset added after the scale is applied. Stored as an integer. Defaults to <code>0</code>."
+    "documentation": "The absolute pixel offset added after the scale is applied. Stored as an integer."
   },
   "@roblox/global/UDim.new": {
     "documentation": "Returns a <code>UDim</code> from the given components.",
@@ -4333,7 +4848,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/UDim#new",
-    "code_sample": "local halfPlusTen = UDim.new(0.5, 10)\nprint(halfPlusTen) --> 0.5, 10\n\n-- Omitted components default to 0.\nprint(UDim.new(1)) --> 1, 0"
+    "code_sample": "local halfPlusTen = UDim.new(0.5, 10)\nprint(halfPlusTen) --> 0.5, 10\n\n-- Omitted components default to 0.\nprint(UDim.new(1)) --> 1, 0\nprint(UDim.new()) --> 0, 0"
   },
   "@roblox/globaltype/UDim": {
     "documentation": "Represents a one-dimensional value with two components, a relative scale and an absolute offset.",
@@ -4605,7 +5120,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Ray#new",
-    "code_sample": "local ray = Ray.new(Vector3.new(0, 5, 0), Vector3.new(0, -10, 0))\nprint(typeof(ray)) --> Ray\nprint(ray.Direction.Magnitude) --> 10"
+    "code_sample": "local ray = Ray.new(Vector3.new(0, 5, 0), Vector3.new(0, -10, 0))\nprint(typeof(ray)) --> Ray\nprint(ray.Direction.Magnitude) --> 10\n\n-- Omitted vectors default to Vector3.zero\nprint(Ray.new().Direction == Vector3.zero) --> true"
   },
   "@roblox/globaltype/Ray": {
     "documentation": "Represents a line with a starting point that casts infinitely in a specific direction.",
@@ -4613,6 +5128,7 @@
       "Unit": "@roblox/globaltype/Ray.Unit",
       "Origin": "@roblox/globaltype/Ray.Origin",
       "Direction": "@roblox/globaltype/Ray.Direction",
+      "unit": "@roblox/globaltype/Ray.unit",
       "ClosestPoint": "@roblox/globaltype/Ray.ClosestPoint",
       "Distance": "@roblox/globaltype/Ray.Distance"
     },
@@ -4633,6 +5149,11 @@
     "documentation": "The direction vector of the <code>Ray</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Ray#Direction",
     "code_sample": "local ray = Ray.new(Vector3.new(1, 2, 3), Vector3.new(0, 0, 10))\nprint(ray.Direction) --> 0, 0, 10"
+  },
+  "@roblox/globaltype/Ray.unit": {
+    "documentation": "The <code>Ray</code> with a normalized direction (the direction has a magnitude of <code>1</code>).",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Ray#unit",
+    "code_sample": ""
   },
   "@roblox/globaltype/Ray.ClosestPoint/param/0": {
     "documentation": "Represents a line with a starting point that casts infinitely in a specific direction."
@@ -5015,13 +5536,13 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.new/overload/(number, number, number) -> CFrame/param/0": {
-    "documentation": "The X component of the position."
+    "documentation": "The <strong>X</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number) -> CFrame/param/1": {
-    "documentation": "The Y component of the position."
+    "documentation": "The <strong>Y</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number) -> CFrame/param/2": {
-    "documentation": "The Z component of the position."
+    "documentation": "The <strong>Z</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number) -> CFrame": {
     "documentation": "Returns a <code>CFrame</code> with a position comprised of the provided <code>x</code>, <code>y</code>, and <code>z</code> components.",
@@ -5044,25 +5565,25 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/0": {
-    "documentation": "The X component of the position."
+    "documentation": "The <strong>X</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/1": {
-    "documentation": "The Y component of the position."
+    "documentation": "The <strong>Y</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/2": {
-    "documentation": "The Z component of the position."
+    "documentation": "The <strong>Z</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/3": {
-    "documentation": "The X component of the quaternion rotation."
+    "documentation": "The <strong>X</strong> component of the quaternion rotation."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/4": {
-    "documentation": "The Y component of the quaternion rotation."
+    "documentation": "The <strong>Y</strong> component of the quaternion rotation."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/5": {
-    "documentation": "The Z component of the quaternion rotation."
+    "documentation": "The <strong>Z</strong> component of the quaternion rotation."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame/param/6": {
-    "documentation": "The W (scalar) component of the quaternion rotation."
+    "documentation": "The <strong>W</strong> (scalar) component of the quaternion rotation."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number) -> CFrame": {
     "documentation": "Returns a <code>CFrame</code> from position (<code>x</code>, <code>y</code>, <code>z</code>) and quaternion (<code>qX</code>, <code>qY</code>, <code>qZ</code>, <code>qW</code>).",
@@ -5101,13 +5622,13 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number, number, number, number, number, number) -> CFrame/param/0": {
-    "documentation": "The X component of the position."
+    "documentation": "The <strong>X</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number, number, number, number, number, number) -> CFrame/param/1": {
-    "documentation": "The Y component of the position."
+    "documentation": "The <strong>Y</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number, number, number, number, number, number) -> CFrame/param/2": {
-    "documentation": "The Z component of the position."
+    "documentation": "The <strong>Z</strong> component of the position."
   },
   "@roblox/global/CFrame.new/overload/(number, number, number, number, number, number, number, number, number, number, number, number) -> CFrame/param/3": {
     "documentation": "The row 1, column 1 element of the rotation matrix."
@@ -5199,7 +5720,7 @@
     "documentation": "The world-space point the CFrame should face toward."
   },
   "@roblox/global/CFrame.lookAt/param/2": {
-    "documentation": "The unit vector specifying the upward direction. Defaults to <code>(0, 1, 0)</code>."
+    "documentation": "The unit vector specifying the upward direction."
   },
   "@roblox/global/CFrame.lookAt": {
     "documentation": "Returns a <code>CFrame</code> with the position of the first <code>Vector3</code> and an orientation pointed toward the second.",
@@ -5225,10 +5746,10 @@
     "documentation": "The world-space position of the CFrame."
   },
   "@roblox/global/CFrame.lookAlong/param/1": {
-    "documentation": "The direction the CFrame should face along."
+    "documentation": "The direction the <code>CFrame</code> should face along."
   },
   "@roblox/global/CFrame.lookAlong/param/2": {
-    "documentation": "The unit vector specifying the upward direction. Defaults to <code>(0, 1, 0)</code>."
+    "documentation": "The unit vector specifying the upward direction."
   },
   "@roblox/global/CFrame.lookAlong": {
     "documentation": "Returns a <code>CFrame</code> with the position of the first <code>Vector3</code> and an orientation directed along the second.",
@@ -5273,19 +5794,19 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.fromEulerAngles/param/0": {
-    "documentation": "Rotation angle around the X axis in radians."
+    "documentation": "Rotation angle around the <strong>X</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAngles/param/1": {
-    "documentation": "Rotation angle around the Y axis in radians."
+    "documentation": "Rotation angle around the <strong>Y</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAngles/param/2": {
-    "documentation": "Rotation angle around the Z axis in radians."
+    "documentation": "Rotation angle around the <strong>Z</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAngles/param/3": {
     "documentation": "The order in which rotations are applied."
   },
   "@roblox/global/CFrame.fromEulerAngles": {
-    "documentation": "Returns a rotated <code>CFrame</code> from angles <code>rx</code>, <code>ry</code>, and <code>rz</code> in radians. Rotations are applied in the optional <code>RotationOrder</code> with a default of <code>XYZ</code>.",
+    "documentation": "Returns a rotated <code>CFrame</code> from angles <code>rx</code>, <code>ry</code>, and <code>rz</code> in radians. Rotations are applied in the optional <code>RotationOrder</code>.",
     "params": [
       {
         "name": "rx",
@@ -5309,13 +5830,13 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.fromEulerAnglesXYZ/param/0": {
-    "documentation": "Rotation angle around the X axis in radians."
+    "documentation": "Rotation angle around the <strong>X</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAnglesXYZ/param/1": {
-    "documentation": "Rotation angle around the Y axis in radians."
+    "documentation": "Rotation angle around the <strong>Y</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAnglesXYZ/param/2": {
-    "documentation": "Rotation angle around the Z axis in radians."
+    "documentation": "Rotation angle around the <strong>Z</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAnglesXYZ": {
     "documentation": "Returns a rotated <code>CFrame</code> from angles <code>rx</code>, <code>ry</code>, and <code>rz</code> in radians using <code>RotationOrder.XYZ</code>.",
@@ -5338,13 +5859,13 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.fromEulerAnglesYXZ/param/0": {
-    "documentation": "Rotation angle around the X axis in radians."
+    "documentation": "Rotation angle around the <strong>X</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAnglesYXZ/param/1": {
-    "documentation": "Rotation angle around the Y axis in radians."
+    "documentation": "Rotation angle around the <strong>Y</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAnglesYXZ/param/2": {
-    "documentation": "Rotation angle around the Z axis in radians."
+    "documentation": "Rotation angle around the <strong>Z</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromEulerAnglesYXZ": {
     "documentation": "Returns a rotated <code>CFrame</code> from angles <code>rx</code>, <code>ry</code>, and <code>rz</code> in radians using <code>RotationOrder.YXZ</code>.",
@@ -5367,13 +5888,13 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.Angles/param/0": {
-    "documentation": "Rotation angle around the X axis in radians."
+    "documentation": "Rotation angle around the <strong>X</strong> axis in radians."
   },
   "@roblox/global/CFrame.Angles/param/1": {
-    "documentation": "Rotation angle around the Y axis in radians."
+    "documentation": "Rotation angle around the <strong>Y</strong> axis in radians."
   },
   "@roblox/global/CFrame.Angles/param/2": {
-    "documentation": "Rotation angle around the Z axis in radians."
+    "documentation": "Rotation angle around the <strong>Z</strong> axis in radians."
   },
   "@roblox/global/CFrame.Angles": {
     "documentation": "Equivalent to <code>fromEulerAnglesXYZ()</code>.",
@@ -5396,13 +5917,13 @@
     "code_sample": ""
   },
   "@roblox/global/CFrame.fromOrientation/param/0": {
-    "documentation": "Rotation angle around the X axis in radians."
+    "documentation": "Rotation angle around the <strong>X</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromOrientation/param/1": {
-    "documentation": "Rotation angle around the Y axis in radians."
+    "documentation": "Rotation angle around the <strong>Y</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromOrientation/param/2": {
-    "documentation": "Rotation angle around the Z axis in radians."
+    "documentation": "Rotation angle around the <strong>Z</strong> axis in radians."
   },
   "@roblox/global/CFrame.fromOrientation": {
     "documentation": "Equivalent to <code>fromEulerAnglesYXZ()</code>.",
@@ -5480,7 +6001,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#fromMatrix",
-    "code_sample": ""
+    "code_sample": "local position = Vector3.new(0, 5, 0)\nlocal right = Vector3.xAxis\nlocal up = Vector3.yAxis\n\nlocal cframe = CFrame.fromMatrix(position, right, up, Vector3.zAxis)\nprint(cframe.LookVector) --> -0, -0, -1\n\n-- Omitting vZ computes it as right:Cross(up).Unit\nprint(CFrame.fromMatrix(position, right, up) == cframe) --> true"
   },
   "@roblox/global/CFrame.identity": {
     "documentation": "An identity <code>CFrame</code> with no translation or rotation.",
@@ -5502,6 +6023,13 @@
       "XVector": "@roblox/globaltype/CFrame.XVector",
       "YVector": "@roblox/globaltype/CFrame.YVector",
       "ZVector": "@roblox/globaltype/CFrame.ZVector",
+      "lookVector": "@roblox/globaltype/CFrame.lookVector",
+      "p": "@roblox/globaltype/CFrame.p",
+      "rightVector": "@roblox/globaltype/CFrame.rightVector",
+      "upVector": "@roblox/globaltype/CFrame.upVector",
+      "x": "@roblox/globaltype/CFrame.x",
+      "y": "@roblox/globaltype/CFrame.y",
+      "z": "@roblox/globaltype/CFrame.z",
       "Inverse": "@roblox/globaltype/CFrame.Inverse",
       "Lerp": "@roblox/globaltype/CFrame.Lerp",
       "Orthonormalize": "@roblox/globaltype/CFrame.Orthonormalize",
@@ -5519,7 +6047,20 @@
       "ToAxisAngle": "@roblox/globaltype/CFrame.ToAxisAngle",
       "components": "@roblox/globaltype/CFrame.components",
       "FuzzyEq": "@roblox/globaltype/CFrame.FuzzyEq",
-      "AngleBetween": "@roblox/globaltype/CFrame.AngleBetween"
+      "AngleBetween": "@roblox/globaltype/CFrame.AngleBetween",
+      "inverse": "@roblox/globaltype/CFrame.inverse",
+      "lerp": "@roblox/globaltype/CFrame.lerp",
+      "pointToObjectSpace": "@roblox/globaltype/CFrame.pointToObjectSpace",
+      "pointToWorldSpace": "@roblox/globaltype/CFrame.pointToWorldSpace",
+      "toAxisAngle": "@roblox/globaltype/CFrame.toAxisAngle",
+      "toEulerAngles": "@roblox/globaltype/CFrame.toEulerAngles",
+      "toEulerAnglesXYZ": "@roblox/globaltype/CFrame.toEulerAnglesXYZ",
+      "toEulerAnglesYXZ": "@roblox/globaltype/CFrame.toEulerAnglesYXZ",
+      "toObjectSpace": "@roblox/globaltype/CFrame.toObjectSpace",
+      "toOrientation": "@roblox/globaltype/CFrame.toOrientation",
+      "toWorldSpace": "@roblox/globaltype/CFrame.toWorldSpace",
+      "vectorToObjectSpace": "@roblox/globaltype/CFrame.vectorToObjectSpace",
+      "vectorToWorldSpace": "@roblox/globaltype/CFrame.vectorToWorldSpace"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame",
     "code_sample": ""
@@ -5580,8 +6121,43 @@
     "code_sample": ""
   },
   "@roblox/globaltype/CFrame.ZVector": {
-    "documentation": "The Z component of the <code>CFrame</code> object's orientation. Equivalent to the third column of the rotation matrix.",
+    "documentation": "The <strong>Z</strong> component of the <code>CFrame</code> object's orientation. Equivalent to the third column of the rotation matrix.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#ZVector",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.lookVector": {
+    "documentation": "The forward-direction component of the <code>CFrame</code> object's orientation, equivalent to the negated form of <code>ZVector</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#lookVector",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.p": {
+    "documentation": "The 3D position of the <code>CFrame</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#p",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.rightVector": {
+    "documentation": "The right-direction component of the <code>CFrame</code> object's orientation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#rightVector",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.upVector": {
+    "documentation": "The up-direction component of the <code>CFrame</code> object's orientation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#upVector",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.x": {
+    "documentation": "The <strong>X</strong> coordinate of the position.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#x",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.y": {
+    "documentation": "The <strong>Y</strong> coordinate of the position.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#y",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.z": {
+    "documentation": "The <strong>Z</strong> coordinate of the position.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#z",
     "code_sample": ""
   },
   "@roblox/globaltype/CFrame.Inverse/param/0": {
@@ -5847,13 +6423,13 @@
     "documentation": "The rotation order used for decomposition."
   },
   "@roblox/globaltype/CFrame.ToEulerAngles/return/0": {
-    "documentation": "The X-axis rotation angle in radians."
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAngles/return/1": {
-    "documentation": "The Y-axis rotation angle in radians."
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAngles/return/2": {
-    "documentation": "The Z-axis rotation angle in radians."
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAngles": {
     "documentation": "Returns approximate angles that could be used to generate the <code>CFrame</code> using the optional <code>RotationOrder</code>.",
@@ -5879,13 +6455,13 @@
     "documentation": "A data type that represents both a 3D position and orientation."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesXYZ/return/0": {
-    "documentation": "The X-axis rotation angle in radians."
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesXYZ/return/1": {
-    "documentation": "The Y-axis rotation angle in radians."
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesXYZ/return/2": {
-    "documentation": "The Z-axis rotation angle in radians."
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesXYZ": {
     "documentation": "Returns the approximate angles (in radians) that could be used to generate the <code>CFrame</code> using <code>RotationOrder.XYZ</code>.",
@@ -5907,13 +6483,13 @@
     "documentation": "A data type that represents both a 3D position and orientation."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesYXZ/return/0": {
-    "documentation": "The X-axis rotation angle in radians."
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesYXZ/return/1": {
-    "documentation": "The Y-axis rotation angle in radians."
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesYXZ/return/2": {
-    "documentation": "The Z-axis rotation angle in radians."
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToEulerAnglesYXZ": {
     "documentation": "Returns the approximate angles (in radians) that could be used to generate the <code>CFrame</code> using <code>RotationOrder.YXZ</code>.",
@@ -5935,16 +6511,16 @@
     "documentation": "A data type that represents both a 3D position and orientation."
   },
   "@roblox/globaltype/CFrame.ToOrientation/return/0": {
-    "documentation": "The X-axis rotation angle in radians."
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToOrientation/return/1": {
-    "documentation": "The Y-axis rotation angle in radians."
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToOrientation/return/2": {
-    "documentation": "The Z-axis rotation angle in radians."
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
   },
   "@roblox/globaltype/CFrame.ToOrientation": {
-    "documentation": "Returns the approximate angles (in radians) that could be used to generate the CFrame using the YXZ rotation order.",
+    "documentation": "Returns the approximate angles (in radians) that could be used to generate the <code>CFrame</code> using the <strong>YXZ</strong> rotation order.",
     "params": [
       {
         "name": "self",
@@ -6062,6 +6638,365 @@
       "@roblox/globaltype/CFrame.AngleBetween/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#AngleBetween",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.inverse/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.inverse/return/0": {
+    "documentation": "The inverse CFrame that reverses this transformation."
+  },
+  "@roblox/globaltype/CFrame.inverse": {
+    "documentation": "Returns the inverse of the <code>CFrame</code>.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.inverse/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.inverse/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#inverse",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.lerp/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.lerp/param/1": {
+    "documentation": "The target CFrame to interpolate toward."
+  },
+  "@roblox/globaltype/CFrame.lerp/param/2": {
+    "documentation": "The interpolation fraction, where 0 is the original and 1 is <code>goal</code>."
+  },
+  "@roblox/globaltype/CFrame.lerp/return/0": {
+    "documentation": "The interpolated CFrame between the original and <code>goal</code>."
+  },
+  "@roblox/globaltype/CFrame.lerp": {
+    "documentation": "Returns a <code>CFrame</code> interpolated between itself and <code>goal</code> by the fraction <code>alpha</code>.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.lerp/param/0"
+      },
+      {
+        "name": "goal",
+        "documentation": "@roblox/globaltype/CFrame.lerp/param/1"
+      },
+      {
+        "name": "alpha",
+        "documentation": "@roblox/globaltype/CFrame.lerp/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.lerp/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#lerp",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.pointToObjectSpace/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.pointToObjectSpace/param/1": {
+    "documentation": "One or more points specified in world space."
+  },
+  "@roblox/globaltype/CFrame.pointToObjectSpace/return/0": {
+    "documentation": "The points transformed into object (local) space."
+  },
+  "@roblox/globaltype/CFrame.pointToObjectSpace": {
+    "documentation": "Receives one or more <code>Vector3</code> objects and returns them transformed from world to object space.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.pointToObjectSpace/param/0"
+      },
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/CFrame.pointToObjectSpace/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.pointToObjectSpace/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#pointToObjectSpace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.pointToWorldSpace/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.pointToWorldSpace/param/1": {
+    "documentation": "One or more points specified in object (local) space."
+  },
+  "@roblox/globaltype/CFrame.pointToWorldSpace/return/0": {
+    "documentation": "The points transformed into world space."
+  },
+  "@roblox/globaltype/CFrame.pointToWorldSpace": {
+    "documentation": "Receives one or more <code>Vector3</code> objects and returns them transformed from object to world space.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.pointToWorldSpace/param/0"
+      },
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/CFrame.pointToWorldSpace/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.pointToWorldSpace/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#pointToWorldSpace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toAxisAngle/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toAxisAngle/return/0": {
+    "documentation": "A unit vector representing the axis of rotation."
+  },
+  "@roblox/globaltype/CFrame.toAxisAngle/return/1": {
+    "documentation": "The rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toAxisAngle": {
+    "documentation": "Returns a tuple containing a unit <code>Vector3</code> axis and a rotation angle in radians.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toAxisAngle/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toAxisAngle/return/0",
+      "@roblox/globaltype/CFrame.toAxisAngle/return/1"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toAxisAngle",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toEulerAngles/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toEulerAngles/param/1": {
+    "documentation": "The rotation order used for decomposition."
+  },
+  "@roblox/globaltype/CFrame.toEulerAngles/return/0": {
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAngles/return/1": {
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAngles/return/2": {
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAngles": {
+    "documentation": "Returns approximate angles that could be used to generate the <code>CFrame</code> using the optional <code>RotationOrder</code>.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toEulerAngles/param/0"
+      },
+      {
+        "name": "order",
+        "documentation": "@roblox/globaltype/CFrame.toEulerAngles/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toEulerAngles/return/0",
+      "@roblox/globaltype/CFrame.toEulerAngles/return/1",
+      "@roblox/globaltype/CFrame.toEulerAngles/return/2"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toEulerAngles",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesXYZ/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesXYZ/return/0": {
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesXYZ/return/1": {
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesXYZ/return/2": {
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesXYZ": {
+    "documentation": "Returns the approximate angles (in radians) that could be used to generate the <code>CFrame</code> using <code>RotationOrder.XYZ</code>.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toEulerAnglesXYZ/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toEulerAnglesXYZ/return/0",
+      "@roblox/globaltype/CFrame.toEulerAnglesXYZ/return/1",
+      "@roblox/globaltype/CFrame.toEulerAnglesXYZ/return/2"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toEulerAnglesXYZ",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesYXZ/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesYXZ/return/0": {
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesYXZ/return/1": {
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesYXZ/return/2": {
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toEulerAnglesYXZ": {
+    "documentation": "Returns the approximate angles (in radians) that could be used to generate the <code>CFrame</code> using <code>RotationOrder.YXZ</code>.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toEulerAnglesYXZ/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toEulerAnglesYXZ/return/0",
+      "@roblox/globaltype/CFrame.toEulerAnglesYXZ/return/1",
+      "@roblox/globaltype/CFrame.toEulerAnglesYXZ/return/2"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toEulerAnglesYXZ",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toObjectSpace/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toObjectSpace/param/1": {
+    "documentation": "One or more CFrames specified in world space."
+  },
+  "@roblox/globaltype/CFrame.toObjectSpace/return/0": {
+    "documentation": "The CFrames transformed into object (local) space."
+  },
+  "@roblox/globaltype/CFrame.toObjectSpace": {
+    "documentation": "Receives one or more <code>CFrame</code> objects and returns them transformed from world to object space.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toObjectSpace/param/0"
+      },
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/CFrame.toObjectSpace/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toObjectSpace/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toObjectSpace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toOrientation/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toOrientation/return/0": {
+    "documentation": "The <strong>X</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toOrientation/return/1": {
+    "documentation": "The <strong>Y</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toOrientation/return/2": {
+    "documentation": "The <strong>Z</strong>-axis rotation angle in radians."
+  },
+  "@roblox/globaltype/CFrame.toOrientation": {
+    "documentation": "Returns the approximate angles (in radians) that could be used to generate the <code>CFrame</code> using the <strong>YXZ</strong> rotation order.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toOrientation/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toOrientation/return/0",
+      "@roblox/globaltype/CFrame.toOrientation/return/1",
+      "@roblox/globaltype/CFrame.toOrientation/return/2"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toOrientation",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.toWorldSpace/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.toWorldSpace/param/1": {
+    "documentation": "One or more CFrames specified in object (local) space."
+  },
+  "@roblox/globaltype/CFrame.toWorldSpace/return/0": {
+    "documentation": "The CFrames transformed into world space."
+  },
+  "@roblox/globaltype/CFrame.toWorldSpace": {
+    "documentation": "Receives one or more <code>CFrame</code> objects and returns them transformed from object to world space.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.toWorldSpace/param/0"
+      },
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/CFrame.toWorldSpace/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.toWorldSpace/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#toWorldSpace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.vectorToObjectSpace/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.vectorToObjectSpace/param/1": {
+    "documentation": "One or more direction vectors specified in world space."
+  },
+  "@roblox/globaltype/CFrame.vectorToObjectSpace/return/0": {
+    "documentation": "The vectors rotated into object (local) space (translation ignored)."
+  },
+  "@roblox/globaltype/CFrame.vectorToObjectSpace": {
+    "documentation": "Receives one or more <code>Vector3</code> objects and returns them rotated from world to object space.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.vectorToObjectSpace/param/0"
+      },
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/CFrame.vectorToObjectSpace/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.vectorToObjectSpace/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#vectorToObjectSpace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/CFrame.vectorToWorldSpace/param/0": {
+    "documentation": "A data type that represents both a 3D position and orientation."
+  },
+  "@roblox/globaltype/CFrame.vectorToWorldSpace/param/1": {
+    "documentation": "One or more direction vectors specified in object (local) space."
+  },
+  "@roblox/globaltype/CFrame.vectorToWorldSpace/return/0": {
+    "documentation": "The vectors rotated into world space (translation ignored)."
+  },
+  "@roblox/globaltype/CFrame.vectorToWorldSpace": {
+    "documentation": "Receives one or more <code>Vector3</code> objects and returns them rotated from object to world space.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/CFrame.vectorToWorldSpace/param/0"
+      },
+      {
+        "name": "...",
+        "documentation": "@roblox/globaltype/CFrame.vectorToWorldSpace/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/CFrame.vectorToWorldSpace/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame#vectorToWorldSpace",
     "code_sample": ""
   },
   "@roblox/global/SecurityCapabilities": {
@@ -6289,7 +7224,9 @@
     "documentation": "Stores secret non-printable content.",
     "keys": {
       "AddPrefix": "@roblox/globaltype/Secret.AddPrefix",
-      "AddSuffix": "@roblox/globaltype/Secret.AddSuffix"
+      "AddSuffix": "@roblox/globaltype/Secret.AddSuffix",
+      "addPrefix": "@roblox/globaltype/Secret.addPrefix",
+      "addSuffix": "@roblox/globaltype/Secret.addSuffix"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Secret",
     "code_sample": "local HttpService = game:GetService(\"HttpService\")\n\nlocal mySiteApiKey = HttpService:GetSecret(\"my_site\")\nlocal url = \"https://apis.mysite.com?apiKey=\"\nlocal urlWithKey = mySiteApiKey:AddPrefix(url)\nlocal params = \"&request=join&user=myname\"\nlocal resultingUrl = urlWithKey:AddSuffix(params)\nprint(resultingUrl)"
@@ -6346,6 +7283,60 @@
       "@roblox/globaltype/Secret.AddSuffix/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Secret#AddSuffix",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Secret.addPrefix/param/0": {
+    "documentation": "Stores secret non-printable content."
+  },
+  "@roblox/globaltype/Secret.addPrefix/param/1": {
+    "documentation": "The string to prepend to the secret content."
+  },
+  "@roblox/globaltype/Secret.addPrefix/return/0": {
+    "documentation": "A new Secret with the prefix prepended to the original secret value."
+  },
+  "@roblox/globaltype/Secret.addPrefix": {
+    "documentation": "Prepends a string to the secret content.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/Secret.addPrefix/param/0"
+      },
+      {
+        "name": "prefix",
+        "documentation": "@roblox/globaltype/Secret.addPrefix/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Secret.addPrefix/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Secret#addPrefix",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Secret.addSuffix/param/0": {
+    "documentation": "Stores secret non-printable content."
+  },
+  "@roblox/globaltype/Secret.addSuffix/param/1": {
+    "documentation": "The string to append to the secret content."
+  },
+  "@roblox/globaltype/Secret.addSuffix/return/0": {
+    "documentation": "A new Secret with the suffix appended to the original secret value."
+  },
+  "@roblox/globaltype/Secret.addSuffix": {
+    "documentation": "Appends a string to the secret content.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/Secret.addSuffix/param/0"
+      },
+      {
+        "name": "suffix",
+        "documentation": "@roblox/globaltype/Secret.addSuffix/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/Secret.addSuffix/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/Secret#addSuffix",
     "code_sample": ""
   },
   "@roblox/global/RaycastParams": {
@@ -6671,7 +7662,8 @@
       "Y": "@roblox/globaltype/UDim2.Y",
       "Width": "@roblox/globaltype/UDim2.Width",
       "Height": "@roblox/globaltype/UDim2.Height",
-      "Lerp": "@roblox/globaltype/UDim2.Lerp"
+      "Lerp": "@roblox/globaltype/UDim2.Lerp",
+      "lerp": "@roblox/globaltype/UDim2.lerp"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/UDim2",
     "code_sample": ""
@@ -6729,6 +7721,40 @@
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/UDim2#Lerp",
     "code_sample": "local small = UDim2.fromOffset(100, 50)\nlocal large = UDim2.fromScale(1, 1)\n\nprint(small:Lerp(large, 0)) --> {0, 100}, {0, 50}\nprint(small:Lerp(large, 0.5)) --> {0.5, 50}, {0.5, 25}\nprint(small:Lerp(large, 1)) --> {1, 0}, {1, 0}"
+  },
+  "@roblox/globaltype/UDim2.lerp/param/0": {
+    "documentation": "Represents a two-dimensional value where each dimension is composed of a relative scale and an absolute offset."
+  },
+  "@roblox/globaltype/UDim2.lerp/param/1": {
+    "documentation": "The target <code>UDim2</code> to interpolate toward."
+  },
+  "@roblox/globaltype/UDim2.lerp/param/2": {
+    "documentation": "A value between <code>0</code> (returns this UDim2) and <code>1</code> (returns <code>goal</code>) controlling the interpolation."
+  },
+  "@roblox/globaltype/UDim2.lerp/return/0": {
+    "documentation": "A <code>UDim2</code> where each axis is independently interpolated between this value and <code>goal</code> by the fraction <code>alpha</code>."
+  },
+  "@roblox/globaltype/UDim2.lerp": {
+    "documentation": "Returns a <code>UDim2</code> interpolated linearly between the value and the given goal.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/UDim2.lerp/param/0"
+      },
+      {
+        "name": "goal",
+        "documentation": "@roblox/globaltype/UDim2.lerp/param/1"
+      },
+      {
+        "name": "alpha",
+        "documentation": "@roblox/globaltype/UDim2.lerp/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/UDim2.lerp/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/UDim2#lerp",
+    "code_sample": ""
   },
   "@roblox/globaltype/PluginToolbar": {
     "documentation": "A toolbar created by <code>Plugin:CreateToolbar()</code> that groups <code>PluginToolbarButtons</code> in the Studio ribbon.",
@@ -10501,6 +11527,37 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Terrain#WriteVoxels",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/UIBlur": {
+    "documentation": "Applies a background blur effect to the parent <code>GuiObject</code>.",
+    "keys": {
+      "Color": "@roblox/globaltype/UIBlur.Color",
+      "Enabled": "@roblox/globaltype/UIBlur.Enabled",
+      "Strength": "@roblox/globaltype/UIBlur.Strength",
+      "Transparency": "@roblox/globaltype/UIBlur.Transparency"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UIBlur",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/UIBlur.Color": {
+    "documentation": "Determines the color that multiplies with the blur texture to produce a tint effect behind the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UIBlur#Color",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/UIBlur.Enabled": {
+    "documentation": "Whether the blur effect is applied to the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UIBlur#Enabled",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/UIBlur.Strength": {
+    "documentation": "Determines the intensity of the blur effect.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UIBlur#Strength",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/UIBlur.Transparency": {
+    "documentation": "Determines the transparency of the tint gradient blended behind the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UIBlur#Transparency",
     "code_sample": ""
   },
   "@roblox/globaltype/AudioDistortion": {
@@ -25237,13 +26294,17 @@
       "Color": "@roblox/globaltype/WrapLayer.Color",
       "DebugMode": "@roblox/globaltype/WrapLayer.DebugMode",
       "Enabled": "@roblox/globaltype/WrapLayer.Enabled",
+      "NonUniformScaleContent": "@roblox/globaltype/WrapLayer.NonUniformScaleContent",
       "Order": "@roblox/globaltype/WrapLayer.Order",
       "Puffiness": "@roblox/globaltype/WrapLayer.Puffiness",
       "ReferenceMeshContent": "@roblox/globaltype/WrapLayer.ReferenceMeshContent",
       "ReferenceMeshId": "@roblox/globaltype/WrapLayer.ReferenceMeshId",
       "ReferenceOrigin": "@roblox/globaltype/WrapLayer.ReferenceOrigin",
       "ReferenceOriginWorld": "@roblox/globaltype/WrapLayer.ReferenceOriginWorld",
-      "ShrinkFactor": "@roblox/globaltype/WrapLayer.ShrinkFactor"
+      "RotateUniformScaleContent": "@roblox/globaltype/WrapLayer.RotateUniformScaleContent",
+      "ShrinkFactor": "@roblox/globaltype/WrapLayer.ShrinkFactor",
+      "TargetShaping": "@roblox/globaltype/WrapLayer.TargetShaping",
+      "UniformScaleContent": "@roblox/globaltype/WrapLayer.UniformScaleContent"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer",
     "code_sample": ""
@@ -25272,6 +26333,11 @@
     "documentation": "Allows for disabling of the <code>WrapLayer</code> object as if it does not exist.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#Enabled",
     "code_sample": ""
+  },
+  "@roblox/globaltype/WrapLayer.NonUniformScaleContent": {
+    "documentation": "A fitting map that, per vertex, allows the layer's fit to move and scale along the avatar root's X, Y, and Z axes independently, without rotating.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#NonUniformScaleContent",
+    "code_sample": "-- A WrapLayer has to be parented to a MeshPart.\nlocal meshPart = Instance.new(\"MeshPart\")\nmeshPart.Parent = workspace\n\nlocal wrapLayer = Instance.new(\"WrapLayer\")\nwrapLayer.Parent = meshPart\n\n-- Each map is a single-channel 8-bit image in UV space; only the red channel is\n-- read. 0 keeps a vertex on its default fit, 255 fully allows the map's\n-- transform, and values in between blend the two.\nwrapLayer.RotateUniformScaleContent = Content.fromUri(\"rbxassetid://00000000\")\nwrapLayer.UniformScaleContent = Content.fromUri(\"rbxassetid://00000001\")\nwrapLayer.NonUniformScaleContent = Content.fromUri(\"rbxassetid://00000002\")\n\n-- Loosen how strongly the inner cage is held to the underlying target, letting\n-- it reshape further toward this layer's fitting maps.\nwrapLayer.TargetShaping = 0.5"
   },
   "@roblox/globaltype/WrapLayer.Order": {
     "documentation": "Controls the composition order for layered clothing.",
@@ -25303,10 +26369,25 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#ReferenceOriginWorld",
     "code_sample": ""
   },
+  "@roblox/globaltype/WrapLayer.RotateUniformScaleContent": {
+    "documentation": "A fitting map that, per vertex, allows the layer's fit to move, rotate, and uniformly scale.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#RotateUniformScaleContent",
+    "code_sample": "-- A WrapLayer has to be parented to a MeshPart.\nlocal meshPart = Instance.new(\"MeshPart\")\nmeshPart.Parent = workspace\n\nlocal wrapLayer = Instance.new(\"WrapLayer\")\nwrapLayer.Parent = meshPart\n\n-- Each map is a single-channel 8-bit image in UV space; only the red channel is\n-- read. 0 keeps a vertex on its default fit, 255 fully allows the map's\n-- transform, and values in between blend the two.\nwrapLayer.RotateUniformScaleContent = Content.fromUri(\"rbxassetid://00000000\")\nwrapLayer.UniformScaleContent = Content.fromUri(\"rbxassetid://00000001\")\nwrapLayer.NonUniformScaleContent = Content.fromUri(\"rbxassetid://00000002\")\n\n-- Loosen how strongly the inner cage is held to the underlying target, letting\n-- it reshape further toward this layer's fitting maps.\nwrapLayer.TargetShaping = 0.5"
+  },
   "@roblox/globaltype/WrapLayer.ShrinkFactor": {
     "documentation": "<strong>Deprecated:</strong> <br>Allows slight shrinking/expanding of the resulting render mesh, without affecting any other layers.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#ShrinkFactor",
     "code_sample": ""
+  },
+  "@roblox/globaltype/WrapLayer.TargetShaping": {
+    "documentation": "Controls how strongly this layer's inner cage is held to the underlying body or clothing it wraps, versus being allowed to reshape to fit this layer.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#TargetShaping",
+    "code_sample": "-- A WrapLayer has to be parented to a MeshPart.\nlocal meshPart = Instance.new(\"MeshPart\")\nmeshPart.Parent = workspace\n\nlocal wrapLayer = Instance.new(\"WrapLayer\")\nwrapLayer.Parent = meshPart\n\n-- Each map is a single-channel 8-bit image in UV space; only the red channel is\n-- read. 0 keeps a vertex on its default fit, 255 fully allows the map's\n-- transform, and values in between blend the two.\nwrapLayer.RotateUniformScaleContent = Content.fromUri(\"rbxassetid://00000000\")\nwrapLayer.UniformScaleContent = Content.fromUri(\"rbxassetid://00000001\")\nwrapLayer.NonUniformScaleContent = Content.fromUri(\"rbxassetid://00000002\")\n\n-- Loosen how strongly the inner cage is held to the underlying target, letting\n-- it reshape further toward this layer's fitting maps.\nwrapLayer.TargetShaping = 0.5"
+  },
+  "@roblox/globaltype/WrapLayer.UniformScaleContent": {
+    "documentation": "A fitting map that, per vertex, allows the layer's fit to move and uniformly scale, without rotating.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer#UniformScaleContent",
+    "code_sample": "-- A WrapLayer has to be parented to a MeshPart.\nlocal meshPart = Instance.new(\"MeshPart\")\nmeshPart.Parent = workspace\n\nlocal wrapLayer = Instance.new(\"WrapLayer\")\nwrapLayer.Parent = meshPart\n\n-- Each map is a single-channel 8-bit image in UV space; only the red channel is\n-- read. 0 keeps a vertex on its default fit, 255 fully allows the map's\n-- transform, and values in between blend the two.\nwrapLayer.RotateUniformScaleContent = Content.fromUri(\"rbxassetid://00000000\")\nwrapLayer.UniformScaleContent = Content.fromUri(\"rbxassetid://00000001\")\nwrapLayer.NonUniformScaleContent = Content.fromUri(\"rbxassetid://00000002\")\n\n-- Loosen how strongly the inner cage is held to the underlying target, letting\n-- it reshape further toward this layer's fitting maps.\nwrapLayer.TargetShaping = 0.5"
   },
   "@roblox/globaltype/LoginService": {
     "documentation": "An internal service whose functionality is not available to developers.",
@@ -38964,6 +40045,7 @@
     "documentation": "The <code>Lighting</code> service controls global lighting in an experience. It includes a range of adjustable properties that you can use to change how lighting appears and interacts with other objects.",
     "keys": {
       "Ambient": "@roblox/globaltype/Lighting.Ambient",
+      "AmbientOcclusionIntensity": "@roblox/globaltype/Lighting.AmbientOcclusionIntensity",
       "Brightness": "@roblox/globaltype/Lighting.Brightness",
       "ClockTime": "@roblox/globaltype/Lighting.ClockTime",
       "ColorShift_Bottom": "@roblox/globaltype/Lighting.ColorShift_Bottom",
@@ -38999,6 +40081,11 @@
   "@roblox/globaltype/Lighting.Ambient": {
     "documentation": "The lighting hue applied to areas that are occluded from the sky, such as indoor areas.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Lighting#Ambient",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/Lighting.AmbientOcclusionIntensity": {
+    "documentation": "Controls the overall contribution of ambient occlusion to the scene.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Lighting#AmbientOcclusionIntensity",
     "code_sample": ""
   },
   "@roblox/globaltype/Lighting.Brightness": {
@@ -58459,8 +59546,15 @@
     "keys": {
       "GenerateMeshAsync": "@roblox/globaltype/GenerationService.GenerateMeshAsync",
       "GenerateModelAsync": "@roblox/globaltype/GenerationService.GenerateModelAsync",
+      "GetGenerationBalanceAsync": "@roblox/globaltype/GenerationService.GetGenerationBalanceAsync",
+      "GetGenerationDetailsAsync": "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync",
+      "GetGenerationModelSchemaAsync": "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync",
+      "GetModelGenerationStatus": "@roblox/globaltype/GenerationService.GetModelGenerationStatus",
+      "ListGenerationModelsAsync": "@roblox/globaltype/GenerationService.ListGenerationModelsAsync",
       "LoadGeneratedMeshAsync": "@roblox/globaltype/GenerationService.LoadGeneratedMeshAsync",
-      "SegmentMeshAsync": "@roblox/globaltype/GenerationService.SegmentMeshAsync"
+      "LoadModelGenerationResultAsync": "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync",
+      "SegmentMeshAsync": "@roblox/globaltype/GenerationService.SegmentMeshAsync",
+      "StartModelGenerationAsync": "@roblox/globaltype/GenerationService.StartModelGenerationAsync"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService",
     "code_sample": ""
@@ -58554,6 +59648,141 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#GenerateModelAsync",
     "code_sample": ""
   },
+  "@roblox/globaltype/GenerationService.GetGenerationBalanceAsync/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationBalanceAsync/return/0": {
+    "documentation": "A JSON string with the user's generation balance and limits."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationBalanceAsync": {
+    "documentation": "Returns the user's generation balance as JSON text.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.GetGenerationBalanceAsync/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.GetGenerationBalanceAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetGenerationBalanceAsync",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/param/1": {
+    "documentation": "An array of 1 to 50 registry model ids."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/param/2": {
+    "documentation": "An optional model-specific qualifier such as <code>{ mode = \"preview\" }</code>. When non-empty, <code>modelIds</code> must contain exactly one id."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/return/0": {
+    "documentation": "A JSON string with the registry's details for each model."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync": {
+    "documentation": "Returns registry details for models, optionally for a given input, as JSON text.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/param/0"
+      },
+      {
+        "name": "modelIds",
+        "documentation": "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/param/1"
+      },
+      {
+        "name": "input",
+        "documentation": "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.GetGenerationDetailsAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetGenerationDetailsAsync",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync/param/1": {
+    "documentation": "The registry model id."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync/return/0": {
+    "documentation": "A JSON string with the model's input and output schemas."
+  },
+  "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync": {
+    "documentation": "Returns a registry model's input and output JSON schemas, as JSON text.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync/param/0"
+      },
+      {
+        "name": "modelId",
+        "documentation": "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.GetGenerationModelSchemaAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetGenerationModelSchemaAsync",
+    "code_sample": "local GenerationService = game:GetService(\"GenerationService\")\nlocal HttpService = game:GetService(\"HttpService\")\n\nlocal modelsJson = GenerationService:ListGenerationModelsAsync({\n\tquery = \"chair\",\n\tlimit = 5,\n})\nprint(modelsJson)\n\n-- Replace with a model id from the list above\nlocal schemaJson = GenerationService:GetGenerationModelSchemaAsync(\"<model id>\")\nlocal schema = HttpService:JSONDecode(schemaJson)\nprint(schema)"
+  },
+  "@roblox/globaltype/GenerationService.GetModelGenerationStatus/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.GetModelGenerationStatus/param/1": {
+    "documentation": "The job id returned by <code>StartModelGenerationAsync()</code>, or the <code>IdempotencyKey</code> it was started with."
+  },
+  "@roblox/globaltype/GenerationService.GetModelGenerationStatus/return/0": {
+    "documentation": "A dictionary with <code>JobId</code>, <code>Status</code>, <code>ModelId</code> and, when known, <code>IdempotencyKey</code>, <code>Error</code> and <code>AssetId</code>. <code>Status</code> is a string that is one of <code>Running</code>, <code>Completed</code>, <code>Failed</code> or <code>Canceled</code>."
+  },
+  "@roblox/globaltype/GenerationService.GetModelGenerationStatus": {
+    "documentation": "Reports a model generation job's status, by job id or idempotency key.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.GetModelGenerationStatus/param/0"
+      },
+      {
+        "name": "jobIdOrKey",
+        "documentation": "@roblox/globaltype/GenerationService.GetModelGenerationStatus/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.GetModelGenerationStatus/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetModelGenerationStatus",
+    "code_sample": "local GenerationService = game:GetService(\"GenerationService\")\nlocal Workspace = game:GetService(\"Workspace\")\n\n-- Replace with a model id returned by `ListGenerationModelsAsync()`, and with\n-- input fields from that model's schema\nlocal jobId = GenerationService:StartModelGenerationAsync({\n\tModelId = \"<model id>\",\n\tInput = {\n\t\tprompt = \"a low-poly treasure chest\",\n\t},\n\tIdempotencyKey = \"treasure-chest-1\",\n\tDisplayName = \"Treasure Chest\",\n})\n\n-- Poll until the job reaches a final status\nlocal status = GenerationService:GetModelGenerationStatus(jobId)\nwhile status.Status == \"Running\" do\n\ttask.wait(2)\n\tstatus = GenerationService:GetModelGenerationStatus(jobId)\nend\n\nif status.Status == \"Completed\" then\n\tlocal model = GenerationService:LoadModelGenerationResultAsync(jobId)\n\tmodel.Parent = Workspace\nelse\n\twarn(\"Model generation ended with status\", status.Status, status.Error)\nend"
+  },
+  "@roblox/globaltype/GenerationService.ListGenerationModelsAsync/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.ListGenerationModelsAsync/param/1": {
+    "documentation": "A dictionary that may contain <code>query</code>, <code>category</code>, <code>limit</code>, <code>cursor</code> and <code>tags</code>."
+  },
+  "@roblox/globaltype/GenerationService.ListGenerationModelsAsync/return/0": {
+    "documentation": "A JSON string with the matching models and paging information."
+  },
+  "@roblox/globaltype/GenerationService.ListGenerationModelsAsync": {
+    "documentation": "Lists the models the generation registry offers, as JSON text.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.ListGenerationModelsAsync/param/0"
+      },
+      {
+        "name": "query",
+        "documentation": "@roblox/globaltype/GenerationService.ListGenerationModelsAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.ListGenerationModelsAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#ListGenerationModelsAsync",
+    "code_sample": "local GenerationService = game:GetService(\"GenerationService\")\nlocal HttpService = game:GetService(\"HttpService\")\n\nlocal modelsJson = GenerationService:ListGenerationModelsAsync({\n\tquery = \"chair\",\n\tlimit = 5,\n})\nprint(modelsJson)\n\n-- Replace with a model id from the list above\nlocal schemaJson = GenerationService:GetGenerationModelSchemaAsync(\"<model id>\")\nlocal schema = HttpService:JSONDecode(schemaJson)\nprint(schema)"
+  },
   "@roblox/globaltype/GenerationService.LoadGeneratedMeshAsync/param/0": {
     "documentation": "Service that allows developers to generate 3D objects from text prompts."
   },
@@ -58580,6 +59809,33 @@
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#LoadGeneratedMeshAsync",
     "code_sample": ""
+  },
+  "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync/param/1": {
+    "documentation": "The job id or <code>IdempotencyKey</code> of a job whose status is <code>Completed</code>."
+  },
+  "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync/return/0": {
+    "documentation": "The generated asset as an <code>Instance</code>."
+  },
+  "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync": {
+    "documentation": "Loads a completed model generation job's result, publishing it first when needed.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync/param/0"
+      },
+      {
+        "name": "jobIdOrKey",
+        "documentation": "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.LoadModelGenerationResultAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#LoadModelGenerationResultAsync",
+    "code_sample": "local GenerationService = game:GetService(\"GenerationService\")\nlocal Workspace = game:GetService(\"Workspace\")\n\n-- Replace with a model id returned by `ListGenerationModelsAsync()`, and with\n-- input fields from that model's schema\nlocal jobId = GenerationService:StartModelGenerationAsync({\n\tModelId = \"<model id>\",\n\tInput = {\n\t\tprompt = \"a low-poly treasure chest\",\n\t},\n\tIdempotencyKey = \"treasure-chest-1\",\n\tDisplayName = \"Treasure Chest\",\n})\n\n-- Poll until the job reaches a final status\nlocal status = GenerationService:GetModelGenerationStatus(jobId)\nwhile status.Status == \"Running\" do\n\ttask.wait(2)\n\tstatus = GenerationService:GetModelGenerationStatus(jobId)\nend\n\nif status.Status == \"Completed\" then\n\tlocal model = GenerationService:LoadModelGenerationResultAsync(jobId)\n\tmodel.Parent = Workspace\nelse\n\twarn(\"Model generation ended with status\", status.Status, status.Error)\nend"
   },
   "@roblox/globaltype/GenerationService.SegmentMeshAsync/param/0": {
     "documentation": "Service that allows developers to generate 3D objects from text prompts."
@@ -58621,6 +59877,33 @@
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#SegmentMeshAsync",
     "code_sample": ""
+  },
+  "@roblox/globaltype/GenerationService.StartModelGenerationAsync/param/0": {
+    "documentation": "Service that allows developers to generate 3D objects from text prompts."
+  },
+  "@roblox/globaltype/GenerationService.StartModelGenerationAsync/param/1": {
+    "documentation": "A dictionary with <code>ModelId</code> and <code>Input</code>, plus optional <code>IdempotencyKey</code> and <code>DisplayName</code>."
+  },
+  "@roblox/globaltype/GenerationService.StartModelGenerationAsync/return/0": {
+    "documentation": "The job id. The method returns after the job is submitted, not when it finishes."
+  },
+  "@roblox/globaltype/GenerationService.StartModelGenerationAsync": {
+    "documentation": "Starts a model generation job on a gateway model that can be polled and loaded later.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/GenerationService.StartModelGenerationAsync/param/0"
+      },
+      {
+        "name": "request",
+        "documentation": "@roblox/globaltype/GenerationService.StartModelGenerationAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/GenerationService.StartModelGenerationAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/GenerationService#StartModelGenerationAsync",
+    "code_sample": "local GenerationService = game:GetService(\"GenerationService\")\nlocal Workspace = game:GetService(\"Workspace\")\n\n-- Replace with a model id returned by `ListGenerationModelsAsync()`, and with\n-- input fields from that model's schema\nlocal jobId = GenerationService:StartModelGenerationAsync({\n\tModelId = \"<model id>\",\n\tInput = {\n\t\tprompt = \"a low-poly treasure chest\",\n\t},\n\tIdempotencyKey = \"treasure-chest-1\",\n\tDisplayName = \"Treasure Chest\",\n})\n\n-- Poll until the job reaches a final status\nlocal status = GenerationService:GetModelGenerationStatus(jobId)\nwhile status.Status == \"Running\" do\n\ttask.wait(2)\n\tstatus = GenerationService:GetModelGenerationStatus(jobId)\nend\n\nif status.Status == \"Completed\" then\n\tlocal model = GenerationService:LoadModelGenerationResultAsync(jobId)\n\tmodel.Parent = Workspace\nelse\n\twarn(\"Model generation ended with status\", status.Status, status.Error)\nend"
   },
   "@roblox/globaltype/AngularVelocity": {
     "documentation": "Applies torque on an assembly to maintain a constant angular velocity.",
@@ -60295,6 +61578,7 @@
       "FontFace": "@roblox/globaltype/ChatWindowConfiguration.FontFace",
       "HeightScale": "@roblox/globaltype/ChatWindowConfiguration.HeightScale",
       "HorizontalAlignment": "@roblox/globaltype/ChatWindowConfiguration.HorizontalAlignment",
+      "TextChannelDisplayMode": "@roblox/globaltype/ChatWindowConfiguration.TextChannelDisplayMode",
       "TextColor3": "@roblox/globaltype/ChatWindowConfiguration.TextColor3",
       "TextSize": "@roblox/globaltype/ChatWindowConfiguration.TextSize",
       "TextStrokeColor3": "@roblox/globaltype/ChatWindowConfiguration.TextStrokeColor3",
@@ -60344,6 +61628,11 @@
   "@roblox/globaltype/ChatWindowConfiguration.HorizontalAlignment": {
     "documentation": "Horizontal alignment of the chat window.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ChatWindowConfiguration#HorizontalAlignment",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ChatWindowConfiguration.TextChannelDisplayMode": {
+    "documentation": "Determines which text channels the default chat window displays.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ChatWindowConfiguration#TextChannelDisplayMode",
     "code_sample": ""
   },
   "@roblox/globaltype/ChatWindowConfiguration.TextColor3": {
@@ -64168,7 +65457,7 @@
     "documentation": "Currently supported types are: <ul> <li><code>AssetType.Model</code> – with <code>object</code> as any valid <code>Instance</code>   root.</li> <li><code>AssetType.Plugin</code> – with <code>object</code> as any valid   <code>Instance</code> root.</li> <li><code>AssetType.Mesh</code> – with <code>object</code> as any valid   <code>EditableMesh</code> root.</li> <li><code>AssetType.Image</code> – with <code>object</code> as any valid   <code>EditableImage</code> root.</li> <li><code>AssetType.Audio</code> – with <code>object</code> as any valid   <code>AudioTextToSpeech</code> root.</li> </ul>"
   },
   "@roblox/globaltype/AssetService.CreateAssetAsync/param/3": {
-    "documentation": "Options table containing asset metadata: <ul> <li><code>Name</code> – Name of the asset as a string. Defaults to <code>[object.Name]</code>.</li> <li><code>Description</code> – Description of the asset as a string. Defaults to   <code>\"Created with AssetService:CreateAssetAsync\"</code>.</li> <li><code>CreatorId</code> – ID of the asset creator as a number. Defaults to the   logged in Roblox Studio user for Plugin context. Required for Open   Cloud Luau Execution context.</li> <li><code>CreatorType</code> – <code>AssetCreatorType</code> indicating the type of asset   creator. Defaults to <code>AssetCreatorType.User</code> in Plugin context.   Required for Open Cloud Luau Execution context.</li> <li><code>IsPackage</code> – Boolean value, only applicable to the   <code>AssetType.Model</code> type. Defaults to <code>true</code>.</li> </ul>"
+    "documentation": "Options table containing asset metadata: <ul> <li><code>Name</code> – Name of the asset as a string. Defaults to <code>[object.Name]</code>.</li> <li><code>Description</code> – Description of the asset as a string. Defaults to   <code>\"Created with AssetService:CreateAssetAsync\"</code>.</li> <li><code>CreatorId</code> – ID of the asset creator as a number. Defaults to the   logged in Roblox Studio user for Plugin context. Required for Open   Cloud Luau Execution context.</li> <li><code>CreatorType</code> – <code>AssetCreatorType</code> indicating the type of asset   creator. Defaults to <code>AssetCreatorType.User</code>.</li> <li><code>IsPackage</code> – Boolean value, only applicable to the   <code>AssetType.Model</code> type. Defaults to <code>true</code>.</li> </ul>"
   },
   "@roblox/globaltype/AssetService.CreateAssetAsync/return/0": {
     "documentation": "The <code>CreateAssetResult</code> and asset ID pair if successful."
@@ -64212,7 +65501,7 @@
     "documentation": "The ID of the asset for the new version."
   },
   "@roblox/globaltype/AssetService.CreateAssetVersionAsync/param/4": {
-    "documentation": "Options table containing asset metadata: <ul> <li><code>Name</code> – A <code>string</code>. Name of the asset. Default: object.Name.</li> <li><code>Description</code> – A <code>string</code>. Description of the asset. Default:   \"Created with AssetService:CreateAssetAsync\".</li> <li><code>CreatorId</code> – A <code>number</code>. ID of the asset creator. Default: The   logged in Roblox Studio user for Plugin context. Required for Open   Cloud Luau Execution context.</li> <li><code>CreatorType</code> – A <code>AssetCreatorType</code>. Type of asset creator.   Default: <code>AssetCreatorType.User</code> in Plugin context. Required   for Open Cloud Luau Execution context.</li> <li><code>IsPackage</code> – A <code>bool</code>. Only applicable to the   <code>AssetType.Model</code> type. Default: true.</li> </ul>"
+    "documentation": "Options table containing asset metadata: <ul> <li><code>Name</code> – A <code>string</code>. Name of the asset. Default: object.Name.</li> <li><code>Description</code> – A <code>string</code>. Description of the asset. Default:   \"Created with AssetService:CreateAssetAsync\".</li> <li><code>CreatorId</code> – A <code>number</code>. ID of the asset creator. Default: The   logged in Roblox Studio user for Plugin context. Required for Open   Cloud Luau Execution context.</li> <li><code>CreatorType</code> – A <code>AssetCreatorType</code>. Type of asset creator.   Default: <code>AssetCreatorType.User</code>.</li> <li><code>IsPackage</code> – A <code>bool</code>. Only applicable to the   <code>AssetType.Model</code> type. Default: true.</li> </ul>"
   },
   "@roblox/globaltype/AssetService.CreateAssetVersionAsync/return/0": {
     "documentation": "The <code>CreateAssetResult</code> and asset version number pair if successful."
@@ -73433,7 +74722,24 @@
   "@roblox/globaltype/AvatarAnimationRules": {
     "documentation": "Avatar rules that choose which animation pack characters use.",
     "keys": {
-      "AnimationPacksMode": "@roblox/globaltype/AvatarAnimationRules.AnimationPacksMode"
+      "AnimationPacksMode": "@roblox/globaltype/AvatarAnimationRules.AnimationPacksMode",
+      "CheerEmoteOverride": "@roblox/globaltype/AvatarAnimationRules.CheerEmoteOverride",
+      "ClimbAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.ClimbAnimationOverride",
+      "Dance2EmoteOverride": "@roblox/globaltype/AvatarAnimationRules.Dance2EmoteOverride",
+      "Dance3EmoteOverride": "@roblox/globaltype/AvatarAnimationRules.Dance3EmoteOverride",
+      "DanceEmoteOverride": "@roblox/globaltype/AvatarAnimationRules.DanceEmoteOverride",
+      "FallAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.FallAnimationOverride",
+      "IdleAltAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.IdleAltAnimationOverride",
+      "IdleAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.IdleAnimationOverride",
+      "JumpAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.JumpAnimationOverride",
+      "LaughEmoteOverride": "@roblox/globaltype/AvatarAnimationRules.LaughEmoteOverride",
+      "MoodAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.MoodAnimationOverride",
+      "PointEmoteOverride": "@roblox/globaltype/AvatarAnimationRules.PointEmoteOverride",
+      "RunAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.RunAnimationOverride",
+      "SwimAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.SwimAnimationOverride",
+      "SwimIdleAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.SwimIdleAnimationOverride",
+      "WalkAnimationOverride": "@roblox/globaltype/AvatarAnimationRules.WalkAnimationOverride",
+      "WaveEmoteOverride": "@roblox/globaltype/AvatarAnimationRules.WaveEmoteOverride"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules",
     "code_sample": ""
@@ -73441,6 +74747,91 @@
   "@roblox/globaltype/AvatarAnimationRules.AnimationPacksMode": {
     "documentation": "Whether characters play the player's own animation packs, the standard R15 animations, or R6-style animations.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#AnimationPacksMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.CheerEmoteOverride": {
+    "documentation": "The asset ID override applied to the character's cheer emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#CheerEmoteOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.ClimbAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's climbing animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#ClimbAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.Dance2EmoteOverride": {
+    "documentation": "The asset ID override applied to the character's second dance emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#Dance2EmoteOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.Dance3EmoteOverride": {
+    "documentation": "The asset ID override applied to the character's third dance emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#Dance3EmoteOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.DanceEmoteOverride": {
+    "documentation": "The asset ID override applied to the character's first dance emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#DanceEmoteOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.FallAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's falling animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#FallAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.IdleAltAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's alternate idle animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#IdleAltAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.IdleAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's idle animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#IdleAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.JumpAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's jumping animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#JumpAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.LaughEmoteOverride": {
+    "documentation": "The asset ID override applied to the character's laugh emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#LaughEmoteOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.MoodAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's mood animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#MoodAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.PointEmoteOverride": {
+    "documentation": "The asset ID override applied to the character's point emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#PointEmoteOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.RunAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's running animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#RunAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.SwimAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's swimming animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#SwimAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.SwimIdleAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's idle-while-swimming animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#SwimIdleAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.WalkAnimationOverride": {
+    "documentation": "The asset ID override applied to the character's walking animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#WalkAnimationOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAnimationRules.WaveEmoteOverride": {
+    "documentation": "The asset ID override applied to the character's wave emote.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#WaveEmoteOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/PlayerViewService": {
@@ -81112,6 +82503,7 @@
   "@roblox/globaltype/AvatarBodyRules": {
     "documentation": "Avatar rules that limit a character's height and body scales.",
     "keys": {
+      "AvatarType": "@roblox/globaltype/AvatarBodyRules.AvatarType",
       "BuildMode": "@roblox/globaltype/AvatarBodyRules.BuildMode",
       "CustomBuildBodyType": "@roblox/globaltype/AvatarBodyRules.CustomBuildBodyType",
       "CustomBuildHead": "@roblox/globaltype/AvatarBodyRules.CustomBuildHead",
@@ -81119,9 +82511,20 @@
       "CustomBuildProportions": "@roblox/globaltype/AvatarBodyRules.CustomBuildProportions",
       "CustomBuildWidth": "@roblox/globaltype/AvatarBodyRules.CustomBuildWidth",
       "CustomWorldHeight": "@roblox/globaltype/AvatarBodyRules.CustomWorldHeight",
-      "ScaleMode": "@roblox/globaltype/AvatarBodyRules.ScaleMode"
+      "HeadOverride": "@roblox/globaltype/AvatarBodyRules.HeadOverride",
+      "LeftArmOverride": "@roblox/globaltype/AvatarBodyRules.LeftArmOverride",
+      "LeftLegOverride": "@roblox/globaltype/AvatarBodyRules.LeftLegOverride",
+      "RightArmOverride": "@roblox/globaltype/AvatarBodyRules.RightArmOverride",
+      "RightLegOverride": "@roblox/globaltype/AvatarBodyRules.RightLegOverride",
+      "ScaleMode": "@roblox/globaltype/AvatarBodyRules.ScaleMode",
+      "TorsoOverride": "@roblox/globaltype/AvatarBodyRules.TorsoOverride"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarBodyRules.AvatarType": {
+    "documentation": "The rig type a character is morphed to when these rules are applied through the experience's Avatar Settings.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#AvatarType",
     "code_sample": ""
   },
   "@roblox/globaltype/AvatarBodyRules.BuildMode": {
@@ -81159,9 +82562,39 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#CustomWorldHeight",
     "code_sample": ""
   },
+  "@roblox/globaltype/AvatarBodyRules.HeadOverride": {
+    "documentation": "The asset ID override applied to the character's <code>Head</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#HeadOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarBodyRules.LeftArmOverride": {
+    "documentation": "The asset ID override applied to the character's <code>LeftArm</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#LeftArmOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarBodyRules.LeftLegOverride": {
+    "documentation": "The asset ID override applied to the character's <code>LeftLeg</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#LeftLegOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarBodyRules.RightArmOverride": {
+    "documentation": "The asset ID override applied to the character's <code>RightArm</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#RightArmOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarBodyRules.RightLegOverride": {
+    "documentation": "The asset ID override applied to the character's <code>RightLeg</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#RightLegOverride",
+    "code_sample": ""
+  },
   "@roblox/globaltype/AvatarBodyRules.ScaleMode": {
     "documentation": "Whether the character is scaled to fit <code>CustomWorldHeight</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#ScaleMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarBodyRules.TorsoOverride": {
+    "documentation": "The asset ID override applied to the character's <code>Torso</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#TorsoOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/GroundController": {
@@ -84143,16 +85576,28 @@
   "@roblox/globaltype/AvatarCollisionRules": {
     "documentation": "Avatar rules that control how a character collides with the world and detects touches.",
     "keys": {
+      "BodyPartsCollidableOnDeath": "@roblox/globaltype/AvatarCollisionRules.BodyPartsCollidableOnDeath",
       "CollisionMode": "@roblox/globaltype/AvatarCollisionRules.CollisionMode",
+      "HitboxSize": "@roblox/globaltype/AvatarCollisionRules.HitboxSize",
       "SingleColliderSize": "@roblox/globaltype/AvatarCollisionRules.SingleColliderSize",
       "TouchAndQueryDetectionMode": "@roblox/globaltype/AvatarCollisionRules.TouchAndQueryDetectionMode"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules",
     "code_sample": ""
   },
+  "@roblox/globaltype/AvatarCollisionRules.BodyPartsCollidableOnDeath": {
+    "documentation": "Whether a character's body parts can collide with each other and the world after the character dies.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules#BodyPartsCollidableOnDeath",
+    "code_sample": ""
+  },
   "@roblox/globaltype/AvatarCollisionRules.CollisionMode": {
     "documentation": "Whether the character collides through its body parts, through inner boxes, or through a single box collider.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules#CollisionMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarCollisionRules.HitboxSize": {
+    "documentation": "The size, in studs, of the hitbox used when <code>TouchAndQueryDetectionMode</code> is <code>AvatarSettingsTouchAndQueryDetectionMode.UseHitbox</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules#HitboxSize",
     "code_sample": ""
   },
   "@roblox/globaltype/AvatarCollisionRules.SingleColliderSize": {
@@ -94604,10 +96049,37 @@
   "@roblox/globaltype/AvatarClothingRules": {
     "documentation": "Avatar rules that limit how far layered clothing can extend from the body.",
     "keys": {
+      "ClassicPantsOverride": "@roblox/globaltype/AvatarClothingRules.ClassicPantsOverride",
+      "ClassicShirtOverride": "@roblox/globaltype/AvatarClothingRules.ClassicShirtOverride",
+      "ClassicTShirtOverride": "@roblox/globaltype/AvatarClothingRules.ClassicTShirtOverride",
       "ClothingMode": "@roblox/globaltype/AvatarClothingRules.ClothingMode",
-      "LimitBounds": "@roblox/globaltype/AvatarClothingRules.LimitBounds"
+      "DressSkirtAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.DressSkirtAccessoryOverride",
+      "JacketAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.JacketAccessoryOverride",
+      "LeftShoeAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.LeftShoeAccessoryOverride",
+      "LimitBounds": "@roblox/globaltype/AvatarClothingRules.LimitBounds",
+      "PantsAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.PantsAccessoryOverride",
+      "RightShoeAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.RightShoeAccessoryOverride",
+      "ShirtAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.ShirtAccessoryOverride",
+      "ShortsAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.ShortsAccessoryOverride",
+      "SweaterAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.SweaterAccessoryOverride",
+      "TShirtAccessoryOverride": "@roblox/globaltype/AvatarClothingRules.TShirtAccessoryOverride"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.ClassicPantsOverride": {
+    "documentation": "The asset ID override applied to the character's classic <code>Pants</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClassicPantsOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.ClassicShirtOverride": {
+    "documentation": "The asset ID override applied to the character's classic <code>Shirt</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClassicShirtOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.ClassicTShirtOverride": {
+    "documentation": "The asset ID override applied to the character's classic <code>GraphicTShirt</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClassicTShirtOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/AvatarClothingRules.ClothingMode": {
@@ -94615,9 +96087,54 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClothingMode",
     "code_sample": ""
   },
+  "@roblox/globaltype/AvatarClothingRules.DressSkirtAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's dress/skirt layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#DressSkirtAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.JacketAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's jacket layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#JacketAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.LeftShoeAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's left shoe layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#LeftShoeAccessoryOverride",
+    "code_sample": ""
+  },
   "@roblox/globaltype/AvatarClothingRules.LimitBounds": {
     "documentation": "How far, as a percentage of the body's size, layered clothing can extend beyond the body on each axis.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#LimitBounds",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.PantsAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's pants layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#PantsAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.RightShoeAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's right shoe layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#RightShoeAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.ShirtAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's layered shirt clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ShirtAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.ShortsAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's shorts layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ShortsAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.SweaterAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's sweater layered clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#SweaterAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarClothingRules.TShirtAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's layered T-shirt clothing slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#TShirtAccessoryOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/InputAction": {
@@ -108261,11 +109778,20 @@
     "documentation": "Avatar rules that turn off accessory effects and limit the size of rigid accessories.",
     "keys": {
       "AccessoryMode": "@roblox/globaltype/AvatarAccessoryRules.AccessoryMode",
+      "BackAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.BackAccessoryOverride",
       "EnableEmissives": "@roblox/globaltype/AvatarAccessoryRules.EnableEmissives",
       "EnableSound": "@roblox/globaltype/AvatarAccessoryRules.EnableSound",
+      "EnableSpawnEffects": "@roblox/globaltype/AvatarAccessoryRules.EnableSpawnEffects",
       "EnableVFX": "@roblox/globaltype/AvatarAccessoryRules.EnableVFX",
+      "FaceAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.FaceAccessoryOverride",
+      "FrontAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.FrontAccessoryOverride",
+      "HairAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.HairAccessoryOverride",
+      "HeadAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.HeadAccessoryOverride",
       "LimitBounds": "@roblox/globaltype/AvatarAccessoryRules.LimitBounds",
-      "LimitMethod": "@roblox/globaltype/AvatarAccessoryRules.LimitMethod"
+      "LimitMethod": "@roblox/globaltype/AvatarAccessoryRules.LimitMethod",
+      "NeckAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.NeckAccessoryOverride",
+      "ShoulderAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.ShoulderAccessoryOverride",
+      "WaistAccessoryOverride": "@roblox/globaltype/AvatarAccessoryRules.WaistAccessoryOverride"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules",
     "code_sample": ""
@@ -108273,6 +109799,11 @@
   "@roblox/globaltype/AvatarAccessoryRules.AccessoryMode": {
     "documentation": "Whether rigid accessories are limited to <code>LimitBounds</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#AccessoryMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.BackAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's back accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#BackAccessoryOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/AvatarAccessoryRules.EnableEmissives": {
@@ -108285,9 +109816,34 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#EnableSound",
     "code_sample": ""
   },
+  "@roblox/globaltype/AvatarAccessoryRules.EnableSpawnEffects": {
+    "documentation": "Whether <code>AssetType.SpawnEffect</code> accessories play when the character spawns.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#EnableSpawnEffects",
+    "code_sample": ""
+  },
   "@roblox/globaltype/AvatarAccessoryRules.EnableVFX": {
     "documentation": "Whether accessories keep their particle, light, and other visual effects.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#EnableVFX",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.FaceAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's face accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#FaceAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.FrontAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's front accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#FrontAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.HairAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's hair accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#HairAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.HeadAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's head accessory (hat) slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#HeadAccessoryOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/AvatarAccessoryRules.LimitBounds": {
@@ -108298,6 +109854,21 @@
   "@roblox/globaltype/AvatarAccessoryRules.LimitMethod": {
     "documentation": "What happens to a rigid accessory that extends outside <code>LimitBounds</code>.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#LimitMethod",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.NeckAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's neck accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#NeckAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.ShoulderAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's shoulder accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#ShoulderAccessoryOverride",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AvatarAccessoryRules.WaistAccessoryOverride": {
+    "documentation": "The asset ID override applied to the character's waist accessory slot.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#WaistAccessoryOverride",
     "code_sample": ""
   },
   "@roblox/globaltype/FlagStand": {
@@ -109649,6 +111220,16 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType#OneShotNode",
     "code_sample": ""
   },
+  "@roblox/enum/AnimationNodeType.CompositeNode": {
+    "documentation": "A layering node that folds weighted layer poses onto a base pose.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType#CompositeNode",
+    "code_sample": ""
+  },
   "@roblox/enum/AnimationNodeType.StateMachineNode": {
     "documentation": "A node that selects and transitions between animation states according to a state machine definition.",
     "keys": {
@@ -109677,6 +111258,7 @@
       "SpeedNode": "@roblox/enum/AnimationNodeType.SpeedNode",
       "SubtractNode": "@roblox/enum/AnimationNodeType.SubtractNode",
       "OneShotNode": "@roblox/enum/AnimationNodeType.OneShotNode",
+      "CompositeNode": "@roblox/enum/AnimationNodeType.CompositeNode",
       "StateMachineNode": "@roblox/enum/AnimationNodeType.StateMachineNode"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType",
@@ -111581,7 +113163,7 @@
     "code_sample": ""
   },
   "@roblox/enum/SalesTypeFilter.TimedOptions": {
-    "documentation": "Previously returned only items that have timed options available.",
+    "documentation": "<strong>Deprecated:</strong> Timed options are deprecated. <code>AvatarEditorService:SearchCatalogAsync()</code> returns empty results for this filter.<br>Previously returned only items that have timed options available.",
     "keys": {
       "Name": "@roblox/globaltype/EnumItem.Name",
       "Value": "@roblox/globaltype/EnumItem.Value",
@@ -111650,6 +113232,35 @@
       "NoError": "@roblox/enum/TeamCreateErrorState.NoError"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TeamCreateErrorState",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChannelDisplayMode.AllTextChannels": {
+    "documentation": "Displays messages from every text channel in the default chat window.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChannelDisplayMode#AllTextChannels",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChannelDisplayMode.DefaultTextChannels": {
+    "documentation": "Displays only default channels (general, system, team, and whisper) in the default chat window.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChannelDisplayMode#DefaultTextChannels",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TextChannelDisplayMode": {
+    "documentation": "Determines which text channels the default chat window displays.",
+    "keys": {
+      "AllTextChannels": "@roblox/enum/TextChannelDisplayMode.AllTextChannels",
+      "DefaultTextChannels": "@roblox/enum/TextChannelDisplayMode.DefaultTextChannels"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChannelDisplayMode",
     "code_sample": ""
   },
   "@roblox/enum/DebuggerPauseReason.Unknown": {
@@ -119560,6 +121171,46 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/UIFlexAlignment",
     "code_sample": ""
   },
+  "@roblox/enum/UIBlurStrength.Light": {
+    "documentation": "The weakest blur intensity.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength#Light",
+    "code_sample": ""
+  },
+  "@roblox/enum/UIBlurStrength.Medium": {
+    "documentation": "A blur intensity between <code>Light</code> and <code>Heavy</code>.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength#Medium",
+    "code_sample": ""
+  },
+  "@roblox/enum/UIBlurStrength.Heavy": {
+    "documentation": "The strongest blur intensity.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength#Heavy",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.UIBlurStrength": {
+    "documentation": "The intensity of a <code>UIBlur</code> effect.",
+    "keys": {
+      "Light": "@roblox/enum/UIBlurStrength.Light",
+      "Medium": "@roblox/enum/UIBlurStrength.Medium",
+      "Heavy": "@roblox/enum/UIBlurStrength.Heavy"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength",
+    "code_sample": ""
+  },
   "@roblox/enum/AdornShading.Default": {
     "documentation": "Draws the adornment unlit and occluded by scene geometry like an ordinary world object.",
     "keys": {
@@ -125458,7 +127109,7 @@
     "code_sample": ""
   },
   "@roblox/enum/AnimationNodeBlendMode.Over": {
-    "documentation": "Composites the one-shot pose on top of the base pose, replacing it by the current blend weight.",
+    "documentation": "Composites the layer pose on top of the accumulated pose, replacing it by the current blend weight.",
     "keys": {
       "Name": "@roblox/globaltype/EnumItem.Name",
       "Value": "@roblox/globaltype/EnumItem.Value",
@@ -125468,7 +127119,7 @@
     "code_sample": ""
   },
   "@roblox/enum/AnimationNodeBlendMode.Add": {
-    "documentation": "Adds the one-shot pose to the base pose as an additive layer scaled by the current blend weight.",
+    "documentation": "Adds the layer pose to the accumulated pose as an additive layer scaled by the current blend weight.",
     "keys": {
       "Name": "@roblox/globaltype/EnumItem.Name",
       "Value": "@roblox/globaltype/EnumItem.Value",
@@ -125478,7 +127129,7 @@
     "code_sample": ""
   },
   "@roblox/enum/AnimationNodeBlendMode.Subtract": {
-    "documentation": "Subtracts the one-shot pose from the base pose scaled by the current blend weight.",
+    "documentation": "Subtracts the layer pose from the accumulated pose scaled by the current blend weight.",
     "keys": {
       "Name": "@roblox/globaltype/EnumItem.Name",
       "Value": "@roblox/globaltype/EnumItem.Value",
@@ -125488,7 +127139,7 @@
     "code_sample": ""
   },
   "@roblox/global/Enum.AnimationNodeBlendMode": {
-    "documentation": "Specifies how an <code>AnimationNodeType.OneShotNode</code> combines its one-shot pose with its base pose.",
+    "documentation": "Specifies the blend operation a node uses to layer one pose over another.",
     "keys": {
       "Over": "@roblox/enum/AnimationNodeBlendMode.Over",
       "Add": "@roblox/enum/AnimationNodeBlendMode.Add",
@@ -142574,13 +144225,35 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Skipped",
     "code_sample": ""
   },
+  "@roblox/enum/TestCaseStatus.Cancelled": {
+    "documentation": "The run was cancelled before the test finished. Doesn't count as a failure.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Cancelled",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.Unsupported": {
+    "documentation": "The test needs something the current environment can't provide, so it didn't run. Doesn't count as a failure.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Unsupported",
+    "code_sample": ""
+  },
   "@roblox/global/Enum.TestCaseStatus": {
     "documentation": "How a test ended in a run started by <code>TestService:RunTestsAsync()</code>.",
     "keys": {
       "Pass": "@roblox/enum/TestCaseStatus.Pass",
       "Fail": "@roblox/enum/TestCaseStatus.Fail",
       "TimedOut": "@roblox/enum/TestCaseStatus.TimedOut",
-      "Skipped": "@roblox/enum/TestCaseStatus.Skipped"
+      "Skipped": "@roblox/enum/TestCaseStatus.Skipped",
+      "Cancelled": "@roblox/enum/TestCaseStatus.Cancelled",
+      "Unsupported": "@roblox/enum/TestCaseStatus.Unsupported"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus",
     "code_sample": ""
@@ -143325,7 +144998,7 @@
     "code_sample": ""
   },
   "@roblox/enum/PurchaseOption.TimedOption": {
-    "documentation": "A timed ownership option. The <code>Value</code> field specified the duration in seconds.",
+    "documentation": "<strong>Deprecated:</strong> Timed options are deprecated. <code>MarketplaceService:PromptBulkPurchase()</code> throws an error when a line item uses this option.<br>A timed ownership option. The <code>Value</code> field specified the duration in seconds.",
     "keys": {
       "Name": "@roblox/globaltype/EnumItem.Name",
       "Value": "@roblox/globaltype/EnumItem.Value",
