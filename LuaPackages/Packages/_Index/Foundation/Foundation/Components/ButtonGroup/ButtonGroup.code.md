@@ -11,6 +11,10 @@ category: Actions
 
 All buttons in a group share the same [[InputSize]].
 
+ButtonGroup also supports mixing [[Button]] and [[IconButton]] items through the `buttons` array: use `kind = "IconButton"` on the item you want rendered as an IconButton.
+
+Design guidance: use at most one IconButton in a group, typically as a trailing overflow trigger for secondary actions.
+
 ---
 
 ## Usage
@@ -121,5 +125,38 @@ return React.createElement(ButtonGroup, {
             isDisabled = true,
         },
     },
+})
+```
+
+### Mixed buttons and IconButton
+
+Render an IconButton in the same group by setting `kind = "IconButton"` on that item.
+
+```luau
+local BuilderIcons = require(Packages.BuilderIcons)
+local IconName = BuilderIcons.Icon
+local Foundation = require(Packages.Foundation)
+local ButtonGroup = Foundation.ButtonGroup
+local ButtonVariant = Foundation.Enums.ButtonVariant
+
+return React.createElement(ButtonGroup, {
+	buttons = {
+		{
+			text = "Edit",
+			variant = ButtonVariant.Standard,
+			onActivated = function() end,
+		},
+		{
+			text = "Publish",
+			variant = ButtonVariant.Emphasis,
+			onActivated = function() end,
+		},
+		{
+			kind = "IconButton",
+			icon = IconName.Robux,
+			variant = ButtonVariant.Utility,
+			onActivated = function() end,
+		},
+	},
 })
 ```

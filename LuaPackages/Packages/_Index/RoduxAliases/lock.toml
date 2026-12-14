@@ -4,7 +4,7 @@ version = "2.2.1"
 source = "registry"
 dependencies = [
     "AliasNetworking NetworkingAliases 1.15.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "llama llama 1.0.0 registry",
 ]

@@ -6,7 +6,7 @@ dependencies = [
     "FriendsNetworking NetworkingFriends 2.12.1 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "NetworkingBlocking NetworkingBlocking 1.15.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "enumerate enumerate 1.1.0 registry",
     "llama llama 1.0.0 registry",

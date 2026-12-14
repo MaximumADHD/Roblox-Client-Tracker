@@ -1,9 +1,10 @@
 [package]
 name = "Rodux"
-version = "3.3.0"
+version = "3.3.2"
 readme = "README.md"
 content_root = "src"
 files = ["*"]
 publish = true
 authors = ["Roblox"]
 license = "Apache-2.0"
+repository = "https://github.com/Roblox/rodux"

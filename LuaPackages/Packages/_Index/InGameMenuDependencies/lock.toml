@@ -8,9 +8,9 @@ dependencies = [
     "Otter Otter 0.1.4 registry",
     "PolicyProvider LuaRoactPolicyProvider 0.1.5 registry",
     "Promise Promise 3.5.2 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactRodux RoactRodux 0.5.1 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
-    "UIBlox UIBlox 0.2.300 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
+    "UIBlox UIBlox 0.2.303 registry",
     "t t 1.2.6 registry",
 ]

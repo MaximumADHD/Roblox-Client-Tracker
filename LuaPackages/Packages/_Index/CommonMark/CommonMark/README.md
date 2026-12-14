@@ -1,6 +1,6 @@
 # CommonMark
 
-A Luau port of [commonmark-java](https://github.com/commonmark/commonmark-java) 0.30.0 (`commonmark-parent-0.30.0`, `64037cf982f2b12a4a2fa1c5a75c6d3f4ab979bf`): a CommonMark 0.31.2 parser, its HTML renderer and the GFM strikethrough extension. With default options it passes every CommonMark spec example and the cmark and commonmark.js regression suites (ten regression examples through overrides that expect commonmark-java's output: Java's own BOM override plus nine Roblox-added ones). It has no Roblox-specific behavior; the Roblox profile lives in `Markdown` (`modules/markdown/src/Parsers/RobloxMarkdown/`).
+A Luau port of [commonmark-java](https://github.com/commonmark/commonmark-java) 0.30.0 (`commonmark-parent-0.30.0`, `64037cf982f2b12a4a2fa1c5a75c6d3f4ab979bf`): a CommonMark 0.31.2 parser, its HTML renderer and the GFM strikethrough and tables extensions. With default options it passes every CommonMark spec example and the cmark and commonmark.js regression suites (ten regression examples through overrides that expect commonmark-java's output: Java's own BOM override plus nine Roblox-added ones). It has no Roblox-specific behavior; the Roblox profile lives in `Markdown` (`modules/markdown/src/Parsers/RobloxMarkdown/`).
 
 Treat it as a black box: the code follows commonmark-java line by line, and every difference is marked in the source with a `-- PORT NOTE:` comment.
 
@@ -39,7 +39,7 @@ Unknown block or inline type names raise. The full doc comments are on the build
 
 **Value namespaces** mirror commonmark-java's exported packages. They are frozen (the modules in them are not). `src/ApiSurface.test.lua` pins the exact keys and the freezing.
 
-**Loading:** parsing runs none of the HTML renderer (`src/renderer/**`, `src/internal/renderer/**`, the strikethrough HTML node renderer). It loads on the first `renderHtml`, an extension's `extendHtmlRenderer`, or the first access to `Renderer.Html.DefaultUrlSanitizer`. Generalized iteration over `Renderer.Html` loads and lists both members; `pairs` and `next` see only `LinkedHashMap`, because a frozen table can't store the loaded member. Renderer types reach the parse path through `src/internal/port/RendererTypes.lua`, which never runs. `src/RequireCost.test.lua` traces this.
+**Loading:** parsing runs none of the HTML renderer (`src/renderer/**`, `src/internal/renderer/**`, the strikethrough and tables HTML node renderers). It loads on the first `renderHtml`, an extension's `extendHtmlRenderer`, or the first access to `Renderer.Html.DefaultUrlSanitizer`. Generalized iteration over `Renderer.Html` loads and lists both members; `pairs` and `next` see only `LinkedHashMap`, because a frozen table can't store the loaded member. Renderer types reach the parse path through `src/internal/port/RendererTypes.lua`, which never runs. `src/RequireCost.test.lua` traces this.
 
 | Namespace | Members |
 |---|---|
@@ -51,6 +51,7 @@ Unknown block or inline type names raise. The full doc comments are on the build
 | `CommonMark.Renderer.Html` | `DefaultUrlSanitizer`, `LinkedHashMap` |
 | `CommonMark.Text` | `AsciiMatcher`, `Characters` |
 | `CommonMark.Ext.Gfm.Strikethrough` | `StrikethroughExtension` |
+| `CommonMark.Ext.Gfm.Tables` | `TableCell` (its `Alignment` constants), `TablesExtension` |
 | `CommonMark.Internal` | `AutolinkInlineParser`, `BlockQuoteParser`. **Unstable**: outside the public surface |
 
 **Types** are flat at the top level (`CommonMark.Node`, `CommonMark.Heading`, `CommonMark.BlockParser`, `CommonMark.ParseOptions`, ...), because Luau exports types only at module level. Node kinds are told apart by `node.kind == "Heading"`, not by class.

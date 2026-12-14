@@ -3,6 +3,6 @@ name = "SignalsExperimental"
 version = "0.6.0"
 source = "registry"
 dependencies = [
-    "Signals Signals 0.6.0 registry",
-    "SignalsScheduler SignalsScheduler 0.6.0 registry",
+    "Signals <patched> Signals 0.9.1 registry",
+    "SignalsScheduler <patched> SignalsScheduler 0.9.1 registry",
 ]

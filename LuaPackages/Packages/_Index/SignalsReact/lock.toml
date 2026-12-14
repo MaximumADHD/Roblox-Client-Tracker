@@ -3,6 +3,6 @@ name = "SignalsReact"
 version = "0.6.0"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
-    "Signals Signals 0.6.0 registry",
+    "React <patched> React 17.3.14 registry",
+    "Signals <patched> Signals 0.9.1 registry",
 ]

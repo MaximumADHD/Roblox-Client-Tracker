@@ -4,7 +4,7 @@ version = "1.5.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "ShareLinksNetworking NetworkingShareLinks 1.4.2 registry",
     "enumerate enumerate 1.1.0 registry",

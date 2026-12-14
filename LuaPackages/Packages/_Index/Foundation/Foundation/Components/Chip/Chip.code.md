@@ -6,7 +6,7 @@ category: Actions
 
 `Chip` is a stylized interactive, clickable user interface element.
 
-`Chip` has text and leading and trailing accessories. They can be icons or `AvatarGroup`s
+`Chip` has text and leading and trailing accessories. They can be icons, reactions, or `AvatarGroup`s.
 
 ---
 
@@ -50,6 +50,26 @@ return React.createElement(Chip, {
             type = AvatarGroupType.Stacked,
             max = 3,
         },
+    },
+})
+```
+
+Icons take the chip's content color. To show reaction emoji, use a `ReactionGroup` accessory with a list of `ReactionName`s. Reactions keep their own colors in every theme and when the chip is checked. Each is drawn in a square at the chip size's standard icon size, and up to three are drawn in a row.
+
+```luau
+local Foundation = require(Packages.Foundation)
+local Chip = Foundation.Chip
+local ReactionName = Foundation.Enums.ReactionName
+
+...
+return React.createElement(Chip, {
+    text = "12",
+    onActivated = function()
+        print(`Chip activated`)
+    end,
+    leading = {
+        type = "ReactionGroup",
+        reactions = { ReactionName.Heart, ReactionName.LaughJoy, ReactionName.Fire },
     },
 })
 ```

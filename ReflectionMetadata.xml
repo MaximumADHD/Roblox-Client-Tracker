@@ -5459,6 +5459,16 @@
 
     <Item class="ReflectionMetadataClass">
       <Properties>
+        <string name="Name">PlayerRole</string>
+        <string name="ClassCategory">Text Chat</string>
+        <string name="ExplorerOrder">17</string>
+        <string name="PreferredParent">ReplicatedStorage</string>
+        <string name="FFlag">TextChatPlayerRoleEnabled</string>
+      </Properties>
+    </Item>
+
+    <Item class="ReflectionMetadataClass">
+      <Properties>
         <string name="Name">VoiceChatInternal</string>
         <string name="Insertable">false</string>
         <string name="Browsable">false</string>

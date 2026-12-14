@@ -169,12 +169,15 @@ type BanConfigType = {
     ExcludeAltAccounts: boolean?,
     ApplyToUniverse: boolean?,
     ApplyDeviceBlock: boolean?,
+    BanListIds: {string}?,
     UserIds: {number}
 }
 
 type UnbanConfigType = {
     UserIds: {number},
-    ApplyToUniverse: boolean
+    ApplyToUniverse: boolean,
+    PrivateReason: string?,
+    BanListIds: {string}?
 }
 
 type CaptureParams = {
@@ -697,6 +700,13 @@ type FeatureMatchingColumns = buffer | { [string]: { number } | buffer }
 
 type FeatureMatchingMetadataColumns = { [string]: { any } | buffer }
 
+type NavigationWaypoint = {
+    Position: Vector3,
+    Label: string,
+    TraversalType: string,
+    NavigationLink: NavigationLink?
+}
+
 type AnimatedImageFrameEntry = {
     FrameName: string,
     Duration: number
@@ -721,6 +731,24 @@ type CompressImageResult = {
     Resolution: Vector2?, -- Success only; output pixels in display orientation
     Quality: number?, -- SizeLimit with "JPEG" or "WEBP", Success only; the quality of the returned encode
     EncodeAttempts: number?, -- SizeLimit only, on Success and SizeLimitUnreachable; encodes performed
+}
+
+type ContentExportParams = {
+    IncludeTextures: boolean?,
+    IncludeSkinning: boolean?,
+    IncludeFacialAnimations: boolean?
+}
+
+type ContentExportIssueInfo = {
+    SourceInstance: Instance,
+    Content: Content?,
+    Issue: Enum.ContentExportIssue
+}
+
+type ContentExportResult = {
+    Data: buffer?,
+    Resources: {[string]: buffer},
+    Issues: {ContentExportIssueInfo}
 }
 
 type FilePickerOptions = {

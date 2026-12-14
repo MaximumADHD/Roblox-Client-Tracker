@@ -60,17 +60,19 @@ Each item can render an accessory at the start (`leading`) and end (`trailing`) 
 `leading` accepts either an icon name as a plain string, or a structured config:
 
 - `{ iconName = "...", iconVariant = ... }` — an icon (equivalent to passing the name directly)
-- `{ type = "Avatar", userId = ... }` — a user avatar
+- `{ type = AccessoryType.Avatar, userId = ... }` — a user avatar
 
-`trailing` accepts a hint or a [[Badge]]:
+`trailing` accepts a hint, a [[Badge]], or a [[StatusIndicator]]:
 
-- `{ type = "Hint", text = "..." }`
-- `{ type = "Badge", text = "...", variant = ... }`
+- `{ type = AccessoryType.Hint, text = "..." }`
+- `{ type = AccessoryType.Badge, text = "...", variant = ... }`
+- `{ type = AccessoryType.StatusIndicator, variant = ... }` — a dot, or a count when `value` is set
 
 When at least one item has a leading accessory, all sibling items align their title to the same
 column.
 
 ```luau
+local AccessoryType = Foundation.Enums.AccessoryType
 local BadgeVariant = Foundation.Enums.BadgeVariant
 
 local items = {
@@ -83,11 +85,11 @@ local items = {
 		id = "pro",
 		leading = "icons/actions/edit/bold",
 		text = "Pro tier",
-		trailing = { type = "Badge", text = "New", variant = BadgeVariant.Success },
+		trailing = { type = AccessoryType.Badge, text = "New", variant = BadgeVariant.Success },
 	},
 	{
 		id = "team",
-		leading = { type = "Avatar", userId = 24813339 },
+		leading = { type = AccessoryType.Avatar, userId = 24813339 },
 		text = "Team plan",
 	},
 }

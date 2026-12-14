@@ -3,12 +3,12 @@ name = "ViewRecyclerReact"
 version = "0.8.5"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Signals Signals 0.6.0 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Signals <patched> Signals 0.9.1 registry",
     "SignalsExperimental SignalsExperimental 0.6.0 registry",
     "SignalsReact SignalsReact 0.6.0 registry",
-    "SignalsScheduler SignalsScheduler 0.6.0 registry",
+    "SignalsScheduler <patched> SignalsScheduler 0.9.1 registry",
     "ViewRecycler ViewRecycler 0.8.5 registry",
     "ViewRecyclerRoblox ViewRecyclerRoblox 0.8.5 registry",
 ]

@@ -5,7 +5,7 @@ source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
     "FriendsNetworking NetworkingFriends 2.12.1 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "UsersNetworking NetworkingUsers 1.2.1 registry",
 ]

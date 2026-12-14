@@ -13,7 +13,7 @@ dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "LuauRegExp <patched> RegExp 0.3.0 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "RobloxRequests RobloxRequests 0.1.0 registry",
     "ZenObservable ZenObservable 0.8.16-roblox.2 registry",
 ]
@@ -31,7 +31,7 @@ dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "LuauRegExp <patched> RegExp 0.3.0 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactTestingLibrary ReactTestingLibrary 12.3.4 registry",
     "ZenObservable ZenObservable 0.8.16-roblox.2 registry",
 ]
@@ -50,7 +50,7 @@ dependencies = ["Number Number 1.2.3 registry"]
 
 [[package]]
 name = "BuilderIcons"
-version = "0.1.45"
+version = "0.1.48"
 source = "registry"
 
 [[package]]
@@ -84,7 +84,7 @@ source = "registry"
 
 [[package]]
 name = "CommonMark"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry"
 
 [[package]]
@@ -100,7 +100,7 @@ dependencies = [
     "ApolloClient ApolloClient 0.3.13 registry",
     "ApolloClientTesting ApolloClientTesting 0.3.10 registry",
     "AvatarExperienceDeps AvatarExperienceDeps 0.0.1 registry",
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "Cryo Cryo 1.1.0 registry",
     "Dash <patched> Dash 3.3.1 registry",
     "DataLoader DataLoader 0.2.0 registry",
@@ -108,7 +108,7 @@ dependencies = [
     "EmojiList EmojiList 1.0.0 registry",
     "FitFrame RoactFitComponents 2.1.1 registry",
     "FocusBehaviors FocusBehaviors 2.2.0 registry",
-    "Foundation Foundation 1.129.0 registry",
+    "Foundation Foundation 1.132.0 registry",
     "FoundationCloudAssets FoundationCloudAssets 0.7.0 registry",
     "FoundationImages FoundationImages 2.8.1 registry",
     "FoundationTestingLibrary FoundationTestingLibrary 0.2.0 registry",
@@ -118,7 +118,7 @@ dependencies = [
     "HMR HMR 0.1.1 registry",
     "HttpRequest HttpRequest 1.1.1 registry",
     "InGameMenuDependencies InGameMenuDependencies 0.3.0 registry",
-    "InlineLayout InlineLayout 0.0.11 registry",
+    "InlineLayout InlineLayout 0.0.12 registry",
     "InputHandlers InputHandlers 2.2.0 registry",
     "Jest Jest 3.21.0 registry",
     "JestBenchmark JestBenchmark 3.21.0 registry",
@@ -128,9 +128,9 @@ dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "LuauUIEcosystemLints LuauUIEcosystemLints 0.8.1 registry",
     "Lumberyak lumberyak 0.1.1 registry",
-    "Markdown Markdown 1.0.0-alpha-15 registry",
+    "Markdown Markdown 1.0.0-alpha-17 registry",
     "Merge Merge 0.3.2 registry",
-    "MomentScenes MomentScenes 0.1.5 registry",
+    "MomentScenes MomentScenes 0.1.7 registry",
     "MomentsCreationFlow MomentsCreationFlow 0.1.9 registry",
     "Motion Motion 0.0.7 registry",
     "NetworkingFriends NetworkingFriends 2.12.1 registry",
@@ -141,52 +141,52 @@ dependencies = [
     "PolicyProvider LuaRoactPolicyProvider 0.1.5 registry",
     "Promise Promise 3.5.2 registry",
     "QRCode QRCode 0.1.0 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactDebugging ReactDebugging 1.8.0 registry",
-    "ReactDevtoolsCore ReactDevtoolsCore 17.3.13 registry",
-    "ReactDevtoolsExtensions ReactDevtoolsExtensions 17.3.13 registry",
+    "ReactDevtoolsCore ReactDevtoolsCore 17.3.14 registry",
+    "ReactDevtoolsExtensions ReactDevtoolsExtensions 17.3.14 registry",
     "ReactFocusNavigation ReactFocusNavigation 2.2.0 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
     "ReactHMR ReactHMR 0.1.1 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "ReactIs ReactIs 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
     "ReactProfiles ReactProfiles 0.1.0 registry",
-    "ReactReconciler ReactReconciler 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
+    "ReactReconciler ReactReconciler 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
     "ReactSceneUnderstanding ReactSceneUnderstanding 0.13.1 registry",
     "ReactTestingLibrary ReactTestingLibrary 12.3.4 registry",
     "ReactTestingUtils ReactTestingUtils 1.3.1 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
     "RecordPlayback RecordPlayback 0.1.1 registry",
-    "RecycledInlineLayout RecycledInlineLayout 0.1.0 registry",
+    "RecycledInlineLayout RecycledInlineLayout 0.1.1 registry",
     "RegExp <patched> RegExp 0.3.0 registry",
     "Resources Resources 0.6.0 registry",
     "Result lua-result 0.1.0 registry",
     "Rhodium Rhodium 0.5.0 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactAppExperiment RoactAppExperiment 0.4.1 registry",
     "RoactGamepad RoactGamepad 0.5.13 registry",
     "RoactNavigation RoactNavigation 0.5.10 registry",
     "RoactRodux RoactRodux 0.5.1 registry",
     "RobloxApiLints RobloxApiLints 0.6.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxDevtools RoduxDevtools 1.0.0-rc.1 registry",
     "RoduxFriends RoduxFriends 4.3.0 registry",
     "RoduxGames RoduxGames 1.4.3 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "RoduxPresence RoduxPresence 3.2.3 registry",
     "RoduxUsers RoduxUsers 1.6.0 registry",
-    "Scheduler Scheduler 17.3.13 registry",
-    "ServiceContractsProto ServiceContractsProto 1.0.3880+20261203 registry",
+    "Scheduler Scheduler 17.3.14 registry",
+    "ServiceContractsProto ServiceContractsProto 1.0.3985+20261210 registry",
     "Signal Signal 1.0.0 registry",
-    "Signals Signals 0.6.0 registry",
+    "Signals <patched> Signals 0.9.1 registry",
     "SignalsExperimental SignalsExperimental 0.6.0 registry",
     "SignalsReact SignalsReact 0.6.0 registry",
     "StringUtilities string-utilities 1.0.0 registry",
     "TagUtils TagUtils 0.1.0 registry",
     "Thumbnailing Thumbnailing 0.6.5 registry",
     "UGCValidation UGCValidation 1.22.9 registry",
-    "UIBlox UIBlox 0.2.300 registry",
+    "UIBlox UIBlox 0.2.303 registry",
     "UrlBuilder UrlBuilder 1.2.25 registry",
     "UsageTracker UsageTracker 0.1.1 registry",
     "Util <patched> Util 1.17.5 registry",
@@ -320,10 +320,10 @@ source = "registry"
 
 [[package]]
 name = "Foundation"
-version = "1.129.0"
+version = "1.132.0"
 source = "registry"
 dependencies = [
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "Dash <patched> Dash 3.3.1 registry",
     "FoundationCloudAssets FoundationCloudAssets 0.7.0 registry",
     "FoundationImages FoundationImages 2.8.1 registry",
@@ -331,12 +331,12 @@ dependencies = [
     "Motion Motion 0.1.0 registry",
     "Otter Otter 1.3.7 registry",
     "RbxDesignFoundations RbxDesignFoundations 6.4.0 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
     "Signal Signal 1.0.0 registry",
     "UsageTracker UsageTracker 0.1.1 registry",
@@ -352,7 +352,7 @@ name = "FoundationImages"
 version = "2.8.1"
 source = "registry"
 dependencies = [
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
@@ -361,14 +361,14 @@ name = "FoundationTestingLibrary"
 version = "0.2.0"
 source = "registry"
 dependencies = [
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "Dash <patched> Dash 3.3.1 registry",
     "DomTestingLibrary DomTestingLibrary 8.15.0 registry",
-    "Foundation Foundation 1.129.0 registry",
+    "Foundation Foundation 1.132.0 registry",
     "FoundationImages FoundationImages 2.8.1 registry",
     "JestGlobals JestGlobals 3.21.0 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
     "ReactTestingLibrary ReactTestingLibrary 12.3.4 registry",
 ]
 
@@ -402,9 +402,9 @@ version = "0.12.0"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Signals Signals 0.6.0 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Signals <patched> Signals 0.9.1 registry",
     "SignalsExperimental SignalsExperimental 0.6.0 registry",
     "SignalsReact SignalsReact 0.6.0 registry",
 ]
@@ -451,23 +451,23 @@ dependencies = [
     "Otter Otter 0.1.4 registry",
     "PolicyProvider LuaRoactPolicyProvider 0.1.5 registry",
     "Promise Promise 3.5.2 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactRodux RoactRodux 0.5.1 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
-    "UIBlox UIBlox 0.2.300 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
+    "UIBlox UIBlox 0.2.303 registry",
     "t t 1.2.6 registry",
 ]
 
 [[package]]
 name = "InlineLayout"
-version = "0.0.11"
+version = "0.0.12"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.129.0 registry",
-    "MarkdownCore MarkdownCore 0.0.11 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "Foundation Foundation 1.132.0 registry",
+    "MarkdownCore MarkdownCore 0.0.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
@@ -999,7 +999,7 @@ dependencies = [
     "Lumberyak lumberyak 0.1.1 registry",
     "Mock mock 0.1.0 registry",
     "Promise Promise 3.5.2 registry",
-    "Roact <patched> RoactCompat 17.3.13 registry",
+    "Roact <patched> RoactCompat 17.3.14 registry",
     "Symbol lua-symbol 0.1.0 registry",
     "tutils tutils 0.1.2 registry",
 ]
@@ -1081,29 +1081,30 @@ source = "registry"
 
 [[package]]
 name = "Markdown"
-version = "1.0.0-alpha-15"
+version = "1.0.0-alpha-17"
 source = "registry"
 dependencies = [
-    "CommonMark CommonMark 0.1.1 registry",
+    "CommonMark CommonMark 0.1.2 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.129.0 registry",
-    "InlineLayout InlineLayout 0.0.11 registry",
-    "MarkdownCore MarkdownCore 0.0.11 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "Foundation Foundation 1.132.0 registry",
+    "InlineLayout InlineLayout 0.0.12 registry",
+    "MarkdownCore MarkdownCore 0.0.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
+    "RecycledInlineLayout RecycledInlineLayout 0.1.1 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
 [[package]]
 name = "MarkdownCore"
-version = "0.0.11"
+version = "0.0.13"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.129.0 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
+    "Foundation Foundation 1.132.0 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
@@ -1124,7 +1125,7 @@ dependencies = [
 
 [[package]]
 name = "MomentScenes"
-version = "0.1.5"
+version = "0.1.7"
 source = "registry"
 dependencies = ["SafeFlags SafeFlags 0.1.2 registry"]
 
@@ -1133,15 +1134,15 @@ name = "MomentsCommon"
 version = "0.1.5"
 source = "registry"
 dependencies = [
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "Cryo Cryo 1.1.0 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.129.0 registry",
+    "Foundation Foundation 1.132.0 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactRodux RoactRodux 0.5.1 registry",
 ]
 
@@ -1150,18 +1151,18 @@ name = "MomentsCreationFlow"
 version = "0.1.9"
 source = "registry"
 dependencies = [
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "Cryo Cryo 1.1.0 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.129.0 registry",
+    "Foundation Foundation 1.132.0 registry",
     "MomentsCommon MomentsCommon 0.1.5 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactRodux RoactRodux 0.5.1 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
 ]
 
 [[package]]
@@ -1169,9 +1170,9 @@ name = "Motion"
 version = "0.0.7"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
-    "RoactCompat RoactCompat 17.3.13 registry",
+    "RoactCompat RoactCompat 17.3.14 registry",
     "tutils tutils 0.1.2 registry",
 ]
 
@@ -1180,9 +1181,9 @@ name = "Motion"
 version = "0.1.0"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
-    "RoactCompat RoactCompat 17.3.13 registry",
+    "RoactCompat RoactCompat 17.3.14 registry",
     "tutils tutils 0.1.2 registry",
 ]
 
@@ -1330,7 +1331,7 @@ dependencies = [
     "ChalkLua ChalkLua 0.1.3 registry",
     "JestGetType JestGetType 2.4.1 registry",
     "LuauPolyfill LuauPolyfill 0.3.4 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "ReactIs ReactIs 17.3.14 registry",
     "RegExp <patched> RegExp 0.3.0 registry",
     "RobloxShared RobloxShared 2.4.1 registry",
 ]
@@ -1343,7 +1344,7 @@ dependencies = [
     "ChalkLua ChalkLua 0.3.0 registry",
     "JestGetType JestGetType 3.21.0 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "ReactIs ReactIs 17.3.14 registry",
     "RegExp <patched> RegExp 0.3.0 registry",
     "RobloxShared RobloxShared 3.21.0 registry",
     "Symbol Symbol 1.0.0 registry",
@@ -1372,69 +1373,69 @@ source = "registry"
 
 [[package]]
 name = "React"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
 name = "ReactDebugTools"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "ReactReconciler ReactReconciler 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "ReactReconciler ReactReconciler 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
 name = "ReactDebugging"
 version = "1.8.0"
 source = "registry"
-dependencies = ["React <patched> React 17.3.13 registry"]
+dependencies = ["React <patched> React 17.3.14 registry"]
 
 [[package]]
 name = "ReactDevtoolsCore"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactDevtoolsShared ReactDevtoolsShared 17.3.13 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "ReactTelemetry ReactTelemetry 17.3.13 registry",
+    "ReactDevtoolsShared ReactDevtoolsShared 17.3.14 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "ReactTelemetry ReactTelemetry 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
 [[package]]
 name = "ReactDevtoolsExtensions"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactDevtoolsShared ReactDevtoolsShared 17.3.13 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactDevtoolsShared ReactDevtoolsShared 17.3.14 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
 name = "ReactDevtoolsShared"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactDebugTools ReactDebugTools 17.3.13 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
-    "ReactReconciler ReactReconciler 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactDebugTools ReactDebugTools 17.3.14 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
+    "ReactReconciler ReactReconciler 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
@@ -1445,12 +1446,12 @@ dependencies = [
     "FocusBehaviors FocusBehaviors 2.2.0 registry",
     "FocusNavigation FocusNavigation 2.2.0 registry",
     "FocusNavigationUtils FocusNavigationUtils 2.2.0 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
 ]
 
 [[package]]
 name = "ReactGlobals"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = ["SafeFlags SafeFlags 0.1.2 registry"]
 
@@ -1465,12 +1466,12 @@ dependencies = [
 
 [[package]]
 name = "ReactIs"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
-    "ReactGlobals ReactGlobals 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
-    "Shared Shared 17.3.13 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
@@ -1479,7 +1480,7 @@ version = "1.3.7"
 source = "registry"
 dependencies = [
     "Otter Otter 1.3.7 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
 ]
 
 [[package]]
@@ -1491,22 +1492,22 @@ dependencies = [
     "FoundationTestingLibrary FoundationTestingLibrary 0.2.0 registry",
     "JestGlobals JestGlobals 3.21.0 registry",
     "LuauStats LuauStats 0.1.0 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactTestingLibrary ReactTestingLibrary 12.3.4 registry",
 ]
 
 [[package]]
 name = "ReactReconciler"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
-    "Scheduler Scheduler 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "Scheduler Scheduler 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
@@ -1515,21 +1516,21 @@ version = "17.3.1"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactReconciler ReactReconciler 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "ReactReconciler ReactReconciler 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
 name = "ReactRoblox"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "ReactReconciler ReactReconciler 17.3.13 registry",
-    "Scheduler Scheduler 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "ReactReconciler ReactReconciler 17.3.14 registry",
+    "Scheduler Scheduler 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
@@ -1538,7 +1539,7 @@ version = "0.13.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
     "SceneUnderstanding SceneUnderstanding 0.13.1 registry",
@@ -1546,11 +1547,11 @@ dependencies = [
 
 [[package]]
 name = "ReactTelemetry"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
@@ -1563,10 +1564,10 @@ dependencies = [
     "JestGlobals JestGlobals 3.21.0 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Scheduler Scheduler 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Scheduler Scheduler 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
@@ -1574,7 +1575,7 @@ name = "ReactTestingUtils"
 version = "1.3.1"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactTestingLibrary ReactTestingLibrary 12.3.4 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
 ]
@@ -1586,8 +1587,8 @@ source = "registry"
 dependencies = [
     "GoodSignal GoodSignal 0.3.1 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
@@ -1605,16 +1606,16 @@ dependencies = [
 
 [[package]]
 name = "RecycledInlineLayout"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.129.0 registry",
-    "MarkdownCore MarkdownCore 0.0.11 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactIs ReactIs 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Signals Signals 0.6.0 registry",
+    "Foundation Foundation 1.132.0 registry",
+    "MarkdownCore MarkdownCore 0.0.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactIs ReactIs 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Signals <patched> Signals 0.9.1 registry",
     "SignalsReact SignalsReact 0.6.0 registry",
     "ViewRecyclerReact ViewRecyclerReact 0.8.5 registry",
 ]
@@ -1653,22 +1654,22 @@ version = "0.4.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "t t 1.2.6 registry",
 ]
 
 [[package]]
 name = "RoactCompat"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "React <patched> React 17.3.13 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
@@ -1677,7 +1678,7 @@ version = "2.1.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
 ]
 
 [[package]]
@@ -1686,8 +1687,8 @@ version = "0.5.13"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "React <patched> React 17.3.13 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "enumerate enumerate 1.1.0 registry",
     "t t 1.2.6 registry",
 ]
@@ -1699,7 +1700,7 @@ source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Otter Otter 0.1.4 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "RegExp <patched> RegExp 0.3.0 registry",
 ]
 
@@ -1708,8 +1709,8 @@ name = "RoactRodux"
 version = "0.5.1"
 source = "registry"
 dependencies = [
-    "Roact <patched> RoactCompat 17.3.13 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Roact <patched> RoactCompat 17.3.14 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
 ]
 
 [[package]]
@@ -1745,7 +1746,7 @@ dependencies = [
 
 [[package]]
 name = "Rodux"
-version = "3.3.0"
+version = "3.3.2"
 source = "registry"
 
 [[package]]
@@ -1754,7 +1755,7 @@ version = "2.2.1"
 source = "registry"
 dependencies = [
     "AliasNetworking NetworkingAliases 1.15.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "llama llama 1.0.0 registry",
 ]
@@ -1766,7 +1767,7 @@ source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
     "NetworkingCall NetworkingCall 1.16.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "t t 1.2.6 registry",
 ]
@@ -1784,7 +1785,7 @@ dependencies = [
     "FriendsNetworking NetworkingFriends 2.12.1 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "NetworkingBlocking NetworkingBlocking 1.15.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "enumerate enumerate 1.1.0 registry",
     "llama llama 1.0.0 registry",
@@ -1798,7 +1799,7 @@ source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
     "NetworkingGames NetworkingGames 1.2.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "enumerate enumerate 1.1.0 registry",
     "t t 1.2.6 registry",
@@ -1811,7 +1812,7 @@ source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
     "Promise Promise 3.5.2 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "tutils tutils 0.1.2 registry",
 ]
 
@@ -1822,7 +1823,7 @@ source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
     "NetworkingPresence NetworkingPresence 1.15.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "enumerate enumerate 1.1.0 registry",
     "t t 1.2.6 registry",
@@ -1834,7 +1835,7 @@ version = "1.5.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "ShareLinksNetworking NetworkingShareLinks 1.4.2 registry",
     "enumerate enumerate 1.1.0 registry",
@@ -1849,7 +1850,7 @@ dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
     "NetworkingAccountInformation NetworkingAccountInformation 0.6.3 registry",
     "NetworkingUserSettings <patched> NetworkingUserSettings 1.17.5 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
 ]
 
@@ -1860,7 +1861,7 @@ source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
     "FriendsNetworking NetworkingFriends 2.12.1 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxNetworking RoduxNetworking 3.4.1 registry",
     "UsersNetworking NetworkingUsers 1.2.1 registry",
 ]
@@ -1878,27 +1879,27 @@ dependencies = ["SafeFlags SafeFlags 0.1.2 registry"]
 
 [[package]]
 name = "Scheduler"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
-    "Shared Shared 17.3.13 registry",
+    "Shared Shared 17.3.14 registry",
 ]
 
 [[package]]
 name = "ServiceContractsProto"
-version = "1.0.3880+20261203"
+version = "1.0.3985+20261210"
 source = "registry"
 
 [[package]]
 name = "Shared"
-version = "17.3.13"
+version = "17.3.14"
 source = "registry"
 dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
-    "ReactGlobals ReactGlobals 17.3.13 registry",
+    "ReactGlobals ReactGlobals 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 
@@ -1915,32 +1916,41 @@ source = "registry"
 
 [[package]]
 name = "Signals"
-version = "0.6.0"
+version = "0.9.1"
 source = "registry"
-dependencies = ["SignalsScheduler SignalsScheduler 0.6.0 registry"]
+dependencies = [
+    "SignalsFlags SignalsFlags 0.9.1 registry",
+    "SignalsScheduler <patched> SignalsScheduler 0.9.1 registry",
+]
 
 [[package]]
 name = "SignalsExperimental"
 version = "0.6.0"
 source = "registry"
 dependencies = [
-    "Signals Signals 0.6.0 registry",
-    "SignalsScheduler SignalsScheduler 0.6.0 registry",
+    "Signals <patched> Signals 0.9.1 registry",
+    "SignalsScheduler <patched> SignalsScheduler 0.9.1 registry",
 ]
+
+[[package]]
+name = "SignalsFlags"
+version = "0.9.1"
+source = "registry"
 
 [[package]]
 name = "SignalsReact"
 version = "0.6.0"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
-    "Signals Signals 0.6.0 registry",
+    "React <patched> React 17.3.14 registry",
+    "Signals <patched> Signals 0.9.1 registry",
 ]
 
 [[package]]
 name = "SignalsScheduler"
-version = "0.6.0"
+version = "0.9.1"
 source = "registry"
+dependencies = ["SignalsFlags SignalsFlags 0.9.1 registry"]
 
 [[package]]
 name = "SocialLibraries"
@@ -1948,21 +1958,21 @@ version = "4.4.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "Foundation Foundation 1.129.0 registry",
+    "Foundation Foundation 1.132.0 registry",
     "GenericPagination GenericPagination 0.1.1 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Lumberyak lumberyak 0.1.1 registry",
     "Otter Otter 0.1.4 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactFitComponents RoactFitComponents 2.1.1 registry",
     "RoactNavigation RoactNavigation 0.5.10 registry",
-    "Rodux <patched> Rodux 3.3.0 registry",
+    "Rodux <patched> Rodux 3.3.2 registry",
     "RoduxFriends RoduxFriends 4.3.0 registry",
     "RoduxPresence RoduxPresence 3.2.3 registry",
     "Symbol lua-symbol 0.1.0 registry",
-    "UIBlox UIBlox 0.2.300 registry",
+    "UIBlox UIBlox 0.2.303 registry",
     "enumerate enumerate 1.1.0 registry",
     "llama llama 1.0.0 registry",
     "t t 1.2.6 registry",
@@ -2059,13 +2069,13 @@ dependencies = [
 
 [[package]]
 name = "UIBlox"
-version = "0.2.300"
+version = "0.2.303"
 source = "registry"
 dependencies = [
-    "BuilderIcons BuilderIcons 0.1.45 registry",
+    "BuilderIcons BuilderIcons 0.1.48 registry",
     "Cryo Cryo 1.1.0 registry",
     "FitFrame RoactFitComponents 2.1.1 registry",
-    "Foundation Foundation 1.129.0 registry",
+    "Foundation Foundation 1.132.0 registry",
     "FoundationImages FoundationImages 2.8.1 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Lumberyak lumberyak 0.1.1 registry",
@@ -2073,13 +2083,13 @@ dependencies = [
     "Promise Promise 3.5.2 registry",
     "RbxDesignFoundations RbxDesignFoundations 6.4.0 registry",
     "RbxDesignFoundationsV1 RbxDesignFoundations 1.1.108 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
-    "Roact RoactCompat 17.3.13 registry",
+    "Roact RoactCompat 17.3.14 registry",
     "RoactGamepad RoactGamepad 0.5.13 registry",
-    "Shared Shared 17.3.13 registry",
+    "Shared Shared 17.3.14 registry",
     "UsageTracker UsageTracker 0.1.1 registry",
     "VirtualizedList VirtualizedList 1.6.3 registry",
     "enumerate enumerate 1.1.0 registry",
@@ -2101,7 +2111,7 @@ version = "0.1.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "ReactIs ReactIs 17.3.13 registry",
+    "ReactIs ReactIs 17.3.14 registry",
 ]
 
 [[package]]
@@ -2130,12 +2140,12 @@ name = "ViewRecyclerReact"
 version = "0.8.5"
 source = "registry"
 dependencies = [
-    "React <patched> React 17.3.13 registry",
-    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
-    "Signals Signals 0.6.0 registry",
+    "React <patched> React 17.3.14 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.14 registry",
+    "Signals <patched> Signals 0.9.1 registry",
     "SignalsExperimental SignalsExperimental 0.6.0 registry",
     "SignalsReact SignalsReact 0.6.0 registry",
-    "SignalsScheduler SignalsScheduler 0.6.0 registry",
+    "SignalsScheduler <patched> SignalsScheduler 0.9.1 registry",
     "ViewRecycler ViewRecycler 0.8.5 registry",
     "ViewRecyclerRoblox ViewRecyclerRoblox 0.8.5 registry",
 ]
@@ -2145,7 +2155,7 @@ name = "ViewRecyclerRoblox"
 version = "0.8.5"
 source = "registry"
 dependencies = [
-    "Signals Signals 0.6.0 registry",
+    "Signals <patched> Signals 0.9.1 registry",
     "SignalsExperimental SignalsExperimental 0.6.0 registry",
     "ViewRecycler ViewRecycler 0.8.5 registry",
 ]
@@ -2159,7 +2169,7 @@ dependencies = [
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Otter Otter 1.3.7 registry",
     "Promise Promise 3.5.2 registry",
-    "React <patched> React 17.3.13 registry",
+    "React <patched> React 17.3.14 registry",
     "SafeFlags SafeFlags 0.1.2 registry",
 ]
 

@@ -62,7 +62,7 @@ React.createElement(Metadata, {
 
 ### Size
 
-`size` sets the text style: `MetadataSize.Medium` (body medium, the default) or `MetadataSize.Small` (body small). Use `Small` next to smaller headings, such as a title-small heading. Icons, avatars, and spacing are the same in both sizes.
+`size` sets the text style: `MetadataSize.Medium` (body medium, the default), `MetadataSize.Small` (body small), or `MetadataSize.XSmall` (regular body at the caption-small size, with 12px icons and avatars). Use `Small` next to smaller headings, such as a title-small heading. Use `XSmall` for trailing [[Banner]] metadata.
 
 ```luau
 React.createElement(Metadata, {

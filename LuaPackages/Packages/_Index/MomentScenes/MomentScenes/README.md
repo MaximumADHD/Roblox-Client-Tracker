@@ -19,13 +19,21 @@ MomentScenes repo (this package)
 │   │   ├── avatarRig
 │   │   ├── applyDefaultClothing
 │   │   ├── createPlayhead
+│   │   ├── hideHumanoidNames
 │   │   └── loadAsset
-│   └── AvatarMoment/ — recipe plus its own presentation helpers
+│   ├── AvatarMoment/ — recipe plus its own presentation helpers
+│   │   ├── init.lua
+│   │   ├── resolveOutfit.lua
+│   │   ├── addKeyLight.lua
+│   │   ├── addFallbackBackdrop.lua
+│   │   └── mockOutfits.lua       (preview/test fixture, not published)
+│   └── Snapshot3D/   — a captured slice of a live experience
 │       ├── init.lua
-│       ├── resolveOutfit.lua
-│       ├── addKeyLight.lua
-│       ├── addFallbackBackdrop.lua
-│       └── mockOutfits.lua       (preview/test fixture, not published)
+│       ├── Flags.lua
+│       ├── loadSnapshot.lua
+│       ├── snapshotHeader.lua
+│       ├── restoreFaceExpressions.lua
+│       └── faceExpressionAttributes.lua
 ├── Testing/          — test-only helpers (not published)
 │   └── makeR15Dummy
 └── …                 — parseSceneAsset, …
@@ -50,6 +58,21 @@ scene.root.Parent = worldModel
 viewport.CurrentCamera = scene.camera
 -- play() comes from the media node, not the presenter
 ```
+
+### Snapshot3D capture
+
+A Snapshot3D moment is built from the snapshot saved with a screenshot. Pass the file path the gallery lists that screenshot under; the builder resolves the capture and loads the snapshot itself. Registered only while `MomentScenesSnapshot3D` is on (default off) and the engine has both `CaptureServiceGetScreenshotCaptureObject` and `CaptureServiceScene3DSnapshot`.
+
+```lua
+local scene = MomentScenes.createMomentScene({
+	type = "Snapshot3D",
+	args = { capturePath = screenshot.filePath },
+})
+```
+
+The build yields while the engine reads the file. Each build loads its own copy, so one screenshot can back any number of scenes.
+
+A path only resolves on the device that holds the screenshot, in the session whose gallery read listed it. That covers the gallery. A posted moment, and an RCC thumbnail of one, need the snapshot uploaded and an id that resolves anywhere (SHARE-3671, SHARE-3673).
 
 ### RCC (thumbnailer)
 

@@ -12,7 +12,7 @@ TilePlayer shows one player as a tile: a circular avatar with presence, the play
 
 Pass the player's `userId` and display name as `title`. `metadata` adds one secondary line drawn with [[Metadata]], so it takes the same items, such as `@username` or the experience the player is in. Both lines are centered and truncate with an ellipsis.
 
-`userPresence` shows presence on the avatar. Active and Away draw a status indicator that scales with the avatar, and InExperience draws the [[Avatar]] ring. TilePlayer also accepts Avatar's `includeProfileFrame` and `backgroundStyle`.
+`userPresence` shows presence on the avatar. Active and Away draw a status indicator that scales with the avatar. InExperience is deprecated: it still draws the [[Avatar]] ring, but use Active or Away instead. TilePlayer also accepts Avatar's `includeProfileFrame` and `backgroundStyle`.
 
 ### Sizing
 

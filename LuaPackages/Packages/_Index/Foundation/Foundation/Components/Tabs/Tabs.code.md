@@ -26,6 +26,7 @@ local Foundation = require(Packages.Foundation)
 local Tabs = Foundation.Tabs
 local InputSize = Foundation.Enums.InputSize
 local FillBehavior = Foundation.Enums.FillBehavior
+local AccessoryType = Foundation.Enums.AccessoryType
 local BadgeVariant = Foundation.Enums.BadgeVariant
 
 local function MyComponent()
@@ -60,7 +61,7 @@ local function MyComponent()
 				id = "4",
 				text = "Tab with badge",
 				trailing = {
-					type = "Badge",
+					type = AccessoryType.Badge,
 					text = "New",
 					variant = BadgeVariant.Success,
 				},

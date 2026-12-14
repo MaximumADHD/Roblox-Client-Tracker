@@ -176,34 +176,42 @@ Each item can render an accessory at the start (`leading`) and end (`trailing`) 
 `leading` accepts either an icon name as a plain string, or a structured config:
 
 - `{ iconName = "...", iconVariant = ... }` — an icon (equivalent to passing the name directly)
-- `{ type = "Avatar", userId = ... }` — a user avatar
+- `{ type = AccessoryType.Avatar, userId = ... }` — a user avatar
 
-`trailing` accepts a hint (e.g. a keyboard shortcut) or a [[Badge]]:
+`trailing` accepts a hint (e.g. a keyboard shortcut), a [[Badge]], or a [[StatusIndicator]]:
 
-- `{ type = "Hint", text = "..." }`
-- `{ type = "Badge", text = "...", variant = ... }`
+- `{ type = AccessoryType.Hint, text = "..." }`
+- `{ type = AccessoryType.Badge, text = "...", variant = ... }`
+- `{ type = AccessoryType.StatusIndicator, variant = ... }` — a dot, or a count when `value` is set
 
 When at least one item has a leading accessory, all sibling items align their title to the same column.
 
 ```luau
+local AccessoryType = Foundation.Enums.AccessoryType
 local BadgeVariant = Foundation.Enums.BadgeVariant
+local StatusIndicatorVariant = Foundation.Enums.StatusIndicatorVariant
 
 local menuItems = {
 	{
 		id = "bold",
 		leading = "icons/actions/edit/bold",
 		text = "Bold",
-		trailing = { type = "Hint", text = "⌘B" },
+		trailing = { type = AccessoryType.Hint, text = "⌘B" },
 	},
 	{
 		id = "smart-compose",
 		leading = "wand",
 		text = "Smart compose",
-		trailing = { type = "Badge", text = "New", variant = BadgeVariant.Success },
+		trailing = { type = AccessoryType.Badge, text = "New", variant = BadgeVariant.Success },
+	},
+	{
+		id = "inbox",
+		text = "Inbox",
+		trailing = { type = AccessoryType.StatusIndicator, variant = StatusIndicatorVariant.Emphasis },
 	},
 	{
 		id = "switch-user",
-		leading = { type = "Avatar", userId = 24813339 },
+		leading = { type = AccessoryType.Avatar, userId = 24813339 },
 		text = "Switch user",
 	},
 }
