@@ -29574,7 +29574,7 @@ DurationTotal
 DurationWaitOneRTT
 DurationWidth
 DuringDelay
-DV.nDV.nDV.nDV.nDP
+DV.nDV.nDV.nDV.nD
 DVCSRequestData
 DVCSResponseData
 DWindowsDeviceGuard
@@ -40442,6 +40442,7 @@ HttpServiceFailed
 HttpServiceFMDEventReportThrottleHundredthPercent
 HttpServiceGenerateGuidLowercase
 HttpServiceHeaderOnlyAccessToken
+HttpServiceIncreaseOpenCloudApiKeyHeaderLimit
 HttpServiceIngressBandwidth
 HttpServiceInsightMetricsDomainsEnabled
 HttpServiceInsightMetricsDomainsReporting
@@ -41700,6 +41701,7 @@ InferredOOMVersion
 InfightingFrameCount
 InfightingSetCount
 InfightingTimeTaken
+InfiniteRadiusStre
 InfiniteRadiusStreamJobStats
 InfiniteRadiusStreamJobStatsHundredthsPercentage
 InfiniteTypeFinder
@@ -72135,7 +72137,6 @@ StreamLoadStats
 StreamMaxInstanceGCPerStep
 StreamMonitorJobEnabled
 StreamMRFPerFocusCollectLimit
-StreamMRFZeroQuotaSkipMinC
 StreamMRFZeroQuotaSkipMinCompleteFoci
 StreamNotFound
 StreamOpen

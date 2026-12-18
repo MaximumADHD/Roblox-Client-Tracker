@@ -283,6 +283,7 @@
 [C++] DFFlagCLI246240
 [C++] DFFlagCLI246330
 [C++] DFFlagCLI247349
+[C++] DFFlagCLI249365
 [C++] DFFlagCLI46794SendToEventStream
 [C++] DFFlagCLI46794SendToTelemetry
 [C++] DFFlagCLI96239
@@ -1390,6 +1391,7 @@
 [C++] DFFlagHttpSendMatchmakingContext
 [C++] DFFlagHttpServiceBlockRawIpLiterals2
 [C++] DFFlagHttpServiceGenerateGuidLowercase
+[C++] DFFlagHttpServiceIncreaseOpenCloudApiKeyHeaderLimit
 [C++] DFFlagHttpServiceInsightMetricsDomainsEnabled
 [C++] DFFlagHttpServiceInsightMetricsDomainsReporting
 [C++] DFFlagHttpServiceInsightsErrorLogging
@@ -9500,6 +9502,7 @@
 [C++] FFlagCLI242965
 [C++] FFlagCLI243587
 [C++] FFlagCLI243920
+[C++] FFlagCLI249891
 [C++] FFlagCLI46794Enable
 [C++] FFlagCLI56034
 [C++] FFlagClientApplyDmTrackingCapabilities
