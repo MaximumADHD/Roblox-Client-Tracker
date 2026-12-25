@@ -866,6 +866,7 @@
 [C++] DFFlagDeferredRbxmDownloadForceOnFirstLaunch
 [C++] DFFlagDeferredRbxmDownloadIgnoreCache
 [C++] DFFlagDeferredRbxmDownloadPriorityOverride
+[C++] DFFlagDeferredRbxmDrainLuaAppBeforeResumedDestroy
 [C++] DFFlagDeferredRbxmForceDeferWhenUnbundled
 [C++] DFFlagDeferredRbxmMilestones
 [C++] DFFlagDeferredRbxmPregameScreenOnDeeplink
@@ -1700,6 +1701,7 @@
 [C++] DFFlagPioneerDeeplinkEffectiveDlicUrl
 [C++] DFFlagPioneerDeeplinkEligibilityPolicy
 [C++] DFFlagPlaceAssetIdsServiceEnabled
+[C++] DFFlagPlacePublishWarnMissingTexturePacks
 [C++] DFFlagPlayerApiUsageTelemetryEnabled
 [C++] DFFlagPlayerCharacterDestroyBehaviorDefaultEnabled
 [C++] DFFlagPlayerCharacterDestroyBehaviorProperty
@@ -9502,6 +9504,7 @@
 [C++] FFlagCLI242965
 [C++] FFlagCLI243587
 [C++] FFlagCLI243920
+[C++] FFlagCLI245944
 [C++] FFlagCLI249891
 [C++] FFlagCLI46794Enable
 [C++] FFlagCLI56034
@@ -14269,6 +14272,7 @@
 [C++] FFlagVideoCaptureServiceMockInput
 [C++] FFlagVideoCaptureServiceMockInputUrl
 [C++] FFlagVideoCaptureUseNewService6
+[C++] FFlagVideoCaptureWindowsAvoidMJPEG
 [C++] FFlagVideoCaptureXbox
 [C++] FFlagVideoDisplayFixRectRender
 [C++] FFlagVideoDisplayFixYUVShaderResolution

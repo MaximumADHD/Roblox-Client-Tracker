@@ -27125,6 +27125,7 @@ DeferredRbxmDownloadPriorityOverride
 DeferredRbxmDownloadRetryAttempts
 DeferredRbxmDownloadRetrySleepMs
 DeferredRbxmDownloadSimulateDelayMs
+DeferredRbxmDrainLuaAppBeforeResumedDestroy
 DeferredRbxmForceDeferWhenUnbundled
 DeferredRbxmJoin
 DeferredRbxmJoinCoordinator
@@ -41701,7 +41702,6 @@ InferredOOMVersion
 InfightingFrameCount
 InfightingSetCount
 InfightingTimeTaken
-InfiniteRadiusStre
 InfiniteRadiusStreamJobStats
 InfiniteRadiusStreamJobStatsHundredthsPercentage
 InfiniteTypeFinder
@@ -55599,6 +55599,7 @@ PlacePublishServiceListener
 PlacePublishStatusContextProvider
 PlacePublishSuccess
 PlacePublishType
+PlacePublishWarnMissingTexturePacks
 PlaceRbxArchiveLoad
 PlaceReconnectState
 PlacesApiResult10
@@ -70204,7 +70205,6 @@ SlimWrapDeformerSharedPipeline
 SlimWrapDeprecatedLoaderNullMeshCheck
 Slingshot.png
 SlingshotTexture.png
-SLMDSLIMxQdJ
 SlotAssignment
 SlotDescription
 SlotDescription.mid
@@ -79359,6 +79359,7 @@ TexturePackLoad
 TexturePackManager
 TexturePackMetadata
 TexturePackMetadata.
+TexturePackMissing
 TexturePackMultiThreadedCompressionOutsideStudio
 TexturePackOccMap
 TexturePackPreview
@@ -86959,6 +86960,7 @@ VideoCaptureUseRbxStorageLua
 VideoCaptureUserInitiated
 VideoCaptureUseStagingBuffer
 VideoCaptureWidth
+VideoCaptureWindowsAvoidMJPEG
 VideoCaptureWinSwBlockOnLowMemDevices
 VideoCaptureWinSwBlockOnLowMemThresholdMB
 VideoCaptureXbox
