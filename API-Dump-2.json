@@ -63395,7 +63395,7 @@
                     "type": {
                         "type": "string",
                         "isEnum": false,
-                        "defaultValue": "0.751.0.7511598"
+                        "defaultValue": "0.751.0.7511605"
                     },
                     "isPublic": true,
                     "readSecurity": "Plugin",
@@ -80154,7 +80154,7 @@
                     "type": {
                         "type": "int64",
                         "isEnum": false,
-                        "defaultValue": "0"
+                        "defaultValue": "140694538682370"
                     },
                     "isPublic": false,
                     "readSecurity": "Plugin",
@@ -130913,7 +130913,7 @@
                     "type": {
                         "type": "int",
                         "isEnum": false,
-                        "defaultValue": "109999"
+                        "defaultValue": "105999"
                     },
                     "isPublic": false,
                     "readSecurity": "Plugin",
@@ -130934,7 +130934,7 @@
                     "type": {
                         "type": "float",
                         "isEnum": false,
-                        "defaultValue": "94027.2344"
+                        "defaultValue": "90693.0156"
                     },
                     "isPublic": false,
                     "readSecurity": "Plugin",
@@ -166439,7 +166439,7 @@
                     "type": {
                         "type": "string",
                         "isEnum": false,
-                        "defaultValue": "a9eee1b1c513425fb8a6740f1bc3a95315a0b55a"
+                        "defaultValue": "73ab4c4ef732352377aab7e22e3a9a1dd46310ce"
                     },
                     "isPublic": true,
                     "readSecurity": "RobloxScript",
