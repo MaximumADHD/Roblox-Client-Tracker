@@ -9503,9 +9503,12 @@
 [C++] FFlagCli242538
 [C++] FFlagCLI242965
 [C++] FFlagCLI243587
+[C++] FFlagCLI243605
 [C++] FFlagCLI243920
 [C++] FFlagCLI245944
+[C++] FFlagCLI248258
 [C++] FFlagCLI249891
+[C++] FFlagCLI251220
 [C++] FFlagCLI46794Enable
 [C++] FFlagCLI56034
 [C++] FFlagClientApplyDmTrackingCapabilities
@@ -12399,6 +12402,7 @@
 [C++] FFlagRbsConfigAliasResolution3
 [C++] FFlagRbsConfigModuleRequireTelemetry
 [C++] FFlagRbsConfigParseCache
+[C++] FFlagRbsConfigVmPointerEncoding
 [C++] FFlagRbsLockfileAliasResolution
 [C++] FFlagRbxlDiffToolFix
 [C++] FFlagRbxpAddMarkdownFileSupport

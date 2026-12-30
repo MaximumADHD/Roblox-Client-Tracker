@@ -29575,7 +29575,7 @@ DurationTotal
 DurationWaitOneRTT
 DurationWidth
 DuringDelay
-DV.nDV.nDV.nDV.nD
+DV.nDV.nDV.nDV.nD0
 DVCSRequestData
 DVCSResponseData
 DWindowsDeviceGuard
@@ -35639,6 +35639,7 @@ FreezeTotalMs
 FreezeTypeFunctionTypes
 Frequency.
 Frequently
+FreshReachabilityProb
 FreshReachabilityProbe
 FreshRPGuard
 FrictionWeight
@@ -46778,6 +46779,7 @@ LuauAutocompleteCheckTimeoutMs
 LuauAutocompleteIfSlurpsCond
 LuauAutocompleteTypesGlobals
 LuauBanGlobalsInTypeFunctions
+LuauBoundedErrorStack
 LuauBuffer
 LuauBufferCage
 LuauBufferCageAllocFailureCounter
@@ -59726,6 +59728,7 @@ RbsAutocompleteEnableRbx
 RbsConfigAliasResolution
 RbsConfigModuleRequireTelemetry
 RbsConfigParseCache
+RbsConfigVmPointerEncoding
 RbsLockfileAliasResolution
 RbsReserveEngineAliases
 RBX_AI_GENERATION_ID
@@ -84859,6 +84862,7 @@ UTexturePackUploads
 UTextureRefData
 UTextureTranscoderClientConfig
 UTF8_VALIDATION_UNKNOWN
+UTF8Mailbox
 UTF8String
 UTF8STRING
 Utf8Validation
@@ -92147,6 +92151,7 @@ ZstdCompressed
 ZstdCompression
 ZstdPlaceUploadCompressionRollout
 ZstdPlaceUploadCompressionRolloutHundredthPercent
+ZStudio.Common.Action.Close
 ZUgithub.com
 ZVgithub.com
 ZVLocalTouchedSignal
